@@ -1,0 +1,236 @@
+{
+  "admissible_in_private_two_state_class": false,
+  "branches": [
+    {
+      "encoder": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "kept_labels": [
+        1,
+        2
+      ],
+      "kernels": [
+        [
+          [
+            [
+              1,
+              0,
+              "1"
+            ]
+          ],
+          [
+            [
+              2,
+              1,
+              "1"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              0,
+              "1"
+            ]
+          ],
+          [
+            [
+              2,
+              1,
+              "1"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              0,
+              "1"
+            ]
+          ],
+          [
+            [
+              2,
+              1,
+              "1"
+            ]
+          ]
+        ]
+      ],
+      "seed": 0,
+      "weight": "1/3"
+    },
+    {
+      "encoder": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "kept_labels": [
+        2,
+        0
+      ],
+      "kernels": [
+        [
+          [
+            [
+              2,
+              0,
+              "1"
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              "1"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              2,
+              0,
+              "1"
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              "1"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              2,
+              0,
+              "1"
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              "1"
+            ]
+          ]
+        ]
+      ],
+      "seed": 1,
+      "weight": "1/3"
+    },
+    {
+      "encoder": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "kept_labels": [
+        0,
+        1
+      ],
+      "kernels": [
+        [
+          [
+            [
+              0,
+              0,
+              "1"
+            ]
+          ],
+          [
+            [
+              1,
+              1,
+              "1"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              0,
+              0,
+              "1"
+            ]
+          ],
+          [
+            [
+              1,
+              1,
+              "1"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              0,
+              0,
+              "1"
+            ]
+          ],
+          [
+            [
+              1,
+              1,
+              "1"
+            ]
+          ]
+        ]
+      ],
+      "seed": 2,
+      "weight": "1/3"
+    }
+  ],
+  "conditional_states": 2,
+  "horizon": 3,
+  "labels": 3,
+  "private_two_state_optimal_success": "1/4",
+  "robust_distance": "1/3",
+  "schema": "external-shared-seed-v1",
+  "scope": "external-seed counterexample, not a two-state private-memory model",
+  "seed_independent_of_preparation": true,
+  "seed_persists_and_is_accessible": true,
+  "seed_values": 3,
+  "successes": [
+    "2/3",
+    "2/3",
+    "2/3"
+  ]
+}

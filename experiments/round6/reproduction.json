@@ -1,0 +1,136 @@
+{
+  "archive_sha256": {
+    "experiments/round6/certificate.json": "14035c4b0012e37084759772f627b8af1778e175d427fb59ec660c2db8d9a151",
+    "experiments/round6/shared_seed_certificate.json": "6505474feb5b84ae1c9404551b7f8db8ff50b84d251e016e4c52203bc614d9d5",
+    "experiments/round6/spectral_certificate.json": "cf52bd1bb4d5eb955a5961486fd458d050aafbfb26929402d80fca3269dcc25b"
+  },
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/certificates/robust_preparations.py",
+    "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round6/certificate.json"
+  ],
+  "controlled_extrema_verified": 3,
+  "elapsed_seconds": 0.12456513599681784,
+  "independent_check": {
+    "certificate_sha256": "14035c4b0012e37084759772f627b8af1778e175d427fb59ec660c2db8d9a151",
+    "controlled_extrema_verified": 3,
+    "cyclic_cases": [
+      {
+        "horizon": 2,
+        "labels": 4,
+        "law_support_sizes": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "robust_distance": "1/2",
+        "states": 3,
+        "success": "1/2"
+      },
+      {
+        "controlled_tree_nodes_per_preparation": [
+          820,
+          820,
+          820
+        ],
+        "horizon": 3,
+        "labels": 3,
+        "law_support_sizes": [
+          5,
+          5,
+          3
+        ],
+        "robust_distance": "3/4",
+        "states": 2,
+        "success": "1/4"
+      },
+      {
+        "horizon": 5,
+        "labels": 5,
+        "law_support_sizes": [
+          123,
+          123,
+          123,
+          94,
+          94
+        ],
+        "robust_distance": "107/108",
+        "states": 2,
+        "success": "1/108"
+      }
+    ],
+    "nondivisible_case": {
+      "optimal_success_interval": [
+        "461768573215464038730851/1208925819614629174706176",
+        "115442143303866009682713/302231454903657293676544"
+      ],
+      "rational_robust_distance": "5/8",
+      "strict_entropy_gap": true
+    },
+    "preparation_laws_verified": 15,
+    "scope": "finite laws, controller extrema and arithmetic; universal minimax optimality uses analytical partition and entropy proofs",
+    "verified": true
+  },
+  "preparation_laws_verified": 15,
+  "provenance_checked": false,
+  "python": "3.12.3",
+  "random_seed": null,
+  "schema": "robust-preparations-reproduction-v1",
+  "scope": "finite informed-encoder witnesses and exact controller checks; global optimality is analytical",
+  "shared_seed_check": {
+    "certificate_sha256": "6505474feb5b84ae1c9404551b7f8db8ff50b84d251e016e4c52203bc614d9d5",
+    "conditional_states": 2,
+    "private_benchmark_success": "1/4",
+    "robust_distance": "1/3",
+    "scope": "external persistent seed allowed; outside the private two-state class; private optimality is analytical",
+    "seed_values": 3,
+    "shared_seed_counterexamples": 1,
+    "successes": [
+      "2/3",
+      "2/3",
+      "2/3"
+    ],
+    "verified": true
+  },
+  "shared_seed_counterexamples": 1,
+  "source_sha256": {
+    "certificates/robust_preparations.py": "aabbe0d5bb783eb8c3462b3cd5c7d381fedd209a11a178f0c94d3b99ed310c5e",
+    "certificates/robust_spectral.py": "59a31670219ef1d310deae417b7934de5cdbdf2f577b3d9386d1153d743b9e8a",
+    "experiments/round6/build.py": "d451325de3ca51fccc4bf05f3cbd34ee13079d7cb4e3a041e3ef110b6c9d94a0",
+    "experiments/round6/reproduce.py": "bc63438da381a39d4dbfc62373e70b3e6ddb9541d9ae51c0b0241198c51cd714",
+    "experiments/round6/shared_seed.py": "7d31d0a1421beca41841d612bd1dd60c0b1d348ddc47b5fa2f7d52ca2eae1e74",
+    "experiments/round6/spectral.py": "e42a18c9d6701e259ad8f14017f9131cfb2249cfedcf7349ad5cdb55d8a16ecf"
+  },
+  "spectral_check": {
+    "bonus_optimal_partition_success_interval": [
+      "302231454903657293676544/981339369674030676376515",
+      "1208925819614629174706176/3925357478696122705506059"
+    ],
+    "bonus_rational_success": "1000/3247",
+    "certificate_sha256": "cf52bd1bb4d5eb955a5961486fd458d050aafbfb26929402d80fca3269dcc25b",
+    "preparation_laws_verified": 13,
+    "primary_law_support_sizes": [
+      2,
+      4,
+      4,
+      2,
+      3,
+      3,
+      3,
+      3
+    ],
+    "primary_robust_distance": "2/3",
+    "primary_success": "1/3",
+    "scope": "word laws and matrix certificates; global graph optimum and fixed-partition spectral formula remain analytical",
+    "spectral_models": 2,
+    "static_success_benchmark": "1/4",
+    "verified": true
+  },
+  "spectral_models": 2,
+  "spectral_preparation_laws_verified": 13,
+  "verified": true,
+  "verified_cases": 4,
+  "workers": 1
+}

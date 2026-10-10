@@ -63,6 +63,8 @@ def main():
     print("Partition witnesses and entropy exclusions: provenance and independent checks PASS")
     round_five = json.loads(command(["-B", "-m", "experiments.round5.reproduce"], echo_output=False))
     print("Nonuniform witnesses and global count optima: independent exact checks PASS")
+    round_six = json.loads(command(["-B", "-m", "experiments.round6.reproduce"], echo_output=False))
+    print("Common-encoder preparations, adaptive policies and spectral witnesses: exact checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
                       "first_round_verified_cases": len(result["verified_cases"]),
                       "second_round_verified_cases": sum(len(item.get("verified_cases", [item]))
@@ -77,6 +79,11 @@ def main():
                       "nonuniform_certified_optima": round_five["certified_global_optima"],
                       "nonuniform_static_optima": round_five["optimal_count_check"]["static_optimal_instances"],
                       "nonuniform_strict_dynamic_gains": round_five["optimal_count_check"]["strict_dynamic_gain_instances"],
+                      "robust_preparation_laws": round_six["preparation_laws_verified"],
+                      "robust_controlled_extrema": round_six["controlled_extrema_verified"],
+                      "external_seed_counterexamples": round_six["shared_seed_counterexamples"],
+                      "spectral_models": round_six["spectral_models"],
+                      "spectral_preparation_laws": round_six["spectral_preparation_laws_verified"],
                       "exhaustive_pairs": 256,
                       "verifier_sha256": sha256((ROOT / "certificates/verify.py").read_bytes()).hexdigest(),
                       "total_seconds": round(time.perf_counter() - started, 3)}, indent=2))

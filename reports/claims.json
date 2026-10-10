@@ -173,7 +173,7 @@
       "dependencies": ["FCL-013", "dualité géométrique classique", "sac à dos de l'initialisation"],
       "status": ["démontré analytiquement", "revue contradictoire interne"],
       "evidence": ["proofs/diagonal_capacity.md", "literature/round4.md"],
-      "novelty": "Programme géométrique et dualité connus ; application globale à cette classe candidate, priorité non établie. Ni convexité globale ni complexité polynomiale uniforme annoncées."
+      "novelty": "Programme géométrique et dualité connus ; le coût à calendrier fixé est aussi spectral via Lu–Man (FCL-037). Application globale à cette classe candidate, priorité non établie. Ni convexité globale ni complexité polynomiale uniforme annoncées."
     },
     {
       "id": "FCL-020",
@@ -344,6 +344,154 @@
         "reports/round5_validation.log"
       ],
       "novelty": "Instances finies de contrôle ; ni preuve compilée des lemmes universels ni nouveauté autonome revendiquée."
+    },
+    {
+      "id": "FCL-031",
+      "statement": "Un encodeur E(s|i) et un transducteur Q communs à toutes les préparations se réduisent exactement à T partitions ; les succès conditionnels sont des produits de T probabilités de bloc. Le pire TV sur toutes les lois p et politiques modulaires vaut 1-max min_i R_i.",
+      "hypotheses": "E lit i une seule fois et transmet un état parmi m ; initialisation E#p ; horloge externe, noyaux joints ; aucune graine commune extérieure.",
+      "dependencies": [
+        "Redirection arrière simultanée depuis chaque état initial ; encodage déterministe ; convexité TV ; bijection causale."
+      ],
+      "status": [
+        "démontré analytiquement",
+        "revue contradictoire interne"
+      ],
+      "evidence": [
+        "proofs/preparation_robust_encoding.md",
+        "literature/round6.md"
+      ],
+      "novelty": "Application opérationnelle candidate ; outils de programmation dynamique et convexité classiques, priorité non établie."
+    },
+    {
+      "id": "FCL-032",
+      "statement": "Si n=mq+r, le succès robuste s est au plus exp(-TS/n), S=(m-r)qlogq+r(q+1)log(q+1). Pour n>m,r>0, égalité iff n divise T r(q+1). À n,m fixés, s=exp(-TS/n)(1-O(1/T)).",
+      "hypotheses": "Conventions FCL-031 ; cas n<=m et r=0 exacts séparément ; le ratio de succès tend vers un, sans écart TV asymptotique constant.",
+      "dependencies": [
+        "FCL-031 ; AM-GM ; calendriers cycliques ; dual conditionnel ; rotations connexes et courbure."
+      ],
+      "status": [
+        "démontré analytiquement",
+        "revue contradictoire interne"
+      ],
+      "evidence": [
+        "proofs/preparation_robust_encoding.md",
+        "proofs/robust_capacity_asymptotics.md",
+        "literature/round6.md"
+      ],
+      "novelty": "Outils entropiques/spectraux connus ; condition entière et application opérationnelle à auditer, aucune priorité affirmée."
+    },
+    {
+      "id": "FCL-033",
+      "statement": "Le succès statique robuste est ceil(n/m)^(-T). La mémoire dynamique le bat strictement iff T>=2,n>m et m ne divise pas n ; égalité dans tous les autres cas.",
+      "hypotheses": "Un E et un Q communs, sans graine extérieure ; tous n,m,T entiers positifs ; état latent conservé dans la classe statique.",
+      "dependencies": [
+        "FCL-031 ; FCL-032 ; partitions équilibrées décalées ; norme spectrale strictement sous le degré maximal ; prolongement temporel."
+      ],
+      "status": [
+        "démontré analytiquement",
+        "revue contradictoire interne"
+      ],
+      "evidence": [
+        "proofs/robust_two_round_spectrum.md",
+        "proofs/preparation_robust_encoding.md",
+        "reports/round6_review.md"
+      ],
+      "novelty": "Formule statique conséquence connue du rang un ; classification dynamique opérationnelle candidate, outils spectraux attribués."
+    },
+    {
+      "id": "FCL-034",
+      "statement": "À T2, s(n,m,2)=1/min||A||_2² pour A entière non négative m×m de somme n. Si n<2m et L=ceil(n/(2m-n)), s=1/[4cos²(pi/(L+2))]. Pour m2 et n=2q+1>=3, s=4/(1+sqrt(1+4q²))² ; n=2q donne1/q².",
+      "hypotheses": "Conventions FCL-031 ; graphes bipartis avec multiplicités pour le pont ; forêt simple seulement dans le régime n<2m.",
+      "dependencies": [
+        "FCL-031 ; alpha-normal labeling Lu–Man ; minimum spectral du chemin Csikvári/Lovász–Pelikán ; équilibrage entier et parité."
+      ],
+      "status": [
+        "démontré analytiquement",
+        "revue contradictoire interne"
+      ],
+      "evidence": [
+        "proofs/robust_two_round_spectrum.md",
+        "proofs/robust_two_state_two_round.md",
+        "literature/round6.md"
+      ],
+      "novelty": "Pont spectral et minimum du chemin connus ; les formules sont des applications avec contraintes de mémoire, sans originalité autonome annoncée."
+    },
+    {
+      "id": "FCL-035",
+      "statement": "Pour n3,m2 et tout T, les nombres des trois paires sont équilibrés ; les trois valeurs selon T modulo3 sont données explicitement par RT.1/RT.2 et s_(3k)=2^(-2k).",
+      "hypotheses": "Même encodeur et mêmes noyaux pour toutes les préparations ; T partitions incluant le code initial, T>=1.",
+      "dependencies": [
+        "FCL-031 ; dual sans entropie initiale ; convexité symétrique en comptes ; symétries des trois labels."
+      ],
+      "status": [
+        "démontré analytiquement",
+        "revue contradictoire interne"
+      ],
+      "evidence": [
+        "proofs/robust_three_labels.md",
+        "proofs/robust_capacity_asymptotics.md",
+        "reports/round6_review.md"
+      ],
+      "novelty": "Optimisation exacte spécifique candidate, dépendances convexes et spectrales connues ; priorité non établie."
+    },
+    {
+      "id": "FCL-036",
+      "statement": "Avec une graine commune persistante extérieure indépendante de la préparation, le succès robuste optimal vaut min(1,m/n) pour tout T. Si la préparation est choisie après révélation de la graine, la valeur redevient le succès privé s_*.",
+      "hypotheses": "Ordres min_i E_theta et E_theta min_i explicitement séparés ; graine accessible à E et Q, non comptée dans m, donc autre classe de ressources.",
+      "dependencies": [
+        "Borne dimensionnelle somme_i max_s Q_s(i^T)<=m ; sous-ensembles cycliques ; sélection finie du pire label."
+      ],
+      "status": [
+        "démontré analytiquement",
+        "revue contradictoire interne"
+      ],
+      "evidence": [
+        "proofs/preparation_robust_encoding.md",
+        "experiments/round6/shared_seed_certificate.json",
+        "certificates/robust_preparations.py",
+        "literature/round6.md"
+      ],
+      "novelty": "Argument classique de communication/dimension ; contrôle de ressources, aucune nouveauté autonome revendiquée."
+    },
+    {
+      "id": "FCL-037",
+      "statement": "Un calendrier de partitions est un multihypergraphe T-parti T-uniforme. À exigences positives d_e, max_b min_e(prod_v b(v,e)/d_e)=Lambda(H,d)^(-T), Lambda=max T sum_e d_e^(1/T)prod_v x_v sous sum x_v^T=1. Le coût ancien vaut C_P(d)=Lambda^T avec une partie initiale singleton.",
+      "hypotheses": "Arêtes étiquetées et multiplicités comptées ; composantes traitées séparément ; T1 et d identiquement nul séparés ; à T2 A_ab=sum sqrt(d_e).",
+      "dependencies": [
+        "Lu–Man arXiv1402.5402v3 lemmes3–4 ; extension explicite aux poids/multiplicités ; AM-GM ; stationnarité homogène."
+      ],
+      "status": [
+        "démontré analytiquement",
+        "revue contradictoire interne"
+      ],
+      "evidence": [
+        "proofs/partition_hypergraph_bridge.md",
+        "literature/round6.md"
+      ],
+      "novelty": "Antécédent couvrant identifié : alpha-normal labeling est connu. Traduction et normalisations documentées ; aucun nouveau théorème spectral revendiqué."
+    },
+    {
+      "id": "FCL-038",
+      "statement": "Six modèles privés vérifiés produisent28lois de préparation complètes, trois extrema adaptatifs et deux certificats spectraux ; un contre-exemple à graine extérieure est vérifié séparément.",
+      "hypotheses": "Trois cycles, un cas croisé, deux modèles spectraux ; portée finie ; optimalité globale conditionnelle aux preuves analytiques ; données entièrement rationnelles.",
+      "dependencies": [
+        "FCL-031 ; FCL-032 ; FCL-034 ; FCL-036 ; énumération de lois ; DP indépendante ; inégalités entières de racines."
+      ],
+      "status": [
+        "vérifié exactement",
+        "revue contradictoire interne"
+      ],
+      "evidence": [
+        "experiments/round6/RESULTS.md",
+        "experiments/round6/certificate.json",
+        "experiments/round6/shared_seed_certificate.json",
+        "experiments/round6/spectral_certificate.json",
+        "certificates/robust_preparations.py",
+        "certificates/robust_spectral.py",
+        "tests/test_robust_preparation_certificates.py",
+        "reports/round6_validation.log"
+      ],
+      "novelty": "Vérification de témoins et arithmétique ; pas de formalisation compilée des théorèmes ni nouveauté autonome."
     }
   ]
 }

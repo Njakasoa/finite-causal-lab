@@ -1,0 +1,744 @@
+{
+  "cyclic_cases": [
+    {
+      "actions": [
+        0
+      ],
+      "arithmetic": {
+        "D": 1,
+        "L": 2,
+        "q": 1,
+        "r": 1
+      },
+      "encoder": [
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "entropy_bound_success": "1/2",
+      "external_clock": true,
+      "horizon": 2,
+      "kernels": [
+        [
+          [
+            [
+              0,
+              1,
+              "1/2"
+            ],
+            [
+              1,
+              2,
+              "1/2"
+            ]
+          ],
+          [
+            [
+              2,
+              0,
+              "1"
+            ]
+          ],
+          [
+            [
+              3,
+              0,
+              "1"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              2,
+              0,
+              "1/2"
+            ],
+            [
+              3,
+              0,
+              "1/2"
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              "1"
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              "1"
+            ]
+          ]
+        ]
+      ],
+      "labels": 4,
+      "law_sha256": [
+        "a0aff7ab8bb0b505c502fc638d4e700648cb8eb3fef8ed4a54218e3dd75c08db",
+        "a0aff7ab8bb0b505c502fc638d4e700648cb8eb3fef8ed4a54218e3dd75c08db",
+        "a16fe9d25168e7b78c1d98dda65bbe8b42751a4f54b2c615a4772bcfea79700b",
+        "2b737bd6fea23c9db84db3332271d0a9edd4105b9673b6bc7e6fca4941488577"
+      ],
+      "law_support_sizes": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "partitions": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "preparation_distances": [
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "preparations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "robust_distance": "1/2",
+      "shared_kernels_for_all_preparations": true,
+      "states": 3,
+      "successes": [
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2"
+      ]
+    },
+    {
+      "actions": [
+        0
+      ],
+      "arithmetic": {
+        "D": 2,
+        "L": 2,
+        "q": 1,
+        "r": 1
+      },
+      "controlled_lift": {
+        "action_before_observation": true,
+        "actions": [
+          0,
+          1,
+          2
+        ],
+        "maximum_policy_distances": [
+          "3/4",
+          "3/4",
+          "3/4"
+        ],
+        "minimum_policy_distances": [
+          "3/4",
+          "3/4",
+          "3/4"
+        ],
+        "output_rule": "(proposal+action)%labels",
+        "policy_extrema_scope": "deterministic policies; randomized equality follows from causal path identity",
+        "target_rule": "(preparation+action)%labels"
+      },
+      "encoder": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "entropy_bound_success": "1/4",
+      "external_clock": true,
+      "horizon": 3,
+      "kernels": [
+        [
+          [
+            [
+              0,
+              0,
+              "1/2"
+            ],
+            [
+              1,
+              1,
+              "1/2"
+            ]
+          ],
+          [
+            [
+              2,
+              0,
+              "1"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              2,
+              0,
+              "1/2"
+            ],
+            [
+              0,
+              1,
+              "1/2"
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              "1"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              0,
+              "1/2"
+            ],
+            [
+              2,
+              0,
+              "1/2"
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              "1"
+            ]
+          ]
+        ]
+      ],
+      "labels": 3,
+      "law_sha256": [
+        "b23837d38ec6a931e3fdc9ef1be7f3e187eebee8808f35b9e5272aa7039cec5d",
+        "b23837d38ec6a931e3fdc9ef1be7f3e187eebee8808f35b9e5272aa7039cec5d",
+        "82b85f412258db89d14650511b98c131141494cd2e39b06e857f0e8377cfe54d"
+      ],
+      "law_support_sizes": [
+        5,
+        5,
+        3
+      ],
+      "partitions": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            0
+          ]
+        ]
+      ],
+      "preparation_distances": [
+        "3/4",
+        "3/4",
+        "3/4"
+      ],
+      "preparations": [
+        0,
+        1,
+        2
+      ],
+      "robust_distance": "3/4",
+      "shared_kernels_for_all_preparations": true,
+      "states": 2,
+      "successes": [
+        "1/4",
+        "1/4",
+        "1/4"
+      ]
+    },
+    {
+      "actions": [
+        0
+      ],
+      "arithmetic": {
+        "D": 3,
+        "L": 3,
+        "q": 2,
+        "r": 1
+      },
+      "encoder": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "entropy_bound_success": "1/108",
+      "external_clock": true,
+      "horizon": 5,
+      "kernels": [
+        [
+          [
+            [
+              0,
+              0,
+              "1/3"
+            ],
+            [
+              1,
+              1,
+              "1/3"
+            ],
+            [
+              2,
+              1,
+              "1/3"
+            ]
+          ],
+          [
+            [
+              3,
+              0,
+              "1/2"
+            ],
+            [
+              4,
+              0,
+              "1/2"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              3,
+              0,
+              "1/3"
+            ],
+            [
+              4,
+              1,
+              "1/3"
+            ],
+            [
+              0,
+              1,
+              "1/3"
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              "1/2"
+            ],
+            [
+              2,
+              0,
+              "1/2"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              0,
+              "1/3"
+            ],
+            [
+              2,
+              1,
+              "1/3"
+            ],
+            [
+              3,
+              1,
+              "1/3"
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              "1/2"
+            ],
+            [
+              4,
+              0,
+              "1/2"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4,
+              0,
+              "1/3"
+            ],
+            [
+              0,
+              1,
+              "1/3"
+            ],
+            [
+              1,
+              1,
+              "1/3"
+            ]
+          ],
+          [
+            [
+              2,
+              0,
+              "1/2"
+            ],
+            [
+              3,
+              0,
+              "1/2"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              2,
+              0,
+              "1/3"
+            ],
+            [
+              3,
+              0,
+              "1/3"
+            ],
+            [
+              4,
+              0,
+              "1/3"
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              "1/2"
+            ],
+            [
+              1,
+              0,
+              "1/2"
+            ]
+          ]
+        ]
+      ],
+      "labels": 5,
+      "law_sha256": [
+        "d1cb619b688239e84076117afc6b6130042c730c729e2fb0179dc024bce84666",
+        "d1cb619b688239e84076117afc6b6130042c730c729e2fb0179dc024bce84666",
+        "d1cb619b688239e84076117afc6b6130042c730c729e2fb0179dc024bce84666",
+        "119f406a666fa5b5f8dc76f85c7103b66e118744509b305a73f2cb02bec585cf",
+        "119f406a666fa5b5f8dc76f85c7103b66e118744509b305a73f2cb02bec585cf"
+      ],
+      "law_support_sizes": [
+        123,
+        123,
+        123,
+        94,
+        94
+      ],
+      "partitions": [
+        [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          [
+            3,
+            4,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        [
+          [
+            4,
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "preparation_distances": [
+        "107/108",
+        "107/108",
+        "107/108",
+        "107/108",
+        "107/108"
+      ],
+      "preparations": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "robust_distance": "107/108",
+      "shared_kernels_for_all_preparations": true,
+      "states": 2,
+      "successes": [
+        "1/108",
+        "1/108",
+        "1/108",
+        "1/108",
+        "1/108"
+      ]
+    }
+  ],
+  "initialization": "encoder E(state|preparation) is informed; only its output state persists",
+  "nondivisible_case": {
+    "actions": [
+      0
+    ],
+    "encoder": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ],
+    "external_clock": true,
+    "horizon": 2,
+    "kernels": [
+      [
+        [
+          [
+            0,
+            0,
+            "3/8"
+          ],
+          [
+            1,
+            1,
+            "5/8"
+          ]
+        ],
+        [
+          [
+            2,
+            1,
+            "1"
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            0,
+            0,
+            "1"
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            "5/8"
+          ],
+          [
+            2,
+            0,
+            "3/8"
+          ]
+        ]
+      ]
+    ],
+    "labels": 3,
+    "law_sha256": [
+      "675ab4813ae10adc519c2de0fc239a88124dece1dfcf48580501fd58ad591e33",
+      "675ab4813ae10adc519c2de0fc239a88124dece1dfcf48580501fd58ad591e33",
+      "a2bdb10df4b73a1ce907abc3846532bfc39023f5fc9e48b375110764007e9350"
+    ],
+    "law_support_sizes": [
+      3,
+      3,
+      2
+    ],
+    "optimum_success_interval": [
+      "461768573215464038730851/1208925819614629174706176",
+      "115442143303866009682713/302231454903657293676544"
+    ],
+    "partitions": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "preparation_distances": [
+      "5/8",
+      "39/64",
+      "5/8"
+    ],
+    "preparations": [
+      0,
+      1,
+      2
+    ],
+    "robust_distance": "5/8",
+    "root_equation": "z^2-3z+1=0; 0<z<1/2",
+    "same_pair_success_upper_bound": "1/4",
+    "scope": "rational witness; algebraic optimum conditional on analytical partition reduction and two-pattern proof",
+    "shared_kernels_for_all_preparations": true,
+    "states": 2,
+    "successes": [
+      "3/8",
+      "25/64",
+      "3/8"
+    ]
+  },
+  "quantifiers": "one encoder and one kernel sequence for every preparation; worst-case TV over preparations",
+  "schema": "robust-informed-preparations-v1",
+  "scope": "finite laws and arithmetic certified; universal minimax bound requires a separate analytical proof"
+}

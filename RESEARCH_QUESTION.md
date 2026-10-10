@@ -4,10 +4,12 @@ Date d'audit : 10 octobre 2026. Statut : résultats analytiques et reproductions
 exactes ; nouveauté non établie. La sélection et les antécédents sont dans
 `literature/candidates.md` et `literature/comparison.md`.
 
-La famille actuelle permet toute préparation fixe p sur n labels ; les étapes
-ci-dessous conservent l'historique du cas uniforme. Le modèle Q peut dépendre
-de p et de l'horizon, mais reste commun à toutes les politiques autorisées.
-Il ne s'agit pas de construire un modèle commun à toutes les préparations.
+Deux contrats d'initialisation sont désormais traités. Le premier fixe p et
+autorise à optimiser Q pour cette loi, avec un seul Q pour toutes les politiques.
+Le second fixe un canal E(s|i) dans m états et un seul Q pour TOUTES les
+préparations, via l'initialisation E#p. Le label i n'est disponible qu'au canal
+initial ; aucun registre extérieur ne le conserve. Les étapes ci-dessous
+conservent l'historique du premier contrat avant de définir le second.
 
 ## Interface et quantificateurs
 
@@ -202,3 +204,46 @@ du préfacteur est une conséquence de la région diagonale de rang un connue,
 puis d'un développement de Taylor. La classification globale dynamique
 et la branche à plusieurs pleins actifs restent des contributions candidates,
 sans priorité établie : voir `literature/round5.md` et `reports/round5_review.md`.
+
+## Un seul encodeur et un seul modèle pour toutes les préparations
+
+Le second contrat fixe une fois pour toutes le canal E(s|i), puis des noyaux
+Q_t(y,s'|s,u), avec m états avant ET après chaque émission. Le label préparé i
+est lu seulement par E ; le simulateur ne reçoit plus ni i ni une description
+de p. Il reçoit les actions et l'heure externe. Conditionnellement à l'état
+transmis, ses tirages sont indépendants des variables de l'encodeur qui ne
+sont pas dans cet état. Le coût de paramétrage et l'horloge ne sont pas confondus
+avec le nombre d'états persistants.
+
+    inf_(UN E,UN Q,m états) sup_(TOUTES p,TOUTES politiques pi)
+        TV(Law(P_p|pi),Law(Q initialisé par E#p|pi)).
+
+La source préparée en i répond i+u mod n à chaque tour ; le même transfert
+causal qu'auparavant ramène exactement le minimax à 1-max_(E,Q)min_iPr(i^T|E(i)).
+Les préparations ponctuelles suffisent par convexité. L'encodeur peut être
+rendu déterministe et les transitions redirigées par suffixes constants,
+simultanément depuis tous les états initiaux : T partitions, code initial
+compris, remplacent le transducteur complet. Voir `preparation_robust_encoding.md`.
+
+Cette réduction donne une borne entropique, sa condition arithmétique exacte
+d'égalité et son taux asymptotique avec préfacteur1. La comparaison des classes
+est entièrement classifiée : dynamique strictement meilleur que statique iff
+T>=2,n>m et m ne divise pas n. Les optimums sont fermés pour n3,m2,tousT,
+pour n<2m,T2 et pour m2,T2,tousn. Les preuves et limites figurent dans
+`robust_capacity_asymptotics.md`, `robust_three_labels.md`,
+`robust_two_round_spectrum.md`, `robust_two_state_two_round.md`.
+
+Une graine commune persistante extérieure, indépendante de la préparation,
+change l'optimum de succès en min(1,m/n), pour tous T. Le choix adverse de
+la préparation APRÈS cette graine donne un autre ordre de quantificateurs et
+rétablit la valeur privée. Ces classes ne doivent pas être mélangées dans
+une prétendue compression ; le contre-exemple est certifié séparément.
+
+L'audit a identifié les pondérations alpha-normales de Lu–Man comme antécédent
+couvrant du calcul spectral à calendrier fixé. Le minimum spectral classique
+du chemin donne la formule n<2m. `partition_hypergraph_bridge.md` explicite
+la traduction des probabilités d'émission en incidences d'un hypergraphe,
+ainsi que C_P(d)=Lambda(H,d)^T pour le coût à préparation fixe. L'outil spectral
+et le résultat sur les arbres sont connus ; leurs applications ne suffisent
+pas à revendiquer une nouvelle théorie. La recherche suivante doit examiner
+l'optimisation combinatoire contrainte et la portée opérationnelle restante.

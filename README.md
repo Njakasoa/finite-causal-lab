@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Quatrième jalon : préparations quelconques et seuil du gain dynamique, le 10 octobre 2026.**
+**Cinquième jalon : un simulateur commun à toutes les préparations, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -22,13 +22,16 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round5_validation.log`.
+`reports/round6_validation.log`.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
 et **40 optima encadrés en rationnels**. Les implications universelles utilisent
 les preuves analytiques identifiées dans chaque certificat ; les tests ne les
 remplacent pas.
+
+La sixième boucle ajoute **28 lois conditionnelles complètes**, trois calculs
+adaptatifs exhaustifs et un contre-exemple séparé avec graine extérieure.
 
 Commandes individuelles :
 
@@ -38,7 +41,63 @@ PYTHONPATH=src python3 -m experiments.run --output /tmp/finite-causal-results
 python3 certificates/verify.py /tmp/finite-causal-results/certificate.json
 ```
 
-## Préparations quelconques : quand mettre à jour la mémoire aide-t-il ?
+## Un même simulateur et un même encodeur pour toutes les préparations
+
+La source peut être préparée en n'importe quel symbole i et doit le répéter
+pendant T tours. Un canal fixé E(s|i) transmet cette préparation dans les
+**m états de mémoire comptés**. Le simulateur ne reçoit ensuite que les actions
+courantes et le temps ; ses noyaux sont communs à toutes les préparations.
+Le canal initial est la seule information autorisée sur i, sans graine commune
+extérieure. Cette initialisation diffère du modèle à préparation fixe ci-dessous.
+
+La [forme normale robuste](proofs/preparation_robust_encoding.md) donne
+T partitions successives, y compris celle de l'encodeur. Elle conduit à une
+[classification complète](proofs/robust_two_round_spectrum.md) :
+
+**La mémoire dynamique bat strictement toute mémoire latente fixe exactement
+si T>=2, n>m et m ne divise pas n.** Dans tous les autres cas, leurs erreurs
+minimax coïncident. Le même encodeur et les mêmes noyaux couvrent toutes les
+lois initiales p via E#p, et toutes les politiques adaptatives de l'interface
+modulaire.
+
+Écrire n=mq+r. Avec
+`S=(m-r)q log q+r(q+1)log(q+1)`, le succès robuste maximal s satisfait
+`s<=exp(-TS/n)`. Lorsque n>m et r>0, cette borne est atteinte exactement si
+**n divise T r(q+1)**. Une construction cyclique rationnelle atteint alors
+l'optimum. À n,m fixés, [s est équivalent à exp(-TS/n)](proofs/robust_capacity_asymptotics.md).
+L'erreur est 1-s ; elle tend vers un lorsque n>m, malgré l'avantage dynamique.
+
+À deux tours, une matrice entière A décrit les intersections des partitions,
+et le succès optimal est `1/min ||A||₂²`, pour A de taille m×m et de somme n.
+L'[optimum est fermé lorsque n<2m](proofs/robust_two_round_spectrum.md), par
+une forêt de chemins équilibrés. Il est aussi fermé pour
+[deux états et tout n](proofs/robust_two_state_two_round.md).
+Pour [trois symboles et deux états](proofs/robust_three_labels.md), tous les
+horizons sont résolus par trois formules selon T modulo trois.
+
+| Préparations n | États m | Tours T | Erreur robuste optimale |
+|---:|---:|---:|---:|
+| 3 | 2 | 2 | (sqrt(5)-1)/2 |
+| 4 | 3 | 2 | 1/2 |
+| 8 | 5 | 2 | 2/3 |
+| 3 | 2 | 3 | 3/4 |
+
+Une graine commune indépendante de la préparation et accessible pendant tout
+l'horizon change la valeur : le succès devient **min(1,m/n)** pour tout T.
+Cette graine tient lieu de mémoire extérieure et n'appartient pas au budget
+principal. À n3,m2,T3, les succès sont 1/8 avec mémoire fixe, 1/4 avec mémoire
+dynamique et 2/3 avec cette ressource extérieure. Les trois lois sont comparées
+sans présenter la troisième comme une compression physique à deux états.
+
+L'[audit](literature/round6.md) a trouvé une couverture explicite du calcul
+spectral par les pondérations alpha-normales de Lu–Man. La
+[réduction aux hypergraphes](proofs/partition_hypergraph_bridge.md) attribue
+cet outil, y compris sa version pondérée et son lien au coût diagonal ancien.
+Le minimum spectral du chemin est également classique. Ces applications ne
+sont pas annoncées comme des découvertes spectrales ; l'antériorité de la
+réduction opérationnelle et des optimisations entières reste à examiner.
+
+## Une préparation fixe à la fois : seuil pondéré du gain dynamique
 
 Une source tire X selon p_1>=...>=p_n>0, puis le répète pendant T tours.
 Le simulateur dispose de m états persistants, de l'heure externe et de noyaux
