@@ -770,3 +770,52 @@ ne tranche ni sa nouveauté ni son importance majeure. Aucune
 formalisation compilée n'est annoncée. Restent ouverts les valeurs
 entières exactes générales à q fini, leur classification interne et
 le calcul explicite de C_s pour les paramètres non commensurables généraux.
+
+
+## Dix-septième boucle : tous les coefficients binaires deviennent explicites
+
+Pour m=2,T=2k+1>=3 fixé,n=2q+1, BO calcule le minimum variationnel IG
+sur chaque classe q modulo T. Avec c=T/(T²−1), theta={k(q−k)/T},
+v=Ttheta(1−theta) et tau={ktheta}, sa valeur est
+
+    C=c²v/[2(T−4tau(1−tau)/v)] si theta>0 ; C=0 sinon.
+
+La classe exacte est q≡k modulo T, dès q>=k+1. La limite est prise
+sur toute la classe, pas sur une sous-suite supplémentaire. Les profils
+non minimaux ont norme au moins2 de plus dans les coordonnées hautes ;
+un minorant uniforme les exclut strictement. Les profils minimaux ont
+s=Ttheta degrés hauts arrondis au plafond et les autres au plancher.
+Ces arrondis s'imposent à tous les minimiseurs pour q assez grand.
+
+La construction répartit les k-sous-ensembles selon leur nombre J
+d'indices dans les s modes marqués. Le choix des deux entiers voisins
+de ktheta minimise Var(J), et la symétrie interne assure l'équation
+propre L_B delta=(T−4tau(1−tau)/v)delta. Une graine entière par classe,
+un incrément de période T et la régularisation d'IG donnent le limsup.
+Le liminf vaut sans hypothèse de symétrie ou de connexité des concurrents.
+
+La variance minimale n'est pas suffisante à elle seule : un échange
+T5 de quatre paires conserve les marges et la loi de J mais détruit
+l'équation propre. Son énergie exacte3844575/658224704 est strictement
+supérieure à25/4288. L'équation inverse est certifiée rationnellement.
+
+Avec CG, le coefficient est explicite à deux états pour chaque T fixé :
+C=0 si T≡2 modulo4, C=1/(8T²) si T≡0 modulo4, et la formule BO si T
+est impair. Pour n pair, GH est exactement atteint. Pour le succès
+optimisé, les coefficients de déficit relatif à l'échelle q⁴ et absolu
+à l'échelle q^(T+4) sont TC. Le contrat E,Q communs à toutes préparations
+et politiques adaptatives, action avant observation, deux états
+persistants, temps externe et absence de graine extérieure est inchangé.
+Ni l'optimum fini général ni une uniformité en horizon croissant ne suivent.
+
+Preuve : `proofs/binary_odd_gap.md`. Relecture par le même agent,
+`reports/round17_review.md`. L'audit `literature/round17.md` reconnaît
+les sous-problèmes continus et les lois minimales connus ; aucune
+priorité ou importance majeure n'est établie, aucune compilation formelle.
+Les 24 témoins de `experiments/round17/archive/certificate.json` et le
+contre-exemple `experiments/round17/archive/counterexample.json` ont un
+vérificateur distinct `certificates/binary_odd_gap.py`. Les 21 tests ciblés
+passent ; la reproduction `experiments/round17/reproduction.json` donne
+des octets identiques. La validation globale passe : 330 tests en51,752s,
+puis toutes les reproductions, total122,098s ; journal
+`reports/round17_validation.log`.

@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Quinzième jalon vérifié : coefficient asymptotique général et formule fermée commensurable, le 10 octobre 2026.**
+**Seizième jalon vérifié : coefficient explicite à deux états pour tout horizon fixé, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -22,8 +22,8 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round16_validation.log` : 309 tests passent en 49,493 secondes, puis
-tous les certificats sont reproduits ; durée totale 119,033 secondes.
+`reports/round17_validation.log` : 330 tests passent en 51,752 secondes, puis
+tous les certificats sont reproduits ; durée totale 122,098 secondes.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
@@ -58,6 +58,8 @@ La seizième ajoute **5 contrôles quadratiques**, une direction divergente,
 21 multisets exhaustifs et **20 constructions commensurables** couvrant
 les quatre branches de parité. Les 53 nouveaux tests contrôlent aussi
 le rejet de certificats altérés en conservant certaines marges.
+La dix-septième ajoute **24 constructions binaires**, un contre-exemple
+à la suffisance de la variance minimale et **21 tests** supplémentaires.
 
 Commandes individuelles :
 
@@ -66,6 +68,34 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 PYTHONPATH=src python3 -m experiments.run --output /tmp/finite-causal-results
 python3 certificates/verify.py /tmp/finite-causal-results/certificate.json
 ```
+
+## Deux états : coefficient explicite pour tous les horizons
+
+La [preuve BO](proofs/binary_odd_gap.md) calcule désormais le coefficient
+asymptotique pour tout horizon impair T=2k+1 fixé et n=2q+1. Poser
+
+    c=T/(T²−1), theta=partie_fractionnaire[k(q−k)/T],
+    v=T theta(1−theta), tau=partie_fractionnaire(k theta).
+
+Dans chaque classe modulo T, si theta>0,
+
+    q³(M_q−lambda_q) → c²v / [2(T−4tau(1−tau)/v)].
+
+Si theta=0, GH est atteint exactement dès le régime stabilisé. Pour
+T=5, les cinq constantes sont 25/5472, 25/4288, 0, 25/4288, 25/5472.
+Avec le résultat commensurable, cela couvre tous les horizons à deux
+états : aux horizons pairs, la constante vaut0 pour T≡2 modulo4 et
+1/(8T²) pour T≡0 modulo4. Les tailles n paires atteignent GH exactement.
+
+La preuve exclut les profils de degrés moins équilibrés, construit une
+direction propre optimale et réalise les graines dans chaque classe.
+Un contre-exemple montre que marges et variance minimales ne suffisent
+pas à assurer l'optimalité de l'énergie. Les 24 témoins exacts et ce
+contre-exemple sont [archivés](experiments/round17/RESULTS.md).
+Les valeurs exactes à q fini restent ouvertes au-delà des cas déjà résolus.
+Relecture par le même agent dans cette boucle ; aucune expertise externe
+ni formalisation compilée. L'[audit primaire](literature/round17.md)
+attribue les outils connus et ne démontre pas la nouveauté.
 
 ## Coefficient principal de l’écart entier, à toute mémoire et tout horizon fixés
 

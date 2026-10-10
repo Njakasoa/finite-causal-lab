@@ -2,6 +2,48 @@
 
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
 
+## Dix-septième boucle : coefficient binaire à tous horizons — vérifié
+
+Le tour précédent est un progrès vérifié : commit abbcf1b0abe03f6787d76fbc56492c4a35d561bb,
+309 tests, toutes reproductions en119,033s. Patch du quinzième jalon :
+499829octets,338fichiers reconstruits identiques, SHA256
+9399504a92f4da34c248b3a3e564d5d6e745c92e305ec1cdd408eb3efb09a794.
+État de départ propre, date et documents obligatoires relus.
+
+BO (`proofs/binary_odd_gap.md`) prouve pour m=2,T=2k+1 fixé,
+theta={k(q−k)/T}, v=Ttheta(1−theta), tau={ktheta}, c=T/(T²−1) :
+C=c²v/[2(T−4tau(1−tau)/v)] si theta>0, et0 sinon.
+La limite de q³(M_q−lambda_q) porte sur toute classe modulo T.
+Les profils minimaux sont nécessaires pour TOUS les optima éventuels ;
+les limites doivent concentrer chaque compte d'intersection sur deux
+entiers voisins. Cela ne suffit pas à classifier les calendriers finis.
+Avec CG, le coefficient binaire est explicite pour tous T fixés.
+
+Le passage rayon→énergie exacte exige une équation propre. Un échange
+T5 conserve marges et variance mais augmente l'énergie de25/4288 à
+3844575/658224704. Ce contre-exemple est conservé et vérifié par une
+équation inverse rationnelle indépendante du calculateur. La réalisation
+entière utilise une graine par classe et un incrément de période T,
+puis une régularisation dont epsilon est fixé avant q→infini.
+
+24 témoins T3/5/7/9,2560 cellules dominantes,328 cellules de graines ;
+21 tests ciblés PASS0,495s. Reproduction propre round17 PASS0,342s,
+octets identiques, 7 sources et4 archives protégées par SHA256.
+Un premier test du nouveau contre-exemple avait échoué : le checker
+attendait20 cellules au lieu des18 effectives. Attente corrigée, archive
+inchangée, défaut et régression conservés dans reports/round17_review.md.
+Relecture mathématique par le même agent ; aucune expertise indépendante.
+
+Audit : Sagnol couvre l'énergie inverse contrainte ; Fontana–Semeraro
+couvrent la loi entière minimale ; Mutti–Semeraro replacent les deux
+couches et les compléments dans une classe connue. Aucun passage lu ne
+calcule BO.1 ; cette observation n'établit ni priorité ni percée majeure.
+Aucune formalisation compilée. Objectif majeur toujours actif.
+Validation globale PASS : 330 tests en 51,752 s, puis toutes les
+reproductions exactes ; total 122,098 s. Journal :
+reports/round17_validation.log. Registre FCL-001 à FCL-084.
+Aucun calcul de recherche laissé en arrière-plan.
+
 ## Seizième boucle : limite générale et formule commensurable — vérifiées
 
 Le tour précédent est un progrès vérifié : commit 317b5de, 256 tests,
@@ -637,23 +679,21 @@ Les 34 cas,4 régimes,10 histogrammes,256 paires et tout round5 passent encore.
 Audits antérieurs conservés : rang1 Kubjas–Rosen connu ; reset Yang2023 sous
 KL, TV locale Wu–Noé2010 ; sMPS/NTT positives et compatibilité des coupures.
 OpenAI catalogue au commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb, audit
-initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-080.
+initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-084.
 
 ## Prochaine action précise
 
-1. Ne pas refaire m2,T3, m2,T4, GH, ES, IG ni CG : résultats acquis
-   dans leurs quantificateurs propres. Préserver preuves et archives gelées.
-2. Résoudre explicitement la constante non commensurable, en commençant
-   par m=2, r=1, T=5 puis T=7. IG donne son existence par classe ; CG ne
-   couvre pas les horizons impairs binaires. Exploiter les profils finis,
-   l’action des permutations de tours et les graines arithmétiques réelles.
-3. Comparer la borne universelle de Laplacien à l’énergie minimale exacte.
-   Conserver les éventuels écarts et contre-exemples ; ne pas confondre
-   profil entier formel, profil réalisable et calendrier asymptotiquement
-   optimal lorsque le support limite est déconnecté.
-4. Auditer les textes primaires proches de cet énoncé précis et de la
-   formule CG. Distinguer priorité candidate, importance, preuve analytique,
-   certificats finis et formalisation compilée absente.
+1. Préserver les preuves et archives gelées ; ne pas refaire GH, ES, IG,
+   CG ni BO. Les coefficients binaires à tout horizon fixé sont résolus.
+2. Traiter le premier cas non commensurable à trois états : m=3,T=4,r=1,
+   puis T=5. Partir des profils de chaque couche, déterminer ceux qui
+   peuvent être exclus par leur norme, et résoudre l'énergie restante.
+3. Tester les réductions par symétrie sans supposer que la seule variance
+   minimale suffit : BO fournit un contre-exemple explicite. Contrôler
+   l'équation propre ou l'équation inverse complète et les graines entières.
+4. Approfondir l'audit des textes primaires sur les lois de Bernoulli et
+   la c-optimalité ; 2504.17679 reste une piste à lire. Ne pas confondre
+   résultat local, originalité candidate et importance scientifique majeure.
 
 ## Dépôt
 
@@ -669,5 +709,6 @@ reports/twelfth-milestone.patch, basé sur 1c3a625. Le treizième utilise
 reports/thirteenth-milestone.patch, basé sur 0c8f22c. Le quatorzième utilise
 reports/fourteenth-milestone.patch, basé sur 41816fc. Le quinzième utilise
 reports/fifteenth-milestone.patch, basé sur 317b5de ; dernier commit via git log -1.
+Le seizième utilise reports/sixteenth-milestone.patch, basé sur abbcf1b.
 Aucun push, publication, contact, paiement, licence,
 installation globale, tâche planifiée ou calcul laissé en arrière-plan.

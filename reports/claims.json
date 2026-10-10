@@ -1168,6 +1168,42 @@
       "status": ["archive exacte de 20 cas", "générateur et vérificateur séparés", "vérification indépendante validée", "28 tests ciblés validés", "reproduction aux octets identiques", "309 tests globaux et toutes les reproductions validés", "aucune formalisation compilée"],
       "evidence": ["experiments/round16_commensurate/build.py", "experiments/round16_commensurate/archive/certificate.json", "experiments/round16_commensurate/archive/manifest.json", "experiments/round16_commensurate/archive/failures.json", "experiments/round16_commensurate/RESULTS.md", "certificates/commensurate_gap.py", "tests/test_commensurate_gap.py", "experiments/round16/RESULTS.md", "experiments/round16/reproduction.json", "reports/round16_review.md", "reports/round16_validation.log", "proofs/commensurate_integer_gap.md", "proofs/commensurate_integer_gap_review.md"],
       "novelty": "Certificats exacts de constructions finies, distincts de la preuve analytique universelle CG. Les tests et reproductions réussis ne constituent ni une formalisation compilée ni une preuve de priorité scientifique."
+    },
+    {
+      "id": "FCL-081",
+      "statement": "Pour m=2,T=2k+1>=3 fixé,n=2q+1, poser c=T/(T²−1), theta={k(q−k)/T}, v=Ttheta(1−theta), tau={ktheta}. Dans chaque classe modulo T avec theta>0, q³(M_q−lambda_q) converge vers C=c²v/[2(T−4tau(1−tau)/v)]. Si theta=0, GH est atteint exactement pour q>=k+1, soit q≡k modulo T. Avec CG, le coefficient binaire est explicite pour tous T fixés : 0 aux horizons T≡2 modulo4, 1/(8T²) si T≡0 modulo4. Les déficits relatif et absolu de succès aux échelles q⁴ et q^(T+4) ont coefficient TC.",
+      "hypotheses": "Horizon fixé avant q ; norme multilinéaire lT sur tenseurs entiers binaires non négatifs. UN encodeur et UN transducteur pour TOUTES les préparations et politiques adaptatives, action avant observation, deux états persistants, horloge externe, aucune graine persistante extérieure. Les probabilités sont optimisées ; pas de valeur exacte générale à q fini ni uniformité en T croissant.",
+      "dependencies": ["FCL-072", "FCL-073", "FCL-075", "FCL-079", "Variance minimale entière et minorant sur un rayon", "Direction propre par symétries de groupes", "Graines entières, incrément de période T et régularisation connexe"],
+      "status": ["démontré analytiquement", "relecture par le même agent", "aucune formalisation compilée"],
+      "evidence": ["proofs/binary_odd_gap.md", "proofs/integer_gap_limit.md", "proofs/commensurate_integer_gap.md", "reports/round17_review.md", "literature/round17.md"],
+      "novelty": "Sous-problème de variance couvert par Fontana–Semeraro et énergie inverse par Sagnol. La formule explicite tensorielle et sa récupération ne sont pas identifiées dans les passages audités ; priorité et importance majeure restent non établies."
+    },
+    {
+      "id": "FCL-082",
+      "statement": "À m=2,T=2k+1 fixé, tous les minimiseurs entiers ont éventuellement leurs degrés hauts de couche k au plancher ou plafond de k(q−k)/T. Dans une classe obstructive, exactement s=Ttheta modes prennent le plafond. Toute limite normalisée de tels optima concentre, dans chaque couche après complément de la couche supérieure, le nombre de modes marqués sur les deux entiers voisins de ktheta.",
+      "hypotheses": "Résultat éventuel, seuil dépendant de T et de la classe ; theta={k(q−k)/T}. Les conditions nécessaires de support limite ne sont pas affirmées suffisantes. Aucun dénombrement des calendriers ni classification à tout q.",
+      "dependencies": ["FCL-081", "FCL-073", "Écart strict entre les énergies des profils minimaux et non minimaux", "Cas d’égalité de la variance entière"],
+      "status": ["corollaire analytique", "relecture par le même agent", "aucune formalisation compilée"],
+      "evidence": ["proofs/binary_odd_gap.md", "reports/round17_review.md"],
+      "novelty": "Conséquence de BO et de la finitude des profils ; aucun statut de priorité revendiqué."
+    },
+    {
+      "id": "FCL-083",
+      "statement": "À T5 et theta3/5, un échange de quatre paires de poids1/30 et de leurs compléments conserve les degrés de chaque couche et la loi du compte marqué J, avec variance4/25. Il conserve le quotient de Rayleigh67/15 mais détruit l’équation propre. L’énergie inverse exacte devient3844575/658224704, strictement supérieure à25/4288. Les marges et la variance minimale ne suffisent donc pas à l’optimalité quadratique.",
+      "hypotheses": "Tenseur rationnel limite de18 cellules, profil haut (2/5,2/5,2/5,−3/5,−3/5). L’équation inverse est vérifiée exactement. Le résultat porte sur Phi et ne prétend pas classifier un optimum spectral à q fini.",
+      "dependencies": ["FCL-075", "FCL-081", "Équation rationnelle L_B h=delta", "Calcul direct des incidences de paires"],
+      "status": ["contre-exemple analytique", "certifié rationnellement par programme séparé", "aucune formalisation compilée"],
+      "evidence": ["proofs/binary_odd_gap.md", "experiments/round17/counterexample.py", "experiments/round17/archive/counterexample.json", "certificates/binary_odd_gap.py", "tests/test_binary_odd_gap.py", "reports/round17_review.md"],
+      "novelty": "Contre-exemple à un raccourci de preuve ; aucun théorème général nouveau de variance ni priorité scientifique annoncé."
+    },
+    {
+      "id": "FCL-084",
+      "statement": "Vingt-quatre témoins exacts couvrent toutes les classes q modulo T pour T=3,5,7,9, avec2560 cellules dominantes et328 cellules de graines. Un vérificateur distinct contrôle les degrés par couche, profils, directions propres, constantes et incréments entiers. Le contre-exemple FCL-083 est également vérifié. Les21 tests ciblés passent ; la reproduction régénère les certificats aux octets identiques. La validation globale passe avec330 tests en51,752s et toutes les reproductions, total122,098s.",
+      "hypotheses": "Instances finies, bibliothèque standard Python, fractions exactes. La preuve universelle BO ne dépend pas de ces instances. Les certificats combinatoires ne contiennent pas des noyaux optimisés et ne certifient pas seuls une limite asymptotique.",
+      "dependencies": ["FCL-081", "FCL-083", "Arithmétique rationnelle Fraction", "Générateur et vérificateur séparés"],
+      "status": ["certifié exactement", "21 tests ciblés validés", "reproduction aux octets identiques", "330 tests globaux et toutes les reproductions validés", "aucune formalisation compilée"],
+      "evidence": ["experiments/round17/build.py", "experiments/round17/archive/certificate.json", "experiments/round17/archive/manifest.json", "experiments/round17/archive/failures.json", "experiments/round17/archive/counterexample.json", "certificates/binary_odd_gap.py", "tests/test_binary_odd_gap.py", "experiments/round17/reproduce.py", "experiments/round17/reproduction.json", "experiments/round17/RESULTS.md", "reports/round17_review.md", "reports/round17_targeted_tests.log", "reports/round17_validation.log"],
+      "novelty": "Vérification indépendante au niveau des programmes, rédigés par le même agent ; aucune expertise externe, formalisation compilée ou priorité déduite."
     }
   ]
 }
