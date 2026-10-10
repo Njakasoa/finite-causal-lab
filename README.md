@@ -3,18 +3,24 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Rationalité des profils échangeables à tout horizon, le 10 octobre 2026.**
-Preuves analytiques relues dans cette session, expériences rationnelles et
-vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
-L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
-pas certifiées par une recherche bibliographique sans résultat.
+**Un profil canonique atteint toujours l’optimum global — 10 octobre 2026.**
+La [preuve PB](proofs/population_balancing_global.md) résout la suffisance
+universelle de la norme minimale : les nombres de sommets hauts marqués peuvent
+être choisis aussi équilibrés que possible entre les tours. Elle élimine la
+recherche discrète de profils dans le problème asymptotique IG.
 
-La boucle27 démontre la rationalité de l’énergie optimale pour les profils
-identiques à chaque tour, à deux charges par type de moyenne nulle. Elle
-résout aussi les couches extrêmes du problème global. Les profils asymétriques
-et la suffisance générale de la norme minimale restent ouverts. Voir
-[la preuve EP](proofs/exchangeable_profile_rationality.md) et
-[la revue et ses limites](reports/round27_review.md).
+La [réduction UD](proofs/uniform_dimension_global_algorithm.md) donne alors
+un programme exact à **au plus24variables réelles**, indépendamment de la mémoire
+et de l’horizon, avec O(T^5)contraintes quadratiques. L’élimination réelle
+classique implique un degré algébrique uniformément borné et un algorithme
+exact théorique polynomial en T numérique et la taille binaire des autres
+paramètres. Aucun moteur d’élimination n’a été exécuté.
+
+Percée structurelle interne, fondée sur des preuves analytiques relues et des
+contrôles rationnels séparés. La nouveauté historique, la portée majeure externe
+et la formalisation compilée restent non établies ; voir [l’audit primaire](literature/round28.md)
+et [la revue](reports/round28_review.md). La rationalité globale générale et
+les optima à q fini restent ouverts. L’objectif de recherche demeure actif.
 
 ## Reproduire
 
@@ -29,8 +35,9 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round27_validation.log` : 415 tests passent en 53.538 secondes, puis
-tous les certificats sont reproduits ; durée totale 196.072 secondes.
+`reports/round28_validation.log` :415tests passent en53,241secondes, puis
+toutes les reproductions exactes ; durée totale193,587secondes. Le nouveau
+lot contrôle50empreintes et rejette26certificats volontairement altérés.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
@@ -105,6 +112,19 @@ les profils minimaux ; vingt altérations sont rejetées. La preuve universelle
 ne dépend pas des scans finis. La rationalité des classes strictes reste
 ouverte ; [audit primaire](literature/round26.md), nouveauté et portée majeure
 non établies, aucune formalisation compilée.
+
+## Réplication, rationalité et séparation des profils
+
+[RP](proofs/replication_global_rationality.md) et EP garantissent la rationalité
+globale lorsque rfH est entier, à tout horizon. Trois témoins supplémentaires
+aux horizons4,5,6 sont certifiés. La [borne AM](proofs/asymmetric_minimal_profiles.md)
+mesure le coût du déséquilibre modal sur la grille minimale et clôt deux
+classes antérieures : énergies288/107 et1567500/247501, avec une unique orbite
+de profil optimal dans chaque classe. Cela n’implique pas l’unicité du couplage.
+
+Les sections suivantes retracent les jalons antérieurs ; leurs questions
+ouvertes sont à lire à la date de chaque jalon. PB/UD remplacent désormais
+la liste discrète résiduelle UR/BR et sa dimension dépendant de T.
 
 ## Un domaine global de recherche beaucoup plus petit
 

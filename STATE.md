@@ -3,6 +3,38 @@
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
 
 
+## Vingt-huitième boucle — profil canonique global et dimension uniforme
+
+Base19f1ee0. PB prouve que le profil minimal N0 avec comptes hauts aussi
+équilibrés que possible atteint toujours l'optimum global, même sans rfH entier.
+MB (Claude) donne la convexité en populations ; root combine mélange rationnel,
+dilation, BR et quotient entier, relus par Sol. RP donne indépendamment la
+rationalité globale si rfH entier et une borne rationnelle de relaxation sinon.
+UD réduit le problème global à24variables réelles maximum et O(T^5)contraintes
+quadratiques. BPR implique degré algébrique uniformément borné et coût exact
+théorique polynomial en T numérique et les bits des autres paramètres.
+Aucun moteur QE exécuté ; aucune formalisation compilée.
+
+AM (Sol) pénalise les comptes asymétriques sur la grille minimale. Avec GN,
+les classes m15T3r6q4mod9 et m33T3r12q29mod42 ont une unique orbite de profil
+optimal, E288/107 et1567500/247501 ; C3888/334375 et41895000/3623662141.
+Trois témoins globaux supplémentaires T4/5/6, réplication cyclique, retour
+noncommensurable rfH2/3 et94orbites vérifiés rationnellement. Sol :10profils,
+383inégalités duales,96cellules primales.26mutations rejetées (16root+10Sol).
+
+Un lot Sol6.1Max et une revue ClaudeOpus5.5High ; Claude terminé470,236s,
+plafond1800s, modèle servi confirmé et seulement deux documents autorisés.
+Registre FCL138–145, littérature et revue28, sources et échecs archivés.
+Percée structurelle interne ; priorité historique et importance majeure
+externe non établies. Les passages des boucles antérieures sont historiques :
+la suffisance globale de N0 et l'existence d'un profil modal équilibré sont
+maintenant résolues. Restent rationalité globale noncommensurable, structure
+des couplages optimaux, optima à q fini et audit des travaux sur plans exacts.
+Validation complète PASS :415tests en53,241s, toutes les reproductions
+exactes passent, total193,587s. Nouveau lot1.862s,
+50empreintes et26mutations rejetées ; journaux reports/round28_validation.log
+et round28_reproduction.log. Objectif actif.
+
 ## Vingt-septième boucle — rationalité des profils échangeables
 
 Base dd23b6b. AF simplifie le critère global : C_s=Lambda iff fL=fH,

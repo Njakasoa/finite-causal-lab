@@ -1,0 +1,273 @@
+{
+  "certificate_bytes_identical": true,
+  "checks": {
+    "global": {
+      "ep": {
+        "cases": [
+          {
+            "cp_fraction_checked": true,
+            "energy": "8/3",
+            "moment_vertices": 28,
+            "parameters": [
+              12,
+              4,
+              4
+            ],
+            "positive_counts": [
+              4,
+              4
+            ]
+          },
+          {
+            "cp_fraction_checked": true,
+            "energy": "275/184",
+            "moment_vertices": 56,
+            "parameters": [
+              8,
+              5,
+              3
+            ],
+            "positive_counts": [
+              4,
+              4
+            ]
+          },
+          {
+            "cp_fraction_checked": true,
+            "energy": "21/11",
+            "moment_vertices": 238,
+            "parameters": [
+              8,
+              6,
+              3
+            ],
+            "positive_counts": [
+              4,
+              5
+            ]
+          }
+        ],
+        "status": "PASS"
+      },
+      "global_values_conditional_on_RP_proof": [
+        {
+          "coefficient": "16/2025",
+          "energy": "8/3",
+          "parameters": [
+            12,
+            4,
+            4,
+            0
+          ],
+          "seed_q": 96,
+          "strictly_above_AC": false
+        },
+        {
+          "coefficient": "1546875/398688256",
+          "energy": "275/184",
+          "parameters": [
+            8,
+            5,
+            3,
+            4
+          ],
+          "seed_q": 154,
+          "strictly_above_AC": false
+        },
+        {
+          "coefficient": "4725/1362944",
+          "energy": "21/11",
+          "parameters": [
+            8,
+            6,
+            3,
+            1
+          ],
+          "seed_q": 106,
+          "strictly_above_AC": false
+        }
+      ],
+      "status": "PASS"
+    },
+    "orbit": {
+      "cases": [
+        {
+          "canonical_norm": "20/9",
+          "orbits": 13,
+          "parameters": [
+            5,
+            3,
+            2,
+            4
+          ],
+          "quadratic_forms": [
+            "11384/225",
+            "3149/150"
+          ],
+          "total_variables": 24
+        },
+        {
+          "canonical_norm": "115/21",
+          "orbits": 21,
+          "parameters": [
+            11,
+            3,
+            4,
+            29
+          ],
+          "quadratic_forms": [
+            "12505/147",
+            "3103/168"
+          ],
+          "total_variables": 24
+        },
+        {
+          "canonical_norm": "394/25",
+          "orbits": 60,
+          "parameters": [
+            13,
+            5,
+            5,
+            1
+          ],
+          "quadratic_forms": [
+            "288389/16900",
+            "13704627/42250"
+          ],
+          "total_variables": 24
+        }
+      ],
+      "scope": "orbit and quadratic-form identities only; no quantifier elimination executed",
+      "status": "PASS"
+    },
+    "population": {
+      "canonical_high_counts": [
+        1,
+        1,
+        0
+      ],
+      "energies_after_BR": [
+        "387826/107619",
+        "2578/1131"
+      ],
+      "final_norm_excess": "0",
+      "mixed_cells": 672,
+      "nonintegral_high_marked": "2/3",
+      "population_mixture_energy": "33338/7047",
+      "quotient_cells": 84,
+      "quotient_energy": "1289/1131",
+      "source_energy": "69/29",
+      "source_norm_excess": "2",
+      "status": "PASS",
+      "transfers": 2
+    },
+    "replication": {
+      "direct_sum_energy": "207/29",
+      "direct_sum_rank": 42,
+      "energies_after_transfers": [
+        "207/29",
+        "207/29",
+        "8623/1827"
+      ],
+      "final_coupling_cells": 374,
+      "final_norm_excess": "0",
+      "final_profile_optimal_energy": "288/107",
+      "original_rank": 14,
+      "source_energy": "69/29",
+      "source_norm_excess": "2",
+      "status": "PASS",
+      "transfers": 3
+    }
+  },
+  "claude_status": "success",
+  "corruptions": {
+    "mutations": [
+      "wrong_global_coefficient",
+      "wrong_global_potential",
+      "wrong_CP_class",
+      "bad_integer_seed",
+      "missing_source_cell",
+      "wrong_transfer_parameter",
+      "wrong_replication_charge",
+      "wrong_final_integer",
+      "nonstochastic_population_mix",
+      "invalid_mode_permutation",
+      "fractional_population_not_cleared",
+      "wrong_population_return_counts",
+      "missing_orbit",
+      "duplicate_orbit",
+      "wrong_orbit_margin",
+      "wrong_dimension_count"
+    ],
+    "rejected": 16,
+    "status": "PASS"
+  },
+  "elapsed_seconds": 1.8618315549974795,
+  "local_process_limit_seconds": 590,
+  "max_simultaneous_local_computations": 1,
+  "sha256": {
+    "experiments/round19/analyze_obstruction.py": "3b1e111e53bc43b7c7edd750fa81315b660c2e5ef5fed844b03415b1e1eb073e",
+    "experiments/round25/build_controls.py": "e9ab084d6dae9604cbe9e72dd4d28c81605e467acbcef94de6c2ea338c3b2e61",
+    "experiments/round27/build_exchangeable.py": "2b84620dec5128cc3589da66bb210e53089e5555fbb8a4b320036912fa73c7eb",
+    "experiments/round27/exchangeable_certificate.json": "e40a036f76c042f4709eb3e8abd96d8bbd3247a8d36a854c727805f87027e841",
+    "experiments/round27/verify_exchangeable.py": "ec969abc3ae1cba23b5bf77b58fcb977ad30d7f6d07a7510185061e9277e461b",
+    "experiments/round28/audit_corruptions.py": "cae6e056bd51005feb2e4ccac73c2df7512b7668c64f29855181aeace8432afa",
+    "experiments/round28/build_global.py": "b8b074d89e960d966dff8541c05dd67a45842b1b5cee4d87bf319aca3fcdf947",
+    "experiments/round28/build_orbits.py": "7395b6b9757e885d6b06f6910443584bc0354e46042d3433a4186b1f455b6045",
+    "experiments/round28/build_population.py": "5f26e9badf219bb26bac41741eb73bebc329b25a0d2db692a88241363932920c",
+    "experiments/round28/build_replication.py": "d4babfd05c09c603f936cbcad75850541310268b3f781db330cdec7fdfb5b850",
+    "experiments/round28/corruptions.json": "62763256474a972e2c2d8f5aa81f757ea3d673573a54863175e735793069e4ab",
+    "experiments/round28/global_certificate.json": "fa7e33612c6f7a316dbaa2385b5b346b73742ab7dfff676c99eb4e2b1d595460",
+    "experiments/round28/global_verification.json": "16ebd055b54e0c8b0c29f659f36fd23269f60ae1da9bb7829fc4f9407d03d4ac",
+    "experiments/round28/notes.md": "7c2112ed8ed29ddd44778f985a0f70aca976bb58ccabdfaa0da9f49491e9870d",
+    "experiments/round28/orbit_certificate.json": "f27278a2dc1af57bae8a5d864c028ff80eff3d47a594407f10b26b8df45935f8",
+    "experiments/round28/orbit_verification.json": "06c7a2cd73d9ba715ef65e159f4a2922c684e5d24ba5c4dc18385ebb43e6485c",
+    "experiments/round28/population_certificate.json": "85570ce00c65d364bff5eef968f48f631922b895679d3f3b236f6b835c049ec6",
+    "experiments/round28/population_verification.json": "bbb8fe6f98d19d9925ec5385058365e04a0f504552f7e8abc3aa7e4922fb7698",
+    "experiments/round28/replication_certificate.json": "d22825fee7240ba5e2c94d4b833e2cbca0ee20f0103df722fe2c27c37e5f6463",
+    "experiments/round28/replication_verification.json": "6fc88a500bdf1f77393020c828b25af3a687e19f69f0ead29f7cbceff49c7ce5",
+    "experiments/round28/reproduce.py": "7e833ae65a04584a399bb809f79e61a86cb7366b4703b8e7b50358ae0640f085",
+    "experiments/round28/verify_global.py": "3e50b0ce923c82021ead3fdcc00626537a4e1ac56b78e61fb44f7c0befa21c5a",
+    "experiments/round28/verify_orbits.py": "076bf64de7ebedb2f35c739966cbad1b0a6f259995cbc1e6fb925c2300a2c7e6",
+    "experiments/round28/verify_population.py": "0569cf8a5aa3848d40eb2d7f130202f5dd6e62429812d5bc596316a0c733a8b9",
+    "experiments/round28/verify_replication.py": "84fa3e85c65fc802045bcbc039e2b4e5140ca1d8b151ccf9d8e344cabf6e5b42",
+    "experiments/round28_claude/approval_scope.md": "32bd24b800245cf299257b8707ce20ee2f2c5a16c7f000994dcb37137c58c5b4",
+    "experiments/round28_claude/assessment.md": "700abac31016ec22e4e78cbe89a968e37a40b506450c7c98a7f69882fd454c49",
+    "experiments/round28_claude/command.json": "4561929f1cb17dded9d3414607f10b7cf22fe48a8b4e9a474f180b7924f96a85",
+    "experiments/round28_claude/input_snapshot.json": "79d6fea7865864493c8198d83184cbe56c51c2db8a2b78256eb114956fa5ad9a",
+    "experiments/round28_claude/invocation.py": "03f4ed19a725748f8b2cd43ff20600075b5dbec919ebfaefff9fb07c1aea8776",
+    "experiments/round28_claude/metadata.json": "83dad51e0a913a7f5e78743991af034db0fce77268ea2fa89ed02fb8974f6e03",
+    "experiments/round28_claude/prompt.txt": "a45c1ec94fcb35f4f07af80d4e55ad210b9e5bde16ff57849df9da997e359bfb",
+    "experiments/round28_claude/result.json": "34359146011bcfeafbbc80583a88975ad06e7e477a3d8b1a518c1e7b6702be8c",
+    "experiments/round28_claude/review.md": "0d3841a8da6f394d0c66af24de1c2aba123137e2cbcfb37364d7c4761192446b",
+    "experiments/round28_claude/run.json": "92cf7630c3c212fa8ab86370dd62beed62210d03582fc24a137b8c9568e3a0b7",
+    "experiments/round28_claude/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round28_profiles/README.md": "ccd7cbc27a1cc92d3c23e2b8f091763a99eff5de9cb4f38d5c41c2579f81348b",
+    "experiments/round28_profiles/build.py": "97515188e47a23e539bc7b3ff231c24f63aaf045895b5e594fd54c47eabaf889",
+    "experiments/round28_profiles/certificate.json": "01bd0152622c738dce17a0c9962fcf5be395531104906b4894770ca98a21573d",
+    "experiments/round28_profiles/check.py": "fc5a5e6ed82b1c322236029c161cf865ac0ff85f670aa765004239d413b5ea3f",
+    "experiments/round28_profiles/manifest.json": "e47d43662945b608f2d06952dd745fbc9b0b3eb3481200591a3ba1afe6f40ab1",
+    "experiments/round28_profiles/reproduce.py": "360be61f2827db8e75cdec03cf578e051843d89a6f610ee8417d712f6b6799c2",
+    "experiments/round28_profiles/runs.md": "4d1ae9284b5b02a1b92ed170401977e05b855c5d7316121217be4ca79db5c914",
+    "experiments/round28_profiles/verification.json": "c47d132a4214857966da018717528ff8bc040fcfadf46ebac662069dd3bebfd7",
+    "literature/round28.md": "55752e6a8f924932e834be4585f03ef064c14f65cf58ce2ffb80dd4cb7f73fa9",
+    "proofs/asymmetric_minimal_profiles.md": "19c1bef07eb590b88751f62b2f8d4baa3e22090600c34afc5ec93865e29fe1e2",
+    "proofs/population_balancing_global.md": "33057b5796015258636d1882e8167366912bdb8a43571cc7c5f9d04cb284437a",
+    "proofs/replication_global_rationality.md": "a2921e258cfc6c951afee9edcf4d6d6be4848e1083dfea7011194f8821f79f34",
+    "proofs/uniform_dimension_global_algorithm.md": "ad4f13dceef16fae11b2a0eaaad3f586a9fddde406400348a69e1067a83ad390",
+    "reports/round28_review.md": "c9a0f10687f350fec3448a49cf9af5efbe006bd57c0a44dbcc7e20150059dca0"
+  },
+  "sol": {
+    "asymmetric_profiles": 8,
+    "checked_hashes": 15,
+    "deterministic_certificate": true,
+    "dual_cells": 383,
+    "invalid_mutations": 10,
+    "profiles": 10,
+    "reference_primal_cells": 96,
+    "rejected_unbounded_extension": 1,
+    "seconds": 0.16190114300115965,
+    "status": "PASS"
+  },
+  "status": "PASS"
+}

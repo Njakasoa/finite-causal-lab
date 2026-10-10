@@ -1,0 +1,42 @@
+{
+  "asymmetric_profiles": 8,
+  "base": "19f1ee0",
+  "commands": [
+    "python3 experiments/round28_profiles/build.py /tmp/round28_profiles.json",
+    "python3 experiments/round28_profiles/check.py /tmp/round28_profiles.json",
+    "python3 experiments/round28_profiles/reproduce.py"
+  ],
+  "global_class_closures": 2,
+  "independent_checker": true,
+  "kind": "round28_profiles_manifest_v1",
+  "max_compute_processes": 1,
+  "minimal_profiles": 10,
+  "new_classes": 0,
+  "per_experiment_seconds": 470,
+  "scope": [
+    "experiments/round28_profiles/",
+    "proofs/asymmetric_minimal_profiles.md"
+  ],
+  "selected_existing_classes": 2,
+  "sha256": {
+    "experiments/round27/exchangeable_certificate.json": "e40a036f76c042f4709eb3e8abd96d8bbd3247a8d36a854c727805f87027e841",
+    "experiments/round27/verify_exchangeable.py": "ec969abc3ae1cba23b5bf77b58fcb977ad30d7f6d07a7510185061e9277e461b",
+    "experiments/round28_profiles/README.md": "ccd7cbc27a1cc92d3c23e2b8f091763a99eff5de9cb4f38d5c41c2579f81348b",
+    "experiments/round28_profiles/build.py": "97515188e47a23e539bc7b3ff231c24f63aaf045895b5e594fd54c47eabaf889",
+    "experiments/round28_profiles/certificate.json": "01bd0152622c738dce17a0c9962fcf5be395531104906b4894770ca98a21573d",
+    "experiments/round28_profiles/check.py": "fc5a5e6ed82b1c322236029c161cf865ac0ff85f670aa765004239d413b5ea3f",
+    "experiments/round28_profiles/reproduce.py": "360be61f2827db8e75cdec03cf578e051843d89a6f610ee8417d712f6b6799c2",
+    "experiments/round28_profiles/runs.md": "4d1ae9284b5b02a1b92ed170401977e05b855c5d7316121217be4ca79db5c914",
+    "experiments/round28_profiles/verification.json": "c47d132a4214857966da018717528ff8bc040fcfadf46ebac662069dd3bebfd7",
+    "proofs/asymmetric_minimal_profiles.md": "19c1bef07eb590b88751f62b2f8d4baa3e22090600c34afc5ec93865e29fe1e2",
+    "proofs/block_profile_reduction.md": "038d3b6b97bba8a456f5a36e10feaa359825de578083949a63fd661ca25a2279",
+    "proofs/exchangeable_profile_rationality.md": "c9f71424f78a423d015c8fc7d8960280268b28602adb1989aa120b129688288f",
+    "proofs/global_minimal_profile_question.md": "5100465950a758ec8e99627d27df528223d02539872062f38de65e89127f794b",
+    "proofs/uniform_profile_radius.md": "5bb0136a42e9f78bf145aa53704f1ee9147477b60bac53eae6af4b7baabc7d28",
+    "proofs/variance_escape.md": "91a9ca9072f1bcecafdec75a0c1ae18e4a6a606d23d8ccb9d184be54bbae2705"
+  },
+  "shared_proofs_not_frozen": [
+    "proofs/replication_global_rationality.md",
+    "proofs/population_balancing_global.md"
+  ]
+}

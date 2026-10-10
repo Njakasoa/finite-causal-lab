@@ -987,3 +987,29 @@ les profils constants par bloc de norme>N0. Un contre-exemple orbitope
 réfute une réduction par seules permutations et convexité. Suffisance globale
 N0, profils asymétriques et rationalité globale restent ouverts. Pas de
 formalisation compilée ni de nouveauté établie ; registre FCL131–137.
+
+
+## Boucle28 — un seul profil global, dimension uniforme
+
+PB établit pour tous les paramètres IG qu'un profil optimal peut être choisi
+à normeN0, avec j_t dans {floor(rfH),ceil(rfH)} et somme TrfH ; les comptes bas
+sont K−j_t, K=lfL+rfH. L'optimalité vaut contre TOUS les profils CP, sans
+hypothèse rfH entier. MB étend l'énergie aux populations rationnelles et donne
+la convexité ; équilibrage modal, dilation, BR puis quotient entier réalisent
+la comparaison. Ce n'est pas un mélange direct de vecteurs binaires.
+
+RP donne la rationalité globale dès rfH entier grâce à EP. UD comprime PB
+en deux groupes de modes et quatre catégories : au plus24variables réelles,
+O(T^5)contraintes quadratiques. BPR14.16 donne un degré algébrique borné par
+une constante absolue et un algorithme exact théorique polynomial en T numérique
+et les bits des autres paramètres. Aucun moteur QE exécuté. AM donne une
+pénalité de déséquilibre sur les seuls profils minimaux ; deux classes m15/m33
+ont une unique orbite de profil global optimal. Couplages non classifiés.
+
+La suffisance de N0, auparavant ouverte, est ainsi résolue analytiquement.
+La cible est désormais la rationalité du profil canonique quand rfH n'est
+pas entier, ses faces optimales, l'exploitation effective de UD et la priorité
+historique de PB. Les textes proches sur symétrie et optimalité des plans
+exacts restent à auditer intégralement. Preuves relues et certificats exacts
+ne constituent pas une formalisation compilée. Nouveauté et portée majeure
+externes restent non établies ; contrat causal et mémoires inchangés.

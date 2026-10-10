@@ -2260,6 +2260,161 @@
         "experiments/round27_claude/assessment.md"
       ],
       "novelty": "Nouveauté et importance majeure non établies ; audit literature/round27.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-138",
+      "statement": "MB : l’énergie minimale étendue aux populations rationnelles de charges est convexe, homogène et invariante par permutations des modes.",
+      "hypotheses": "Marges IG séparées ; catégories finies fixées ; équivalence exacte au problème original pour populations entières.",
+      "dependencies": [
+        "MB",
+        "BR"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels finis séparés"
+      ],
+      "evidence": [
+        "proofs/population_balancing_global.md",
+        "experiments/round28_claude/assessment.md"
+      ],
+      "novelty": "Nouveauté et importance majeure externes non établies ; audit literature/round28.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-139",
+      "statement": "RP : si rfH est entier, le profil identique minimal est globalement optimal et admet énergie et témoins rationnels, à tout horizon.",
+      "hypotheses": "CP/IG ; exception B0 déjà nulle ; sans divisibilité, borne rationnelle de relaxation et valeurs des dilations multiples de den(rfH).",
+      "dependencies": [
+        "RP",
+        "BR",
+        "EP"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels finis séparés"
+      ],
+      "evidence": [
+        "proofs/replication_global_rationality.md",
+        "experiments/round28/global_certificate.json"
+      ],
+      "novelty": "Nouveauté et importance majeure externes non établies ; audit literature/round28.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-140",
+      "statement": "PB : le profil canonique de norme N0 avec comptes hauts floor(rfH)/ceil(rfH) atteint toujours le minimum global sur tous les profils CP.",
+      "hypotheses": "Tous paramètres IG ; existence, sans unicité générale ; ne prétend ni rationalité globale ni face AC optimale.",
+      "dependencies": [
+        "PB",
+        "MB",
+        "BR",
+        "CP"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels finis séparés"
+      ],
+      "evidence": [
+        "proofs/population_balancing_global.md",
+        "experiments/round28/population_certificate.json",
+        "experiments/round28/verify_population.py"
+      ],
+      "novelty": "Nouveauté et importance majeure externes non établies ; audit literature/round28.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-141",
+      "statement": "UD : la constante globale IG est donnée par un maximum polynomial à au plus24variables réelles, O(T^5)contraintes quadratiques et au plus2jauges linéaires.",
+      "hypotheses": "Deux groupes de modes canoniques ; catégories vides omises ; maximum atteint ; pas de convexité jointe affirmée.",
+      "dependencies": [
+        "PB",
+        "UD",
+        "dualité LP"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels finis séparés"
+      ],
+      "evidence": [
+        "proofs/uniform_dimension_global_algorithm.md",
+        "experiments/round28/orbit_certificate.json",
+        "experiments/round28/verify_orbits.py"
+      ],
+      "novelty": "Nouveauté et importance majeure externes non établies ; audit literature/round28.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-142",
+      "statement": "Le degré algébrique des constantes globales IG est borné par une constante absolue indépendante de m,T,r,q ; algorithme exact théorique polynomial en T numérique et les bits des autres paramètres.",
+      "hypotheses": "Conséquence de UD et BPR14.16 ; exposants non optimisés, aucun moteur QE exécuté ; pas polynomial en logT ni rationalité générale.",
+      "dependencies": [
+        "UD",
+        "Basu–Pollack–Roy14.16"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels finis séparés"
+      ],
+      "evidence": [
+        "proofs/uniform_dimension_global_algorithm.md",
+        "literature/round28.md"
+      ],
+      "novelty": "Nouveauté et importance majeure externes non établies ; audit literature/round28.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-143",
+      "statement": "AM : F(delta)≥Erel²/(Erel−b)≥Erel+b, b=T(x−y)²Σ(jt−rfH)²/m.",
+      "hypotheses": "Profils minimaux, dual échangeable x,y ; Erel>0 et dénominateur positif ; extension aux profils non binaires réfutée.",
+      "dependencies": [
+        "AM",
+        "EP",
+        "PB"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels finis séparés"
+      ],
+      "evidence": [
+        "proofs/asymmetric_minimal_profiles.md",
+        "experiments/round28_profiles/certificate.json",
+        "experiments/round28_profiles/check.py"
+      ],
+      "novelty": "Nouveauté et importance majeure externes non établies ; audit literature/round28.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-144",
+      "statement": "Les classes m15T3r6q4mod9 et m33T3r12q29mod42 ont énergies GLOBALES288/107 et1567500/247501 et une unique orbite de profil optimal.",
+      "hypotheses": "Constantes3888/334375 et41895000/3623662141 ; clôt les valeurs à profil fixé FCL134 ; aucune unicité de couplage.",
+      "dependencies": [
+        "AM",
+        "GN",
+        "EP"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels finis séparés"
+      ],
+      "evidence": [
+        "experiments/round28_profiles/certificate.json",
+        "proofs/asymmetric_minimal_profiles.md"
+      ],
+      "novelty": "Nouveauté et importance majeure externes non établies ; audit literature/round28.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-145",
+      "statement": "Trois témoins globaux intérieurs m12T4r4q0,m8T5r3q4,m8T6r3q1 ont énergies8/3,275/184,21/11 et constantes16/2025,1546875/398688256,4725/1362944.",
+      "hypotheses": "Classes CP de périodes archivées ; optimalité asymptotique via RP/EP, pas optimum spectral à q fini.",
+      "dependencies": [
+        "RP",
+        "EP",
+        "CP",
+        "IG"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels finis séparés"
+      ],
+      "evidence": [
+        "experiments/round28/global_certificate.json",
+        "experiments/round28/verify_global.py"
+      ],
+      "novelty": "Nouveauté et importance majeure externes non établies ; audit literature/round28.md ; aucune formalisation compilée."
     }
   ]
 }
