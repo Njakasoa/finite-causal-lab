@@ -1033,6 +1033,51 @@
       "status": ["certifié exactement", "générateur et vérificateur séparés", "reproduit octet pour octet", "tests d'altération des certificats"],
       "evidence": ["experiments/round13_models/build.py", "experiments/round13_models/certificate.json", "experiments/round13_models/manifest.json", "experiments/round13_models/RESULTS.md", "certificates/integer_margin_horizon.py", "tests/test_integer_margin_horizon.py", "experiments/round13/reproduce.py", "experiments/round13/reproduction.json", "experiments/round13/RESULTS.md", "reports/round13_validation.log"],
       "novelty": "Certificats de mise en œuvre et contrôles finis, pas un théorème formel compilé ni une preuve de nouveauté."
+    },
+    {
+      "id": "FCL-066",
+      "statement": "Pour m=2,T=4,n=2q+1,q>=1, tous les minimiseurs entiers de la norme multilinéaire l4 ont, dans chaque mode, les marges q et q+1. Pour n=2q pair, le minimum vaut q et ses minimiseurs sont exactement les tenseurs dont les huit marges valent q.",
+      "hypotheses": "Tous les tenseurs entiers non négatifs de format 2×2×2×2 et de masse n sont admis, blocs vides compris. Aucun équilibre ni support de couches n'est supposé au départ. Le résultat porte sur les calendriers de la forme normale robuste, sans classifier tous les noyaux réalisateurs.",
+      "dependencies": ["FCL-031", "FCL-037", "Majoration constructive de Collatz par AM–GM", "Borne de marge par dualité l4/l(4/3) et comparaison de Taylor exacte", "Témoin à trois labels pour q=1"],
+      "status": ["démontré analytiquement pour tout n", "relu indépendamment", "aucune formalisation compilée"],
+      "evidence": ["proofs/binary_four_round_balance.md", "proofs/binary_four_round_global_review.md", "literature/round14.md"],
+      "novelty": "Outils de Collatz, dualité et convexité connus ; portée de l'équilibrage entier étudiée dans l'audit borné. Priorité et importance scientifique non établies."
+    },
+    {
+      "id": "FCL-067",
+      "statement": "Pour m=2,T=4,n=2q+1,q>=1, après orientation des marges q/q+1, tout minimiseur entier est porté sur les couches de Hamming 2 et 3. Pour q>=4, la pénalité d'une cellule extérieure dépasse strictement l'écart d'arrondi d'un candidat à six paires ; trois témoins rationnels explicites traitent q=1,2,3.",
+      "hypotheses": "FL suppose les marges équilibrées ; FCL-066 les impose aux minimiseurs globaux. La masse entière extérieure est au moins un. La preuve sur tout le cube, bord compris, et les petits témoins analytiques ne dépendent pas d'une énumération.",
+      "dependencies": ["FCL-066", "FCL-061", "Défaut de sécante des couches et concavité quantitative", "Raffinement AM–GM par variance des racines carrées d'Aldaz", "Produits rationnels et multiplications croisées explicites des trois petits cas"],
+      "status": ["démontré analytiquement pour tout q>=1", "constantes relues indépendamment", "petits témoins recalculés exactement", "aucune formalisation compilée"],
+      "evidence": ["proofs/binary_four_round_independent_notes.md", "proofs/binary_four_round_global.md", "proofs/binary_four_round_global_review.md", "experiments/round14_small/derive.py", "experiments/round14_small/derivation.json", "experiments/round14_small/manifest.json", "experiments/round14_small/RESULTS.md", "tests/test_binary_four_round_small.py", "literature/round14.md"],
+      "novelty": "La stabilité AM–GM utilisée est connue et attribuée. L'exclusion entière précise est une contribution candidate ; aucune priorité ni percée majeure n'est établie par l'audit."
+    },
+    {
+      "id": "FCL-068",
+      "statement": "Pour m=2,T=4 et tout n, le succès robuste optimal est déterminé. Si n=2q+1>=3, tous les calendriers optimaux sont, à orientation et permutation des modes près, A01=1,A23=0,A02=A13=u,A03=A12=v,A023=A123=1, avec u,v entiers non négatifs de somme q−1 et autres cellules nulles. Tous ont la même norme et donnent floor((q−1)/2)+1 orbites. Pour q>=2, h=q−1,N(y)=h+2y−hy^4, l'unique racine admissible y de N(y)^4(h+y)=y^8(h+2y+y^5) donne x=N(y)/y^4 et succès 1/[(x+h)(h+y)(h+2y)(x+h+y)]. Pour n=3, succès=(9−sqrt(17))/32 ; pour n=2q pair, succès=q^(-4) ; n<=2 est exact.",
+      "hypotheses": "UN encodeur et UN transducteur couvrent TOUTES les préparations et politiques modulaires adaptatives ; action avant observation, deux états persistants avant et après émission, temps externe, aucune mémoire ou graine persistante extérieure. La racine est prise dans (1,rho), où N(rho)=0 et N(y)>0. Noyaux réels optimaux et approximants rationnels, sans atteinte rationnelle générale affirmée. La classification porte sur les calendriers, pas tous les noyaux réalisateurs.",
+      "dependencies": ["FCL-031", "FCL-037", "FCL-066", "FCL-067", "Classification des deux formes de triples et quotient par involution", "Exclusions strictes par stationnarité ; indépendance du partage croisé", "Égalité primal-dual des poids x,1,y et racine scalaire unique"],
+      "status": ["démontré analytiquement pour tout n", "tous les calendriers minimaux classés", "plusieurs relectures internes", "aucune formalisation compilée"],
+      "evidence": ["proofs/binary_four_round_global.md", "proofs/binary_four_round_construction.md", "proofs/binary_four_round_balance.md", "proofs/binary_four_round_independent_notes.md", "proofs/binary_four_round_global_review.md", "literature/round14.md"],
+      "novelty": "Optimum entier complet candidat pour deux états et quatre tours ; les outils spectraux et de stabilité sont attribués. Aucun passage primaire couvrant précisément cet énoncé identifié dans le corpus borné, sans conclusion de priorité ni d'importance majeure. Les autres horizons et les classes obstructives générales de GH restent hors de cet énoncé."
+    },
+    {
+      "id": "FCL-069",
+      "statement": "Pour m=2,T=4,n=9 et n=11, les certificats exacts réduisent tous les concurrents à respectivement deux et trois orbites optimales. 799 types équilibrés sont contrôlés, 794 sont strictement exclus et cinq sont retenus. La couverture de 9 033 664 tenseurs utilise un quotient et une borne analytique sur les marges déséquilibrées ; les égalités entre gagnants sont démontrées analytiquement.",
+      "hypotheses": "Résultats finis seulement. Les 11 191 tenseurs équilibrés orientés sont couverts par orbites S4 disjointes, dont le cardinal total est recalculé par coefficients d'un produit générateur. Les neuf millions de tenseurs ne sont pas tous énumérés individuellement. La découverte flottante est séparée de la vérification exacte ; les 68 essais d'arrondi échoués sont conservés.",
+      "dependencies": ["FCL-031", "FCL-037", "Dual entropique à puissances entières et témoins rationnels par bloc", "Décompte indépendant par coefficients et contrôle des orbites", "Identités analytiques donnant l'égalité des calendriers retenus"],
+      "status": ["découverte numérique archivée", "certifié exactement", "vérifié sans le solveur flottant", "égalités prouvées analytiquement", "230 tests globaux et toutes les reproductions validés"],
+      "evidence": ["proofs/binary_four_round_counterexamples.md", "experiments/round14_search/certificate.json", "experiments/round14_search/certify.py", "experiments/round14_search/manifest.json", "experiments/round14_search/build_diagnostics.json", "experiments/round14_search/exploration_n9.json", "experiments/round14_search/exploration_n11.json", "tests/test_binary_four_round_certificates.py", "experiments/round14/reproduction.json", "experiments/round14/RESULTS.md", "reports/round14_validation.log", "reports/round14_review.md"],
+      "novelty": "Classifications finies complémentaires au théorème FCL-068. Ni preuve du théorème universel par seule recherche finie, ni formalisation compilée, ni priorité déduite de l'absence de contre-exemple."
+    },
+    {
+      "id": "FCL-070",
+      "statement": "Dix-neuf modèles rationnels de la famille optimale binaire à quatre tours possèdent 152 noyaux normalisés et 675 produits de mots constants exacts. Les paramètres admissibles sont encadrés dans N(y)>0 par des intervalles de largeur au plus 2^-96 ; les succès réalisables et bornes supérieures de Rayleigh ont des écarts strictement inférieurs à 2^-96.",
+      "hypotheses": "Instances finies avec un même encodeur et les mêmes noyaux pour toutes préparations et politiques ; deux états persistants, temps externe, action avant observation et aucune graine extérieure. Les bornes universelles utilisent FCL-068 et le quotient analytique de la famille. Les lois complètes et tous les arbres de politiques ne sont pas énumérés. L'atteinte rationnelle générale de l'optimum réel n'est pas affirmée.",
+      "dependencies": ["FCL-068", "FCL-031", "FCL-037", "Bisection sur la branche positive et arithmétique Fraction", "Reconstruction indépendante des cellules, produits, noyaux et quotients de Rayleigh"],
+      "status": ["certifié exactement", "générateur et vérificateur séparés", "tests d'altération des certificats", "230 tests globaux et toutes les reproductions validés"],
+      "evidence": ["experiments/round14_models/build.py", "experiments/round14_models/certificate.json", "experiments/round14_models/manifest.json", "experiments/round14_models/RESULTS.md", "certificates/binary_four_round_models.py", "tests/test_binary_four_round_models.py", "proofs/binary_four_round_global_review.md", "reports/round14_test_correction.md", "experiments/round14/reproduction.json", "experiments/round14/RESULTS.md", "reports/round14_validation.log", "reports/round14_review.md"],
+      "novelty": "Témoins rationnels et contrôles finis de mise en œuvre, pas un théorème formel compilé ni une preuve de nouveauté. L'optimalité globale est une dépendance analytique explicite."
     }
   ]
 }

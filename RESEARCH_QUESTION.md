@@ -430,3 +430,83 @@ n'y est jamais atteinte. Les couches adjacentes et l'équilibre des marges
 des minimiseurs entiers restent à démontrer ou réfuter globalement.
 Les quatre classifications finies ne suffisent pas à les imposer.
 Il n'existe toujours aucune formalisation compilée ni percée majeure établie.
+
+## Quatorzième boucle : optimum entier complet à deux états et quatre tours
+
+La cible ouverte à la boucle treize est résolue pour m=2,T=4 et tout
+n>=1. Le contrat reste robuste : UN encodeur lit la préparation i une
+seule fois, puis UN transducteur sert TOUTES les préparations p et TOUTES
+les politiques adaptatives. L'action précède l'observation, deux états
+persistants sont comptés avant et après chaque émission, le temps est
+externe et aucune graine ou mémoire extérieure ne persiste. L'interface
+répond i+u modulo n ; ignorer la première action conserve exactement la
+valeur. La réduction à quatre partitions couvre tous les noyaux admis.
+
+Pour n=2q+1, q>=1, TOUS les calendriers optimaux ont, après orientation
+des marges (q,q+1) et permutation des quatre modes, les cellules suivantes :
+
+    A_{01}=1, A_{23}=0,
+    A_{02}=A_{13}=u, A_{03}=A_{12}=v,
+    A_{023}=A_{123}=1,
+    u,v>=0 entiers, u+v=q−1 ; toutes les autres cellules sont nulles.
+
+Les indices désignent les modes dont le bit vaut1. Tous les partages u,v
+ont la même norme multilinéaire l4. Ils donnent exactement
+floor((q−1)/2)+1 orbites, correspondant aux paires non ordonnées {u,v}.
+Cette classification concerne les calendriers, sans identifier tous les
+encodeurs et noyaux qui peuvent réaliser la même valeur optimale.
+
+Pour q>=2, poser h=q−1 et N(y)=h+2y−hy⁴. Si rho est l'unique racine
+de N dans (1,+infini), il existe une unique solution y dans (1,rho) de
+
+    N(y)^4(h+y)=y^8(h+2y+y^5).
+
+Avec x=N(y)/y⁴>0, le succès robuste exact est
+
+    s=1/[(x+h)(h+y)(h+2y)(x+h+y)],
+
+et l'erreur TV minimax du transcript complet vaut 1−s. Pour n=3,
+s=(9−sqrt(17))/32. Pour n=2q pair, q>=1, s=q^(-4) et tous les
+calendriers minimaux ont leurs huit marges égales à q. Pour n<=2,
+la reproduction est exacte. Des poids x pour le label01, 1 pour les
+2h labels croisés et y pour les deux triples, normalisés dans chaque
+bloc, réalisent l'optimum réel. Des poids rationnels positifs l'approchent,
+sans affirmation générale d'atteinte rationnelle.
+
+La preuve globale est `proofs/binary_four_round_global.md`, relue dans
+`proofs/binary_four_round_global_review.md`. FB impose les marges q/q+1
+sur tous les concurrents ; FL exclut les couches extérieures pour q>=4
+par concavité quantitative. Trois témoins rationnels explicites excluent
+les petits q=1,2,3. La construction traite ensuite les deux formes de
+triples, exclut strictement les triples égaux et le paramètre A_{23}>0,
+puis calcule la valeur et toutes les orbites. Aucune de ces étapes
+universelles ne dépend d'une énumération finie.
+
+En complément, `experiments/round14_search/certificate.json` et son
+vérificateur exact `experiments/round14_search/certify.py` classent
+n=9 et n=11 : 799 types équilibrés, 794 exclusions, respectivement
+deux et trois orbites optimales. La couverture de 9 033 664 tenseurs
+utilise le quotient et une borne analytique sur les autres marges ;
+ces tenseurs ne sont pas tous énumérés individuellement. Les 68 essais
+d'arrondi échoués restent archivés. Les égalités entre gagnants sont
+analytiques, et non déduites des valeurs flottantes.
+
+Les 19 modèles de `experiments/round14_models/certificate.json` comportent
+152 noyaux et 675 produits de mots constants exacts, avec écarts de
+succès inférieurs à 2^−96. Le vérificateur séparé
+`certificates/binary_four_round_models.py` contrôle les racines admissibles,
+poids, probabilités, transitions et bornes de Rayleigh. La garantie sur
+toutes les préparations et politiques utilise la preuve analytique ;
+les lois complètes et tous les arbres de politiques ne sont pas énumérés.
+Les trois petits témoins sont aussi reproduits dans
+`experiments/round14_small/derivation.json`, avec les essais conservés.
+Les 230 tests globaux passent, dont 30 nouveaux ; toutes les reproductions
+exactes passent aussi, en 122,806 s au total. Le journal est conservé dans
+`reports/round14_validation.log`.
+
+L'audit primaire `literature/round14.md` attribue la stabilité AM–GM
+à Aldaz et distingue les transformations spectrales conditionnelles
+connues de ce minimum entier. Il n'établit ni priorité ni importance
+scientifique majeure. Aucune formalisation compilée n'est annoncée.
+Le résultat ferme m2,T4 ; il ne résout pas les autres horizons ni toutes
+les classes obstructives de la relaxation GH.

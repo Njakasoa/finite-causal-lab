@@ -2,6 +2,61 @@
 
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
 
+## Quatorzième boucle : optimum entier complet à deux états et quatre tours
+
+FG (`proofs/binary_four_round_global.md`) résout désormais le problème pour
+TOUT n, y compris les classes où la relaxation GH n'est pas atteinte.
+Pour n=2q+1, tous les calendriers optimaux ont, après symétrie,
+A01=1, A02=A13=u, A03=A12=v, A023=A123=1, u+v=q−1 ; autres cellules
+nulles. Le succès ne dépend pas du partage u,v. Il existe exactement
+floor((q−1)/2)+1 orbites optimales. Les noyaux réalisateurs ne sont pas
+tous classés ; le théorème classe les calendriers de la forme normale.
+
+Pour h=q−1>=1, N(y)=h+2y−hy^4 et y est l'unique racine dans (1,rho),
+N(rho)=0, de N(y)^4(h+y)=y^8(h+2y+y^5). Avec x=N(y)/y^4,
+s=1/[(x+h)(h+y)(h+2y)(x+h+y)]. Pour n3, s=(9−sqrt17)/32 ; pour
+n=2q pair, s=q^(-4) et tous les minima ont leurs marges égales à q.
+n<=2 est exact. Erreur TV=1−s, même E et Q pour toutes préparations
+et politiques, action avant observation, temps externe, deux états
+persistants avant/après émission, aucun aléa persistant extérieur.
+
+La preuve universelle n'utilise aucune énumération comme prémisse :
+FB exclut toute marge déséquilibrée par Collatz et dualité l4/l(4/3).
+FL exclut les couches0/1/4 pour q>=4 par concavité quantitative ; trois
+témoins rationnels autonomes couvrent q1/2/3. BF classe ensuite tous les
+tenseurs des couches2/3 : deux triples distincts et w=0, les partages
+croisés u/v sans effet sur la norme. Les triples identiques et w>0 sont
+strictement sous-optimaux. Trois relectures internes sans défaut identifié.
+
+19 modèles rationnels, 152 noyaux, 675 mots constants, jusqu'à n201 ;
+écarts absolus de succès <2^−96 et relatifs <2^−80. Vérificateur root
+indépendant du constructeur, relu intégralement. Certificat SHA256
+0856597b01b4f670cbe9d602df08c8dcabcb31ca36da235d95e081bed298bea2.
+Recherche n9/n11 : 799 types équilibrés, 794 exclusions rationnelles,
+2 et3 orbites optimales, 11191 tenseurs équilibrés orientés ; couverture
+de 9 033 664 tenseurs par quotient et exclusion des déséquilibres.
+Certificat17954d0ca596124661335dd7ab8ad7d64ea69ff595192effda6a2f611557ec02.
+68 arrondis infructueux conservés. Reproduction des petits témoins :
+108 essais, 101 échecs conservés, premiers succès aux échelles29 et67.
+Un test de corruption initialement inopérant a été corrigé et documenté.
+
+Audit `literature/round14.md` : Aldaz pour la stabilité AM–GM ;
+Li–Shao–Qi et Wang–Shan–Wang pour les transformations spectrales et leurs
+hypothèses. Aucun passage couvrant précisément FG identifié dans ce
+corpus limité ; ni priorité ni importance majeure établies. Aucune
+formalisation compilée. Objectif actif, progrès vérifié, aucun blocage.
+
+Validation globale : 230 tests PASS en 51,448 s ; toutes les reproductions
+PASS, total 122,806 s (`reports/round14_validation.log`). Reproduction
+round14 initiale : 0,863 s, octets identiques, 25 empreintes protégées.
+Aucun changement de src ni des anciens certificats. Registre FCL-066..070.
+
+Prochaine cible scientifique :
+déterminer si l'équilibre et le confinement sur deux couches persistent
+dans les classes entières obstructives à horizon général, ou exhiber un
+contre-exemple exact. Ne pas extrapoler FG aux autres horizons ni réduire
+la contribution à une accumulation de petits cas.
+
 ## Treizième boucle : relaxation générale, toutes mémoires et tous horizons
 
 GH (`proofs/general_horizon_integer_margins.md`) détermine le minimum
@@ -466,18 +521,18 @@ Les 34 cas,4 régimes,10 histogrammes,256 paires et tout round5 passent encore.
 Audits antérieurs conservés : rang1 Kubjas–Rosen connu ; reset Yang2023 sous
 KL, TV locale Wu–Noé2010 ; sMPS/NTT positives et compatibilité des coupures.
 OpenAI catalogue au commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb, audit
-initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-065.
+initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-070.
 
 ## Prochaine action précise
 
-1. Ne pas refaire s>=1/4, m2,T3 ni la relaxation GH : résultats acquis.
-2. Traiter l'écart entier dans les classes obstructives de GH. Première
-   cible : m2,T4,n impair, où la divisibilité échoue toujours ; n5/n7
-   sont classés mais ne prouvent aucun énoncé pour tous n.
-3. Rechercher une exclusion générale des marges déséquilibrées et des
-   couches non adjacentes, ou un contre-exemple, avant toute réduction.
-   La concavité quantitative pourrait contrôler la perte d'arrondi,
-   mais les directions plates et les multiples optima sont à traiter.
+1. Ne pas refaire s>=1/4, m2,T3, m2,T4 ni la relaxation GH : résultats acquis.
+2. Traiter une propriété générale de l'écart entier dans les classes
+   obstructives de GH, plutôt qu'un nouveau petit horizon isolé.
+3. À m,T fixés et n=mq+r, rechercher l'équilibre des marges et le
+   confinement sur deux couches pour q assez grand, ou un contre-exemple
+   exact. Comparer quantitativement le coût d'une cellule extérieure à
+   la perte d'arrondi d'un tenseur dense admissible. Les directions plates,
+   plusieurs niveaux de degrés et les cas b=0 doivent être distingués.
 4. Continuer à distinguer priorité candidate, importance scientifique,
    preuve analytique, certificats finis et formalisation compilée absente.
 
@@ -487,9 +542,10 @@ Branche codex/first-milestone, Git isolé, aucun distant. Commits antérieurs
 cedc528,28d0a81,60e0bc4,62a1838,1c71f85,57332a2,1575b87,7ed254b,30fda07 ; dernier commit via git log -1.
 Patch reports/seventh-milestone.patch basé sur 57332a2 (code et construction) ;
 reports/eighth-milestone.patch basé sur 1575b87 (stabilité générale). Les deux
-sont hors suivi ; anciens patchs conservés. Le patch du présent jalon est
+sont hors suivi ; anciens patchs conservés. Le patch du neuvième jalon est
 reports/ninth-milestone.patch, basé sur 7ed254b. Le dixième jalon dispose de
 reports/tenth-milestone.patch, basé sur 30fda07. Le onzième dispose de
 reports/eleventh-milestone.patch, basé sur ebe732b. Le douzième dispose de
-reports/twelfth-milestone.patch, basé sur 1c3a625. Aucun push, publication, contact, paiement, licence,
+reports/twelfth-milestone.patch, basé sur 1c3a625. Le treizième utilise
+reports/thirteenth-milestone.patch, basé sur 0c8f22c. Aucun push, publication, contact, paiement, licence,
 installation globale, tâche planifiée ou calcul laissé en arrière-plan.

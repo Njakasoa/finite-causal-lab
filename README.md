@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Douzième jalon : relaxation exacte et critère d'atteinte, pour toute mémoire et tout horizon, le 10 octobre 2026.**
+**Treizième jalon : optimum exact à deux états et quatre tours, pour tout nombre de préparations, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -22,8 +22,8 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round13_validation.log` : 200 tests passent, puis tous les certificats
-sont reproduits ; durée totale 105,582 secondes.
+`reports/round14_validation.log` : 230 tests passent, puis tous les certificats
+sont reproduits ; durée totale 122,806 secondes.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
@@ -49,6 +49,9 @@ que deux témoins rationnels élémentaires pour les petits cas de la preuve.
 La treizième ajoute **19 modèles**, 241 noyaux et 232 produits exacts,
 ainsi que quatre classifications couvrant **13 183 296 tenseurs** par
 quotient et exclusion analytique des marges déséquilibrées.
+La quatorzième ajoute **19 modèles**, 152 noyaux et 675 produits exacts,
+deux classifications couvrant **9 033 664 tenseurs**, et trois témoins
+rationnels qui traitent les petits cas de la preuve générale.
 
 Commandes individuelles :
 
@@ -57,6 +60,45 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 PYTHONPATH=src python3 -m experiments.run --output /tmp/finite-causal-results
 python3 certificates/verify.py /tmp/finite-causal-results/certificate.json
 ```
+
+## Deux états, quatre tours : valeur exacte et tous les calendriers optimaux
+
+La [preuve globale](proofs/binary_four_round_global.md) résout le contrat
+robuste pour tout n : un même encodeur et les mêmes noyaux fonctionnent
+pour toutes les préparations et toutes les politiques adaptatives, avec
+action avant observation, deux états persistants et temps externe.
+
+Pour n=2q+1, q>=1, tous les calendriers optimaux sont, à symétries près,
+les tenseurs dont les seules cellules non nulles sont
+
+    A_01=1, A_02=A_13=u, A_03=A_12=v,
+    A_023=A_123=1, u+v=q−1, u,v entiers non négatifs.
+
+Les indices donnent les tours dont le label appartient au grand bloc.
+Tous les partages u,v ont la même valeur ; ils donnent exactement
+floor((q−1)/2)+1 calendriers distincts modulo les symétries. La preuve
+exclut d'abord les marges déséquilibrées et les cellules extérieures aux
+couches2/3, puis résout le domaine restant. Elle couvre tous les noyaux
+par la forme normale, sans extrapolation d'une recherche finie.
+
+Pour q>=2, poser h=q−1 et N(y)=h+2y−h y^4. La racine admissible unique
+y>1, N(y)>0 de N(y)^4(h+y)=y^8(h+2y+y^5) donne x=N(y)/y^4 et
+
+    succès optimal = 1/[(x+h)(h+y)(h+2y)(x+h+y)].
+
+L'erreur TV minimax est un moins ce succès. Pour n=3, le succès vaut
+(9−sqrt(17))/32 ; pour n=2q pair, q^(-4) ; n<=2 permet la reproduction exacte.
+Les poids x,1,y normalisés dans les blocs donnent les noyaux optimaux réels.
+Les [19 modèles rationnels](experiments/round14_models/RESULTS.md), jusqu'à
+201 préparations, approchent leur optimum à moins de 2^−96 en succès.
+Le [vérificateur séparé](certificates/binary_four_round_models.py) recalcule
+les probabilités, transitions, racines et bornes de Rayleigh.
+
+Les cas n=9 et11 sont aussi [certifiés par énumération](proofs/binary_four_round_counterexamples.md).
+L'[audit primaire](literature/round14.md) attribue les outils connus mais
+n'établit pas la priorité de cette classification. La preuve analytique
+est relue dans la session ; aucune formalisation compilée ni percée majeure
+certifiée. Le problème entier général à tout horizon reste ouvert.
 
 ## Toute mémoire et tout horizon : une borne exacte et ses classes d'atteinte
 

@@ -77,6 +77,8 @@ def main():
     print("Binary three-round calendar classifications through thirteen labels: exact checks PASS")
     round_thirteen = json.loads(command(["-B", "-m", "experiments.round13.reproduce"], echo_output=False))
     print("General-horizon rational models and four finite calendar classifications: exact checks PASS")
+    round_fourteen = json.loads(command(["-B", "-m", "experiments.round14.reproduce"], echo_output=False))
+    print("Binary four-round models, small witnesses and calendar classifications: exact checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
                       "first_round_verified_cases": len(result["verified_cases"]),
                       "second_round_verified_cases": sum(len(item.get("verified_cases", [item]))
@@ -119,6 +121,13 @@ def main():
                       "binary_higher_horizon_types": round_thirteen["verified_types"],
                       "binary_higher_horizon_exclusions": round_thirteen["excluded_types"],
                       "binary_higher_horizon_tensors": round_thirteen["covered_tensors"],
+                      "binary_four_round_models": round_fourteen["verified_models"],
+                      "binary_four_round_kernels": round_fourteen["kernels_checked"],
+                      "binary_four_round_constant_words": round_fourteen["constant_words_checked"],
+                      "binary_four_round_types": round_fourteen["verified_types"],
+                      "binary_four_round_exclusions": round_fourteen["excluded_types"],
+                      "binary_four_round_tensors": round_fourteen["covered_tensors"],
+                      "binary_four_round_small_attempts": round_fourteen["small_attempts"],
                       "exhaustive_pairs": 256,
                       "verifier_sha256": sha256((ROOT / "certificates/verify.py").read_bytes()).hexdigest(),
                       "total_seconds": round(time.perf_counter() - started, 3)}, indent=2))

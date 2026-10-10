@@ -1,0 +1,48 @@
+{
+  "command": "python3 experiments/round14_search/certify.py --build",
+  "elapsed_seconds": 0.3025956359997508,
+  "failed_weight_roundings": 68,
+  "sha256": {
+    "certificate.json": "17954d0ca596124661335dd7ab8ad7d64ea69ff595192effda6a2f611557ec02",
+    "experiments/round13_search/explore.py": "14d29b4bf29d1ac8a183cbc79bc68aa18c9a89c74a1fb62bd0292a6c78c99fdc",
+    "experiments/round14_search/certify.py": "ee43c4df487e8728cf42b3dbb409397e6970ab743fe249d181d6c4e23e2dfc6b",
+    "experiments/round14_search/exploration_n11.json": "5fab49f6c177ab94f3b9ad59721a81ae7260efd81389229c4f916fd71a0877b7",
+    "experiments/round14_search/exploration_n9.json": "d156fd005f2023ef72c2a623db58dea5ce7665d69dd5e604b48bb6bdc589e36b",
+    "experiments/round14_search/explore.py": "86dd68b71d5979e25a65cebeb7a9d4c763a00169844e16dad2cae81a693e1c74"
+  },
+  "verified": [
+    {
+      "T": 4,
+      "covered_balanced_tensors": 2452,
+      "covered_tensors": 1307504,
+      "excluded_types": 199,
+      "m": 2,
+      "n": 9,
+      "nonbalanced_dual_denominator": 644972544000000000000000,
+      "other_calendars_below": "47521/20000000",
+      "retained_types": 2,
+      "success_lower_bounds": [
+        "7251193473644800288010731932160000/3051725322772673732737093998609367119",
+        "7251193473644800288010731932160000/3051725322772673732737093998609367119"
+      ],
+      "verified_types": 201
+    },
+    {
+      "T": 4,
+      "covered_balanced_tensors": 8739,
+      "covered_tensors": 7726160,
+      "excluded_types": 595,
+      "m": 2,
+      "n": 11,
+      "nonbalanced_dual_denominator": 653429620270135296000000000000000,
+      "other_calendars_below": "107413/100000000",
+      "retained_types": 3,
+      "success_lower_bounds": [
+        "4171499365757458242236653989149/3883583208731052328758650324572200",
+        "4171499365757458242236653989149/3883583208731052328758650324572200",
+        "4171499365757458242236653989149/3883583208731052328758650324572200"
+      ],
+      "verified_types": 598
+    }
+  ]
+}
