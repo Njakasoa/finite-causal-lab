@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Vingtième jalon vérifié : faisabilité entière explicite, le 10 octobre 2026.**
+**Vingt et unième jalon : degré algébrique uniforme à horizon fixé, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -22,8 +22,8 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round21_validation.log` : 383 tests passent en 53,802 secondes, puis
-tous les certificats sont reproduits ; durée totale 130,380 secondes.
+`reports/round22_validation.log` : 393 tests passent en 52,917 secondes, puis
+tous les certificats sont reproduits ; durée totale 131,704 secondes.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
@@ -82,6 +82,27 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 PYTHONPATH=src python3 -m experiments.run --output /tmp/finite-causal-results
 python3 certificates/verify.py /tmp/finite-causal-results/certificate.json
 ```
+
+## À horizon fixé, une dimension indépendante de la mémoire
+
+La [réduction BR](proofs/block_profile_reduction.md) équilibre les degrés dans
+chaque bloc mode/type. La [preuve FA](proofs/fixed_horizon_algebraicity.md)
+ramène alors chaque profil à au plus4^T masses et un bloc PSD de taille4T+1.
+La constante asymptotique IG est algébrique réelle, avec un degré borné par
+T seul, indépendamment de m,r et de la classe arithmétique.
+
+Cette preuve donne un algorithme exact théorique polynomial en m numérique
+à T fixé. L’élimination réelle des quantificateurs n’est pas implémentée ;
+les certificats contrôlent des compressions rationnelles finies. La preuve
+ne donne ni rationalité générale ni optimum général à q fini. Les outils
+classiques de symétrie et d’élimination sont [attribués](literature/round22.md).
+La nouveauté de l’application à IG et son importance restent ouvertes.
+
+Le [critère MF](proofs/minimal_profile_face.md) fournit une rationalité
+conditionnelle et ferme exactement un profil à douze tours sur24orbites,
+sans revendiquer le minimum global sur tous les profils. Les [archives de
+la boucle22](experiments/round22/notes.md) conservent les recherches négatives,
+les deux revues déléguées et les commandes reproductibles.
 
 ## Une constante exacte pour une famille infinie
 

@@ -854,3 +854,21 @@ Il ne change pas la constante globale (profil nul réalisable). La question
 au profil minimal reste ouverte après les recherches bornées de cette boucle.
 Exploiter désormais CP pour explorer ou exclure structurellement cette sortie,
 sans confondre la face arithmétique AC avec la vraie face minimale du polytope.
+
+
+## Boucle22 — conséquence uniforme à horizon fixé
+
+Sous le même contrat IG, BR restreint les profils optimaux aux degrés
+équilibrés dans chaque bloc mode/type. FA en déduit un programme de taille
+bornée par T seul pour chaque profil. Toutes les constantes asymptotiques
+sont algébriques de degré borné indépendamment de m,r,s. La recherche entière
+résiduelle a taille polynomiale en m numérique à T fixé ; un algorithme exact
+théorique suit par élimination réelle classique. Aucun moteur QE exécuté.
+
+Questions désormais séparées : rationalité générale ou exemple irrationnel ;
+complexité pratique de la compression ; principe éventuel de face minimale ;
+audit de nouveauté dans les optimisations multisymétriques. MF ferme un seul
+profil par circuits linéairement factorisés et donne une rationalité sous
+hypothèses explicites. Les preuves BR,FA,MF sont relues, les contrôles exacts
+finis ne sont pas une formalisation compilée. Nouveauté et percée restent
+non établies. Références et limites dans literature/round22.md.

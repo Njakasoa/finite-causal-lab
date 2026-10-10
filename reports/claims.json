@@ -1498,6 +1498,125 @@
         "literature/round21.md"
       ],
       "novelty": "Pas de nouveauté revendiquée pour l’identité barycentrique ni l’ordre convexe."
+    },
+    {
+      "id": "FCL-100",
+      "statement": "Le minimum global IG peut être atteint par un profil dont les degrés diffèrent d’au plus1 dans chaque bloc mode/type. Il se paramètre par T totaux hauts de somme imposée.",
+      "hypotheses": "m,T,r fixés, profils éventuels CP et borne IG ; aucune réduction aux seuls profils de norme minimale.",
+      "dependencies": [
+        "BR.1–5",
+        "CP",
+        "convexité conjointe étendue"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "certificat rationnel indépendant"
+      ],
+      "evidence": [
+        "proofs/block_profile_reduction.md",
+        "certificates/block_balancing.py",
+        "experiments/round22/balancing.json"
+      ],
+      "novelty": "Nouveauté non établie ; outils classiques attribués dans literature/round22.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-101",
+      "statement": "À T fixé, chaque constante asymptotique IG est algébrique réelle de degré au plus D(T), indépendant de m,r,s ; D(T) peut être de la forme (4T+1)^[O(4^T)].",
+      "hypotheses": "Contrat IG, classe modulo P_deg ; m>=2,0<r<m,T>=2. Cas T2,r=m/2 traité par coefficient0. Aucune rationalité générale ni valeur finie affirmée.",
+      "dependencies": [
+        "IG",
+        "CP",
+        "BR",
+        "FA.1–5",
+        "Basu–Pollack–Roy théorème14.16"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "élimination réelle classique non exécutée"
+      ],
+      "evidence": [
+        "proofs/fixed_horizon_algebraicity.md",
+        "literature/round22.md",
+        "certificates/category_compression.py",
+        "experiments/round22/compression.json"
+      ],
+      "novelty": "Nouveauté non établie ; outils classiques attribués dans literature/round22.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-102",
+      "statement": "Un algorithme exact théorique calcule les constantes IG en temps polynomial en la valeur numérique de m à horizon T fixé.",
+      "hypotheses": "Aucune efficacité pratique ni polynomialité en log(m) ; élimination quantificateurs non implémentée. Les tests finis vérifient uniquement la compression rationnelle.",
+      "dependencies": [
+        "FA.4–5",
+        "FCL-100",
+        "FCL-101"
+      ],
+      "status": [
+        "preuve de complexité relue",
+        "algorithme d’existence"
+      ],
+      "evidence": [
+        "proofs/fixed_horizon_algebraicity.md"
+      ],
+      "novelty": "Nouveauté non établie ; outils classiques attribués dans literature/round22.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-103",
+      "statement": "Sur une face rationnelle dont les quadratiques de circuits factorisent en formes linéaires rationnelles, un optimum fini en intérieur relatif a une valeur d’énergie rationnelle et un témoin rationnel.",
+      "hypotheses": "Profil rationnel fixé ; factorisation de tous les circuits d’une base et intérieur relatif de la face considérée. Si optimum en bord, reprendre sa face minimale.",
+      "dependencies": [
+        "MF.2–3",
+        "noyau constant en intérieur relatif",
+        "programme linéaire rationnel"
+      ],
+      "status": [
+        "preuve analytique relue"
+      ],
+      "evidence": [
+        "proofs/minimal_profile_face.md"
+      ],
+      "novelty": "Nouveauté non établie ; outils classiques attribués dans literature/round22.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-104",
+      "statement": "Au profil minimal précis archivé m24,T12,r5,q74mod95, min_P E=min_face E=22447514/22539019, malgré Vmin=71336/9025>D_AC=12816/9025.",
+      "hypotheses": "Profil fixé du certificat, pas minimum sur tous les profils. Coefficient de ce profil101294406925/688278891631104. Pas de constante IG globale nouvellement calculée.",
+      "dependencies": [
+        "MF.4",
+        "factorisation de quatre circuits",
+        "primal et dual sur24orbites"
+      ],
+      "status": [
+        "certificat rationnel indépendant",
+        "reproduction identique",
+        "huit corruptions rejetées"
+      ],
+      "evidence": [
+        "proofs/minimal_profile_face.md",
+        "experiments/round22_minimal/closure_exact.json",
+        "experiments/round22_minimal/verify_closure.py",
+        "experiments/round22/reproduce.py"
+      ],
+      "novelty": "Nouveauté non établie ; outils classiques attribués dans literature/round22.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-105",
+      "statement": "Deux profils de même norme qui ne sont pas dans une même orbite ne sont comparables par l’ensemble des fonctions convexes invariantes ; chacun peut avoir la valeur la plus grande pour une telle fonction.",
+      "hypotheses": "Groupe fini de permutations autorisées. Cette observation ne compare pas les valeurs de l’énergie IG elle-même.",
+      "dependencies": [
+        "BR.6",
+        "Cauchy–Schwarz strict",
+        "maximum fini de formes linéaires"
+      ],
+      "status": [
+        "preuve analytique directe",
+        "proposition issue de la revue Claude puis vérifiée"
+      ],
+      "evidence": [
+        "proofs/block_profile_reduction.md",
+        "reports/round22_review.md"
+      ],
+      "novelty": "Nouveauté non établie ; outils classiques attribués dans literature/round22.md. Aucune formalisation compilée."
     }
   ]
 }

@@ -2,6 +2,40 @@
 
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
 
+## Vingt-deuxième boucle : dimension comprimée et degré algébrique uniforme
+
+Basef3a075eaf5d0135828d060a193cc001038b660fa. BR permet d’équilibrer les degrés
+à l’intérieur de chaque bloc mode/type sans augmenter le minimum d’énergie.
+Les profils se décrivent par T totaux hauts, avec somme imposée. FA réduit
+chaque problème à au plus4^T masses et un bloc PSD de taille4T+1, singularités
+incluses. La constante IG a un degré algébrique borné par T seul. L’algorithme
+exact théorique est polynomial en m numérique à T fixé ; ni polynomial en
+log(m), ni solveur QE exécuté, ni rationalité générale ne sont affirmés.
+Revue analytique root+Sol6.1Max favorable, avec théorème14.16 BPR lu.
+
+MF fournit un critère conditionnel de rationalité par circuits factorisés.
+Un profil minimal fixé m24,T12,r5,q74mod95 est fermé exactement : énergie
+22447514/22539019, face de variance71336/9025>D_AC12816/9025, dual24orbites.
+Ce n’est pas le minimum global sur tous les profils. Aucun principe général
+de face minimale ni de norme minimale n’est démontré. L’exploration m5T3r2
+ne produit pas de contre-exemple global ; archives négatives conservées.
+
+Délégation moitié/moitié : Sol6.1Max et ClaudeOpus5.5High via CLI WSL.
+Claude réussi en460,197s, modèle servi confirmé, deux documents autorisés
+seulement avec la tâche. Correction de sa remarque J1 ; obstruction BR.6
+retenue après preuve directe. Revue brute et empreintes conservées.
+
+Certificats :6cas,14équilibrages stricts ; compression6cas/1267cellules ;
+fermeture MF exacte et8altérations rejetées. Trois certificats régénérés
+aux octets identiques. Dix nouveaux tests ciblés. Validation complète PASS :393tests en52,917s,
+toutes reproductions exactes, total131,704s. Nouveau lot0,700s,50empreintes.
+Journal reports/round22_validation.log. Patch du vingt et unième jalon basé
+surf3a075e ; dernier commit via git log -1. Registre FCL-100 à105, revue round22,
+sources primaires literature/round22.md. Objectif toujours actif : application
+spécifique à IG démontrée sous les lemmes cités, priorité et importance ouvertes.
+Aucune formalisation compilée. Prochain axe : audit multisymétrique précis,
+et rationalité ou premier exemple irrationnel après la compression FA.
+
 ## Vingt et unième boucle : faisabilité explicite et profils contraints
 
 Baseca269e5f173026cdad3369c0da819cb6d7ba86b6. CP (proofs/variance_escape.md)
