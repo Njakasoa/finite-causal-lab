@@ -2126,6 +2126,140 @@
         "experiments/round26_claude/assessment.md"
       ],
       "novelty": "Outils de transport classiques ; nouveauté et importance majeure non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-131",
+      "statement": "L’égalité globale C_s=Lambda équivaut exactement à fL=fH ; cette égalité implique Tf entier et den(f) divise gcd(m/gcd(m,r),T).",
+      "hypotheses": "Tous paramètres IG, h0 compris ; aucune classification des classes strictes.",
+      "dependencies": [
+        "AF",
+        "EF",
+        "CG"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "vérification exacte de contrôles, portée explicitée"
+      ],
+      "evidence": [
+        "proofs/automatic_fraction_divisibility.md"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; audit literature/round27.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-132",
+      "statement": "Pour T≥3,N0>0, TN0>2D et g(N)=N²/(TN−D) croît strictement sur N≥N0 ; les profils non minimaux ont énergie≥g(N0+2).",
+      "hypotheses": "Un majorant strictement inférieur au seuil impose éventuellement les deux arrondis voisins à tous les optima entiers ; seuil existentiel.",
+      "dependencies": [
+        "GN",
+        "UR",
+        "AC",
+        "ES",
+        "IG"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "vérification exacte de contrôles, portée explicitée"
+      ],
+      "evidence": [
+        "proofs/global_arithmetic_norm_bound.md"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; audit literature/round27.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-133",
+      "statement": "Pour k0 ou T−1, l’énergie globale vaut g(N0) et tous les minimiseurs ont norme N0 ; témoin rationnel.",
+      "hypotheses": "T≥2, contrat CP/IG ; N0=0 direct ; huit contrôles finis distincts de la preuve.",
+      "dependencies": [
+        "GM-ext",
+        "AC",
+        "CP",
+        "IG"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "vérification exacte de contrôles, portée explicitée"
+      ],
+      "evidence": [
+        "proofs/global_minimal_profile_question.md",
+        "experiments/round27/extreme_certificate.json",
+        "experiments/round27/verify_extreme.py"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; audit literature/round27.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-134",
+      "statement": "La classe m14T3r5q31mod135 a énergie globale71407/18176 ; les deux classes m15 et m33 excluent tous les profils non minimaux.",
+      "hypotheses": "Les énergies288/107 et1567500/247501 pour m15 et m33 sont optimales seulement au profil identique fixé ; minima globaux ouverts.",
+      "dependencies": [
+        "GM",
+        "GN",
+        "EP"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "vérification exacte de contrôles, portée explicitée"
+      ],
+      "evidence": [
+        "experiments/round27_profiles/cases.json",
+        "experiments/round27_profiles/check.py",
+        "proofs/global_minimal_profile_question.md"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; audit literature/round27.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-135",
+      "statement": "Un profil CP équilibré de norme N0+2 peut avoir une enveloppe convexe de permutations ne contenant aucun profil minimal.",
+      "hypotheses": "Exemple m11T3r4q29 ; réfute cette méthode de réduction, pas la suffisance globale de N0.",
+      "dependencies": [
+        "GM",
+        "CP",
+        "BR"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "vérification exacte de contrôles, portée explicitée"
+      ],
+      "evidence": [
+        "proofs/global_minimal_profile_question.md"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; audit literature/round27.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-136",
+      "statement": "Tout profil rationnel identique dans les modes, à au plus deux charges par type et moyenne nulle dans chaque type, admet énergie, potentiel et couplage optimaux rationnels, à tout horizon.",
+      "hypotheses": "B0 positif sur U ; profil fixé, pas optimalité globale CP. Valeur calculable par O(T²)quadratiques2D et O(T^8)opérations rationnelles, hors complexité binaire et reconstruction.",
+      "dependencies": [
+        "EP",
+        "RT-K"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "vérification exacte de contrôles, portée explicitée"
+      ],
+      "evidence": [
+        "proofs/exchangeable_profile_rationality.md",
+        "experiments/round27/exchangeable_certificate.json",
+        "experiments/round27/verify_exchangeable.py"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; audit literature/round27.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-137",
+      "statement": "À T3, F(delta)≥W/(2+alpha) par projection aux moyennes de blocs ; tout profil constant par bloc de norme>N0 est strictement dominé.",
+      "hypotheses": "Marges de couches IG ; la projection continue ne prétend pas préserver CP ; ne fournit aucune borne additive.",
+      "dependencies": [
+        "TP",
+        "UR"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "vérification exacte de contrôles, portée explicitée"
+      ],
+      "evidence": [
+        "proofs/three_round_block_projection.md",
+        "experiments/round27_claude/assessment.md"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; audit literature/round27.md ; aucune formalisation compilée."
     }
   ]
 }

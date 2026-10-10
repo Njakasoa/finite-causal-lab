@@ -3,6 +3,33 @@
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
 
 
+## Vingt-septième boucle — rationalité des profils échangeables
+
+Base dd23b6b. AF simplifie le critère global : C_s=Lambda iff fL=fH,
+car Tf entier suit automatiquement. GN prouve la monotonie universelle
+T≥3 de la borne AC et le seuil g(N0+2) des profils non minimaux.
+GM-ext résout les couches k0 et T−1 à tout horizon : énergie globale g(N0).
+EP prouve la rationalité à tout horizon des profils identiques dans les modes,
+à deux charges par type de moyenne nulle ; valeur, potentiel et couplage.
+Réduction théorique à O(T²)quadratiques planes, O(T^8)opérations rationnelles.
+Ces profils ne sont pas démontrés globalement optimaux dans toutes les classes.
+
+Certificats : huit cas extrêmes,476inégalités duales,huit graines ; quatre
+profils EP avec checker autonome. Lot Sol :16profils,13Farkas,6graines,
+3atteintes AC dans m14T3r5q31mod135, énergie globale71407/18176.
+Les énergies288/107(m15) et1567500/247501(m33) restent à profil fixé.
+Douze mutations root et huit Sol rejetées. Échecs conservés dans les notes.
+Claude terminé en632,990s, modèle servi Opus5.5, effortHigh demandé,
+plafond1800s et uniquement les deux documents autorisés. TP proposé par
+Claude, relu root et Sol ; les autres bornes retrouvées étaient déjà connues.
+Un lot Sol6.1Max et une revue Claude, sans relance ni agent supplémentaire.
+Registre FCL131–137, literature/round27.md, reports/round27_review.md.
+Validation complète PASS :415tests en53.538s, toutes les reproductions
+exactes passent, total196.072s. Nouveau lot1,543s,42empreintes,20mutations
+rejetées ; journaux reports/round27_validation.log et round27_reproduction.log.
+Nouveauté et percée majeure non établies. Objectif actif : attaquer les
+profils asymétriques et la suffisance globale de la norme minimale N0.
+
 ## Vingt-sixième boucle — critère exact d’égalité globale
 
 Base9e152ae. EF ferme la réciproque SE sous h>0 : C_s=Lambda si et

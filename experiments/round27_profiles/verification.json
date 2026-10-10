@@ -1,0 +1,80 @@
+{
+  "cases": [
+    {
+      "D": "63742/18225",
+      "N0": "1414/135",
+      "all_nonminimal_lower": "1417928/309139",
+      "arithmetic_attainers": 3,
+      "global_C": "185913225/11171987456",
+      "minimal_profiles": 6,
+      "name": "dense_m14",
+      "nonminimal_excluded": true,
+      "witness_E": "71407/18176"
+    },
+    {
+      "D": "94/27",
+      "N0": "20/3",
+      "all_nonminimal_lower": "507/152",
+      "arithmetic_attainers": 0,
+      "global_C": null,
+      "minimal_profiles": 3,
+      "name": "vo_clone_m15",
+      "nonminimal_excluded": true,
+      "witness_E": "288/107"
+    },
+    {
+      "D": "1961/294",
+      "N0": "115/7",
+      "all_nonminimal_lower": "99846/14293",
+      "arithmetic_attainers": 0,
+      "global_C": null,
+      "minimal_profiles": 7,
+      "name": "bp_clone_m33",
+      "nonminimal_excluded": true,
+      "witness_E": "1567500/247501"
+    }
+  ],
+  "invalid_mutations": [
+    {
+      "name": "wrong_norm",
+      "reason": "norm and arithmetic variance",
+      "rejected": true
+    },
+    {
+      "name": "negative_weight",
+      "reason": "primal weights",
+      "rejected": true
+    },
+    {
+      "name": "wrong_potential",
+      "reason": "potential gauges",
+      "rejected": true
+    },
+    {
+      "name": "wrong_UR_radius",
+      "reason": "UR reference radius",
+      "rejected": true
+    },
+    {
+      "name": "wrong_global_lower",
+      "reason": "all nonminimal profiles bound",
+      "rejected": true
+    },
+    {
+      "name": "missing_minimal_profile",
+      "reason": "all minimal profiles",
+      "rejected": true
+    },
+    {
+      "name": "bad_CP_seed",
+      "reason": "seed recount",
+      "rejected": true
+    },
+    {
+      "name": "false_Farkas",
+      "reason": "strict Farkas value",
+      "rejected": true
+    }
+  ],
+  "status": "PASS"
+}

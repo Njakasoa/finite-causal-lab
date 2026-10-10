@@ -965,3 +965,25 @@ La borne AC peut être plus forte : aucune classification générale de son
 historique établie ; audit primaire literature/round26.md. Contrat causal,
 quantificateurs et mémoires inchangés. Cible suivante : structure et
 rationalité des classes strictes au sein du rayon universel UR.
+
+
+## Boucle27 — classes strictes et profils échangeables
+
+AF : pour les degrés IG, fL=fH implique automatiquement Tf entier ; avec
+EF/CG, l'égalité globale à Lambda est exactement fL=fH. GN : T≥3,N0>0
+implique TN0>2D, donc g(N)=N²/(TN−D) croît sur N≥N0. Un témoin sous
+g(N0+2) exclut tous les profils non minimaux et impose éventuellement les
+degrés voisins à tous les optima entiers, avec seuil seulement existentiel.
+GM-ext : k0 ou T−1 donne exactement énergie globale g(N0), tous minimiseurs
+à N0. La classe m14T3r5q31mod135 a énergie globale71407/18176.
+
+EP : tout profil rationnel identique dans les modes, à deux charges par type
+de moyenne nulle, admet énergie, potentiel et couplage optimaux rationnels,
+pour tout horizon hors exception B0 traitée séparément. Réduction en O(T²)
+quadratiques planes et O(T^8)opérations rationnelles pour la valeur. Ceci
+porte sur un profil fixé, sans prouver son optimalité globale sur les profils.
+TP : à T3, projection aux moyennes de blocs donne F≥W/(2+alpha) et exclut
+les profils constants par bloc de norme>N0. Un contre-exemple orbitope
+réfute une réduction par seules permutations et convexité. Suffisance globale
+N0, profils asymétriques et rationalité globale restent ouverts. Pas de
+formalisation compilée ni de nouveauté établie ; registre FCL131–137.

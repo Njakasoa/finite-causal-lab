@@ -1,0 +1,246 @@
+{
+  "arithmetic_classes": 1368,
+  "certificate_bytes_identical": true,
+  "claude_status": "success",
+  "corruptions": {
+    "mutations": [
+      "negative_extreme_mass",
+      "wrong_extreme_charge",
+      "wrong_eigenvalue",
+      "wrong_coefficient",
+      "bad_integer_seed",
+      "missing_extreme_cell",
+      "wrong_EP_potential",
+      "wrong_EP_energy",
+      "negative_EP_probability",
+      "missing_grid_point",
+      "wrong_CP_class",
+      "feasible_but_nonoptimal_EP_law"
+    ],
+    "rejected": 12,
+    "status": "PASS"
+  },
+  "discovery_identical_except_duration": true,
+  "elapsed_seconds": 1.542755907998071,
+  "exchangeable": {
+    "cases": [
+      {
+        "cp_fraction_checked": true,
+        "energy": "288/107",
+        "moment_vertices": 10,
+        "parameters": [
+          15,
+          3,
+          6
+        ],
+        "positive_counts": [
+          3,
+          3
+        ]
+      },
+      {
+        "cp_fraction_checked": true,
+        "energy": "1567500/247501",
+        "moment_vertices": 12,
+        "parameters": [
+          33,
+          3,
+          12
+        ],
+        "positive_counts": [
+          3,
+          3
+        ]
+      },
+      {
+        "cp_fraction_checked": false,
+        "energy": "205/44",
+        "moment_vertices": 90,
+        "parameters": [
+          20,
+          5,
+          7
+        ],
+        "positive_counts": [
+          4,
+          4
+        ]
+      },
+      {
+        "cp_fraction_checked": true,
+        "energy": "90/49",
+        "moment_vertices": 15,
+        "parameters": [
+          7,
+          3,
+          3
+        ],
+        "positive_counts": [
+          4,
+          4
+        ]
+      }
+    ],
+    "status": "PASS"
+  },
+  "extreme": {
+    "cases": [
+      {
+        "coefficient": "48/625",
+        "dual_cells": 8,
+        "energy": "6/5",
+        "parameters": [
+          5,
+          2,
+          1,
+          2
+        ],
+        "seed_q": 22
+      },
+      {
+        "coefficient": "48/625",
+        "dual_cells": 8,
+        "energy": "6/5",
+        "parameters": [
+          5,
+          2,
+          4,
+          3
+        ],
+        "seed_q": 23
+      },
+      {
+        "coefficient": "108/5831",
+        "dual_cells": 20,
+        "energy": "24/17",
+        "parameters": [
+          7,
+          3,
+          1,
+          3
+        ],
+        "seed_q": 42
+      },
+      {
+        "coefficient": "108/5831",
+        "dual_cells": 20,
+        "energy": "24/17",
+        "parameters": [
+          7,
+          3,
+          6,
+          4
+        ],
+        "seed_q": 43
+      },
+      {
+        "coefficient": "2048/203391",
+        "dual_cells": 48,
+        "energy": "64/31",
+        "parameters": [
+          9,
+          4,
+          1,
+          3
+        ],
+        "seed_q": 75
+      },
+      {
+        "coefficient": "896/177147",
+        "dual_cells": 48,
+        "energy": "28/27",
+        "parameters": [
+          9,
+          4,
+          8,
+          3
+        ],
+        "seed_q": 75
+      },
+      {
+        "coefficient": "375/65219",
+        "dual_cells": 112,
+        "energy": "120/49",
+        "parameters": [
+          11,
+          5,
+          1,
+          3
+        ],
+        "seed_q": 113
+      },
+      {
+        "coefficient": "250/65219",
+        "dual_cells": 112,
+        "energy": "80/49",
+        "parameters": [
+          11,
+          5,
+          10,
+          3
+        ],
+        "seed_q": 113
+      }
+    ],
+    "status": "PASS"
+  },
+  "local_process_limit_seconds": 590,
+  "max_simultaneous_local_computations": 1,
+  "sha256": {
+    "experiments/round19/analyze_obstruction.py": "3b1e111e53bc43b7c7edd750fa81315b660c2e5ef5fed844b03415b1e1eb073e",
+    "experiments/round25/build_controls.py": "e9ab084d6dae9604cbe9e72dd4d28c81605e467acbcef94de6c2ea338c3b2e61",
+    "experiments/round27/audit_corruptions.py": "e9f4bcc39d2a452c8ece76b7c63e810cdc9a7d09049b5b976f84a59ff5f09817",
+    "experiments/round27/build_exchangeable.py": "2b84620dec5128cc3589da66bb210e53089e5555fbb8a4b320036912fa73c7eb",
+    "experiments/round27/build_extreme.py": "465de04c52a34b7e11bfb95bde2b007732519d590cfca7a2e68480e4f11e06af",
+    "experiments/round27/common_fraction_scan.json": "c9f1411e97349a36db3f9d8f011513e45946bca3ee77b1eb1725872b363df1f9",
+    "experiments/round27/common_fraction_scan.py": "fa74a4aa496514fdc154521d78bdfccaaf729ccd2b27d588dee01ac6e12dbed3",
+    "experiments/round27/corruptions.json": "b66f9240471542f8cc5e998fca9e2783982e0a032b9de910b78ccacde211931c",
+    "experiments/round27/exchangeable_certificate.json": "e40a036f76c042f4709eb3e8abd96d8bbd3247a8d36a854c727805f87027e841",
+    "experiments/round27/exchangeable_verification.json": "0f7c0207103b902f73e16c393db37ac70d128597d3e56aaf052215cca9a3c893",
+    "experiments/round27/extreme_certificate.json": "b4bbd25f728a91296789865ed512d4c03f07f8885ac100467f4509e57e31b2dd",
+    "experiments/round27/extreme_verification.json": "ebe21f2d98692d6f9ebd4152f370630e9de52f4153cbe76aeea97b9272342d2a",
+    "experiments/round27/notes.md": "761ca25875c2a7a738462f91d795c4ab835cdbdc97d7443f585ae35f0e1bf91c",
+    "experiments/round27/reproduce.py": "db9a5ffcc56c4098c0618a6cb6ad647651c66e89538a5a75bdd3b9c05989e70e",
+    "experiments/round27/verify_exchangeable.py": "ec969abc3ae1cba23b5bf77b58fcb977ad30d7f6d07a7510185061e9277e461b",
+    "experiments/round27/verify_extreme.py": "40d9bee0a55b44e767e6fe72422f0622f50de0d8d2431eccc330ab94961cf509",
+    "experiments/round27_claude/approval_scope.md": "6738d112097bc830078fbd3b7d36a2e8c3772bc2e85b99eedd910330ba0fc33a",
+    "experiments/round27_claude/assessment.md": "9e5d527ef30d40e1fc63f3fb4e83627684300e8baa09b1c3aae720202e1a0469",
+    "experiments/round27_claude/command.json": "33c8c70ca177552ff8d8ac180dc3127a56429bb603ff4e18496b8fa34c6d7e29",
+    "experiments/round27_claude/input_snapshot.json": "63a2ba0f9d51ccae2018b07f84124357cb0c0f2a085566c86474f74d31f7dee8",
+    "experiments/round27_claude/invocation.py": "b37af09a22f6ad6a1b2f5897494f78a2a7ec170b05574f0a06592c4be469d5b5",
+    "experiments/round27_claude/metadata.json": "df6dbf9bcae67cc650e52c434958a8d13b66a051ca395beaa908d5ffa277fe08",
+    "experiments/round27_claude/prompt.txt": "2dab077a6db234275db5de58af6da8591d80277f2b050d10a6531d81c3ed6502",
+    "experiments/round27_claude/result.json": "fc45f701797d50124ac64f7f6a5a06ee6e1dfb9bff882368b1416eca3a860220",
+    "experiments/round27_claude/review.md": "ca7714ccd1b9b0dff7fbebbd5b138b8c3c1176f5cc6b4c22dc2d30113a7d05c9",
+    "experiments/round27_claude/run.json": "261fea872e5956c03826b88090311b47d5c0553ba8f79dd98b85a74c5438224e",
+    "experiments/round27_claude/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round27_profiles/README.md": "b30fbe4ce3a3749789ffb7e9155727e6762beb8f130280d0f3abc678587fb9fd",
+    "experiments/round27_profiles/build.py": "0c20f1a3b2c873d96bad578b21f9e34496ee87575f9a5f9fcee247c60ffbe4ac",
+    "experiments/round27_profiles/cases.json": "8bf6f89b62cc045066a584412f5599e7598be5f5c7232d4b76a613c27ae170a8",
+    "experiments/round27_profiles/check.py": "e5dd3aa55d6d767ce206b2ca33dc26f08b75a255e2a66a0c2b478fb2c8250429",
+    "experiments/round27_profiles/manifest.json": "88082f0bdf3cb6818085db4b64c77d25924d5ec2a069ac7bd7ed4ad3e90ee06c",
+    "experiments/round27_profiles/reproduce.py": "d05daf1e9d2c2038dcb48003207a3d10ba301b7de20d91035ae4a646c1057584",
+    "experiments/round27_profiles/runs.md": "73cecd0c9fb694535096cb2e82b6fa5006441223149c49a01d6367c249cac182",
+    "experiments/round27_profiles/verification.json": "d5223c799d5856d2f9314ba224487455dcb1588d61b6faf05916c59aaa323ff2",
+    "literature/round27.md": "b9615237fb93662d27b0eccca5a047a12fa8332508ac74f2ef3fe6f426fa2c6e",
+    "proofs/automatic_fraction_divisibility.md": "be0e793c0ffae53119c6312b709e61b44e353a8ba54268c623d43c03fbfd17fa",
+    "proofs/exchangeable_profile_rationality.md": "c9f71424f78a423d015c8fc7d8960280268b28602adb1989aa120b129688288f",
+    "proofs/global_arithmetic_norm_bound.md": "5ff167380e71a5a105c3262e1808db97e49b3b69f4535087d55a27e101b0ff59",
+    "proofs/global_minimal_profile_question.md": "5100465950a758ec8e99627d27df528223d02539872062f38de65e89127f794b",
+    "proofs/three_round_block_projection.md": "b08ae18e3d9a304294980c57183b3899460dfe834022db9d318f30b10abf8d15",
+    "reports/round27_review.md": "8b9a12916313c2cbb1e6d1afc59a17032e81cda7fb43a99f2ae1160671d56503"
+  },
+  "sol": {
+    "arithmetic_attainers": 3,
+    "checked_hashes": 18,
+    "deterministic_certificate": true,
+    "farkas_separations": 13,
+    "integer_cp_seeds": 6,
+    "invalid_mutations": 8,
+    "minimal_profiles": 16,
+    "seconds": 1.2108002199965995,
+    "selected_classes": 3,
+    "status": "PASS"
+  },
+  "status": "PASS"
+}

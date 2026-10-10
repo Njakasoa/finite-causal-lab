@@ -3,11 +3,18 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Classification de l’égalité à la borne de norme, le 10 octobre 2026.**
+**Rationalité des profils échangeables à tout horizon, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
 pas certifiées par une recherche bibliographique sans résultat.
+
+La boucle27 démontre la rationalité de l’énergie optimale pour les profils
+identiques à chaque tour, à deux charges par type de moyenne nulle. Elle
+résout aussi les couches extrêmes du problème global. Les profils asymétriques
+et la suffisance générale de la norme minimale restent ouverts. Voir
+[la preuve EP](proofs/exchangeable_profile_rationality.md) et
+[la revue et ses limites](reports/round27_review.md).
 
 ## Reproduire
 
@@ -22,8 +29,8 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round26_validation.log` : 415 tests passent en 57.315 secondes, puis
-tous les certificats sont reproduits ; durée totale 198.843 secondes.
+`reports/round27_validation.log` : 415 tests passent en 53.538 secondes, puis
+tous les certificats sont reproduits ; durée totale 196.072 secondes.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**

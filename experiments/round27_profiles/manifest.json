@@ -1,0 +1,37 @@
+{
+  "base": "dd23b6b",
+  "commands": [
+    "python3 experiments/round27_profiles/build.py /tmp/round27_profiles.json",
+    "python3 experiments/round27_profiles/check.py /tmp/round27_profiles.json",
+    "python3 experiments/round27_profiles/reproduce.py"
+  ],
+  "kind": "round27_profiles_manifest_v1",
+  "max_compute_processes": 1,
+  "minimal_profiles": 16,
+  "per_experiment_seconds": 470,
+  "scope": [
+    "experiments/round27_profiles/",
+    "proofs/global_minimal_profile_question.md"
+  ],
+  "selected_classes": 3,
+  "sha256": {
+    "experiments/round19/analyze_obstruction.py": "3b1e111e53bc43b7c7edd750fa81315b660c2e5ef5fed844b03415b1e1eb073e",
+    "experiments/round19/explore_attainment.py": "b615d0526977ef1cc216501ae0e205051571d524a534954d30c6aaf74918e4a1",
+    "experiments/round21_escape/build_profiles.py": "701c4bba4e4182a3f92b376563930805f3557284c1ad2afaa19a67e7d9836187",
+    "experiments/round21_escape/search.py": "3f8338c338079533150f03595e45d745f6eac638225dda57ccd435032be1963a",
+    "experiments/round27_profiles/README.md": "b30fbe4ce3a3749789ffb7e9155727e6762beb8f130280d0f3abc678587fb9fd",
+    "experiments/round27_profiles/build.py": "0c20f1a3b2c873d96bad578b21f9e34496ee87575f9a5f9fcee247c60ffbe4ac",
+    "experiments/round27_profiles/cases.json": "8bf6f89b62cc045066a584412f5599e7598be5f5c7232d4b76a613c27ae170a8",
+    "experiments/round27_profiles/check.py": "e5dd3aa55d6d767ce206b2ca33dc26f08b75a255e2a66a0c2b478fb2c8250429",
+    "experiments/round27_profiles/reproduce.py": "d05daf1e9d2c2038dcb48003207a3d10ba301b7de20d91035ae4a646c1057584",
+    "experiments/round27_profiles/runs.md": "73cecd0c9fb694535096cb2e82b6fa5006441223149c49a01d6367c249cac182",
+    "experiments/round27_profiles/verification.json": "d5223c799d5856d2f9314ba224487455dcb1588d61b6faf05916c59aaa323ff2",
+    "proofs/balanced_profile_obstruction.md": "879c46cf0d9f1c577e526300216ddbf2a9ea6f41b4a408113c620ef3c2ad1705",
+    "proofs/block_profile_reduction.md": "038d3b6b97bba8a456f5a36e10feaa359825de578083949a63fd661ca25a2279",
+    "proofs/equal_fraction_obstruction.md": "5655fc41a47f719633807b21799825139570a53a8d6bd86a8ebde7b96f69bf1b",
+    "proofs/global_minimal_profile_question.md": "5100465950a758ec8e99627d27df528223d02539872062f38de65e89127f794b",
+    "proofs/integer_gap_limit.md": "129905ebefb16db3e833e334585b4e06d02089d831f98726e24cf64387240227",
+    "proofs/uniform_profile_radius.md": "5bb0136a42e9f78bf145aa53704f1ee9147477b60bac53eae6af4b7baabc7d28",
+    "proofs/variance_escape.md": "91a9ca9072f1bcecafdec75a0c1ae18e4a6a606d23d8ccb9d184be54bbae2705"
+  }
+}

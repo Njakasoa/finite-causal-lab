@@ -1,0 +1,1 @@
+Autorisation explicite de transmettre la tâche mathématique et uniquement RESEARCH_QUESTION.md et proofs/integer_gap_limit.md via la CLI Claude WSL. Délai utilisateur1800s. Aucun autre document transmis, aucun outil Claude autorisé. Modèle servi claude-opus-5-5, effort high demandé. Une seule invocation dans cette boucle.
