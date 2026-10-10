@@ -3,6 +3,31 @@
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
 
 
+## Vingt-cinquième boucle — rayon universel et minima globaux
+
+Base1525138. BP ferme deux minima globaux (trois classes avec miroir) :
+m11T3r4q29/39mod42 C63438732/5486524417 ; m12T3r5q2mod35
+C848578325/72370962432. Quinze anciens profils strictement dominés,
+trois fermés ; douze énergies fixées restent ouvertes. Reproduction BP PASS.
+
+UR calcule le spectre de B0 et borne tous les profils compétitifs :
+N≤TE0≤(T−1)N0/(T−2), T≥3. BR ramène la liste à O_T(m^(T−1)),
+avec l'algorithme théorique FA ; pas de moteur QE exécuté.
+SE, proposé par Claude, construit une famille infinie non commensurable
+atteignant la borne de norme lorsque les proportions de marquage sont
+entières dans chaque type. La nécessité arithmétique seule reste insuffisante
+pour conclure ; erreur logique finale Claude corrigée et conservée.
+
+Douze contrôles spectraux complets, deux témoins SE et graines q129/q510,
+huit altérations rejetées ; BP ajoute14contrôles négatifs. Claude terminé
+en547,332s, Opus5.5High demandé et modèle servi vérifié, plafond1800s,
+deux documents autorisés uniquement. Sol6.1Max pour le lot et la revue.
+Registre FCL121–125, preuves BP/UR/SE et notes experiments/round25/notes.md.
+Validation globale PASS :415tests en53.810s puis toutes les reproductions exactes, total186.569s. Nouveau lot5.782s,50empreintes et22altérations rejetées (8root+14Sol).
+Journaux reports/round25_validation.log et round25_reproduction.log.
+Nouveauté et percée majeure non établies ;
+audit primaire literature/round25.md. Objectif actif.
+
 ## Vingt-quatrième boucle — profil quartique et rationalité invariante — vérifiés
 
 Base2e3cb75f675c8070c34c3da42758ed9659623519. IP réfute la rationalité de

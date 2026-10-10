@@ -1,0 +1,36 @@
+"""Bounded sequential reproduction of global profiles, uniform radius and product equality."""
+from pathlib import Path
+from hashlib import sha256
+import argparse,json,signal,subprocess,sys,tempfile,time
+ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
+
+def inventory():
+ paths=[]
+ for name in ('round25','round25_balanced','round25_claude'):
+  paths.extend(p for p in (ROOT/'experiments'/name).iterdir()if p.is_file()and not(name=='round25'and p.name=='reproduction.json'))
+ paths.extend(ROOT/p for p in ('proofs/balanced_profile_obstruction.md','proofs/uniform_profile_radius.md','proofs/uniform_profile_radius_review.md','proofs/scalar_equality_product.md','literature/round25.md'))
+ return {str(p.relative_to(ROOT)):sha256(p.read_bytes()).hexdigest()for p in sorted(paths)}
+
+def run(report=None):
+ start=time.monotonic();before=inventory()
+ if report is None:assert before==json.loads((ROOT/'experiments/round25/reproduction.json').read_text())['sha256'],'provenance changed'
+ from experiments.round25.verify_controls import check
+ from experiments.round25.audit_corruptions import run as negative
+ controls=check(json.loads((ROOT/'experiments/round25/controls.json').read_text()));assert controls==json.loads((ROOT/'experiments/round25/control_verification.json').read_text())
+ corruptions=negative();assert corruptions==json.loads((ROOT/'experiments/round25/corruptions.json').read_text())
+ with tempfile.TemporaryDirectory(prefix='finite-causal-round25-')as tmp:
+  out=Path(tmp)/'controls.json';subprocess.run([sys.executable,'-B','experiments/round25/build_controls.py',str(out)],cwd=ROOT,check=True,capture_output=True,timeout=480)
+  assert out.read_bytes()==(ROOT/'experiments/round25/controls.json').read_bytes()
+ sol=json.loads(subprocess.run([sys.executable,'-B','experiments/round25_balanced/reproduce.py'],cwd=ROOT,check=True,capture_output=True,text=True,timeout=480).stdout)
+ manifest=json.loads((ROOT/'experiments/round25_balanced/manifest.json').read_text())
+ for rec in manifest['files']+manifest['dependencies']:assert sha256((ROOT/rec['path']).read_bytes()).hexdigest()==rec['sha256'],rec['path']
+ meta=json.loads((ROOT/'experiments/round25_claude/metadata.json').read_text())
+ for name,digest in meta['sha256'].items():assert sha256((ROOT/'experiments/round25_claude'/name).read_bytes()).hexdigest()==digest,name
+ assert meta['status']=='success'and meta['served_models']==['claude-opus-5-5']
+ assert inventory()==before,'sources changed during verification'
+ result=dict(status='PASS',controls=controls,corruptions=corruptions,sol=sol,claude_status=meta['status'],all_certificate_bytes_identical=True,sha256=before,max_simultaneous_local_computations=1,local_process_limit_seconds=590,elapsed_seconds=time.monotonic()-start)
+ if report:
+  with report.open('x')as f:f.write(json.dumps(result,indent=2,sort_keys=True)+'\n')
+ return result
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--report',type=Path);args=p.parse_args();signal.alarm(590);print(json.dumps(run(args.report),indent=2,sort_keys=True))

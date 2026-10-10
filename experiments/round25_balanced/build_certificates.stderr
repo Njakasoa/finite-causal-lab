@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round25_balanced/build_certificates.py", line 103, in <module>
+    if __name__=='__main__':signal.alarm(470);main(Path(sys.argv[1]))
+                                              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round25_balanced/build_certificates.py", line 91, in main
+    source=sources[row['origin']['path']][row['origin']['line']-1];dual=source.get('eigen_dual');assert dual and dual['feasible']is False
+                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

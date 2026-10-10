@@ -1925,6 +1925,105 @@
         "experiments/round24_reduced/reproduction.json"
       ],
       "novelty": "Nouveauté et importance majeure non établies ; antécédents primaires dans literature/round24.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-121",
+      "statement": "Deux énergies globales IG à T3 : m11,r4,q29/39mod42 et m12,r5,q2mod35 donnent respectivement C63438732/5486524417 et848578325/72370962432.",
+      "hypotheses": "Tous profils CP éventuels, bornes de norme et comparaison exhaustive des profils minimaux ; pas de valeur spectrale exacte à q fini.",
+      "dependencies": [
+        "IG",
+        "CP",
+        "BP"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels indépendants, portée finie explicitée"
+      ],
+      "evidence": [
+        "proofs/balanced_profile_obstruction.md",
+        "experiments/round25_balanced/certificates.json",
+        "experiments/round25_balanced/verify_certificates.py"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; literature/round25.md attribue les outils connus. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-122",
+      "statement": "Quinze des18anciens profils ouverts sont strictement exclus du minimum global, les3autres fermés rationnellement ; douze énergies fixées restent ouvertes.",
+      "hypotheses": "Archives round23 nommées ;14Farkas et1obstruction de variance, concurrents exacts. Aucune extrapolation universelle.",
+      "dependencies": [
+        "BP",
+        "AC"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels indépendants, portée finie explicitée"
+      ],
+      "evidence": [
+        "experiments/round25_balanced/RESULTS.md",
+        "experiments/round25_balanced/certificates.json"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; literature/round25.md attribue les outils connus. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-123",
+      "statement": "À T≥3, tout profil globalement optimal satisfait N≤TE0≤(T−1)N0/(T−2), où E0 est aussi le minimum exact à B0 fixé.",
+      "hypotheses": "m,T,r fixés, classe CP ; B0 uniforme par couche. Le minimum à B0 fixé ne signifie pas que B0 soit optimal en B.",
+      "dependencies": [
+        "UR",
+        "IG",
+        "CP"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels indépendants, portée finie explicitée"
+      ],
+      "evidence": [
+        "proofs/uniform_profile_radius.md",
+        "proofs/uniform_profile_radius_review.md",
+        "experiments/round25/controls.json",
+        "experiments/round25/verify_controls.py"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; literature/round25.md attribue les outils connus. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-124",
+      "statement": "À T≥3 fixé, O_T(m^(T−1)) profils BR suffisent ; coût exact théorique O_T(m^(T−1)poly(log m)) avec FA.",
+      "hypotheses": "m numérique ; aucun moteur QE exécuté ; aucun optimum général à q fini ni rationalité générale.",
+      "dependencies": [
+        "UR",
+        "BR",
+        "FA"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels indépendants, portée finie explicitée"
+      ],
+      "evidence": [
+        "proofs/uniform_profile_radius.md",
+        "proofs/fixed_horizon_algebraicity.md"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; literature/round25.md attribue les outils connus. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-125",
+      "statement": "La borne de norme Lambda est atteinte si fL=fH=f avec lf,rf,Tf entiers ; une famille infinie non commensurable a la formule SE.4.",
+      "hypotheses": "La nécessité fL=fH,Tf entier lorsque h>0 ne constitue pas une suffisance générale. Deux exemples certifiés, preuve universelle produit distincte.",
+      "dependencies": [
+        "SE",
+        "CP",
+        "IG"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels indépendants, portée finie explicitée"
+      ],
+      "evidence": [
+        "proofs/scalar_equality_product.md",
+        "experiments/round25_claude/assessment.md",
+        "experiments/round25/controls.json",
+        "experiments/round25/verify_controls.py"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; literature/round25.md attribue les outils connus. Aucune formalisation compilée."
     }
   ]
 }

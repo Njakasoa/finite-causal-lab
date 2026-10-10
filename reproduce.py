@@ -98,6 +98,7 @@ def main():
     round_twenty_three = json.loads(command(["-B", "-m", "experiments.round23.reproduce"], echo_output=False))
     print("Two-round rational profiles and minimal-support circuit certificates: checks PASS")
     round_twenty_four = json.loads(command(["-B", "-m", "experiments.round24.reproduce"], echo_output=False))
+    round_twenty_five = json.loads(command(["-B", "-m", "experiments.round25.reproduce"], echo_output=False))
     print("Irrational fixed-profile energy, uniqueness and rational bounds: checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
                       "first_round_verified_cases": len(result["verified_cases"]),
@@ -177,6 +178,7 @@ def main():
                       "verifier_sha256": sha256((ROOT / "certificates/verify.py").read_bytes()).hexdigest(),
                       "rational_profiles_and_supports": {k:v for k,v in round_twenty_three.items() if k not in ("sha256", "elapsed_seconds")},
                       "irrational_profile": {k:v for k,v in round_twenty_four.items() if k not in ("sha256", "elapsed_seconds")},
+                      "global_profile_radius": {k:v for k,v in round_twenty_five.items() if k not in ("sha256", "elapsed_seconds")},
                       "total_seconds": round(time.perf_counter() - started, 3)}, indent=2))
 
 

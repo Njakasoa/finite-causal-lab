@@ -1,0 +1,284 @@
+{
+  "all_certificate_bytes_identical": true,
+  "claude_status": "success",
+  "controls": {
+    "radius": [
+      {
+        "basis_vectors": 3,
+        "cells": 6,
+        "energy": "4/5",
+        "parameters": [
+          2,
+          3,
+          1,
+          0
+        ]
+      },
+      {
+        "basis_vectors": 6,
+        "cells": 12,
+        "energy": "7/6",
+        "parameters": [
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      {
+        "basis_vectors": 8,
+        "cells": 56,
+        "energy": "29/33",
+        "parameters": [
+          3,
+          4,
+          1,
+          0
+        ]
+      },
+      {
+        "basis_vectors": 8,
+        "cells": 56,
+        "energy": "29/33",
+        "parameters": [
+          3,
+          4,
+          2,
+          1
+        ]
+      },
+      {
+        "basis_vectors": 9,
+        "cells": 54,
+        "energy": "1",
+        "parameters": [
+          4,
+          3,
+          1,
+          1
+        ]
+      },
+      {
+        "basis_vectors": 9,
+        "cells": 54,
+        "energy": "1",
+        "parameters": [
+          4,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "basis_vectors": 12,
+        "cells": 96,
+        "energy": "4/3",
+        "parameters": [
+          4,
+          4,
+          2,
+          0
+        ]
+      },
+      {
+        "basis_vectors": 12,
+        "cells": 90,
+        "energy": "205/174",
+        "parameters": [
+          5,
+          3,
+          2,
+          4
+        ]
+      },
+      {
+        "basis_vectors": 16,
+        "cells": 432,
+        "energy": "151/99",
+        "parameters": [
+          5,
+          4,
+          2,
+          3
+        ]
+      },
+      {
+        "basis_vectors": 15,
+        "cells": 96,
+        "energy": "25/12",
+        "parameters": [
+          6,
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "basis_vectors": 20,
+        "cells": 1125,
+        "energy": "16/15",
+        "parameters": [
+          6,
+          4,
+          1,
+          2
+        ]
+      },
+      {
+        "basis_vectors": 20,
+        "cells": 1125,
+        "energy": "16/15",
+        "parameters": [
+          6,
+          4,
+          5,
+          2
+        ]
+      }
+    ],
+    "scalar": [
+      {
+        "coefficient": "225/25088",
+        "compressed_cells": 60,
+        "parameters": [
+          16,
+          4,
+          6,
+          9
+        ],
+        "seed_cells": 95,
+        "seed_q": 129
+      },
+      {
+        "coefficient": "1323/250000",
+        "compressed_cells": 150,
+        "parameters": [
+          50,
+          5,
+          15,
+          6
+        ],
+        "seed_cells": 514,
+        "seed_q": 510
+      }
+    ],
+    "status": "PASS"
+  },
+  "corruptions": {
+    "rejected": [
+      "energy",
+      "weight",
+      "potential",
+      "spectrum",
+      "category",
+      "coefficient",
+      "seed",
+      "layer_mass"
+    ],
+    "status": "PASS"
+  },
+  "elapsed_seconds": 5.781808530999115,
+  "local_process_limit_seconds": 590,
+  "max_simultaneous_local_computations": 1,
+  "sha256": {
+    "experiments/round25/audit_corruptions.py": "ad3f54bc88484346547d7f9155140906d78f2f552d45f8d2be4e92d537b2756c",
+    "experiments/round25/build_controls.py": "e9ab084d6dae9604cbe9e72dd4d28c81605e467acbcef94de6c2ea338c3b2e61",
+    "experiments/round25/control_verification.json": "c208859306049d5827fb62aa38d92f6d85f5db6b696c8068344b865ded22c8b0",
+    "experiments/round25/controls.json": "4e10d59184370d14219d09d391f725a4117800241f3764eae4942bb50657c844",
+    "experiments/round25/corruptions.json": "6fe11c30154c91a35d9fe25ad79d32a1c8692ec550a6361b15550648acb45b23",
+    "experiments/round25/notes.md": "e6a17afa7e5d99113460549db41f9f9ed8ea4bb17bc9b94c9cf37ab921dec9bc",
+    "experiments/round25/reproduce.py": "892619322cb708320b907aab63b4084caa84b18d82889db17cb15c458151cb6c",
+    "experiments/round25/verify_controls.py": "cb3a1a253e34cb252bd53b60bae10562dbb66eeaad9930a7ce9efaba608a6e7e",
+    "experiments/round25_balanced/FAILURES.md": "99e74607416b492a0af891b1fc6ba7a637e415659f28d337efaaf359b4825e71",
+    "experiments/round25_balanced/RESULTS.md": "0c5653177d9b7106c8ea02e96a52f7caecee51c22f8d3e718939b4285febc6b8",
+    "experiments/round25_balanced/audit_corruptions.log": "64c0ae1597bb95f7db8aa9448b26444a737b2f35a1bf0224c2eb2bec62cf7fd3",
+    "experiments/round25_balanced/audit_corruptions.py": "6497d5791dbe6a9faae6ffee05dbdfed3a3e089ae561a5778f2d49c90c3be38d",
+    "experiments/round25_balanced/audit_corruptions.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round25_balanced/build_certificates.log": "29e764f669ef05e0b4cf6cd1e5439ab2cc0d34b44a90ff2fd05bf586e0979ecb",
+    "experiments/round25_balanced/build_certificates.py": "d4b81ba58c7ee3275c8c8168cb1bb867e86a372946845a2134ddd88f61350a1c",
+    "experiments/round25_balanced/build_certificates.stderr": "24a17fc241fe39b5386a8014985a80546675dd4864ac6adef4706f0d85902d83",
+    "experiments/round25_balanced/build_manifest.py": "79aa1cf63cf12e39d0b2b4faa4e47bd8ae4435e65060b80be6472e6af2f3b943",
+    "experiments/round25_balanced/certificates.json": "784ea944c8d9d634f1fe9742986998c7b5bf1459acae2498080f9100944c1aaa",
+    "experiments/round25_balanced/close_selected.py": "58caba7f99dca116b328e57073f8ab4f705bf0d0dfb766d5da5266cca220d496",
+    "experiments/round25_balanced/closures.json": "80cf2c974ec68bf3be737cb3780939f1e887ec4662f369c520bb3390ec85e88f",
+    "experiments/round25_balanced/closures.log": "b00050e71fd6a99acbe28718b511fd07e3da97aece1b6255a803115acf59178c",
+    "experiments/round25_balanced/manifest.json": "3492dfc746f418e406e1e3b2bb4b06a9bf914613198919352fab2eac9af994a8",
+    "experiments/round25_balanced/reproduce.log": "cc66b32051ad9b9241645a55b02550b5d0c5acaf3be121fa1de04aca07c3c360",
+    "experiments/round25_balanced/reproduce.py": "4c40fee2bb5e829c2ad0055fade495fbab74ec9c6ddb9fd38557920caaefe823",
+    "experiments/round25_balanced/reproduce.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round25_balanced/select.py": "74c4f1c8cd54c8b853b973924b1b54304c35636906606204c763b1195e29f714",
+    "experiments/round25_balanced/selection.json": "fd79b05c25b80bdc87d4ebc76ba831639c4b3890eb3185a08ec7623f0d86bcae",
+    "experiments/round25_balanced/selection.log": "5a5c359e0d3a43f434474b68cbf27e3dc717048e6daa6fc7948d8e86278aa06a",
+    "experiments/round25_balanced/targeted.json": "6ff155b1a168771e137dfa24745d5008ae6e68b66cbdeab29cd237240b3a04b7",
+    "experiments/round25_balanced/targeted.log": "c8c3df2b3dad2885d7d42acd40b00230b68bb7c03976149605abecc34f46836a",
+    "experiments/round25_balanced/targeted.py": "7956c489cfe0f68512a74db28aa59720b60b488726789d09aafe4eb37c766499",
+    "experiments/round25_balanced/verify_certificates.log": "c4468d86d8912b1f7de37d29a753d78225cb642da9e288850cfeff8ec90c8518",
+    "experiments/round25_balanced/verify_certificates.py": "b8dd0106d35c4f3b4649d155187ec28ee634db52c16a4c85933585f1b570cbf3",
+    "experiments/round25_balanced/verify_certificates.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round25_claude/approval_scope.md": "6738d112097bc830078fbd3b7d36a2e8c3772bc2e85b99eedd910330ba0fc33a",
+    "experiments/round25_claude/assessment.md": "e09753b9fff0bb511d4ec73d6008ebf4944a196c1bc5503dd7c1c6836aaddeb2",
+    "experiments/round25_claude/command.json": "83bdae48ab86bc0135bc229c6b516b57aa4141d438e0f5523dcfcf929f3abed3",
+    "experiments/round25_claude/input_snapshot.json": "f9c3c5ba58fed4143e77c31d4d8332f214e4a7056606e73992e3c915c6ff9e8a",
+    "experiments/round25_claude/invocation.py": "fc3857d1200706770df832feb043e2a5a18eb1db153d8071c045fc34ed373b53",
+    "experiments/round25_claude/metadata.json": "2992de90797d29d786844e20d9631acf78aaca7f66c71b88c4cbd0f5317bbef7",
+    "experiments/round25_claude/prompt.txt": "6878f62d4a5ffddd1e579169f05e3f591c5124bbe31d118557f04335ea5e602c",
+    "experiments/round25_claude/result.json": "4b0550e843f151f9e463b4590a8eff58ac821d346dd0348577344ed1f5cbb791",
+    "experiments/round25_claude/review.md": "a6b23294527989c195e45fe8297815839d958714b2fe14c40e8312e10a3870b9",
+    "experiments/round25_claude/run.json": "6fa86380033461cf19abc4484a9765c4ddb3bb386bc38344fc9049336c6d72d4",
+    "experiments/round25_claude/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "literature/round25.md": "7e34b4c264a716e8e15734f25d42cf3ca24ab85192f9d0f6031f7e819a9f7ea6",
+    "proofs/balanced_profile_obstruction.md": "879c46cf0d9f1c577e526300216ddbf2a9ea6f41b4a408113c620ef3c2ad1705",
+    "proofs/scalar_equality_product.md": "3187421fb2effdb36275f0514a0fccdbd8baeaf4d53f89b07d41c7b0d4dad49c",
+    "proofs/uniform_profile_radius.md": "5bb0136a42e9f78bf145aa53704f1ee9147477b60bac53eae6af4b7baabc7d28",
+    "proofs/uniform_profile_radius_review.md": "57fd3327058ed87fbb7c1822877677fb0a6d98b65d7bad2d07cd4eb465efd557"
+  },
+  "sol": {
+    "direct_closures": [
+      2,
+      4,
+      6
+    ],
+    "global_minima": [
+      {
+        "energy": "71926/34067",
+        "ig_coefficient": "63438732/5486524417",
+        "nonminimal_norm_bound": "157/63",
+        "other_scalar_bound": "26450/12277",
+        "parameters": [
+          11,
+          3,
+          4,
+          29
+        ]
+      },
+      {
+        "energy": "692717/327198",
+        "ig_coefficient": "848578325/72370962432",
+        "nonminimal_norm_bound": "88/35",
+        "other_scalar_bound": "18818/8367",
+        "parameters": [
+          12,
+          3,
+          5,
+          2
+        ]
+      }
+    ],
+    "mirror_closures": [
+      1,
+      3,
+      5
+    ],
+    "negative_checks": 14,
+    "regenerated": [
+      "certificates.json",
+      "selection.json"
+    ],
+    "seconds": 2.7493126159970416,
+    "status": "PASS",
+    "strict_global_exclusions": 15,
+    "verified_dependencies": 20,
+    "verified_files": 24
+  },
+  "status": "PASS"
+}

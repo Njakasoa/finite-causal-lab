@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Profil irrationnel certifié à trois tours, le 10 octobre 2026.**
+**Rayon universel des profils compétitifs, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -22,8 +22,8 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round24_validation.log` : 415 tests passent en 53.082 secondes, puis
-tous les certificats sont reproduits ; durée totale 180.12 secondes.
+`reports/round25_validation.log` : 415 tests passent en 53.810 secondes, puis
+tous les certificats sont reproduits ; durée totale 186.569 secondes.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
@@ -82,6 +82,22 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 PYTHONPATH=src python3 -m experiments.run --output /tmp/finite-causal-results
 python3 certificates/verify.py /tmp/finite-causal-results/certificate.json
 ```
+
+## Un domaine global de recherche beaucoup plus petit
+
+La [preuve UR](proofs/uniform_profile_radius.md) donne pour T≥3 une borne
+explicite sur tous les profils optimaux. Avec BR, il suffit d'examiner
+O_T(m^(T−1)) profils à horizon fixé. Le calcul continu utilise encore
+l'algorithme théorique FA ; aucun moteur d'élimination n'est exécuté.
+
+La [preuve BP](proofs/balanced_profile_obstruction.md) calcule deux nouveaux
+minima globaux et exclut les18anciens candidats irrationnels globaux :
+quinze sont dominés, trois fermés rationnellement. Douze énergies à profil
+fixé restent ouvertes. La [famille SE](proofs/scalar_equality_product.md),
+proposée par Claude puis corrigée et vérifiée, atteint une borne explicite
+pour une infinité de paramètres non commensurables. Ces résultats ne
+résolvent pas la rationalité globale générale. L'[audit primaire](literature/round25.md)
+attribue les outils connus ; nouveauté et importance majeure restent ouvertes.
 
 ## Un profil irrationnel à trois tours
 

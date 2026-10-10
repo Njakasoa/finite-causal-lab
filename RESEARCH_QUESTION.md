@@ -927,3 +927,20 @@ démontre la rationalité lorsque dim(U^G)≤2, ou dim3avecunmodfixé, sous
 positivité d'une référenceB0 surU. Cela délimite une classe structurelle
 à éviter pour chercher une irrationalité globale. Les outils minimax et
 coniques sont attribués ; aucune priorité historique n'est établie.
+
+
+## Boucle25 — réduction du domaine global
+
+UR borne tous les profils optimaux pour T≥3 par N≤TE0≤(T−1)N0/(T−2).
+Le spectre exact du couplage uniforme B0 donne E0=min_delta E(B0,delta).
+Avec BR, O_T(m^(T−1)) profils suffisent à FA. Aucun moteur QE exécuté.
+BP résout deux minima globaux supplémentaires (m11T3r4q29/39mod42 et
+m12T3r5q2mod35) et exclut tous les18anciens candidats comme sources
+d'irrationalité globale ; douze énergies fixées restent ouvertes.
+SE donne une famille infinie non commensurable d'égalité à la borne de norme
+par produit de sous-ensembles uniformes. L'égalité exige, si h>0,
+fL=fH=f et Tf entier ; la suffisance générale de ces seules conditions reste
+ouverte. Ne pas en déduire qu'une irrationalité globale exigerait fL≠fH.
+L'audit rapproche SE de la mixabilité de Bernoulli connue. Nouveauté et
+importance majeure restent non établies. Cible : structure globale sous
+contraintes conjointes de couches, au-delà de profils fixés non compétitifs.
