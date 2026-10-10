@@ -2,6 +2,41 @@
 
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
 
+## Vingtième boucle : famille infinie et constante universelle
+
+Base1e3dd0bd6820c67ec616d6bd8fc5278598bdb887. FC couvre r pair>=2,T3,
+m=2r+1,q≡1+3r/2 modulo3r(r+1)/gcd(r+2,6). Un sommet marqué impose une
+covariance incompatible avec AC malgré une face de variance réalisable.
+Graines et incréments entiers explicites ; profil minimal unique à symétries
+près. Le défaut vaut4(r+2)(r−1)/[3(r+1)(9r²+4r−4)]>0.
+
+FX calcule pour r pair>=4 la limite entière C(r) de q³(M_q−lambda_q) :
+3r²(r+1)²(108r⁴+5r³−160r²−28r+48)/[16(2r+1)^5(12r⁴+13r³−12r²−18r−4)].
+Neuf orbites positives, inverse explicite, dual global sur13orbites. L'optimum
+conserve la variance minimale, mais dépasse strictement AC ; les autres
+profils sont éventuellement exclus. La formule intérieure ne s'applique pas
+à r2, traité par VO. Pas d'optimum exact général à q fini. Récupération IG
+à epsilon fixé avant q→infini, puis epsilon→0, sur toute la classe.
+
+Un lot Sol6.1Max construit FC et relit FX ; un lot ClaudeOpus5.5High via WSL
+construit la pénalité QC. Modèle Claude confirmé, succès en540,797s, outils
+désactivés ; seuls les deux fichiers autorisés et la tâche ont été envoyés.
+Son cas d'égalité impossible a été corrigé dans QC.5. Le gradient exact donne
+la borne VO5832/498575, pas la constante optimale. Réponse brute conservée.
+
+Vérificateur FX indépendant : identités de degré<=352,353 zéros rationnels,
+29 certificats de signes par coefficients translatés. L'universalité repose
+sur ces arguments algébriques, pas une grille. Lot FC :8valeurs de r,
+92332cellules de face,1465cellules de graines/incréments,5mutations rejetées.
+10tests ciblés FX/QC PASS ; revue indépendante de86identités par coefficients.
+Validation globale PASS :368tests en55,172s, toutes les reproductions exactes,
+total136,185s. Nouveau lot :2certificats identiques,45empreintes,4,086s.
+Journal reports/round20_validation.log ; patch reports/nineteenth-milestone.patch
+basé sur1e3dd0b, dernier commit accessible par git log -1.
+Registre FCL-092 à095. Preuves FC,FX,QC ; revue reports/round20_review.md.
+Pukelsheim–Rieder1992 audité : arrondis et constantes périodiques connus.
+Nouveauté, importance majeure et formalisation compilée NON établies.
+
 ## Dix-neuvième boucle : obstruction structurelle et dual exact
 
 Base9dfacdb569c843fa793d4865e66ab17174c706a9 ;342tests précédents et toutes
@@ -752,24 +787,20 @@ Les 34 cas,4 régimes,10 histogrammes,256 paires et tout round5 passent encore.
 Audits antérieurs conservés : rang1 Kubjas–Rosen connu ; reset Yang2023 sous
 KL, TV locale Wu–Noé2010 ; sMPS/NTT positives et compatibilité des coupures.
 OpenAI catalogue au commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb, audit
-initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-091.
+initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-095.
 
 ## Prochaine action précise
 
-1. Préserver IG, AC, SC et VO, ainsi que les familles binaires et ternaires.
-2. Partir de VO.3 pour chercher un critère combinatoire de covariance forcée
-   qui traite une famille de paramètres ; distinguer échec des degrés,
-   échec propre et défaut de graine entière. Les systèmes archivés donnent
-   des pistes, sans preuve générale de couverture.
-3. Auditer ce critère dans les textes primaires de c-optimalité contrainte
-   et de couplages extrémaux. Éviter d’accumuler des exemples sans cible
-   structurelle. La nouveauté et l’importance majeure restent ouvertes.
-4. Conserver la délégation équilibrée Sol6.1Max / ClaudeOpus5.5High via WSL.
-   Le périmètre d’envoi explicitement autorisé est la tâche mathématique,
-   RESEARCH_QUESTION.md et proofs/integer_gap_limit.md ; pas d’autre fichier.
-5. Validation globale terminée. Conserver le commit local du jalon et le patch
-   reports/eighteenth-milestone.patch basé sur9dfacdb, ainsi que les échecs
-   de schéma, les contrôles négatifs et leurs empreintes.
+1. Préserver IG, AC, SC, VO, FC, FX, QC et leurs contre-exemples.
+2. Chercher une condition structurelle distinguant les optima qui restent
+   sur la face de variance minimale de ceux qui doivent augmenter la variance.
+   FX fournit une famille du premier type ; il ne prouve pas l'universalité.
+3. Auditer précisément la formule et le mécanisme dans les textes primaires
+   de c-optimalité contrainte, arrondis de plans et couplages extrémaux.
+   La nouveauté et l'importance majeure restent ouvertes.
+4. Garder les lots moitié Sol6.1Max/moitié ClaudeOpus5.5High via WSL ; l'envoi
+   autorisé couvre la tâche, RESEARCH_QUESTION.md et proofs/integer_gap_limit.md.
+5. Préserver le jalon local et son patch, les échecs et toutes les empreintes.
 
 ## Dépôt
 
@@ -787,5 +818,6 @@ reports/fourteenth-milestone.patch, basé sur 41816fc. Le quinzième utilise
 reports/fifteenth-milestone.patch, basé sur 317b5de ; dernier commit via git log -1.
 Le seizième utilise reports/sixteenth-milestone.patch, basé sur abbcf1b.
 Le dix-huitième utilise reports/eighteenth-milestone.patch, basé sur9dfacdb.
+Le dix-neuvième utilise reports/nineteenth-milestone.patch, basé sur1e3dd0b.
 Aucun push, publication, contact, paiement, licence,
 installation globale, tâche planifiée ou calcul laissé en arrière-plan.

@@ -1,0 +1,609 @@
+{
+  "commands": [
+    "python3 -B certificates/forced_family_exact.py experiments/round20/symbolic_family_candidate.json",
+    "python3 -B experiments/round20_family/review_coefficients.py",
+    "python3 -B experiments/round20/audit_claude.py"
+  ],
+  "identity_degree_audit": {
+    "common_denominator_degree": 86,
+    "distinct_points": 353,
+    "independent_method": "Coefficient comparison after using explicit denominators 3rlJ and 6P; does not import generator, symbolic algebra, or checker.",
+    "maximum_lifted_numerator_degree": 87,
+    "root_checker_bound": 352
+  },
+  "independent_coefficient_checks": [
+    {
+      "cross_multiplied_degree": 8,
+      "identity": "archived weight (2, 0, 2)"
+    },
+    {
+      "cross_multiplied_degree": 9,
+      "identity": "archived weight (2, 0, 1)"
+    },
+    {
+      "cross_multiplied_degree": 6,
+      "identity": "archived weight (2, 0, 0)"
+    },
+    {
+      "cross_multiplied_degree": -1,
+      "identity": "archived weight (1, 2, 2)"
+    },
+    {
+      "cross_multiplied_degree": -1,
+      "identity": "archived weight (1, 1, 2)"
+    },
+    {
+      "cross_multiplied_degree": 6,
+      "identity": "archived weight (1, 1, 1)"
+    },
+    {
+      "cross_multiplied_degree": -1,
+      "identity": "archived weight (1, 0, 2)"
+    },
+    {
+      "cross_multiplied_degree": 6,
+      "identity": "archived weight (1, 0, 1)"
+    },
+    {
+      "cross_multiplied_degree": -1,
+      "identity": "archived weight (0, 2, 2)"
+    },
+    {
+      "cross_multiplied_degree": 9,
+      "identity": "archived weight (0, 1, 2)"
+    },
+    {
+      "cross_multiplied_degree": 11,
+      "identity": "archived weight (0, 1, 1)"
+    },
+    {
+      "cross_multiplied_degree": 6,
+      "identity": "archived weight (0, 0, 2)"
+    },
+    {
+      "cross_multiplied_degree": 8,
+      "identity": "archived weight (0, 0, 1)"
+    },
+    {
+      "cross_multiplied_degree": 7,
+      "identity": "archived h 0"
+    },
+    {
+      "cross_multiplied_degree": 1,
+      "identity": "archived K 0"
+    },
+    {
+      "cross_multiplied_degree": 2,
+      "identity": "archived delta 0"
+    },
+    {
+      "cross_multiplied_degree": 8,
+      "identity": "archived h 1"
+    },
+    {
+      "cross_multiplied_degree": 0,
+      "identity": "archived K 1"
+    },
+    {
+      "cross_multiplied_degree": 3,
+      "identity": "archived delta 1"
+    },
+    {
+      "cross_multiplied_degree": 7,
+      "identity": "archived h 2"
+    },
+    {
+      "cross_multiplied_degree": 1,
+      "identity": "archived K 2"
+    },
+    {
+      "cross_multiplied_degree": 2,
+      "identity": "archived delta 2"
+    },
+    {
+      "cross_multiplied_degree": 7,
+      "identity": "archived h 3"
+    },
+    {
+      "cross_multiplied_degree": 1,
+      "identity": "archived K 3"
+    },
+    {
+      "cross_multiplied_degree": 2,
+      "identity": "archived delta 3"
+    },
+    {
+      "cross_multiplied_degree": 7,
+      "identity": "archived h 4"
+    },
+    {
+      "cross_multiplied_degree": 1,
+      "identity": "archived K 4"
+    },
+    {
+      "cross_multiplied_degree": 2,
+      "identity": "archived delta 4"
+    },
+    {
+      "cross_multiplied_degree": 8,
+      "identity": "archived h 5"
+    },
+    {
+      "cross_multiplied_degree": 0,
+      "identity": "archived K 5"
+    },
+    {
+      "cross_multiplied_degree": 3,
+      "identity": "archived delta 5"
+    },
+    {
+      "cross_multiplied_degree": 6,
+      "identity": "degree layer 1 category 0"
+    },
+    {
+      "cross_multiplied_degree": 5,
+      "identity": "degree layer 1 category 1"
+    },
+    {
+      "cross_multiplied_degree": 6,
+      "identity": "degree layer 1 category 2"
+    },
+    {
+      "cross_multiplied_degree": 6,
+      "identity": "degree layer 1 category 3"
+    },
+    {
+      "cross_multiplied_degree": 6,
+      "identity": "degree layer 1 category 4"
+    },
+    {
+      "cross_multiplied_degree": 5,
+      "identity": "degree layer 1 category 5"
+    },
+    {
+      "cross_multiplied_degree": 6,
+      "identity": "degree layer 2 category 0"
+    },
+    {
+      "cross_multiplied_degree": 5,
+      "identity": "degree layer 2 category 1"
+    },
+    {
+      "cross_multiplied_degree": 6,
+      "identity": "degree layer 2 category 2"
+    },
+    {
+      "cross_multiplied_degree": 6,
+      "identity": "degree layer 2 category 3"
+    },
+    {
+      "cross_multiplied_degree": 6,
+      "identity": "degree layer 2 category 4"
+    },
+    {
+      "cross_multiplied_degree": 5,
+      "identity": "degree layer 2 category 5"
+    },
+    {
+      "cross_multiplied_degree": 9,
+      "identity": "inverse category 0"
+    },
+    {
+      "cross_multiplied_degree": 9,
+      "identity": "inverse category 1"
+    },
+    {
+      "cross_multiplied_degree": 9,
+      "identity": "inverse category 2"
+    },
+    {
+      "cross_multiplied_degree": 9,
+      "identity": "inverse category 3"
+    },
+    {
+      "cross_multiplied_degree": 9,
+      "identity": "inverse category 4"
+    },
+    {
+      "cross_multiplied_degree": 9,
+      "identity": "inverse category 5"
+    },
+    {
+      "cross_multiplied_degree": -1,
+      "identity": "A centering"
+    },
+    {
+      "cross_multiplied_degree": -1,
+      "identity": "B centering"
+    },
+    {
+      "cross_multiplied_degree": 3,
+      "identity": "critical h identity"
+    },
+    {
+      "cross_multiplied_degree": 6,
+      "identity": "closed energy numerator"
+    },
+    {
+      "cross_multiplied_degree": 4,
+      "identity": "norm numerator"
+    },
+    {
+      "cross_multiplied_degree": 4,
+      "identity": "variance floor numerator"
+    },
+    {
+      "cross_multiplied_degree": 9,
+      "identity": "candidate variance numerator"
+    },
+    {
+      "cross_multiplied_degree": 14,
+      "identity": "archived potential 0"
+    },
+    {
+      "cross_multiplied_degree": 16,
+      "identity": "archived potential 1"
+    },
+    {
+      "cross_multiplied_degree": 14,
+      "identity": "archived potential 2"
+    },
+    {
+      "cross_multiplied_degree": -1,
+      "identity": "archived potential 3"
+    },
+    {
+      "cross_multiplied_degree": -1,
+      "identity": "archived potential 4"
+    },
+    {
+      "cross_multiplied_degree": 16,
+      "identity": "archived potential 5"
+    },
+    {
+      "cross_multiplied_degree": 14,
+      "identity": "archived potential 6"
+    },
+    {
+      "cross_multiplied_degree": 16,
+      "identity": "archived potential 7"
+    },
+    {
+      "cross_multiplied_degree": 14,
+      "identity": "archived potential 8"
+    },
+    {
+      "cross_multiplied_degree": -1,
+      "identity": "archived potential 9"
+    },
+    {
+      "cross_multiplied_degree": -1,
+      "identity": "archived potential 10"
+    },
+    {
+      "cross_multiplied_degree": 16,
+      "identity": "archived potential 11"
+    },
+    {
+      "cross_multiplied_degree": 4,
+      "identity": "d numerator"
+    },
+    {
+      "cross_multiplied_degree": -1,
+      "identity": "simplified dual slack (0, 0, 1)"
+    },
+    {
+      "cross_multiplied_degree": -1,
+      "identity": "simplified dual slack (0, 0, 2)"
+    },
+    {
+      "cross_multiplied_degree": -1,
+      "identity": "simplified dual slack (0, 1, 1)"
+    },
+    {
+      "cross_multiplied_degree": -1,
+      "identity": "simplified dual slack (0, 1, 2)"
+    },
+    {
+      "cross_multiplied_degree": 8,
+      "identity": "simplified dual slack (0, 2, 2)"
+    },
+    {
+      "cross_multiplied_degree": -1,
+      "identity": "simplified dual slack (1, 0, 1)"
+    },
+    {
+      "cross_multiplied_degree": 8,
+      "identity": "simplified dual slack (1, 0, 2)"
+    },
+    {
+      "cross_multiplied_degree": -1,
+      "identity": "simplified dual slack (1, 1, 1)"
+    },
+    {
+      "cross_multiplied_degree": 8,
+      "identity": "simplified dual slack (1, 1, 2)"
+    },
+    {
+      "cross_multiplied_degree": 8,
+      "identity": "simplified dual slack (1, 2, 2)"
+    },
+    {
+      "cross_multiplied_degree": -1,
+      "identity": "simplified dual slack (2, 0, 0)"
+    },
+    {
+      "cross_multiplied_degree": -1,
+      "identity": "simplified dual slack (2, 0, 1)"
+    },
+    {
+      "cross_multiplied_degree": -1,
+      "identity": "simplified dual slack (2, 0, 2)"
+    },
+    {
+      "cross_multiplied_degree": 8,
+      "identity": "archived exact energy"
+    },
+    {
+      "cross_multiplied_degree": 17,
+      "identity": "archived exact constant"
+    },
+    {
+      "cross_multiplied_degree": 17,
+      "identity": "archived scalar bound"
+    },
+    {
+      "cross_multiplied_degree": 17,
+      "identity": "archived next-profile bound"
+    }
+  ],
+  "positive_shift_certificates": {
+    "3(N+2)-D numerator": {
+      "at_four_coefficients": [
+        "42552",
+        "38520",
+        "13002",
+        "1940",
+        "108"
+      ],
+      "degree": 4
+    },
+    "3N-D numerator": {
+      "at_four_coefficients": [
+        "20952",
+        "19080",
+        "6468",
+        "968",
+        "54"
+      ],
+      "degree": 4
+    },
+    "J": {
+      "at_four_coefficients": [
+        "2466",
+        "1869",
+        "455",
+        "36"
+      ],
+      "degree": 3
+    },
+    "P": {
+      "at_four_coefficients": [
+        "3636",
+        "3582",
+        "1296",
+        "205",
+        "12"
+      ],
+      "degree": 4
+    },
+    "g numerator": {
+      "at_four_coefficients": [
+        "9540",
+        "9708",
+        "3635",
+        "595",
+        "36"
+      ],
+      "degree": 4
+    },
+    "other-profile exclusion numerator": {
+      "at_four_coefficients": [
+        "583417728",
+        "1095407712",
+        "893629152",
+        "413926704",
+        "119118888",
+        "21817034",
+        "2484380",
+        "160866",
+        "4536"
+      ],
+      "degree": 8
+    },
+    "strict scalar gap numerator": {
+      "at_four_coefficients": [
+        "93312",
+        "137376",
+        "82944",
+        "26280",
+        "4608",
+        "424",
+        "16"
+      ],
+      "degree": 6
+    },
+    "weight numerator (0, 0, 1)": {
+      "at_four_coefficients": [
+        "325512",
+        "508104",
+        "322290",
+        "106508",
+        "19384",
+        "1846",
+        "72"
+      ],
+      "degree": 6
+    },
+    "weight numerator (0, 0, 2)": {
+      "at_four_coefficients": [
+        "147960",
+        "166392",
+        "73350",
+        "15908",
+        "1702",
+        "72"
+      ],
+      "degree": 5
+    },
+    "weight numerator (0, 1, 1)": {
+      "at_four_coefficients": [
+        "102168",
+        "156312",
+        "102456",
+        "36571",
+        "7418",
+        "803",
+        "36"
+      ],
+      "degree": 6
+    },
+    "weight numerator (0, 1, 2)": {
+      "at_four_coefficients": [
+        "16200",
+        "32040",
+        "21270",
+        "6382",
+        "896",
+        "48"
+      ],
+      "degree": 5
+    },
+    "weight numerator (1, 0, 1)": {
+      "at_four_coefficients": [
+        "118368",
+        "139032",
+        "64152",
+        "14566",
+        "1630",
+        "72"
+      ],
+      "degree": 5
+    },
+    "weight numerator (1, 1, 1)": {
+      "at_four_coefficients": [
+        "29592",
+        "39690",
+        "21009",
+        "5486",
+        "707",
+        "36"
+      ],
+      "degree": 5
+    },
+    "weight numerator (2, 0, 0)": {
+      "at_four_coefficients": [
+        "295920",
+        "406764",
+        "229896",
+        "68491",
+        "11358",
+        "995",
+        "36"
+      ],
+      "degree": 6
+    },
+    "weight numerator (2, 0, 1)": {
+      "at_four_coefficients": [
+        "164160",
+        "297072",
+        "213768",
+        "79064",
+        "15966",
+        "1678",
+        "72"
+      ],
+      "degree": 6
+    },
+    "weight numerator (2, 0, 2)": {
+      "at_four_coefficients": [
+        "131760",
+        "159012",
+        "75702",
+        "17814",
+        "2076",
+        "96"
+      ],
+      "degree": 5
+    }
+  },
+  "qc_appendix_review": {
+    "bound": "5832/498575",
+    "equality_correction": "rho>0 and Lr=Lambda*r cannot occur; finite reciprocal equality requires rho=0",
+    "gradient": [
+      "82/45",
+      "22/81",
+      "988/405",
+      "848/405",
+      "2464/405"
+    ],
+    "mu": "127/3645",
+    "scalar_gap": "41148/555911125",
+    "status": "PASS"
+  },
+  "review_findings": {
+    "analytic_items": [
+      "global dual covers nonsymmetric tensors",
+      "strict other-profile exclusion with fixed layer fractions",
+      "integer recovery on the full arithmetic class with epsilon fixed before q",
+      "universal identity degree accounting G=86 H=87 and degree<=352",
+      "QC reciprocal singular cases and positive-gradient certificate"
+    ],
+    "compiled_formalization": false,
+    "historical_novelty_established": false,
+    "mathematical_errors_identified": []
+  },
+  "review_scope": "Independent coefficient-level check of all displayed primal, inverse, simplified dual and strict exclusion formulas; analytic recovery and degree-bound audit separately documented.",
+  "root_checker_execution": {
+    "central_orbits": 13,
+    "degree_bound": 352,
+    "distinct_exact_identity_points": 353,
+    "positivity_certificates": 29,
+    "verified": true
+  },
+  "sources": [
+    {
+      "path": "proofs/forced_covariance_exact.md",
+      "sha256": "f2ed51c12e23ecb24707ea9b69bca7f659dabe300dba72ac795a3da3b2f9a808"
+    },
+    {
+      "path": "proofs/quantitative_covariance_gap.md",
+      "sha256": "c6d758496af412bdebb8bb5c3046fc62d7acea2490fa58bf935457584c4248e1"
+    },
+    {
+      "path": "experiments/round20/symbolic_family.py",
+      "sha256": "e911669d47da1a439c98a2369a520b42dd09ea4031ec0399b38ee2081828b851"
+    },
+    {
+      "path": "experiments/round20/symbolic_family_candidate.json",
+      "sha256": "5bb5b8d4ab66349cc1610b6e958b6228378d707c6773dc732c180747ca0bd1c0"
+    },
+    {
+      "path": "certificates/forced_family_exact.py",
+      "sha256": "3e67ec2088ca1ffacdfb19b5efad590205dc06507f1d3cd3a1d23d615f267af3"
+    },
+    {
+      "path": "proofs/forced_covariance_family.md",
+      "sha256": "f8e521e2e392bc479514595e66c9e56df3dbc94b07e9a342ad47d5ca9a07b837"
+    },
+    {
+      "path": "experiments/round20_family/review_coefficients.py",
+      "sha256": "6aee6125bd25b82e735dd7456dfe580da8bfba63d5a2d9c739dd58330c48e388"
+    },
+    {
+      "path": "experiments/round20/audit_claude.py",
+      "sha256": "cf5bc0dff2f1fa9c64d8131fbd5e52625dabf3983297386f90ea43aa2ab4dae3"
+    }
+  ],
+  "status": "PASS"
+}

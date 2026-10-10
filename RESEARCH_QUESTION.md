@@ -819,3 +819,21 @@ passent ; la reproduction `experiments/round17/reproduction.json` donne
 des octets identiques. La validation globale passe : 330 tests en51,752s,
 puis toutes les reproductions, total122,098s ; journal
 `reports/round17_validation.log`.
+
+
+## Jalon de la boucle 20 — covariance forcée à mémoire arbitrairement grande
+
+FC et FX répondent à la recherche d'une obstruction structurelle : T=3,
+m=2r+1 avec r pair, classe q≡1+3r/2 modulo3r(r+1)/gcd(r+2,6). Un sommet
+marqué interdit l'égalité scalaire alors que la face de variance minimale
+est réalisable. Pour r>=4, FX calcule la constante optimale par un témoin
+rationnel et un dual global ; r=2 relève de VO. Graines et récupération IG
+sont explicites. La formule et la portée exactes sont dans
+proofs/forced_covariance_exact.md ; le registre FCL-092 à095 sépare preuve,
+certificat universel d'identités et de signes, et contrôles finis.
+
+Nouvelle cible : déterminer quand le minimum de l'énergie inverse reste
+sur la face de variance minimale et quand il doit la quitter. La famille
+FX démontre le premier comportement malgré l'échec de l'équation propre ;
+ne pas en déduire un principe universel. La nouveauté et la portée majeure
+restent ouvertes après l'audit primaire round20.

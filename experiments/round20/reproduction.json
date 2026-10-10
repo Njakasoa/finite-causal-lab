@@ -1,0 +1,176 @@
+{
+  "all_certificate_bytes_identical": true,
+  "claude_audit": {
+    "equality_correction": "finite reciprocal equality iff residual=0; positive residual cannot satisfy Lr=Tr",
+    "lower_bound": "5832/498575",
+    "method": "affine identities determined by zero and five basis vectors; convex quadratic tangent exact",
+    "mu": "127/3645",
+    "no_formal_compilation": true,
+    "nonnegative_orthant_gradient": [
+      "82/45",
+      "22/81",
+      "988/405",
+      "848/405",
+      "2464/405"
+    ],
+    "ray_gap": "41148/555911125",
+    "residual_class_sums": [
+      "13/45",
+      "-2/45",
+      "-11/45",
+      "-11/45",
+      "1/5",
+      "2/45"
+    ],
+    "variance_floor": "94/81",
+    "verified": true
+  },
+  "coefficient_review": {
+    "coefficient_identities": 86,
+    "identity_degree_audit": {
+      "common_denominator_degree": 86,
+      "distinct_points": 353,
+      "independent_method": "Coefficient comparison after using explicit denominators 3rlJ and 6P; does not import generator, symbolic algebra, or checker.",
+      "maximum_lifted_numerator_degree": 87,
+      "root_checker_bound": 352
+    },
+    "maximum_cross_multiplied_degree": 17,
+    "positive_shift_certificates": 16,
+    "status": "PASS"
+  },
+  "elapsed_seconds": 4.0856949189983425,
+  "family": {
+    "build_stdout": "",
+    "bytes": 209935,
+    "elapsed_seconds": 1.8696525209961692,
+    "identical_bytes": true,
+    "sha256": "7c98f7a075571f51cb787673acedd30db368f0cf7b7649e54a14c3ea631655d2",
+    "status": "PASS",
+    "verification": {
+      "cases": [
+        {
+          "face_cells": 63,
+          "forced_incident_cells": 16,
+          "integer_cells": 36,
+          "kappa": "2/45",
+          "r": 2
+        },
+        {
+          "face_cells": 495,
+          "forced_incident_cells": 56,
+          "integer_cells": 76,
+          "kappa": "2/65",
+          "r": 4
+        },
+        {
+          "face_cells": 1547,
+          "forced_incident_cells": 120,
+          "integer_cells": 115,
+          "kappa": "20/903",
+          "r": 6
+        },
+        {
+          "face_cells": 3519,
+          "forced_incident_cells": 208,
+          "integer_cells": 154,
+          "kappa": "70/4077",
+          "r": 8
+        },
+        {
+          "face_cells": 6699,
+          "forced_incident_cells": 320,
+          "integer_cells": 193,
+          "kappa": "2/143",
+          "r": 10
+        },
+        {
+          "face_cells": 11375,
+          "forced_incident_cells": 456,
+          "integer_cells": 232,
+          "kappa": "154/13065",
+          "r": 12
+        },
+        {
+          "face_cells": 17835,
+          "forced_incident_cells": 616,
+          "integer_cells": 271,
+          "kappa": "104/10215",
+          "r": 14
+        },
+        {
+          "face_cells": 50799,
+          "forced_incident_cells": 1240,
+          "integer_cells": 388,
+          "kappa": "418/57897",
+          "r": 20
+        }
+      ],
+      "negative_control_cells": 84,
+      "scope": "finite rational checks; universal theorem remains analytic",
+      "status": "PASS"
+    }
+  },
+  "max_simultaneous_computations": 1,
+  "process_limit_seconds": 590,
+  "proof_scope": "FX universal identities and signs; integer limit additionally uses FC,IG,ES,EL",
+  "python": "3.12.3",
+  "regenerated_certificates": 2,
+  "sha256": {
+    "certificates/forced_family_exact.py": "3e67ec2088ca1ffacdfb19b5efad590205dc06507f1d3cd3a1d23d615f267af3",
+    "experiments/round19/analyze_obstruction.py": "3b1e111e53bc43b7c7edd750fa81315b660c2e5ef5fed844b03415b1e1eb073e",
+    "experiments/round19/explore_attainment.py": "b615d0526977ef1cc216501ae0e205051571d524a534954d30c6aaf74918e4a1",
+    "experiments/round20/RESULTS.md": "fed8210ae153f315c6a6e69f6aa4b46df727017da4f85bea01c897b1b082d4bc",
+    "experiments/round20/audit_claude.py": "cf5bc0dff2f1fa9c64d8131fbd5e52625dabf3983297386f90ea43aa2ab4dae3",
+    "experiments/round20/claude_verification.json": "95cc9f2d216591a038565f3358573f449dd51826ea2342037b2e76038243e4a8",
+    "experiments/round20/explore_family_optimum.py": "23eedb54a1007af1a7ae4f7aee65e5120a9ea69ea6bdfbc72f5a12ce2f98047b",
+    "experiments/round20/family_face_optima.jsonl": "c1441189b9bf2a9c61db55afe15c92ee474c928aac7e775caef03e93a75d7df6",
+    "experiments/round20/family_face_optima.log": "c8d28e01031ce13d900de1f8a709d8cbbccb1dcf5d489a6d9e91cf6adecb226a",
+    "experiments/round20/rational_function.py": "f8aa7ce980b250ca57df26b95441009fc7bc7d511f025c6f60e307f29e4b4907",
+    "experiments/round20/reproduce.py": "bd59e5b6ef5f88701a734ff49db51b7166a0a840335107616ef5e4988dd0c14c",
+    "experiments/round20/symbolic_face.jsonl": "e3fc0bf35fc8e725591df4e1fe67e0c4f5dd431008883ad36e277fc11797276c",
+    "experiments/round20/symbolic_face.log": "4569887deb8be404d0ede75aa44cf7e95eb6c0795a1e4bfa8fdf4a6e02de96b6",
+    "experiments/round20/symbolic_face.py": "8395abbd4317d5763ce1508461a77cdbcd06aefd83281c1d1c0bef311fe6a0a6",
+    "experiments/round20/symbolic_family.log": "2b41b8b2627c8f9e769f1a62d9c16f70c3f2afbf5f200c95936550d9b85ceb2d",
+    "experiments/round20/symbolic_family.py": "e911669d47da1a439c98a2369a520b42dd09ea4031ec0399b38ee2081828b851",
+    "experiments/round20/symbolic_family_candidate.json": "5bb5b8d4ab66349cc1610b6e958b6228378d707c6773dc732c180747ca0bd1c0",
+    "experiments/round20/symbolic_verification.json": "51447f89b8d25a72f4077649fe485505bed7486a4266b92520db5183483c3d80",
+    "experiments/round20/targeted_tests.log": "9f84dd5be1b17b9cc12eac613b49f501cfece8791f1a7a88856e733c3ecda945",
+    "experiments/round20_claude/command.json": "b0c58f9169cc4730648c8092a6cfa419d670d68d5f7f01bbb619b61cfd6ed8dc",
+    "experiments/round20_claude/metadata.json": "eb8039e7c1b86833cdcaee70195495ea8640c0f78e99d8ddaac7124f51347932",
+    "experiments/round20_claude/prompt.txt": "2f96be95c01ce4a6bbfe01a04746407a00e8dc844e3b5d1abd54a0e5cf6cfdfb",
+    "experiments/round20_claude/result.json": "c5d732232be46261d1d054c0b76b6dc65ef2ede206f22b31dfb33d7fa15d3463",
+    "experiments/round20_claude/review.md": "1fbf82a1ffe5ca793358414c5f64c0625c232ed79a3c2979de4b3a434bda334a",
+    "experiments/round20_claude/run.json": "80ef0668149a3c9aafc1e40ed9af7264827e326118b51d34222724959d3b57f6",
+    "experiments/round20_claude/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round20_family/RESULTS.md": "b4f6ec333aeca0eeb9142d969b3ba7bc47b74dddb98f4edffbc62a8455041434",
+    "experiments/round20_family/build.py": "97c429a53e39f4edb6559151971dc05b61533f0cde4cde1ff019c786f4c1c91f",
+    "experiments/round20_family/certificate.json": "7c98f7a075571f51cb787673acedd30db368f0cf7b7649e54a14c3ea631655d2",
+    "experiments/round20_family/check_mutations.py": "d89c08b9eca5b2c8e65b8bcf0d56a320e84bfb3ccf0a0fc10aa1c43296854504",
+    "experiments/round20_family/exact_review.json": "a963befacc9cdb6fed568b4fd0048852b9c61461261f75d6d8e4064cb4e532b7",
+    "experiments/round20_family/exact_review.md": "0ee1b3f1c1882b6c5d9b689a09f41853e7c839a0a304c662f7c52ac1c424ab1a",
+    "experiments/round20_family/failures.json": "856347ba49f9f3ba414f77bc3435e0e1c8ecab5ca1b196749ea7e35885145149",
+    "experiments/round20_family/manifest.json": "8784490fd4b4e63c72e41dac7e0152ec3cb2d476b7f91a2ed30f25f5f271f8cf",
+    "experiments/round20_family/mutations.json": "d3c6fa3a0aa717538c47de4b06f068be047a333896a6d6e64cff2913e3666a4b",
+    "experiments/round20_family/reproduce.py": "843e7a75f80eb2eac443151197903daf78d6cecfb4601c7dd98bc3cac258ee2a",
+    "experiments/round20_family/reproduction.json": "02372614fc99709aedb1809805fe29b3ec32d604aa55c945b7185b4f9ab76e59",
+    "experiments/round20_family/review_coefficients.py": "6aee6125bd25b82e735dd7456dfe580da8bfba63d5a2d9c739dd58330c48e388",
+    "experiments/round20_family/verification.json": "ce9acb877be0f9b863d5ac95e6d18325689c3465300ddaa8f2d6d84230b723c1",
+    "experiments/round20_family/verify.py": "fd748cc6541eebdd52544bd31c015b34d5c7270b2b5b9d7e87748c145b7ff4dc",
+    "literature/round20.md": "3a10a3cafa8a3448ecaea2e9e9ce041ed4e7b25b044bb5d4fc3d5725ac687ea7",
+    "proofs/forced_covariance_exact.md": "f2ed51c12e23ecb24707ea9b69bca7f659dabe300dba72ac795a3da3b2f9a808",
+    "proofs/forced_covariance_family.md": "f8e521e2e392bc479514595e66c9e56df3dbc94b07e9a342ad47d5ca9a07b837",
+    "proofs/quantitative_covariance_gap.md": "c6d758496af412bdebb8bb5c3046fc62d7acea2490fa58bf935457584c4248e1",
+    "tests/test_forced_family_exact.py": "4bc2c8cac044995cfaf184f4867cef85cda1d61a59c711b4d241f7e67ed6070a"
+  },
+  "status": "PASS",
+  "universal": {
+    "central_orbits": 13,
+    "compiled_formalization": false,
+    "degree_bound": 352,
+    "distinct_exact_identity_points": 353,
+    "positive_denominators": 16,
+    "positivity_certificates": 29,
+    "scope": "all real r>=4 for rational identities and signs; operational family requires even integers",
+    "verified": true
+  }
+}

@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Dix-huitième jalon vérifié : obstruction à la borne scalaire et constante exacte, le 10 octobre 2026.**
+**Dix-neuvième jalon vérifié : famille infinie et constante exacte, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -22,8 +22,8 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round19_validation.log` : 358 tests passent en 49,927 secondes, puis
-tous les certificats sont reproduits ; durée totale 123,377 secondes.
+`reports/round20_validation.log` : 368 tests passent en 55,172 secondes, puis
+tous les certificats sont reproduits ; durée totale 136,185 secondes.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
@@ -64,6 +64,8 @@ La dix-huitième ajoute **4 graines ternaires**, 3 témoins limites,
 9 régularisations, 2 592 calendriers de récupération et **12 tests**.
 La dix-neuvième ajoute un certificat dual sur90cellules,864calendriers,
 quatre témoins ternaires à cinq tours et **16 tests**.
+La vingtième ajoute une famille infinie, un certificat algébrique universel,
+une revue indépendante de86identités et **10 tests** supplémentaires.
 
 Commandes individuelles :
 
@@ -72,6 +74,27 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 PYTHONPATH=src python3 -m experiments.run --output /tmp/finite-causal-results
 python3 certificates/verify.py /tmp/finite-causal-results/certificate.json
 ```
+
+## Une constante exacte pour une famille infinie
+
+Pour tout r pair>=4, m=2r+1,T=3 et q≡1+3r/2 modulo3r(r+1)/gcd(r+2,6),
+la [preuve FX](proofs/forced_covariance_exact.md) donne
+
+    q³(M_q−lambda_q) →
+    3r²(r+1)²(108r⁴+5r³−160r²−28r+48)
+    /[16(2r+1)^5(12r⁴+13r³−12r²−18r−4)].
+
+La [construction FC](proofs/forced_covariance_family.md) explique pourquoi
+la borne scalaire est strictement trop faible : une covariance est imposée
+par les incidences d'un sommet marqué. La variance minimale reste réalisable.
+Un certificat sur13orbites prouve l'optimum global ; les graines entières
+et IG justifient le passage à la limite. r=2 conserve la formule VO ci-dessous.
+
+Le vérificateur indépendant prouve les identités par une borne de degré352
+et353 évaluations exactes, et les signes par des coefficients positifs.
+Ces arguments établissent une portée universelle, au-delà des instances
+finies. Aucun optimum exact général à q fini, aucune nouveauté historique
+ni formalisation compilée ne sont revendiqués.
 
 ## Une obstruction structurelle à la borne scalaire
 

@@ -89,6 +89,8 @@ def main():
     print("Ternary four-round constants, seeds and arithmetic curvature: exact checks PASS")
     round_nineteen = json.loads(command(["-B", "-m", "experiments.round19.reproduce"], echo_output=False))
     print("Variance obstruction, exact global dual and ternary five-round witnesses: checks PASS")
+    round_twenty = json.loads(command(["-B", "-m", "experiments.round20.reproduce"], echo_output=False))
+    print("Infinite forced-covariance family, universal rational optimum and stability: checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
                       "first_round_verified_cases": len(result["verified_cases"]),
                       "second_round_verified_cases": sum(len(item.get("verified_cases", [item]))
@@ -159,6 +161,8 @@ def main():
                       "variance_obstruction": round_nineteen["obstruction"],
                       "ternary_five_gap": round_nineteen["ternary"],
                       "attainment_scan": round_nineteen["scans"]["expanded_scan.jsonl"],
+                      "forced_covariance_family": round_twenty["universal"],
+                      "covariance_stability": round_twenty["claude_audit"],
                       "exhaustive_pairs": 256,
                       "verifier_sha256": sha256((ROOT / "certificates/verify.py").read_bytes()).hexdigest(),
                       "total_seconds": round(time.perf_counter() - started, 3)}, indent=2))

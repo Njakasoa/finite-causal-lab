@@ -1,6 +1,6 @@
 {
   "audit_date": "2026-10-10",
-  "note": "Vérification machine désigne exclusivement les instances et certificats finis ; aucune formalisation compilée.",
+  "note": "Les calculs exacts contrôlent des certificats finis ; la portée universelle de FX utilise en plus une borne de degré prouvée et des signes par coefficients. Aucune formalisation compilée.",
   "claims": [
     {
       "id": "FCL-001",
@@ -1334,6 +1334,92 @@
         "reports/round19_targeted_tests.log",
         "reports/round19_validation.log"
       ]
+    },
+    {
+      "id": "FCL-092",
+      "statement": "Pour T=3,m=2r+1,r pair>=2 et q≡1+3r/2 modulo3r(r+1)/gcd(r+2,6), une covariance imposée à un sommet marqué interdit l’égalité scalaire au profil minimal, malgré une face de variance minimale non vide et des graines entières.",
+      "hypotheses": "Contrat IG, r fixé avant q, toutes préparations et politiques, mémoire persistante m sans graine extérieure.",
+      "dependencies": [
+        "IG",
+        "AC",
+        "FC.1–7",
+        "ES/EL"
+      ],
+      "status": [
+        "preuve analytique",
+        "contrôles rationnels finis indépendants"
+      ],
+      "evidence": [
+        "proofs/forced_covariance_family.md",
+        "experiments/round20_family/certificate.json",
+        "experiments/round20_family/verify.py"
+      ],
+      "novelty": "Non établie ; familles et outils connus à comparer précisément, audit round20."
+    },
+    {
+      "id": "FCL-093",
+      "statement": "Pour la famille FCL-092 et r pair>=4, q³(M_q−lambda_q) converge vers C(r)=3r²(r+1)²(108r⁴+5r³−160r²−28r+48)/[16(2r+1)^5(12r⁴+13r³−12r²−18r−4)], strictement au-dessus de AC. Les profils non minimaux sont éventuellement exclus.",
+      "hypotheses": "r et T=3 fixés ; toute la classe arithmétique annoncée ; r=2 traité séparément par VO. Pas de valeur exacte générale à q fini.",
+      "dependencies": [
+        "FCL-092",
+        "IG",
+        "ES/EL",
+        "FX.1–6"
+      ],
+      "status": [
+        "preuve analytique",
+        "certificat universel d’identités rationnelles et de signes",
+        "aucune formalisation compilée"
+      ],
+      "evidence": [
+        "proofs/forced_covariance_exact.md",
+        "experiments/round20/symbolic_family_candidate.json",
+        "certificates/forced_family_exact.py"
+      ],
+      "novelty": "Non établie ; dual de c-optimalité connu, formule spécifique et portée à auditer."
+    },
+    {
+      "id": "FCL-094",
+      "statement": "Pour 0<=L<=Lambda I, le défaut propre et l’excès de variance minorent quantitativement l’écart à la borne scalaire ; la forme réciproque E>=N²/(Lambda N−V−rho/Lambda) donne la borne VO5832/498575 par projection en six classes.",
+      "hypotheses": "delta non nul, énergie inverse étendue, convention dénominateur nul ; égalité finie de la borne réciproque seulement si rho=0.",
+      "dependencies": [
+        "QC.1–5",
+        "identité inverse",
+        "vecteur test",
+        "convexité quadratique"
+      ],
+      "status": [
+        "preuve analytique corrigée après revue Claude",
+        "calculs rationnels indépendants"
+      ],
+      "evidence": [
+        "proofs/quantitative_covariance_gap.md",
+        "experiments/round20/audit_claude.py",
+        "experiments/round20/claude_verification.json",
+        "experiments/round20_claude/review.md"
+      ],
+      "novelty": "Aucune nouveauté revendiquée pour ces outils ; appellation Gauss–Radau non adoptée sans audit primaire."
+    },
+    {
+      "id": "FCL-095",
+      "statement": "Le certificat FX vérifie treize orbites centrales,29 signes et toutes les identités rationnelles sur r>=4 par un degré polynomial<=352 et353 zéros exacts distincts ; dix tests incluent huit corruptions rejetées.",
+      "hypotheses": "La preuve opérationnelle exige encore r entier pair, FC et IG. La portée universelle des identités utilise explicitement la borne de degré, celle des signes les coefficients translatés.",
+      "dependencies": [
+        "théorème des racines des polynômes",
+        "fractions exactes",
+        "positivité des coefficients en r−4"
+      ],
+      "status": [
+        "certificat indépendant",
+        "reproduction déterministe"
+      ],
+      "evidence": [
+        "certificates/forced_family_exact.py",
+        "tests/test_forced_family_exact.py",
+        "experiments/round20/symbolic_verification.json",
+        "experiments/round20/reproduce.py"
+      ],
+      "novelty": "Méthode classique ; certificat local, pas formalisation compilée."
     }
   ]
 }

@@ -1,0 +1,80 @@
+{
+  "rejected": [
+    {
+      "name": "layer_mass_preserving_orbit_change",
+      "reason": "face degree"
+    },
+    {
+      "name": "layer_mass_preserving_seed_change",
+      "reason": "integer margin"
+    },
+    {
+      "name": "external_memory_claim",
+      "reason": "operational contract"
+    },
+    {
+      "name": "erased_positive_defect",
+      "reason": "strict defect"
+    },
+    {
+      "name": "all_layer_degrees_and_variance_preserved_but_eigen_fails",
+      "reason": "negative eigen equation"
+    }
+  ],
+  "status": "PASS",
+  "variance_preserving_switch": {
+    "D": "10/9",
+    "N": "2",
+    "T": 3,
+    "all_cell_variance_levels_preserved": true,
+    "all_layer_degrees_preserved": true,
+    "amount": "1/180",
+    "changes": [
+      {
+        "after": "7/60",
+        "before": "1/9",
+        "cell": [
+          0,
+          2,
+          3
+        ],
+        "shift": "1/180"
+      },
+      {
+        "after": "11/180",
+        "before": "1/18",
+        "cell": [
+          1,
+          0,
+          3
+        ],
+        "shift": "1/180"
+      },
+      {
+        "after": "1/20",
+        "before": "1/18",
+        "cell": [
+          0,
+          0,
+          3
+        ],
+        "shift": "-1/180"
+      },
+      {
+        "after": "19/180",
+        "before": "1/9",
+        "cell": [
+          1,
+          2,
+          3
+        ],
+        "shift": "-1/180"
+      }
+    ],
+    "eigen_residual_at_mode_0_label_0": "1/180",
+    "m": 5,
+    "q_mod_9": 2,
+    "r": 2,
+    "scope": "one explicit non-eigen witness; no claim about the optimal energy"
+  }
+}
