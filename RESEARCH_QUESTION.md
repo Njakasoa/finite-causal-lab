@@ -356,3 +356,33 @@ choisir une troisième partition différente reste une piste compatible.
 L’équilibre de chaque partition n’est ni réfuté ni démontré en général.
 La prochaine cible précise est le régime dense m2,T3,n impair, avec audit
 et contre-exemples avant toute généralisation des deux gagnants certifiés.
+
+
+## Douzième boucle : fermeture du cas robuste m=2,T=3
+
+Pour tout n=2q+1>=3, le minimum entier de la norme multilineaire l3
+2×2×2 est réalisé par les coins nuls, les cellules e_i de poids a_i
+équilibrés de somme q−1, et les cellules complémentaires de poids a_i+1.
+Le succès optimal est le cube inverse de cette norme, calculée exactement
+par BT.4–8 dans `proofs/binary_three_round_construction.md`. Le cas pair
+n=2q a succès q^(-3), et n<=2 est réalisable sans erreur.
+
+Ce résultat concerne UN encodeur et UN transducteur pour TOUTES les
+préparations p et TOUTES les politiques modulaires adaptatives. L’action
+précède l’observation ; deux états persistants comptés, horloge externe,
+pas de graine commune gratuite. Les bornes s’appliquent à tous les noyaux,
+via la forme normale démontrée, et non seulement à une famille présupposée.
+
+Les preuves `binary_three_round_balance.md` et
+`binary_three_round_corners.md` excluent respectivement les autres marges
+et les coins. Les petits q=2,3 ont une preuve par fractions explicites,
+sans dépendance à un solveur ni à une énumération. L’atteinte du relaxé
+à marges entières est exactement q≡1 mod3 (`binary_three_round_relaxation.md`).
+Les optima réels admettent des approximants rationnels ; leur atteinte
+rationnelle générale n’est pas supposée. L’audit primaire est dans
+`literature/round12.md` : nouveauté et importance scientifique non établies.
+
+Le lemme strict BI.1 (`binary_three_round_rigidity.md`) classe également
+tous les minimiseurs : une seule orbite pour n impair ; pour n pair,
+exactement les tenseurs dont les six marges valent q. Cette unicité porte
+sur les calendriers, sans identifier toutes leurs réalisations par noyaux.

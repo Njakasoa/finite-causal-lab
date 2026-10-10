@@ -73,6 +73,8 @@ def main():
     print("Sharp asymptotic constructions and rational spectral brackets: exact checks PASS")
     round_eleven = json.loads(command(["-B", "-m", "experiments.round11.reproduce"], echo_output=False))
     print("Sparse memory models and dense three-round calendar exclusions: exact checks PASS")
+    round_twelve = json.loads(command(["-B", "-m", "experiments.round12.reproduce"], echo_output=False))
+    print("Binary three-round calendar classifications through thirteen labels: exact checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
                       "first_round_verified_cases": len(result["verified_cases"]),
                       "second_round_verified_cases": sum(len(item.get("verified_cases", [item]))
@@ -106,6 +108,9 @@ def main():
                       "three_round_calendar_types": round_eleven["dense_calendar_types"],
                       "three_round_calendar_exclusions": round_eleven["dense_calendar_exclusions"],
                       "three_round_integer_tensors": round_eleven["dense_integer_tensors"],
+                      "binary_three_round_new_types": round_twelve["verified_types"],
+                      "binary_three_round_new_exclusions": round_twelve["excluded_types"],
+                      "binary_three_round_new_tensors": round_twelve["covered_tensors"],
                       "exhaustive_pairs": 256,
                       "verifier_sha256": sha256((ROOT / "certificates/verify.py").read_bytes()).hexdigest(),
                       "total_seconds": round(time.perf_counter() - started, 3)}, indent=2))

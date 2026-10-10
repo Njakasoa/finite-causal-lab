@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Dixième jalon : mémoire minimale exacte jusqu’à l’erreur 3/4, tous horizons, le 10 octobre 2026.**
+**Onzième jalon : optimum exact à deux états et trois tours, pour tout n, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -22,7 +22,8 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round11_validation.log` : 156 tests passent, puis tous les certificats.
+`reports/round12_validation.log` : 169 tests passent, puis tous les certificats
+sont reproduits ; durée totale 102,312 secondes.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
@@ -43,6 +44,8 @@ indépendamment. Ces témoins n'ajoutent aucune optimalité finie certifiée.
 La onzième ajoute **12 modèles et 278 lois complètes** ; elle classe aussi
 les calendriers optimaux de deux problèmes à trois tours, parmi **4 224
 tenseurs**, par 144 exclusions rationnelles sur 146 types de symétrie.
+La douzième ajoute trois classifications sur **120784 tenseurs**, ainsi
+que deux témoins rationnels élémentaires pour les petits cas de la preuve.
 
 Commandes individuelles :
 
@@ -51,6 +54,34 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 PYTHONPATH=src python3 -m experiments.run --output /tmp/finite-causal-results
 python3 certificates/verify.py /tmp/finite-causal-results/certificate.json
 ```
+
+## Deux états, trois tours : optimum exact pour tout nombre de préparations
+
+La [preuve globale](proofs/binary_three_round_corners.md) résout le contrat
+robuste à deux états et trois émissions pour tout n. Le même encodeur et
+les mêmes noyaux doivent fonctionner pour toutes les préparations et toutes
+les politiques adaptatives ; le temps est externe, sans mémoire cachée.
+
+Pour n=2q, le succès optimal vaut q^(-3). Pour n=2q+1, un calendrier
+optimal se décrit par un tenseur 2×2×2 : ses deux coins sont nuls, ses
+trois cellules à un bit égal à1 contiennent a_i labels et leurs compléments
+a_i+1 labels, où les a_i sont les trois entiers les plus équilibrés de
+somme q−1. C’est l’unique orbite optimale, à permutations des tours et
+échanges des deux états près. Sa [valeur exacte](proofs/binary_three_round_construction.md)
+s’obtient par une seule équation scalaire à racine positive admissible unique.
+L’erreur TV est un moins ce succès ; n<=2 permet la reproduction exacte.
+
+L’équilibre des marges et l’absence des coins sont démontrés sur **tous**
+les concurrents. Une estimation de concavité compare l’écart d’arrondi
+au coût strict d’un coin ; deux comparaisons rationnelles traitent les
+petits cas. Le théorème est entièrement analytique et ne repose pas sur
+une extrapolation numérique. La [relaxation réelle à marges entières](proofs/binary_three_round_relaxation.md)
+est atteinte par un tenseur entier exactement lorsque q≡1 modulo3.
+
+En complément, les certificats classent exactement les cas n=9,11,13 :
+120784 tenseurs, 3185 types, 3182 exclusions rationnelles. L’[audit de
+textes primaires](literature/round12.md) attribue les outils connus et
+n’établit ni priorité ni percée majeure. Aucune formalisation compilée.
 
 ## Mémoire minimale à tout horizon, jusqu’à une erreur TV de 3/4
 
@@ -86,9 +117,10 @@ ce résultat comme une application, sans annoncer une percée spectrale.
 Au-delà de ce régime, répéter une partition d’un calendrier optimal à deux
 tours ne suffit pas : deux [contre-exemples certifiés](proofs/three_round_counterexample_notes.md)
 à trois tours et deux états le prouvent pour cinq et sept préparations.
-Les calendriers gagnants sont classés, mais leurs succès réels exacts
-ne sont pas calculés par ces certificats. La structure générale du régime
-dense reste ouverte.
+Les calendriers gagnants sont classés ; leurs valeurs exactes sont
+désormais données par la formule scalaire de la douzième boucle. Le cas
+deux états et trois tours est désormais résolu ci-dessus ;
+la structure générale du régime dense à horizon arbitraire reste ouverte.
 
 ## Une constante exacte dans chaque dimension à deux tours
 

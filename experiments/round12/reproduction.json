@@ -1,0 +1,98 @@
+{
+  "archive_sha256": {
+    "experiments/round12_search/build_diagnostics.json": "a31c72074f4c9bd53a136e7e9d8231bb7e39b35b50895bca629e577328b8f522",
+    "experiments/round12_search/certificate.json": "875551c6b26d8b5b853479fe907edd73fd9fd86c6b1236ab16de308cb8b519fd",
+    "experiments/round12_search/exploration_n11.json": "aff14cfc0045b557e53d2dc2a2c48cf94933438b568268f4a28f7a4763a1dbb3",
+    "experiments/round12_search/exploration_n13.json": "4ebc2a852f394b562c2633719c90decc417d3045da7e4d7cf0cee769699af81b",
+    "experiments/round12_search/exploration_n9.json": "42e50ee9c6e6404ab5b770cb6fce243064f17b9fb0881f1c5fd71d3c0f5c84c2",
+    "experiments/round12_search/manifest.json": "37808958e272f7659c4d7e1e4255656cd702f7a8aed318c8ccf35c4fabdbe369"
+  },
+  "build_seconds": 25.749176127999817,
+  "build_stdout": "n=9: constructed 335 rational exclusions\nn=11: constructed 861 rational exclusions\nn=13: constructed 1986 rational exclusions\n[\n  {\n    \"n\": 9,\n    \"verified_types\": 336,\n    \"excluded_types\": 335,\n    \"winner\": [\n      0,\n      1,\n      1,\n      2,\n      1,\n      2,\n      2,\n      0\n    ],\n    \"success_lower_bound\": \"18131336300511/1686597704817419\",\n    \"other_types_strictly_below\": \"10747/1000000\"\n  },\n  {\n    \"n\": 11,\n    \"verified_types\": 862,\n    \"excluded_types\": 861,\n    \"winner\": [\n      0,\n      1,\n      1,\n      3,\n      2,\n      2,\n      2,\n      0\n    ],\n    \"success_lower_bound\": \"836775686147337/141174332827831171\",\n    \"other_types_strictly_below\": \"14817/2500000\"\n  },\n  {\n    \"n\": 13,\n    \"verified_types\": 1987,\n    \"excluded_types\": 1986,\n    \"winner\": [\n      0,\n      1,\n      2,\n      3,\n      2,\n      3,\n      2,\n      0\n    ],\n    \"success_lower_bound\": \"14896011945778/4131850859230625\",\n    \"other_types_strictly_below\": \"2253/625000\"\n  }\n]\n",
+  "certificate_bytes_identical": true,
+  "covered_tensors": 120784,
+  "diagnostic_bytes_identical": true,
+  "elapsed_seconds": 48.98458909400142,
+  "excluded_types": 3182,
+  "finite_optimal_calendar_orbits": 3,
+  "floating_discovery_rerun": false,
+  "frozen_manifest_checked": true,
+  "independent_check": [
+    {
+      "excluded_types": 335,
+      "n": 9,
+      "other_types_strictly_below": "10747/1000000",
+      "success_lower_bound": "18131336300511/1686597704817419",
+      "verified_types": 336,
+      "winner": [
+        0,
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "excluded_types": 861,
+      "n": 11,
+      "other_types_strictly_below": "14817/2500000",
+      "success_lower_bound": "836775686147337/141174332827831171",
+      "verified_types": 862,
+      "winner": [
+        0,
+        1,
+        1,
+        3,
+        2,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "excluded_types": 1986,
+      "n": 13,
+      "other_types_strictly_below": "2253/625000",
+      "success_lower_bound": "14896011945778/4131850859230625",
+      "verified_types": 1987,
+      "winner": [
+        0,
+        1,
+        2,
+        3,
+        2,
+        3,
+        2,
+        0
+      ]
+    }
+  ],
+  "process_limit_seconds": 590,
+  "python": "3.12.3",
+  "recorded_reproduction_checked": false,
+  "schema": "binary-three-round-reproduction-v1",
+  "scope": "Three finite calendar classifications, not a universal theorem or a closed success formula.",
+  "seed": null,
+  "source_sha256": {
+    "experiments/round11_counterexamples/certify.py": "47dd2c46d6e78ac2782db03b3db592d6e0fe8e415f3185b0340df2bac74db4d4",
+    "experiments/round11_counterexamples/explore.py": "6768939053eacf632211afa42af233c3ed9f7580949bb57b1f375420b1fc07b4",
+    "experiments/round12/reproduce.py": "7e6d239cfeb4b05a277330f91aaa58ba79a5b82b2167c083c9c43a48ad5ea180",
+    "experiments/round12_search/certify.py": "4010aff740b15eda70c2c346db4a37af15cbf6a4181925dcff0ece8afd2ada6e",
+    "experiments/round12_search/explore.py": "5ef7403d72f0cdd8ab6bdc7a93c483d2dbdf42b33176d8c024dbaa782bcc031d",
+    "tests/test_binary_three_round_certificates.py": "0d34c312e31458f3ab36d1404c14f05092cf0824836339800857c44151346bd2"
+  },
+  "steps": [
+    "check frozen SHA-256 dependencies",
+    "build(output_dir=TemporaryDirectory) from frozen discovery archives",
+    "compare certificate and diagnostic bytes",
+    "verify regenerated certificate using exact integer powers",
+    "check all protected source and archive hashes again"
+  ],
+  "verification_seconds": 23.21203971200157,
+  "verified": true,
+  "verified_types": 3185,
+  "workers": 1
+}

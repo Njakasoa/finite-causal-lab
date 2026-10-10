@@ -1,6 +1,45 @@
 # État reprenable — 10 octobre 2026
 
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
+
+## Douzième boucle : optimum global à deux états et trois tours
+
+Le régime m=2,T=3 est désormais résolu pour tout n. Pour n=2q+1,
+le candidat aux coins nuls, a_i équilibrés de somme q−1 et compléments
+a_i+1 est globalement optimal et constitue l’unique orbite minimale.
+BI.1 prouve la stricte diminution lors de chaque transfert entier non trivial,
+par incompatibilité de deux équations quadratiques/quartiques. La valeur
+impaire est donnée par BT.4–8, une unique racine positive admissible.
+Pour n=2q, tous les minimiseurs ont leurs six marges égales à q et le
+succès vaut q^(-3) ; n<=2 est exact. Preuves :
+binary_three_round_{relaxation,balance,construction,corners,rigidity}.md.
+
+BB exclut toutes marges déséquilibrées : mu=q+1/2, candidat de norme
+<=mu+31/(64mu), concurrent non équilibré >mu+36/(64mu). BC compare
+l’écart entier à la pénalité des coins : défaut de tangente>=5h/27||Delta||²,
+h=floor((q−1)/3), gain<= (r−1)²(r+r^-2)²/(10h). Pour q>=4,
+r<9/8 et le gain est strictement sous le coût d’un coin entier. q2,3
+sont traités par six fractions explicites, sans énumération nécessaire.
+Puis convexité et permutations équilibrent les a_i. Deux audits internes
+ont recalculé les constantes, un troisième a relu l’assemblage.
+
+Relaxation BR : sur les tenseurs réels à MARGES entières, le minimiseur
+orienté est le tenseur symétrique aux coins nuls. Il est entier exactement
+si q≡1 mod3. Le tenseur réel uniforme sans contrainte de marges a une
+norme plus petite : ne pas confondre les deux domaines. Outils spectraux
+connus, Nikiforov et Friedland–Gaubert–Han audités ; Liu–Kang–Shan ne
+permet pas d’imposer l’équilibre spectral entier. Priorité et portée
+scientifique non établies ; objectif de percée majeure toujours ouvert.
+
+Vérification finie supplémentaire : n9,n11,n13, 120784 tenseurs,
+3185 types, 3182 exclusions rationnelles, une orbite gagnante par cas.
+Certificat SHA256 875551c6b26d8b5b853479fe907edd73fd9fd86c6b1236ab16de308cb8b519fd.
+Archives de découverte conservées ; reproduction autonome 48,985 s.
+Validation globale : 169 tests PASS en 43,765 s ; toutes les reproductions
+PASS, total 102,312 s (reports/round12_validation.log). Aucun changement de src ni anciens certificats.
+
+## Onzième boucle — jalon précédent, conservé
+
 La onzième boucle donne la mémoire minimale exacte pour toute tolérance
 TV <=3/4, à tout horizon T>=2 dans le contrat robuste. Le minimum spectral
 utilisé est connu et attribué ; la portée opérationnelle est prouvée.
@@ -379,25 +418,20 @@ Les 34 cas,4 régimes,10 histogrammes,256 paires et tout round5 passent encore.
 Audits antérieurs conservés : rang1 Kubjas–Rosen connu ; reset Yang2023 sous
 KL, TV locale Wu–Noé2010 ; sMPS/NTT positives et compatibilité des coupures.
 OpenAI catalogue au commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb, audit
-initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-056.
+initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-060.
 
 ## Prochaine action précise
 
-1. Ne pas refaire le régime s>=1/4, désormais fermé à tous horizons.
-   L’outil spectral est connu : poursuivre une question dont le contenu
-   combinatoire ou opérationnel ne soit pas seulement ce transfert.
-2. Cible précise proposée : m=2,T=3,n=2q+1, tous q. Les deux cas certifiés
-   suggèrent les cellules 000=111=0, les trois cellules à un bit1 de
-   multiplicités a_i équilibrées, sum a_i=q−1, et leurs complémentaires
-   de multiplicités a_i+1. Cela correspond aux gagnants n5/n7 et au cas
-   connu n3. C’est une CONJECTURE globale, pas un théorème : il faut
-   exclure marges déséquilibrées et autres supports, ou trouver une réfutation.
-3. À support de cette famille fixé, la convexité en multiplicités et la
-   symétrie des trois coordonnées pourraient prouver l’équilibre des a_i.
-   Cela ne suffit pas à exclure les autres supports ; séparer les deux étapes.
-4. Continuer l’audit primaire autour de l’optimisation multipartite entière
-   et du contrat de préparation. La nouveauté et l’importance scientifique
-   ne découlent ni des tests ni d’une recherche sans couverture identifiée.
+1. Ne pas refaire le régime s>=1/4 ni m2,T3 : ils sont désormais fermés.
+2. Examiner m2,T>=4 dans le régime dense. La relaxation par marges et
+   moyenne des modes peut suggérer un support par couches de Hamming ;
+   elle ne prouve aucun optimum entier. Rechercher d’abord un énoncé
+   structurel ou un contre-exemple, avec audit primaire ciblé.
+3. La preuve quantitative de concavité de BC pourrait servir d’outil
+   pour exclure des supports dans d’autres dimensions. Toute extension
+   exige de recalculer le spectre et les contraintes de réalisabilité.
+4. Continuer à distinguer priorité candidate, importance scientifique,
+   preuve analytique, certificats finis et formalisation compilée absente.
 
 ## Dépôt
 
@@ -407,5 +441,6 @@ Patch reports/seventh-milestone.patch basé sur 57332a2 (code et construction) ;
 reports/eighth-milestone.patch basé sur 1575b87 (stabilité générale). Les deux
 sont hors suivi ; anciens patchs conservés. Le patch du présent jalon est
 reports/ninth-milestone.patch, basé sur 7ed254b. Le dixième jalon dispose de
-reports/tenth-milestone.patch, basé sur 30fda07. Aucun push, publication, contact, paiement, licence,
+reports/tenth-milestone.patch, basé sur 30fda07. Le onzième dispose de
+reports/eleventh-milestone.patch, basé sur ebe732b. Aucun push, publication, contact, paiement, licence,
 installation globale, tâche planifiée ou calcul laissé en arrière-plan.

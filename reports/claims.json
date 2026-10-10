@@ -890,6 +890,104 @@
         "reports/round11_validation.log"
       ],
       "novelty": "Certificats de réalisations et contrôles finis ; aucune formalisation compilée ni nouveauté déduite des tests."
+    },
+    {
+      "id": "FCL-057",
+      "statement": "Pour les tenseurs réels non négatifs 2×2×2 de somme2q+1 à six marges entières, le minimum de norme multilineaire l3 est le tenseur symétrique aux coins nuls, singles (q−1)/3 et doubles (q+2)/3. Ses seuls minimiseurs sont ses échanges indépendants des indices. Le minimum entier atteint cette relaxation exactement si q≡1 mod3.",
+      "hypotheses": "q>=1 ; norme l3, pas rayon Z. Les six marges restent entières même si les entrées sont fractionnaires. Sur tous tenseurs réels sans cette contrainte, le minimum est plus petit. Contrat opérationnel FCL-031, deux états et trois tours.",
+      "dependencies": [
+        "FCL-031",
+        "FCL-037",
+        "Contraction bistochastique de l3 ; concavité des moyennes géométriques",
+        "Nikiforov théorème2 et preuve autonome du maximum diagonal"
+      ],
+      "status": [
+        "démontré analytiquement",
+        "relecture indépendante interne"
+      ],
+      "evidence": [
+        "proofs/binary_three_round_relaxation.md",
+        "literature/round12.md",
+        "reports/round12_review.md"
+      ],
+      "novelty": "Outils connus attribués ; application exacte et cas d’égalité comparés à trois sources primaires. Nouveauté et importance non établies."
+    },
+    {
+      "id": "FCL-058",
+      "statement": "Pour chaque q>=1, tous les minimiseurs entiers 2×2×2 de masse2q+1 ont dans chaque mode les marges q,q+1. Avec mu=q+1/2, un candidat a norme<=mu+31/(64mu) ; toute marge non équilibrée impose norme>mu+36/(64mu).",
+      "hypotheses": "Minimum sur tous tenseurs non négatifs entiers, aucun équilibre supposé. Forme normale du contrat robuste, mémoire2,T3.",
+      "dependencies": [
+        "FCL-031",
+        "FCL-037",
+        "Collatz prouvé par AM–GM ; dualité l3/l(3/2) ; reste Taylor positif"
+      ],
+      "status": [
+        "démontré analytiquement",
+        "trois relectures internes"
+      ],
+      "evidence": [
+        "proofs/binary_three_round_balance.md",
+        "reports/round12_review.md"
+      ],
+      "novelty": "Exclusion quantitative propre à cette optimisation entière ; priorité non établie par l’audit borné."
+    },
+    {
+      "id": "FCL-059",
+      "statement": "Pour deux états et trois tours, le succès robuste optimal est déterminé pour tout n. Si n=2q+1>=3, un optimum global a coins000=111=0, singles a_i équilibrés de sommeq−1 et doubles complémentaires a_i+1. Sa norme est donnée par BT.4–8 à racine positive admissible unique ; succès=norme^(-3). Pour n=2q, succès=q^(-3), et n<=2 est exact. Le calendrier impair est unique à permutations des modes et échanges des bits près ; les minimiseurs pairs sont exactement ceux dont les six marges valent q.",
+      "hypotheses": "UN encodeur et UN transducteur pour TOUTES préparations et politiques modulaires adaptatives ; action avant observation ; deux états persistants comptés ; temps externe ; pas de graine persistante extérieure. Optimum sur noyaux réels, rationnels approchants sans atteinte rationnelle générale supposée.",
+      "dependencies": [
+        "FCL-057",
+        "FCL-058",
+        "Défaut de tangente quantitatif des moyennes géométriques ; exclusion stricte des coins",
+        "Convexité et permutations ; deux petits témoins rationnels sans énumération",
+        "Perron et réduction scalaire exacte",
+        "Rigidité BI.1 par Perron commun et irrationalité quadratique"
+      ],
+      "status": [
+        "démontré analytiquement pour tout n",
+        "petits paramètres analytiques explicites",
+        "plusieurs relectures internes",
+        "contrôles rationnels supplémentaires"
+      ],
+      "evidence": [
+        "proofs/binary_three_round_construction.md",
+        "proofs/binary_three_round_corners.md",
+        "proofs/binary_three_round_balance.md",
+        "proofs/binary_three_round_relaxation.md",
+        "literature/round12.md",
+        "tests/test_binary_three_round_certificates.py",
+        "reports/round12_review.md",
+        "proofs/binary_three_round_rigidity.md"
+      ],
+      "novelty": "Minimum entier complet candidat ; les calculs spectraux à calendrier fixé sont connus. Aucun passage couvrant directement cet énoncé identifié parmi les sources auditées, sans conclusion de priorité ni de percée majeure."
+    },
+    {
+      "id": "FCL-060",
+      "statement": "Pour m2,T3,n9,n11,n13, une seule orbite de calendriers est optimale dans chaque cas. 120784 tenseurs,3185 types,3182 exclusions strictes par puissances rationnelles. Les petits témoins n5/n7 et leurs exclusions analytiques de coins sont également contrôlés en arithmétique exacte.",
+      "hypotheses": "Énumération exhaustive finie sous48symétries ; le vérificateur reconstruit les compositions par étoiles et barres séparément de la découverte flottante. Les certificats seuls ne prouvent ni théorème infini ni valeur exacte du succès.",
+      "dependencies": [
+        "FCL-031",
+        "FCL-037",
+        "Dual entropique à poids entiers et témoins rationnels normalisés par bloc"
+      ],
+      "status": [
+        "découvert numériquement",
+        "certifié exactement",
+        "vérification indépendante du solveur",
+        "reproduit intégralement"
+      ],
+      "evidence": [
+        "experiments/round12_search/certificate.json",
+        "experiments/round12_search/certify.py",
+        "experiments/round12_search/manifest.json",
+        "experiments/round12/reproduce.py",
+        "experiments/round12/reproduction.json",
+        "experiments/round12/RESULTS.md",
+        "proofs/binary_three_round_counterexamples.md",
+        "tests/test_binary_three_round_certificates.py",
+        "reports/round12_validation.log"
+      ],
+      "novelty": "Résultats finis complémentaires au théorème analytique ; pas de nouveauté déduite de la recherche sans contre-exemple."
     }
   ]
 }
