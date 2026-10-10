@@ -3,6 +3,27 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
+**Rationalité structurelle et nouvelles familles exactes — 11 octobre2026.**
+La [preuve RC](proofs/repeated_three_category_rationality.md) donne un
+potentiel et un couplage optimaux rationnels lorsque T−1 modes identiques
+occupent au plus trois catégories et qu'un mode reste seul. Tous les
+couplages optimaux forment alors un polytope rationnel. À trois tours,
+une éventuelle irrationalité globale exige les quatre catégories du groupe
+répété ; la face de variance est dans ce cas réalisable, sans localisation
+énergétique générale prouvée.
+
+[OH](proofs/odd_horizon_corner_classes.md) construit une infinité de classes
+SA globalement résolues à chaque horizon impair ; les fractions concernées
+sont impossibles aux horizons pairs. [ID](proofs/interior_corner_dilation.md)
+résout la famille intérieure m=8s,r=5s,T=3,q≡19mod45,s=4+3n : énergie41s/64,
+coefficient83025/16777216, et localisation de tous les optima canoniques
+sur la face de variance. L'équilibrage modal améliore strictement l'énergie
+par rapport au clone SA de même norme.
+
+Preuves relues, certificats rationnels indépendants. Validation32 PASS :
+415tests et toutes les reproductions,34altérations rejetées dans le nouveau lot.
+Nouveauté historique et portée majeure restent non établies. Objectif actif.
+
 **La face arithmétique canonique peut être vide — 11 octobre2026.**
 La [preuve VF](proofs/canonical_variance_face.md) réfute une localisation
 universelle de l'optimum sur la face de variance arithmétique minimale.
@@ -79,9 +100,9 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round31_validation.log`. Les415tests passent en48.875secondes ;
-la reproduction intégrale est PASS en227.545secondes.
-Le nouveau lot contrôle57empreintes et rejette22certificats volontairement
+`reports/round32_validation.log`. Les415tests passent en48.083secondes ;
+la reproduction intégrale est PASS en225.81secondes.
+Le nouveau lot contrôle51empreintes et rejette34certificats volontairement
 altérés ; ses certificats se régénèrent aux octets identiques. Les archives
 des boucles antérieures restent vérifiées par leurs propres manifestes.
 

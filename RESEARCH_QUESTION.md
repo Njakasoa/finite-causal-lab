@@ -1088,3 +1088,28 @@ constants par type, les marges déterminent l'unique couplage invariant B0.
 Pour fL1/(Tl),fH1−1/(Tr) en vraie classe IG, PB donne donc une formule
 globale explicite à tout T≥3 admissible. Famille CRT infinie T3,r=l+2.
 Preuve relue intégralement ; nouveauté et rationalité universelle ouvertes.
+
+
+## Boucle32 — rationalité et horizons impairs
+
+Basee7e0e24, jalon31 achevé et commité. RC.1 renforce RT par la densité
+dans la région active : potentiel rationnel et polytope rationnel de TOUS
+les couplages optimaux. RC.2 couvre T−1 modes répétés à≤3catégories et
+un singleton, sans supposer V réalisable. Application PB T3k1 : une
+irrationalité éventuelle exige quatre catégories A et V réalisable.
+Sous≤4catégories S, CS fournit un optimum rationnel sur≤13orbites.
+Claude Opus5.5High a validé A/B en397,529s sur1800, un seul appel ;
+normalisation E/C explicitée dans son évaluation. Registre169–170.
+
+OH exclut les fractions extrêmes SA aux horizons pairs et construit
+une infinité de mémoires à CHAQUE horizon impair≥3. Preuve CRT relue
+par Sol6.1Max ; dix contrôles rationnels jusqu'àT101. Registre171.
+RC : trois contrôles et34directions nulles, huit altérations rejetées ;
+OH : six altérations rejetées. Preuves universelles séparées des tests.
+ID relu intégralement : s=4+3n,m8s,r5s,q19mod45, E=41s/64 et
+C=83025/16777216. Dual strict hors V, potentiel unique ; amélioration
+stricte sur le clone SA à même norme. Direction affine positive explicite,
+20mutations rejetées. Registre172. Validation intégrale PASS :415tests en48,083s, toutes
+les reproductions exactes, total225,81s. Lot32 :51empreintes,34mutations
+rejetées, certificats régénérés aux octets identiques. Nouveauté historique et portée majeure
+restent non établies. Objectif actif ; aucune formalisation compilée.

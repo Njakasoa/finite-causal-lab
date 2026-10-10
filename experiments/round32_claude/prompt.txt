@@ -1,0 +1,1401 @@
+Revue mathématique indépendante, boucle32. Opus5.5High, délai1800s, aucun outil ni document autre que les deux autorisés ci-dessous. Auditer et renforcer les deux PROPOSITIONS non établies ci-dessous. Ne pas refaire les recherches précédentes en présupposant leurs conclusions ; chercher une faille réelle ou donner preuve complète.
+Contexte établi : IG/CP définit P par marges séparées de deux couches k,k+1, L_B=T I−ΣB_e1_e1_e′, énergie inverse étendue. B0 uniforme par couche est PD sur U pour T≥3. PB établit qu'un profil global canonique suffit : charges −fL/1−fL et −fH/1−fH, deux groupes de modes dont nombres hauts marqués b/b+1. T3 et rfH non entier donne A2/S1. La face arithmétiqueV (nombre de marques arrondi aux deux entiers voisins de sa moyenne dans chaque couche) peut être VIDE même au profil PB. Exemple canonique m8T3r5q19mod45 : A(3,0,0,5),S(2,1,1,4), fractions1/9,14/15, μ1=52/45,μ2=89/45. S_H0 couche1 force M0 masse1/15 ; S_L1 couche2 force M3 masse7/9. Ne pas dire que les catégories vides sont couvertes par NX (NX exige huit catégories positives).
+Résultat root/Sol31 : si T−1 modes A identiques ont seulement2catégories (constantes par type), S singleton arbitraire, le polytope invariant est un POINT : catégorieS+couche fixe nombre hautsA, margesS fixent chaque orbite. B0 optimal ; pour fractions1/(Tl),1−1/(Tr), PB donne E=(2−m/(lr))/(T−1)+(T−1)^2 m/[T^2(T−2)lr+h(m−h)]. Exemple8,3,5 donne1021/1065. Ne pas répéter seulement ce cas.
+PROPOSITION A (nouvelle, à auditer) : T−1 modes A identiques avec AU PLUS TROIS catégories(type,charge) occupées, S singleton avec catégories rationnelles arbitraires, profil CP fixé, T≥3. Alors énergie ET un couplage optimal sont rationnels, sans hypothèse V. GroupeG : permutationsA et permutationsétats de chaque catégorie. U^G potentiels invariants de dimension (#catsA−1)+(#catsS−1). Pour D différence de deux couplages invariants conservant marges de CHAQUE couche, Q_D(p)=ΣD_e(Σp)^2. z commun (zL=−r,zH=l) est dans le radical Q_D car sa somme est constante dans chaque couche. Q_D=0 sur tout potentiel porté par S seul (un seul sommet de S par cellule, margesDnulles). La projectionA a dimension≤2, dont une directionz. Après quotientz, il reste au plusUNE coordonnéeA v ; l'hyperplanv0 est représenté par potentielsS seuls. Donc TOUT Q_D se factorise v fois une forme linéaire rationnelle. Au vrai optimum dualp*, la faceF de transport est rationnelle ; ses arêtes ont Q_D(p*)0. Choisir pour chaque arête un facteur nul àp*, intersecter leurs noyauxW rationnel. Par connexité du grapheF, tous sommetsF donnent mêmequadratique surW. HorsF les autres sommets sont strictement au-dessus prèsdep*. SurW, le dual minimum est donc unequadratique rationnelle prèsdep*, dont p* est critique⇒valeur rationnelle. Est-ce réellement suffisant et valide pour toute configuration absente/couchesnulles/singularités ? Les deux types sont toujours présents car0<r<m.
+PROPOSITION B (nouvelle extension du critèreRT) : ce raisonnement donne aussi potentiel dual ET couplage rationnels, pas seulement valeur. L'ensemble des points critiques de la quadratique surW est une AFFINE RATIONNELLE contenantp*. Ses points rationnels sont denses, donc on peut choisir un point rationnel aussi prochequ'il fautdep*, gardant les inégalités strictes des sommets horsF. Il garde la même valeurcritique E et donc est dualoptimalglobal. À un potentiel dualoptimalrationnel p0, l'existence d'un primaloptimal réel donne stationnarité L_Bp0=δ surU et complémentarité. Ces contraintes, avecmarges et B≥0, formentunpolytope rationnel nonvide : il admet un point rationnel. L'ancien argumentRT refusait de déduire un témoin d'UN point critique rationnel arbitraire pouvant sortirde laregionactive ; la densité semble réparer exactementcela. Auditer soigneusement la stationnarité, inverseétendue, touscouplagesprimaloptimaux/touspotentielsduaux, et possibilité dimensionsnoyaux.
+ImpactsiA+Bvalides : toutesclassescanoniquesT3 dont groupeA répété a une catégorieabsente ont témoinrationnelglobal, ycompriscellesVvide. Uneclassificationfinie de facettes déjàvérifiée donne Vnonvide lorsque les4catégoriesA sontprésentes. Donc uneéventuelle irrationalitéT3 peutêtre cherchée seulementoùVestréalisable. Ce n'est PAS une preuve que l'optimum estdansV. Unautreagent traite uneinstanceintérieure ; ne pas explorer cetteinstance ni l'ordrex≤u,z≤w.
+Priorité : preuve universelleA/B rigoureuse, contre-exemple éventuel, puis amélioration quantitative/constructive utile (par exemple algorithme rationnel à support borné) si elle suit vraiment ; pas de conjecture présentéecommeprouvée. Ne prétendreaucunenouveautéhistorique. Ne pas contacterde tiers. Finiravec énoncés exacts, limites, et éventuellefaille. Aucuneéditiondedépôt requise.
+
+
+DOCUMENT RESEARCH_QUESTION.md
+# Question formelle — mémoire finie et préparations quelconques
+
+Date d'audit : 10 octobre 2026. Statut : résultats analytiques et reproductions
+exactes ; nouveauté non établie. La sélection et les antécédents sont dans
+`literature/candidates.md` et `literature/comparison.md`.
+
+Deux contrats d'initialisation sont désormais traités. Le premier fixe p et
+autorise à optimiser Q pour cette loi, avec un seul Q pour toutes les politiques.
+Le second fixe un canal E(s|i) dans m états et un seul Q pour TOUTES les
+préparations, via l'initialisation E#p. Le label i n'est disponible qu'au canal
+initial ; aucun registre extérieur ne le conserve. Les étapes ci-dessous
+conservent l'historique du premier contrat avant de définir le second.
+
+## Interface et quantificateurs
+
+Un processus fini est `(S,U,Y,rho,K_1,...,K_T)`. Au pas t, l'expérimentateur
+choisit `u_t`, puis le noyau `K_t(y_t,s_t | s_(t-1),u_t)` produit conjointement
+l'observation et le nouvel état. `H_t=((u_1,y_1),...,(u_t,y_t))` est le transcript.
+Le temps t est public ; le modèle peut dépendre de T et de t. Les alphabets
+sont finis et non vides. Les expériences exactes ont des paramètres rationnels.
+
+Une politique choisit ses actions à partir de H seul, avec éventuellement
+de l'aléa privé indépendant du système. Elle ne voit ni l'état caché ni
+l'hypothèse P/Q. Au premier jalon, `B=all` : aucune limite de calcul ou de
+mémoire de l'expérimentateur. Une politique commune est appliquée aux deux modèles.
+
+`Delta_T(P,Q) = sup_pi TV(Law_P(H_T|pi), Law_Q(H_T|pi))`,
+où `TV(p,q)=sum_h |p(h)-q(h)|/2`. Le même supremum est atteint par une politique
+déterministe (preuve dans `proofs/semantics.md`). `Delta_ol` restreint les
+actions à un mot fixé avant l'expérience. La randomisation indépendante du mot
+ne change pas ce maximum. Ces distances comparent des modèles à interface égale ;
+elles sont des pseudodistances sur leurs représentations internes.
+
+La famille principale a UNE préparation : X uniforme dans {0,1}. Le pas 1
+émet X et ignore u_1. Chaque pas t>=2 répond `y_t=1` si et seulement si `u_t=X`.
+P conserve X dans deux états. Le bit est donc caché dans le système, mais révélé
+à l'expérimentateur dès la première observation. Q ne peut pas relire ses
+anciennes sorties ; son état interne doit les mémoriser s'il veut les réutiliser.
+
+La cible est, pour chaque T>=2,
+
+    e_T = inf_{UN Q_T à un état, initialisation fixe} sup_{TOUTES pi} Delta_pi(P_T,Q_T).
+
+L'infimum porte sur tous les noyaux stochastiques à un état, dépendant du temps
+et de l'action courante. Il ne s'agit pas de choisir un Q différent pour chaque
+politique. L'initialisation ne contient aucun label de préparation ni graine
+persistante gratuite. Les tirages de Q sont frais ; un aléa corrélé entre pas
+nécessite une mémoire comptée. Les règles de Q sont publiques mais ne dépendent
+pas de la politique choisie. Le problème n'est pas une optimisation convexe.
+
+## Résultat retenu et pivot documenté
+
+Le cas T=2 donne `e_2=sqrt(2)-1`. Cette valeur est **déjà connue** dans
+l'approximation de corrélations par des distributions produits. Le labo explicite
+la réduction du problème contrôlé à cet antécédent. La conjecture `e_2>=1/2`
+sans contrainte sur la première marginale est réfutée par des paramètres
+rationnels donnant `5/12`.
+
+La question adjacente retenue dans la même famille est la lecture répétée,
+pour tout T :
+
+    e_T = 1/2 - (1 - 2^(-1/T))^T.
+
+La preuve analytique traite tous les noyaux à un état, y compris ceux qui
+dépendent arbitrairement des actions. Un test constant donne la borne inférieure,
+et une bijection causale des transcripts donne la borne supérieure uniforme
+pour toutes les politiques adaptatives. Le cas général est une conséquence
+élémentaire d'une optimisation de distributions produits ; son originalité
+n'est pas établie et aucun résultat inédit n'est annoncé.
+
+Sur les réels, le minimum est atteint avec T bits indépendants de même biais
+`Pr(bit=0)=2^(-1/T)` ; le premier est émis, puis chaque autre est comparé à l'action.
+Sur les rationnels, c'est un infimum non atteint pour T>=2 ; des encadrements
+rationnels et des modèles approchants sont certifiés. Si la première observation
+de Q doit rester exactement uniforme, le meilleur écart est `1/2`.
+Avec deux états, Q=P donne erreur zéro. Il n'existe pas d'autre taille entière
+entre un et deux états : c'est le profil mémoire-erreur complet **pour cette
+famille et ces conventions**, pas un résultat général de compression.
+
+## Ressources et portée
+
+- Mémoire système : nombre maximal d'états internes à un instant ; m états
+  demandent au plus `ceil(log2(m))` bits. Ici P : 2 états/1 bit, Q : 1 état/0 bit.
+- Horloge : indice de pas externe, gratuit dans le modèle non stationnaire.
+  Une implémentation autonome doit ajouter son compteur ; on ne revendique
+  pas le même nombre d'états pour elle.
+- Paramètres : la précision des rationnels est distincte de la mémoire d'état.
+  L'optimum réel utilise un nombre algébrique ; les certificats utilisent des
+  rationnels dyadiques avec 24 itérations de dichotomie.
+- Expérimentateur : transcript complet disponible. Les bornes auxiliaires avec
+  contrôleur m-états limitent seulement la sélection des actions ; l'enregistreur
+  et le test final restent illimités.
+- Adaptateur : état séparé, compté multiplicativement avec les états du système ;
+  pas d'accès caché à l'historique ni au label de préparation.
+
+Le contrôle a/b/c est un autre problème, avec DEUX préparations adverses a et b
+et la même information initiale visible C=0. Un prédicteur unique, initialisé
+seulement par C, a erreur minimax 1/2 au prochain pas. Donner le label a/b au
+prédicteur lève cette obstruction. Le noyau ne fournit aucun tel label implicitement.
+
+Pas d'extension quantique au premier jalon. Pas de post-sélection implicite.
+Les noyaux sur états inaccessibles restent normalisés, mais leur différence
+n'affecte pas Delta pour une préparation fixée. Les histoires nulles sous les
+deux modèles n'imposent aucune décision au témoin.
+
+## Extension retenue après l'audit multipartite
+
+Le cas à un état est désormais rattaché explicitement à la région de complétion
+diagonale de Kubjas–Rosen, Th.4.1. La cible principale C3 est poursuivie avec
+plusieurs états ; aucune nouvelle cible indépendante ni branche quantique
+n'est ouverte.
+
+Pour n>=2, la préparation unique est X uniforme dans Z/nZ. La source révèle X
+au premier tour (u_1 ignorée), puis émet y_t=X+u_t mod n. Actions et observations
+valent Z/nZ, l'action précède l'observation. Tous les autres quantificateurs et
+conventions de mémoire restent ceux explicités ci-dessus. Nous déterminons
+
+    inf_(UN Q à <=m états) sup_(TOUTES politiques adaptatives pi) TV(P^pi,Q^pi).
+
+La preuve `partition_refresh.md` montre que cette valeur est exactement celle
+de l'approximation de la loi diagonale D_n sur les mots constants par des
+transducteurs sans actions à m états. Elle construit un simulateur Q contrôlé
+unique : le noyau propose un label, puis applique le décalage de l'action
+courante à sa sortie. Aucun état supplémentaire n'est requis.
+
+Deux classes doivent rester distinctes : un mélange de m produits conserve une
+seule variable latente inchangée, alors qu'un transducteur à m états peut la
+mettre à jour. Les noyaux joints K_t(y,s'|s,u) sont plus généraux, à nombre
+d'états fixé, que la convention HMM à émission indépendante de la transition.
+
+Résultats de la deuxième boucle : forme normale optimale par partitions
+successives pour toute diagonale ; optimum statique uniforme pour tous n,m,T ;
+optimum dynamique pour n=m+1 puis n=m+2 et tous m,T. Les modèles dépendent de l'horizon.
+La preuve générale est dans `proofs/one_missing_state.md` ; l'audit est dans
+`literature/round2.md`. L'optimalité est analytique ; la vérification machine
+ne certifie que les témoins, calculs finis et encadrements étiquetés comme tels.
+L'extension n=m+2 figure dans `proofs/round3_notes.md`. Le cas n=m+3,T=3
+est désormais résolu dans `proofs/round4_frontier.md` ; l'argument ancien
+ne s'y étendait pas directement.
+
+## Capacité et optimisation globale de la même cible
+
+Pour une exigence diagonale positive d sur K labels, définir C_*(d) comme
+la masse initiale non normalisée minimale permettant de dominer d avec m états,
+tous les noyaux restant stochastiques. Alors C_*(d)<=1 équivaut à la faisabilité
+d'une loi normalisée dominant d. Cette domination est la propriété requise
+pour la TV ; on ne prétend pas conserver chaque égalité lors de la normalisation.
+
+À partitions temporelles fixées, ce coût est un programme convexe avec dual
+entropique exact. L'ordre des partitions disparaît au profit d'un histogramme
+entier. Le minimum sur ces histogrammes reste une optimisation combinatoire.
+La saturation de l'initialisation donne une caractérisation de l'optimum TV
+pour tous n,m,T, puis des certificats rationnels d'exclusion stricte complets.
+Voir `proofs/diagonal_capacity.md` ; les outils généraux de dualité ne sont
+pas revendiqués comme nouveaux.
+
+Pour K exigences identiques à un, la borne universelle de `entropy_capacity.md`
+est atteinte selon une condition de divisibilité nécessaire et suffisante.
+Les calendriers cycliques fournissent des familles uniformes dont l'optimum
+global est rationnel, ainsi qu'un facteur universel inférieur à 1,062 hors
+égalité (`capacity_asymptotics.md`). Ces résultats gardent la même cible C3,
+les mêmes interventions modulaires et les mêmes conventions de mémoire.
+
+Enfin `proofs/long_horizon_star.md` prouve que, pour tous n>m fixés, la classe
+des étoiles équilibrées devient globalement optimale pour tout horizon assez
+long. Son optimum est une équation scalaire unique et le gain résiduel sur
+1-m/n possède un équivalent précis, d'ordre (m log(n/m)/N)^N/N. Le seuil
+universel est existentiel ; quatre critères finis suffisants sont vérifiés
+en rationnels, sans revendiquer leur minimalité. Il s'agit d'une preuve
+analytique relue, pas d'un théorème compilé dans un assistant de preuve.
+
+## Extension pondérée : même cible C3, préparation fixe quelconque
+
+La source tire X selon p_1>=...>=p_n>0, émet X au premier tour puis X+u mod n.
+L'égalité minimax avec l'approximation diagonale vaut pour chaque préparation
+fixe, avec le même simulateur pour toutes les politiques. Les zéros éventuels
+se retirent du support ; aucune uniformité en p approchant le bord n'est annoncée.
+
+Pour tous les horizons, `majorization_prefix.md` prouve qu'un optimum peut
+couvrir entièrement un préfixe des plus gros poids, puis une masse partielle.
+Le coût diagonal est symétrique et concave ; le vecteur de remplissage par
+préfixe majorise tous les autres vecteurs admissibles de même recouvrement.
+La méthode ne prouve ni la convexité globale du problème ni l'unicité des optima.
+
+Pour n=m+1, la structure étoile est optimale à tous les horizons T>=2.
+`nonuniform_one_missing_state.md` donne une équation scalaire pour chaque
+allocation entière. Pour n3,m2, seuls les deux voisins du maximum continu
+restent à comparer. Un gain strict sur les mélanges statiques de m produits
+existe à un horizon si et seulement si p_(m-1)<p_m+p_(m+1), pour m>=2.
+L'égalité au seuil appartient au régime sans avantage dynamique à aucun horizon.
+
+Pour tous n>m et p fixés, une étoile devient optimale à tout horizon assez
+long (`nonuniform_long_horizon.md`). Poser sum_(i<=m)max(p_i,c)=1,
+B=sum_(i<=m)log(c/p_i)_+ et N=T-1. Le gain résiduel sur 1-sum_(i<=m)p_i
+est équivalent à cB exp(-1-B/2)(B/N)^N/N. Les fractions de rencontres tendent
+vers log(c/p_i)_+/B (`nonuniform_allocation.md`). Les preuves traitent les
+poids au seuil p_i=c ; l'assertion asymptotique seule ne force pas leur compte
+entier à devenir nul. Les noyaux optimaux changent avec N.
+
+Les 40 optima pondérés de la cinquième boucle sont encadrés en rationnels,
+avec couverture de tous les comptes concurrents. Leur portée globale est
+conditionnelle aux lemmes analytiques. La branche à une seule paire active
+du préfacteur est une conséquence de la région diagonale de rang un connue,
+puis d'un développement de Taylor. La classification globale dynamique
+et la branche à plusieurs pleins actifs restent des contributions candidates,
+sans priorité établie : voir `literature/round5.md` et `reports/round5_review.md`.
+
+## Un seul encodeur et un seul modèle pour toutes les préparations
+
+Le second contrat fixe une fois pour toutes le canal E(s|i), puis des noyaux
+Q_t(y,s'|s,u), avec m états avant ET après chaque émission. Le label préparé i
+est lu seulement par E ; le simulateur ne reçoit plus ni i ni une description
+de p. Il reçoit les actions et l'heure externe. Conditionnellement à l'état
+transmis, ses tirages sont indépendants des variables de l'encodeur qui ne
+sont pas dans cet état. Le coût de paramétrage et l'horloge ne sont pas confondus
+avec le nombre d'états persistants.
+
+    inf_(UN E,UN Q,m états) sup_(TOUTES p,TOUTES politiques pi)
+        TV(Law(P_p|pi),Law(Q initialisé par E#p|pi)).
+
+La source préparée en i répond i+u mod n à chaque tour ; le même transfert
+causal qu'auparavant ramène exactement le minimax à 1-max_(E,Q)min_iPr(i^T|E(i)).
+Les préparations ponctuelles suffisent par convexité. L'encodeur peut être
+rendu déterministe et les transitions redirigées par suffixes constants,
+simultanément depuis tous les états initiaux : T partitions, code initial
+compris, remplacent le transducteur complet. Voir `preparation_robust_encoding.md`.
+
+Cette réduction donne une borne entropique, sa condition arithmétique exacte
+d'égalité et son taux asymptotique avec préfacteur1. La comparaison des classes
+est entièrement classifiée : dynamique strictement meilleur que statique iff
+T>=2,n>m et m ne divise pas n. Les optimums sont fermés pour n3,m2,tousT,
+pour n<2m,T2 et pour m2,T2,tousn. Les preuves et limites figurent dans
+`robust_capacity_asymptotics.md`, `robust_three_labels.md`,
+`robust_two_round_spectrum.md`, `robust_two_state_two_round.md`.
+
+Une graine commune persistante extérieure, indépendante de la préparation,
+change l'optimum de succès en min(1,m/n), pour tous T. Le choix adverse de
+la préparation APRÈS cette graine donne un autre ordre de quantificateurs et
+rétablit la valeur privée. Ces classes ne doivent pas être mélangées dans
+une prétendue compression ; le contre-exemple est certifié séparément.
+
+L'audit a identifié les pondérations alpha-normales de Lu–Man comme antécédent
+couvrant du calcul spectral à calendrier fixé. Le minimum spectral classique
+du chemin donne la formule n<2m. `partition_hypergraph_bridge.md` explicite
+la traduction des probabilités d'émission en incidences d'un hypergraphe,
+ainsi que C_P(d)=Lambda(H,d)^T pour le coût à préparation fixe. L'outil spectral
+et le résultat sur les arbres sont connus ; leurs applications ne suffisent
+pas à revendiquer une nouvelle théorie. La recherche suivante doit examiner
+l'optimisation combinatoire contrainte et la portée opérationnelle restante.
+
+La septième boucle résout analytiquement cette optimisation à T=2,m=3
+pour tout n : `proofs/integer_matrix_extrema.md`. Les deux branches où
+le quotient réel ne se réalise pas en entiers sont traitées par une forme
+de Rayleigh strictement positive sur les perturbations restantes ; aucune
+hypothèse globale d'équilibre des marges n'est introduite sans preuve.
+Le cas n=7 montre que restreindre les intersections aux coefficients 0/1
+change l'optimum. Six cas n=7,…,12 sont aussi certifiés exhaustivement.
+
+À m variable, n=m²−1 est résolu avec caractérisation des cas d'égalité
+par adaptation d'une preuve connue ; voir `near_square_integer_extrema.md`
+et `literature/round7.md`. Les questions quantitatives ouvertes se déplacent
+vers m>=4 hors familles traitées, et T>=3 avec plus de trois labels.
+Résoudre une dimension ne permet pas de conclure une percée générale,
+ni une nouveauté sans couverture bibliographique et évaluation plus larges.
+
+La huitième boucle identifie un antécédent couvrant la relaxation générale :
+Ben-Shimon–Eisner–Hoory2026. Son transfert biparti donne un critère exact
+de divisibilité pour l'atteinte entière ; l'équilibre de la relaxation ne
+doit pas être extrapolé aux minimiseurs entiers quand ce critère échoue.
+
+Le complément quantitatif est une construction entière symétrique de norme
+à distance au plus1/[4q²(q−2m)] de la relaxation, pour q>2m. Le succès
+relatif perd au plus q^(-4) lorsque q>=4m. Cet ordre est optimal en général,
+par les constantes exactes4/81 sur la norme et8/81 sur le déficit relatif
+des deux familles cubiques à trois états. Voir `integer_gap_asymptotics.md`.
+Les outils d'arrondi et de perturbation sont classiques ; l'originalité
+de cette application et de ses constantes reste à établir.
+
+La frontière ouverte devient l'écart entier exact en dimension générale,
+ses constantes asymptotiques au-delà de trois états, et les horizons
+supérieurs. Les trois petits cas m4,n9/n10/n11 ont désormais des certificats
+finis couvrant toutes les matrices ; ils ne répondent pas à cette question
+générale. Le contrat causal et les mémoires autorisées restent inchangés.
+
+
+## Neuvième boucle : stabilité entière globale au-delà d’un seuil
+
+Le maillon des marges non équilibrées est résolu pour q suffisamment grand,
+avec un seuil effectif commun aux restes : Q(m)=64m(4m)^(2m). Tous les
+minimiseurs de M(n,m) ont alors leurs marges équilibrées et le bloc interdit
+nul. Preuve analytique relue dans proofs/eventual_integer_balance.md.
+L’argument utilise une borne sur les offsets, la finitude quantitative du
+lissage, puis un résidu entier ; il ne suppose pas une conjecture d’équilibre.
+
+Pour m,r fixés, g=min(r,m−r), l=max(r,m−r), D=q+d avec d=1 si r<m−r et
+0 sinon. La divisibilité l | gD donne la classe d’égalité exacte connue.
+Dans chaque autre classe modulo l/gcd(g,l), M−lambda=Theta(q^(-3)), donc
+le déficit relatif de succès est Theta(q^(-4)). Le seuil grossier, la
+constante inférieure non optimale, l’horizon T=2 et la multiplicité autorisée
+sont des limites explicites. La priorité de ce complément reste non établie.
+La frontière n’est plus l’existence d’un ordre positif pour chaque classe,
+mais sa constante exacte, le seuil nécessaire et la structure complète des
+minimiseurs entiers dans les classes obstructives.
+
+
+## Dixième boucle : constante générale désormais résolue
+
+La frontière quantitative précédente est résolue dans
+`proofs/sharp_integer_gap_asymptotics.md`. À m,r fixés et dans chaque classe
+eta=gD mod l non nulle, k=min(eta,l−eta), la limite est
+
+    q³(M(mq+r,m)−lambda) -> l²k(l−k)²/[m³(l²−gk)].
+
+Les notations sont celles de la neuvième boucle. Une construction entière
+symétrique à deux arrondis atteint la même constante. Le ratio des écarts
+entiers tend donc vers un ; ce n’est pas une formule exacte à q fini.
+Tous les minimiseurs ont éventuellement leurs sous-degrés croisés dans
+{floor(gD/l),ceil(gD/l)}, sans seuil effectif annoncé pour ce renforcement.
+La minoration couvre les matrices non symétriques et les limites réductibles.
+
+Le succès robuste s=M^-2 a déficit relatif équivalent à 2C_eta/q⁴ et écart
+absolu au relâché équivalent à 2C_eta/q⁶. Le même encodeur E et les mêmes
+noyaux couvrent toutes les préparations et politiques adaptatives ; l’heure
+est externe et les m états sont l’intégralité de la mémoire persistante.
+Le contrat ne change pas et l’horizon reste T=2.
+
+Preuve analytique relue, 16 témoins exacts, aucune formalisation compilée.
+`literature/round10.md` compare les textes primaires sur contraction,
+perturbation et énergie inverse ; McKee 2018 est maintenant accessible et lu.
+Les outils sont connus. La nouveauté de la constante et de la réduction
+opérationnelle reste non établie. La structure complète des minimiseurs et
+les horizons T>=3 restent ouverts ; l’objectif majeur n’est pas déclaré atteint.
+
+
+## Onzième boucle : mémoire exacte jusqu’à l’erreur 3/4, tous horizons
+
+Le contrat robuste et son interface modulaire sont conservés. Pour T>=2,
+n>m et D=T(n−m)<n, le succès exact vaut sigma_L=1/[4cos²(pi/(L+2))],
+L=ceil(n/(n−D)). Le signe de s−1/4 est exactement celui de n−D.
+Le nombre minimal d’états pour epsilon<3/4 est
+ceil(((T−1)n+ceil(n/K))/T), avec K=max{a:sigma_a>=1−epsilon} ; au bord
+epsilon=3/4, il est ceil((T−1)n/T). Tolérances rationnelles : réalisateurs
+rationnels possibles. Voir proofs/sparse_memory_threshold.md.
+
+La preuve globale passe par l’absence de cycles d’incidence puis applique
+le minimum spectral connu au chemin lâche. Les capacités de chaque part
+sont réalisées par un coloriage temporel explicite. L’audit round11 attribue
+l’outil à Zhang–Li–Guo et Lu–Man. Ce transfert étend la portée du modèle,
+mais ne constitue pas à lui seul une nouveauté spectrale ou une percée majeure.
+
+À T3,m2,n5/n7, une classification exhaustive de 4224tenseurs et146types
+prouve l’échec de la répétition P,Q,P d’un calendrier T2 optimal. Les lois
+restent arbitraires et sont exclues par le dual exact ; le calendrier
+optimal est classé sans formule fermée pour son succès. La liberté de
+choisir une troisième partition différente reste une piste compatible.
+L’équilibre de chaque partition n’est ni réfuté ni démontré en général.
+La prochaine cible précise est le régime dense m2,T3,n impair, avec audit
+et contre-exemples avant toute généralisation des deux gagnants certifiés.
+
+
+## Douzième boucle : fermeture du cas robuste m=2,T=3
+
+Pour tout n=2q+1>=3, le minimum entier de la norme multilineaire l3
+2×2×2 est réalisé par les coins nuls, les cellules e_i de poids a_i
+équilibrés de somme q−1, et les cellules complémentaires de poids a_i+1.
+Le succès optimal est le cube inverse de cette norme, calculée exactement
+par BT.4–8 dans `proofs/binary_three_round_construction.md`. Le cas pair
+n=2q a succès q^(-3), et n<=2 est réalisable sans erreur.
+
+Ce résultat concerne UN encodeur et UN transducteur pour TOUTES les
+préparations p et TOUTES les politiques modulaires adaptatives. L’action
+précède l’observation ; deux états persistants comptés, horloge externe,
+pas de graine commune gratuite. Les bornes s’appliquent à tous les noyaux,
+via la forme normale démontrée, et non seulement à une famille présupposée.
+
+Les preuves `binary_three_round_balance.md` et
+`binary_three_round_corners.md` excluent respectivement les autres marges
+et les coins. Les petits q=2,3 ont une preuve par fractions explicites,
+sans dépendance à un solveur ni à une énumération. L’atteinte du relaxé
+à marges entières est exactement q≡1 mod3 (`binary_three_round_relaxation.md`).
+Les optima réels admettent des approximants rationnels ; leur atteinte
+rationnelle générale n’est pas supposée. L’audit primaire est dans
+`literature/round12.md` : nouveauté et importance scientifique non établies.
+
+Le lemme strict BI.1 (`binary_three_round_rigidity.md`) classe également
+tous les minimiseurs : une seule orbite pour n impair ; pour n pair,
+exactement les tenseurs dont les six marges valent q. Cette unicité porte
+sur les calendriers, sans identifier toutes leurs réalisations par noyaux.
+
+## Treizième boucle : relaxation exacte à tout horizon et toute mémoire
+
+Le même contrat robuste est conservé. Pour T>=2,n=mq+r,q>=1,0<r<m,
+poser l=m−r, k=floor[T r(q+1)/n], b=T r(q+1)−nk, a=n−b.
+La norme tensorielle minimale sur les tenseurs REELS à MARGES ENTIÈRES
+est désormais calculée exactement :
+
+    lambda=max_(z>0) (a z^k+b z^(k+1))/(l+r z^T).
+
+Le maximum est unique, avec z>1. Tous les minimiseurs sont caractérisés
+par les marges q/q+1, les deux couches k,k+1 et la régularité de leurs
+degrés séparés. L'équilibre est démontré sur tous les concurrents réels
+à marges entières ; aucune symétrie ou connexité n'est imposée. La preuve
+est `proofs/general_horizon_integer_margins.md`, relue indépendamment.
+
+La relaxation est atteinte dans le domaine ENTIER si et seulement si
+Tr|ka et Tl|(T−k)a. Une construction cyclique explicite fournit alors
+un calendrier optimal et le succès lambda^(-T), avec noyaux réels et
+approximants rationnels. À m2, ce critère est T|n k(k+1). L'ancienne borne
+entropique coïncide exactement quand b=0 ; sinon GH est strictement meilleure.
+Le cas T=2 et les outils d'ordre convexe et d'incidences sont connus et
+attribués ; l'audit primaire T>=3 reste borné et ne certifie aucune priorité.
+
+Les certificats de 19 modèles vérifient 241 noyaux et 232 produits exacts,
+avec des écarts de succès <2^−80. Leur interface décale la sortie à tous
+les tours ; ignorer la première action, dans la convention historique,
+conserve exactement la valeur. Le même encodeur sert pour toute préparation,
+le même simulateur pour toute politique. Toutes les mémoires persistantes
+sont comptées ; aucune ressource partagée extérieure n'est ajoutée.
+
+Les quatre problèmes m2,n5/7,T4/5 sont aussi classés complètement, avec
+1,2,2,2 orbites optimales ; 386 types et 379 exclusions exactes couvrent
+13 183 296 tenseurs via quotient et exclusion analytique des marges.
+Les égalités entre les gagnants sont prouvées symboliquement. Répéter un
+optimum T2 ne donne pas un optimum T4 pour n5 et n7. Plusieurs orbites
+peuvent minimiser même dans les classes obstructives de la relaxation.
+
+La frontière se déplace donc vers l'écart entier quand GH n'est pas
+atteignable. La première cible générale est m2,T4,n impair : la relaxation
+n'y est jamais atteinte. Les couches adjacentes et l'équilibre des marges
+des minimiseurs entiers restent à démontrer ou réfuter globalement.
+Les quatre classifications finies ne suffisent pas à les imposer.
+Il n'existe toujours aucune formalisation compilée ni percée majeure établie.
+
+## Quatorzième boucle : optimum entier complet à deux états et quatre tours
+
+La cible ouverte à la boucle treize est résolue pour m=2,T=4 et tout
+n>=1. Le contrat reste robuste : UN encodeur lit la préparation i une
+seule fois, puis UN transducteur sert TOUTES les préparations p et TOUTES
+les politiques adaptatives. L'action précède l'observation, deux états
+persistants sont comptés avant et après chaque émission, le temps est
+externe et aucune graine ou mémoire extérieure ne persiste. L'interface
+répond i+u modulo n ; ignorer la première action conserve exactement la
+valeur. La réduction à quatre partitions couvre tous les noyaux admis.
+
+Pour n=2q+1, q>=1, TOUS les calendriers optimaux ont, après orientation
+des marges (q,q+1) et permutation des quatre modes, les cellules suivantes :
+
+    A_{01}=1, A_{23}=0,
+    A_{02}=A_{13}=u, A_{03}=A_{12}=v,
+    A_{023}=A_{123}=1,
+    u,v>=0 entiers, u+v=q−1 ; toutes les autres cellules sont nulles.
+
+Les indices désignent les modes dont le bit vaut1. Tous les partages u,v
+ont la même norme multilinéaire l4. Ils donnent exactement
+floor((q−1)/2)+1 orbites, correspondant aux paires non ordonnées {u,v}.
+Cette classification concerne les calendriers, sans identifier tous les
+encodeurs et noyaux qui peuvent réaliser la même valeur optimale.
+
+Pour q>=2, poser h=q−1 et N(y)=h+2y−hy⁴. Si rho est l'unique racine
+de N dans (1,+infini), il existe une unique solution y dans (1,rho) de
+
+    N(y)^4(h+y)=y^8(h+2y+y^5).
+
+Avec x=N(y)/y⁴>0, le succès robuste exact est
+
+    s=1/[(x+h)(h+y)(h+2y)(x+h+y)],
+
+et l'erreur TV minimax du transcript complet vaut 1−s. Pour n=3,
+s=(9−sqrt(17))/32. Pour n=2q pair, q>=1, s=q^(-4) et tous les
+calendriers minimaux ont leurs huit marges égales à q. Pour n<=2,
+la reproduction est exacte. Des poids x pour le label01, 1 pour les
+2h labels croisés et y pour les deux triples, normalisés dans chaque
+bloc, réalisent l'optimum réel. Des poids rationnels positifs l'approchent,
+sans affirmation générale d'atteinte rationnelle.
+
+La preuve globale est `proofs/binary_four_round_global.md`, relue dans
+`proofs/binary_four_round_global_review.md`. FB impose les marges q/q+1
+sur tous les concurrents ; FL exclut les couches extérieures pour q>=4
+par concavité quantitative. Trois témoins rationnels explicites excluent
+les petits q=1,2,3. La construction traite ensuite les deux formes de
+triples, exclut strictement les triples égaux et le paramètre A_{23}>0,
+puis calcule la valeur et toutes les orbites. Aucune de ces étapes
+universelles ne dépend d'une énumération finie.
+
+En complément, `experiments/round14_search/certificate.json` et son
+vérificateur exact `experiments/round14_search/certify.py` classent
+n=9 et n=11 : 799 types équilibrés, 794 exclusions, respectivement
+deux et trois orbites optimales. La couverture de 9 033 664 tenseurs
+utilise le quotient et une borne analytique sur les autres marges ;
+ces tenseurs ne sont pas tous énumérés individuellement. Les 68 essais
+d'arrondi échoués restent archivés. Les égalités entre gagnants sont
+analytiques, et non déduites des valeurs flottantes.
+
+Les 19 modèles de `experiments/round14_models/certificate.json` comportent
+152 noyaux et 675 produits de mots constants exacts, avec écarts de
+succès inférieurs à 2^−96. Le vérificateur séparé
+`certificates/binary_four_round_models.py` contrôle les racines admissibles,
+poids, probabilités, transitions et bornes de Rayleigh. La garantie sur
+toutes les préparations et politiques utilise la preuve analytique ;
+les lois complètes et tous les arbres de politiques ne sont pas énumérés.
+Les trois petits témoins sont aussi reproduits dans
+`experiments/round14_small/derivation.json`, avec les essais conservés.
+Les 230 tests globaux passent, dont 30 nouveaux ; toutes les reproductions
+exactes passent aussi, en 122,806 s au total. Le journal est conservé dans
+`reports/round14_validation.log`.
+
+L'audit primaire `literature/round14.md` attribue la stabilité AM–GM
+à Aldaz et distingue les transformations spectrales conditionnelles
+connues de ce minimum entier. Il n'établit ni priorité ni importance
+scientifique majeure. Aucune formalisation compilée n'est annoncée.
+Le résultat ferme m2,T4 ; il ne résout pas les autres horizons ni toutes
+les classes obstructives de la relaxation GH.
+
+## Quinzième boucle : structure entière éventuelle à mémoire et horizon fixés
+
+La cible générale progresse désormais au-delà des seuls cas d'atteinte
+de GH. Pour CHAQUE m>=2,T>=2 et 0<r<m fixés, il existe un seuil Q tel
+que, pour chaque entier q>=Q et n=mq+r, TOUS les tenseurs entiers
+minimisant la norme multilinéaire lT ont leurs marges q/q+1 dans chaque
+mode. Après orientation des r états hauts, leur support se trouve dans
+les deux couches k,k+1, avec
+
+    l=m−r, k=floor(Tr/m), b=Tr(q+1)−k(mq+r), a=n−b.
+
+Leurs masses de couches valent a,b. Le seuil est éventuel, sans valeur
+minimale calculée ni uniformité en m ou T. Le résultat n'affirme pas
+que les mêmes conclusions valent pour tous les petits q. Si m divise Tr,
+la masse supérieure b=r(T−k) reste constante ; ce cas est inclus.
+
+La construction EC fournit explicitement, indépendamment des minimiseurs,
+un tenseur entier à ces marges et ce support, à distance bornée du témoin
+réel symétrique GH, et d'excès de norme au plus C/q^3. Ses constantes
+dépendent seulement de m,T,r et sont données dans
+`proofs/eventual_layer_construction.md`. Les planchers de couches
+complètes sont complétés par des fenêtres cycliques dont le compteur
+continue entre les couches. La courbure d'ordre q et le gradient
+résiduel d'ordre 1/q donnent l'excès annoncé. Le cas T=2,r=m/2, où
+la couche dominante est déconnectée, atteint GH exactement.
+
+La preuve `proofs/eventual_integer_structure.md` impose ensuite la
+structure à TOUS les minimiseurs : les écarts entiers des marges sont
+bornés, les lissages possibles forment un ensemble fini, Jensen exclut
+les colonnes mélangeant les deux niveaux, la sécante exclut les cellules
+extérieures, puis une perturbation intérieure exclut les mauvais degrés
+individuels. Aucun équilibre, support central ou connexité n'est supposé
+au départ. Les preuves et constantes ont des relectures distinctes dans
+`proofs/eventual_layer_independent_notes.md` et
+`proofs/eventual_layer_counterexamples.md` ; aucune formalisation
+compilée n'est annoncée.
+
+En outre, chaque degré de couche d'un minimiseur diffère d'au plus une
+constante de son degré GH. Les profils CENTRES appartiennent donc à un
+ensemble fini indépendant de q, par le corollaire EL.1. Cela ne borne
+pas le nombre de tenseurs réalisant un profil et ne classe pas les
+minimiseurs internes aux deux couches. En posant p=r/m,
+beta=Tp−floor(Tp), g=Tp(1−p), V=T^2p(1−p)−beta(1−beta)>0, on obtient
+
+    M_q=min_entier nu(A)=q+r/m+g^2/(2Vq)+O(q^(-2)),
+    0<=M_q−lambda_q<=C/q^3,
+
+où lambda_q est le minimum relâché GH. La constante exacte de l'écart
+entier dans les classes obstructives n'est pas déterminée par ces bornes.
+
+Le contrat opérationnel reste UN encodeur et UN transducteur communs
+à TOUTES les préparations et politiques adaptatives : action avant
+observation, interface i+u modulo n, m états persistants comptés avant
+et après émission, temps externe, aucune mémoire ou graine persistante
+extérieure. Pour le succès robuste optimal s_q=M_q^(-T), ES.4 donne
+
+    0<=lambda_q^(-T)−s_q=O(q^(-(T+4))),
+    0<=1−s_q/lambda_q^(-T)=O(q^(-4)).
+
+Ces garanties concernent les probabilités optimisées ; elles ne sont
+pas promises à des poids rationnels arbitraires dans les mêmes blocs.
+Des approximants rationnels s'approchent du succès réel pour chaque q.
+L'erreur TV minimax du transcript complet demeure 1−s_q.
+
+Le constructeur `experiments/round15_construction/build.py` archive
+26 modèles comprimés, 954 cellules, 52 482 labels représentés et
+718 lignes résiduelles. Les fichiers se trouvent dans
+`experiments/round15_construction/archive/` ; la reproduction du
+constructeur est consignée dans `experiments/round15_construction/reproduction.json`.
+Le vérificateur séparé `certificates/eventual_layer_models.py` contrôle
+les 26 modèles et 278 noyaux ; les 26 tests ciblés passent. La reproduction
+indépendante `experiments/round15/reproduce.py` conserve les octets des
+certificats et protège treize sources et archives par SHA256.
+La validation globale passe aussi : 256 tests en 49,629 s, puis toutes
+les reproductions exactes ; total 120,927 s, journal
+`reports/round15_validation.log`.
+Ces instances finies ne remplacent pas les preuves asymptotiques ;
+leurs poids fixés ne sont pas assimilés à la norme optimisée d'EC.
+
+L'audit primaire `literature/round15.md` attribue la relaxation matricielle
+à Ben-Shimon–Eisner–Hoory, la proximité bornée sous faisabilité entière
+à Cook–Gerards–Schrijver–Tardos et le défaut AM–GM à Aldaz. Aucun passage
+lu ne couvre directement la structure entière éventuelle pour T>=3 ;
+cette recherche bornée ne prouve ni nouveauté ni importance majeure.
+Restent ouverts la structure pour tous les q, l'optimum exact dans
+les classes obstructives générales et la classification à l'intérieur
+des couches. Un horizon croissant avec q sort des quantificateurs :
+EL fournit un exemple qui invalide l'extension uniforme du plancher
+et du coût de cellule extérieure.
+
+## Seizième boucle : coefficient entier par classe arithmétique
+
+Le théorème IG de `proofs/integer_gap_limit.md` détermine désormais
+une caractérisation variationnelle du coefficient laissé ouvert par
+les bornes de la boucle quinze. Fixer m,T>=2 et 0<r<m, puis faire
+croître q avec n=mq+r. Il existe une période explicite suffisante P0
+telle que, pour CHAQUE classe s modulo P0,
+
+    lim_(q→infini, q≡s mod P0) q^3(M_q−lambda_q)=C_s.
+
+Cette limite par classe n'affirme pas l'existence d'une limite unique
+sur tous les entiers q. La période rend entier le tenseur B0 uniforme
+sur les couches dominantes, normalisé avec marges1 ; elle n'est pas
+annoncée minimale. La démonstration est analytique et s'appuie sur
+EC, ES et EL, sans utiliser les certificats finis comme prémisses.
+
+Après orientation des états bas/hauts, soit D_s une liste finie de
+profils de degrés de couche centrés delta, bornés explicitement et
+possédant une graine entière réalisable dans la classe s. Soit P le
+polytope des tenseurs limites B>=0 dont les degrés de CHAQUE couche
+sont les coefficients de q des degrés GH. Ses marges totales valent1.
+En posant U={x: somme des coordonnées nulle dans chaque mode},
+
+    x^t L_B x=sum_e B_e sum_(v<w dans e)(x_v−x_w)^2,
+    c=lim q(z_q−1)>0,
+    Phi(B,delta)=sup_(x dans U){−c delta·x/T−m x^t L_B x/(2T^2)},
+    C_s=min_(delta dans D_s) min_(B dans P) Phi(B,delta).
+
+Le minimum en B est atteint pour cette valeur étendue. Phi vaut
+`c^2 delta^t(L_B|U)^dagger delta/(2m)` lorsque delta annule le
+noyau tangent, et +infini sinon. Les limites B peuvent être
+déconnectées. La preuve utilise un liminf universel, l'égalité locale
+sur les supports connectés, puis une régularisation dense pour le
+limsup. Une graine et les incréments entiers réalisent le même
+profil sur TOUTE la classe, sans hypothèse de saturation d'un
+semi-groupe ni arrondi implicite des marges.
+
+Dans une classe où les divisibilités GH sont satisfaites, C_s=0 et
+le relaxé est atteint exactement. Dans chaque autre classe,
+0<C_s<infini et M_q−lambda_q est équivalent à C_s/q^3. Le cas
+T=2,r=m/2 est exactement GH pour tout q ; il ne requiert pas la
+connexité du support dominant. La liste de profils est finie ;
+ni son énumération rapide ni celle des tenseurs ne sont promises.
+
+Trois valeurs explicites sont établies dans
+`proofs/integer_gap_variational_counterexamples.md` :
+
+| Paramètres | Limite de q^3(M_q−lambda_q) |
+| --- | --- |
+| m=2,T=3,r=1 | 9/320 si q≡0 ou2 modulo3 ; 0 si q≡1 |
+| m=2,T=4,r=1 | 1/128 sur tous les q |
+| m=3,T=3,r=1 | 1/81 sur tous les q |
+
+Les deux premières utilisent les classifications binaires antérieures.
+La troisième emploie les21 possibilités de la couche supérieure de
+masse2, un minorant universel, une graine explicite et IG. Son
+réalisateur quadratique est déconnecté ; la régularisation donne
+l'infimum asymptotique sans supposer une égalité locale sur cette face.
+Cette constante ne détermine pas M_q exactement à q fini.
+
+Un renforcement ferme maintenant TOUS les paramètres commensurables
+`m|Tr`. Le théorème CG de `proofs/commensurate_integer_gap.md`,
+relu dans `proofs/commensurate_integer_gap_review.md`, pose
+
+    k=Tr/m, rho=k(T−k−1)/T, D=floor(rho), f=rho−D,
+    C=f(1−f)/(2T^2).
+
+Alors, à m,T,r fixés,
+
+    lim_(q→infini) q^3(M_q−lambda_q)=C
+
+sur TOUS les entiers q. La constante dépend seulement de T et k,
+donc pas de m lorsque r/m=k/T reste fixé. Si f=0, GH est atteint
+exactement dans le régime stabilisé q>=D+1. Si f>0, C est strictement
+positif. Aucune égalité supplémentaire pour les petits q avant
+stabilisation n'est affirmée.
+
+La preuve construit un profil minimal delta de valeurs f et f−1,
+puis un tenseur dominant entier B à marges1 dont chaque cellule a
+simultanément k indices hauts et Tf indices négatifs. Des décalages
+cycliques et une correction de parité donnent les intersections
+nécessaires aux degrés de chaque couche. Des fenêtres de colonnes
+réalisent une graine exacte à q0=D+1. L'identité L_B delta=T delta
+atteint la borne quadratique ; une régularisation connexe et
+l'incrément B entier fournissent ensuite la récupération pour tous q.
+La suite sans régularisation n'est pas supposée atteindre C.
+
+Avec le même contrat robuste — un encodeur et un transducteur pour
+toutes préparations et politiques adaptatives, action avant observation,
+m états persistants, temps externe et aucune graine persistante
+extérieure — le succès optimisé s_q=M_q^(-T) satisfait
+
+    q^4(1−s_q/lambda_q^(-T))→f(1−f)/(2T),
+    q^(T+4)(lambda_q^(-T)−s_q)→f(1−f)/(2T).
+
+Ces conclusions utilisent les probabilités optimisées ; elles ne
+garantissent ni l'atteinte rationnelle générale ni la même précision
+pour des poids arbitraires. La formule donne le coefficient principal,
+sans classifier les optima finis ni calculer M_q exactement à q fixé.
+
+Trois contre-exemples délimitent la méthode. Un profil borné dans les
+bonnes couches peut avoir Phi=+infini ; une limite déconnectée peut
+avoir Phi=27/640 alors que la vraie constante de la famille vaut
+27/320 ; un vecteur du bon réseau et de sommes tangentes nulles peut
+n'avoir aucune réalisation entière. La faisabilité par graine, la
+condition d'image et le traitement des faces ne sont donc pas facultatifs.
+Les détails figurent aussi dans
+`proofs/integer_gap_variational_construction.md`. La revue distincte
+`proofs/integer_gap_limit_review.md` consigne les versions et les
+vérifications des constantes, quantificateurs et récupérations.
+
+Le contrat opérationnel reste inchangé : UN encodeur et UN transducteur
+pour TOUTES les préparations et politiques adaptatives, action avant
+observation, m états persistants avant et après émission, temps externe,
+sans graine persistante extérieure. Pour le succès optimisé
+s_q=M_q^(-T), chaque classe obstructive vérifie
+
+    q^4(1−s_q/lambda_q^(-T))→T C_s,
+    q^(T+4)(lambda_q^(-T)−s_q)→T C_s.
+
+Les approximants rationnels n'impliquent pas l'atteinte rationnelle
+générale des probabilités optimales. Leurs poids arbitraires ne sont
+pas assimilés au succès optimisé.
+
+L'archive `experiments/round16_counterexamples/certificate.json`
+contient trois contrôles quadratiques principaux, deux contrôles
+finis de frontière, un contrôle divergent et les21 configurations
+ternaires. `certificates/integer_gap_limits.py` est le vérificateur
+rationnel distinct ; ses 25 tests ciblés passent. Ces identités finies
+ne constituent pas une preuve autonome
+de l'optimalité asymptotique ou de l'optimalité spectrale à q fini.
+
+L'archive commensurable
+`experiments/round16_commensurate/archive/certificate.json` ajoute
+20 cas couvrant quatre branches : 3 cas exacts f=0, 8 cas M impair,
+3 cas M pair avec tau pair et 6 cas M pair avec tau impair.
+Ici M=m/gcd(m,r) et tau=Mf.
+Elle comporte 103 cellules dominantes, 170 cellules de graines
+représentant 170 labels, et 556 sommets. Le vérificateur distinct
+`certificates/commensurate_gap.py` a validé ces objets exactement ;
+les 28 tests de `tests/test_commensurate_gap.py` passent. Le manifeste
+`experiments/round16_commensurate/archive/manifest.json` et
+`experiments/round16_commensurate/RESULTS.md` conservent paramètres
+et empreintes. Ces certificats combinatoires ne contiennent pas de
+noyaux optimisés et ne remplacent pas la preuve universelle CG ou
+sa régularisation des limites déconnectées.
+
+La boucle ajoute donc 53 tests ciblés validés (25+28). La validation
+globale a réussi : 309 tests en 49,493 secondes, puis toutes les
+reproductions exactes, pour un total de 119,033 secondes consigné
+dans `reports/round16_validation.log`. La reproduction de la boucle
+est conservée dans `experiments/round16/reproduction.json`, avec
+certificats régénérés aux octets identiques et manifestes identiques
+hors durées. `experiments/round16/RESULTS.md` et
+`reports/round16_review.md` réunissent les résultats et les relectures.
+Ces vérifications exactes portent sur les objets finis archivés ;
+les conclusions universelles IG et CG reposent sur leurs preuves
+analytiques relues, sans formalisation compilée.
+
+L'audit `literature/round16.md` attribue la faisabilité périodique aux
+ensembles semi-linéaires de Ginsburg–Spanier et le programme continu
+à la c-optimalité contrainte de Sagnol, y compris les matrices
+singulières sous condition d'image. L'énergie inverse et son
+optimisation conique sont des outils connus. L'identification à la
+limite entière a une preuve interne relue ; le corpus primaire borné
+ne tranche ni sa nouveauté ni son importance majeure. Aucune
+formalisation compilée n'est annoncée. Restent ouverts les valeurs
+entières exactes générales à q fini, leur classification interne et
+le calcul explicite de C_s pour les paramètres non commensurables généraux.
+
+
+## Dix-septième boucle : tous les coefficients binaires deviennent explicites
+
+Pour m=2,T=2k+1>=3 fixé,n=2q+1, BO calcule le minimum variationnel IG
+sur chaque classe q modulo T. Avec c=T/(T²−1), theta={k(q−k)/T},
+v=Ttheta(1−theta) et tau={ktheta}, sa valeur est
+
+    C=c²v/[2(T−4tau(1−tau)/v)] si theta>0 ; C=0 sinon.
+
+La classe exacte est q≡k modulo T, dès q>=k+1. La limite est prise
+sur toute la classe, pas sur une sous-suite supplémentaire. Les profils
+non minimaux ont norme au moins2 de plus dans les coordonnées hautes ;
+un minorant uniforme les exclut strictement. Les profils minimaux ont
+s=Ttheta degrés hauts arrondis au plafond et les autres au plancher.
+Ces arrondis s'imposent à tous les minimiseurs pour q assez grand.
+
+La construction répartit les k-sous-ensembles selon leur nombre J
+d'indices dans les s modes marqués. Le choix des deux entiers voisins
+de ktheta minimise Var(J), et la symétrie interne assure l'équation
+propre L_B delta=(T−4tau(1−tau)/v)delta. Une graine entière par classe,
+un incrément de période T et la régularisation d'IG donnent le limsup.
+Le liminf vaut sans hypothèse de symétrie ou de connexité des concurrents.
+
+La variance minimale n'est pas suffisante à elle seule : un échange
+T5 de quatre paires conserve les marges et la loi de J mais détruit
+l'équation propre. Son énergie exacte3844575/658224704 est strictement
+supérieure à25/4288. L'équation inverse est certifiée rationnellement.
+
+Avec CG, le coefficient est explicite à deux états pour chaque T fixé :
+C=0 si T≡2 modulo4, C=1/(8T²) si T≡0 modulo4, et la formule BO si T
+est impair. Pour n pair, GH est exactement atteint. Pour le succès
+optimisé, les coefficients de déficit relatif à l'échelle q⁴ et absolu
+à l'échelle q^(T+4) sont TC. Le contrat E,Q communs à toutes préparations
+et politiques adaptatives, action avant observation, deux états
+persistants, temps externe et absence de graine extérieure est inchangé.
+Ni l'optimum fini général ni une uniformité en horizon croissant ne suivent.
+
+Preuve : `proofs/binary_odd_gap.md`. Relecture par le même agent,
+`reports/round17_review.md`. L'audit `literature/round17.md` reconnaît
+les sous-problèmes continus et les lois minimales connus ; aucune
+priorité ou importance majeure n'est établie, aucune compilation formelle.
+Les 24 témoins de `experiments/round17/archive/certificate.json` et le
+contre-exemple `experiments/round17/archive/counterexample.json` ont un
+vérificateur distinct `certificates/binary_odd_gap.py`. Les 21 tests ciblés
+passent ; la reproduction `experiments/round17/reproduction.json` donne
+des octets identiques. La validation globale passe : 330 tests en51,752s,
+puis toutes les reproductions, total122,098s ; journal
+`reports/round17_validation.log`.
+
+
+## Jalon de la boucle 20 — covariance forcée à mémoire arbitrairement grande
+
+FC et FX répondent à la recherche d'une obstruction structurelle : T=3,
+m=2r+1 avec r pair, classe q≡1+3r/2 modulo3r(r+1)/gcd(r+2,6). Un sommet
+marqué interdit l'égalité scalaire alors que la face de variance minimale
+est réalisable. Pour r>=4, FX calcule la constante optimale par un témoin
+rationnel et un dual global ; r=2 relève de VO. Graines et récupération IG
+sont explicites. La formule et la portée exactes sont dans
+proofs/forced_covariance_exact.md ; le registre FCL-092 à095 sépare preuve,
+certificat universel d'identités et de signes, et contrôles finis.
+
+Nouvelle cible : déterminer quand le minimum de l'énergie inverse reste
+sur la face de variance minimale et quand il doit la quitter. La famille
+FX démontre le premier comportement malgré l'échec de l'équation propre ;
+ne pas en déduire un principe universel. La nouveauté et la portée majeure
+restent ouvertes après l'audit primaire round20.
+
+
+## Jalon de la boucle 21 — profils entiers explicites
+
+CP supprime le quantificateur existentiel de graine dans IG : les degrés
+entiers dans leurs bornes, les sommes centrées par mode et le total haut
+caractérisent la faisabilité. Le seuil explicite assure toutes les grandes
+valeurs de q compatibles. La période suffisante devient P_deg des degrés ;
+les restrictions persistantes u=0 ou1 sont essentielles, notamment h=0.
+Preuve constructive dans proofs/variance_escape.md, outil attribué à Gale1957.
+
+VP démontre une sortie stricte de face pour des profils contraints non
+minimaux et la classe complètement dans une famille à trois états/deux tours.
+Il ne change pas la constante globale (profil nul réalisable). La question
+au profil minimal reste ouverte après les recherches bornées de cette boucle.
+Exploiter désormais CP pour explorer ou exclure structurellement cette sortie,
+sans confondre la face arithmétique AC avec la vraie face minimale du polytope.
+
+
+## Boucle22 — conséquence uniforme à horizon fixé
+
+Sous le même contrat IG, BR restreint les profils optimaux aux degrés
+équilibrés dans chaque bloc mode/type. FA en déduit un programme de taille
+bornée par T seul pour chaque profil. Toutes les constantes asymptotiques
+sont algébriques de degré borné indépendamment de m,r,s. La recherche entière
+résiduelle a taille polynomiale en m numérique à T fixé ; un algorithme exact
+théorique suit par élimination réelle classique. Aucun moteur QE exécuté.
+
+Questions désormais séparées : rationalité générale ou exemple irrationnel ;
+complexité pratique de la compression ; principe éventuel de face minimale ;
+audit de nouveauté dans les optimisations multisymétriques. MF ferme un seul
+profil par circuits linéairement factorisés et donne une rationalité sous
+hypothèses explicites. Les preuves BR,FA,MF sont relues, les contrôles exacts
+finis ne sont pas une formalisation compilée. Nouveauté et percée restent
+non établies. Références et limites dans literature/round22.md.
+
+
+## Vingt-troisième boucle : rationalité à deux tours et supports minimaux
+
+La preuve TR traite tous les profils CP éventuellement réalisables à T=2.
+Un bloc de charges est forcé nul ; le problème restant devient un transport
+bistochastique puis un programme quadratique strictement convexe sur deux
+suites triées. L’énergie optimale et un témoin sont rationnels ; la valeur
+est quadratique rationnelle par morceaux. Ce résultat décrit les profils
+fixés, au-delà des seules constantes globales à deux tours déjà calculées.
+
+AO précise l’obstacle pour T>=3 : chaque support optimal doit manquer
+d’échanges parallélogrammes pour permettre une valeur irrationnelle. Le
+critère s’applique à la face minimale du véritable optimum. Un certificat
+m8,T3,r3 force effectivement un optimum au bord de la face de variance ;
+une base factorisée de la grande face ne suffit donc pas à elle seule.
+Aucun exemple irrationnel ni théorème général de rationalité n’est établi.
+
+Les outils de réarrangement, QP paramétrique et réduction multisymétrique
+sont audités dans literature/round23.md. La nouveauté de l’application
+spécifique à IG et son importance restent ouvertes. Contrat causal,
+quantificateurs et toutes les mémoires sont inchangés.
+
+Le complément SQ travaille modulo les directions de moments invisibles ;
+la factorisation récursive exclut aussi les trois supports candidats du lot.
+MS calcule tous les profils à même triplet bas centré pour m4T3r1q2mod3,
+et OP décrit exactement le trapèze des optima comprimés du cas m8T3r3.
+Les profils asymétriques et les sous-faces non certifiées restent ouverts.
+
+
+## Boucle24 — la rationalité des profils généraux est réfutée
+
+IP construit m4,T3,r1,q2mod3, charges basses(−10,0,10),(−11,0,11),
+(−14,0,14), hautes nulles, réalisables pour q≥44. Le minimum d’énergie
+sur toutes les54cellules centrales a degré4 sur Q. Son unique couplage
+optimal a18cellules positives et ne peut être entièrement rationnel.
+La preuve algébrique et les54inégalités sont vérifiées indépendamment ;
+un témoin rationnel approche l’énergie à moins de2^−100 avec dual global.
+
+TR à deux tours et IP à trois tours séparent donc la rationalité de tous
+les profils. Cette réponse ne tranche pas la rationalité des constantes
+IG : le profil IP est non minimal, avec constante globale0 dans sa classe.
+Cible suivante : profils équilibrés BR, puis comparaison exacte de leurs
+énergies sur toutes les répartitions modales admissibles. Six essais
+équilibrés rationnels ne fondent aucun théorème général. Priorité historique,
+importance majeure et formalisation compilée ne sont pas établies.
+
+
+La même construction est désormais certifiée avec amplitudes4,5,6 et
+seuilCPq20 : E≈52.4033740715007, degré4, primal unique. Les deuxexemples
+restent des profils non minimaux. RT–K, proposé par Claude puis précisé,
+démontre la rationalité lorsque dim(U^G)≤2, ou dim3avecunmodfixé, sous
+positivité d'une référenceB0 surU. Cela délimite une classe structurelle
+à éviter pour chercher une irrationalité globale. Les outils minimax et
+coniques sont attribués ; aucune priorité historique n'est établie.
+
+
+## Boucle25 — réduction du domaine global
+
+UR borne tous les profils optimaux pour T≥3 par N≤TE0≤(T−1)N0/(T−2).
+Le spectre exact du couplage uniforme B0 donne E0=min_delta E(B0,delta).
+Avec BR, O_T(m^(T−1)) profils suffisent à FA. Aucun moteur QE exécuté.
+BP résout deux minima globaux supplémentaires (m11T3r4q29/39mod42 et
+m12T3r5q2mod35) et exclut tous les18anciens candidats comme sources
+d'irrationalité globale ; douze énergies fixées restent ouvertes.
+SE donne une famille infinie non commensurable d'égalité à la borne de norme
+par produit de sous-ensembles uniformes. L'égalité exige, si h>0,
+fL=fH=f et Tf entier ; la suffisance générale de ces seules conditions reste
+ouverte. Ne pas en déduire qu'une irrationalité globale exigerait fL≠fH.
+L'audit rapproche SE de la mixabilité de Bernoulli connue. Nouveauté et
+importance majeure restent non établies. Cible : structure globale sous
+contraintes conjointes de couches, au-delà de profils fixés non compétitifs.
+
+
+## Boucle26 — égalité globale complètement caractérisée sous h>0
+
+EF résout la réciproque laissée ouverte en boucle25 : C_s=Lambda équivaut
+à fL=fH=f et Tf entier. La valeur est c_IG²f(1−f)/2. Le cas rf non entier
+utilise deux groupes de modes ; PG caractérise exactement leurs tables à
+huit comptes par deux coupes de parité, et EF prouve que les coupes passent
+pour tous les paramètres IG concernés. Un témoin rationnel existe, avec
+récupération CP/IG. Les preuves analytiques sont relues ; les certificats
+finis et découvertes arithmétiques restent séparés.
+
+La suffisance n’était pas prouvée par SE seul ; la présente boucle la
+fournit. Deux Farkas montrent que tous les profils minimaux ne sont pas
+optimaux. Les classes où fL≠fH ou Tf n’est pas entier sont strictement
+au-dessus de la borne de norme ; leur rationalité globale n’est pas décidée.
+La borne AC peut être plus forte : aucune classification générale de son
+égalité n’est annoncée. Aucun optimum général à q fini ni nouveauté
+historique établie ; audit primaire literature/round26.md. Contrat causal,
+quantificateurs et mémoires inchangés. Cible suivante : structure et
+rationalité des classes strictes au sein du rayon universel UR.
+
+
+## Boucle27 — classes strictes et profils échangeables
+
+AF : pour les degrés IG, fL=fH implique automatiquement Tf entier ; avec
+EF/CG, l'égalité globale à Lambda est exactement fL=fH. GN : T≥3,N0>0
+implique TN0>2D, donc g(N)=N²/(TN−D) croît sur N≥N0. Un témoin sous
+g(N0+2) exclut tous les profils non minimaux et impose éventuellement les
+degrés voisins à tous les optima entiers, avec seuil seulement existentiel.
+GM-ext : k0 ou T−1 donne exactement énergie globale g(N0), tous minimiseurs
+à N0. La classe m14T3r5q31mod135 a énergie globale71407/18176.
+
+EP : tout profil rationnel identique dans les modes, à deux charges par type
+de moyenne nulle, admet énergie, potentiel et couplage optimaux rationnels,
+pour tout horizon hors exception B0 traitée séparément. Réduction en O(T²)
+quadratiques planes et O(T^8)opérations rationnelles pour la valeur. Ceci
+porte sur un profil fixé, sans prouver son optimalité globale sur les profils.
+TP : à T3, projection aux moyennes de blocs donne F≥W/(2+alpha) et exclut
+les profils constants par bloc de norme>N0. Un contre-exemple orbitope
+réfute une réduction par seules permutations et convexité. Suffisance globale
+N0, profils asymétriques et rationalité globale restent ouverts. Pas de
+formalisation compilée ni de nouveauté établie ; registre FCL131–137.
+
+
+## Boucle28 — un seul profil global, dimension uniforme
+
+PB établit pour tous les paramètres IG qu'un profil optimal peut être choisi
+à normeN0, avec j_t dans {floor(rfH),ceil(rfH)} et somme TrfH ; les comptes bas
+sont K−j_t, K=lfL+rfH. L'optimalité vaut contre TOUS les profils CP, sans
+hypothèse rfH entier. MB étend l'énergie aux populations rationnelles et donne
+la convexité ; équilibrage modal, dilation, BR puis quotient entier réalisent
+la comparaison. Ce n'est pas un mélange direct de vecteurs binaires.
+
+RP donne la rationalité globale dès rfH entier grâce à EP. UD comprime PB
+en deux groupes de modes et quatre catégories : au plus24variables réelles,
+O(T^5)contraintes quadratiques. BPR14.16 donne un degré algébrique borné par
+une constante absolue et un algorithme exact théorique polynomial en T numérique
+et les bits des autres paramètres. Aucun moteur QE exécuté. AM donne une
+pénalité de déséquilibre sur les seuls profils minimaux ; deux classes m15/m33
+ont une unique orbite de profil global optimal. Couplages non classifiés.
+
+La suffisance de N0, auparavant ouverte, est ainsi résolue analytiquement.
+La cible est désormais la rationalité du profil canonique quand rfH n'est
+pas entier, ses faces optimales, l'exploitation effective de UD et la priorité
+historique de PB. Les textes proches sur symétrie et optimalité des plans
+exacts restent à auditer intégralement. Preuves relues et certificats exacts
+ne constituent pas une formalisation compilée. Nouveauté et portée majeure
+externes restent non établies ; contrat causal et mémoires inchangés.
+
+
+## Boucle29 — témoin global de support constant
+
+CS complète PB/UD : une direction propre commune zL=−r,zH=m−r retire une
+variable du potentiel, laissant au plus5dimensions. Chaque couche possède
+au plus6marges indépendantes : formulation globale à17variables réelles.
+À potentiel optimal fixé, marges et stationnarité sont linéaires dans les
+poids. Sur les orbites LP tendues, la complémentarité retire une équation :
+il existe un optimum sur16orbites au plus, indépendamment de m et T.
+
+Les points d’échantillonnage BPR et une base linéaire fournissent un témoin
+dans un corps algébrique de degré absolument borné. Des témoins rationnels
+sur le même support approchent arbitrairement l’optimum ; le noyau PSD est
+constant tant que les poids restent positifs. Cela ne prouve pas la rationalité
+exacte. Aucun moteur QE ni formalisation compilée. Le nombre d’orbites ne
+borne ni les cellules étiquetées ni la mémoire physique. Contrat IG inchangé.
+
+NX donne une classe rationnelle T3k1 avec huit catégories positives : si
+rhoA+alphaS+min(1,2alphaA)≤1 et alphaA+rhoS+min(1,2rhoA)≤1,
+la valeur et un couplage optimaux sont rationnels. Exemple m13r6q26mod63.
+Les contrastes communs entre groupes sont en revanche réfutés par l'optimum
+exact m14r5q93mod135, E55473/20123 ; différence57/40246 dans chaque type.
+Une arête de transport exposée porte une quadrique irréductible de rang4,
+sans prouver que l'optimum global se situe dessus. La cible restante est la
+rationalité hors NX, au-delà des supports conditionnellement factorisables,
+et l'audit complet de l'antériorité PB/CS.
+
+
+## Boucle30 — la dépendance en T numérique est supprimée pour la valeur
+
+BX établit un algorithme théorique polynomial dans la longueur binaire
+complète des paramètres pour E_IG et C_IG, en représentation algébrique
+exacte. L'oracle de séparation est une quadratique convexe en huit comptes
+entiers ; KP puis GLS donnent une approximation binaire garantie. La hauteur
+des polynômes de valeur, contrairement à la taille de la formule QE, est
+indépendante du nombre de contraintes. BPR et KLL ferment la reconstruction.
+Aucun algorithme générique de cette chaîne n'est exécuté dans les contrôles.
+La rationalité est décidable instance par instance, pas résolue universellement.
+
+La question de localisation sur V reste ouverte. Claude donne un critère
+conditionnel de bases tendues et une condition suffisante d'échange améliorant,
+sous inversibilité et signe des contrastes ; ni l'absence d'échange à deux
+cellules ni la convexité scalaire ne suffisent à prouver la localisation.
+L'antériorité précise de PB/BX reste à déterminer. Aucun changement du contrat
+causal, des préparations, des quantificateurs ou des mémoires physiques.
+
+CM réduit en outre les variations des faces centrales monotones à une
+quadrique de rang≤4. Si un optimum global est central, la monotonie MC
+s'applique et sa valeur est de degré≤6. Pour le problème restreint seul,
+la monotonie doit être supposée. Une arête centrale irréductible appartient
+réellement à la face de transport active d'un optimum global rationnel :
+il faut donc traiter les restrictions rationnelles, pas ignorer ces arêtes.
+
+
+## Boucle31 en cours — correction de la cible de localisation
+
+VF.3 établit que V peut être vide même au profil canonique PB : famille
+l impair≥3, l≠1mod3, r=l+1, classes CRT explicites. La localisation
+canonique universelle est donc fausse. VF.1 classe la faisabilité T3k1 ;
+VF.2 la garantit quand les quatre catégories du groupe A répété sont
+présentes. Reste à déterminer la localisation énergétique dans ce régime,
+et la rationalité globale avec ou sans faisabilité de V. Les propositions
+conditionnelles L31/Y de Claude ne sont pas encore validées. Ni nouveauté
+historique, ni portée majeure, ni formalisation compilée établies.
+
+VF.4 : même les deux moyennes centrales ne suffisent pas ; m8r5q19mod45
+a V vide dans les deux couches. L'hypothèse de catégories présentes est
+essentielle. Les catégories nulles ne sont pas couvertes par NX.
+
+SA résout une famille avec V vide : lorsque T−1 modes identiques sont
+constants par type, les marges déterminent l'unique couplage invariant B0.
+Pour fL1/(Tl),fH1−1/(Tr) en vraie classe IG, PB donne donc une formule
+globale explicite à tout T≥3 admissible. Famille CRT infinie T3,r=l+2.
+Preuve relue intégralement ; nouveauté et rationalité universelle ouvertes.
+
+DOCUMENT proofs/integer_gap_limit.md
+# Limite générale de l’écart entier : profils et énergie de Laplacien
+
+10 octobre 2026, boucle seize, base317b5de. Preuve analytique relue intégralement
+par plusieurs sous-agents dans cette session. Aucun solveur flottant ni certificat fini n’est
+utilisé comme prémisse ; aucune formalisation compilée ni priorité établie.
+
+## 1. Contrat et paramètres
+
+UN encodeur et UN transducteur servent TOUTES les préparations et
+politiques adaptatives. Le label est lu uniquement à l’initialisation ;
+l’action précède l’observation, interface i+u modulo n. Les m états
+comptent toute mémoire persistante avant et après émission ; le temps
+est externe et aucune graine extérieure ne persiste. La forme normale
+donne un tenseur entier non négatif A de format m^T et masse n.
+Sa norme multilinéaire lT est nu(A), son succès optimisé nu(A)^(-T),
+et son erreur TV minimax un moins ce succès. Les probabilités optimales
+peuvent être réelles ; des approximants rationnels existent.
+
+Fixer m,T>=2, 0<r<m, puis n=mq+r, q entier tendant vers l’infini.
+Écrire M_q=min_entier nu(A) et lambda_q pour la relaxation GH à marges
+entières. Toutes les constantes et périodes dépendent de m,T,r fixés.
+Aucun horizon croissant avec q n’est inclus.
+
+Notations stabilisées de GH, EC, ES et EL :
+
+    l=m−r, k=floor(Tr/m), h=Tr−km, beta=h/m,
+    a(q)=(m−h)q+r(k+1−T), b(q)=h q+r(T−k),
+    p=r/m, g=Tp(1−p), V=T²p(1−p)−beta(1−beta), c=g/V>0.
+
+Le point de GH en coordonnées probabilistes est p*_q, avec coordonnées
+1/(l+r z_q^T) en bas, z_q^T/(l+r z_q^T) en haut. EL donne
+q(z_q−1)→c et p*_q→p0=(1/m,...,1/m) dans chaque mode.
+Les degrés GH de couche k sont
+
+    d*_v(q)=(T−k)a(q)/(Tl) si v est bas,
+             k a(q)/(Tr) si v est haut.
+
+Noter u_v le coefficient de q dans cette fonction affine. La couche
+k+1 a degré limite 1−u_v. Les profils CENTRÉS sont
+
+    delta_v=d_v^(k)(A)−d*_v(q).
+
+Ils ont somme nulle dans chaque mode. Le support central et les marges
+q/q+1 ne sont pas présupposés pour les concurrents globaux : ES les
+impose à TOUS les minimiseurs pour q assez grand, puis EL borne leurs
+profils centrés. Les résultats ci-dessous s’appuient sur ces théorèmes.
+
+## 2. Polytope continu, période et liste finie de profils
+
+E_j désigne les cellules de couche j et M_j=|E_j|.
+Définir le polytope rationnel compact
+
+    P={B>=0 : support(B) dans E_k union E_(k+1),
+       d_v^(k)(B)=u_v, d_v^(k+1)(B)=1−u_v pour chaque v}.
+
+Chaque B a toutes ses marges égales à1 et masse m. Il faut fixer les
+degrés de CHAQUE couche : ne garder que les marges totales serait faux.
+Le point symétrique B0 vaut (m−h)/M_k sur E_k et h/M_(k+1) sur
+E_(k+1). Il appartient à P. Si h=0, toute la couche supérieure de P
+est nulle ; B0 reste positif sur toutes les cellules de la couche k.
+Sinon il est positif sur les deux couches.
+
+Soit P0 le plus petit entier positif rendant H=P0 B0 entier. Par exemple,
+
+    P0=lcm(M_k/gcd(M_k,m−h), M_(k+1)/gcd(M_(k+1),h)),       (IG.1)
+
+avec gcd(M,0)=M. Chaque degré de H est entier ; P0 u_v est donc entier.
+Le profil fractionnaire de d*(q) est constant dans une classe q mod P0.
+Cette période suffisante n’est pas annoncée minimale.
+
+Noter C la constante EXPLICITE EC.1 du majorant M_q−lambda_q<=C/q³,
+et fixer
+
+    L=lcm(Tl,Tr), R=2mT(C+1)/c².                           (IG.2)
+
+Pour s dans {0,...,P0−1}, D_s est la liste des vecteurs delta tels que :
+
+- delta appartient à (1/L)Z^(mT), ||delta||²<=R ;
+- il existe un entier q0>=2mT, q0≡s mod P0, et un tenseur entier A0
+  central à marges q0/q0+1, dont le profil centré est exactement delta.
+
+La liste est FINIE. La deuxième condition est une faisabilité linéaire
+entière après élimination des dénominateurs ; elle n’est pas un test
+spectral. Une fois un témoin A0 connu, tous A0+jH, j>=0, ont le même
+profil dans les paramètres q0+jP0. Cette preuve de persistance ne suppose
+ni saturation générale des semi-groupes, ni intégralité d’un polytope.
+Le caractère fini de D_s ne signifie pas que son énumération soit rapide.
+
+Les résultats ci-dessous prouvent en particulier que D_s est non vide.
+Le cas T=2,r=m/2 est déjà exactement GH pour tout q ; sa constante vaut0. Ici 0 appartient à chaque D_s et Phi(B,0)=0
+pour tout B, donc IG.8 vaut directement sans connexité.
+Dans le reste de la preuve on peut l’écarter lorsque la connexité de B0
+est nécessaire : EC établit cette connexité dans tous les autres cas.
+
+## 3. Énergie quadratique, y compris les matrices singulières
+
+L’espace tangent est
+
+    U={x dans R^(mT) : sum_i x_(t,i)=0 pour chaque mode t}.
+
+Pour B dans P, définir le Laplacien par sa forme quadratique
+
+    x^t L_B x=sum_e B_e sum_(v<w dans e)(x_v−x_w)².       (IG.3)
+
+Chaque degré de B vaut1, donc
+
+    x^t L_B x=T||x||²−sum_e B_e(sum_(v dans e)x_v)²
+                <=T||x||².                              (IG.4)
+
+L_B préserve U : sommer ses coordonnées dans un mode donne une
+combinaison des sommes des autres modes, car toutes les marges valent1.
+Il est positif semi-défini. Poser la valeur étendue
+
+    Phi(B,delta)=sup_(x dans U) {
+       −c delta·x/T − m x^t L_B x/(2T²)}.                (IG.5)
+
+Elle vaut +infini si delta n’annule pas le noyau de L_B sur U ; sinon
+
+    Phi(B,delta)=c²/(2m) delta^t (L_B|U)^dagger delta.    (IG.6)
+
+Le symbole dagger désigne l’inverse sur l’image, nul sur le noyau.
+IG.5 est la définition première et n’exige aucune continuité du
+pseudoinverse. En particulier, IG.4 et l’optimisation dans la direction
+de delta donnent
+
+    Phi(B,delta)>=c²||delta||²/(2mT).                   (IG.7)
+
+Les delta réalisables ont bien delta dans U. L’optimisation continue
+inf_(B dans P) Phi(B,delta) est un programme de c-optimal design sous
+contraintes linéaires, outil connu : Sagnol2011, théorème4.3, dans `literature/round16.md`.
+Le résultat nouveau candidat concerne son identification à l’écart entier,
+pas l’invention de l’énergie inverse ni de son optimisation conique.
+
+## 4. Théorème et conséquences
+
+**Théorème IG.1.** Pour chaque classe s mod P0, la limite existe et vaut
+
+    lim_(q→infini, q≡s mod P0) q³(M_q−lambda_q)
+       = C_s := min_(delta dans D_s) min_(B dans P) Phi(B,delta). (IG.8)
+
+Le minimum en B est pris pour la valeur étendue ; il est atteint,
+mais son réalisateur peut être déconnecté. IG.8 est une caractérisation
+variationnelle finie, pas une formule fermée élémentaire ni une
+classification des calendriers optimaux à q fini.
+
+Dans la classe s, les conditions de divisibilité GH sont constantes
+pour q assez grand, car les fractions des degrés de couche sont fixes.
+Si elles sont satisfaites, C_s=0 et GH est atteint exactement. Sinon
+
+    0<C_s<infini, M_q−lambda_q est équivalent à C_s/q³.  (IG.9)
+
+La positivité peut aussi être obtenue directement par la perturbation
+EL et la distance>=1/L d’au moins un degré GH à l’entier réalisé.
+Aucune connexité d’un minimiseur n’est exigée.
+
+Pour le succès robuste optimal s_q=M_q^(-T), dans une classe obstructive,
+
+    q⁴(1−s_q/lambda_q^(-T))→T C_s,
+    q^(T+4)(lambda_q^(-T)−s_q)→T C_s.                 (IG.10)
+
+Cela résout l’existence d’un coefficient principal dans chaque classe
+arithmétique, sans le calculer en forme fermée pour tous m,T,r.
+
+## 5. Minoration par Taylor : aucune hypothèse de connexité
+
+Soit une suite centrale équilibrée à profil delta FIXE et A_q/q→B.
+Alors B appartient à P. Au point p*_q, la valeur est lambda_q et le
+gradient résiduel vaut exactement
+
+    g_(q,v)=(1−z_q) z_q^(k−T sigma_v) delta_v/T,
+    q g_q→−c delta/T.                                 (IG.11)
+
+Pour chaque x dans U fixé, p*_q+x/q² est admissible pour q assez grand.
+La Hessienne, divisée par q, tend vers −m L_B/T² ; c’est la dérivée
+seconde du monôme moyenne géométrique au point uniforme. Les dérivées
+troisièmes sont O(q) sur un compact intérieur, car la masse est O(q).
+Taylor donne donc
+
+    q³[G_(A_q)(p*_q+x/q²)−lambda_q]
+       →−c delta·x/T−m x^t L_B x/(2T²).               (IG.12)
+
+La norme étant le maximum, prendre le supremum sur les x FIXÉS donne
+
+    liminf q³(nu(A_q)−lambda_q)>=Phi(B,delta).          (IG.13)
+
+Cela reste vrai si Phi vaut +infini. Il serait FAUX de transformer
+IG.13 en égalité pour toute limite déconnectée, même si delta annule
+son noyau. La note `integer_gap_variational_construction.md` contient un
+contre-exemple où la
+constante réelle est le double de Phi au point uniforme partagé.
+
+## 6. Récupération pour une limite connectée
+
+Supposer B positif sur toutes les cellules dominantes de B0. Son graphe
+est connexe dans les cas non triviaux considérés. Si A_q/q→B, il existe
+eta>0 tel que A_q contient au moins eta q copies de chacune de ces
+cellules pour q assez grand. Le défaut AM–GM global EC.14–18 donne
+
+    G_(A_q)(p)<=lambda_q+g_q·(p−p*_q)
+                         −gamma q||p−p*_q||².        (IG.14)
+
+Comme g_q=O(1/q), tout maximiseur satisfait ||p−p*_q||=O(q^-2).
+La borne est globale et couvre le bord des simplexes. Taylor IG.12 est
+alors uniforme sur les x=q²(p−p*_q) ainsi bornés. La Hessienne sur U
+est définie positive en signe opposé ; l’énergie a un maximiseur fini.
+On obtient
+
+    q³(nu(A_q)−lambda_q)→Phi(B,delta).                 (IG.15)
+
+Fixons un delta de D_s, avec son témoin A0 à q0, et B rationnel positif
+sur les cellules dominantes. Choisir un entier D multiple de P0 tel que
+DB soit entier. Écrire, pour tout q≡s mod P0 assez grand,
+
+    q−q0=jD+tP0, 0<=t<D/P0,
+    A_q=A0+tH+jDB.                                    (IG.16)
+
+Les degrés par couche sont exactement ceux demandés : les incréments
+ont degrés D u_v et P0 u_v dans la couche k, et leurs compléments dans
+la couche supérieure. Ainsi A_q est entier, non négatif, central,
+équilibré, de profil delta, et A_q=qB+O(1). IG.15 s’applique sur TOUTE
+la classe q≡s, pas seulement sur une sous-suite supplémentaire.
+Si h=0, la couche supérieure reste celle du témoin A0 ; aucun ajout
+artificiel de masse proportionnelle à q n’est effectué dans cette couche.
+
+## 7. Régularisation des faces et rationalisation
+
+B↦Phi(B,delta) est convexe et semi-continue inférieure, car c’est un
+supremum de fonctions affines continues de B. Elle atteint son minimum
+sur le polytope compact P. Dans les cas non triviaux conservés après §2, le minimum est fini
+grâce au point B0 connexe.
+Pour un B de valeur finie et 0<epsilon<1, poser
+
+    B_epsilon=(1−epsilon)B+epsilon B0.
+
+Alors L_(B_epsilon)>=(1−epsilon)L_B, donc, par IG.5 et un changement
+d’échelle du vecteur x,
+
+    Phi(B_epsilon,delta)<=Phi(B,delta)/(1−epsilon).    (IG.17)
+
+La semi-continuité inférieure donne l’autre sens à la limite ; l’énergie
+converge. Chaque B_epsilon a une courbure strictement positive sur U.
+Les points rationnels de P sont denses, par sa description rationnelle
+ou par combinaisons rationnelles de ses sommets rationnels. En restant
+près de B_epsilon, on conserve la positivité sur les cellules dominantes
+et la continuité de l’inverse sur U. Par conséquent,
+
+    inf_(B rationnel positif sur les cellules dominantes) Phi(B,delta)
+         = min_(B dans P) Phi(B,delta).               (IG.18)
+
+C’est ici que les faces déconnectées sont traitées : aucune formule
+locale exacte sur une face plate n’est utilisée. Pour chaque epsilon
+FIXE, IG.16 fournit la suite entière et IG.15 sa limite ; on prend
+ensuite l’infimum en epsilon. Aucun échange de limites non justifié.
+
+## 8. Passage des suites aux optima globaux
+
+ES et EL donnent, pour tous les minimiseurs éventuels, support central,
+marges équilibrées et un ensemble fini de profils delta. Les tenseurs
+A_q/q vivent dans un compact. Considérer une sous-suite dans une classe s,
+extraire un profil constant puis une limite B. Par IG.7, IG.13 et EC,
+
+    c²||delta||²/(2mT)<=liminf q³(M_q−lambda_q)<=C
+
+si la sous-suite est choisie pour sa limite d’écart. Les profils avec
+||delta||²>R de IG.2 ne peuvent donc apparaître une infinité de fois.
+Ils sont en nombre fini par EL ; ils disparaissent tous au-delà d’un seuil.
+Tout profil optimal restant appartient à D_s, et D_s est non vide.
+
+Pour toute sous-suite d’optima, on peut ainsi extraire un profil delta de
+D_s et une limite B. IG.13 donne la borne inférieure de IG.8, en
+particulier sur une sous-suite réalisant la limite inférieure globale.
+Inversement, pour tout delta dans D_s et tout B rationnel intérieur,
+IG.16–15 donnent des concurrents entiers dont la limite d’écart vaut
+Phi(B,delta). Prendre IG.18 puis le minimum sur la liste finie D_s
+donne la borne supérieure pour la limite supérieure globale. Elles
+coïncident : IG.8 est démontré.
+
+Si GH est atteint dans la classe, ses minimiseurs ont delta=0, donc ||delta||=0,
+et constituent un témoin de D_s ; C_s=0. Sinon aucun delta=0
+n’est réalisable. Chaque delta de D_s est dans (1/L)Z et non nul, donc
+IG.7 donne C_s>=c²/(2mT L²)>0. IG.10 suit de lambda_q/q→1 et du
+théorème des accroissements finis pour x^(-T).
+
+## 9. Portée scientifique
+
+La limite résulte de trois ingrédients distincts : stabilité entière ES,
+profils discrets EL, puis perturbation concave et réalisation périodique.
+L’énergie inverse, le c-optimal design et la périodicité de faisabilité
+linéaire sont des outils connus. L’audit primaire doit déterminer si
+leur combinaison et le théorème IG.8 ont des antécédents couvrants.
+Aucune nouveauté ou importance majeure n’est conclue ici.
+
+La formule admet des limites singulières et des optimiseurs multiples.
+Elle ne dit pas que chaque famille de tenseurs au même profil a le
+même écart ; les contre-exemples montrent le contraire. Ni un seuil
+structural minimal, ni une classification finie des calendriers à tout q,
+ni une formule scalaire universelle ne sont annoncés. Les constantes
+peuvent être calculées par des certificats supplémentaires, distincts
+à la fois de cette preuve analytique et d’une formalisation compilée.

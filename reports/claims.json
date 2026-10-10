@@ -2881,6 +2881,94 @@
         "experiments/round31/single_mode_verification.json"
       ],
       "novelty": "Outils connus ; nouveauté spécifique et portée majeure non établies. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-169",
+      "statement": "RC.1 : la factorisation rationnelle des écarts sur les arêtes de la face active garantit un potentiel dual optimal rationnel ; tous les couplages optimaux constituent un polytope rationnel.",
+      "hypotheses": "P rationnel compact, profil rationnel invariant, B0 défini positif sur U ; chaque Q_D actif nul ou produit de formes linéaires rationnelles. Densité dans la région active indispensable.",
+      "dependencies": [
+        "IG",
+        "RT",
+        "minimax",
+        "algèbre linéaire rationnelle"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels indépendants séparés"
+      ],
+      "evidence": [
+        "proofs/repeated_three_category_rationality.md",
+        "experiments/round32_claude/assessment.md"
+      ],
+      "novelty": "Nouveauté spécifique et portée majeure non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-170",
+      "statement": "RC.2–3 : T−1 modes identiques avec au plus trois catégories occupées et un singleton donnent valeur, potentiel et couplage rationnels. Application PB globale à T3 quand une catégorie du groupe répété est absente ; au plus13orbites si le singleton a au plus4catégories et δ≠0.",
+      "hypotheses": "T≥3, marges de chaque couche, 0<r<m. Application canonique T3k1,0<h<m,rfH non entier. Une éventuelle irrationalité dans ce régime exige A4positif et V réalisable ; aucune localisation énergétique déduite.",
+      "dependencies": [
+        "RC.1",
+        "PB",
+        "VF.2",
+        "CS"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels indépendants séparés"
+      ],
+      "evidence": [
+        "proofs/repeated_three_category_rationality.md",
+        "experiments/round32/factor_certificate.json",
+        "experiments/round32/check_factors.py",
+        "experiments/round32/factor_verification.json"
+      ],
+      "novelty": "Nouveauté spécifique et portée majeure non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-171",
+      "statement": "OH : les fractions SA1/(Tl),1−1/(Tr) sont impossibles à tout horizon pair ; chaque horizon impair≥3 possède une infinité de mémoires et classes IG les réalisant.",
+      "hypotheses": "Progression explicite l, r=l+2 ; congruences compatibles et période des pentes Tlr. SA donne valeur globale explicite et V vide dans les deux couches. Les contrôles finis ne remplacent pas la preuve CRT.",
+      "dependencies": [
+        "SA",
+        "CP",
+        "PB",
+        "théorème chinois des restes"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels indépendants séparés"
+      ],
+      "evidence": [
+        "proofs/odd_horizon_corner_classes.md",
+        "experiments/round32/odd_classes.json",
+        "experiments/round32/check_odd_classes.py",
+        "experiments/round32/odd_verification.json"
+      ],
+      "novelty": "Nouveauté spécifique et portée majeure non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-172",
+      "statement": "ID : pour s=4+3n≥4,m8s,T3,r5s,q19mod45, énergie globale41s/64 et coefficient83025/16777216. Tous les optima du profil canonique sont dans V ; potentiel unique p=(45/128)δ. Le clone direct SA, de même norme minimale, a énergie strictement supérieure s1021/1065.",
+      "hypotheses": "Famille précise, marges par couche ; β_s=β4+(s−4)β′ positive, dual complet à28orbites ; graine q_s=90s+19. Aucun principe général de localisation ou de dilatation déduit.",
+      "dependencies": [
+        "IG",
+        "CP",
+        "PB",
+        "SA",
+        "dualité transport",
+        "stationnarité"
+      ],
+      "status": [
+        "preuve analytique Sol relue intégralement par root",
+        "certificat rationnel indépendant"
+      ],
+      "evidence": [
+        "proofs/interior_corner_dilation.md",
+        "experiments/round32_interior/certificate.json",
+        "experiments/round32_interior/check.py",
+        "experiments/round32_interior/verification.json"
+      ],
+      "novelty": "Nouveauté spécifique et portée majeure non établies ; aucune formalisation compilée."
     }
   ]
 }
