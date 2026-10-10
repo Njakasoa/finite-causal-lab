@@ -872,3 +872,31 @@ profil par circuits linéairement factorisés et donne une rationalité sous
 hypothèses explicites. Les preuves BR,FA,MF sont relues, les contrôles exacts
 finis ne sont pas une formalisation compilée. Nouveauté et percée restent
 non établies. Références et limites dans literature/round22.md.
+
+
+## Vingt-troisième boucle : rationalité à deux tours et supports minimaux
+
+La preuve TR traite tous les profils CP éventuellement réalisables à T=2.
+Un bloc de charges est forcé nul ; le problème restant devient un transport
+bistochastique puis un programme quadratique strictement convexe sur deux
+suites triées. L’énergie optimale et un témoin sont rationnels ; la valeur
+est quadratique rationnelle par morceaux. Ce résultat décrit les profils
+fixés, au-delà des seules constantes globales à deux tours déjà calculées.
+
+AO précise l’obstacle pour T>=3 : chaque support optimal doit manquer
+d’échanges parallélogrammes pour permettre une valeur irrationnelle. Le
+critère s’applique à la face minimale du véritable optimum. Un certificat
+m8,T3,r3 force effectivement un optimum au bord de la face de variance ;
+une base factorisée de la grande face ne suffit donc pas à elle seule.
+Aucun exemple irrationnel ni théorème général de rationalité n’est établi.
+
+Les outils de réarrangement, QP paramétrique et réduction multisymétrique
+sont audités dans literature/round23.md. La nouveauté de l’application
+spécifique à IG et son importance restent ouvertes. Contrat causal,
+quantificateurs et toutes les mémoires sont inchangés.
+
+Le complément SQ travaille modulo les directions de moments invisibles ;
+la factorisation récursive exclut aussi les trois supports candidats du lot.
+MS calcule tous les profils à même triplet bas centré pour m4T3r1q2mod3,
+et OP décrit exactement le trapèze des optima comprimés du cas m8T3r3.
+Les profils asymétriques et les sous-faces non certifiées restent ouverts.

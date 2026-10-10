@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Vingt et unième jalon : degré algébrique uniforme à horizon fixé, le 10 octobre 2026.**
+**Vingt-deuxième jalon : rationalité et supports optimaux, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -22,8 +22,8 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round22_validation.log` : 393 tests passent en 52,917 secondes, puis
-tous les certificats sont reproduits ; durée totale 131,704 secondes.
+`reports/round23_validation.log` : 401 tests passent en 53.315 secondes, puis
+tous les certificats sont reproduits ; durée totale 178.185 secondes.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
@@ -82,6 +82,33 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 PYTHONPATH=src python3 -m experiments.run --output /tmp/finite-causal-results
 python3 certificates/verify.py /tmp/finite-causal-results/certificate.json
 ```
+
+## Rationalité à deux tours et supports optimaux
+
+La [preuve TR](proofs/two_round_profile_rationality.md) établit la rationalité
+de l’énergie optimale de tous les profils CP à deux tours. Après élimination
+d’un bloc forcé nul, un programme quadratique sur deux suites triées donne
+une valeur quadratique rationnelle par morceaux et un témoin rationnel.
+Les constantes globales à deux tours étaient déjà connues ; TR décrit
+chaque profil admissible, sans calculer l’optimum spectral à q fini.
+
+Pour les horizons supérieurs, [AO](proofs/algebraic_profile_obstruction.md)
+donne un critère de rationalité sur le support effectif d’un optimum, puis
+le renforce par factorisation récursive. Un certificat impose un optimum
+au bord d’une face entièrement factorisable. Une autre face échoue au
+critère simple mais admet un arbre à quatre branches rationnelles.
+Cela élimine de faux candidats irrationnels, sans démontrer la rationalité
+générale ni produire d’exemple irrationnel.
+La [famille MS](proofs/second_moment_rationality.md), proposée par Claude puis
+complétée et relue, donne aussi une formule à trois branches pour certains
+profils symétriques à trois tours. [OP](proofs/boundary_optimal_polytope.md)
+classe tous les optima comprimés du cas de bord par un trapèze rationnel.
+
+Les [archives](experiments/round23_algebraic/RESULTS.md) ferment233des251profils
+antérieurs ;18restent ouverts. Le lot vérifie263certificats de profils
+(certains se recoupent),100bases et l’arbre rationnel. Les16certificats TR
+contrôlent300inégalités duales complètes. Les [textes primaires proches](literature/round23.md)
+attribuent les outils classiques ; nouveauté et portée majeure restent ouvertes.
 
 ## À horizon fixé, une dimension indépendante de la mémoire
 

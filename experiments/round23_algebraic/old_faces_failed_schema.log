@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round23_algebraic/inspect_archives.py", line 55, in <module>
+    signal.signal(signal.SIGALRM,lambda *_: (_ for _ in ()).throw(TimeoutError('590 seconds')));signal.alarm(590);main(args)
+                                                                                                                  ^^^^^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round23_algebraic/inspect_archives.py", line 29, in main
+    d=row['instance'];ids=row['optimization']['face_ids'];A=[[F(r[j]) for j in ids] for r in d['A']];dim=len(ids)-len(rref(A,list(map(F,d['b'])))[1]);row['dimension']=dim
+                          ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'face_ids'

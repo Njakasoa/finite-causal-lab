@@ -95,6 +95,8 @@ def main():
     print("Central degree feasibility and constrained-profile variance escapes: checks PASS")
     round_twenty_two = json.loads(command(["-B", "-m", "experiments.round22.reproduce"], echo_output=False))
     print("Block balancing, category compression and rational circuit closure: checks PASS")
+    round_twenty_three = json.loads(command(["-B", "-m", "experiments.round23.reproduce"], echo_output=False))
+    print("Two-round rational profiles and minimal-support circuit certificates: checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
                       "first_round_verified_cases": len(result["verified_cases"]),
                       "second_round_verified_cases": sum(len(item.get("verified_cases", [item]))
@@ -171,6 +173,7 @@ def main():
                       "block_and_circuit_checks": {k:v for k,v in round_twenty_two.items() if k not in ("sha256", "elapsed_seconds")},
                       "exhaustive_pairs": 256,
                       "verifier_sha256": sha256((ROOT / "certificates/verify.py").read_bytes()).hexdigest(),
+                      "rational_profiles_and_supports": {k:v for k,v in round_twenty_three.items() if k not in ("sha256", "elapsed_seconds")},
                       "total_seconds": round(time.perf_counter() - started, 3)}, indent=2))
 
 

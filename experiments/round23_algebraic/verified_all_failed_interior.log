@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round23_algebraic/verify_all.py", line 28, in <module>
+    signal.signal(signal.SIGALRM,lambda *_: (_ for _ in ()).throw(TimeoutError('590 seconds')));signal.alarm(590);main()
+                                                                                                                  ^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round23_algebraic/verify_all.py", line 11, in main
+    p=ROOT/path;d=json.loads(p.read_text());results.append(dict(path=path,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),verified=[check(c) for c in d[key]]))
+                                                                                                                                      ^^^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round23_algebraic/verify_closures.py", line 93, in check
+    if 'support_ids' not in cert:assert min(wi[j] for j in ids)>=F(cert['interior_min_weight'])>0
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

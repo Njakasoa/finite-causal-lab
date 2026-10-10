@@ -1617,6 +1617,186 @@
         "reports/round22_review.md"
       ],
       "novelty": "Nouveauté non établie ; outils classiques attribués dans literature/round22.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-106",
+      "statement": "À deux tours, tout profil rationnel CP éventuellement réalisable a une énergie optimale rationnelle et un témoin B rationnel.",
+      "hypotheses": "T=2, m>=2, 0<r<m ; contraintes CP persistantes, sommes modales nulles et total haut nul. Minimum continu en B à profil fixé, pas optimum spectral à q fini.",
+      "dependencies": [
+        "TR.1–3",
+        "CP",
+        "minimax et réarrangement",
+        "KKT rationnels"
+      ],
+      "status": [
+        "preuve analytique relue par root et Sol6.1Max",
+        "16 certificats rationnels indépendants"
+      ],
+      "evidence": [
+        "proofs/two_round_profile_rationality.md",
+        "certificates/two_round_ordered_profiles.py",
+        "experiments/round23/two_round.json"
+      ],
+      "novelty": "Nouveauté non établie ; outils classiques attribués dans literature/round23.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-107",
+      "statement": "L’énergie optimale des profils CP à deux tours est une forme quadratique rationnelle par morceaux sur une subdivision conique polyédrique rationnelle des charges centrées.",
+      "hypotheses": "m,r fixés ; alpha=|m−2r|/max(r,m−r)<1. Description pour toutes les charges centrées, CP sélectionnant les profils éventuellement entiers. Aucune complexité polynomiale revendiquée pour l’énumération implémentée.",
+      "dependencies": [
+        "TR.2–3",
+        "réarrangement antitrié",
+        "QP strictement convexe paramétrique"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "11 cas avec multiplicateurs d’ordre strictement positifs"
+      ],
+      "evidence": [
+        "proofs/two_round_profile_rationality.md",
+        "literature/round23.md",
+        "tests/test_two_round_ordered_profiles.py"
+      ],
+      "novelty": "Nouveauté non établie ; outils classiques attribués dans literature/round23.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-108",
+      "statement": "Une énergie optimale irrationnelle exige que, sur chaque support optimal, les échanges parallélogrammes ne couvrent pas le noyau complet des contraintes de marges par couche.",
+      "hypotheses": "Profil rationnel fixé et énergie finie. Support minimal de l’optimum dans le polytope complet comprimé ; une base arbitraire non factorisable ne suffit pas. Condition nécessaire seulement.",
+      "dependencies": [
+        "AO",
+        "MF.3",
+        "stationnarité sur la face minimale",
+        "factorisation quadratique des parallélogrammes"
+      ],
+      "status": [
+        "preuve analytique relue"
+      ],
+      "evidence": [
+        "proofs/algebraic_profile_obstruction.md"
+      ],
+      "novelty": "Nouveauté non établie ; outils classiques attribués dans literature/round23.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-109",
+      "statement": "Pour le profil archivé m8,T3,r3,q≡1 modulo45, l’énergie optimale vaut213083/95243 ; tous les optima appartiennent à une sous-face propre de la face de variance minimale.",
+      "hypotheses": "Profil précis du certificat ; pas le minimum sur tous les profils de cette classe. L’orbite18 est forcée nulle par un écart dual strict6006600/221249489.",
+      "dependencies": [
+        "AO",
+        "équation inverse exacte",
+        "dual sur21orbites"
+      ],
+      "status": [
+        "certificat rationnel indépendant"
+      ],
+      "evidence": [
+        "proofs/algebraic_profile_obstruction.md",
+        "experiments/round23_algebraic/boundary_case.json"
+      ],
+      "novelty": "Nouveauté non établie ; outils classiques attribués dans literature/round23.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-110",
+      "statement": "Si les équations quadratiques de stationnarité sur une face de support se décomposent par factorisations successives en sous-espaces rationnels où elles sont toutes nulles, tout optimum dans son intérieur relatif a une énergie rationnelle.",
+      "hypotheses": "Profil rationnel, énergie finie, arbre complet exact ; les factorisations sont appliquées après restriction à chaque branche. Une chaîne suffit si elle contient le potentiel optimal. Échec d’un ordre de factorisation ne prouve pas l’absence d’arbre.",
+      "dependencies": [
+        "AO.2 renforcement récursif",
+        "MF.3",
+        "équations normales rationnelles et noyau commun"
+      ],
+      "status": [
+        "preuve analytique relue par root",
+        "arbre exact à sept nœuds et quatre feuilles",
+        "trois corruptions structurelles rejetées"
+      ],
+      "evidence": [
+        "proofs/algebraic_profile_obstruction.md",
+        "experiments/round23_algebraic/recursive_factor_tree.json",
+        "experiments/round23_algebraic/verify_structure.py"
+      ],
+      "novelty": "Nouveauté non établie. Outils de support et polytope optimal attribués dans literature/round23.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-111",
+      "statement": "Tous les optima du problème comprimé au profil de bord m8,T3,r3,q1mod45 forment un trapèze rationnel de dimension2, support maximal14 et quatre sommets.",
+      "hypotheses": "Profil et numérotation AO.3 ; x=w9,y=w14,0<=y<=1/15,0<=x<=1/9+y. Ne classifie pas tous les relèvements non symétrisés ni les calendriers entiers à q fini.",
+      "dependencies": [
+        "OP.1–2",
+        "AO.3",
+        "dualité et Q_w h=f"
+      ],
+      "status": [
+        "preuve analytique relue par root et Sol6.1Max",
+        "21 bornes coordonnées primales/duales exactes",
+        "quatre corruptions rejetées"
+      ],
+      "evidence": [
+        "proofs/boundary_optimal_polytope.md",
+        "experiments/round23/boundary_optima.json",
+        "experiments/round23/verify_boundary_optima.py"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; outils classiques attribués dans literature/round23.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-112",
+      "statement": "Le critère de rationalité par factorisation ne requiert que l’engendrement de l’image des quadratiques de stationnarité ; les directions qui s’annulent comme formes sur les jauges peuvent être quotientées.",
+      "hypotheses": "Profil rationnel, optimum fini en intérieur relatif du support considéré, facteurs rationnels et référence rationnelle positive. Formes complètes après compression de modes.",
+      "dependencies": [
+        "SQ",
+        "AO.2",
+        "noyau commun positif"
+      ],
+      "status": [
+        "proposition Claude corrigée et preuve analytique relue par root"
+      ],
+      "evidence": [
+        "proofs/second_moment_rationality.md",
+        "experiments/round23_claude_extended/review.md",
+        "reports/round23_review.md"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; outils classiques attribués dans literature/round23.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-113",
+      "statement": "Pour m4,T3,r1,q2mod3, les profils de charge haute nulle et même triplet bas entier centré dans chaque mode ont une énergie rationnelle explicite à trois branches.",
+      "hypotheses": "d1<=d2<=d3,sum d=0. Région intérieure : ||d||²+6d2²/5 ; si11d2<5d1 :27d3²/16 ; si5d3<11d2 :27d1²/16. CP eventual ; résultat à profil fixé, aucune nouvelle constante globale.",
+      "dependencies": [
+        "MS.1–2",
+        "dualité IG",
+        "mélange cyclique et réarrangement",
+        "KKT rationnels"
+      ],
+      "status": [
+        "réduction proposée par Claude puis prouvée et complétée par root",
+        "formule relue par Sol6.1Max",
+        "10 certificats rationnels et540inégalités duales",
+        "quatre corruptions rejetées"
+      ],
+      "evidence": [
+        "proofs/second_moment_rationality.md",
+        "experiments/round23/symmetric_three_round.json",
+        "experiments/round23/verify_symmetric_three_round.py"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; outils classiques attribués dans literature/round23.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-114",
+      "statement": "À un point-selle IG, les échanges par bipartition préservant les comptes hauts dans chaque partie imposent la contre-monotonie des deux sommes de potentiels.",
+      "hypotheses": "Cellules étiquetées positives, mêmes couches après croisement. Condition nécessaire seulement ; le corollaire forestier T3 exige l’injectivité des potentiels par bloc.",
+      "dependencies": [
+        "SW",
+        "minimisation du coût quadratique de transport",
+        "échange de quatre cellules"
+      ],
+      "status": [
+        "preuve analytique directe",
+        "antécédent primaire Σ-contre-monotonie audité"
+      ],
+      "evidence": [
+        "proofs/second_moment_rationality.md",
+        "literature/round23.md"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; outils classiques attribués dans literature/round23.md. Aucune formalisation compilée."
     }
   ]
 }

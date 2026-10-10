@@ -2,6 +2,49 @@
 
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
 
+## Vingt-troisième boucle : rationalité et supports optimaux — vérifiés
+
+Base14e03714eb424b8acc30a90307175715155afc9e. TR établit la rationalité
+de tous les profils CP à deux tours, avec énergie quadratique rationnelle
+par morceaux et primal rationnel. Réduction à un bloc bistochastique,
+réarrangement puis QP ordonné ; relu par root et Sol6.1Max.16certificats,
+11cas avec multiplicateurs de tri actifs,300inégalités duales,8tests ciblés.
+Les constantes globales T2 étaient déjà connues ; pas d’optimum à q fini.
+
+AO fournit un critère nécessaire d’irrationalité sur CHAQUE support optimal :
+les parallélogrammes doivent manquer de rang. Une factorisation récursive
+peut encore exclure l’irrationalité ; arbre exact7nœuds/4feuilles pour un
+support m8,T5,r3,q5. Les deux autres supports dimension8/rang7 ont aussi
+des arbres complets (23et29feuilles) ; leurs sous-faces restent ouvertes. Aucun exemple irrationnel ni rationalité générale.
+Cas m8,T3,r3,q1mod45 : E213083/95243 ; écart dual6006600/221249489
+impose l’orbite18 nulle. Les sixorbites horsface sont aussi strictement
+exclues. C’est un optimum de profil, pas une nouvelle constante globaleIG.
+
+Lot Sol gelé :263certificats,233/251anciensprofils fermés,18ouverts,
+100bases et arbre récursif vérifiés ;11corruptions rejetées. Cinqarchives
+régénérées identiquement en42,87s,52empreintes. TroisJSON compressés
+lossless et archives d’échecs préservées. Relecture analytique root favorable.
+
+Lot Claude : premier appel590,031s sans résultat ; reprise ciblée après
+demande explicite utilisateur de trente minutes. Appel Opus5.5High viaWSL,
+timeout1800s, seuls tâche et les deuxdocuments autorisés, outils désactivés.
+Appel prolongé réussi en538,191s, modèle servi claude-opus-5-5 confirmé.
+SQ retient le quotient des moments ; MS donne une formule rationnelle
+explicite pour m4T3r1 aux mêmes triplets bas dans tous les modes.10certificats,
+540inégalités duales et4corruptions. Formule relue par Sol ; détails Claude
+corrigés et antécédent Σ-contre-monotonie audité. OP classe tous les optima
+comprimés du cas de bord par un trapèze2D/quatrecoins :21duaux,4corruptions.
+Calculs locaux toujours bornés à dixminutes. RegistreFCL106–114.
+Audit primaire élargi : multisymétrie, QP paramétrique, réarrangement,
+polytopes optimaux rationnels et AQuA. Nouveauté/importance non établies.
+Validation globale PASS : 401tests en53.315s, toutes reproductions
+exactes, total178.185s. Nouveau lot47,073s,89empreintes. Journaux
+reports/round23_validation.log et round23_reproduction.log. Commitlocal
+et patch du vingt-deuxième jalon basés sur14e0371 ; dernier commit par git log -1.
+Objectif actif : nouveauté et importance majeure restent ouvertes. Prochain axe :
+profils modaux distincts et obstructions après quotient des moments, avec
+contrôle des sous-faces plutôt que seuls supports suggérés.
+
 ## Vingt-deuxième boucle : dimension comprimée et degré algébrique uniforme
 
 Basef3a075eaf5d0135828d060a193cc001038b660fa. BR permet d’équilibrer les degrés

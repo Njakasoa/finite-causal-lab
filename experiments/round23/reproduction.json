@@ -1,0 +1,265 @@
+{
+  "all_certificate_bytes_identical": true,
+  "boundary_review": {
+    "all_slacks": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "20579362425/72569832392",
+      "0",
+      "18781332025/72569832392",
+      "22549527225/72569832392",
+      "0",
+      "0",
+      "20579362425/72569832392",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "22549527225/72569832392",
+      "0",
+      "6006600/221249489",
+      "0",
+      "22549527225/72569832392"
+    ],
+    "energy": "213083/95243",
+    "forced_zero_orbit": 18,
+    "gap": "6006600/221249489",
+    "status": "PASS",
+    "strict_outside_face": 6
+  },
+  "elapsed_seconds": 47.072695828006545,
+  "max_simultaneous_computations": 1,
+  "optimal_polytope": {
+    "coordinate_dual_bounds": 21,
+    "corruptions_rejected": [
+      "maximum",
+      "parameter",
+      "missing_vertex",
+      "interior"
+    ],
+    "energy": "213083/95243",
+    "maximal_support": 14,
+    "optimal_dimension": 2,
+    "status": "PASS",
+    "vertices": 4
+  },
+  "process_limit_seconds": 590,
+  "recursive_followup": {
+    "byte_identical": true,
+    "certificate_sha256": "2f17f133f490bda7c8ae6d4c615c3d137324badc73f5e19199ed50ff52cfa327",
+    "frozen_manifest_files_unchanged": 52,
+    "schema": "finite-causal-lab/round23-followup-reproduction/v1",
+    "seconds": 2.9106867329974193,
+    "verified": {
+      "corruptions_rejected": [
+        "factor",
+        "false_leaf",
+        "layer"
+      ],
+      "verified": [
+        {
+          "blocked": [],
+          "complete_rational_tree": true,
+          "optimality": "not_certified",
+          "parameters": [
+            8,
+            5,
+            3,
+            5
+          ],
+          "statistics": {
+            "budget_leaves": 0,
+            "irreducible_leaves": 0,
+            "linear_leaves": 23,
+            "nodes": 45
+          }
+        },
+        {
+          "blocked": [],
+          "complete_rational_tree": true,
+          "optimality": "not_certified",
+          "parameters": [
+            8,
+            5,
+            3,
+            44
+          ],
+          "statistics": {
+            "budget_leaves": 0,
+            "irreducible_leaves": 0,
+            "linear_leaves": 29,
+            "nodes": 57
+          }
+        }
+      ]
+    }
+  },
+  "sha256": {
+    "certificates/two_round_ordered_profiles.py": "65621e4b3c3fe47d04ac167c75a17f806a35fea804adc82c1e1a42228062089d",
+    "experiments/round23/boundary_dual_review.json": "a79eb57b7515faa00fcfd7452e69571429179de28083001a39e6de6c6d7d2a5a",
+    "experiments/round23/boundary_optima.json": "5a5910714022a01c0700bc9fd14d2d6fe18256c37ca808ce3f038af13b7a00ad",
+    "experiments/round23/boundary_optima_failed_import.log": "96ccd6f4a6d1f01ddd85c575cae7991fb77590a5346978f30d41b495ac418953",
+    "experiments/round23/build.log": "859a2e281d7e438ed11cd3b397beed324739751be91e1555b48fb8744a0ea8f8",
+    "experiments/round23/build_boundary_optima.py": "27c32be25f956ac1c0a0aae676add499bd61f284024b248aa0d7e4f3152af1fb",
+    "experiments/round23/build_symmetric_three_round.py": "c1d592ac7a04c6ecfb869dcc3efe4dc9c9909c9a52b993abc02adf22302def6b",
+    "experiments/round23/build_two_round.py": "c193762c7dd1d36c2df70b67f15e670d18417d3385296f2956a58a76c9c12afb",
+    "experiments/round23/notes.md": "ac083ef72908159f74dc7525f92eb66b2aae4838f91ccf385753dd00acea0d53",
+    "experiments/round23/reproduce.py": "05121d404a33c1b4715e474b35d584503b4ba32ab7f4268228dcb25a21ea7ddb",
+    "experiments/round23/symmetric_three_round.json": "7e4c89bade70614823670edc5ca61e5e7b7c17fff05e49a57d2c4099e667c4e8",
+    "experiments/round23/tests.log": "3aa6a013bb6ac40914537325a3030cb98b7825a492c0ad736ec74f3d4c029985",
+    "experiments/round23/two_round.json": "10b172d23ca6812aa99f6cafa9fd7648ea85220fe0d3ea55c0c3a93bdca225e1",
+    "experiments/round23/verification.json": "22106a58a05e3ee5534d3378189440f44504b5e4bd5d980df1e1c0b1186bcfb7",
+    "experiments/round23/verify_boundary_optima.py": "545ff17c6e05004a10d38a15fa2bc73ed2cbea4395a01750f68e0b153e77dfff",
+    "experiments/round23/verify_symmetric_three_round.py": "9fb7103475e783f00edd2e915b101cf9d05fb2c3d45a10071cc4856c441e540c",
+    "experiments/round23_algebraic/FAILURES.md": "3f5c44066d3a4a8b682a6f2829e9d4b07700a9be93fd32ac45674e438685a761",
+    "experiments/round23_algebraic/RESULTS.md": "7cea128eae9f42692368981e945c0a58e495b2cf089c4c5dee68d743763ed17c",
+    "experiments/round23_algebraic/all_failure_analysis.json": "4cf8c4418275972f0fbbeea71887788f05fd68580d4d827a94c1eb649dd1b2f2",
+    "experiments/round23_algebraic/all_failure_analysis.log": "06529bccaa4e5a00f4e937349124645042514152674dee8a1ced2472d3182f43",
+    "experiments/round23_algebraic/all_old_faces.json.gz": "090111a8418df41a7b603ba2445ce8ab4cd345cef3818a5245745c89cac892ee",
+    "experiments/round23_algebraic/all_old_faces.log": "699b187d7e4266974ee30ee6da65c1b668b469588fb3ad6fd26cce197a8aaa60",
+    "experiments/round23_algebraic/analyze_boundary_case.py": "4e2bc88ec2e79636851c17f068a2ad40fcf97a5b7181e835e1247711139bc051",
+    "experiments/round23_algebraic/analyze_failures.py": "1152810fffd21324a8c34a16de77a435d8f32d45e58c7d1d033ab689c8236b72",
+    "experiments/round23_algebraic/archive_io.py": "68999b3c349989ed8cb1bb9b1419b44536d4423ccb182c2e9aa8f4391cec890a",
+    "experiments/round23_algebraic/boundary_case.json": "bddca864aadf33ea6f416dcbd82a4949d998ed76388a59a2682b87fc61b5819d",
+    "experiments/round23_algebraic/boundary_case.log": "d35b4540ce2d6820ae8ca7f2dd64a3ab537ac4c52d4be1f3ffe60323cee256f8",
+    "experiments/round23_algebraic/build_manifest.py": "5dc8261204b1fc76bddcb74ec86150db5cad7cf32265a6d00a94798493a67fbf",
+    "experiments/round23_algebraic/close_supports.py": "dd967d996265365bdda745ad14556adaf9a7907dd41bfe8c3683daf7e8faae2d",
+    "experiments/round23_algebraic/closures30.json": "c0921ab60ce3f3ea92ea1fafc88033c0c7819abfb04ddc9fe5b65f6a7359f6ca",
+    "experiments/round23_algebraic/closures30.log": "4bc013efc84b9c2dafb5a92cfb62f25f28c13f7af5b3220e04ab6f917ae87e2b",
+    "experiments/round23_algebraic/compression.json": "ee5a442b3f54697e2cd04bc160416bcb74dcfd1e85e3f1bb4b4785cdb3ba18ef",
+    "experiments/round23_algebraic/failure_analysis.json": "a21f95fbd6ea7e1c7b8809062bfa34f06c04fd5309287a2c585ee34f6579365d",
+    "experiments/round23_algebraic/failure_analysis.log": "4ea8896e741ae0756afd93a28b1baac341bc01a9144571095641f250118a517a",
+    "experiments/round23_algebraic/failure_analysis_failed_types.log": "12be3c94e3eba711aae365ad22b7722c898b10480517e800e040dd26f83bf54d",
+    "experiments/round23_algebraic/inspect_archives.py": "8c34c7f9f66c9937eb8afebbdfb4de401365689075106d11c0b98bb9c652c5ee",
+    "experiments/round23_algebraic/manifest.json": "64bdf172b9887ca1f0b71dc14b7e63e5aac596db13795b2f8fc58014f23c6fac",
+    "experiments/round23_algebraic/old_faces.json.gz": "2ac649defe428c8299e81ea8dfae46343da7e2102b6024f858032be230534aae",
+    "experiments/round23_algebraic/old_faces.log": "2228d019a5655c2034eb56b2199b509cabb4cdad5cbd4ec69701668d769218ee",
+    "experiments/round23_algebraic/old_faces_failed_schema.log": "603988a10d4ed3a83af3f8bb62a68086176d52354ce0af0fe613588f41f40dab",
+    "experiments/round23_algebraic/recursive_factor_tree.json": "a0d79c6e472136a8160963d7d22ea7ceae71b71a6f4bac442ef8444adfd42fe1",
+    "experiments/round23_algebraic/recursive_factor_tree.log": "92d0c7b2f4301b6512fedfd10caaf607ff71f7870c2d52b8261f641b4c90215a",
+    "experiments/round23_algebraic/recursive_factor_tree.py": "aa3b36761985716d26f54abe47aaa9af9acec5261d0e54a8165cc7bd72df11b2",
+    "experiments/round23_algebraic/reproduce.py": "5e2b8d9bec274158d6f1a19e2db102c0ed5d5ce0eb97e473924e7204b49bdb25",
+    "experiments/round23_algebraic/reproduced.json": "6b0b5188aa0bd30e78558b417b4934028995b86871bed60169a22bc20761f0db",
+    "experiments/round23_algebraic/reproduction.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round23_algebraic/support_closures.json.gz": "fe51266fbaf64a6b6e5f18eaa9174eab56d6d9b33d3b1b67ea6d208e1adad580",
+    "experiments/round23_algebraic/support_closures.log": "65b7fcf36872a5dfadc014ef6b80c4153bbfdeb452c47bad6ad173b61e054de2",
+    "experiments/round23_algebraic/support_obstructions.json": "9d93dc01d2e20c11fb2bf42dd9abf0b162466089518f489ac4fc9646fd76c4c9",
+    "experiments/round23_algebraic/support_obstructions.log": "ffceb5a8fcd4ebf3d70e5fe35f708526f33440db17002c40730a7a012d082c91",
+    "experiments/round23_algebraic/support_obstructions.py": "37fec3c258d27e62ebecce37fef88db81285c6d36a66bb618f2de47d12d8c575",
+    "experiments/round23_algebraic/verified_all.json": "bc4704a9e7cd3279c2ff7acb5ef42b2bf6cdeb63e858ef12f1bd64b00ebf760d",
+    "experiments/round23_algebraic/verified_all.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round23_algebraic/verified_all_failed_interior.log": "513182052a70d059fa5675e7457c7011ce03958494ec04cb89e1307561a0bfa1",
+    "experiments/round23_algebraic/verified_structure.json": "89e8181d4c62385d0118484b418a0bfaf5bcde827e29759878af52153310f413",
+    "experiments/round23_algebraic/verified_supports.json": "a376e2a719f20f540eebf7a746f715b3f60ad22d1a0d4a92a9e8142f3e169650",
+    "experiments/round23_algebraic/verify_all.py": "3d2d1c6d44500c3ca44594a19bbfdd182d8c2198ec97a7ca1d13945b5997fa7a",
+    "experiments/round23_algebraic/verify_closures.py": "a91d204148bea5905a9dd11cea24b3a118791b3c477c7921837231539fdc2d1f",
+    "experiments/round23_algebraic/verify_structure.py": "c8b3d8f9d8a5a708c924d9fe9064a39ab5cc3db0c946da8f6e1b4b60d374171a",
+    "experiments/round23_claude/command.json": "9611b683e238567b0b0538b5baa24cb04ec3d8fdcc28d6756c53e09a8bf8793d",
+    "experiments/round23_claude/metadata.json": "16d6c214968bf3d9bbdae3719b725981234a1e5506ca123cd5a5a38335e271db",
+    "experiments/round23_claude/prompt.txt": "531a68753edfb37eb0a3f7f5a58fa8e5ca3356adf2561f63feb1224a5a6eae6d",
+    "experiments/round23_claude/result.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round23_claude/run.json": "fb5c2e30d0276936655860a3272156aec810055f2751bf472ba858b2ad510656",
+    "experiments/round23_claude/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round23_claude_extended/command.json": "3c40706b0d08d8f145c8ba64b55d7da67e347e9b4ba578b9b6712f839f644f4d",
+    "experiments/round23_claude_extended/metadata.json": "67be2f0e9dea370016bc21ed298c856ca6dc62ced2612af9f80eb3abc4460919",
+    "experiments/round23_claude_extended/prompt.txt": "4104e1f6b98e4e2a7cdd06871bd5425157b479a972840072682cf86723acddce",
+    "experiments/round23_claude_extended/result.json": "1a307c4ea6af55456e557484783d4fa2d4bbd6db73f929fb76965356e8d2df18",
+    "experiments/round23_claude_extended/review.md": "d0fa910d13d51e2b6b92eb0b274967e2bdb92ac04f537da701e623656dbc9c69",
+    "experiments/round23_claude_extended/run.json": "7bcf4459a119239eed6641c94b120a239c32576111739e4bd2b240e1cc92500d",
+    "experiments/round23_claude_extended/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round23_followup/RESULTS.md": "f028f9c0749e715660348a467e2b16d51b8a659228e9b61d8124c2d55bbe5eb5",
+    "experiments/round23_followup/build_manifest.py": "0e129f224835c4c325e511207fe31010d9ce5c185ad24558075526994e46a314",
+    "experiments/round23_followup/factor_trees.json": "2f17f133f490bda7c8ae6d4c615c3d137324badc73f5e19199ed50ff52cfa327",
+    "experiments/round23_followup/factor_trees.py": "bb5ca5660cba5eef5b800183b5bf948963f7969fb581fa48da0fcf5b01e18f72",
+    "experiments/round23_followup/manifest.json": "95b6af69e22e9ee068501714616b798548e82c70a18c26163de88344a6ab6a5c",
+    "experiments/round23_followup/reproduce.py": "67a9c24b64f9776ecec73165cc93a0a913b36868656eca285bbf126fae12f0e3",
+    "experiments/round23_followup/reproduced.json": "9429534452646b5d02abe4fe4a877640b814a11beeb8a8d424f5aa02aad66f82",
+    "experiments/round23_followup/reproduction.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round23_followup/run.json": "bfe2136d93057fca6b9694999dcdadd040176c8fde111e8d54ab60e2b5dfb40f",
+    "experiments/round23_followup/run.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round23_followup/verify.py": "51619b7beedfddd3c2e8bac5a1da88de75b4a327720bd239e0623db647a578f2",
+    "literature/round23.md": "bd0ed3713295d880c9b218655847892459977faf00188440662a549d8e73145e",
+    "proofs/algebraic_profile_obstruction.md": "d817012a9ef8e4a5b06433c0178e0ae670cac8764a808976b441e8d8294a6293",
+    "proofs/boundary_optimal_polytope.md": "20c81f87e519d908a33b9b2eada608b2dd871350c04b28d211817ff4b1f7f7b2",
+    "proofs/second_moment_rationality.md": "5d8dabbe66c3f9c047ecc6ce4fad7c8908b015c44f8607698388a8dd93b6f9f0",
+    "proofs/two_round_profile_rationality.md": "a7d816bc8924864336c20b9f1271baa91c6c45f6f5530438e5d2b4d47cc089aa",
+    "tests/test_two_round_ordered_profiles.py": "b78569a31ea029a0e7682a4f86f64650423f0b9ea143afa5869e1b787983096a"
+  },
+  "status": "PASS",
+  "support": {
+    "certificate_corruptions_rejected": 8,
+    "certificates_verified": 263,
+    "manifest_files": 52,
+    "regenerated": [
+      {
+        "bytes": 772508,
+        "json_sha256": "c0921ab60ce3f3ea92ea1fafc88033c0c7819abfb04ddc9fe5b65f6a7359f6ca",
+        "path": "closures30.json"
+      },
+      {
+        "bytes": 9869205,
+        "json_sha256": "c1e09fdbae5655b8ccb7242004941e43fb10fdf6156451de5e0d3f11edb75fd9",
+        "path": "all_old_faces.json"
+      },
+      {
+        "bytes": 4637419,
+        "json_sha256": "693da4242b110421c2654b98ac039a06df3796ad833cfdaa344d2e6334134f89",
+        "path": "support_closures.json"
+      },
+      {
+        "bytes": 21012,
+        "json_sha256": "bddca864aadf33ea6f416dcbd82a4949d998ed76388a59a2682b87fc61b5819d",
+        "path": "boundary_case.json"
+      },
+      {
+        "bytes": 60104,
+        "json_sha256": "a0d79c6e472136a8160963d7d22ea7ceae71b71a6f4bac442ef8444adfd42fe1",
+        "path": "recursive_factor_tree.json"
+      }
+    ],
+    "schema": "finite-causal-lab/round23-algebraic-reproduction/v1",
+    "seconds": 42.13454148999881,
+    "structure": {
+      "corruptions_rejected": [
+        "factor",
+        "leaf",
+        "layer"
+      ],
+      "parallelogram_faces_verified": 100,
+      "tree": {
+        "circuit_ranks": [
+          2,
+          4
+        ],
+        "dimension": 2,
+        "leaves": 4,
+        "nodes": 7
+      }
+    }
+  },
+  "symmetric_three_round": {
+    "branches": [
+      "interior",
+      "lower_pooled",
+      "upper_pooled"
+    ],
+    "cases": 10,
+    "corruptions_rejected": [
+      "energy",
+      "weights",
+      "dual",
+      "potential"
+    ],
+    "global_dual_cells": 540,
+    "status": "PASS"
+  },
+  "two_round": {
+    "cases": 16,
+    "global_dual_cells": 300,
+    "pooled_cases": 11,
+    "verified": true
+  }
+}

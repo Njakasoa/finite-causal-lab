@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round23_algebraic/analyze_failures.py", line 54, in <module>
+    main(Path(sys.argv[1]),Path(sys.argv[2]))
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round23_algebraic/analyze_failures.py", line 47, in main
+    if row['dimension']<=3:info['vertex_certificate']=vertex_certificate(d,ids)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round23_algebraic/analyze_failures.py", line 34, in vertex_certificate
+    try:E,h,cost=energy(d,w,True)
+                 ^^^^^^^^^^^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round21_escape/search.py", line 147, in energy
+    M=matrix(doc,w);h=exact_solve(M+doc['gauges'],[k*v for k,v in zip(K,d)]+[F(0)]*len(doc['gauges']))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round19/analyze_obstruction.py", line 43, in solve
+    a[p],a[pivot]=a[pivot],a[p];value=a[p][j];a[p]=[x/value for x in a[p]]
+                                                    ~^~~~~~
+TypeError: unsupported operand type(s) for /: 'str' and 'Fraction'
