@@ -2,6 +2,65 @@
 
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
 
+## Quinzième boucle : structure entière éventuelle pour tous m,T fixés
+
+Le tour précédent constitue un progrès vérifié : commit41816fc, preuve
+globale m2,T4 et230 tests au jalon précédent. Le patch
+thirteenth-milestone.patch a reconstruit les295 fichiers suivis ;
+6163227 octets, SHA256
+0d4e6f4dec68b157cf13a08dfe5b19a58c8839d84534d3a4d115cd5eabcc3b49.
+Cette boucle vise un théorème général plutôt qu'un horizon isolé.
+
+ES (`proofs/eventual_integer_structure.md`) : fixer m,T>=2 et0<r<m,
+n=mq+r. Pour q assez grand, TOUS les minimiseurs entiers ont marges
+q/q+1 et support dans les couches k,k+1, k=floor(Tr/m). Il n'y a
+aucune hypothèse initiale de symétrie, connexité, marges ou support.
+Les constantes et le seuil dépendent de m,T,r, sans uniformité en T.
+
+EC (`proofs/eventual_layer_construction.md`) : planchers uniformes par
+cellule, puis résidu de taille bornée réalisé par fenêtres cycliques
+continues entre couches. Marges exactes, proximité bornée de C*.
+AM–GM quantitatif et connexité de la couche dominante donnent une
+courbure d'ordre q ; gradient résiduel d'ordre1/q, donc
+lambda<=norme_construite<=lambda+C/q^3, seuil et C explicites.
+La masse supérieure peut rester constante quand m|Tr ; la couche
+dominante est néanmoins connectée pour T>=3. Exception T2,r=m/2 :
+GH est atteint exactement, aucun argument de courbure nécessaire.
+
+ES borne d'abord tous les écarts de marges par dualité et Taylor. Les
+lissages appartiennent alors à un ensemble fini. Mélanger les deux
+niveaux dans une colonne coûte un ordre1/q en norme, incompatible avec
+EC. Sinon, les sommes de groupes sont conservées ; une cellule
+extérieure coûte un ordre1/q², puis un degré individuel incorrect
+offre un gain d'ordre1/q. Cela exclut tous ces concurrents.
+
+EL (`proofs/eventual_layer_counterexamples.md`) ajoute : degrés de
+couche centrés à distance O(1), sur un réseau fixe, donc profils
+centrés en nombre borné. Cela ne borne pas le nombre de tenseurs.
+Le succès optimal a déficit absolu O(q^(-(T+4))) à lambda^(-T),
+relatif O(q^-4). Avec p=r/m,beta=Tp−floor(Tp),g=Tp(1−p),
+V=T²p(1−p)−beta(1−beta)>0, normeoptimale=q+p+g²/(2Vq)+O(q^-2).
+La constante de l'écart entier d'ordre q^-3 reste ouverte.
+
+Trois relectures des pièces analytiques sans défaut identifié, avec
+empreintes dans `proofs/eventual_layer_independent_notes.md`.
+Audit `literature/round15.md` : BSEH pour la relaxation matricielle,
+CGST1986 pour la proximité bornée des points entiers sous faisabilité,
+Aldaz pour le défaut AM–GM. La construction locale est autonome.
+Aucun passage couvrant ES pour T>=3 identifié dans ce corpus borné ;
+priorité et importance majeure restent non établies. Aucune compilation
+formelle. Objectif actif ; progrès vérifié, aucun blocage scientifique.
+
+26 modèles rationnels comprimés,954 cellules,52482 labels,718 lignes
+résiduelles,278 noyaux vérifiés indépendamment. Poids1,z réalisables :
+ne pas leur attribuer l'écart EC de la norme OPTIMISÉE. Certificat
+0110f1e237d7faa89ea4098bfd0da9cd5ffd83b23b71740d29df7a9e82a2ab77.
+26 nouveaux tests passent séparément. Validation globale : 256 tests PASS
+en 49,629 s ; toutes les reproductions PASS, total 120,927 s. Journal
+`reports/round15_validation.log`. Première reproduction round15 : 0,257 s,
+13 sources et archives protégées. Registre : 74 affirmations, 204 fichiers
+de preuve/certificat référencés présents. Aucun calcul restant.
+
 ## Quatorzième boucle : optimum entier complet à deux états et quatre tours
 
 FG (`proofs/binary_four_round_global.md`) résout désormais le problème pour
@@ -521,20 +580,21 @@ Les 34 cas,4 régimes,10 histogrammes,256 paires et tout round5 passent encore.
 Audits antérieurs conservés : rang1 Kubjas–Rosen connu ; reset Yang2023 sous
 KL, TV locale Wu–Noé2010 ; sMPS/NTT positives et compatibilité des coupures.
 OpenAI catalogue au commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb, audit
-initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-070.
+initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-074.
 
 ## Prochaine action précise
 
-1. Ne pas refaire s>=1/4, m2,T3, m2,T4 ni la relaxation GH : résultats acquis.
-2. Traiter une propriété générale de l'écart entier dans les classes
-   obstructives de GH, plutôt qu'un nouveau petit horizon isolé.
-3. À m,T fixés et n=mq+r, rechercher l'équilibre des marges et le
-   confinement sur deux couches pour q assez grand, ou un contre-exemple
-   exact. Comparer quantitativement le coût d'une cellule extérieure à
-   la perte d'arrondi d'un tenseur dense admissible. Les directions plates,
-   plusieurs niveaux de degrés et les cas b=0 doivent être distingués.
-4. Continuer à distinguer priorité candidate, importance scientifique,
-   preuve analytique, certificats finis et formalisation compilée absente.
+1. Ne pas refaire m2,T3, m2,T4, GH ni ES : résultats acquis dans leurs
+   quantificateurs propres. Préserver les preuves et archives gelées.
+2. Déterminer la constante principale de q³(M_q−lambda_q) dans les
+   classes obstructives à m,T,r fixés, ou exhiber une obstruction à
+   l'existence d'une limite sur chaque classe de résidus de q.
+3. Partir des profils centrés finis et dériver un problème variationnel
+   quadratique. Ne pas supposer toutes les limites de tenseurs connectées
+   ni leur Hessienne non dégénérée ; traiter les directions plates.
+4. Auditer les textes primaires proches de cet énoncé précis. Conserver
+   la distinction priorité candidate, importance, preuve analytique,
+   certificats finis et formalisation compilée absente.
 
 ## Dépôt
 
@@ -547,5 +607,6 @@ reports/ninth-milestone.patch, basé sur 7ed254b. Le dixième jalon dispose de
 reports/tenth-milestone.patch, basé sur 30fda07. Le onzième dispose de
 reports/eleventh-milestone.patch, basé sur ebe732b. Le douzième dispose de
 reports/twelfth-milestone.patch, basé sur 1c3a625. Le treizième utilise
-reports/thirteenth-milestone.patch, basé sur 0c8f22c. Aucun push, publication, contact, paiement, licence,
+reports/thirteenth-milestone.patch, basé sur 0c8f22c. Le quatorzième utilise
+reports/fourteenth-milestone.patch, basé sur 41816fc. Aucun push, publication, contact, paiement, licence,
 installation globale, tâche planifiée ou calcul laissé en arrière-plan.

@@ -1078,6 +1078,42 @@
       "status": ["certifié exactement", "générateur et vérificateur séparés", "tests d'altération des certificats", "230 tests globaux et toutes les reproductions validés"],
       "evidence": ["experiments/round14_models/build.py", "experiments/round14_models/certificate.json", "experiments/round14_models/manifest.json", "experiments/round14_models/RESULTS.md", "certificates/binary_four_round_models.py", "tests/test_binary_four_round_models.py", "proofs/binary_four_round_global_review.md", "reports/round14_test_correction.md", "experiments/round14/reproduction.json", "experiments/round14/RESULTS.md", "reports/round14_validation.log", "reports/round14_review.md"],
       "novelty": "Témoins rationnels et contrôles finis de mise en œuvre, pas un théorème formel compilé ni une preuve de nouveauté. L'optimalité globale est une dépendance analytique explicite."
+    },
+    {
+      "id": "FCL-071",
+      "statement": "Pour chaque m>=2,T>=2,0<r<m fixés, avec n=mq+r et q assez grand, une construction entière explicite à marges q/q+1, portée sur les deux couches GH, vérifie lambda_q<=nu(A)<=lambda_q+C/q^3. La proximité cellule par cellule avec le tenseur réel symétrique GH est uniformément bornée. EC.1 fournit C=64 M m^2 N^2(N−1)R^2 et le seuil Q=max(2mT,4M), où N=mT, M est la plus grande taille des deux couches et R leur taille totale. Le cas T=2,r=m/2 atteint exactement GH pour tout q>=1.",
+      "hypotheses": "m,T,r sont fixés avant q. Tenseur entier non négatif de format m^T avec multiplicités autorisées ; norme multilinéaire lT. La construction ne suppose pas les divisibilités d'atteinte GH. Les constantes sont grossières et ne donnent pas le seuil structurel minimal de tous les minimiseurs. Le majorant concerne la norme optimisée, pas tous les poids rationnels choisis dans les blocs.",
+      "dependencies": ["FCL-061", "FCL-031", "Planchers de couches complètes et fenêtres cycliques résiduelles à compteur continu", "Défaut AM–GM d'Aldaz, connexité du graphe de cooccurrence et gradient résiduel O(1/q)"],
+      "status": ["démontré analytiquement", "construction et constantes explicites", "relectures indépendantes", "aucune formalisation compilée"],
+      "evidence": ["proofs/eventual_layer_construction.md", "proofs/eventual_layer_independent_notes.md", "proofs/eventual_layer_counterexamples.md", "literature/round15.md"],
+      "novelty": "Proximité bornée sous faisabilité entière déjà couverte par Cook–Gerards–Schrijver–Tardos ; stabilité AM–GM connue. La construction élémentaire et son application spectrale sont distinguées de ces outils. Originalité et importance majeure non établies."
+    },
+    {
+      "id": "FCL-072",
+      "statement": "Pour chaque m>=2,T>=2 et 0<r<m fixés, il existe Q tel que pour chaque entier q>=Q, TOUS les minimiseurs entiers de masse n=mq+r ont leurs marges q/q+1 dans chaque mode. Après orientation des r états hauts, leur support est dans les couches k,k+1, k=floor(Tr/m), de masses a=n−b et b=Tr(q+1)−kn. Le minimum entier M_q vérifie 0<=M_q−lambda_q<=C/q^3.",
+      "hypotheses": "Aucune symétrie, connexité, marge équilibrée ou restriction de support n'est supposée sur les concurrents initiaux. Le quantificateur fixe m,T,r avant q ; aucun seuil minimal ou uniforme en horizon n'est annoncé. L'énoncé ne donne ni valeur entière exacte dans toutes les classes obstructives, ni classification interne complète des deux couches.",
+      "dependencies": ["FCL-061", "FCL-071", "Dualité lT/l(T/(T−1)) et bornes de variance des marges", "Ensemble fini de lissages bistochastiques et Jensen quantitatif", "Sécante discrète et perturbation intérieure du gradient"],
+      "status": ["démontré analytiquement avec seuil éventuel", "tous les minimiseurs couverts", "plusieurs relectures internes", "aucune formalisation compilée"],
+      "evidence": ["proofs/eventual_integer_structure.md", "proofs/eventual_layer_construction.md", "proofs/eventual_layer_counterexamples.md", "proofs/eventual_layer_independent_notes.md", "literature/round15.md"],
+      "novelty": "BSEH couvre la relaxation matricielle à cellules réelles. Aucun passage primaire lu ne couvre directement cette structure entière éventuelle pour T>=3 ; l'audit borné n'établit ni nouveauté ni percée majeure."
+    },
+    {
+      "id": "FCL-073",
+      "statement": "Dans FCL-072, les degrés de chaque couche de tous les minimiseurs diffèrent d'au plus une constante des degrés GH ; leurs profils CENTRES appartiennent à un ensemble fini indépendant de q. Pour le succès robuste optimal s_q=M_q^(-T), on a 0<=lambda_q^(-T)−s_q=O(q^(-(T+4))) et 0<=1−s_q/lambda_q^(-T)=O(q^(-4)). De plus M_q=q+r/m+g^2/(2Vq)+O(q^(-2)), avec p=r/m,beta=Tp−floor(Tp),g=Tp(1−p),V=T^2p(1−p)−beta(1−beta)>0.",
+      "hypotheses": "m,T,r fixés et q assez grand. UN encodeur et UN transducteur communs à TOUTES les préparations et politiques modulaires adaptatives, action avant observation, m états persistants avant/après émission, temps externe, aucune graine persistante extérieure. Les profils absolus croissent avec q ; la finitude des profils centrés ne borne pas le nombre de tenseurs par profil. Le succès concerne les probabilités optimisées, avec approximants rationnels possibles, sans atteinte rationnelle générale affirmée.",
+      "dependencies": ["FCL-071", "FCL-072", "FCL-031", "Gradient exact des écarts de degrés et perturbation de taille g_v/(Hq)", "Réseau rationnel à dénominateur fixe", "Taylor de GH et théorème des accroissements finis pour x^(-T)"],
+      "status": ["démontré analytiquement", "compléments relus indépendamment", "constantes asymptotiques à paramètres fixés", "aucune formalisation compilée"],
+      "evidence": ["proofs/eventual_layer_counterexamples.md", "proofs/eventual_integer_structure.md", "proofs/eventual_layer_independent_notes.md", "literature/round15.md"],
+      "novelty": "Conséquences analytiques du contrôle de l'écart entier ; aucune constante exacte universelle du terme q^(-3) ni priorité scientifique n'est annoncée. L'exemple à horizon croissant d'EL exclut une extrapolation uniforme."
+    },
+    {
+      "id": "FCL-074",
+      "statement": "Vingt-six modèles rationnels comprimés sont construits, régénérés aux octets identiques et vérifiés indépendamment : 954 cellules, 52 482 labels représentés, 718 lignes résiduelles et 278 noyaux temporels normalisés. Les treize triplets de paramètres sont chacun contrôlés à q=Q et q=10Q. Aucun échec de construction ; les 26 tests ciblés, y compris les altérations des certificats, passent.",
+      "hypotheses": "Instances finies et représentation comprimée des multiplicités ; ni tous les mots de sortie ni les noyaux développés label par label ne sont énumérés. Les probabilités sont par label. Les poids rationnels fixés définissent des modèles faisables ; la borne O(q^(-3)) de FCL-071 concerne la norme optimisée et ne leur est pas attribuée automatiquement. Le statut PASS interne du générateur ne remplace pas la vérification indépendante.",
+      "dependencies": ["FCL-071", "FCL-061", "FCL-031", "Arithmétique rationnelle exacte et représentation par cellules avec multiplicités"],
+      "status": ["certifié exactement", "générateur et vérificateur séparés", "reproduction aux octets identiques", "26 tests ciblés validés", "256 tests globaux et toutes les reproductions validés"],
+      "evidence": ["experiments/round15_construction/build.py", "experiments/round15_construction/archive/certificate.json", "experiments/round15_construction/archive/manifest.json", "experiments/round15_construction/archive/failures.json", "experiments/round15_construction/reproduction.json", "proofs/eventual_layer_construction.md", "certificates/eventual_layer_models.py", "tests/test_eventual_layer_models.py", "experiments/round15/reproduce.py", "experiments/round15/reproduction.json", "experiments/round15/RESULTS.md", "experiments/round15_construction/RESULTS.md", "reports/round15_review.md", "reports/round15_validation.log"],
+      "novelty": "Témoins finis de mise en œuvre, distincts des preuves asymptotiques. Vérification rationnelle indépendante interne et tests de rejet ; aucune formalisation compilée ni nouveauté établie."
     }
   ]
 }

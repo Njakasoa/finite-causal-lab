@@ -510,3 +510,93 @@ connues de ce minimum entier. Il n'établit ni priorité ni importance
 scientifique majeure. Aucune formalisation compilée n'est annoncée.
 Le résultat ferme m2,T4 ; il ne résout pas les autres horizons ni toutes
 les classes obstructives de la relaxation GH.
+
+## Quinzième boucle : structure entière éventuelle à mémoire et horizon fixés
+
+La cible générale progresse désormais au-delà des seuls cas d'atteinte
+de GH. Pour CHAQUE m>=2,T>=2 et 0<r<m fixés, il existe un seuil Q tel
+que, pour chaque entier q>=Q et n=mq+r, TOUS les tenseurs entiers
+minimisant la norme multilinéaire lT ont leurs marges q/q+1 dans chaque
+mode. Après orientation des r états hauts, leur support se trouve dans
+les deux couches k,k+1, avec
+
+    l=m−r, k=floor(Tr/m), b=Tr(q+1)−k(mq+r), a=n−b.
+
+Leurs masses de couches valent a,b. Le seuil est éventuel, sans valeur
+minimale calculée ni uniformité en m ou T. Le résultat n'affirme pas
+que les mêmes conclusions valent pour tous les petits q. Si m divise Tr,
+la masse supérieure b=r(T−k) reste constante ; ce cas est inclus.
+
+La construction EC fournit explicitement, indépendamment des minimiseurs,
+un tenseur entier à ces marges et ce support, à distance bornée du témoin
+réel symétrique GH, et d'excès de norme au plus C/q^3. Ses constantes
+dépendent seulement de m,T,r et sont données dans
+`proofs/eventual_layer_construction.md`. Les planchers de couches
+complètes sont complétés par des fenêtres cycliques dont le compteur
+continue entre les couches. La courbure d'ordre q et le gradient
+résiduel d'ordre 1/q donnent l'excès annoncé. Le cas T=2,r=m/2, où
+la couche dominante est déconnectée, atteint GH exactement.
+
+La preuve `proofs/eventual_integer_structure.md` impose ensuite la
+structure à TOUS les minimiseurs : les écarts entiers des marges sont
+bornés, les lissages possibles forment un ensemble fini, Jensen exclut
+les colonnes mélangeant les deux niveaux, la sécante exclut les cellules
+extérieures, puis une perturbation intérieure exclut les mauvais degrés
+individuels. Aucun équilibre, support central ou connexité n'est supposé
+au départ. Les preuves et constantes ont des relectures distinctes dans
+`proofs/eventual_layer_independent_notes.md` et
+`proofs/eventual_layer_counterexamples.md` ; aucune formalisation
+compilée n'est annoncée.
+
+En outre, chaque degré de couche d'un minimiseur diffère d'au plus une
+constante de son degré GH. Les profils CENTRES appartiennent donc à un
+ensemble fini indépendant de q, par le corollaire EL.1. Cela ne borne
+pas le nombre de tenseurs réalisant un profil et ne classe pas les
+minimiseurs internes aux deux couches. En posant p=r/m,
+beta=Tp−floor(Tp), g=Tp(1−p), V=T^2p(1−p)−beta(1−beta)>0, on obtient
+
+    M_q=min_entier nu(A)=q+r/m+g^2/(2Vq)+O(q^(-2)),
+    0<=M_q−lambda_q<=C/q^3,
+
+où lambda_q est le minimum relâché GH. La constante exacte de l'écart
+entier dans les classes obstructives n'est pas déterminée par ces bornes.
+
+Le contrat opérationnel reste UN encodeur et UN transducteur communs
+à TOUTES les préparations et politiques adaptatives : action avant
+observation, interface i+u modulo n, m états persistants comptés avant
+et après émission, temps externe, aucune mémoire ou graine persistante
+extérieure. Pour le succès robuste optimal s_q=M_q^(-T), ES.4 donne
+
+    0<=lambda_q^(-T)−s_q=O(q^(-(T+4))),
+    0<=1−s_q/lambda_q^(-T)=O(q^(-4)).
+
+Ces garanties concernent les probabilités optimisées ; elles ne sont
+pas promises à des poids rationnels arbitraires dans les mêmes blocs.
+Des approximants rationnels s'approchent du succès réel pour chaque q.
+L'erreur TV minimax du transcript complet demeure 1−s_q.
+
+Le constructeur `experiments/round15_construction/build.py` archive
+26 modèles comprimés, 954 cellules, 52 482 labels représentés et
+718 lignes résiduelles. Les fichiers se trouvent dans
+`experiments/round15_construction/archive/` ; la reproduction du
+constructeur est consignée dans `experiments/round15_construction/reproduction.json`.
+Le vérificateur séparé `certificates/eventual_layer_models.py` contrôle
+les 26 modèles et 278 noyaux ; les 26 tests ciblés passent. La reproduction
+indépendante `experiments/round15/reproduce.py` conserve les octets des
+certificats et protège treize sources et archives par SHA256.
+La validation globale passe aussi : 256 tests en 49,629 s, puis toutes
+les reproductions exactes ; total 120,927 s, journal
+`reports/round15_validation.log`.
+Ces instances finies ne remplacent pas les preuves asymptotiques ;
+leurs poids fixés ne sont pas assimilés à la norme optimisée d'EC.
+
+L'audit primaire `literature/round15.md` attribue la relaxation matricielle
+à Ben-Shimon–Eisner–Hoory, la proximité bornée sous faisabilité entière
+à Cook–Gerards–Schrijver–Tardos et le défaut AM–GM à Aldaz. Aucun passage
+lu ne couvre directement la structure entière éventuelle pour T>=3 ;
+cette recherche bornée ne prouve ni nouveauté ni importance majeure.
+Restent ouverts la structure pour tous les q, l'optimum exact dans
+les classes obstructives générales et la classification à l'intérieur
+des couches. Un horizon croissant avec q sort des quantificateurs :
+EL fournit un exemple qui invalide l'extension uniforme du plancher
+et du coût de cellule extérieure.

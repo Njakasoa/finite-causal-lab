@@ -1,0 +1,561 @@
+{
+  "analytic_dependencies": [
+    "proofs/general_horizon_integer_margins.md",
+    "proofs/eventual_layer_construction.md"
+  ],
+  "archives": {
+    "certificate.json": {
+      "bytes": 1137197,
+      "sha256": "0110f1e237d7faa89ea4098bfd0da9cd5ffd83b23b71740d29df7a9e82a2ab77"
+    },
+    "failures.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  },
+  "counts": {
+    "built_models": 26,
+    "compressed_cells": 954,
+    "failures": 0,
+    "represented_labels": 52482,
+    "requested_models": 26,
+    "residual_rows": 718
+  },
+  "limitations": [
+    "weighted models are feasible; the O(q^-3) statement concerns the optimized tensor norm via EC, not these fixed weights",
+    "analytic proofs are not formalized or compiled by this builder",
+    "no full output words or expanded n-label kernels are enumerated"
+  ],
+  "parameters": {
+    "cases": [
+      {
+        "T": 3,
+        "m": 2,
+        "multiplier": 1,
+        "q": 12,
+        "r": 1
+      },
+      {
+        "T": 3,
+        "m": 2,
+        "multiplier": 10,
+        "q": 120,
+        "r": 1
+      },
+      {
+        "T": 4,
+        "m": 2,
+        "multiplier": 1,
+        "q": 24,
+        "r": 1
+      },
+      {
+        "T": 4,
+        "m": 2,
+        "multiplier": 10,
+        "q": 240,
+        "r": 1
+      },
+      {
+        "T": 5,
+        "m": 2,
+        "multiplier": 1,
+        "q": 40,
+        "r": 1
+      },
+      {
+        "T": 5,
+        "m": 2,
+        "multiplier": 10,
+        "q": 400,
+        "r": 1
+      },
+      {
+        "T": 6,
+        "m": 2,
+        "multiplier": 1,
+        "q": 80,
+        "r": 1
+      },
+      {
+        "T": 6,
+        "m": 2,
+        "multiplier": 10,
+        "q": 800,
+        "r": 1
+      },
+      {
+        "T": 8,
+        "m": 2,
+        "multiplier": 1,
+        "q": 280,
+        "r": 1
+      },
+      {
+        "T": 8,
+        "m": 2,
+        "multiplier": 10,
+        "q": 2800,
+        "r": 1
+      },
+      {
+        "T": 2,
+        "m": 3,
+        "multiplier": 1,
+        "q": 16,
+        "r": 1
+      },
+      {
+        "T": 2,
+        "m": 3,
+        "multiplier": 10,
+        "q": 160,
+        "r": 1
+      },
+      {
+        "T": 2,
+        "m": 4,
+        "multiplier": 1,
+        "q": 32,
+        "r": 2
+      },
+      {
+        "T": 2,
+        "m": 4,
+        "multiplier": 10,
+        "q": 320,
+        "r": 2
+      },
+      {
+        "T": 3,
+        "m": 3,
+        "multiplier": 1,
+        "q": 48,
+        "r": 1
+      },
+      {
+        "T": 3,
+        "m": 3,
+        "multiplier": 10,
+        "q": 480,
+        "r": 1
+      },
+      {
+        "T": 3,
+        "m": 3,
+        "multiplier": 1,
+        "q": 48,
+        "r": 2
+      },
+      {
+        "T": 3,
+        "m": 3,
+        "multiplier": 10,
+        "q": 480,
+        "r": 2
+      },
+      {
+        "T": 4,
+        "m": 3,
+        "multiplier": 1,
+        "q": 128,
+        "r": 1
+      },
+      {
+        "T": 4,
+        "m": 3,
+        "multiplier": 10,
+        "q": 1280,
+        "r": 1
+      },
+      {
+        "T": 3,
+        "m": 4,
+        "multiplier": 1,
+        "q": 108,
+        "r": 1
+      },
+      {
+        "T": 3,
+        "m": 4,
+        "multiplier": 10,
+        "q": 1080,
+        "r": 1
+      },
+      {
+        "T": 4,
+        "m": 4,
+        "multiplier": 1,
+        "q": 384,
+        "r": 2
+      },
+      {
+        "T": 4,
+        "m": 4,
+        "multiplier": 10,
+        "q": 3840,
+        "r": 2
+      },
+      {
+        "T": 3,
+        "m": 5,
+        "multiplier": 1,
+        "q": 216,
+        "r": 2
+      },
+      {
+        "T": 3,
+        "m": 5,
+        "multiplier": 10,
+        "q": 2160,
+        "r": 2
+      }
+    ],
+    "maximum_simultaneous_calculations": 1,
+    "q_multipliers": [
+      1,
+      10
+    ],
+    "root_bits": 80,
+    "time_limit_seconds": 590,
+    "triplets": [
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        2,
+        5,
+        1
+      ],
+      [
+        2,
+        6,
+        1
+      ],
+      [
+        2,
+        8,
+        1
+      ],
+      [
+        3,
+        2,
+        1
+      ],
+      [
+        4,
+        2,
+        2
+      ],
+      [
+        3,
+        3,
+        1
+      ],
+      [
+        3,
+        3,
+        2
+      ],
+      [
+        3,
+        4,
+        1
+      ],
+      [
+        4,
+        3,
+        1
+      ],
+      [
+        4,
+        4,
+        2
+      ],
+      [
+        5,
+        3,
+        2
+      ]
+    ]
+  },
+  "reproduction": "python3 experiments/round15_construction/build.py --output-dir NEW_DIRECTORY; certificate.json and failures.json must match byte for byte; manifest.json differs only in timings",
+  "schema_version": 1,
+  "scope": "eventual_layer_integer_construction",
+  "sources": {
+    "experiments/round15_construction/build.py": "b9fde2f6e31392e2b84ac397392b799e73a07b1d736c2207407bf44bae7329d9"
+  },
+  "status": "PASS",
+  "timings": {
+    "models": [
+      {
+        "parameters": {
+          "T": 3,
+          "m": 2,
+          "multiplier": 1,
+          "q": 12,
+          "r": 1
+        },
+        "seconds": 0.0014275890025601257
+      },
+      {
+        "parameters": {
+          "T": 3,
+          "m": 2,
+          "multiplier": 10,
+          "q": 120,
+          "r": 1
+        },
+        "seconds": 0.0015639810007996857
+      },
+      {
+        "parameters": {
+          "T": 4,
+          "m": 2,
+          "multiplier": 1,
+          "q": 24,
+          "r": 1
+        },
+        "seconds": 0.0016069240009528585
+      },
+      {
+        "parameters": {
+          "T": 4,
+          "m": 2,
+          "multiplier": 10,
+          "q": 240,
+          "r": 1
+        },
+        "seconds": 0.0014000859991938341
+      },
+      {
+        "parameters": {
+          "T": 5,
+          "m": 2,
+          "multiplier": 1,
+          "q": 40,
+          "r": 1
+        },
+        "seconds": 0.002065767999738455
+      },
+      {
+        "parameters": {
+          "T": 5,
+          "m": 2,
+          "multiplier": 10,
+          "q": 400,
+          "r": 1
+        },
+        "seconds": 0.0021535899977607187
+      },
+      {
+        "parameters": {
+          "T": 6,
+          "m": 2,
+          "multiplier": 1,
+          "q": 80,
+          "r": 1
+        },
+        "seconds": 0.0024326180027856026
+      },
+      {
+        "parameters": {
+          "T": 6,
+          "m": 2,
+          "multiplier": 10,
+          "q": 800,
+          "r": 1
+        },
+        "seconds": 0.002577963001385797
+      },
+      {
+        "parameters": {
+          "T": 8,
+          "m": 2,
+          "multiplier": 1,
+          "q": 280,
+          "r": 1
+        },
+        "seconds": 0.007187239996710559
+      },
+      {
+        "parameters": {
+          "T": 8,
+          "m": 2,
+          "multiplier": 10,
+          "q": 2800,
+          "r": 1
+        },
+        "seconds": 0.007124975996703142
+      },
+      {
+        "parameters": {
+          "T": 2,
+          "m": 3,
+          "multiplier": 1,
+          "q": 16,
+          "r": 1
+        },
+        "seconds": 0.00121573100113892
+      },
+      {
+        "parameters": {
+          "T": 2,
+          "m": 3,
+          "multiplier": 10,
+          "q": 160,
+          "r": 1
+        },
+        "seconds": 0.001366153999697417
+      },
+      {
+        "parameters": {
+          "T": 2,
+          "m": 4,
+          "multiplier": 1,
+          "q": 32,
+          "r": 2
+        },
+        "seconds": 0.0013178629997128155
+      },
+      {
+        "parameters": {
+          "T": 2,
+          "m": 4,
+          "multiplier": 10,
+          "q": 320,
+          "r": 2
+        },
+        "seconds": 0.0012202990001242142
+      },
+      {
+        "parameters": {
+          "T": 3,
+          "m": 3,
+          "multiplier": 1,
+          "q": 48,
+          "r": 1
+        },
+        "seconds": 0.0014360519999172539
+      },
+      {
+        "parameters": {
+          "T": 3,
+          "m": 3,
+          "multiplier": 10,
+          "q": 480,
+          "r": 1
+        },
+        "seconds": 0.0015520800006925128
+      },
+      {
+        "parameters": {
+          "T": 3,
+          "m": 3,
+          "multiplier": 1,
+          "q": 48,
+          "r": 2
+        },
+        "seconds": 0.0014874349981255364
+      },
+      {
+        "parameters": {
+          "T": 3,
+          "m": 3,
+          "multiplier": 10,
+          "q": 480,
+          "r": 2
+        },
+        "seconds": 0.0014578109985450283
+      },
+      {
+        "parameters": {
+          "T": 4,
+          "m": 3,
+          "multiplier": 1,
+          "q": 128,
+          "r": 1
+        },
+        "seconds": 0.003362593000929337
+      },
+      {
+        "parameters": {
+          "T": 4,
+          "m": 3,
+          "multiplier": 10,
+          "q": 1280,
+          "r": 1
+        },
+        "seconds": 0.003683069000544492
+      },
+      {
+        "parameters": {
+          "T": 3,
+          "m": 4,
+          "multiplier": 1,
+          "q": 108,
+          "r": 1
+        },
+        "seconds": 0.004396918000566075
+      },
+      {
+        "parameters": {
+          "T": 3,
+          "m": 4,
+          "multiplier": 10,
+          "q": 1080,
+          "r": 1
+        },
+        "seconds": 0.004938813999615377
+      },
+      {
+        "parameters": {
+          "T": 4,
+          "m": 4,
+          "multiplier": 1,
+          "q": 384,
+          "r": 2
+        },
+        "seconds": 0.008963147000031313
+      },
+      {
+        "parameters": {
+          "T": 4,
+          "m": 4,
+          "multiplier": 10,
+          "q": 3840,
+          "r": 2
+        },
+        "seconds": 0.005821761002152925
+      },
+      {
+        "parameters": {
+          "T": 3,
+          "m": 5,
+          "multiplier": 1,
+          "q": 216,
+          "r": 2
+        },
+        "seconds": 0.00532130700230482
+      },
+      {
+        "parameters": {
+          "T": 3,
+          "m": 5,
+          "multiplier": 10,
+          "q": 2160,
+          "r": 2
+        },
+        "seconds": 0.005127274002006743
+      }
+    ],
+    "total_seconds": 0.10111333299937542
+  }
+}

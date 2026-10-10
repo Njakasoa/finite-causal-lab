@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Treizième jalon : optimum exact à deux états et quatre tours, pour tout nombre de préparations, le 10 octobre 2026.**
+**Quatorzième jalon : structure des optima entiers pour toute mémoire et tout horizon fixés, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -22,8 +22,8 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round14_validation.log` : 230 tests passent, puis tous les certificats
-sont reproduits ; durée totale 122,806 secondes.
+`reports/round15_validation.log` : 256 tests passent, puis tous les certificats
+sont reproduits ; durée totale 120,927 secondes.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
@@ -52,6 +52,8 @@ quotient et exclusion analytique des marges déséquilibrées.
 La quatorzième ajoute **19 modèles**, 152 noyaux et 675 produits exacts,
 deux classifications couvrant **9 033 664 tenseurs**, et trois témoins
 rationnels qui traitent les petits cas de la preuve générale.
+La quinzième ajoute **26 modèles comprimés**, 278 noyaux et 954 cellules
+représentant 52 482 labels, avec contrôle exact des probabilités par label.
 
 Commandes individuelles :
 
@@ -60,6 +62,45 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 PYTHONPATH=src python3 -m experiments.run --output /tmp/finite-causal-results
 python3 certificates/verify.py /tmp/finite-causal-results/certificate.json
 ```
+
+## Toute mémoire et tout horizon fixés : structure et approximation asymptotique
+
+Le [théorème général](proofs/eventual_integer_structure.md) traite les
+classes entières où la relaxation GH n'est pas atteinte. Fixer m,T>=2
+et 0<r<m, puis faire croître q avec n=mq+r. Pour q assez grand,
+**tous les calendriers optimaux** ont des marges q/q+1 et sont portés
+sur les deux couches k,k+1, où k=floor(Tr/m). Les couches comptent
+le nombre de tours où un label appartient à l'un des r grands blocs.
+Le seuil dépend de m,T,r : il n'est pas uniforme en l'horizon.
+
+La [construction explicite](proofs/eventual_layer_construction.md) donne
+un calendrier entier dont la norme satisfait
+
+    lambda_q <= norme construite <= lambda_q+C/q^3,
+
+avec C et un seuil de construction explicites ; lambda_q est l'optimum
+relâché GH. Les degrés de couche de tous les optima restent à distance
+bornée des degrés relaxés. Leurs profils centrés forment donc une liste
+finie à m,T,r fixés, sans que cela borne le nombre de calendriers.
+
+Pour le succès robuste optimal s_q, cela donne
+
+    lambda_q^(-T)−s_q = O(q^(-(T+4))),
+    déficit relatif = O(q^(-4)).
+
+Ces garanties concernent les probabilités optimisées du calendrier.
+Les [témoins rationnels comprimés](experiments/round15_construction/RESULTS.md)
+emploient des poids fixés : leur faisabilité est vérifiée séparément,
+sans leur attribuer automatiquement cette précision asymptotique.
+Le même encodeur et les mêmes noyaux servent toutes les préparations
+et politiques adaptatives, avec m états persistants, temps externe et
+action avant observation. La preuve universelle n'utilise pas les tests
+finis comme prémisses.
+
+La preuve est relue ; l'[audit primaire](literature/round15.md) attribue
+les outils connus sans établir la nouveauté. Le résultat ne calcule pas
+l'optimum exact de chaque classe obstructive ni un seuil structural
+minimal. Aucune formalisation compilée ni percée majeure certifiée.
 
 ## Deux états, quatre tours : valeur exacte et tous les calendriers optimaux
 
@@ -214,7 +255,8 @@ tours ne suffit pas : deux [contre-exemples certifiés](proofs/three_round_count
 Les calendriers gagnants sont classés ; leurs valeurs exactes sont
 désormais données par la formule scalaire de la douzième boucle. Le cas
 deux états et trois tours est désormais résolu ci-dessus ;
-la structure générale du régime dense à horizon arbitraire reste ouverte.
+la structure pour tous les paramètres finis reste ouverte. La structure
+éventuelle à mémoire et horizon fixés est établie ci-dessus.
 
 ## Une constante exacte dans chaque dimension à deux tours
 

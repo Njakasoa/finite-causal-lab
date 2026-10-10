@@ -79,6 +79,8 @@ def main():
     print("General-horizon rational models and four finite calendar classifications: exact checks PASS")
     round_fourteen = json.loads(command(["-B", "-m", "experiments.round14.reproduce"], echo_output=False))
     print("Binary four-round models, small witnesses and calendar classifications: exact checks PASS")
+    round_fifteen = json.loads(command(["-B", "-m", "experiments.round15.reproduce"], echo_output=False))
+    print("Eventual-layer compressed calendars and rational kernels: exact checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
                       "first_round_verified_cases": len(result["verified_cases"]),
                       "second_round_verified_cases": sum(len(item.get("verified_cases", [item]))
@@ -128,6 +130,11 @@ def main():
                       "binary_four_round_exclusions": round_fourteen["excluded_types"],
                       "binary_four_round_tensors": round_fourteen["covered_tensors"],
                       "binary_four_round_small_attempts": round_fourteen["small_attempts"],
+                      "eventual_layer_models": round_fifteen["verified_models"],
+                      "eventual_layer_compressed_cells": round_fifteen["compressed_cells"],
+                      "eventual_layer_represented_labels": round_fifteen["represented_labels"],
+                      "eventual_layer_residual_rows": round_fifteen["residual_rows"],
+                      "eventual_layer_kernels": round_fifteen["kernels_checked"],
                       "exhaustive_pairs": 256,
                       "verifier_sha256": sha256((ROOT / "certificates/verify.py").read_bytes()).hexdigest(),
                       "total_seconds": round(time.perf_counter() - started, 3)}, indent=2))
