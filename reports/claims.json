@@ -37,7 +37,7 @@
       "dependencies": ["FCL-001", "Hölder", "bijection causale de transcripts", "continuité"],
       "status": ["démontré analytiquement", "revue contradictoire interne", "approximants rationnels T=2..6 vérifiés par machine"],
       "evidence": ["proofs/memory_minimax.md#7-famille-à-lectures-répétées--optimum-pour-tout-horizon", "reports/review.md", "experiments/results/certificate.json"],
-      "novelty": "T=2 couvert par Aaronson et al. 2013 Eq19 et Ganardi 2022 Th3.3 après réduction ; tous T : audit limité, nouveauté non établie."
+      "novelty": "T=2 couvert par Aaronson et al. 2013 Eq19 et Ganardi 2022 Th3.3 ; tous T : région diagonale déjà caractérisée par Kubjas–Rosen Th4.1 puis Kahle et al. Th4.1. La formule est une optimisation sur cette région, pas une percée revendiquée."
     },
     {
       "id": "FCL-005",
@@ -93,6 +93,78 @@
       "status": ["démontré", "contre-exemple et grille bornée vérifiés"],
       "evidence": ["proofs/semantics.md", "tests/test_resources.py"],
       "novelty": "Contrôle élémentaire, aucune."
+    },
+    {
+      "id": "FCL-011",
+      "statement": "Pour toute cible diagonale D_p, un meilleur mélange d'au plus m produits à T facteurs peut être choisi symétrique dans chaque composante et à supports disjoints.",
+      "hypotheses": "n,m finis, T>=2 ; facteurs non négatifs ; loi normalisée ; TV globale ; temps libre.",
+      "dependencies": ["Hölder", "arrondi vers un axe", "compacité"],
+      "status": ["démontré analytiquement", "revue contradictoire interne"],
+      "evidence": ["proofs/round2_candidates.md#2-théorème--une-partition-suffit-pour-approcher-une-cible-diagonale"],
+      "novelty": "Contribution candidate pour m>=2 dans le périmètre de literature/round2.md ; priorité non établie."
+    },
+    {
+      "id": "FCL-012",
+      "statement": "L'optimum TV statique pour une diagonale uniforme sur n labels et m composantes a la formule explicite (R2.1), avec K labels pleins et au plus un label partiel.",
+      "hypotheses": "Mélanges d'au plus m produits, facteurs quelconques dépendant du temps, T>=2.",
+      "dependencies": ["FCL-011", "convexité sur les blocs", "équilibrage entier"],
+      "status": ["démontré analytiquement", "revue contradictoire interne"],
+      "evidence": ["proofs/round2_candidates.md#3-formule-explicite-pour-la-cible-uniforme"],
+      "novelty": "Cas m=1 relié aux antécédents ; formule multi-composantes candidate, priorité non établie."
+    },
+    {
+      "id": "FCL-013",
+      "statement": "Tout HMM à m états est dominé sur toutes les masses de mots constants par un HMM à m états dont l'état après émission est f_t(label), avec émissions supportées sur le bloc précédent.",
+      "hypotheses": "Horizon fini, noyaux joints émission/transition dépendant du temps, aucun état externe gratuit ; domination diagonale uniquement.",
+      "dependencies": ["redirection arrière vers le meilleur suffixe constant", "élagage hors bloc"],
+      "status": ["démontré analytiquement", "revue contradictoire interne"],
+      "evidence": ["proofs/partition_refresh.md", "proofs/dynamic_three_symbol.md"],
+      "novelty": "Antécédent structural de reset dans Yang et al.2023 sous KL prédictive et classe différente ; domination TV finie candidate dans le périmètre audité."
+    },
+    {
+      "id": "FCL-014",
+      "statement": "Pour n=3,T=3, le minimum TV parmi tous les HMM à deux états vaut (13 sqrt(13)-41)/18, strictement inférieur à l'optimum CP2 ; infimum rationnel non atteint.",
+      "hypotheses": "Préparation uniforme unique, horloge externe, émission sur transition ; pas d'accès gratuit aux anciennes sorties.",
+      "dependencies": ["FCL-012", "FCL-013", "sac à dos de l'initialisation", "optimisation scalaire"],
+      "status": ["démontré analytiquement", "revue contradictoire interne", "témoins et encadrements vérifiés par machine"],
+      "evidence": ["proofs/dynamic_three_symbol.md", "experiments/round2/switching_witness.json", "experiments/round2/verify_witness.py", "experiments/round2/controlled_certificates.json", "experiments/round2/verify_controlled.py"],
+      "novelty": "Constante et optimum global non retrouvés dans l'audit borné ; nouveauté candidate, pas de priorité établie."
+    },
+    {
+      "id": "FCL-015",
+      "statement": "Le minimax adaptatif de la source révélant X puis émettant X+u mod n égale exactement l'optimum TV diagonal sans actions, au même budget mémoire.",
+      "hypotheses": "Un seul Q pour toutes politiques ; action avant observation ; temps public ; randomisation privée indépendante ; mêmes interfaces.",
+      "dependencies": ["politique constante pour borne inférieure", "bijection causale pour borne supérieure", "convexité de TV"],
+      "status": ["démontré analytiquement", "revue contradictoire interne", "deux instances contrôlées vérifiées par machine"],
+      "evidence": ["proofs/partition_refresh.md#6-retour-aux-interventions-adaptatives--égalité-minimax-exacte", "experiments/round2/controlled_certificates.json", "experiments/round2/verify_controlled.py"],
+      "novelty": "Réduction élémentaire utilisée pour connecter le théorème de mémoire à la cible contrôlée ; aucune priorité autonome revendiquée."
+    },
+    {
+      "id": "FCL-016",
+      "statement": "Pour n=m+1 et tous m>=1,T>=2, le minimum TV parmi tous les HMM à m états est donné par les comptes équilibrés et l'unique équation scalaire (OMS.1)-(OMS.2). Si T=mk+1, E=1/(m+1)-(1-t)^T/(1+(m-1)t), où (m+1)t^(k+1)-(m-1)t-1=0.",
+      "hypotheses": "Cible uniforme diagonale ; noyaux joints dépendant du temps ; m états persistants, horloge externe ; extension contrôlée via FCL-015.",
+      "dependencies": ["FCL-013", "saturation de l'initialisation", "exclusion de deux labels pleins par bloc", "concavité de perspective", "équation monotone unique"],
+      "status": ["démontré analytiquement", "revue contradictoire interne"],
+      "evidence": ["proofs/one_missing_state.md", "reports/round2_review.md", "literature/round2.md"],
+      "novelty": "Famille complète candidate dans le périmètre audité ; cas m=1 connu après réduction. Ni nouveauté générale ni percée majeure certifiée."
+    },
+    {
+      "id": "FCL-017",
+      "statement": "Pour la famille n=m+1, la mémoire mise à jour bat strictement toute mémoire latente fixe lorsque m>=2,T>=3 ; les valeurs coïncident pour m=1 ou T<=2.",
+      "hypotheses": "Conventions de FCL-016 et de la mémoire latente fixe de FCL-012 ; TV non conditionnée.",
+      "dependencies": ["FCL-012", "FCL-016", "concavité stricte de log(1+u)"],
+      "status": ["démontré analytiquement", "revue contradictoire interne", "témoin strict rationnel vérifié par machine"],
+      "evidence": ["proofs/one_missing_state.md#8-avantage-strict-de-la-mise-à-jour-dès-deux-états-et-trois-tours", "experiments/round2/switching_witness.json", "experiments/round2/star_certificates.json", "experiments/round2/verify_star.py"],
+      "novelty": "La différence expressive CP/HMM est connue ; la classification quantitative exacte pour cette cible reste candidate."
+    },
+    {
+      "id": "FCL-018",
+      "statement": "Le théorème en étoile s'étend à n=m+2 pour tous m>=1,T>=2, avec un label ignoré et budget u égal à deux. À n=4,m=2,T=3, minimum=(17 sqrt(17)-55)/32 ; témoin rationnel17/36 bat tous les mélanges de deux produits.",
+      "hypotheses": "Mêmes conventions que FCL-016 ; loi cible uniforme ; extension contrôlée via FCL-015.",
+      "dependencies": ["FCL-013", "FCL-012", "suppression d'un label de diagonale nulle", "exclusion de deux labels pleins par bloc", "argument de concavité de FCL-016"],
+      "status": ["démontré analytiquement", "revue contradictoire interne", "témoin rationnel vérifié par deux calculs"],
+      "evidence": ["proofs/round3_notes.md", "experiments/round3/check_four_symbols.py", "experiments/round3/four_symbol_witness.json"],
+      "novelty": "Corollaire candidat développé après l'audit ciblé n=m+1 ; audit d'antériorité propre à cette extension incomplet."
     }
   ]
 }

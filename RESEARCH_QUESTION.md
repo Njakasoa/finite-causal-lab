@@ -1,4 +1,4 @@
-# Question formelle — premier jalon
+# Question formelle — premier jalon et extension de mémoire
 
 Date d'audit : 10 octobre 2026. Statut : résultats analytiques et reproductions
 exactes ; nouveauté non établie. La sélection et les antécédents sont dans
@@ -95,3 +95,37 @@ Pas d'extension quantique au premier jalon. Pas de post-sélection implicite.
 Les noyaux sur états inaccessibles restent normalisés, mais leur différence
 n'affecte pas Delta pour une préparation fixée. Les histoires nulles sous les
 deux modèles n'imposent aucune décision au témoin.
+
+## Extension retenue après l'audit multipartite
+
+Le cas à un état est désormais rattaché explicitement à la région de complétion
+diagonale de Kubjas–Rosen, Th.4.1. La cible principale C3 est poursuivie avec
+plusieurs états ; aucune nouvelle cible indépendante ni branche quantique
+n'est ouverte.
+
+Pour n>=2, la préparation unique est X uniforme dans Z/nZ. La source révèle X
+au premier tour (u_1 ignorée), puis émet y_t=X+u_t mod n. Actions et observations
+valent Z/nZ, l'action précède l'observation. Tous les autres quantificateurs et
+conventions de mémoire restent ceux explicités ci-dessus. Nous déterminons
+
+    inf_(UN Q à <=m états) sup_(TOUTES politiques adaptatives pi) TV(P^pi,Q^pi).
+
+La preuve `partition_refresh.md` montre que cette valeur est exactement celle
+de l'approximation de la loi diagonale D_n sur les mots constants par des
+transducteurs sans actions à m états. Elle construit un simulateur Q contrôlé
+unique : le noyau propose un label, puis applique le décalage de l'action
+courante à sa sortie. Aucun état supplémentaire n'est requis.
+
+Deux classes doivent rester distinctes : un mélange de m produits conserve une
+seule variable latente inchangée, alors qu'un transducteur à m états peut la
+mettre à jour. Les noyaux joints K_t(y,s'|s,u) sont plus généraux, à nombre
+d'états fixé, que la convention HMM à émission indépendante de la transition.
+
+Résultats de la deuxième boucle : forme normale optimale par partitions
+successives pour toute diagonale ; optimum statique uniforme pour tous n,m,T ;
+optimum dynamique pour n=m+1 puis n=m+2 et tous m,T. Les modèles dépendent de l'horizon.
+La preuve générale est dans `proofs/one_missing_state.md` ; l'audit est dans
+`literature/round2.md`. L'optimalité est analytique ; la vérification machine
+ne certifie que les témoins, calculs finis et encadrements étiquetés comme tels.
+L'extension n=m+2 et la frontière ouverte n=m+3 sont détaillées dans
+`proofs/round3_notes.md`.

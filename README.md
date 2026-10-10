@@ -3,9 +3,11 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Premier jalon obtenu le 10 octobre 2026. Aucune nouveauté établie.**
+**Deuxième boucle : théorèmes généraux candidats, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
+L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
+pas certifiées par une recherche bibliographique sans résultat.
 
 ## Reproduire
 
@@ -15,8 +17,8 @@ Python **3.12+**, bibliothèque standard uniquement ; aucune installation néces
 python3 reproduce.py
 ```
 
-La commande lance les tests, régénère dans un dossier temporaire le certificat,
-compare ses octets à l'archive puis exécute le vérificateur indépendant. Un seul
+La commande lance les tests, régénère les certificats des deux boucles,
+compare leurs octets aux archives puis exécute les vérificateurs indépendants. Un seul
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json` et `reports/validation.log`.
@@ -29,7 +31,67 @@ PYTHONPATH=src python3 -m experiments.run --output /tmp/finite-causal-results
 python3 certificates/verify.py /tmp/finite-causal-results/certificate.json
 ```
 
-## Résultat scientifique
+## Résultat principal actuel : un état de mémoire manquant
+
+Une source tire un symbole uniforme parmi **m+1** possibilités et le répète
+pendant T tours. Nous déterminons l'erreur TV minimale de **tous** les
+simulateurs à m états, avec noyaux joints émission/transition dépendant du temps.
+La mémoire, l'horloge externe et l'initialisation sont explicitement comptées.
+Une réduction prouvée remplace tout simulateur par des partitions successives
+des labels ; l'optimum répartit les ambiguïtés aussi également que possible
+entre les m états. Il ne suppose pas une partition fixe.
+
+Pour **T=mk+1**, k>=1, soit t l'unique racine admissible de
+
+\[
+(m+1)t^{k+1}-(m-1)t-1=0.
+\]
+
+L'erreur optimale est
+
+\[
+E_{m+1,m,T}=\frac1{m+1}-\frac{(1-t)^T}{1+(m-1)t}.
+\]
+
+Les autres horizons sont résolus par une équation scalaire monotone unique.
+La [preuve générale](proofs/one_missing_state.md) donne les paramètres du
+simulateur et la borne inférieure sur tous les noyaux. Une
+[bijection causale](proofs/partition_refresh.md) transfère exactement ce
+minimum au problème contrôlé `y_t=X+u_t mod (m+1)`, après révélation initiale
+de X : **un seul Q convient à toutes les politiques adaptatives**.
+
+Le premier cas qui sépare mémoire fixe et mémoire mise à jour est n=3,m=2,T=3 :
+
+| Classe de simulateurs | Erreur optimale réelle |
+|---|---:|
+| Deux états conservés comme variable latente fixe | `2^(2/3)-2^(1/3)` ≈ 0,327480 |
+| Deux états pouvant évoluer | `(13 sqrt(13)-41)/18` ≈ 0,326231 |
+
+Le témoin entièrement rationnel **47/144** bat déjà tous les mélanges de deux
+produits. Les optima et leur comparaison sont analytiques ; les certificats
+recalculent séparément les lois et les erreurs des témoins. Voir la
+[preuve à trois symboles](proofs/dynamic_three_symbol.md), le
+[théorème des mélanges statiques](proofs/round2_candidates.md) et les
+[résultats reproductibles](experiments/round2/RESULTS.md).
+
+Le résultat statique est plus large : pour n,m,T quelconques, l'optimum parmi
+les mélanges de m produits admet des supports disjoints et une formule explicite
+pour la cible uniforme. L'optimum **dynamique** n'est pas résolu pour tous n,m.
+
+Une [extension relue](proofs/round3_notes.md) résout aussi **n=m+2**, tous horizons,
+avec un label ignoré à l'optimum. À n=4,m=2,T=3, elle donne
+`(17 sqrt(17)-55)/32`. Le témoin rationnel **17/36** est vérifié par deux calculs
+distincts. La frontière n=m+3 reste ouverte ; le même argument ne s'y applique
+plus. La reproduction intégrée passe **46 tests et 24 cas certifiés**, en plus
+de l'énumération des 256 paires initiales.
+
+**Statut scientifique :** énoncés démontrés et relus en interne ; contribution
+candidate dans le périmètre audité, priorité non établie. Les travaux antérieurs
+couvrent déjà le cas à un état et plusieurs mécanismes de partition. L'
+[audit précis](literature/round2.md) expose les différences de métrique,
+d'initialisation, d'horizon et de classe de simulateurs.
+
+## Premier jalon conservé comme contrôle
 
 La source émet un bit équitable X, puis répond à chaque action binaire u par
 « u=X ». Elle mémorise X dans **deux états**. Pour un seul simulateur Q à
@@ -52,8 +114,11 @@ initiale. L'optimum `sqrt(2)-1` est déjà couvert par
 [Aaronson et al. (2013), Eq.(19)](https://arxiv.org/pdf/1307.3953v2) et
 [Ganardi (2022), Th.3.3](https://group.paterek.info/assets/phd_ganardi.pdf),
 après réduction à l'approximation d'une loi diagonale par un produit.
-La généralisation en T est démontrée ici ; son antériorité multipartite reste
-incomplètement auditée. Elle n'est pas annoncée comme découverte.
+Pour tout T, la région diagonale pertinente est déjà caractérisée par
+[Kubjas–Rosen, Th.4.1](https://arxiv.org/pdf/1407.3254v2), reprise par
+[Kahle et al., Th.4.1](https://arxiv.org/pdf/1605.01678v2).
+La formule est une optimisation élémentaire sur cette région ; elle est
+conservée comme contrôle, sans revendication de découverte.
 
 | Horizon T | Infimum, valeur indicative | Statut numérique |
 |---|---:|---|
@@ -97,6 +162,8 @@ du contrôleur, de l'adaptateur et de l'enregistreur final.
   [revue mathématique et des certificats](reports/review.md),
   [revue bibliographique](reports/literature_review.md)
 - [Rapport du jalon](reports/milestone.md), [état reprenable](STATE.md)
+- [Revue de la deuxième boucle](reports/round2_review.md),
+  [audit ciblé](literature/round2.md), [preuve générale](proofs/one_missing_state.md)
 
 Le dépôt local est isolé du Git parent et n'a aucun distant. Aucune licence
 de diffusion n'a été ajoutée : décision réservée au propriétaire. Le patch

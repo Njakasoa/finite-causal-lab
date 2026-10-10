@@ -1,4 +1,4 @@
-"""One-command, dependency-free, bounded reproduction of the archived milestone."""
+"""One-command, dependency-free, bounded reproduction of both archived rounds."""
 
 from hashlib import sha256
 import json
@@ -12,12 +12,12 @@ import time
 ROOT = Path(__file__).resolve().parent
 
 
-def command(arguments):
+def command(arguments, echo_output=True):
     print("RUN", " ".join(arguments), flush=True)
     result = subprocess.run([sys.executable, *arguments], cwd=ROOT,
                             env={**os.environ, "PYTHONPATH": str(ROOT / "src")},
                             capture_output=True, text=True, timeout=600)
-    if result.stdout:
+    if result.stdout and echo_output:
         print(result.stdout, end="")
     if result.stderr:
         print(result.stderr, end="")
@@ -42,8 +42,16 @@ def main():
         if fresh.read_bytes() != archived.read_bytes():
             raise RuntimeError("regenerated certificate differs byte-for-byte from the archive")
         result = json.loads(command(["certificates/verify.py", str(fresh)]))
+    round_two = json.loads(command(["-m", "experiments.round2.reproduce"]))
+    round_three = command(["-m", "experiments.round3.check_four_symbols"], echo_output=False)
+    if round_three.encode() != (ROOT / "experiments/round3/four_symbol_witness.json").read_bytes():
+        raise RuntimeError("four-symbol witness differs byte-for-byte from the archive")
+    print("Four-symbol extension: byte-identical witness and independent check PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
-                      "verified_cases": len(result["verified_cases"]), "exhaustive_pairs": 256,
+                      "first_round_verified_cases": len(result["verified_cases"]),
+                      "second_round_verified_cases": sum(len(item.get("verified_cases", [item]))
+                                                         for item in round_two["verified"]),
+                      "third_round_verified_cases": 1, "exhaustive_pairs": 256,
                       "verifier_sha256": sha256((ROOT / "certificates/verify.py").read_bytes()).hexdigest(),
                       "total_seconds": round(time.perf_counter() - started, 3)}, indent=2))
 
