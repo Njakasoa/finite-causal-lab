@@ -1,7 +1,39 @@
-# État reprenable — 10 octobre 2026
+# État reprenable — 11 octobre 2026
 
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
 
+
+## Trentième boucle — complexité binaire de la valeur
+
+Base4b17cc4. BX prouve un algorithme exact théorique polynomial dans les
+bits de m,T,r,q pour la VALEUR globale IG. Profil PB puis séparation des
+LP orbitaux par minimisation entière convexe en8comptes, dimension fixée.
+Hypographe centré explicite pour approximation convexe binaire ; hauteur
+algébrique indépendante du nombre de contraintes par BPR ; reconstruction
+KLL avec degré et hauteur garantis. Sortie polynôme minimal + intervalle.
+Relecture Sol et lecture des quatre textes primaires. Aucun moteur complet
+implémenté ; pas de calendrier à q fini, rationalité universelle ouverte.
+
+Contrôles root :4paramètres,16évaluations rationnelles,1480coûts,
+216528identités,64coupes, deux horizons40/100bits par identité de carré ;
+13mutations rejetées. Ces contrôles ne remplacent pas les preuves universelles.
+ClaudeOpus5.5High terminé588,954s sur1800s, seul appel, seulement tâche et
+deux documents autorisés. K/Q/LB/SW relus avec hypothèses ; SW seulement
+suffisant, H+ non acquis pour restreint. Localisation générale non résolue.
+Nouveauté historique et portée majeure externes non établies. Objectif actif.
+
+CM ajoute une réduction conditionnelle des faces centrales T3 à une seule
+quadrique active de rang≤4 et une borne de degré algébrique≤6. Localisation
+centrale et potentiel monotone sont des hypothèses, pas des conclusions
+universelles. Deux minima globaux exacts E88/49 et320/121 ;24circuits,
+1176cellules et14mutations. Arête irréductible active dans la face de
+transport au vrai optimum, sans irrationalité de sa valeur. Preuve relue
+par root, contrôle indépendant Sol. Registre154–162 ; aucune formalisation.
+
+Validation intégrale PASS :415tests en49,355s, toutes les reproductions exactes ;
+total234.865s. Lot30PASS53,187s,41empreintes,27mutations rejetées, certificats
+régénérés à l’identique. Journaux reports/round30_validation.log et
+round30_reproduction.log ; note de clôture reports/round30_session.md.
 
 ## Vingt-neuvième boucle — support constant et nouvelle classe rationnelle
 

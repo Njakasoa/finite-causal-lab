@@ -1040,3 +1040,29 @@ Une arête de transport exposée porte une quadrique irréductible de rang4,
 sans prouver que l'optimum global se situe dessus. La cible restante est la
 rationalité hors NX, au-delà des supports conditionnellement factorisables,
 et l'audit complet de l'antériorité PB/CS.
+
+
+## Boucle30 — la dépendance en T numérique est supprimée pour la valeur
+
+BX établit un algorithme théorique polynomial dans la longueur binaire
+complète des paramètres pour E_IG et C_IG, en représentation algébrique
+exacte. L'oracle de séparation est une quadratique convexe en huit comptes
+entiers ; KP puis GLS donnent une approximation binaire garantie. La hauteur
+des polynômes de valeur, contrairement à la taille de la formule QE, est
+indépendante du nombre de contraintes. BPR et KLL ferment la reconstruction.
+Aucun algorithme générique de cette chaîne n'est exécuté dans les contrôles.
+La rationalité est décidable instance par instance, pas résolue universellement.
+
+La question de localisation sur V reste ouverte. Claude donne un critère
+conditionnel de bases tendues et une condition suffisante d'échange améliorant,
+sous inversibilité et signe des contrastes ; ni l'absence d'échange à deux
+cellules ni la convexité scalaire ne suffisent à prouver la localisation.
+L'antériorité précise de PB/BX reste à déterminer. Aucun changement du contrat
+causal, des préparations, des quantificateurs ou des mémoires physiques.
+
+CM réduit en outre les variations des faces centrales monotones à une
+quadrique de rang≤4. Si un optimum global est central, la monotonie MC
+s'applique et sa valeur est de degré≤6. Pour le problème restreint seul,
+la monotonie doit être supposée. Une arête centrale irréductible appartient
+réellement à la face de transport active d'un optimum global rationnel :
+il faut donc traiter les restrictions rationnelles, pas ignorer ces arêtes.

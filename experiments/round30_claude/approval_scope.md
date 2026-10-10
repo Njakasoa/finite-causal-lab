@@ -1,0 +1,1 @@
+Autorisation explicite de l’utilisateur : tâche mathématique et deux fichiers RESEARCH_QUESTION.md et proofs/integer_gap_limit.md transmis via CLI Claude WSL. Appel unique Opus5.5High, plafond1800s. Aucun outil externe, aucune autre pièce transmise, aucune nouvelle invocation lors de la reproduction.

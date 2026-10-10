@@ -1,5 +1,5 @@
 {
-  "audit_date": "2026-10-10",
+  "audit_date": "2026-10-11",
   "note": "Preuves analytiques et certificats finis distingués ; CP utilise le glouton classique de Gale, VP concerne des profils contraints non minimaux. Aucune formalisation compilée.",
   "claims": [
     {
@@ -2572,6 +2572,187 @@
         "experiments/round29_canonical/check.py"
       ],
       "novelty": "Nouveauté et importance majeure externes non établies ; audit literature/round29.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-154",
+      "statement": "BX-oracle : le transport orbital à potentiel rationnel est exactement optimisable en temps polynomial dans la taille binaire complète des paramètres et du potentiel.",
+      "hypotheses": "PB canonique, huit comptes entiers ; séparation par quadratique convexe. Algorithme KP/GLS théorique, pas implémenté.",
+      "dependencies": [
+        "PB",
+        "CS",
+        "Khachiyan–Porkolab2000",
+        "GLS6.4.9"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels finis séparés"
+      ],
+      "evidence": [
+        "proofs/binary_complexity_global_value.md",
+        "experiments/round30/oracle_certificate.json",
+        "experiments/round30/verify_oracle.py"
+      ],
+      "novelty": "Outils généraux classiques attribués dans literature/round30.md ; nouveauté spécifique et portée majeure non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-155",
+      "statement": "BX-approximation : la valeur globale peut être approchée à epsilon en temps polynomial dans la taille binaire et log(1/epsilon).",
+      "hypotheses": "Hypographe centré avec rayons explicites ; T≥3 par UR, T2 par dimension constante. Aucun oracle générique exécuté.",
+      "dependencies": [
+        "FCL-154",
+        "UR",
+        "GLS4.3.2",
+        "GLS4.2.5"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels finis séparés"
+      ],
+      "evidence": [
+        "proofs/binary_complexity_global_value.md",
+        "experiments/round30/oracle_certificate.json",
+        "experiments/round30/verify_oracle.py"
+      ],
+      "novelty": "Outils généraux classiques attribués dans literature/round30.md ; nouveauté spécifique et portée majeure non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-156",
+      "statement": "BX-hauteur : E_IG/m a degré absolument borné et hauteur minimale de taille binaire O(L), L longueur binaire des paramètres.",
+      "hypotheses": "BPR14.16 appliqué à la formule quadratique de dimension constante ; dépendance du temps QE en nombre de contraintes distincte de celle de la hauteur.",
+      "dependencies": [
+        "UD",
+        "CS",
+        "BPR14.16"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels finis séparés"
+      ],
+      "evidence": [
+        "proofs/binary_complexity_global_value.md",
+        "literature/round30.md"
+      ],
+      "novelty": "Outils généraux classiques attribués dans literature/round30.md ; nouveauté spécifique et portée majeure non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-157",
+      "statement": "BX : E_IG et C_IG sont exactement calculables en temps polynomial dans la longueur binaire complète de m,T,r,q.",
+      "hypotheses": "Sortie polynôme minimal primitif et intervalle isolant ; valeur asymptotique seulement. Aucun exposant pratique, logiciel complet, calendrier fini ni rationalité universelle revendiqué.",
+      "dependencies": [
+        "FCL-155",
+        "FCL-156",
+        "Kannan–Lenstra–Lovasz1988"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels finis séparés"
+      ],
+      "evidence": [
+        "proofs/binary_complexity_global_value.md",
+        "experiments/round30/oracle_certificate.json",
+        "experiments/round30/verify_oracle.py"
+      ],
+      "novelty": "Outils généraux classiques attribués dans literature/round30.md ; nouveauté spécifique et portée majeure non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-158",
+      "statement": "LB/SW : bases accessibles tendues et contrastes de même signe suffisent à la localisation ; un échange de dérivée2c(c−Delta)<0 suffit à une sortie.",
+      "hypotheses": "Optimum restreint existant, L inversible sur U ; LB à deux niveaux et H+ explicites. SW non nécessaire ; aucune localisation générale ni instance de sortie obtenue.",
+      "dependencies": [
+        "dualité transport",
+        "identité du cube",
+        "différentiation énergie"
+      ],
+      "status": [
+        "preuve analytique conditionnelle relue"
+      ],
+      "evidence": [
+        "experiments/round30_claude/review.md",
+        "experiments/round30_claude/assessment.md"
+      ],
+      "novelty": "Outils généraux classiques attribués dans literature/round30.md ; nouveauté spécifique et portée majeure non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-159",
+      "statement": "Les deux couches centrales canoniques T3 ont24circuits, dont8irréductibles de rang4. Une arête centrale irréductible est active dans la face de transport d’un vrai optimum global.",
+      "hypotheses": "Marges m7r3q5mod18. Une exposition stricte courbe séparée ne représente pas le potentiel énergétique optimal ; aucune irrationalité conclue.",
+      "dependencies": [
+        "PB",
+        "CM",
+        "dualité énergie",
+        "circuits rationnels"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "certificats rationnels vérifiés"
+      ],
+      "evidence": [
+        "proofs/central_marking_rationality.md",
+        "experiments/round30_central/certificate.json",
+        "experiments/round30_central/check.py"
+      ],
+      "novelty": "Nouveauté et portée majeure externes non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-160",
+      "statement": "Deux classes globales supplémentaires sont closes : m7T3r3q5mod18 a E88/49,C14256/823543 ; m11T3r4q26mod42 a E320/121,C282240/19487171.",
+      "hypotheses": "PB, dual sur toutes les orbites, couplage rationnel connexe, graines CP admissibles. Valeurs asymptotiques, pas optimum spectral à q fini.",
+      "dependencies": [
+        "PB",
+        "CM",
+        "dualité énergie",
+        "circuits rationnels"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "certificats rationnels vérifiés"
+      ],
+      "evidence": [
+        "proofs/central_marking_rationality.md",
+        "experiments/round30_central/certificate.json",
+        "experiments/round30_central/check.py"
+      ],
+      "novelty": "Nouveauté et portée majeure externes non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-161",
+      "statement": "CM : sous localisation centrale et monotonie, les variations quadratiques de la face optimale se réduisent après restrictions rationnelles à une seule quadrique de rang≤4.",
+      "hypotheses": "T3k1, groupes2+1. Monotonie acquise pour optimum global ; à supposer pour problème seulement restreint. Circuits factorisés traités par leurs hyperplans nuls.",
+      "dependencies": [
+        "PB",
+        "CM",
+        "dualité énergie",
+        "circuits rationnels"
+      ],
+      "status": [
+        "preuve analytique conditionnelle relue",
+        "identités rationnelles vérifiées"
+      ],
+      "evidence": [
+        "proofs/central_marking_rationality.md",
+        "experiments/round30_central/certificate.json",
+        "experiments/round30_central/check.py"
+      ],
+      "novelty": "Nouveauté et portée majeure externes non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-162",
+      "statement": "CM : sous ces mêmes hypothèses, l’énergie optimale est algébrique de degré≤6.",
+      "hypotheses": "Minimax projeté sur l’espace rationnel, intervalle rationnel, noyau commun quotienté ; extrémités singulières finies rationnelles. Aucune localisation universelle, irrationalité ni implémentation générale revendiquée.",
+      "dependencies": [
+        "PB",
+        "CM",
+        "dualité énergie",
+        "circuits rationnels"
+      ],
+      "status": [
+        "preuve analytique conditionnelle relue"
+      ],
+      "evidence": [
+        "proofs/central_marking_rationality.md",
+        "reports/round30_review.md"
+      ],
+      "novelty": "Nouveauté et portée majeure externes non établies ; aucune formalisation compilée."
     }
   ]
 }

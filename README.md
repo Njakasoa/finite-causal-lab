@@ -3,6 +3,25 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
+**Valeur globale exacte en temps polynomial binaire — 11 octobre2026.**
+La [preuve BX](proofs/binary_complexity_global_value.md), contre-relue par Sol,
+donne un algorithme théorique polynomial dans la taille binaire complète de
+m,T,r,q. Elle combine le profil canonique PB, un oracle entier convexe sur
+huit comptes, l'optimisation convexe et une reconstruction algébrique certifiée.
+La sortie est un polynôme minimal et un intervalle isolant pour la valeur
+asymptotique IG. Aucun calendrier à q fini n'est produit.
+
+Cette amélioration dépasse la dépendance en T numérique de UD. Aucun moteur
+KP, ellipsoïde, QE ou KLL n'est implémenté : les [contrôles rationnels](experiments/round30/oracle_verification.json)
+vérifient les formules sur des cas finis, séparément de la preuve générale.
+Deux certificats de séparation portent sur des horizons de40et100bits sans
+énumération. Les [outils classiques sont attribués](literature/round30.md).
+Nouveauté historique, importance majeure externe et formalisation compilée
+restent non établies ; rationalité universelle ouverte. Objectif toujours actif.
+Voir la [revue30](reports/round30_review.md).
+
+## Jalon précédent : support constant
+
 **Un optimum global sur au plus 16 orbites — 10 octobre 2026.**
 La [preuve CS](proofs/constant_support_global_optimizer.md) donne un couplage
 limite optimal porté par au plus **16 orbites**, indépendamment de la mémoire
@@ -40,10 +59,11 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round29_validation.log` :415tests passent en49,515secondes, puis
-toutes les reproductions exactes ; durée totale178,869secondes. Le nouveau
-lot contrôle48empreintes et rejette31certificats volontairement altérés,
-ainsi qu’une archive d’essai défectueuse conservée.
+`reports/round30_validation.log`. Les415tests passent en49,355secondes ;
+la reproduction intégrale est PASS en234.865secondes.
+Le nouveau lot contrôle41empreintes et rejette27certificats volontairement
+altérés ; ses certificats se régénèrent aux octets identiques. Les archives
+des boucles antérieures restent vérifiées par leurs propres manifestes.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
