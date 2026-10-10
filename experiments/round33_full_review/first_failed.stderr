@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round33_full_review/check.py", line 369, in <module>
+    main()
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round33_full_review/check.py", line 359, in main
+    result=verify(doc,expected); result['rejected_mutations']=mutations(doc,expected)
+                                                              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round33_full_review/check.py", line 351, in mutations
+    else: raise ValueError('accepted mutation '+name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: accepted mutation family

@@ -3,6 +3,29 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
+
+**Trois tours : degré global au plus six sans localisation — 11 octobre2026.**
+La [preuve FD](proofs/full_three_round_degree.md), relue indépendamment,
+traite les115circuits complets de chaque couche. Dans le régime
+T3,k1,h>0,rfH non entier, l'énergie globale et C_IG ont degré algébrique≤6,
+sans supposer l'optimum sur la face de variance ni l'ordre des contrastes.
+Un critère supplémentaire suffit à leur rationalité. La rationalité
+universelle et la nouveauté historique restent ouvertes.
+
+L'[ordre faible global est réfuté](proofs/canonical_contrast_order.md)
+par un vrai optimum rationnel à28états. La [preuve OV](proofs/outer_variance_rationality.md)
+préserve la rationalité extérieure sous localisation, sans cet ordre.
+Le [critère CI](proofs/scalar_attainment_intervals.md) décide exactement
+l'atteinte de la borne scalaire pour les profils répliqués, en temps
+polynomial binaire, et construit un témoin comprimé sur au plus8orbites.
+Il classe aussi les dilations rendant le profil répliqué.
+
+Revue croisée Sol6.1Max/ClaudeOpus5.5High ; le comptage initial103 de Claude
+est corrigé à115 avec les circuits omis conservés. Preuves analytiques et
+certificats exacts sont distingués ; aucune formalisation compilée ni
+percée majeure externe revendiquée. Validation intégrale PASS :415tests
+et toutes les reproductions exactes. Voir la [revue33](reports/round33_review.md).
+
 **Rationalité structurelle et nouvelles familles exactes — 11 octobre2026.**
 La [preuve RC](proofs/repeated_three_category_rationality.md) donne un
 potentiel et un couplage optimaux rationnels lorsque T−1 modes identiques
@@ -100,9 +123,9 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round32_validation.log`. Les415tests passent en48.083secondes ;
-la reproduction intégrale est PASS en225.81secondes.
-Le nouveau lot contrôle51empreintes et rejette34certificats volontairement
+`reports/round33_validation.log`. Les415tests passent en48.673secondes ;
+la reproduction intégrale33 est PASS en232.626secondes murales.
+Le nouveau lot contrôle63empreintes et rejette51certificats volontairement
 altérés ; ses certificats se régénèrent aux octets identiques. Les archives
 des boucles antérieures restent vérifiées par leurs propres manifestes.
 

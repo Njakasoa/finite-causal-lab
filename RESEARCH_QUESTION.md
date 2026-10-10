@@ -1113,3 +1113,60 @@ stricte sur le clone SA à même norme. Direction affine positive explicite,
 les reproductions exactes, total225,81s. Lot32 :51empreintes,34mutations
 rejetées, certificats régénérés aux octets identiques. Nouveauté historique et portée majeure
 restent non établies. Objectif actif ; aucune formalisation compilée.
+
+
+## Boucle33 — intervalles de covariance et ordre global réfuté en construction
+
+Basee50e42e propre. CI.1–5 relus intégralement par Sol : critère exact
+nécessaire d'atteinte AC pour tous les profils minimaux, suffisant globalement
+si rfH est entier. Couplage rationnel explicite≤8orbites. Par dilation,
+le test est invariant ; les multiples de denom(rfH)|T sont classifiés.
+Vingt contrôles rationnels par énumération indépendante des sommets,
+treize altérations rejetées. Registre173–174. Nouveau certificat Sol en
+préparation : m28T3r10q93mod135, x−u=z−w=627/901876>0 ; réfutation
+prédite analytiquement puis vérifiée par constructeur primal/dual exact.
+Le checker indépendant et la preuve finale sont en cours. Le régime est
+rare, μ1=86/135,μ2=97/135 ; ceci ne tranche pas l'ordre central conditionnel.
+Claude examine localisation et rationalité conditionnelle, un appel1800s.
+OV (rationalité des faces extérieures sous localisation) en revue. Pas de
+nouveauté historique ni portée majeure établie ; objectif actif.
+
+
+### Jalon33 : COX et OV validés, réduction complète en revue
+
+COX gelé et relu : vrai optimum global m28T3r10q93mod135 avec
+x−u=z−w=627/901876>0. E2486187/450938 ; dual unique,28inégalités,
+13orbites positives,15120cellules,84sommets connexes,20altérations rejetées.
+Le régime rare ne tranche pas l'ordre central. OV relu : sous localisation
+globale sur deux faces extérieures, rationalité sans ordre faible ;
+40identités coefficientielles et deux facteurs incorrects rejetés. FCL175–176.
+CI.6 également relu : critère et témoin comprimé de taille binaire polynomiale.
+
+Claude33 achevé une seule fois en827,288s sur1800, modèleOpus5.5High confirmé.
+Son comptage103circuits est erroné :115par couche, dont12tétraèdres de parité
+omis. Erreur conservée et corrigée. La preuve FD étudie la face COMPLÈTE
+et propose un degré global≤6 sans localisation ; elle est encore en revue
+et n'est pas une affirmation validée. Vérificateur indépendant confié
+au même Sol6.1Max. Nouveauté et portée majeure toujours non établies.
+
+
+### FD33 : degré global au plus six sans localisation, preuve relue
+
+Sol6.1Max a relu intégralement FD et validé son argument analytique :
+les115circuits complets par couche conduisent, après restrictions
+rationnelles contenant p*, à une seule variation de rang≤4. Dans le régime
+T3k1h>0rfH non entier, E et C_IG ont degré≤6, sans supposer V optimal
+ni ordre faible. Le point-selle justifie directement la réduction projetée,
+y compris les bords singuliers. Critère suffisant FD.1 de rationalité et
+polytope rationnel des optima ; la rationalité universelle reste ouverte.
+Registre177–178. Le checker exact complète la classification finie ; il
+est distinct de la preuve universelle. Aucun résultat de nouveauté historique,
+de formalisation compilée ou de portée majeure externe. Objectif actif.
+
+
+Validation intégrale33 PASS :415tests en48,673secondes, toutes les
+reproductions exactes, code0 et232,626secondes murales. Journal
+reports/round33_validation.log. Lot33 :63empreintes,51mutations rejetées,
+certificats aux octets identiques. Les172affirmations historiques sont
+préservées ; registre désormais178entrées. Objectif majeur actif ;
+rationalité universelle, nouveauté historique et portée majeure ouvertes.

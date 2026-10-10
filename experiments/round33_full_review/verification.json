@@ -1,0 +1,201 @@
+{
+  "all_checks": "PASS",
+  "circuits": 230,
+  "exposure": {
+    "nonadjacent_pair_requires": "x=0",
+    "nonmonotone_exclusions": [
+      {
+        "motif": "0001",
+        "witness": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "motif": "0010",
+        "witness": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "motif": "0100",
+        "witness": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "motif": "0110",
+        "witness": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "motif": "0111",
+        "witness": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "motif": "1001",
+        "witness": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "motif": "1011",
+        "witness": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "motif": "1101",
+        "witness": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    ],
+    "parity_motifs": [
+      "0110",
+      "1001"
+    ],
+    "positive_eligible_motifs": [
+      "1000",
+      "1110"
+    ],
+    "strict_exposure_requires": "x>=max(z,u)",
+    "tetrahedral_motifs": 10
+  },
+  "layers": [
+    {
+      "circuits": 115,
+      "columns": 14,
+      "families": {
+        "cube": 20,
+        "line": 11,
+        "mixed_edge": 24,
+        "mixed_tetrahedron": 60
+      },
+      "layer": 1,
+      "margin_rank": 6,
+      "parity_tetrahedra": 12,
+      "pruned": 5817,
+      "ranks": {
+        "1": 2,
+        "2": 45,
+        "3": 8,
+        "4": 60
+      },
+      "rational_reductions": 4090,
+      "sizes": {
+        "3": 2,
+        "4": 45,
+        "5": 8,
+        "6": 60
+      },
+      "subsets": 9907
+    },
+    {
+      "circuits": 115,
+      "columns": 14,
+      "families": {
+        "cube": 20,
+        "line": 11,
+        "mixed_edge": 24,
+        "mixed_tetrahedron": 60
+      },
+      "layer": 2,
+      "margin_rank": 6,
+      "parity_tetrahedra": 12,
+      "pruned": 5817,
+      "ranks": {
+        "1": 2,
+        "2": 45,
+        "3": 8,
+        "4": 60
+      },
+      "rational_reductions": 4090,
+      "sizes": {
+        "3": 2,
+        "4": 45,
+        "5": 8,
+        "6": 60
+      },
+      "subsets": 9907
+    }
+  ],
+  "parity_tetrahedra": 24,
+  "rejected_mutations": [
+    "missing_layer",
+    "missing_column",
+    "column",
+    "missing_circuit",
+    "duplicated_circuit",
+    "support",
+    "kernel",
+    "orientation",
+    "nonprimitive",
+    "moment",
+    "rank",
+    "family",
+    "family_count",
+    "rank_count",
+    "claude_103_parity_omission",
+    "float"
+  ],
+  "source_sha256": "cdaa7704bf97c84c552791d5127428832afb48d635495937a49f33907a4ee4fd"
+}

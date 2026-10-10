@@ -2969,6 +2969,145 @@
         "experiments/round32_interior/verification.json"
       ],
       "novelty": "Nouveauté spécifique et portée majeure non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-173",
+      "statement": "CI : un intervalle explicite par couche caractérise les covariances Cov(X,M) sur la face de variance arithmétique ; leur somme pondérée doit contenir (D/N)TlfL(1−fL) pour atteindre AC. Cette condition est nécessaire pour tous les profils minimaux et suffisante globalement si rfH est entier. CI.6 : le critère et le témoin comprimé se calculent en temps polynomial dans la longueur binaire complète, avec un nombre constant d’opérations rationnelles.",
+      "hypotheses": "T≥3,N>0 ; nécessité indépendante de la répartition modale, suffisance par profil répliqué PB. Témoin rationnel explicite sur≤8orbites en cas d’égalité. Échec implique Eglobal>B_AC, sans calcul de la valeur stricte.",
+      "dependencies": [
+        "AC",
+        "PB",
+        "CP",
+        "moyennes conditionnelles",
+        "stationnarité"
+      ],
+      "status": [
+        "preuve analytique relue intégralement",
+        "contrôles rationnels indépendants séparés"
+      ],
+      "evidence": [
+        "proofs/scalar_attainment_intervals.md",
+        "experiments/round33/interval_certificate.json",
+        "experiments/round33/check_intervals.py",
+        "experiments/round33/interval_verification.json"
+      ],
+      "novelty": "Outils de moments connus ; nouveauté spécifique et portée majeure non établies. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-174",
+      "statement": "CI.5 : d0=denom(rfH) diviseT. Le test CI est invariant sous dilation(m,r)→(sm,sr) ; s multiple de d0 atteint AC si et seulement si ce test passe. Un test négatif interdit AC pour toutes les dilations entières.",
+      "hypotheses": "Même T et classeq ; fractions et pentes inchangées, N,D et masses multipliés par s. Test positif non suffisant si s non multiple de d0 ; VF.4 conservé comme obstruction.",
+      "dependencies": [
+        "CI",
+        "RP",
+        "PB",
+        "CP"
+      ],
+      "status": [
+        "preuve analytique relue intégralement",
+        "contrôles rationnels indépendants séparés"
+      ],
+      "evidence": [
+        "proofs/scalar_attainment_intervals.md",
+        "experiments/round33/interval_certificate.json",
+        "experiments/round33/check_intervals.py",
+        "experiments/round33/interval_verification.json"
+      ],
+      "novelty": "Outils de moments connus ; nouveauté spécifique et portée majeure non établies. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-175",
+      "statement": "COX : l’ordre faible global x≤u,z≤w est faux. La classe m28,T3,r10,q93mod135 a x−u=z−w=627/901876>0 au potentiel global unique ; E=2486187/450938 et C=45310758075/3880404462592.",
+      "hypotheses": "Profil canonique PB, huit catégories positives ; deux couches rares μ1=86/135,μ2=97/135. Ne réfute pas l’ordre conditionnel central.",
+      "dependencies": [
+        "PB",
+        "CP",
+        "MC",
+        "dualité",
+        "stationnarité"
+      ],
+      "status": [
+        "preuve analytique relue intégralement",
+        "vérification rationnelle indépendante"
+      ],
+      "evidence": [
+        "proofs/canonical_contrast_order.md",
+        "experiments/round33_order/certificate.json",
+        "experiments/round33_order/check.py",
+        "experiments/round33_order/verification.json"
+      ],
+      "novelty": "Nouveauté spécifique et portée majeure non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-176",
+      "statement": "OV : à T3k1, si les deux moyennes de marques sont extérieures à (1,2) et si UN optimum global est sur V, la valeur globale et un couplage global optimal sont rationnels, sans ordre faible.",
+      "hypotheses": "Localisation explicitement requise. Le potentiel rationnel construit est dual pour le problème restreint ; aucune assertion de dualité globale pour ce potentiel ni de localisation de tous les optima.",
+      "dependencies": [
+        "RC",
+        "PB",
+        "dualité",
+        "stationnarité"
+      ],
+      "status": [
+        "preuve analytique relue intégralement",
+        "vérification rationnelle indépendante"
+      ],
+      "evidence": [
+        "proofs/outer_variance_rationality.md",
+        "experiments/round33/check_outer_factors.py",
+        "experiments/round33/outer_factor_verification.json"
+      ],
+      "novelty": "Nouveauté spécifique et portée majeure non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-177",
+      "statement": "FD.1 : à T3k1h>0rfH non entier, si un potentiel global invariant satisfait x,z,u>0⇒x≤max(z,u) et z,x,w>0⇒z≤max(x,w), la valeur, un potentiel et un couplage optimaux sont rationnels ; tous les couplages optimaux forment un polytope rationnel.",
+      "hypotheses": "Aucune localisation V ni ordre faible requis. Critère suffisant seulement, non nécessaire (COX). Catégories A absentes traitées par RC, catégories S absentes par suppression de colonnes.",
+      "dependencies": [
+        "PB",
+        "MC",
+        "RC",
+        "CM",
+        "classification des circuits complets",
+        "point-selle atteint"
+      ],
+      "status": [
+        "preuve analytique root relue intégralement par Sol6.1Max",
+        "classification finie vérifiée en rationnels"
+      ],
+      "evidence": [
+        "proofs/full_three_round_degree.md",
+        "experiments/round33/full_circuits.json",
+        "experiments/round33_full_review/check.py",
+        "experiments/round33_full_review/verification.json",
+        "experiments/round33_claude/assessment.md"
+      ],
+      "novelty": "Nouveauté spécifique et portée majeure non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-178",
+      "statement": "FD : à T3k1h>0rfH non entier, l’énergie globale E et C_IG ont degré algébrique≤6 sur Q, sans hypothèse de localisation V ni ordre faible.",
+      "hypotheses": "Classification complète115circuits par couche ; restrictions rationnelles contenant un potentiel optimal, image des variations de dimension≤1 et rang≤4. Réduction au problème projeté, et non inversion arbitraire du Laplacien complet. Aucune irrationalité démontrée.",
+      "dependencies": [
+        "PB",
+        "MC",
+        "RC",
+        "CM",
+        "classification des circuits complets",
+        "point-selle atteint"
+      ],
+      "status": [
+        "preuve analytique root relue intégralement par Sol6.1Max",
+        "classification finie vérifiée en rationnels"
+      ],
+      "evidence": [
+        "proofs/full_three_round_degree.md",
+        "experiments/round33/full_circuits.json",
+        "experiments/round33_full_review/check.py",
+        "experiments/round33_full_review/verification.json",
+        "experiments/round33_claude/assessment.md"
+      ],
+      "novelty": "Nouveauté spécifique et portée majeure non établies ; aucune formalisation compilée."
     }
   ]
 }
