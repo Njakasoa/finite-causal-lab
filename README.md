@@ -4,6 +4,27 @@ Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
 
+**Trois tours : témoins optimaux dans un corps de degré au plus six.**
+La [preuve AW](proofs/three_round_algebraic_witnesses.md), relue indépendamment,
+étend la borne de degré à un potentiel et un couplage optimaux dans un même
+corps. Le [corollaire IT](proofs/three_round_integer_type_boundary.md) couvre
+tous les paramètres IG à trois tours. Les couplages optimaux du profil
+canonique fixé forment un polytope défini sur ce corps ; cela ne prouve pas
+leur rationalité universelle.
+
+La [preuve HM](proofs/hard_face_margin_constraints.md) donne trois inégalités
+exactes pour chaque motif de face dure exposable. Leur échec simultané
+suffit à la rationalité. L'exposition d'une face reste distincte de son
+optimalité énergétique. IT fournit aussi un témoin compact de la valeur
+1/81 déjà prouvée par CG16 ; aucune nouvelle valeur n'est revendiquée.
+
+Preuves analytiques et contrôles exacts séparés. La revue Claude a terminé
+en16minutes16secondes avec le délai1800secondes ; aucun exemple IG
+irrationnel obtenu. Voir la [revue34](reports/round34_review.md).
+Nouveauté historique, portée majeure et formalisation compilée non établies.
+Validation intégrale34 PASS :415tests et toutes les reproductions exactes ;
+45mutations rejetées dans le nouveau lot.
+
 **Trois tours : degré global au plus six sans localisation — 11 octobre2026.**
 La [preuve FD](proofs/full_three_round_degree.md), relue indépendamment,
 traite les115circuits complets de chaque couche. Dans le régime
@@ -123,9 +144,9 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round33_validation.log`. Les415tests passent en48.673secondes ;
-la reproduction intégrale33 est PASS en232.626secondes murales.
-Le nouveau lot contrôle63empreintes et rejette51certificats volontairement
+`reports/round34_validation.log`. Les415tests passent en48.496secondes ;
+la reproduction intégrale34 est PASS en233.027secondes murales.
+Le nouveau lot contrôle51empreintes et rejette45certificats volontairement
 altérés ; ses certificats se régénèrent aux octets identiques. Les archives
 des boucles antérieures restent vérifiées par leurs propres manifestes.
 

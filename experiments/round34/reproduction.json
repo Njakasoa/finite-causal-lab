@@ -1,0 +1,176 @@
+{
+  "certificate_bytes_identical": true,
+  "claude_status": "success",
+  "elapsed_seconds": 0.42307032399548916,
+  "hard": {
+    "absent_category_checks": 8,
+    "certificate_sha256": "1315a9e41883de97ec49a307350fa41393059e70f1661071f4b9160a6037d4c5",
+    "exposures": 18,
+    "facets": 16,
+    "frozen_hashes": 21,
+    "line_patterns": 9,
+    "mutations": 20,
+    "projections": 2,
+    "reduced_cost_checks": 252,
+    "status": "PASS"
+  },
+  "local_process_limit_seconds": 590,
+  "max_simultaneous_local_computations": 1,
+  "mutations_rejected": 45,
+  "root": {
+    "boundary_certificate.json": {
+      "cases": [
+        {
+          "CP_seed": 19,
+          "categories": 8,
+          "energy": "2/3",
+          "r": 1,
+          "types": 3
+        },
+        {
+          "CP_seed": 37,
+          "categories": 11,
+          "energy": "4/3",
+          "r": 2,
+          "types": 6
+        },
+        {
+          "CP_seed": 55,
+          "categories": 12,
+          "energy": "2",
+          "r": 3,
+          "types": 9
+        },
+        {
+          "CP_seed": 73,
+          "categories": 12,
+          "energy": "8/3",
+          "r": 4,
+          "types": 9
+        },
+        {
+          "CP_seed": 127,
+          "categories": 12,
+          "energy": "14/3",
+          "r": 7,
+          "types": 9
+        },
+        {
+          "CP_seed": 181,
+          "categories": 12,
+          "energy": "20/3",
+          "r": 10,
+          "types": 9
+        },
+        {
+          "CP_seed": 18000000000000000000000000000019,
+          "categories": 12,
+          "energy": "2000000000000000000000000000002/3",
+          "r": 1000000000000000000000000000001,
+          "types": 9
+        }
+      ],
+      "rejected": [
+        "parameters",
+        "population",
+        "mass",
+        "missing_type",
+        "labelled_probability",
+        "potential",
+        "energy",
+        "coefficient",
+        "period",
+        "float"
+      ],
+      "status": "PASS"
+    },
+    "geometric_control": {
+      "correction": "theta = 18-8sqrt(5) lies in (0.111,0.112), not approximately 0.075",
+      "mutations_rejected": [
+        "false_ig_claim",
+        "wrong_theta",
+        "wrong_energy",
+        "wrong_potential",
+        "floating_point"
+      ],
+      "rationality_universal_ig": "not decided",
+      "scope": "abstract PSD pencil; not an IG instance",
+      "status": "PASS"
+    },
+    "witness_controls.json": {
+      "checks": {
+        "IG_instances": 0,
+        "abstract_pencils": 4,
+        "endpoint_approximants": 4,
+        "quadratic_field_degree": 2
+      },
+      "rejected": [
+        "theta",
+        "potential",
+        "energy",
+        "polynomial",
+        "PSD",
+        "endpoint_outside",
+        "zero_minimum",
+        "constant",
+        "scope",
+        "float"
+      ],
+      "status": "PASS"
+    }
+  },
+  "sha256": {
+    "experiments/round34/README.md": "b9b5c0c1b8c4bc49b69ea47303ce70244d4216b4cc35e3bd1c32d75d336573f6",
+    "experiments/round34/boundary_certificate.json": "999bf099a2bdd2d1ceb5f88202055f7f9e20d57a9e1921075eac0eb0f65aa7f4",
+    "experiments/round34/boundary_verification.json": "2678f51c63f235644bef12570867c20f1acfc4fa98247ba63bcd1fdd61bf10d0",
+    "experiments/round34/build_boundary.py": "ac8adf3892193b25add9becaf32913bd126cc60e2b9ae3ba60c9873475b303e1",
+    "experiments/round34/build_witness_controls.py": "d7ecaf69c3368944d117732781fed892c85ed81af1c1815a8a3508a81eb1c51d",
+    "experiments/round34/check_boundary.py": "7ce7e4eef7304a94f44f4a1bb619632eb130edfe5ac1e4ffbdda1117eed382f2",
+    "experiments/round34/check_geometric_control.py": "d76857341066c94fb214d22aa12521ffe822a815d74d094145eb353ba82c5aff",
+    "experiments/round34/check_witness_controls.py": "531f6f794364d2c12c3c8d72dde7b61661125ccef11cb0c5509bf66a16dbcb73",
+    "experiments/round34/first_failed_witness.log": "cdcb9a302f1397b90b2c0d314d2e00426de267b060ee3af4eb931393801f8f80",
+    "experiments/round34/first_failed_witness_check.py": "076ca04b0c89566b85c3b238d841ac54991fa072aff85b81e5ede957fa4d9ab3",
+    "experiments/round34/first_failed_witness_run.json": "6e0a5720582d5d683eef27274cb39dfda6097453ecfb5d13cbf48d767f1459ab",
+    "experiments/round34/geometric_control.json": "df88f35b8bb287881c3a9994c5fc39d4b1735d32c8806baac956e4f65d9ee890",
+    "experiments/round34/geometric_verification.json": "7d318ef151acb7d857fd31b96fbf66805cf6f7ecb83300ecef92bc9e3f913457",
+    "experiments/round34/reproduce.py": "e4ba31c65d77173f1ac854e6d75a6ee8f110b976f66f6dc85336261108b40e07",
+    "experiments/round34/runs.md": "d454492c348e0b2667a74da705c6ab637ba72ecb4bc742921782da4be02e4cc4",
+    "experiments/round34/witness_controls.json": "b9b9d2ae6efaad13e7284ac07f30e5a57d6f0599724f9ddb0005cfddec4c9d09",
+    "experiments/round34/witness_verification.json": "5fd5f7c324e7457f9e93b0e94ebfa6cc8c600b451bd05769705944c501eb6206",
+    "experiments/round34_claude/approval_scope.md": "e3125e79d4d1436504c4413b3f3cf9597c145754f815d1c54fa5a7651e330062",
+    "experiments/round34_claude/assessment.md": "6e17ec13072e503b201a819f9105c69eb8f9ae4f3f7847fd9e906c0f343c4aa9",
+    "experiments/round34_claude/command.json": "52ed9e2ae952040a7cb5f05b4be707407e747e7321331692c07dbe80a0eb5ebc",
+    "experiments/round34_claude/input_snapshot.json": "a69ed77fa95e81e359f9fcd0b4d4535b0fb6628465b51923069b5701768c7f0f",
+    "experiments/round34_claude/metadata.json": "b5249339b413f21dbde8eca9d053eec0cb2d3cd1dd25e4687b2524fbd3722b91",
+    "experiments/round34_claude/prompt.txt": "077b47a6622be3cb35dcfd165e93360dbe79d0ae969e866aa1bbf1e96cf312b5",
+    "experiments/round34_claude/result.json": "a7b1d4adfa593c348b66932e498b23557537ae827c3828a146e72d2b6d7e9c50",
+    "experiments/round34_claude/review.md": "66555572340bf736e8366c919ffc7cac8da6832ca5dda5814cb96142abb2a3c0",
+    "experiments/round34_claude/run.json": "d15c811e4b569fb555ac3f819e9ee8c94bd701ba75ad26eb3ec9310df6bf93e4",
+    "experiments/round34_claude/sol_review.md": "2cd2c597f2fe56b29436d8ce017d0ce75557321d5bad99b1d745c1bc52068418",
+    "experiments/round34_claude/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round34_hard/README.md": "0fbf9109eb47fc121a52b6acef856e7377174c078ab2029c9b541afbedb171d0",
+    "experiments/round34_hard/RESULTS.md": "e1035e140b0f6d334cdfcf5fc5e86821b590d578f194d483907b5046dc78bfb3",
+    "experiments/round34_hard/build.log": "1a73ecc6269654085a855069850cb08b28c6d1be095790d71afb7b99d8c9168b",
+    "experiments/round34_hard/build.py": "f0fdd19aa088fc9030f11a3b65c008ba0888aeb374cebf80bcdf59c65c766368",
+    "experiments/round34_hard/build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round34_hard/certificate.json": "1315a9e41883de97ec49a307350fa41393059e70f1661071f4b9160a6037d4c5",
+    "experiments/round34_hard/check.log": "43bea9eebb614566d9de441a97fdeb991f8bb1217658985984478bf455b98518",
+    "experiments/round34_hard/check.py": "4ddb5a368c76f062fa1c0739311b6d6e9487460c6999c64b774193f4d99d3f7c",
+    "experiments/round34_hard/check.stderr": "3384c65c198f1dab4edd985ace2f86e0738ca26a241f64003191c35a728167d7",
+    "experiments/round34_hard/errors.md": "c7629a56a95032c1deea34710fa38c096d3016c961e67fe444d4979ba3ee49aa",
+    "experiments/round34_hard/freeze.py": "ecad1098e320b1ec5cea82620bf9718808cd0fa388f3974d4b736f3f7fe691bd",
+    "experiments/round34_hard/manifest.json": "4da559ef29ea8263081bbc5354c915a32b40ff44dcaeb6d512ff2aa719101d8b",
+    "experiments/round34_hard/reproduce.log": "2b579a6eb0b6666ed16e970ac870ad010a5efb6b99647e643c8a4192dc6ef8b6",
+    "experiments/round34_hard/reproduce.py": "a23a4a6c925eb3f850e3e778a814bdfa58fea41b75e586e44a4dde7e3eceb067",
+    "experiments/round34_hard/reproduce.stderr": "22d8912718ffb90e7534b5d325211b3c47a4a2ded377cd354165ccf05fbffeb0",
+    "experiments/round34_hard/review_aw_it.md": "2ff3625c68dd2843d2bb310f4b953a1bae2da48caee08ca8e1565049202cc154",
+    "experiments/round34_hard/runs.json": "6e26245696ae481337ae05963d3c57625b9c4523bb13c33ac4b9d4e43c739cf7",
+    "experiments/round34_hard/verification.json": "43bea9eebb614566d9de441a97fdeb991f8bb1217658985984478bf455b98518",
+    "literature/round34.md": "72ba19e14a80e2facf0930aa5d1da8fa8fb4c44ac988988c8884a1c52d95a3bb",
+    "proofs/hard_face_margin_constraints.md": "b02804fe654ffdc0e6d74a19d6b812f539ec8a07629735c4d9e008a6c2523b10",
+    "proofs/three_round_algebraic_witnesses.md": "5c5c765938507a13689d252010491e2655daf3dd39f57085448278d43b38e327",
+    "proofs/three_round_integer_type_boundary.md": "dd39abf274f3e1b588c9dab13ffcb414efd6120cd3f6a22d249a7e8a0783adca",
+    "reports/round34_review.md": "cd971b95c400a069c7d14b1e8e0ac4ea36024a6fbe0c85e7d56129bdb0d25927"
+  },
+  "status": "PASS"
+}

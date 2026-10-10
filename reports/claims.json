@@ -3108,6 +3108,80 @@
         "experiments/round33_claude/assessment.md"
       ],
       "novelty": "Nouveauté spécifique et portée majeure non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-179",
+      "statement": "AW : dans le régime FD, un potentiel global optimal et un couplage global optimal existent dans un même corps réel K de degré≤6. Tous les couplages optimaux du profil canonique fixé forment un polytope sur K, avec densité des points sur K à support optimal fixé.",
+      "hypotheses": "T3,k1,h>0,rfH non entier. Aux extrémités rationnelles ou pour une énergie constante, K=Q suffit. Au minimum intérieur non constant, K=Q(θ*) et [K:Q(E)]≤2. Une énergie rationnelle ne prouve pas ici la rationalité des témoins.",
+      "dependencies": [
+        "FD",
+        "RC",
+        "CS",
+        "densité sur espaces critiques",
+        "sous-niveau quadratique convexe au bord singulier"
+      ],
+      "status": [
+        "preuve analytique root relue intégralement par Sol6.1Max",
+        "contrôles abstraits exacts séparés, non instances IG"
+      ],
+      "evidence": [
+        "proofs/three_round_algebraic_witnesses.md",
+        "experiments/round34_hard/review_aw_it.md",
+        "experiments/round34/witness_controls.json",
+        "experiments/round34/check_witness_controls.py"
+      ],
+      "novelty": "Nouveauté spécifique et portée majeure non établies. Aucune formalisation compilée ni borne nouvelle de hauteur."
+    },
+    {
+      "id": "FCL-180",
+      "statement": "À trois tours, pour tous les paramètres IG admissibles, la valeur globale et des témoins optimaux existent dans un même corps réel de degré≤6 ; un couplage invariant peut être choisi sur≤16orbites.",
+      "hypotheses": "Quatre branches exhaustives : GM-ext pour k0/k2, CG pour k1h0, RP/EP pour k1h>0rfH entier, FD/AW sinon. IT explicite un témoin canonique sur≤9types de la valeur C1/81 déjà prouvée par CG16 pour m3r ; aucune nouvelle valeur au bord.",
+      "dependencies": [
+        "GM-ext",
+        "CG",
+        "RP",
+        "EP",
+        "FD",
+        "AW",
+        "CS",
+        "IT"
+      ],
+      "status": [
+        "corollaire analytique relu intégralement par Sol6.1Max",
+        "sept témoins rationnels contrôlés indépendamment"
+      ],
+      "evidence": [
+        "proofs/three_round_integer_type_boundary.md",
+        "proofs/three_round_algebraic_witnesses.md",
+        "proofs/commensurate_integer_gap_review.md",
+        "experiments/round34_hard/review_aw_it.md",
+        "experiments/round34/boundary_certificate.json",
+        "experiments/round34/check_boundary.py"
+      ],
+      "novelty": "La valeur frontière est antérieure dans le dépôt. Nouveauté du renforcement sur les témoins et portée majeure externes non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-181",
+      "statement": "HM : les marges et l’exposition d’une face dure utilisable de couche1 sont exactement caractérisées par trois inégalités strictes pour chaque motif : 1000 exige 3fL<2,2α+ρ<2,3fL+ρ>1 ; 1110 exige 3fL>1,2α+ρ>1,3fL+ρ<3. Tests miroirs pour couche2 ; leur échec simultané suffit à la rationalité globale.",
+      "hypotheses": "Régime FD, quatre catégories A présentes et les deux catégories S du type cube présentes. L’autre type S peut perdre une catégorie. Face de transport exposée à potentiel fixé, sans stationnarité énergétique ni irrationalité affirmée. Critère de rationalité suffisant seulement.",
+      "dependencies": [
+        "FD",
+        "RC",
+        "PB",
+        "élimination des marges",
+        "classification des lignes exposées"
+      ],
+      "status": [
+        "preuve analytique Sol6.1Max relue intégralement par root",
+        "vérificateur rationnel indépendant"
+      ],
+      "evidence": [
+        "proofs/hard_face_margin_constraints.md",
+        "experiments/round34_hard/certificate.json",
+        "experiments/round34_hard/check.py",
+        "experiments/round34_hard/verification.json"
+      ],
+      "novelty": "Aucune nouvelle classe IG calculée. Nouveauté spécifique et portée majeure non établies ; aucune formalisation compilée."
     }
   ]
 }

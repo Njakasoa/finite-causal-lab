@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round34/check_witness_controls.py", line 101, in <module>
+    print(json.dumps(dict(status='PASS',checks=verify(doc),rejected=mutations(doc)),indent=2))
+                                               ^^^^^^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round34/check_witness_controls.py", line 58, in verify
+    for a in reversed(coefficients):z=add(mul(z,t,d),pair(a))
+                                                     ^^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round34/check_witness_controls.py", line 16, in pair
+    require(type(x)is list and len(x)==2,'quadratic pair');return tuple(map(rational,x))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round34/check_witness_controls.py", line 9, in require
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: quadratic pair

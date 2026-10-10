@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "/home/njakasoa/.local/bin/claude",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "high",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--no-session-persistence",
+    "--permission-mode",
+    "dontAsk",
+    "--output-format",
+    "json"
+  ],
+  "timeout_seconds": 1800,
+  "authorized_documents": [
+    {
+      "path": "RESEARCH_QUESTION.md",
+      "sha256": "8942169da4f670c794b20caf20e8c195c3635053e12bf0a45ab10f9a78cf61eb"
+    },
+    {
+      "path": "proofs/integer_gap_limit.md",
+      "sha256": "129905ebefb16db3e833e334585b4e06d02089d831f98726e24cf64387240227"
+    }
+  ]
+}

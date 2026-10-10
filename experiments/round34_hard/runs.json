@@ -1,0 +1,18 @@
+{
+  "base_commit": "45cce7c",
+  "calculation_policy": "Sequential children, standard Python Fraction, each child at most 580 seconds; no IG class scan.",
+  "runs": [
+    {
+      "command": "python3 -B experiments/round34_hard/build.py experiments/round34_hard/certificate.json > experiments/round34_hard/build.log 2> experiments/round34_hard/build.stderr",
+      "exit_code": 0,
+      "seconds_from_program": "0.001951254998857621",
+      "status": "constructed"
+    },
+    {
+      "command": "python3 -B experiments/round34_hard/check.py experiments/round34_hard/certificate.json experiments/round34_hard/verification.json > experiments/round34_hard/check.log 2> experiments/round34_hard/check.stderr",
+      "exit_code": 0,
+      "seconds_from_program": "0.1956317130025127",
+      "status": "PASS, 20 mutations rejected"
+    }
+  ]
+}

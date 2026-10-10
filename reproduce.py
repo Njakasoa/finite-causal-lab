@@ -107,6 +107,7 @@ def main():
     round_thirty_one = json.loads(command(["-B", "-m", "experiments.round31.reproduce"], echo_output=False))
     round_thirty_two = json.loads(command(["-B", "-m", "experiments.round32.reproduce"], echo_output=False))
     round_thirty_three = json.loads(command(["-B", "-m", "experiments.round33.reproduce"], echo_output=False))
+    round_thirty_four = json.loads(command(["-B", "-m", "experiments.round34.reproduce"], echo_output=False))
     print("Irrational fixed-profile energy, uniqueness and rational bounds: checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
                       "first_round_verified_cases": len(result["verified_cases"]),
@@ -195,6 +196,7 @@ def main():
                       "canonical_variance_feasibility_and_contrasts": {k:v for k,v in round_thirty_one.items() if k not in ("sha256", "elapsed_seconds")},
                       "rational_optimal_polytopes_and_odd_horizons": {k:v for k,v in round_thirty_two.items() if k not in ("sha256", "elapsed_seconds")},
                       "covariance_intervals_and_full_circuits": {k:v for k,v in round_thirty_three.items() if k not in ("sha256", "elapsed_seconds")},
+                      "algebraic_witnesses_and_hard_face_margins": {k:v for k,v in round_thirty_four.items() if k not in ("sha256", "elapsed_seconds")},
                       "total_seconds": round(time.perf_counter() - started, 3)}, indent=2))
 
 
