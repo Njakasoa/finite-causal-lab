@@ -1234,3 +1234,65 @@ rejetées, certificats régénérés aux octets identiques. Les178affirmations
 antérieures sont préservées ; registre désormais181entrées. Objectif
 majeur toujours actif : rationalité universelle, priorité historique et
 portée majeure externe restent ouvertes.
+
+
+## Boucle35 en cours — stationnarité des faces dures
+
+Base1097859 propre vérifiée ; jalon34 achevé. Un Sol6.1Max étudie la
+branche centrale, un ClaudeOpus5.5High la branche horsV (session62182,
+un appel, délai1800secondes). Root propose ST : bornes du singleton
+et exclusion énergétique des doubles paires P00/P11 dans une face
+strictement dure. Sur P10, absence de liaisons mixtes dans la couche
+douce. Preuve en revue, pas encore inscrite au registre. Objectif actif.
+
+
+### ST35 relu et contrôlé
+
+FCL182 : bornes du singleton par stationnarité et étendue, exclusion
+énergétique des doubles paires P00/P11 sur une face strictement dure.
+Seule P10 w=x demeure ; aucun circuit mixte doux n'y survit. Si u=z
+au potentiel optimal, degré commun≤4, sinon borne≤6. Ne pas confondre
+absence de section binaire imposée par la face et impossibilité d'une
+valeur quadratique fortuite. Relecture Sol favorable ;16mutations
+rejetées et contrôles universels de coefficients. Recherche centrale
+et revue Claude toujours en cours, aucune irrationalité IG établie.
+
+
+### Avancement35 — ST et CH relus
+
+ST.4 ajoute l’orientation K≠Lh des fibres mixtes et les deux seules
+différences u=z ou x=u+z. CH donne un critère complet de stationnarité
+sur une branche centrale explicitement restreinte, puis l’exclut dans
+la famille l3n,r5n,f1/9,g14/15 par positivité Bernstein universelle.
+FCL183 enregistré comme preuve relue ; certificat indépendant en gel.
+Aucune nouvelle énergie de classe IG, aucune irrationalité globale.
+
+Claude35 a terminé son appel unique en1059,315396013s sur1800. Les
+équations EE/EY sont dérivées indépendamment ;288identités de résidus
+passent48contrôles rationnels, sans supposer les potentiels optimaux.
+SY/EO/P2 sont en contre-revue séparée. La réponse brute n’est pas
+automatiquement inscrite comme théorème. Objectif majeur toujours actif.
+
+Conséquences ST.4 relues par Sol : u=z OU x=u+z réduit le rang à3 et
+le degré commun à4. Les deux égalités ensemble donnent u=z=x/2 ;
+le facteur linéaire dur est rationnel, donc des témoins globaux rationnels
+existent. Aucune réalisation de ces égalités n’est supposée.24contrôles
+de rang supplémentaires et16mutations root au total passent.
+
+Claude35 relu : SY/EO/P2 validés avec hypothèses explicites ; complément
+SY corrigé selon le motif. Cas m8r3q20 rationnel par exclusion des faces
+dures, sans nouvelle énergie calculée. HO n’est pas un critère complet
+(intervalle de τ incomplet et singularités non traitées). Détails dans
+experiments/round35_claude/assessment.md et sol_review.md.
+
+FCL184 inscrit après revue : rationalité globale de m8T3r3q20mod45 par
+exclusion énergétique des supports durs ; pas d’énergie explicite nouvelle.
+
+
+Validation intégrale35 PASS :415tests en48,389s et toutes les
+reproductions exactes, code0,232,898786825s murales. Journaux
+reports/round35_validation.log et .json. Lot35 :46empreintes,39mutations
+rejetées, régénération aux octets identiques.181affirmations antérieures
+préservées ; registre184entrées. ClaudeOpus5.5High : un appel1059,315s
+sur1800, avec un Sol6.1Max. Aucune irrationalité IG ni portée majeure
+externe établie ; objectif majeur toujours actif.

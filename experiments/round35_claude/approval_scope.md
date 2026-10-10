@@ -1,0 +1,1 @@
+Un seul appel Claude Opus5.5High via CLI WSL, délai1800secondes autorisé. Envoi limité à la tâche mathématique et aux deux documents explicitement autorisés : RESEARCH_QUESTION.md et proofs/integer_gap_limit.md. Outils désactivés, aucune session persistante. Snapshots et empreintes conservés ; aucun redémarrage.

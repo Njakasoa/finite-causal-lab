@@ -1,0 +1,17 @@
+{
+  "base_commit": "1097859",
+  "calculation_policy": "Sequential; stdlib Fraction; each calculation <=580 seconds; no class scan.",
+  "commands": [
+    "python3 -B experiments/round35_central/derive.py experiments/round35_central/derivation.json > experiments/round35_central/derive.log 2> experiments/round35_central/derive.stderr",
+    "python3 -B experiments/round35_central/family.py experiments/round35_central/family.json > experiments/round35_central/family.log 2> experiments/round35_central/family.stderr",
+    "python3 -B experiments/round35_central/check.py experiments/round35_central experiments/round35_central/verification.json > experiments/round35_central/check.log 2> experiments/round35_central/check.stderr",
+    "python3 -B experiments/round35_central/reproduce.py > experiments/round35_central/reproduce.log 2> experiments/round35_central/reproduce.stderr"
+  ],
+  "first_constructor_seconds": 0.01002262099791551,
+  "first_family_seconds": 0.011085651000030339,
+  "first_checker_seconds": 0.0363568140019197,
+  "initial_target": "One interactive exact coefficient evaluation at n=5,s=1; command not persisted separately. Its result is archived in failed_target.json and replayed independently.",
+  "numerical_discovery": "None; no floating optimizer used.",
+  "new_global_energy_instances_computed": 0,
+  "schema": "finite-causal-lab/central-hard-runs/v1"
+}

@@ -3182,6 +3182,84 @@
         "experiments/round34_hard/verification.json"
       ],
       "novelty": "Aucune nouvelle classe IG calculée. Nouveauté spécifique et portée majeure non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-182",
+      "statement": "ST : tout point-selle global canonique T3k1h>0 vérifie w≥1/2−x+h(x−z)/(3r) et u≥1/2−z−(m−h)(x−z)/(3l), pour les catégories singleton présentes. Une face strictement dure avec deux paires utilisables impose w=x : les motifs P00/P11 à w0 sont énergétiquement impossibles. Sur P10, aucun circuit mixte doux ne survit ; si u=z au potentiel optimal, un corps commun de témoins de degré≤4 suffit. À une seule paire dure, les liaisons mixtes douces imposent K≠Lh ; leurs différences non nulles permettent seulement u=z ou x=u+z. Chacune de ces égalités effectivement vérifiée donne degré≤4 ; les deux ensemble impliquent l’existence de témoins globaux rationnels.",
+      "hypotheses": "Quatre catégories A présentes ; chaque borne exige les deux catégories S concernées. Régime T3,k1,0<h<m, profil canonique PB. La borne4 est conditionnelle à u=z effectivement vrai. La classification des restrictions de face ne prétend pas exclure une valeur quadratique fortuite. Aucune localisation V ni irrationalité IG prouvée.",
+      "dependencies": [
+        "CO",
+        "MC",
+        "FD",
+        "HM",
+        "AW",
+        "stationnarité complète",
+        "étendue des sommes conditionnelles"
+      ],
+      "status": [
+        "preuve analytique root relue intégralement par Sol6.1Max",
+        "contrôles exacts de coefficients séparés"
+      ],
+      "evidence": [
+        "proofs/singleton_stationarity_bounds.md",
+        "experiments/round35/stationarity_certificate.json",
+        "experiments/round35/check_stationarity.py",
+        "experiments/round35/stationarity_verification.json",
+        "literature/round35.md",
+        "experiments/round35_central/review_st.md"
+      ],
+      "novelty": "Inégalité d’étendue et outils de réarrangement classiques ; nouveauté spécifique et portée majeure non établies. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-183",
+      "statement": "CH : sur la branche1000/P10 avec triangle doux M2/P10, u=z et w=x, la stationnarité globale se réduit exactement à un polynôme critique rationnel de degré≤4 puis à la reconstruction unique de trois masses. Cette branche est exclue pour l=3n,r=5n,f1/9,g14/15, s−1 n≥4 ou s+1 n≥5, par quarante coefficients Bernstein strictement positifs.",
+      "hypotheses": "Régime canonique T3k1h>0, huit catégories présentes. Le critère inclut A,B>0,0<λ<1 et la faisabilité de toutes les masses reconstruites. Familles IG q19mod45 : n1mod3 pour s−1, n2mod3 pour s+1. Aucune exclusion des autres supports, aucun calcul de nouvelle énergie globale.",
+      "dependencies": [
+        "PB",
+        "FD",
+        "HM",
+        "ST",
+        "projection des jauges et du type",
+        "stationnarité radiale et tangentielle",
+        "positivité de Bernstein"
+      ],
+      "status": [
+        "preuve analytique Sol6.1Max relue intégralement par root",
+        "certificat polynomial indépendant vérifié et gelé"
+      ],
+      "evidence": [
+        "proofs/central_hard_stationarity.md",
+        "experiments/round35_central/family.json",
+        "experiments/round35_central/check.py",
+        "experiments/round35_central/verification.json"
+      ],
+      "novelty": "La famille s−1 avait déjà des optima scalaires dans ID. Nouveauté spécifique et portée majeure non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-184",
+      "statement": "Pour la classe IG m8,T3,r3,q≡20mod45, la valeur globale et des témoins optimaux sont rationnels. L’équation de stationnarité de type EY exclut le tétraèdre1000 exposable de couche1 ; HM exclut1110 et la catégorie S_H1 absente rend la couche2 factorisable.",
+      "hypotheses": "Profil canonique PB : l5,aL=aH1,s−1,f4/15,g2/9,α1/5,ρ1/3,αS2/5,ρS0. L’argument concerne la limite IG à classe fixée. Aucune énergie explicite ni construction de témoin calculées ici. Les bornes sur contrastes absents utilisent une extension choisie, non une assertion physique sur toute extension.",
+      "dependencies": [
+        "PB",
+        "FD",
+        "HM",
+        "MC",
+        "EY",
+        "SY corrigé",
+        "EO(i)"
+      ],
+      "status": [
+        "preuve analytique ClaudeOpus5.5High relue par root et Sol6.1Max avec corrections explicites",
+        "contrôle rationnel indépendant des constantes"
+      ],
+      "evidence": [
+        "experiments/round35_claude/review.md",
+        "experiments/round35_claude/assessment.md",
+        "experiments/round35_claude/sol_review.md",
+        "experiments/round35/check_type_identities.py",
+        "experiments/round35/type_verification.json"
+      ],
+      "novelty": "Priorité spécifique et portée majeure non établies. RC.2 ne suffisait pas car A possède quatre catégories ; CS ne fournissait qu’une réduction algébrique. Aucune formalisation compilée."
     }
   ]
 }
