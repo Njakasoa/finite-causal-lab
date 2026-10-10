@@ -3,6 +3,26 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
+**La face arithmétique canonique peut être vide — 11 octobre2026.**
+La [preuve VF](proofs/canonical_variance_face.md) réfute une localisation
+universelle de l'optimum sur la face de variance arithmétique minimale.
+Une famille infinie impose une masse positive hors de cette face ; un autre
+exemple a les deux moyennes centrales et la face vide dans chaque couche.
+VF donne aussi un critère exact de faisabilité à trois tours, garanti lorsque
+les quatre catégories du groupe répété sont présentes. La faisabilité ne
+suffit pas à prouver l'optimalité énergétique sur cette face.
+
+La [preuve CO](proofs/global_contrast_order.md) borne chaque contraste global
+par1/(T−1) et certifie une nouvelle valeur globale rationnelle à22états.
+Elle réfute une tentative de comparaison des groupes couche par couche,
+sans trancher l'ordre faible des contrastes. Preuves relues et vérifications
+rationnelles indépendantes.
+La [preuve SA](proofs/single_active_mode_rationality.md) résout en outre
+une famille infinie malgré V vide : la symétrie impose un unique couplage
+invariant, B0. Une formule globale vaut à tout horizon admissible ;
+contrôles exacts à3et5tours. Validation intégrale PASS :415tests et toutes les reproductions exactes.
+Nouveauté historique et portée majeure restent non établies. Objectif actif.
+
 **Valeur globale exacte en temps polynomial binaire — 11 octobre2026.**
 La [preuve BX](proofs/binary_complexity_global_value.md), contre-relue par Sol,
 donne un algorithme théorique polynomial dans la taille binaire complète de
@@ -59,9 +79,9 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round30_validation.log`. Les415tests passent en49,355secondes ;
-la reproduction intégrale est PASS en234.865secondes.
-Le nouveau lot contrôle41empreintes et rejette27certificats volontairement
+`reports/round31_validation.log`. Les415tests passent en48.875secondes ;
+la reproduction intégrale est PASS en227.545secondes.
+Le nouveau lot contrôle57empreintes et rejette22certificats volontairement
 altérés ; ses certificats se régénèrent aux octets identiques. Les archives
 des boucles antérieures restent vérifiées par leurs propres manifestes.
 

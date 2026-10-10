@@ -2753,6 +2753,134 @@
         "reports/round30_review.md"
       ],
       "novelty": "Nouveauté et portée majeure externes non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-163",
+      "statement": "VF.1–2 : critère exact de faisabilité de V pour le profil canonique T3k1 à groupes2+1 ; toutes les catégories de A positives suffisent.",
+      "hypotheses": "rfH non entier, deux couches de masse positive. Faisabilité seulement, sans localisation énergétique.",
+      "dependencies": [
+        "IG",
+        "CP",
+        "PB",
+        "enveloppes convexes de comptes"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "facettes vérifiées indépendamment",
+        "relecture complète par Sol"
+      ],
+      "evidence": [
+        "proofs/canonical_variance_face.md",
+        "experiments/round31/hulls.json",
+        "experiments/round31/check_faces.py",
+        "experiments/round31/verification.json"
+      ],
+      "novelty": "Outils élémentaires connus ; nouveauté spécifique et portée majeure non établies. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-164",
+      "statement": "VF.3 : une famille infinie de profils canoniques globalement optimaux a V vide ; localisation canonique universelle réfutée.",
+      "hypotheses": "l impair≥3, l non congru à1 modulo3, r=l+1 ; classe CRT explicite. Masse forcée hors V≥2(l−1)/(3l(l+1)). VF.4 ajoute un témoin central m8r5q19mod45, masses forcées1/15 et7/9. Aucun optimum énergétique calculé pour ces obstructions.",
+      "dependencies": [
+        "IG",
+        "CP",
+        "PB",
+        "enveloppes convexes de comptes"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels finis séparés"
+      ],
+      "evidence": [
+        "proofs/canonical_variance_face.md",
+        "experiments/round31/hulls.json",
+        "experiments/round31/check_faces.py",
+        "experiments/round31/verification.json"
+      ],
+      "novelty": "Outils élémentaires connus ; nouveauté spécifique et portée majeure non établies. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-165",
+      "statement": "CO.2 : au potentiel-col global invariant par catégorie, chaque contraste défini appartient à[0,1/(T−1)].",
+      "hypotheses": "Deux catégories présentes dans le même mode/type ; pentes nulles omises. Ni ordre entre groupes ni localisation sur V déduits.",
+      "dependencies": [
+        "IG",
+        "PB",
+        "MC",
+        "échanges de cellules"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "certificat rationnel indépendant"
+      ],
+      "evidence": [
+        "proofs/global_contrast_order.md",
+        "experiments/round31_contrasts/certificate.json",
+        "experiments/round31_contrasts/check.py"
+      ],
+      "novelty": "Outils connus ; nouveauté spécifique et portée majeure non établies. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-166",
+      "statement": "CO.6 : m22T3r8q29mod42 a énergie globale11419675/2704603 et coefficient5036076675/435579017753 ; son unique couplage invariant réfute la domination des résidus séparément par couche.",
+      "hypotheses": "PB ; dual complet28orbites,15poids positifs ; rang marges+stationnarité15 et connexité66sommets. Contrastes x=u,z=w ; aucun contre-exemple à leur ordre faible.",
+      "dependencies": [
+        "PB",
+        "CO",
+        "dualité transport",
+        "stationnarité"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "certificat rationnel indépendant"
+      ],
+      "evidence": [
+        "proofs/global_contrast_order.md",
+        "experiments/round31_contrasts/certificate.json",
+        "experiments/round31_contrasts/check.py"
+      ],
+      "novelty": "Outils connus ; nouveauté spécifique et portée majeure non établies. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-167",
+      "statement": "CO.5 : la convexité PB impose s(D_S−D_A)≥0 pour le sous-gradient de population incluant les multiplicateurs des deux couches.",
+      "hypotheses": "Ne pas substituer les seuls contrastes aux dérivées complètes. Complément des marques pas nécessairement réalisable par une autre classe IG des mêmes paramètres.",
+      "dependencies": [
+        "PB",
+        "dualité transport"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "certificat rationnel indépendant"
+      ],
+      "evidence": [
+        "proofs/global_contrast_order.md",
+        "experiments/round31_contrasts/certificate.json",
+        "experiments/round31_contrasts/check.py"
+      ],
+      "novelty": "Outils connus ; nouveauté spécifique et portée majeure non établies. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-168",
+      "statement": "SA : si T−1 modes identiques sont constants par type, B0 est optimal au profil fixé. Pour les fractions canoniques1/(Tl),1−1/(Tr), la valeur globale est (2−m/(lr))/(T−1)+(T−1)²m/[T²(T−2)lr+h(m−h)].",
+      "hypotheses": "T≥3 ; fractions réellement réalisables en classe IG pour la conclusion globale PB. Famille infinie T3,l impair≥3,l≠2mod3,r=l+2, CRT explicite ; V vide dans les deux couches. Pas de valeur générale à q fini.",
+      "dependencies": [
+        "IG",
+        "CP",
+        "PB",
+        "UR",
+        "symétrisation convexe"
+      ],
+      "status": [
+        "preuve analytique relue intégralement",
+        "contrôles rationnels indépendants séparés"
+      ],
+      "evidence": [
+        "proofs/single_active_mode_rationality.md",
+        "experiments/round31/check_single_mode.py",
+        "experiments/round31/single_mode_verification.json"
+      ],
+      "novelty": "Outils connus ; nouveauté spécifique et portée majeure non établies. Aucune formalisation compilée."
     }
   ]
 }

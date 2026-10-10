@@ -3,6 +3,41 @@
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
 
 
+## Boucle31 — obstruction canonique et famille globalement résolue
+
+Base972ab45. VF.3 réfute la localisation universelle sur V au profil PB :
+l impair≥3 non congru à1mod3, r=l+1, classe CRT explicite. Les marges
+imposent une masse≥2(l−1)/(3l(l+1)) sur M=2 dans une couche où V impose
+M0/1. Exemple m7r4q0mod18, masse≥1/9. La preuve par inclusion-exclusion
+est indépendante du calcul de facettes. Pas de valeur énergétique nouvelle
+pour cette famille, ni exclusion de tous les autres profils ex aequo.
+
+VF.1 caractérise la faisabilité dans les trois régimes de moyenne ; VF.2
+prouve V non vide quand les quatre catégories du groupe répété A sont
+présentes. Ce résultat ne prouve pas l'optimalité sur V. Vérificateur
+indépendant : trois enveloppes complètes7/10/7sommets, six contrôles CRT,
+six mutations rejetées ; reproduction aux octets identiques. Registre163–164.
+
+Claude terminé823,797s sur1800, opus5.5 réel, aucun redémarrage. Faisabilité
+centrale concordante ; propositions L31/Y non validées, échanges à compléter.
+CO Sol intégré et relu : E11419675/2704603 pour m22r8q29 ; borne générale
+g≤1/(T−1), sous-gradient PB complet et obstruction à la domination séparée
+des couches.28inégalités,15orbites,16mutations ; couplage invariant unique.
+Audit primaire31 attribue le cadre de transport implicite ; textes de
+plans expérimentaux proches toujours partiellement inaccessibles.
+VF.4 ajoute un témoin central m8r5q19mod45 : V est vide dans les deux
+couches, masses forcées1/15 et7/9. Vérification exacte et revue Sol.
+SA.1–4 relus intégralement par Sol : un seul mode portant les variations
+internes impose un unique couplage invariant B0. Formule globale tousT≥3
+sous fractions extrêmes IG ; famille infinie T3,r=l+2, malgré V vide.
+Trois matrices exactes aux horizons3/5 ; E1021/1065,4073/8490,19121/19593.
+Registre163–168. Validation intégrale PASS :415tests en48.875s, toutes
+les reproductions, total227.545s. Lot31PASS0,512s,57empreintes,22mutations.
+Le premier lancement a détecté l’ancienne empreinte de reproduce.py ; journal
+conservé et seule cette empreinte du manifeste entropy actualisée.
+Commit et patch locaux suivent ; objectif actif. Pistes non établies dans
+reports/round31_next.md.
+
 ## Trentième boucle — complexité binaire de la valeur
 
 Base4b17cc4. BX prouve un algorithme exact théorique polynomial dans les

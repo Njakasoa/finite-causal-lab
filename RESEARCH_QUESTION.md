@@ -1066,3 +1066,25 @@ s'applique et sa valeur est de degré≤6. Pour le problème restreint seul,
 la monotonie doit être supposée. Une arête centrale irréductible appartient
 réellement à la face de transport active d'un optimum global rationnel :
 il faut donc traiter les restrictions rationnelles, pas ignorer ces arêtes.
+
+
+## Boucle31 en cours — correction de la cible de localisation
+
+VF.3 établit que V peut être vide même au profil canonique PB : famille
+l impair≥3, l≠1mod3, r=l+1, classes CRT explicites. La localisation
+canonique universelle est donc fausse. VF.1 classe la faisabilité T3k1 ;
+VF.2 la garantit quand les quatre catégories du groupe A répété sont
+présentes. Reste à déterminer la localisation énergétique dans ce régime,
+et la rationalité globale avec ou sans faisabilité de V. Les propositions
+conditionnelles L31/Y de Claude ne sont pas encore validées. Ni nouveauté
+historique, ni portée majeure, ni formalisation compilée établies.
+
+VF.4 : même les deux moyennes centrales ne suffisent pas ; m8r5q19mod45
+a V vide dans les deux couches. L'hypothèse de catégories présentes est
+essentielle. Les catégories nulles ne sont pas couvertes par NX.
+
+SA résout une famille avec V vide : lorsque T−1 modes identiques sont
+constants par type, les marges déterminent l'unique couplage invariant B0.
+Pour fL1/(Tl),fH1−1/(Tr) en vraie classe IG, PB donne donc une formule
+globale explicite à tout T≥3 admissible. Famille CRT infinie T3,r=l+2.
+Preuve relue intégralement ; nouveauté et rationalité universelle ouvertes.
