@@ -2415,6 +2415,163 @@
         "experiments/round28/verify_global.py"
       ],
       "novelty": "Nouveauté et importance majeure externes non établies ; audit literature/round28.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-146",
+      "statement": "CS : zL=−r,zH=m−r est propre commun à tous les L_B, lambda=T−h(m−h)/(Trl)>0 ; réduction globale à17variables réelles.",
+      "hypotheses": "Contrat IG/PB ; exception T2r=m/2 déjà nulle. Au plus5potentiels utiles et6marges indépendantes par couche.",
+      "dependencies": [
+        "PB",
+        "UD",
+        "CP"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels finis séparés"
+      ],
+      "evidence": [
+        "proofs/constant_support_global_optimizer.md",
+        "experiments/round29/support_certificate.json",
+        "experiments/round29/verify_support.py"
+      ],
+      "novelty": "Nouveauté et importance majeure externes non établies ; audit literature/round29.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-147",
+      "statement": "CS : tout coefficient global IG possède un couplage limite optimal sur16orbites au plus, indépendamment de m et T.",
+      "hypotheses": "Stationnarité linéaire puis complémentarité sur les colonnes LP tendues ; aucune borne16 sur cellules étiquetées, mémoire ou calendrier fini. Constante non prouvée minimale.",
+      "dependencies": [
+        "CS",
+        "dualité LP",
+        "solutions basiques"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels finis séparés"
+      ],
+      "evidence": [
+        "proofs/constant_support_global_optimizer.md",
+        "experiments/round29/support_certificate.json",
+        "experiments/round29/verify_support.py"
+      ],
+      "novelty": "Nouveauté et importance majeure externes non établies ; audit literature/round29.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-148",
+      "statement": "CS : un tel témoin optimal peut être choisi dans un corps réel algébrique de degré absolument borné.",
+      "hypotheses": "Échantillonnage BPR sur les maximiseurs à17variables puis système linéaire ; algorithme théorique polynomial en T numérique et bits paramètres, aucun moteur QE exécuté.",
+      "dependencies": [
+        "CS",
+        "UD",
+        "BPR13.2/13.11"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels finis séparés"
+      ],
+      "evidence": [
+        "proofs/constant_support_global_optimizer.md",
+        "literature/round29.md"
+      ],
+      "novelty": "Nouveauté et importance majeure externes non établies ; audit literature/round29.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-149",
+      "statement": "CS : pour chaque epsilon>0, des couplages rationnels de mêmes marges approchent l’énergie optimale sur le même support de16orbites maximum.",
+      "hypotheses": "Poids strictement positifs sur le support choisi : noyau PSD constant et continuité. Aucun optimum rationnel général déduit.",
+      "dependencies": [
+        "CS",
+        "densité rationnelle",
+        "continuité sur face de noyau fixé"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels finis séparés"
+      ],
+      "evidence": [
+        "proofs/constant_support_global_optimizer.md"
+      ],
+      "novelty": "Nouveauté et importance majeure externes non établies ; audit literature/round29.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-150",
+      "statement": "NX : T3k1, deux groupes canoniques2+1, huit catégories positives ; les deux inégalités de marquage peu dense impliquent valeur, potentiel et couplage global optimaux rationnels.",
+      "hypotheses": "rhoA+alphaS+min(1,2alphaA)≤1 et alphaA+rhoS+min(1,2rhoA)≤1. Exemple m13r6q26mod63, valeurs37/42 et20/21 ; optimum numérique non calculé.",
+      "dependencies": [
+        "PB",
+        "MC",
+        "NX",
+        "QP rationnels"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels finis séparés"
+      ],
+      "evidence": [
+        "proofs/sparse_marking_rationality.md",
+        "experiments/round29/verify_nx.py",
+        "experiments/round29_claude/review.md"
+      ],
+      "novelty": "Nouveauté et importance majeure externes non établies ; audit literature/round29.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-151",
+      "statement": "Les classes m9T3r4q6 et m14T3r5q93mod135 ont énergies globales56/27 et55473/20123 ; la seconde réfute les contrastes optimaux identiques entre groupes.",
+      "hypotheses": "Constantes2800/177147 et1010995425/86581058816. Différence57/40246 pour chaque type. Connexité certifie unicité du potentiel modulo jauges ; pas unicité du couplage.",
+      "dependencies": [
+        "PB",
+        "dualité énergie",
+        "connexité"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels finis séparés"
+      ],
+      "evidence": [
+        "proofs/canonical_two_group_rationality.md",
+        "experiments/round29_canonical/certificate.json",
+        "experiments/round29_canonical/check.py"
+      ],
+      "novelty": "Nouveauté et importance majeure externes non établies ; audit literature/round29.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-152",
+      "statement": "Un circuit de transport canonique T3 porte une forme quadratique de rang4 irréductible et une arête exposée faisable.",
+      "hypotheses": "Obstruction à un fan global de secteurs linéaires ; aucune irrationalité de l’énergie optimale ni activité au maximiseur global déduite.",
+      "dependencies": [
+        "circuits",
+        "dualité transport"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels finis séparés"
+      ],
+      "evidence": [
+        "proofs/canonical_two_group_rationality.md",
+        "experiments/round29_canonical/certificate.json",
+        "experiments/round29_canonical/check.py"
+      ],
+      "novelty": "Nouveauté et importance majeure externes non établies ; audit literature/round29.md ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-153",
+      "statement": "CT-ext : à T3k1, les transports invariants2+1 restreints dans chaque couche à0/1marqué ou2/3marqués ont énergie optimale et couplage rationnels si le problème est réalisable et fini.",
+      "hypotheses": "Chaque couche restreinte est un segment ou un point à circuit factorisé. La rationalité globale exige encore qu’un optimum global appartienne à cette restriction ; elle n’est pas automatique.",
+      "dependencies": [
+        "RT",
+        "CT-ext",
+        "dualité énergie"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "identités rationnelles vérifiées"
+      ],
+      "evidence": [
+        "proofs/canonical_two_group_rationality.md",
+        "experiments/round29_canonical/certificate.json",
+        "experiments/round29_canonical/check.py"
+      ],
+      "novelty": "Nouveauté et importance majeure externes non établies ; audit literature/round29.md ; aucune formalisation compilée."
     }
   ]
 }

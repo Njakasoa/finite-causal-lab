@@ -1013,3 +1013,30 @@ historique de PB. Les textes proches sur symétrie et optimalité des plans
 exacts restent à auditer intégralement. Preuves relues et certificats exacts
 ne constituent pas une formalisation compilée. Nouveauté et portée majeure
 externes restent non établies ; contrat causal et mémoires inchangés.
+
+
+## Boucle29 — témoin global de support constant
+
+CS complète PB/UD : une direction propre commune zL=−r,zH=m−r retire une
+variable du potentiel, laissant au plus5dimensions. Chaque couche possède
+au plus6marges indépendantes : formulation globale à17variables réelles.
+À potentiel optimal fixé, marges et stationnarité sont linéaires dans les
+poids. Sur les orbites LP tendues, la complémentarité retire une équation :
+il existe un optimum sur16orbites au plus, indépendamment de m et T.
+
+Les points d’échantillonnage BPR et une base linéaire fournissent un témoin
+dans un corps algébrique de degré absolument borné. Des témoins rationnels
+sur le même support approchent arbitrairement l’optimum ; le noyau PSD est
+constant tant que les poids restent positifs. Cela ne prouve pas la rationalité
+exacte. Aucun moteur QE ni formalisation compilée. Le nombre d’orbites ne
+borne ni les cellules étiquetées ni la mémoire physique. Contrat IG inchangé.
+
+NX donne une classe rationnelle T3k1 avec huit catégories positives : si
+rhoA+alphaS+min(1,2alphaA)≤1 et alphaA+rhoS+min(1,2rhoA)≤1,
+la valeur et un couplage optimaux sont rationnels. Exemple m13r6q26mod63.
+Les contrastes communs entre groupes sont en revanche réfutés par l'optimum
+exact m14r5q93mod135, E55473/20123 ; différence57/40246 dans chaque type.
+Une arête de transport exposée porte une quadrique irréductible de rang4,
+sans prouver que l'optimum global se situe dessus. La cible restante est la
+rationalité hors NX, au-delà des supports conditionnellement factorisables,
+et l'audit complet de l'antériorité PB/CS.

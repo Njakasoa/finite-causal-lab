@@ -1,0 +1,217 @@
+{
+  "certificate_bytes_identical": true,
+  "checks": {
+    "cases": [
+      {
+        "coefficient_if_global": null,
+        "energy": "623/220",
+        "final_support": 17,
+        "margin_ranks": [
+          6,
+          6
+        ],
+        "optimal_face_rank": null,
+        "orbits": 28,
+        "parameters": [
+          9,
+          3,
+          4,
+          6
+        ],
+        "potential_dimension": 5,
+        "rank": 17,
+        "scope": "uniform_energy",
+        "source_support": 28,
+        "steps": 11
+      },
+      {
+        "coefficient_if_global": null,
+        "energy": "23759/6024",
+        "final_support": 17,
+        "margin_ranks": [
+          6,
+          6
+        ],
+        "optimal_face_rank": null,
+        "orbits": 60,
+        "parameters": [
+          13,
+          5,
+          5,
+          1
+        ],
+        "potential_dimension": 5,
+        "rank": 17,
+        "scope": "uniform_energy",
+        "source_support": 60,
+        "steps": 43
+      },
+      {
+        "coefficient_if_global": "225/25088",
+        "energy": "2",
+        "final_support": 8,
+        "margin_ranks": [
+          6,
+          6
+        ],
+        "optimal_face_rank": 10,
+        "orbits": 58,
+        "parameters": [
+          8,
+          4,
+          3,
+          9
+        ],
+        "potential_dimension": 5,
+        "rank": 17,
+        "scope": "scalar_optimal",
+        "source_support": 20,
+        "steps": 10
+      },
+      {
+        "coefficient_if_global": "1/512",
+        "energy": "2",
+        "final_support": 3,
+        "margin_ranks": [
+          6
+        ],
+        "optimal_face_rank": 5,
+        "orbits": 224,
+        "parameters": [
+          8,
+          8,
+          3,
+          20
+        ],
+        "potential_dimension": 5,
+        "rank": 11,
+        "scope": "scalar_optimal",
+        "source_support": 37,
+        "steps": 30
+      }
+    ],
+    "scope": "exact finite controls of support reduction; global optimality only for scalar_optimal cases",
+    "status": "PASS"
+  },
+  "claude_status": "success",
+  "corruptions": {
+    "mutations": [
+      "wrong_potential",
+      "wrong_energy",
+      "understated_rank",
+      "wrong_potential_dimension",
+      "wrong_optimal_face_rank",
+      "wrong_margin_rank",
+      "unjustified_global_optimality",
+      "uncompressed_endpoint",
+      "negative_mass",
+      "missing_orbit",
+      "wrong_null_direction",
+      "wrong_step_size",
+      "missing_elimination_step"
+    ],
+    "rejected": 13,
+    "status": "PASS"
+  },
+  "elapsed_seconds": 2.2159531570068793,
+  "local_process_limit_seconds": 590,
+  "max_simultaneous_local_computations": 1,
+  "nx": {
+    "conditions": [
+      "37/42",
+      "20/21"
+    ],
+    "fractions": [
+      "5/21",
+      "2/9"
+    ],
+    "parameters": [
+      13,
+      3,
+      6,
+      26
+    ],
+    "period": 63,
+    "scope": "arithmetic NX hypotheses only; no explicit optimum computed",
+    "sizes": [
+      [
+        5,
+        2,
+        5,
+        1
+      ],
+      [
+        6,
+        1,
+        4,
+        2
+      ]
+    ],
+    "status": "PASS"
+  },
+  "sha256": {
+    "experiments/round19/analyze_obstruction.py": "3b1e111e53bc43b7c7edd750fa81315b660c2e5ef5fed844b03415b1e1eb073e",
+    "experiments/round19/explore_attainment.py": "b615d0526977ef1cc216501ae0e205051571d524a534954d30c6aaf74918e4a1",
+    "experiments/round21_escape/search.py": "3f8338c338079533150f03595e45d745f6eac638225dda57ccd435032be1963a",
+    "experiments/round28/build_orbits.py": "7395b6b9757e885d6b06f6910443584bc0354e46042d3433a4186b1f455b6045",
+    "experiments/round29/audit_corruptions.py": "87145c8a293576b791452ff5d7cdadc10fb99d7759220e115c39ce0a751b2ed5",
+    "experiments/round29/build_support.py": "5694a9951f258ec7d80a02c97184fce39e619c91ea73d282ef13d1b008d6ea3e",
+    "experiments/round29/corruptions.json": "2e90577552962e15c25d0473caf491d56ec31cad309f5f73d5ea8a278856f403",
+    "experiments/round29/notes.md": "8abac9301c221b86ea88e5c570e0cdca4064f1c5a9337c91c1fe2c5084ee5012",
+    "experiments/round29/nx_verification.json": "8fc7a8f6aa72f0af839864260e990e7cda426c356c0bba6ceb31493ecb879333",
+    "experiments/round29/reproduce.py": "13eb9e03019953f374df19c85d796c30133dd50d7f881f98de48e2ffb0a02240",
+    "experiments/round29/support_certificate.json": "89630e9549df2e46dd2f9ed6e442d0ebd7af41d78931992d170819b99ce6b8ef",
+    "experiments/round29/support_verification.json": "989fb4dfcf3b3284f0c37aeb7fce72e34e2f83386e7b713c28c4a253c3c36f60",
+    "experiments/round29/verify_nx.py": "a7a0268700bcb969c5900e59bbf24d13df04a42ea790bc20161513a5949a7c2a",
+    "experiments/round29/verify_support.py": "66e633662c4db975fa5e7c4409b154ffa01d291a7b77f52776bb71b055198e15",
+    "experiments/round29_canonical/README.md": "3f36a780122ef55598efcce3270fde2dbf291be39d4b2db70010d6ad44d10f4e",
+    "experiments/round29_canonical/build.py": "1c095505fff4d65a5f2a8b6ae71fe0ccb95a5dcda9a6579196056bd17f96ff62",
+    "experiments/round29_canonical/certificate.json": "fce2c2b7d4500680e3bd8e16aab11dcb8651e7dfb4c256382cb517fe75821001",
+    "experiments/round29_canonical/check.py": "540a2aa46eb83d47cb5ac2862cefbc40119ce1b4c7640d06b730af993071137f",
+    "experiments/round29_canonical/exploration.json": "93818e39fd78a58481975d557e3569be872166b3cfabf650eb22c655be873c83",
+    "experiments/round29_canonical/exploration_rare.json": "79a341564d04df79f7afcdaf901cd6ccc7b9412326d0e47fd3f5eb6aebb1a7ef",
+    "experiments/round29_canonical/explore.py": "1f12bd948713f6ebab2abe1cafbbc6538a8cdb9d7ae766be3fe503c83628a64c",
+    "experiments/round29_canonical/failed_projection.json": "ea43af1a8d86932d96378be29f7301a541525f7eb62bbfe011d75e75b8511940",
+    "experiments/round29_canonical/failed_projection_check.log": "23ff7c3fcef5aa23b96996599e6c6ef41a0785819aaa100a07d1a7e799ba9f1b",
+    "experiments/round29_canonical/freeze.py": "ac7a36cf55fb1a94dae862b8d228530a640f193093ff32ea167756686f6f2ca8",
+    "experiments/round29_canonical/manifest.json": "f4d8cd615ea0ebf33b707036f43119e76ef6add542cf84329f530369e9317c48",
+    "experiments/round29_canonical/recover.py": "d8cb774fe21f730344907c8f02ebc30d4e5e9021142470df1433d23b6214ea26",
+    "experiments/round29_canonical/recovered.json": "85824cb2580d423feaab0b590d782541b192388ce3cd9ee910ec3bcf1c1a6536",
+    "experiments/round29_canonical/reproduce.py": "c8ca846432af1776797f9aba822c1c588f403cdf3c49d01708ebecebb8f0a87d",
+    "experiments/round29_canonical/runs.md": "6418e94ab3601e76a6605f922e2e441cba6a80f0e9c6f8c404f41dbe66cc9906",
+    "experiments/round29_canonical/structure.json": "b08eafe0ab702fda509ac7d6ef976621c7447adb766d9111b0b6c383591afb81",
+    "experiments/round29_canonical/structure.py": "bf889ec677bd7dfe313263725af5146303aa575823dca9c50a19b44ee7489364",
+    "experiments/round29_canonical/verification.json": "5467f2b9ada405efb229c2bbe3a58e89fe094062bf12da036fa5bbf8763f4faf",
+    "experiments/round29_claude/approval_scope.md": "32bd24b800245cf299257b8707ce20ee2f2c5a16c7f000994dcb37137c58c5b4",
+    "experiments/round29_claude/assessment.md": "924b1426d58acec193b8ded9d6cfa99d99b5e1b9076becb7dcc3292d7f866752",
+    "experiments/round29_claude/command.json": "518999222d18745ae67cd67b56b63dfc9a3333ac93f0da0d4764ec2a4c0238f4",
+    "experiments/round29_claude/input_snapshot.json": "735b8827d8a238a130d08e8824463cb9ed0c892631fbe2c3dd6912b97b2045f5",
+    "experiments/round29_claude/invocation.py": "fa6c956407c3ebb23fd6ce7c8e9facb82fd530aa256cd9824b942bdad4c32a05",
+    "experiments/round29_claude/metadata.json": "5da86cd990a5ed11556059c938373c8c2a7ed2647deca7c96386eb4d76b9584f",
+    "experiments/round29_claude/prompt.txt": "c485af18f6bc23d419c11260b95f5a069c49c2e3bd36a96561bd34936a174c8e",
+    "experiments/round29_claude/result.json": "4eb3a613155a8bbe20e17f39e7d36347d8a00a47e7135c7ab5a836d26a3e54c9",
+    "experiments/round29_claude/review.md": "39d0ce4cc1ebeea02f645732c0b5c1d7f9c8667450cbdd35018d4393dad31d8d",
+    "experiments/round29_claude/run.json": "b2afe7de463116a0e8cc5bbb16953e8b3ffb7c05af590f2b35d4ca06c3c698c9",
+    "experiments/round29_claude/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "literature/round29.md": "2b5aa7408d20635418925234d3aaa5756ae7322b8f24ccb8fa6d1209c20dca02",
+    "proofs/canonical_two_group_rationality.md": "e056a2712bbfb95a0a7932ee3e8d2ec452bdfa1cb783f065c530d5c43ef6b1f4",
+    "proofs/constant_support_global_optimizer.md": "f210d40f950033ed080213a2f6a9c82b171a11e787c7302342aac5de8b1d4c11",
+    "proofs/sparse_marking_rationality.md": "98cb3f7ef77dd256d9bf0f86711368d43b29210f8f28f27a1299da373f9aa4db",
+    "reports/round29_review.md": "f02d4e53d1a6a1c0871c5d4a8df93950ef120239aef860f205b19b68a49a5237"
+  },
+  "sol": {
+    "checked_hashes": 28,
+    "conditional_strata": 4,
+    "curved_active": 7,
+    "deterministic_certificate": true,
+    "deterministic_verification": true,
+    "distinct_projections": 14,
+    "global_cases": 2,
+    "label_cells": 2430,
+    "rejected_archived_failure": 1,
+    "rejected_mutations": 18,
+    "seconds": 0.941609,
+    "status": "PASS"
+  },
+  "status": "PASS"
+}

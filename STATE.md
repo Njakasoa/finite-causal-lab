@@ -3,6 +3,36 @@
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
 
 
+## Vingt-neuvième boucle — support constant et nouvelle classe rationnelle
+
+Base202e357. CS améliore UD : direction propre commune zL=−r,zH=m−r,
+5variables de potentiel,6marges indépendantes par couche,17variables réelles
+au total. Fixer un potentiel optimal puis appliquer la complémentarité donne
+un optimum global sur16orbites au plus. Le témoin est algébrique dans un corps
+de degré absolument borné ; des témoins rationnels l'approchent sur le même
+support. Les orbites ne bornent pas les cellules étiquetées ni la mémoire.
+Aucun moteur QE ou formalisation compilée ; rationalité générale ouverte.
+
+NX proposé par Claude, relu root/Sol : rationalité à T3 sous deux inégalités
+de marquage peu dense, huit catégories positives. Exemple m13r6q26mod63,
+conditions37/42 et20/21 ; valeur non calculée. Sol certifie E56/27 pour
+m9r4q6 et E55473/20123 pour m14r5q93. Ce dernier réfute les contrastes
+communs entre groupes : différence57/40246. L'unicité du potentiel est
+justifiée par connexité du couplage, pas par la seule coercivité de B0.
+Arête exposée nonfactorisée de rang4 : obstacle de méthode, pas irrationalité.
+
+Quatre contrôles de support,370orbites,94transferts ;13mutations root rejetées.
+Sol : deux couplages globaux, arête exposée, quatre strates factorisées et
+18mutations rejetées. NX contrôlé en rationnels séparément de sa preuve.
+Un lot Sol6.1Max et une revue ClaudeOpus5.5High,804,759s sur plafond1800s,
+modèle servi confirmé, seuls deux documents autorisés. Audit primaire GPW1987
+complet sur §§2–5 ; plusieurs antécédents proches restent inaccessibles.
+Nouveauté et portée majeure externes non établies. Objectif toujours actif.
+Validation complète PASS :415tests en49,515s, toutes les reproductions exactes,
+total178,869s. Lot29 en2,216s,48empreintes,31mutations et1archive défectueuse
+rejetées ; journaux reports/round29_validation.log et round29_reproduction.log.
+Registre FCL146–153. Aucun push ou publication. Objectif actif.
+
 ## Vingt-huitième boucle — profil canonique global et dimension uniforme
 
 Base19f1ee0. PB prouve que le profil minimal N0 avec comptes hauts aussi

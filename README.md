@@ -3,23 +3,28 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Un profil canonique atteint toujours l’optimum global — 10 octobre 2026.**
-La [preuve PB](proofs/population_balancing_global.md) résout la suffisance
-universelle de la norme minimale : les nombres de sommets hauts marqués peuvent
-être choisis aussi équilibrés que possible entre les tours. Elle élimine la
-recherche discrète de profils dans le problème asymptotique IG.
+**Un optimum global sur au plus 16 orbites — 10 octobre 2026.**
+La [preuve CS](proofs/constant_support_global_optimizer.md) donne un couplage
+limite optimal porté par au plus **16 orbites**, indépendamment de la mémoire
+m et de l’horizon T. Une orbite peut contenir beaucoup de cellules ; cette
+borne ne réduit pas à16 le nombre d’états persistants.
 
-La [réduction UD](proofs/uniform_dimension_global_algorithm.md) donne alors
-un programme exact à **au plus24variables réelles**, indépendamment de la mémoire
-et de l’horizon, avec O(T^5)contraintes quadratiques. L’élimination réelle
-classique implique un degré algébrique uniformément borné et un algorithme
-exact théorique polynomial en T numérique et la taille binaire des autres
-paramètres. Aucun moteur d’élimination n’a été exécuté.
+La [preuve PB](proofs/population_balancing_global.md) sélectionne un profil
+canonique global. CS ramène ensuite la formulation UD à **17 variables réelles**
+et O(T^5)contraintes quadratiques. Un témoin algébrique existe dans un corps
+de degré absolument borné, et des témoins rationnels l’approchent sur le même
+support. L’algorithme exact polynomial en T numérique reste théorique ; aucun
+moteur d’élimination réelle n’est exécuté.
 
-Percée structurelle interne, fondée sur des preuves analytiques relues et des
-contrôles rationnels séparés. La nouveauté historique, la portée majeure externe
-et la formalisation compilée restent non établies ; voir [l’audit primaire](literature/round28.md)
-et [la revue](reports/round28_review.md). La rationalité globale générale et
+La [preuve NX](proofs/sparse_marking_rationality.md) établit aussi une nouvelle
+classe de rationalité à trois tours sous deux inégalités explicites, tandis
+qu’un [contre-exemple exact](proofs/canonical_two_group_rationality.md) réfute
+l’égalité des contrastes optimaux entre groupes de modes.
+
+Preuves analytiques relues et contrôles rationnels séparés. La nouveauté
+historique, la portée majeure externe et la formalisation compilée restent
+non établies ; voir [l’audit primaire](literature/round29.md) et
+[la revue](reports/round29_review.md). La rationalité globale générale et
 les optima à q fini restent ouverts. L’objectif de recherche demeure actif.
 
 ## Reproduire
@@ -35,9 +40,10 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round28_validation.log` :415tests passent en53,241secondes, puis
-toutes les reproductions exactes ; durée totale193,587secondes. Le nouveau
-lot contrôle50empreintes et rejette26certificats volontairement altérés.
+`reports/round29_validation.log` :415tests passent en49,515secondes, puis
+toutes les reproductions exactes ; durée totale178,869secondes. Le nouveau
+lot contrôle48empreintes et rejette31certificats volontairement altérés,
+ainsi qu’une archive d’essai défectueuse conservée.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
