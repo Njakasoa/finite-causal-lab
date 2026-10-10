@@ -492,6 +492,88 @@
         "reports/round6_validation.log"
       ],
       "novelty": "Vérification de témoins et arithmétique ; pas de formalisation compilée des théorèmes ni nouveauté autonome."
+    },
+    {
+      "id": "FCL-039",
+      "statement": "À deux tours et trois états, le minimum M(n,3) et le succès robuste M(n,3)^(-2) sont déterminés pour tout n positif ; deux familles quadratiques, deux cubiques, cas divisibles et petits cas. Les familles cubiques h>=1 ont une unique orbite de minimiseurs.",
+      "hypotheses": "Encodeur informé commun, noyaux joints dépendant du temps, préparation unique via E, aucune graine extérieure. Matrices entières non négatives, lignes et colonnes nulles autorisées.",
+      "dependencies": [
+        "FCL-031",
+        "FCL-034",
+        "quotient réel conditionnel aux marges ; exclusion des marges non équilibrées ; comparaison de Rayleigh entière"
+      ],
+      "status": [
+        "démontré analytiquement",
+        "revue contradictoire interne"
+      ],
+      "evidence": [
+        "proofs/integer_matrix_extrema.md",
+        "literature/round7.md",
+        "reports/round7_review.md"
+      ],
+      "novelty": "Outillage spectral connu et attribué ; couverture exacte non trouvée dans la recherche bornée. Originalité et portée non établies."
+    },
+    {
+      "id": "FCL-040",
+      "statement": "Pour m>=3 et n=m²-1, M(n,m)=(m-1+sqrt(m²+2m-3))/2. Tous les minimiseurs sont [[0,1^t],[1,C]] à permutations près, C entière non négative avec toutes ses marges m-1.",
+      "hypotheses": "Norme opérateur, somme entière prescrite, multiplicité permise, connexité non supposée.",
+      "dependencies": [
+        "FCL-034",
+        "Cioabă–Gupta–Marques2024 ; degrés carrés et quotient ; extension et égalité vérifiées"
+      ],
+      "status": [
+        "démontré analytiquement",
+        "revue contradictoire interne"
+      ],
+      "evidence": [
+        "proofs/near_square_integer_extrema.md",
+        "literature/round7.md"
+      ],
+      "novelty": "Adaptation explicite d’une preuve connue dans le cas simple ; pas une nouvelle méthode ni une priorité affirmée."
+    },
+    {
+      "id": "FCL-041",
+      "statement": "Six optima matriciels n7..12,m3 sont certifiés sur288925 matrices ;36 matrices binairesn7 sont contrôlées séparément. Trois modèles rationnels donnent23lois complètes de préparation.",
+      "hypotheses": "Couverture entière finie indépendante, mineurs principaux exacts, racines rationnellement encadrées ; interprétation opérationnelle conditionnelle à la preuve spectrale.",
+      "dependencies": [
+        "FCL-031",
+        "FCL-034",
+        "FCL-039",
+        "énumérations indépendantes et lois conditionnelles exactes"
+      ],
+      "status": [
+        "vérifié exactement",
+        "reproduit",
+        "revue contradictoire interne"
+      ],
+      "evidence": [
+        "experiments/round7/RESULTS.md",
+        "experiments/round7/certificate.json",
+        "experiments/round7/operational_certificate.json",
+        "certificates/integer_matrix_spectrum.py",
+        "certificates/integer_matrix_models.py",
+        "tests/test_integer_matrix_certificates.py",
+        "reports/round7_validation.log"
+      ],
+      "novelty": "Certificats finis, aucune formalisation compilée ni nouveauté autonome."
+    },
+    {
+      "id": "FCL-042",
+      "statement": "À n7,m3, restreindre A à0/1 augmente strictement la norme carrée minimale :3+2sqrt2 contre la plus grande racine de z³-11z²+33z-16. La restriction qP+reste échoue également.",
+      "hypotheses": "Deux tours, intersections de partitions ; les coefficients représentent le nombre de labels partageant une cellule, sans mémoire cachée.",
+      "dependencies": [
+        "FCL-039",
+        "FCL-041"
+      ],
+      "status": [
+        "démontré analytiquement",
+        "vérifié exactement"
+      ],
+      "evidence": [
+        "proofs/integer_matrix_extrema.md",
+        "experiments/round7/certificate.json"
+      ],
+      "novelty": "Contre-exemples ciblés à deux restrictions de recherche ; aucune impossibilité générale ni revendication de priorité."
     }
   ]
 }

@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Cinquième jalon : un simulateur commun à toutes les préparations, le 10 octobre 2026.**
+**Sixième jalon : trois états et deux tours, optimum pour tout nombre de préparations, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -22,7 +22,7 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round6_validation.log`.
+`reports/round7_validation.log`.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
@@ -32,6 +32,8 @@ remplacent pas.
 
 La sixième boucle ajoute **28 lois conditionnelles complètes**, trois calculs
 adaptatifs exhaustifs et un contre-exemple séparé avec graine extérieure.
+La septième couvre exactement **288 925 matrices entières**, les 36 matrices
+binaires du cas témoin et **23 lois conditionnelles** supplémentaires.
 
 Commandes individuelles :
 
@@ -72,8 +74,25 @@ et le succès optimal est `1/min ||A||₂²`, pour A de taille m×m et de somme 
 L'[optimum est fermé lorsque n<2m](proofs/robust_two_round_spectrum.md), par
 une forêt de chemins équilibrés. Il est aussi fermé pour
 [deux états et tout n](proofs/robust_two_state_two_round.md).
+La [classification à trois états](proofs/integer_matrix_extrema.md) résout
+désormais tout n à deux tours : deux familles quadratiques, deux familles
+cubiques, plus les cas divisibles et les petits cas. L'équilibre des marges
+est démontré dans ces familles ; il n'est pas supposé pour les exclure.
 Pour [trois symboles et deux états](proofs/robust_three_labels.md), tous les
 horizons sont résolus par trois formules selon T modulo trois.
+
+Pour n=7,m=3, la norme carrée optimale est la plus grande racine de
+`z³−11z²+33z−16`, environ 5,71871. Elle bat strictement le minimum
+`3+2sqrt(2)` obtenu en imposant des intersections de taille au plus un.
+Les coefficients entiers supérieurs à un sont donc nécessaires ici.
+La [vérification exhaustive](experiments/round7/RESULTS.md) couvre tous
+les cas n=7,…,12, sans retirer de lignes ou colonnes vides.
+
+Pour tout m>=3, la famille n=m²−1 a également un
+[optimum exact et tous ses minimiseurs](proofs/near_square_integer_extrema.md).
+Cette preuve adapte explicitement un argument connu de Cioabă–Gupta–Marques.
+L'[audit ciblé](literature/round7.md) distingue ces antécédents des résultats
+entiers étudiés ici ; la priorité de la classification 3×3 reste non établie.
 
 | Préparations n | États m | Tours T | Erreur robuste optimale |
 |---:|---:|---:|---:|

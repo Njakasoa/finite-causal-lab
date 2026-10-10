@@ -65,6 +65,8 @@ def main():
     print("Nonuniform witnesses and global count optima: independent exact checks PASS")
     round_six = json.loads(command(["-B", "-m", "experiments.round6.reproduce"], echo_output=False))
     print("Common-encoder preparations, adaptive policies and spectral witnesses: exact checks PASS")
+    round_seven = json.loads(command(["-B", "-m", "experiments.round7.reproduce"], echo_output=False))
+    print("Integer spectral optima, exhaustive matrix coverage and rational models: exact checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
                       "first_round_verified_cases": len(result["verified_cases"]),
                       "second_round_verified_cases": sum(len(item.get("verified_cases", [item]))
@@ -84,6 +86,9 @@ def main():
                       "external_seed_counterexamples": round_six["shared_seed_counterexamples"],
                       "spectral_models": round_six["spectral_models"],
                       "spectral_preparation_laws": round_six["spectral_preparation_laws_verified"],
+                      "integer_matrix_optima": round_seven["verified_global_matrix_optima"],
+                      "integer_matrices_covered": round_seven["covered_matrices"],
+                      "integer_matrix_model_laws": round_seven["preparation_laws_verified"],
                       "exhaustive_pairs": 256,
                       "verifier_sha256": sha256((ROOT / "certificates/verify.py").read_bytes()).hexdigest(),
                       "total_seconds": round(time.perf_counter() - started, 3)}, indent=2))

@@ -247,3 +247,18 @@ ainsi que C_P(d)=Lambda(H,d)^T pour le coût à préparation fixe. L'outil spect
 et le résultat sur les arbres sont connus ; leurs applications ne suffisent
 pas à revendiquer une nouvelle théorie. La recherche suivante doit examiner
 l'optimisation combinatoire contrainte et la portée opérationnelle restante.
+
+La septième boucle résout analytiquement cette optimisation à T=2,m=3
+pour tout n : `proofs/integer_matrix_extrema.md`. Les deux branches où
+le quotient réel ne se réalise pas en entiers sont traitées par une forme
+de Rayleigh strictement positive sur les perturbations restantes ; aucune
+hypothèse globale d'équilibre des marges n'est introduite sans preuve.
+Le cas n=7 montre que restreindre les intersections aux coefficients 0/1
+change l'optimum. Six cas n=7,…,12 sont aussi certifiés exhaustivement.
+
+À m variable, n=m²−1 est résolu avec caractérisation des cas d'égalité
+par adaptation d'une preuve connue ; voir `near_square_integer_extrema.md`
+et `literature/round7.md`. Les questions quantitatives ouvertes se déplacent
+vers m>=4 hors familles traitées, et T>=3 avec plus de trois labels.
+Résoudre une dimension ne permet pas de conclure une percée générale,
+ni une nouveauté sans couverture bibliographique et évaluation plus larges.

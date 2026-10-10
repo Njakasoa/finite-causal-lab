@@ -1,10 +1,69 @@
 # État reprenable — 10 octobre 2026
 
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
-La dernière boucle est un progrès : nouvelle initialisation uniforme sur
-les préparations, théorèmes exacts, antécédent couvrant découvert, certificats
-validés. Ne pas appeler cela une percée majeure acquise : priorité et portée
-restent non établies. Aucun blocage ni autorisation manquante. Même cible C3.
+La dernière boucle est un progrès : optimum à trois états et deux tours
+pour TOUT nombre de préparations, famille à dimension variable, antécédents
+précis et certificats exhaustifs. Ne pas appeler cela une percée majeure
+acquise : priorité et portée restent non établies. Aucun blocage ni
+autorisation manquante. Même cible C3 et contrat de préparation commune.
+
+## Septième boucle : trois états, toutes les sommes
+
+Poser M(n,m)=min ||A||_2 sur matrices entières non négatives m×m de somme n.
+À deux tours, succès s=M^(-2). La preuve integer_matrix_extrema.md détermine
+M(n,3) pour tous n>0, sans supposer l'équilibre des marges : elle l'impose
+par une exclusion utilisant la somme des carrés des degrés.
+
+n<=3 : M=1 ; n=3q : M=q ; n5 : M=2cos(pi/7).
+Pour n=3q+1,q impair : M=(q-1+sqrt(9q²+14q+9))/4.
+Pour n=3q+2,q pair positif : M=(q+2+sqrt(9q²+4q+4))/4.
+Pour n=3q+1,q=2h,h>=1 : M est Perron de
+[[0,h+1,h],[h+1,0,h-1],[h,h-1,1]], polynôme
+z³-z²-(3h²+2)z-(2h³-h²-4h-1).
+Pour n=3q+2,q=2h+1,h>=1 : M est Perron de
+[[0,h+1,h],[h+1,0,h+1],[h,h+1,1]], polynôme
+z³-z²-(3h²+4h+2)z-(2h³+3h²-1).
+Les deux familles cubiques ont une unique orbite sous permutations
+indépendantes des lignes et colonnes. Pas d'unicité générale dans les autres.
+
+Étape décisive : la relaxation à marges équilibrées donne un quotient 2×2.
+Pour les parités obstructives, la case singleton a>=1 coûte strictement trop ;
+à a=0, sym(A)=C+(x+y)D/2+dL, x,y,d>=0. Le vecteur de Perron de C a un ordre
+strict qui rend v^t Dv et v^t Lv positifs. Cela prouve le minimum entier,
+pas seulement sa découverte dans une grille. Voir sections5.1–5.3.
+
+n7 : M² est la plus grande racine de z³-11z²+33z-16 (~5,71871), strictement
+sous le minimum binaire3+2sqrt2 (~5,82843). Le raccourci qP+reste est également
+réfuté. Aucun contre-exemple à l'équilibre général des marges n'est conclu.
+
+Famille m>=3,n=m²-1 : M=(m-1+sqrt(m²+2m-3))/2. TOUS les minimiseurs sont,
+à permutations près, [[0,1^t],[1,C]], C entière non négative de taille m-1
+avec toutes ses marges m-1. Preuve near_square_integer_extrema.md : extension
+explicitement attribuée de Cioabă–Gupta–Marques2024, sans connexité supposée.
+Relectures indépendantes : root et counterexamples pour cette famille ;
+root, counterexamples et kernel pour la classification3×3.
+
+Audit literature/round7.md : Cioabă–Gupta–Marques2024, thèse Gupta2025,
+Kostić et al.2024 et Cheng–Weng2025 lus dans les passages identifiés.
+Les quotients et comparaisons Perron sont connus, y compris sans connexité.
+Aucun énoncé couvrant toute la classification entière3×3 n'a été identifié
+par cette recherche bornée ; nouveauté NON établie. Schwarz1964 non obtenu.
+
+Validation : python3 -B reproduce.py PASS,113tests en8,602s,total16,758s.
+Journal reports/round7_validation.log. Six optima exacts n7..12 sur288925
+matrices, tous blocs vides inclus ;36 matricesbinairesn7 contrôlées en plus.
+19types minimaux, toutes multiplicités certifiées. Générateur récursif,
+vérificateur indépendant étoiles/barres ; sept mineurs principaux entiers
+et intervalles de racines rationnels. Pas de filtre sur les marges.
+Trois modèles rationnels supplémentaires,23loisconditionnelles complètes.
+Succèsn7=1000000000/5718709703 ; n8=732050807/5464101614.
+N13/n14 : valeurs couvertes analytiquement ; pas de certificat exhaustif fini
+supplémentaire. Classification numérique n14 reste exploratoire.
+SHA certificate.json e192b6ad441c036a303c0a827f25a92a81461ffd61e1dd123dbb92cb4df089d8.
+SHA operational_certificate.json03ab54f5f1d88609e6c07daf2cb234ec01332ea8ebbcceb5d52e7bb18a634488.
+Le noyau src et les anciens certificats sont conservés. Seule l'empreinte du
+lanceur racine change dans le manifeste d'entropie antérieur. Aucun effet externe.
+
 
 ## Contrats : ne pas les confondre
 
@@ -86,7 +145,7 @@ elles-mêmes un nouvel outil. Le maillon opérationnel et l'optimisation
 combinatoire sous contraintes de parties restent les cibles à auditer.
 Aucune nouveauté conclue d'une recherche sans résultat ; pas Lean compilé.
 
-## Validation et archives
+## Validation et archives de la sixième boucle
 
 Commande python3 -B reproduce.py : PASS, 101 tests en 3,542 s,total7,554 s.
 Journal reports/round6_validation.log ; revue reports/round6_review.md.
@@ -126,29 +185,31 @@ Les 34 cas,4 régimes,10 histogrammes,256 paires et tout round5 passent encore.
 Audits antérieurs conservés : rang1 Kubjas–Rosen connu ; reset Yang2023 sous
 KL, TV locale Wu–Noé2010 ; sMPS/NTT positives et compatibilité des coupures.
 OpenAI catalogue au commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb, audit
-initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-038.
+initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-042.
 
 ## Prochaine action précise
 
-1. Exploiter l'antécédent positif : auditer l'optimisation extrémale des
-   multihypergraphes T-partis avec taille de chaque partie bornée. Ne pas
-   réinventer alpha-normal labeling ni relancer tout l'audit initial.
-2. Frontière quantitative concrète : T2,n>=2m,m>=3. La matrice entière
-   minimale reste à caractériser. Commencer n7,m3 et n8,m3 avec énumération
-   bornée des compositions de n en 9 cellules et bornes spectrales rationnelles
-   certifiées couvrant TOUTES les matrices, pas seulement des formes équilibrées.
-   Comparer les cas trouvés à une proposition générale avant de coder trop.
-3. Autre frontière : T>=3 avec plus de trois labels ; choisir une question
-   combinatoire précise suggérée par la réduction hypergraphique, pas un
-   nouveau vocabulaire. Préserver les limites d'horloge et de graine.
-4. Réexaminer la forme normale pour des cibles non constantes seulement si
-   l'extension reste contrôlée ; aucune généralisation implicite à toutes
-   les sources physiques, au quantique ou à une mémoire finale bornée.
+1. La frontière m3,T2 est maintenant résolue : ne pas recommencer n7/n8.
+   Pour m>=4, distinguer explicitement les familles déjà connues (n<2m,
+   divisibilité, n=m²-1) des paramètres ouverts. Cibles concrètes m4,n9
+   et n10, puis recherche structurelle à marges équilibrées et exclusion
+   indépendante des autres marges. Une preuve dimension générale compte
+   davantage qu'une accumulation de cas finis.
+2. Piste non démontrée à explorer : m pair,r=m/2, quotient minimal
+   [[1,q],[q,0]], réalisation entière en blocs réguliers. Vérifier quand
+   l'écart de variance2/m exclut vraiment les autres marges ; ne pas
+   extrapoler l'argument m3 sans cette vérification.
+3. Autre frontière : T>=3 avec plus de trois labels. La réduction par
+   hypergraphes est connue ; choisir une question combinatoire précise
+   où les contraintes de parties et les multiplicités font une différence.
+4. Audit ciblé de la classification discrète et des cas proches, sans
+   confondre maximum/minimum, rayon/norme, simple/multiple ou connexité.
+   Ne pas qualifier un résultat de percée sur la seule absence d'antécédent.
 
 ## Dépôt
 
 Branche codex/first-milestone, Git isolé, aucun distant. Commits antérieurs
-cedc528,28d0a81,60e0bc4,62a1838 ; ce jalon identifié par git log -1.
-Patch reports/fifth-milestone.patch basé sur 62a1838, hors suivi ; anciens
+cedc528,28d0a81,60e0bc4,62a1838,1c71f85 ; ce jalon identifié par git log -1.
+Patch reports/sixth-milestone.patch basé sur1c71f85, hors suivi ; anciens
 patchs conservés. Aucun push, publication, contact, paiement, licence,
 installation globale, tâche planifiée ou calcul laissé en arrière-plan.

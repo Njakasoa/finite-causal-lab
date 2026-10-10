@@ -1,0 +1,158 @@
+{
+  "archive_sha256": {
+    "experiments/round7/certificate.json": "e192b6ad441c036a303c0a827f25a92a81461ffd61e1dd123dbb92cb4df089d8",
+    "experiments/round7/operational_certificate.json": "03ab54f5f1d88609e6c07daf2cb234ec01332ea8ebbcceb5d52e7bb18a634488"
+  },
+  "commands": [
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/certificates/integer_matrix_spectrum.py",
+      "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round7/certificate.json"
+    ],
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/certificates/integer_matrix_models.py",
+      "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round7/operational_certificate.json"
+    ]
+  ],
+  "covered_matrices": 288925,
+  "discovery_sha256": {
+    "experiments/round7/audit_results.json": "3c932dcb7e9fcd813a5215a88c1cb5b4b855c5dd867fe29076ae5c2266322dfb",
+    "experiments/round7/calculation2.json": "1de88de41c4a114a19702039be9ef6be5a576e439dc068cc40cad746032ec3f2",
+    "experiments/round7/discovery.json": "1cafb87d8e6e5f290fe2713608f6643da47c95d68b390567e043e709598811af",
+    "experiments/round7/discovery_extension.json": "f02ebfbdd52525cc87db42d2788b0d511c7af7b7b8716a827713e405be8d4c7c"
+  },
+  "elapsed_seconds": 4.7260597749991575,
+  "independent_operational_check": {
+    "cases": [
+      {
+        "complete_law_support_sizes": [
+          6,
+          6,
+          5,
+          5,
+          6,
+          6,
+          6
+        ],
+        "minimum_success": "1000000000/5718709703",
+        "name": "seven_multiple",
+        "preparation_laws": 7,
+        "robust_distance": "4718709703/5718709703"
+      },
+      {
+        "complete_law_support_sizes": [
+          6,
+          6,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "minimum_success": "732050807/5464101614",
+        "name": "eight_simple",
+        "preparation_laws": 8,
+        "robust_distance": "4732050807/5464101614"
+      },
+      {
+        "complete_law_support_sizes": [
+          6,
+          6,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "minimum_success": "732050807/5464101614",
+        "name": "eight_multiple",
+        "preparation_laws": 8,
+        "robust_distance": "4732050807/5464101614"
+      }
+    ],
+    "certificate_sha256": "03ab54f5f1d88609e6c07daf2cb234ec01332ea8ebbcceb5d52e7bb18a634488",
+    "models": 3,
+    "preparation_laws_verified": 23,
+    "scope": "complete conditional word laws and rational comparisons; global extrema use the separate exhaustive spectral checker",
+    "verified": true
+  },
+  "independent_spectrum_check": {
+    "binary_n7": {
+      "matrices": 36,
+      "minimizers": 18,
+      "n": 7,
+      "types": 1
+    },
+    "cases": [
+      {
+        "matrices": 6435,
+        "minimizers": 36,
+        "n": 7,
+        "types": 1
+      },
+      {
+        "matrices": 12870,
+        "minimizers": 27,
+        "n": 8,
+        "types": 2
+      },
+      {
+        "matrices": 24310,
+        "minimizers": 55,
+        "n": 9,
+        "types": 5
+      },
+      {
+        "matrices": 43758,
+        "minimizers": 18,
+        "n": 10,
+        "types": 1
+      },
+      {
+        "matrices": 75582,
+        "minimizers": 36,
+        "n": 11,
+        "types": 1
+      },
+      {
+        "matrices": 125970,
+        "minimizers": 120,
+        "n": 12,
+        "types": 9
+      }
+    ],
+    "covered_matrices": 288925,
+    "scope": "Exact finite matrix optimization; operational meaning is conditional on the cited analytic reduction.",
+    "verified_binary_restrictions": 1,
+    "verified_global_matrix_optima": 6
+  },
+  "preparation_laws_verified": 23,
+  "provenance_checked": false,
+  "python": "3.12.3",
+  "random_seed": null,
+  "schema": "integer-matrix-reproduction-v1",
+  "scope": "Exhaustive exact finite matrix optima and complete conditional laws; the link to all common-encoder models uses the analytic spectral reduction.",
+  "source_sha256": {
+    "certificates/integer_matrix_models.py": "1b8c16b6459a9ec919df11546405f3704ca78f572aa74a81b9ca93d5caf9be02",
+    "certificates/integer_matrix_spectrum.py": "597d4ca299739769751477f5a146b4920d3126f45ce63aa413ebd315258f160c",
+    "certificates/robust_preparations.py": "aabbe0d5bb783eb8c3462b3cd5c7d381fedd209a11a178f0c94d3b99ed310c5e",
+    "certificates/robust_spectral.py": "59a31670219ef1d310deae417b7934de5cdbdf2f577b3d9386d1153d743b9e8a",
+    "experiments/round6/build.py": "d451325de3ca51fccc4bf05f3cbd34ee13079d7cb4e3a041e3ef110b6c9d94a0",
+    "experiments/round6/spectral.py": "e42a18c9d6701e259ad8f14017f9131cfb2249cfedcf7349ad5cdb55d8a16ecf",
+    "experiments/round7/audit.py": "40070a9eaacc683bc2b65d3adec77bc1686b4d058335afb66efbbc8e7aedd945",
+    "experiments/round7/build.py": "c0f0589248b50661de51a4378b0a66e2fffaa1261d9d54661318993e9a36fd49",
+    "experiments/round7/discover.py": "7802c87983f30f1fa085b62b19e6f43972cada2f81382eb257e6c042b236e078",
+    "experiments/round7/operational.py": "4c2ec6dff44e118b8e2db226f749ad9d599b5ad15d96728ee88266ad0b3753eb",
+    "experiments/round7/reproduce.py": "00de31aad5e96a7b652a1e735db45f019e0d484048e4006efacaef975478be15"
+  },
+  "verified": true,
+  "verified_binary_restrictions": 1,
+  "verified_cases": 3,
+  "verified_global_matrix_optima": 6,
+  "workers": 1
+}
