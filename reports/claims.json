@@ -1,6 +1,6 @@
 {
   "audit_date": "2026-10-10",
-  "note": "Les calculs exacts contrôlent des certificats finis ; la portée universelle de FX utilise en plus une borne de degré prouvée et des signes par coefficients. Aucune formalisation compilée.",
+  "note": "Preuves analytiques et certificats finis distingués ; CP utilise le glouton classique de Gale, VP concerne des profils contraints non minimaux. Aucune formalisation compilée.",
   "claims": [
     {
       "id": "FCL-001",
@@ -1420,6 +1420,84 @@
         "experiments/round20/reproduce.py"
       ],
       "novelty": "Méthode classique ; certificat local, pas formalisation compilée."
+    },
+    {
+      "id": "FCL-096",
+      "statement": "Les profils centraux entiers sont exactement ceux dont les degrés sont entiers dans [0,q+sigma], les sommes centrées par mode nulles et le total haut nul. Une construction par couches les réalise.",
+      "hypotheses": "m,T>=2,0<r<m,q>=0 et masses centrales a,b>=0 ; contrat IG.",
+      "dependencies": [
+        "CP.1–3",
+        "critère binaire et glouton de Gale1957"
+      ],
+      "status": [
+        "preuve analytique constructive",
+        "contrôles entiers indépendants"
+      ],
+      "evidence": [
+        "proofs/variance_escape.md",
+        "experiments/round21/check_finite_fibres.py",
+        "experiments/round21/finite_fibres.json",
+        "experiments/round21_escape/profile_feasibility.json",
+        "experiments/round21_escape/verify_profiles.py",
+        "tests/test_central_profile_feasibility.py"
+      ],
+      "novelty": "Outil classique de Gale ; nouveauté de l’application à IG non établie."
+    },
+    {
+      "id": "FCL-097",
+      "statement": "D_s dans IG admet une description finie explicite par congruences, sommes nulles, borne de norme et contraintes persistantes u=0 ou1. P_deg=lcm(den uL,den uH) suffit pour la limite q³(M_q−lambda_q).",
+      "hypotheses": "m,T,r fixés avant q ; seuil CP.5 ; P_deg pas nécessairement minimale ; h=0 garde les contraintes complémentaires.",
+      "dependencies": [
+        "IG",
+        "CP.4–6",
+        "FCL-096"
+      ],
+      "status": [
+        "preuve analytique",
+        "aucune formalisation compilée"
+      ],
+      "evidence": [
+        "proofs/variance_escape.md"
+      ],
+      "novelty": "Non établie ; périodicité et outil de faisabilité classiques, application spécifique à auditer."
+    },
+    {
+      "id": "FCL-098",
+      "statement": "Pour m3,T2,r1,q impair et profil (a,−a,0),(b,−b,0), a,b entiers, l’énergie optimale quitte strictement la face de variance minimale si et seulement si 0<min(|a|,|b|)<max(|a|,|b|)/2.",
+      "hypotheses": "Minimum contraint au profil fixé ; profils non minimaux. Le profil nul conserve l’optimum global GH. Aucune nouvelle constante globale.",
+      "dependencies": [
+        "VP.1–5",
+        "identité inverse scalaire",
+        "construction entière"
+      ],
+      "status": [
+        "preuve analytique",
+        "certificat rationnel indépendant"
+      ],
+      "evidence": [
+        "proofs/variance_escape_profiles.md",
+        "certificates/variance_escape_profiles.py",
+        "experiments/round21/profile_certificate.json",
+        "tests/test_variance_escape_profiles.py"
+      ],
+      "novelty": "Non établie ; calcul élémentaire et relation classique à la moyenne conditionnelle."
+    },
+    {
+      "id": "FCL-099",
+      "statement": "Pour T2 et delta=(u,v), l’énergie inverse étendue est >=max(||u||²,||v||²). Si ||v||>=||u||, égalité à ||v||² équivaut à Bv=−u.",
+      "hypotheses": "B doublement stochastique ; singularités permises ; contraintes de couches maintenues si présentes.",
+      "dependencies": [
+        "VP.6",
+        "principe variationnel quadratique"
+      ],
+      "status": [
+        "preuve analytique"
+      ],
+      "evidence": [
+        "proofs/variance_escape_profiles.md",
+        "literature/round21.md"
+      ],
+      "novelty": "Pas de nouveauté revendiquée pour l’identité barycentrique ni l’ordre convexe."
     }
   ]
 }

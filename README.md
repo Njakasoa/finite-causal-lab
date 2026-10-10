@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Dix-neuvième jalon vérifié : famille infinie et constante exacte, le 10 octobre 2026.**
+**Vingtième jalon vérifié : faisabilité entière explicite, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -22,8 +22,8 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round20_validation.log` : 368 tests passent en 55,172 secondes, puis
-tous les certificats sont reproduits ; durée totale 136,185 secondes.
+`reports/round21_validation.log` : 383 tests passent en 53,802 secondes, puis
+tous les certificats sont reproduits ; durée totale 130,380 secondes.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
@@ -66,6 +66,14 @@ La dix-neuvième ajoute un certificat dual sur90cellules,864calendriers,
 quatre témoins ternaires à cinq tours et **16 tests**.
 La vingtième ajoute une famille infinie, un certificat algébrique universel,
 une revue indépendante de86identités et **10 tests** supplémentaires.
+
+La vingt et unième rend explicites les profils entiers réalisables et leur
+période suffisante : par exemple27→3 pour m4,T3,r1. Elle ajoute85profils,
+170réalisations,56couches génériques, une comparaison exhaustive indépendante
+sur59911multisets et15tests. Elle classe aussi une sortie de face de variance
+pour des profils contraints non minimaux : aucune nouvelle constante globale
+ne suit de ces contre-exemples. Preuves CP dans `proofs/variance_escape.md`
+et VP dans `proofs/variance_escape_profiles.md` ; audit primaire Gale1957.
 
 Commandes individuelles :
 

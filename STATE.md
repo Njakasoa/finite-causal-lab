@@ -2,6 +2,44 @@
 
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
 
+## Vingt et unième boucle : faisabilité explicite et profils contraints
+
+Baseca269e5f173026cdad3369c0da819cb6d7ba86b6. CP (proofs/variance_escape.md)
+caractérise exactement les profils centraux réalisables par intégralité,
+bornes des degrés et sommes prescrites. Le glouton classique de Gale,
+appliqué séparément aux couches puis aux labels, fournit chaque réalisation.
+D_s de IG devient explicite ; P_deg=lcm(den uL,den uH) divise P0 et suffit
+pour la limite. Seuil rationnel et cas h0,k0,kT−1 traités ; période minimale
+non revendiquée. Relecture root CP.1–6 ; contrôle indépendant exhaustif :
+13cas,59911multisets,69profils, ensembles prédits/réalisés identiques.
+Lot CP :85profils/170réalisations,56couches,7rejets,8369cellules,7tests.
+Périodes suffisantes :27→3 pour m4T3r1,108→9 pour m5T3r2.
+20optima de profils minimaux sont certifiés sur la face ; les balayages
+585profils T3 et532profils T4/T5 restent des recherches bornées négatives.
+
+VP (proofs/variance_escape_profiles.md) classifie une sortie stricte de face
+pour les profils FIXÉS (a,−a,0),(b,−b,0), m3,T2,r1,q impair : exactement
+0<min(|a|,|b|)<max(|a|,|b|)/2. Exemple1,3 : énergie18 contre56/3 sur la face,
+variance16 contre14. Ces profils ne sont pas minimaux : le profil nul atteint
+GH globalement.81cas,16sorties,486calendriers et8tests ciblés passent.
+Les recherches au profil minimal ne donnent aucune sortie certifiée.
+
+Délégation : un lot Sol6.1Max, un lot ClaudeOpus5.5High via CLI WSL.
+Le lot Claude atteint590,028s sans réponse ; modèle servi non confirmé.
+Seuls tâche et deux documents autorisés envoyés. Aucun résultat attribué
+à cette tentative. Le refus automatique d'un nouveau chemin sous-agent
+est consigné ; CP reste dans son chemin initialement autorisé.
+
+Validation globale PASS :383tests en53,802s, toutes reproductions exactes,
+total130,380s. Nouveau lot :3certificats régénérés identiquement,
+53empreintes,8corruptions supplémentaires rejetées,1,899s. Journaux
+reports/round21_validation.log et round21_reproduction.log. Patch du
+vingtième jalon basé surca269e5, dernier commit via git log -1.
+
+Registre FCL-096 à099 ; revue reports/round21_review.md ; audit Gale1957
+et Leskelä–Vihola2015 dans literature/round21.md. Strassen1965 non vérifié
+directement. Nouveauté, importance majeure et formalisation compilée ouvertes.
+
 ## Vingtième boucle : famille infinie et constante universelle
 
 Base1e3dd0bd6820c67ec616d6bd8fc5278598bdb887. FC couvre r pair>=2,T3,
@@ -787,14 +825,15 @@ Les 34 cas,4 régimes,10 histogrammes,256 paires et tout round5 passent encore.
 Audits antérieurs conservés : rang1 Kubjas–Rosen connu ; reset Yang2023 sous
 KL, TV locale Wu–Noé2010 ; sMPS/NTT positives et compatibilité des coupures.
 OpenAI catalogue au commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb, audit
-initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-095.
+initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-099.
 
 ## Prochaine action précise
 
-1. Préserver IG, AC, SC, VO, FC, FX, QC et leurs contre-exemples.
+1. Préserver IG, AC, SC, VO, FC, FX, QC, CP, VP et leurs contre-exemples.
 2. Chercher une condition structurelle distinguant les optima qui restent
    sur la face de variance minimale de ceux qui doivent augmenter la variance.
-   FX fournit une famille du premier type ; il ne prouve pas l'universalité.
+   FX fournit une famille du premier type ; VP réfute l'universalité pour
+   les profils contraints non minimaux. Exploiter CP pour les profils minimaux.
 3. Auditer précisément la formule et le mécanisme dans les textes primaires
    de c-optimalité contrainte, arrondis de plans et couplages extrémaux.
    La nouveauté et l'importance majeure restent ouvertes.
@@ -819,5 +858,6 @@ reports/fifteenth-milestone.patch, basé sur 317b5de ; dernier commit via git lo
 Le seizième utilise reports/sixteenth-milestone.patch, basé sur abbcf1b.
 Le dix-huitième utilise reports/eighteenth-milestone.patch, basé sur9dfacdb.
 Le dix-neuvième utilise reports/nineteenth-milestone.patch, basé sur1e3dd0b.
+Le vingtième utilise reports/twentieth-milestone.patch, basé surca269e5.
 Aucun push, publication, contact, paiement, licence,
 installation globale, tâche planifiée ou calcul laissé en arrière-plan.

@@ -837,3 +837,20 @@ sur la face de variance minimale et quand il doit la quitter. La famille
 FX démontre le premier comportement malgré l'échec de l'équation propre ;
 ne pas en déduire un principe universel. La nouveauté et la portée majeure
 restent ouvertes après l'audit primaire round20.
+
+
+## Jalon de la boucle 21 — profils entiers explicites
+
+CP supprime le quantificateur existentiel de graine dans IG : les degrés
+entiers dans leurs bornes, les sommes centrées par mode et le total haut
+caractérisent la faisabilité. Le seuil explicite assure toutes les grandes
+valeurs de q compatibles. La période suffisante devient P_deg des degrés ;
+les restrictions persistantes u=0 ou1 sont essentielles, notamment h=0.
+Preuve constructive dans proofs/variance_escape.md, outil attribué à Gale1957.
+
+VP démontre une sortie stricte de face pour des profils contraints non
+minimaux et la classe complètement dans une famille à trois états/deux tours.
+Il ne change pas la constante globale (profil nul réalisable). La question
+au profil minimal reste ouverte après les recherches bornées de cette boucle.
+Exploiter désormais CP pour explorer ou exclure structurellement cette sortie,
+sans confondre la face arithmétique AC avec la vraie face minimale du polytope.

@@ -1,0 +1,22 @@
+test_all_layer_degrees_fixed (test_variance_escape_profiles.VarianceEscapeProfileTests.test_all_layer_degrees_fixed) ... ok
+test_face_cannot_replace_optimum (test_variance_escape_profiles.VarianceEscapeProfileTests.test_face_cannot_replace_optimum) ... ok
+test_integer_recovery_period (test_variance_escape_profiles.VarianceEscapeProfileTests.test_integer_recovery_period) ... FAIL
+test_integer_seed_profile (test_variance_escape_profiles.VarianceEscapeProfileTests.test_integer_seed_profile) ... ok
+test_inverse_must_hold_in_full_space (test_variance_escape_profiles.VarianceEscapeProfileTests.test_inverse_must_hold_in_full_space) ... ok
+test_missing_zero_boundary (test_variance_escape_profiles.VarianceEscapeProfileTests.test_missing_zero_boundary) ... ok
+test_profiles_and_integer_recovery (test_variance_escape_profiles.VarianceEscapeProfileTests.test_profiles_and_integer_recovery) ... ok
+
+======================================================================
+FAIL: test_integer_recovery_period (test_variance_escape_profiles.VarianceEscapeProfileTests.test_integer_recovery_period)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/tests/test_variance_escape_profiles.py", line 34, in test_integer_recovery_period
+    self.reject(lambda d:d['cases'][48].update(period=2),'integer block')
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/tests/test_variance_escape_profiles.py", line 14, in reject
+    with self.assertRaisesRegex(ValueError,reason):verify(doc)
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.174s
+
+FAILED (failures=1)

@@ -91,6 +91,8 @@ def main():
     print("Variance obstruction, exact global dual and ternary five-round witnesses: checks PASS")
     round_twenty = json.loads(command(["-B", "-m", "experiments.round20.reproduce"], echo_output=False))
     print("Infinite forced-covariance family, universal rational optimum and stability: checks PASS")
+    round_twenty_one = json.loads(command(["-B", "-m", "experiments.round21.reproduce"], echo_output=False))
+    print("Central degree feasibility and constrained-profile variance escapes: checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
                       "first_round_verified_cases": len(result["verified_cases"]),
                       "second_round_verified_cases": sum(len(item.get("verified_cases", [item]))
@@ -163,6 +165,7 @@ def main():
                       "attainment_scan": round_nineteen["scans"]["expanded_scan.jsonl"],
                       "forced_covariance_family": round_twenty["universal"],
                       "covariance_stability": round_twenty["claude_audit"],
+                      "central_profile_and_variance_checks": {k:v for k,v in round_twenty_one.items() if k not in ("sha256", "elapsed_seconds")},
                       "exhaustive_pairs": 256,
                       "verifier_sha256": sha256((ROOT / "certificates/verify.py").read_bytes()).hexdigest(),
                       "total_seconds": round(time.perf_counter() - started, 3)}, indent=2))
