@@ -71,6 +71,8 @@ def main():
     print("Four-state optima and rounded spectral-gap constructions: exact checks PASS")
     round_ten = json.loads(command(["-B", "-m", "experiments.round10.reproduce"], echo_output=False))
     print("Sharp asymptotic constructions and rational spectral brackets: exact checks PASS")
+    round_eleven = json.loads(command(["-B", "-m", "experiments.round11.reproduce"], echo_output=False))
+    print("Sparse memory models and dense three-round calendar exclusions: exact checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
                       "first_round_verified_cases": len(result["verified_cases"]),
                       "second_round_verified_cases": sum(len(item.get("verified_cases", [item]))
@@ -99,6 +101,11 @@ def main():
                       "rounded_gap_instances": round_eight["verified_rounded_gap_instances"],
                       "double_rounded_witnesses": round_ten["verified_witnesses"],
                       "double_rounded_positive_minors": round_ten["positive_leading_minors"],
+                      "sparse_memory_models": round_eleven["sparse_models"],
+                      "sparse_memory_complete_laws": round_eleven["complete_laws"],
+                      "three_round_calendar_types": round_eleven["dense_calendar_types"],
+                      "three_round_calendar_exclusions": round_eleven["dense_calendar_exclusions"],
+                      "three_round_integer_tensors": round_eleven["dense_integer_tensors"],
                       "exhaustive_pairs": 256,
                       "verifier_sha256": sha256((ROOT / "certificates/verify.py").read_bytes()).hexdigest(),
                       "total_seconds": round(time.perf_counter() - started, 3)}, indent=2))

@@ -330,3 +330,29 @@ perturbation et énergie inverse ; McKee 2018 est maintenant accessible et lu.
 Les outils sont connus. La nouveauté de la constante et de la réduction
 opérationnelle reste non établie. La structure complète des minimiseurs et
 les horizons T>=3 restent ouverts ; l’objectif majeur n’est pas déclaré atteint.
+
+
+## Onzième boucle : mémoire exacte jusqu’à l’erreur 3/4, tous horizons
+
+Le contrat robuste et son interface modulaire sont conservés. Pour T>=2,
+n>m et D=T(n−m)<n, le succès exact vaut sigma_L=1/[4cos²(pi/(L+2))],
+L=ceil(n/(n−D)). Le signe de s−1/4 est exactement celui de n−D.
+Le nombre minimal d’états pour epsilon<3/4 est
+ceil(((T−1)n+ceil(n/K))/T), avec K=max{a:sigma_a>=1−epsilon} ; au bord
+epsilon=3/4, il est ceil((T−1)n/T). Tolérances rationnelles : réalisateurs
+rationnels possibles. Voir proofs/sparse_memory_threshold.md.
+
+La preuve globale passe par l’absence de cycles d’incidence puis applique
+le minimum spectral connu au chemin lâche. Les capacités de chaque part
+sont réalisées par un coloriage temporel explicite. L’audit round11 attribue
+l’outil à Zhang–Li–Guo et Lu–Man. Ce transfert étend la portée du modèle,
+mais ne constitue pas à lui seul une nouveauté spectrale ou une percée majeure.
+
+À T3,m2,n5/n7, une classification exhaustive de 4224tenseurs et146types
+prouve l’échec de la répétition P,Q,P d’un calendrier T2 optimal. Les lois
+restent arbitraires et sont exclues par le dual exact ; le calendrier
+optimal est classé sans formule fermée pour son succès. La liberté de
+choisir une troisième partition différente reste une piste compatible.
+L’équilibre de chaque partition n’est ni réfuté ni démontré en général.
+La prochaine cible précise est le régime dense m2,T3,n impair, avec audit
+et contre-exemples avant toute généralisation des deux gagnants certifiés.

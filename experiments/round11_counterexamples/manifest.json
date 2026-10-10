@@ -1,0 +1,47 @@
+{
+  "command": "python3 experiments/round11_counterexamples/certify.py --build",
+  "files": {
+    "certificate.json": "8016428e49935e389c14b0538d1bd88d76e8478ff308e8b5ca7d46ca434a3a11",
+    "certify.py": "47dd2c46d6e78ac2782db03b3db592d6e0fe8e415f3185b0340df2bac74db4d4",
+    "exploration.json": "7bf43616a281009e75a5532f927a58cf36db81cfae0a2b3ac7d7d5effc10be65",
+    "explore.py": "6768939053eacf632211afa42af233c3ed9f7580949bb57b1f375420b1fc07b4"
+  },
+  "verified": [
+    {
+      "all_optimal_normal_form_partitions_balanced": true,
+      "all_other_types_strictly_below": "59/1000",
+      "excluded_types": 31,
+      "n": 5,
+      "success_lower_bound": "4322781189/72332302300",
+      "verified_types": 32,
+      "winning_type": [
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "all_optimal_normal_form_partitions_balanced": true,
+      "all_other_types_strictly_below": "9/400",
+      "excluded_types": 113,
+      "n": 7,
+      "success_lower_bound": "93242088/4139133965",
+      "verified_types": 114,
+      "winning_type": [
+        0,
+        0,
+        1,
+        2,
+        1,
+        2,
+        1,
+        0
+      ]
+    }
+  ]
+}

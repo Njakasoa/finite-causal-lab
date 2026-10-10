@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Neuvième jalon : constante exacte de l’écart entier en toute dimension, le 10 octobre 2026.**
+**Dixième jalon : mémoire minimale exacte jusqu’à l’erreur 3/4, tous horizons, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -22,7 +22,7 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round10_validation.log` : 140 tests passent, puis tous les certificats.
+`reports/round11_validation.log` : 156 tests passent, puis tous les certificats.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
@@ -40,6 +40,9 @@ et cinq constructions d'approximation en dimension cinq à dix.
 La dixième ajoute **16 constructions à deux arrondis**, avec encadrements
 rationnels de largeur 2^−192 et 85 mineurs dominants positifs recalculés
 indépendamment. Ces témoins n'ajoutent aucune optimalité finie certifiée.
+La onzième ajoute **12 modèles et 278 lois complètes** ; elle classe aussi
+les calendriers optimaux de deux problèmes à trois tours, parmi **4 224
+tenseurs**, par 144 exclusions rationnelles sur 146 types de symétrie.
 
 Commandes individuelles :
 
@@ -49,7 +52,45 @@ PYTHONPATH=src python3 -m experiments.run --output /tmp/finite-causal-results
 python3 certificates/verify.py /tmp/finite-causal-results/certificate.json
 ```
 
-## Une constante exacte dans chaque dimension
+## Mémoire minimale à tout horizon, jusqu’à une erreur TV de 3/4
+
+Dans le contrat robuste avec un même encodeur et un même simulateur pour
+toutes les préparations et politiques adaptatives, noter s le succès de
+reproduire tout le transcript ; l’erreur est 1−s. Pour T>=2 et n>m, poser
+`D=T(n−m)`. La [preuve générale](proofs/sparse_memory_threshold.md) donne
+
+\[
+D<n:\quad s=\frac{1}{4\cos^2(\pi/(L+2))},
+\qquad L=\left\lceil\frac{n}{n-D}\right\rceil.
+\]
+
+Le seuil est exact : s est supérieur, égal ou inférieur à 1/4 selon que
+D est inférieur, égal ou supérieur à n. La construction utilise des
+chemins dont les collisions sont réparties entre les tours. Toutes les
+mémoires persistantes sont comptées parmi les m états ; le temps est externe.
+
+Cela détermine le nombre minimal d’états pour **toute tolérance TV entre
+0 et 3/4**, et tout T>=2. Pour epsilon<3/4, définir
+`K=max{a>=1 : 1/[4cos²(pi/(a+2))]>=1−epsilon}`. Alors
+
+`m_min=ceil(((T−1)n+ceil(n/K))/T)`.
+
+Au bord epsilon=3/4, `m_min=ceil((T−1)n/T)`. Par exemple, pour 100
+préparations et 10 tours, l’erreur au plus 2/3 exige exactement **93 états** ;
+l’erreur au plus 1/2 en exige **95**. Les tolérances rationnelles admettent
+des noyaux rationnels réalisateurs. Le résultat spectral du chemin est
+connu (Zhang–Li–Guo) et explicitement attribué ; le coloriage et le transfert
+au modèle contrôlé sont prouvés. L’[audit](literature/round11.md) présente
+ce résultat comme une application, sans annoncer une percée spectrale.
+
+Au-delà de ce régime, répéter une partition d’un calendrier optimal à deux
+tours ne suffit pas : deux [contre-exemples certifiés](proofs/three_round_counterexample_notes.md)
+à trois tours et deux états le prouvent pour cinq et sept préparations.
+Les calendriers gagnants sont classés, mais leurs succès réels exacts
+ne sont pas calculés par ces certificats. La structure générale du régime
+dense reste ouverte.
+
+## Une constante exacte dans chaque dimension à deux tours
 
 Pour la source qui répète un symbole pendant deux tours, le problème de
 mémoire se réduit au minimum M(n,m) de la norme d’une matrice entière
@@ -87,7 +128,8 @@ des concurrents n’est supposé au départ. Trois relectures internes ont
 contrôlé la preuve générale ; une dérivation séparée traite quatre états.
 L’[audit des textes primaires](literature/round10.md) distingue ces résultats
 des outils connus. La priorité et l’importance scientifique restent non
-établies ; aucune extension à T>=3 n’est annoncée.
+établies. Cette constante concerne T=2 ; la formule tous horizons ci-dessus
+traite un autre régime de paramètres.
 
 ## Une approximation constructive en dimension générale
 

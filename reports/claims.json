@@ -776,6 +776,120 @@
         "reports/round10_review.md"
       ],
       "novelty": "Réalisation entière de la constante candidate ; aucun statut de nouveauté déduit des seuls témoins. Validation machine finie distincte de la preuve universelle et d’une formalisation compilée."
+    },
+    {
+      "id": "FCL-052",
+      "statement": "Pour n>m et T>=1, s(n,m,T)<=s(n,n-1,T(n-m)). Une émission sur un bloc de taille k est dominée label par label par k-1 collisions centre–feuille.",
+      "hypotheses": "Contrat robuste : un encodeur et mêmes noyaux pour toutes préparations et politiques, horloge externe, tous états persistants comptés. Comparaison changeant explicitement mémoire et horizon ; ne simule pas gratuitement les collisions supplémentaires dans le budget initial.",
+      "dependencies": [
+        "FCL-031",
+        "Raffinement à m blocs ; produit des (1-p_i)>=1-sum p_i"
+      ],
+      "status": [
+        "démontré analytiquement",
+        "revue contradictoire interne"
+      ],
+      "evidence": [
+        "proofs/sparse_memory_threshold.md#6-réduction-auxiliaire-valable-au-delà-du-seuil",
+        "reports/round11_review.md"
+      ],
+      "novelty": "Réduction élémentaire du contrat opérationnel ; originalité non établie, pas une nouvelle notion de ressource annoncée."
+    },
+    {
+      "id": "FCL-053",
+      "statement": "Pour T>=2, n>m et D=T(n-m)<n, le succès robuste exact est sigma_L=1/[4cos²(pi/(L+2))], L=ceil(n/(n-D)). Un calendrier de chemins aux tailles équilibrées, colorié en T tours, atteint la valeur avec exactement m blocs par tour.",
+      "hypotheses": "Minimum sur tous encodeurs et transducteurs du contrat FCL-031 ; les concurrents ne sont pas supposés être des calendriers de paires. n<=m donne succès 1 séparément. Probabilités réelles autorisées ; approximants rationnels explicites.",
+      "dependencies": [
+        "FCL-031",
+        "FCL-037",
+        "Zhang–Li–Guo 2018/2020 théorème 2 : minimum spectral connexe au chemin lâche",
+        "Cycle d’incidence et produit des poids ; nombre de composantes ; coloriage cyclique exact"
+      ],
+      "status": [
+        "démontré analytiquement par application d’un théorème connu",
+        "trois relectures internes",
+        "témoins rationnels vérifiés séparément"
+      ],
+      "evidence": [
+        "proofs/sparse_memory_threshold.md",
+        "literature/round11.md",
+        "experiments/round11/RESULTS.md",
+        "reports/round11_review.md"
+      ],
+      "novelty": "Minimum spectral connu et explicitement attribué. Faisabilité multipartite et transfert opérationnel démontrés ; aucune percée spectrale autonome ou priorité établie."
+    },
+    {
+      "id": "FCL-054",
+      "statement": "Pour n>m,T>=2, s est supérieur, égal ou inférieur à 1/4 exactement selon T(n-m)<n, =n ou >n. Pour epsilon<3/4, avec K=max{a>=1:sigma_a>=1-epsilon}, la mémoire minimale vaut ceil(((T-1)n+ceil(n/K))/T). Pour epsilon=3/4, elle vaut ceil((T-1)n/T).",
+      "hypotheses": "Tolérance TV epsilon dans [0,3/4], n>=1,T>=2, mêmes quantificateurs et mémoire que FCL-031. Minimum d’abord sur noyaux réels ; les tolérances rationnelles possèdent aussi des réalisateurs rationnels. Pas de profil complet pour epsilon>3/4, pas de graine extérieure offerte.",
+      "dependencies": [
+        "FCL-053",
+        "Borne géométrique s<=2^(-2T(n-m)/n)",
+        "Construction de cycles au bord ; inversion entière de la formule"
+      ],
+      "status": [
+        "démontré analytiquement",
+        "revue contradictoire interne"
+      ],
+      "evidence": [
+        "proofs/sparse_memory_threshold.md",
+        "literature/round11.md",
+        "reports/round11_review.md"
+      ],
+      "novelty": "Conséquence opérationnelle de la formule et d’une borne élémentaire ; pas de nouveauté établie. Le nombre d’états est distinct de la précision des paramètres et du compteur temporel externe."
+    },
+    {
+      "id": "FCL-055",
+      "statement": "Pour m=2,T=3,n=5 et n=7, une orbite de calendriers est globalement optimale dans chaque cas : tenseurs (0,0,0,2,1,1,1,0) et (0,0,1,2,1,2,1,0). Répéter P,Q,P à partir de toute paire T2 optimale est strictement sous-optimal, même après réoptimisation des probabilités.",
+      "hypotheses": "Couverture exacte des 4224 tenseurs de somme 5 ou 7, ramenés à 146 types ; 144 types exclus par dual rationnel. Classification du calendrier, pas valeur exacte de son succès ni unicité des noyaux. Ne réfute pas une troisième partition libre ; aucun contre-exemple à l’équilibre n’est trouvé.",
+      "dependencies": [
+        "FCL-031",
+        "FCL-032",
+        "FCL-034",
+        "Dual entropique à calendrier fixé ; puissances entières exactes ; orbites sous 48 symétries"
+      ],
+      "status": [
+        "conjecture de répétition réfutée",
+        "classifications finies vérifiées exactement",
+        "reproduit",
+        "revue indépendante du code"
+      ],
+      "evidence": [
+        "proofs/three_round_counterexample_notes.md",
+        "experiments/round11_counterexamples/certificate.json",
+        "experiments/round11_counterexamples/certify.py",
+        "experiments/round11_counterexamples/exploration.json",
+        "experiments/round11/RESULTS.md",
+        "tests/test_sparse_memory_certificates.py",
+        "reports/round11_validation.log"
+      ],
+      "novelty": "Contre-exemples précis dans le modèle ; nouveauté non établie. La découverte flottante est archivée mais ne soutient aucune exclusion universelle sans certificat exact."
+    },
+    {
+      "id": "FCL-056",
+      "statement": "Douze modèles rationnels de chemins et cycles vérifient exactement 189 lois de mots conditionnelles et 89 lois sous une politique adaptative, soit 278 lois complètes. Les constantes des chemins sont encadrées par des rationnels de largeur au plus 2^-80, avec réalisation exacte des cas rationnels archivés.",
+      "hypotheses": "Paramètres finis archivés ; un encodeur et des noyaux communs par modèle, partitions et mises à jour contrôlées. Les 89 lois ne couvrent pas toutes les politiques ; la garantie uniforme et la nécessité de mémoire sont analytiques. Aucun optimum fini exhaustif ajouté par les seuls modèles.",
+      "dependencies": [
+        "FCL-031",
+        "FCL-053",
+        "FCL-054",
+        "Mineurs du chemin par récurrence et formule des matchings ; lois recalculées indépendamment"
+      ],
+      "status": [
+        "vérifié exactement",
+        "reproduit",
+        "vérificateur relu séparément"
+      ],
+      "evidence": [
+        "experiments/round11/certificate.json",
+        "experiments/round11/reproduction.json",
+        "experiments/round11/RESULTS.md",
+        "certificates/sparse_memory.py",
+        "certificates/robust_preparations.py",
+        "tests/test_sparse_memory_certificates.py",
+        "reports/round11_validation.log"
+      ],
+      "novelty": "Certificats de réalisations et contrôles finis ; aucune formalisation compilée ni nouveauté déduite des tests."
     }
   ]
 }

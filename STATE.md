@@ -1,10 +1,60 @@
 # État reprenable — 10 octobre 2026
 
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
-La dixième boucle détermine la constante asymptotique exacte de l’écart
-entier en toute dimension fixée. La preuve est relue et les constructions
-sont vérifiées en rationnels. Priorité et importance scientifique restent
-non établies : l’objectif de percée majeure reste actif. Aucun blocage.
+La onzième boucle donne la mémoire minimale exacte pour toute tolérance
+TV <=3/4, à tout horizon T>=2 dans le contrat robuste. Le minimum spectral
+utilisé est connu et attribué ; la portée opérationnelle est prouvée.
+Deux cas denses T3 sont classés par certificats exacts. Progrès vérifié,
+aucun blocage ; nouveauté et percée majeure non établies, objectif actif.
+
+## Onzième boucle : tous horizons et seuil de mémoire
+
+Preuve proofs/sparse_memory_threshold.md. Pour n>m,T>=2, poser
+D=T(n−m). Si D<n, c=n−D et L=ceil(n/c), alors
+
+    s(n,m,T)=1/[4cos²(pi/(L+2))].
+
+Le succès s est >1/4, =1/4 ou <1/4 exactement selon D<n,D=n,D>n.
+Pour epsilon<3/4, K=max{a>=1:sigma_a>=1−epsilon} et
+m_min=ceil(((T−1)n+ceil(n/K))/T). Au bord epsilon=3/4,
+m_min=ceil((T−1)n/T). Pour epsilon rationnel, les réalisateurs peuvent
+être rationnels. Exemple n=100,T=10 : epsilon=2/3 demande93 états, epsilon=1/2
+95 états. Le temps est externe ; aucun oubli de l’encodeur ni graine cachée.
+
+Preuve : raffiner à exactement m blocs, cycle d’incidence ⇒s<=1/4 ; forêt
+⇒c=Tm−(T−1)n composantes. Le minimum connexe au chemin lâche est connu
+(Zhang–Li–Guo, 2018/2020, Th.2), appliqué seulement après exclusion des cycles
+et multiplicités. Les chemins de longueurs équilibrées réalisent toutes
+les capacités des parts grâce au coloriage cyclique de leurs jonctions.
+La borne s<=2^(-2D/n) donne la stricte inégalité au-delà du seuil.
+Comparaison auxiliaire tousT : s(n,m,T)<=s(n,n−1,T(n−m)), par remplacement
+de chaque bloc par des collisions centre–feuille. Cette comparaison change
+explicitement mémoire ET horizon ; pas une compression gratuite.
+
+Rédaction three_round_construction ; relectures root, counterexamples et
+three_round_literature, sans défaut identifié. Audit literature/round11.md
+(Zhang–Li–Guo,Lu–Man,Cha–Liu–Shan) : application de résultats spectraux
+connus, pas percée spectrale autonome ; priorité opérationnelle non établie.
+Aucune formalisation compilée. Les partitions paires ne sont imposées qu’à
+la construction ; la borne traite tous les transducteurs via la forme normale.
+
+Dans le régime dense, m=2,T=3,n=5 ou 7 : 792+3432 tenseurs couverts,32+114 types
+sous 48 symétries. Une orbite optimale par cas : (0,0,0,2,1,1,1,0) et
+(0,0,1,2,1,2,1,0). Témoins rationnels dépassant 59/1000 et 9/400 ; 144 autres
+types strictement exclus par le dual entropique à puissances entières.
+Cela réfute P,Q,P pour tout calendrier T2 optimal, même avec probabilités
+réoptimisées. Ne réfute pas l’ajout libre d’une troisième partition ; les
+gagnants contiennent une paire T2 optimale. Pas de contre-exemple à
+l’équilibre trouvé, ni de succès réel exact des gagnants calculé.
+
+Code root :12 modèles, 189 lois de mots + 89 lois sous une politique adaptative,
+soit278 lois complètes. Les politiques ne sont pas toutes énumérées ; garantie
+uniforme analytique. Code counterexamples :144 exclusions rationnelles,
+146 types, exploration flottante conservée séparément. Vérificateurs relus,
+16 nouveaux tests. Validation globale : 156 tests PASS en 9,632 s, total 19,855 s ; journal
+reports/round11_validation.log. Génération des modèles : 0,034 s, exploration : 0,110 s,
+reproduction indépendante : 1,827 s. Manifestes et RESULTS dans experiments/round11.
+Registre FCL-052..056 ; aucun changement de src ni anciens certificats.
 
 ## Dixième boucle : constante exacte et sous-degrés équilibrés
 
@@ -329,32 +379,33 @@ Les 34 cas,4 régimes,10 histogrammes,256 paires et tout round5 passent encore.
 Audits antérieurs conservés : rang1 Kubjas–Rosen connu ; reset Yang2023 sous
 KL, TV locale Wu–Noé2010 ; sMPS/NTT positives et compatibilité des coupures.
 OpenAI catalogue au commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb, audit
-initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-051.
+initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-056.
 
 ## Prochaine action précise
 
-1. La constante asymptotique générale à T=2 et l’équilibre éventuel de tous
-   les sous-degrés sont résolus. Ne pas refaire ces maillons ni présenter
-   les anciennes bornes à facteur deux comme la frontière actuelle.
-2. Consolider l’antériorité de l’optimisation entière et la portée
-   opérationnelle de la réduction. L’audit actuel distingue trois outils
-   voisins connus et la relaxation connue ; l’absence de couverture trouvée
-   ne suffit pas à prouver une nouveauté ou une importance majeure.
-3. Une extension mathématique utile serait la structure complète des
-   minimiseurs (les blocs internes restent non classifiés), ou T>=3 avec
-   plus de trois labels. Toute étude doit poser une question précise et
-   conserver les quantificateurs robustes. Les certificats T=2 ne se
-   transposent pas automatiquement à ces horizons.
-4. Une amélioration des seuils ou un terme suivant doit apporter une
-   conséquence nouvelle ; éviter d’accumuler de petits tests ou de simples
-   raffinements asymptotiques comme preuve d’une percée majeure.
+1. Ne pas refaire le régime s>=1/4, désormais fermé à tous horizons.
+   L’outil spectral est connu : poursuivre une question dont le contenu
+   combinatoire ou opérationnel ne soit pas seulement ce transfert.
+2. Cible précise proposée : m=2,T=3,n=2q+1, tous q. Les deux cas certifiés
+   suggèrent les cellules 000=111=0, les trois cellules à un bit1 de
+   multiplicités a_i équilibrées, sum a_i=q−1, et leurs complémentaires
+   de multiplicités a_i+1. Cela correspond aux gagnants n5/n7 et au cas
+   connu n3. C’est une CONJECTURE globale, pas un théorème : il faut
+   exclure marges déséquilibrées et autres supports, ou trouver une réfutation.
+3. À support de cette famille fixé, la convexité en multiplicités et la
+   symétrie des trois coordonnées pourraient prouver l’équilibre des a_i.
+   Cela ne suffit pas à exclure les autres supports ; séparer les deux étapes.
+4. Continuer l’audit primaire autour de l’optimisation multipartite entière
+   et du contrat de préparation. La nouveauté et l’importance scientifique
+   ne découlent ni des tests ni d’une recherche sans couverture identifiée.
 
 ## Dépôt
 
 Branche codex/first-milestone, Git isolé, aucun distant. Commits antérieurs
-cedc528,28d0a81,60e0bc4,62a1838,1c71f85,57332a2,1575b87,7ed254b ; dernier commit via git log -1.
+cedc528,28d0a81,60e0bc4,62a1838,1c71f85,57332a2,1575b87,7ed254b,30fda07 ; dernier commit via git log -1.
 Patch reports/seventh-milestone.patch basé sur 57332a2 (code et construction) ;
 reports/eighth-milestone.patch basé sur 1575b87 (stabilité générale). Les deux
 sont hors suivi ; anciens patchs conservés. Le patch du présent jalon est
-reports/ninth-milestone.patch, basé sur 7ed254b. Aucun push, publication, contact, paiement, licence,
+reports/ninth-milestone.patch, basé sur 7ed254b. Le dixième jalon dispose de
+reports/tenth-milestone.patch, basé sur 30fda07. Aucun push, publication, contact, paiement, licence,
 installation globale, tâche planifiée ou calcul laissé en arrière-plan.
