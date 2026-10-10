@@ -386,3 +386,47 @@ Le lemme strict BI.1 (`binary_three_round_rigidity.md`) classe également
 tous les minimiseurs : une seule orbite pour n impair ; pour n pair,
 exactement les tenseurs dont les six marges valent q. Cette unicité porte
 sur les calendriers, sans identifier toutes leurs réalisations par noyaux.
+
+## Treizième boucle : relaxation exacte à tout horizon et toute mémoire
+
+Le même contrat robuste est conservé. Pour T>=2,n=mq+r,q>=1,0<r<m,
+poser l=m−r, k=floor[T r(q+1)/n], b=T r(q+1)−nk, a=n−b.
+La norme tensorielle minimale sur les tenseurs REELS à MARGES ENTIÈRES
+est désormais calculée exactement :
+
+    lambda=max_(z>0) (a z^k+b z^(k+1))/(l+r z^T).
+
+Le maximum est unique, avec z>1. Tous les minimiseurs sont caractérisés
+par les marges q/q+1, les deux couches k,k+1 et la régularité de leurs
+degrés séparés. L'équilibre est démontré sur tous les concurrents réels
+à marges entières ; aucune symétrie ou connexité n'est imposée. La preuve
+est `proofs/general_horizon_integer_margins.md`, relue indépendamment.
+
+La relaxation est atteinte dans le domaine ENTIER si et seulement si
+Tr|ka et Tl|(T−k)a. Une construction cyclique explicite fournit alors
+un calendrier optimal et le succès lambda^(-T), avec noyaux réels et
+approximants rationnels. À m2, ce critère est T|n k(k+1). L'ancienne borne
+entropique coïncide exactement quand b=0 ; sinon GH est strictement meilleure.
+Le cas T=2 et les outils d'ordre convexe et d'incidences sont connus et
+attribués ; l'audit primaire T>=3 reste borné et ne certifie aucune priorité.
+
+Les certificats de 19 modèles vérifient 241 noyaux et 232 produits exacts,
+avec des écarts de succès <2^−80. Leur interface décale la sortie à tous
+les tours ; ignorer la première action, dans la convention historique,
+conserve exactement la valeur. Le même encodeur sert pour toute préparation,
+le même simulateur pour toute politique. Toutes les mémoires persistantes
+sont comptées ; aucune ressource partagée extérieure n'est ajoutée.
+
+Les quatre problèmes m2,n5/7,T4/5 sont aussi classés complètement, avec
+1,2,2,2 orbites optimales ; 386 types et 379 exclusions exactes couvrent
+13 183 296 tenseurs via quotient et exclusion analytique des marges.
+Les égalités entre les gagnants sont prouvées symboliquement. Répéter un
+optimum T2 ne donne pas un optimum T4 pour n5 et n7. Plusieurs orbites
+peuvent minimiser même dans les classes obstructives de la relaxation.
+
+La frontière se déplace donc vers l'écart entier quand GH n'est pas
+atteignable. La première cible générale est m2,T4,n impair : la relaxation
+n'y est jamais atteinte. Les couches adjacentes et l'équilibre des marges
+des minimiseurs entiers restent à démontrer ou réfuter globalement.
+Les quatre classifications finies ne suffisent pas à les imposer.
+Il n'existe toujours aucune formalisation compilée ni percée majeure établie.

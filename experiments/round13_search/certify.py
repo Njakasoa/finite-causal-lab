@@ -1,0 +1,244 @@
+"""Exact reduction of four binary T=4/5 problems to one or two calendars.
+
+Build reads archived floating proposals. Verify uses integers and Fractions
+only, independently covers label orbits by all permutations, and excludes
+every unbalanced calendar by a uniform entropy-dual inequality.
+"""
+
+import argparse
+from fractions import Fraction as F
+from functools import lru_cache, reduce
+import hashlib
+import itertools
+import json
+import math
+from pathlib import Path
+import signal
+import time
+
+
+FOLDER=Path(__file__).resolve().parent
+ROOT=FOLDER.parents[1]
+PARAMETERS=((5,4),(5,5),(7,4),(7,5))
+THRESHOLDS={(5,4):'293/12500',(5,5):'231/25000',
+            (7,4):'31897/5000000',(7,5):'18067/10000000'}
+RETAINED_COUNTS={(5,4):1,(5,5):2,(7,4):2,(7,5):2}
+SCOPE='Exact reduction to the retained calendar orbits; no equality between distinct retained optima is asserted.'
+
+
+def require(condition,message):
+    if not condition:
+        raise ValueError(message)
+
+
+def fields(value,names):
+    require(type(value) is dict and set(value)==set(names),'incorrect fields')
+
+
+def exact_json(value):
+    require(type(value) in (dict,list,str,int),'inexact or unsupported JSON type')
+    if type(value) is dict:
+        require(all(type(k) is str for k in value),'nonstring key')
+        for item in value.values():
+            exact_json(item)
+    elif type(value) is list:
+        for item in value:
+            exact_json(item)
+
+
+def calendar(value,n,T):
+    require(type(value) is list and len(value)==T,'incorrect calendar length')
+    require(all(type(mask) is int and 0<=mask<(1<<n) and mask.bit_count()==n//2
+                for mask in value),'incorrect balanced partition')
+    require(value==sorted(value),'calendar must be sorted')
+    return tuple(value)
+
+
+def weight_data(masks,weights,n):
+    require(type(weights) is list and len(weights)==n,'incorrect weight length')
+    require(all(type(w) is int and w>=0 for w in weights) and sum(weights)>0,
+            'invalid nonnegative integer weights')
+    blocks=[]
+    for mask in masks:
+        low=sum(w for i,w in enumerate(weights) if (mask>>i)&1)
+        blocks.append((low,sum(weights)-low))
+    products=[]
+    probabilities=[]
+    for i,w in enumerate(weights):
+        if not w:
+            products.append(None)
+            probabilities.append(None)
+            continue
+        row=[F(w,blocks[t][int(not (mask>>i)&1)]) for t,mask in enumerate(masks)]
+        products.append(math.prod(row))
+        probabilities.append([str(p) for p in row])
+    return blocks,products,probabilities
+
+
+def dual_excludes(masks,weights,n,threshold):
+    blocks,products,probabilities=weight_data(masks,weights,n)
+    T=len(masks)
+    W=sum(weights)
+    numerator=math.prod(pow(w,T*w) for w in weights if w)
+    denominator=math.prod(pow(s,s) for pair in blocks for s in pair if s)
+    return numerator*pow(threshold.denominator,W)<denominator*pow(threshold.numerator,W)
+
+
+@lru_cache(maxsize=2)
+def permutation_maps(n):
+    partitions=[mask for mask in range(1<<n) if mask.bit_count()==n//2]
+    maps=[]
+    for permutation in itertools.permutations(range(n)):
+        maps.append({mask:sum(1<<permutation[i] for i in range(n) if (mask>>i)&1)
+                     for mask in partitions})
+    return maps
+
+
+def orbit(masks,n):
+    return {tuple(sorted(mapping[mask] for mask in masks)) for mapping in permutation_maps(n)}
+
+
+def verify(document):
+    exact_json(document)
+    fields(document,('scope','instances'))
+    require(document['scope']==SCOPE,'scope changed')
+    require(type(document['instances']) is list and len(document['instances'])==4,'incorrect instances')
+    result=[]
+    for case,(n,T) in zip(document['instances'],PARAMETERS):
+        fields(case,('n','m','T','threshold','retained','exclusions'))
+        require((case['n'],case['m'],case['T'])==(n,2,T),'incorrect parameters')
+        require(case['threshold']==THRESHOLDS[n,T],'incorrect threshold')
+        threshold=F(case['threshold'])
+        require(0<threshold<1,'invalid threshold')
+        require(type(case['retained']) is list and len(case['retained'])==RETAINED_COUNTS[n,T],
+                'incorrect retained list')
+        require(type(case['exclusions']) is list,'incorrect exclusion list')
+        q=n//2
+        B=q**q*(q+1)**(q+1)
+        U=(q-1)**(q-1)*(q+2)**(q+2)
+        denominator=B**(T-1)*U
+        require(threshold**n*denominator>1,'threshold fails to exclude unbalanced partitions')
+        allowed={T*(q+1)//n,(T*(q+1)+n-1)//n}
+        seen=set()
+        successes=[]
+        for row in case['retained']:
+            fields(row,('calendar','weights','probabilities','success'))
+            masks=calendar(row['calendar'],n,T)
+            require(all(w>0 for w in row['weights']),'primal misses a label')
+            blocks,products,probabilities=weight_data(masks,row['weights'],n)
+            require(probabilities==row['probabilities'],'incorrect primal probabilities')
+            success=min(products)
+            require(str(success)==row['success'] and success>threshold,'incorrect primal success')
+            require(all(sum(not (mask>>i)&1 for mask in masks) in allowed for i in range(n)),
+                    'retained calendar outside adjacent layers')
+            current=orbit(masks,n)
+            require(not (seen & current),'duplicate calendar orbit')
+            seen.update(current)
+            successes.append(str(success))
+        for row in case['exclusions']:
+            fields(row,('calendar','weights'))
+            masks=calendar(row['calendar'],n,T)
+            require(dual_excludes(masks,row['weights'],n,threshold),'dual exclusion fails')
+            current=orbit(masks,n)
+            require(not (seen & current),'duplicate calendar orbit')
+            seen.update(current)
+        expected=math.comb(math.comb(n,q)+T-1,T)
+        require(len(seen)==expected,'incomplete balanced-calendar coverage')
+        result.append({'n':n,'m':2,'T':T,'covered_balanced_multisets':len(seen),
+                       'verified_types':len(case['retained'])+len(case['exclusions']),
+                       'excluded_types':len(case['exclusions']),
+                       'retained_types':len(case['retained']),
+                       'covered_tensors':math.comb(n+(1<<T)-1,n),
+                       'nonbalanced_dual_denominator':denominator,
+                       'success_lower_bounds':successes,'other_calendars_below':str(threshold)})
+    return result
+
+
+def integer_weights(row,scale,n,all_components=False):
+    components=row['components'] if all_components else [min(row['components'],key=lambda c:c['success_upper_float'])]
+    cell_weights={}
+    for component in components:
+        for edge,w in zip(component['edges'],component['dual_per_label_float']):
+            cell_weights[tuple(edge[:-1])]=max(1,round(scale*w))
+    masks=row['calendar_masks']
+    weights=[cell_weights.get(tuple(int(not (mask>>i)&1) for mask in masks),0) for i in range(n)]
+    divisor=reduce(math.gcd,weights)
+    return [w//divisor for w in weights]
+
+
+def build(output_dir=None):
+    start=time.monotonic()
+    destination=FOLDER if output_dir is None else Path(output_dir)
+    document={'scope':SCOPE,'instances':[]}
+    diagnostics=[]
+    for n,T in PARAMETERS:
+        archive=json.loads((FOLDER/f'exploration_n{n}_T{T}.json').read_text())
+        require(archive['status']=='completed','incomplete discovery')
+        rows=archive['result']['all_types']
+        threshold=F(THRESHOLDS[n,T])
+        retained=rows[:RETAINED_COUNTS[n,T]]
+        case={'n':n,'m':2,'T':T,'threshold':str(threshold),'retained':[],'exclusions':[]}
+        for row in retained:
+            weights=integer_weights(row,1000000000,n,True)
+            blocks,products,probabilities=weight_data(row['calendar_masks'],weights,n)
+            success=min(products)
+            require(success>threshold,'rounded primal insufficient')
+            case['retained'].append({'calendar':row['calendar_masks'],'weights':weights,
+                                     'probabilities':probabilities,'success':str(success)})
+        attempts=[]
+        for row in rows[RETAINED_COUNTS[n,T]:]:
+            for scale in (100,300,1000,3000,10000,30000,100000):
+                weights=integer_weights(row,scale,n)
+                passed=dual_excludes(row['calendar_masks'],weights,n,threshold)
+                attempts.append({'calendar':row['calendar_masks'],'scale':scale,'passed':int(passed)})
+                if passed:
+                    case['exclusions'].append({'calendar':row['calendar_masks'],'weights':weights})
+                    break
+            else:
+                raise ValueError(f'no strict dual exclusion n={n}, T={T}, calendar={row["calendar_masks"]}')
+        document['instances'].append(case)
+        diagnostics.append({'n':n,'T':T,'attempts':attempts})
+        print(f'n={n}, T={T}: {len(case["exclusions"])} exclusions built',flush=True)
+    verified=verify(document)
+    destination.mkdir(parents=True,exist_ok=True)
+    for name,data in (('certificate.json',document),('build_diagnostics.json',diagnostics)):
+        (destination/name).write_text(json.dumps(data,indent=2,sort_keys=True)+'\n')
+    dependencies=[Path(__file__),FOLDER/'explore.py']
+    dependencies += [FOLDER/f'exploration_n{n}_T{T}.json' for n,T in PARAMETERS]
+    hashes={str(path.relative_to(ROOT)):hashlib.sha256(path.read_bytes()).hexdigest() for path in dependencies}
+    hashes['certificate.json']=hashlib.sha256((destination/'certificate.json').read_bytes()).hexdigest()
+    manifest={'command':'python3 experiments/round13_search/certify.py --build',
+              'elapsed_seconds':time.monotonic()-start,'sha256':hashes,'verified':verified,
+              'failed_weight_roundings':sum(1-row['passed'] for case in diagnostics for row in case['attempts'])}
+    (destination/'manifest.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n')
+    print(json.dumps(verified,indent=2))
+    return destination/'certificate.json'
+
+
+def timeout(signum,frame):
+    raise TimeoutError('590-second process budget reached')
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('certificate',nargs='?',type=Path)
+    parser.add_argument('--build',action='store_true')
+    parser.add_argument('--output-dir',type=Path)
+    args=parser.parse_args()
+    signal.signal(signal.SIGALRM,timeout)
+    signal.alarm(590)
+    if args.build:
+        if args.certificate is not None:
+            parser.error('certificate input cannot be combined with --build')
+        try:
+            build(args.output_dir)
+        except (ValueError,TimeoutError) as error:
+            target=FOLDER if args.output_dir is None else args.output_dir
+            target.mkdir(parents=True,exist_ok=True)
+            (target/'build_failure.json').write_text(json.dumps({'error':str(error)},indent=2)+'\n')
+            raise
+    else:
+        if args.output_dir is not None:
+            parser.error('--output-dir requires --build')
+        path=args.certificate if args.certificate is not None else FOLDER/'certificate.json'
+        print(json.dumps(verify(json.loads(path.read_text())),indent=2))

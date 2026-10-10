@@ -988,6 +988,51 @@
         "reports/round12_validation.log"
       ],
       "novelty": "Résultats finis complémentaires au théorème analytique ; pas de nouveauté déduite de la recherche sans contre-exemple."
+    },
+    {
+      "id": "FCL-061",
+      "statement": "Pour T>=2,n=mq+r,q>=1,0<r<m, le minimum de norme multilineaire lT sur les tenseurs réels non négatifs de masse n à marges entières vaut lambda=max_z>0 (a z^k+b z^(k+1))/(l+r z^T), où l=m−r,k=floor[T r(q+1)/n],b=T r(q+1)−nk,a=n−b. Le maximum est unique, z>1. Tous les minimiseurs ont marges q/q+1, support dans les couches k,k+1 et degrés par couche constants donnés par GH.1.",
+      "hypotheses": "Les cellules sont réelles mais les marges sont entières. Aucun équilibre, symétrie ou connexité des concurrents n'est supposé. Norme lT, pas rayon Z. Cas T=1, m|n et n<=m distingués.",
+      "dependencies": ["FCL-031", "FCL-037", "Contraction bistochastique, concavité des moyennes géométriques, ordre convexe discret", "Stationnarité positive et intégralité des marges pour toutes les égalités"],
+      "status": ["démontré analytiquement", "trois relectures internes", "aucune formalisation compilée"],
+      "evidence": ["proofs/general_horizon_integer_margins.md", "proofs/general_horizon_independent_review.md", "proofs/general_horizon_relaxation_review.md", "proofs/binary_horizon_relaxation.md", "literature/round13.md", "reports/round13_review.md"],
+      "novelty": "T=2 couvert par Ben-Shimon–Eisner–Hoory 2026 ; ordre convexe et outils de contraction connus. Aucun passage couvrant précisément tout T>=3 identifié dans le corpus audité, sans conclusion de priorité ni de percée."
+    },
+    {
+      "id": "FCL-062",
+      "statement": "Dans FCL-061, la relaxation est atteinte par un tenseur entier exactement si Tr divise ka et Tl divise (T−k)a. Une construction cyclique réalise tous ces cas et donne le succès robuste exact lambda^(-T). Hors divisibilité, le succès optimal entier est strictement inférieur, sans formule générale fournie. À m=2, le critère équivaut à T|n k(k+1).",
+      "hypotheses": "UN encodeur et UN transducteur pour TOUTES préparations et politiques modulaires adaptatives, action avant observation, m états persistants avant et après émission, temps externe et aucun aléa commun persistant gratuit. Multiplicités de cellules autorisées ; noyaux réels optimaux et approximants rationnels, sans atteinte rationnelle générale affirmée.",
+      "dependencies": ["FCL-061", "FCL-031", "Réalisation de chaque couche par segments cycliques et distribution des occurrences entre états", "Stationnarité et normalisation des poids 1,z"],
+      "status": ["démontré analytiquement", "construction explicite", "instances rationnelles vérifiées indépendamment"],
+      "evidence": ["proofs/general_horizon_integer_margins.md", "proofs/binary_horizon_relaxation.md", "proofs/general_horizon_independent_review.md", "experiments/round13_models/RESULTS.md", "literature/round13.md"],
+      "novelty": "Réalisation d'incidences par outils classiques de Gale–Ryser ; critère matriciel T2 déjà connu. Extension tensorielle et portée opérationnelle candidates, priorité non établie."
+    },
+    {
+      "id": "FCL-063",
+      "statement": "La borne lambda^(-T) de FCL-061 améliore strictement la borne entropique exp(-Th), h=[(m−r)q log q+r(q+1)log(q+1)]/n, exactement quand n ne divise pas T r(q+1). Lorsque cette divisibilité est satisfaite, les deux bornes coïncident et sont atteintes. Les minimiseurs de la relaxation peuvent avoir plusieurs orbites ; cela arrive aussi aux minimiseurs entiers atteignants, par exemple m2,n7,T6.",
+      "hypotheses": "Même domaine et même contrat que FCL-061/062. La stricte amélioration de la borne ne donne pas l'optimum entier dans les classes obstructives.",
+      "dependencies": ["FCL-061", "FCL-062", "AM–GM à z=((q+1)/q)^(1/T)", "Deux constructions de supports de tailles 5 et 7"],
+      "status": ["démontré analytiquement", "exemples explicites relus"],
+      "evidence": ["proofs/general_horizon_integer_margins.md", "proofs/binary_horizon_relaxation.md", "proofs/general_horizon_independent_review.md"],
+      "novelty": "Conséquences de la relaxation ; borne entropique et ses cas d'égalité antérieurs conservés. Pas de priorité établie."
+    },
+    {
+      "id": "FCL-064",
+      "statement": "Les calendriers optimaux à m2 pour (n,T)=(5,4),(5,5),(7,4),(7,5) ont respectivement 1,2,2,2 orbites. La vérification couvre 386 types équilibrés et 379 exclusions rationnelles, plus tous les déséquilibres par dual uniforme : 13 183 296 tenseurs couverts. Les égalités des gagnants n7 sont analytiques. Répéter un calendrier optimal T2 est strictement sous-optimal à T4 pour n5 et n7, même après réoptimisation des probabilités.",
+      "hypotheses": "Classification finie seulement ; 652289 multisets équilibrés couverts sous toutes les permutations de labels, sans énumération individuelle des 13 millions de tenseurs. Découverte flottante séparée des exclusions exactes. Le certificat réduit aux gagnants ; leurs égalités utilisent les preuves symboliques distinctes.",
+      "dependencies": ["FCL-031", "FCL-037", "Dual entropique à puissances entières et borne des marges déséquilibrées", "Identités de produits normalisés et existence de racines positives"],
+      "status": ["découvert numériquement", "certifié exactement", "égalités prouvées analytiquement", "reproduit sans le solveur flottant"],
+      "evidence": ["proofs/binary_horizon_counterexamples.md", "experiments/round13_search/certificate.json", "experiments/round13_search/certify.py", "experiments/round13_search/manifest.json", "experiments/round13_search/build_diagnostics.json", "tests/test_binary_horizon_identities.py", "tests/test_binary_horizon_certificates.py", "experiments/round13/reproduction.json"],
+      "novelty": "Contre-exemple à une règle de répétition et classifications finies ; aucune preuve générale de couches adjacentes dans les classes obstructives, aucune priorité déduite de ces recherches."
+    },
+    {
+      "id": "FCL-065",
+      "statement": "Dix-neuf modèles des classes d'atteinte GH possèdent 241 noyaux normalisés et 232 probabilités de mots constants recalculés exactement. Les succès rationnels sont encadrés avec écarts inférieurs à 2^-80 ; calendrier, encodeur, transitions, marges, sous-degrés et signes de racines sont contrôlés par un vérificateur indépendant du générateur.",
+      "hypotheses": "Instances finies seulement. Les bornes universelles reposent sur GH et la forme normale analytique ; les lois complètes et tous les arbres de politiques ne sont pas énumérés. L'obstruction14,5,2 et le premier lancement incomplet à18 modèles sont archivés.",
+      "dependencies": ["FCL-061", "FCL-062", "Arithmétique rationnelle Fraction ; bisection et produits exacts"],
+      "status": ["certifié exactement", "générateur et vérificateur séparés", "reproduit octet pour octet", "tests d'altération des certificats"],
+      "evidence": ["experiments/round13_models/build.py", "experiments/round13_models/certificate.json", "experiments/round13_models/manifest.json", "experiments/round13_models/RESULTS.md", "certificates/integer_margin_horizon.py", "tests/test_integer_margin_horizon.py", "experiments/round13/reproduce.py", "experiments/round13/reproduction.json", "experiments/round13/RESULTS.md", "reports/round13_validation.log"],
+      "novelty": "Certificats de mise en œuvre et contrôles finis, pas un théorème formel compilé ni une preuve de nouveauté."
     }
   ]
 }

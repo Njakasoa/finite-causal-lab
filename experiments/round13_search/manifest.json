@@ -1,0 +1,79 @@
+{
+  "command": "python3 experiments/round13_search/certify.py --build",
+  "elapsed_seconds": 1.189605682000547,
+  "failed_weight_roundings": 7,
+  "sha256": {
+    "certificate.json": "6348f72ce7423e1ada4293b4855026558b94c3b9911f2c552e372aa41029ecc6",
+    "experiments/round13_search/certify.py": "52c860112c949b26de032716899f140dc0b50bd7bd94df8374b38c1e3baa5c7a",
+    "experiments/round13_search/exploration_n5_T4.json": "bb1ef6ec4dca041fd5a530c3daaaf70bc9d2b277958704eb639ed465825fecb4",
+    "experiments/round13_search/exploration_n5_T5.json": "c50b55ef6e75d296febcc7c645f9508d91b9d4bbdfd2f812db3145db84c7a8a7",
+    "experiments/round13_search/exploration_n7_T4.json": "96ca8f7d13ce3cad6f76307e7dda283f1b78aeb6af4d330c31e52993dfaaf537",
+    "experiments/round13_search/exploration_n7_T5.json": "a08cfd06f4710ba9da23d232dd58ad4f410223b5d0c67440dbfbafcbccc381f1",
+    "experiments/round13_search/explore.py": "14d29b4bf29d1ac8a183cbc79bc68aa18c9a89c74a1fb62bd0292a6c78c99fdc"
+  },
+  "verified": [
+    {
+      "T": 4,
+      "covered_balanced_multisets": 715,
+      "covered_tensors": 15504,
+      "excluded_types": 16,
+      "m": 2,
+      "n": 5,
+      "nonbalanced_dual_denominator": 322486272,
+      "other_calendars_below": "293/12500",
+      "retained_types": 1,
+      "success_lower_bounds": [
+        "2209608208996171659448678758000625/94188659144038206718573080807653376"
+      ],
+      "verified_types": 17
+    },
+    {
+      "T": 5,
+      "covered_balanced_multisets": 2002,
+      "covered_tensors": 376992,
+      "excluded_types": 33,
+      "m": 2,
+      "n": 5,
+      "nonbalanced_dual_denominator": 34828517376,
+      "other_calendars_below": "231/25000",
+      "retained_types": 2,
+      "success_lower_bounds": [
+        "1/108",
+        "1/108"
+      ],
+      "verified_types": 35
+    },
+    {
+      "T": 4,
+      "covered_balanced_multisets": 73815,
+      "covered_tensors": 170544,
+      "excluded_types": 60,
+      "m": 2,
+      "n": 7,
+      "nonbalanced_dual_denominator": 4127824281600000,
+      "other_calendars_below": "31897/5000000",
+      "retained_types": 2,
+      "success_lower_bounds": [
+        "89717771622404239494252940509184/14062273457340402755451937642338841",
+        "89717771622404239494252940509184/14062273457340402755451937642338841"
+      ],
+      "verified_types": 62
+    },
+    {
+      "T": 5,
+      "covered_balanced_multisets": 575757,
+      "covered_tensors": 12620256,
+      "excluded_types": 270,
+      "m": 2,
+      "n": 7,
+      "nonbalanced_dual_denominator": 28531521434419200000,
+      "other_calendars_below": "18067/10000000",
+      "retained_types": 2,
+      "success_lower_bounds": [
+        "5202145018054609/2879284798750906980",
+        "5202145018054609/2879284798750906980"
+      ],
+      "verified_types": 272
+    }
+  ]
+}

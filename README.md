@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Onzième jalon : optimum exact à deux états et trois tours, pour tout n, le 10 octobre 2026.**
+**Douzième jalon : relaxation exacte et critère d'atteinte, pour toute mémoire et tout horizon, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -22,8 +22,8 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round12_validation.log` : 169 tests passent, puis tous les certificats
-sont reproduits ; durée totale 102,312 secondes.
+`reports/round13_validation.log` : 200 tests passent, puis tous les certificats
+sont reproduits ; durée totale 105,582 secondes.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
@@ -46,6 +46,9 @@ les calendriers optimaux de deux problèmes à trois tours, parmi **4 224
 tenseurs**, par 144 exclusions rationnelles sur 146 types de symétrie.
 La douzième ajoute trois classifications sur **120784 tenseurs**, ainsi
 que deux témoins rationnels élémentaires pour les petits cas de la preuve.
+La treizième ajoute **19 modèles**, 241 noyaux et 232 produits exacts,
+ainsi que quatre classifications couvrant **13 183 296 tenseurs** par
+quotient et exclusion analytique des marges déséquilibrées.
 
 Commandes individuelles :
 
@@ -54,6 +57,55 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 PYTHONPATH=src python3 -m experiments.run --output /tmp/finite-causal-results
 python3 certificates/verify.py /tmp/finite-causal-results/certificate.json
 ```
+
+## Toute mémoire et tout horizon : une borne exacte et ses classes d'atteinte
+
+La [preuve générale](proofs/general_horizon_integer_margins.md) détermine
+le minimum de la norme tensorielle sur les tenseurs réels non négatifs
+dont **toutes les marges sont entières**, pour toute taille m et tout
+horizon T>=2. Elle classe tous les cas d'égalité et caractérise ceux qui
+admettent un calendrier entier, donc un simulateur réellement optimal.
+Les marges entières sont essentielles à cette relaxation.
+
+Pour n=mq+r, q>=1 et 0<r<m, poser l=m−r, puis
+
+    k=floor[T r(q+1)/n], b=T r(q+1)−nk, a=n−b.
+
+Alors le succès robuste s est au plus lambda^(-T), où
+
+    lambda=max_(z>0) (a z^k+b z^(k+1))/(l+r z^T).
+
+Une unique racine positive z>1 d'un polynôme explicite donne ce maximum.
+La borne est atteinte par un calendrier entier **si et seulement si**
+
+    Tr divise ka et Tl divise (T−k)a.
+
+Une construction cyclique fournit alors les partitions et les noyaux.
+Tous les minimiseurs de la relaxation ont des marges q/q+1 et portent
+sur les deux couches adjacentes k,k+1, avec degrés constants dans chaque
+couche. La preuve établit ces contraintes sans les supposer au départ.
+Les minimiseurs peuvent appartenir à plusieurs orbites distinctes.
+
+La borne améliore strictement l'ancienne borne entropique lorsque b>0.
+Quand les divisibilités échouent, l'optimum entier est strictement inférieur
+à lambda^(-T), et sa valeur générale reste ouverte. Les cas m|n, n<=m
+ou T=1 gardent leurs formules élémentaires précédentes.
+
+Les [19 témoins rationnels](experiments/round13_models/RESULTS.md) ont
+un succès distant de moins de 2^−80 de leur borne supérieure calculée.
+Le [vérificateur indépendant](certificates/integer_margin_horizon.py)
+contrôle probabilités, transitions, marges et encadrements. Les garanties
+sur toutes préparations et politiques reposent sur la preuve analytique
+et le contrat commun E,Q, avec m états persistants, temps externe et
+action avant observation ; aucune mémoire partagée extérieure.
+
+En parallèle, les cas à deux états n=5/7 et T=4/5 sont
+[classés exactement](proofs/binary_horizon_counterexamples.md), avec
+respectivement 1,2,2,2 orbites optimales. Ils réfutent la simple répétition
+d'un optimum à deux tours pour obtenir un optimum à quatre tours.
+L'[audit primaire](literature/round13.md) attribue le cas matriciel T=2
+et les outils classiques. L'originalité de l'extension T>=3 et son
+importance scientifique restent non établies ; aucune formalisation compilée.
 
 ## Deux états, trois tours : optimum exact pour tout nombre de préparations
 

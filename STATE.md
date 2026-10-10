@@ -2,6 +2,54 @@
 
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
 
+## Treizième boucle : relaxation générale, toutes mémoires et tous horizons
+
+GH (`proofs/general_horizon_integer_margins.md`) détermine le minimum
+tensoriel sur les tenseurs REELS à MARGES ENTIÈRES, pour n=mq+r,
+q>=1, 0<r<m et T>=2. Poser l=m−r, k=floor[T r(q+1)/n],
+b=T r(q+1)−nk, a=n−b. La valeur est
+
+    lambda=max_(z>0) (a z^k+b z^(k+1))/(l+r z^T).
+
+Le maximum a une unique racine positive z>1 ; q<lambda<q+1.
+Tous les minimiseurs ont marges q/q+1, support dans les couches k,k+1,
+et quatre degrés par couche constants : ka/(Tr), (T−k)a/(Tl),
+(k+1)b/(Tr), (T−k−1)b/(Tl). Aucune symétrie ni connexité imposée.
+L'équilibre n'est pas supposé : contraction bistochastique, égalité par
+groupes puis stationnarité et intégralité forcent les marges originales.
+
+Le domaine ENTIER atteint lambda exactement si Tr|ka et Tl|(T−k)a.
+Une construction par fenêtres cycliques puis répartition des états réalise
+chaque cas. Le succès opérationnel est alors lambda^(-T), même encodeur
+et mêmes noyaux pour toutes préparations et politiques, action avant
+observation, temps externe, aucun état persistant gratuit. La borne est
+strictement meilleure que l'entropique quand b>0 ; pour b=0, elle retrouve
+le cas d'égalité ancien n|T r(q+1). Si les divisibilités échouent, l'optimum
+entier général reste ouvert : GH ne prouve pas l'équilibre dans ces classes.
+
+Trois relectures internes sans défaut identifié. Audit `literature/round13.md` :
+T=2 couvert par Ben-Shimon–Eisner–Hoory ; deux couches par ordre convexe
+discret connu, incidences régulières par outils classiques de Gale–Ryser.
+La recherche n'a pas identifié de passage couvrant l'énoncé précis T>=3 ;
+cela ne prouve ni priorité ni importance majeure. Objectif actif, aucun blocage.
+
+19 modèles rationnels, 241 noyaux, 232 produits de mots constants vérifiés
+indépendamment ; écarts de succès <2^−80. Certificat
+413e09b62a03acdeb7098d092ac1f36ed8d6a2c7c5e87ff5229110c65ccea24e.
+Obstruction (14,5,2) et premier lancement à 18 cas conservés.
+Quatre classifications m2,n5/7,T4/5 : 386 types, 379 exclusions,
+1,2,2,2 orbites optimales, couverture de 13 183 296 tenseurs par quotient
+et borne analytique sur les marges. Sept arrondis échoués conservés.
+Certificat 6348f72ce7423e1ada4293b4855026558b94c3b9911f2c552e372aa41029ecc6.
+Égalités entre les gagnants n7 prouvées par poids symboliques et dualité,
+pas par flottants. Répéter un optimum T2 est strictement sous-optimal à T4
+pour n5 et n7, même après réoptimisation des probabilités.
+
+Reproduction initiale indépendante : 2,349 s, octets identiques et toutes
+empreintes préservées. Validation globale : 200 tests PASS en 44,509 s,
+toutes les reproductions PASS, total 105,582 s ; journal
+`reports/round13_validation.log`. Aucune modification du noyau src.
+
 ## Douzième boucle : optimum global à deux états et trois tours
 
 Le régime m=2,T=3 est désormais résolu pour tout n. Pour n=2q+1,
@@ -418,18 +466,18 @@ Les 34 cas,4 régimes,10 histogrammes,256 paires et tout round5 passent encore.
 Audits antérieurs conservés : rang1 Kubjas–Rosen connu ; reset Yang2023 sous
 KL, TV locale Wu–Noé2010 ; sMPS/NTT positives et compatibilité des coupures.
 OpenAI catalogue au commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb, audit
-initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-060.
+initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-065.
 
 ## Prochaine action précise
 
-1. Ne pas refaire le régime s>=1/4 ni m2,T3 : ils sont désormais fermés.
-2. Examiner m2,T>=4 dans le régime dense. La relaxation par marges et
-   moyenne des modes peut suggérer un support par couches de Hamming ;
-   elle ne prouve aucun optimum entier. Rechercher d’abord un énoncé
-   structurel ou un contre-exemple, avec audit primaire ciblé.
-3. La preuve quantitative de concavité de BC pourrait servir d’outil
-   pour exclure des supports dans d’autres dimensions. Toute extension
-   exige de recalculer le spectre et les contraintes de réalisabilité.
+1. Ne pas refaire s>=1/4, m2,T3 ni la relaxation GH : résultats acquis.
+2. Traiter l'écart entier dans les classes obstructives de GH. Première
+   cible : m2,T4,n impair, où la divisibilité échoue toujours ; n5/n7
+   sont classés mais ne prouvent aucun énoncé pour tous n.
+3. Rechercher une exclusion générale des marges déséquilibrées et des
+   couches non adjacentes, ou un contre-exemple, avant toute réduction.
+   La concavité quantitative pourrait contrôler la perte d'arrondi,
+   mais les directions plates et les multiples optima sont à traiter.
 4. Continuer à distinguer priorité candidate, importance scientifique,
    preuve analytique, certificats finis et formalisation compilée absente.
 
@@ -442,5 +490,6 @@ reports/eighth-milestone.patch basé sur 1575b87 (stabilité générale). Les de
 sont hors suivi ; anciens patchs conservés. Le patch du présent jalon est
 reports/ninth-milestone.patch, basé sur 7ed254b. Le dixième jalon dispose de
 reports/tenth-milestone.patch, basé sur 30fda07. Le onzième dispose de
-reports/eleventh-milestone.patch, basé sur ebe732b. Aucun push, publication, contact, paiement, licence,
+reports/eleventh-milestone.patch, basé sur ebe732b. Le douzième dispose de
+reports/twelfth-milestone.patch, basé sur 1c3a625. Aucun push, publication, contact, paiement, licence,
 installation globale, tâche planifiée ou calcul laissé en arrière-plan.
