@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round24_asymmetric/review_quartic.py", line 170, in <module>
+    if __name__=='__main__':signal.alarm(480);main()
+                                              ^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round24_asymmetric/review_quartic.py", line 169, in main
+    p=argparse.ArgumentParser();p.add_argument('output',type=Path);a=p.parse_args();start=time.monotonic();doc=build();a.output.write_text(json.dumps(doc,indent=2,sort_keys=True)+'\n');print(json.dumps(dict(status='verified',positive_cells=doc['positive_cells'],tight_cells=doc['tight_cells'],energy_interval=doc['energy_interval'],seconds=time.monotonic()-start),sort_keys=True))
+                                                                                                               ^^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round24_asymmetric/review_quartic.py", line 151, in build
+    inverse=[3*q-sum(weight*sums[j] for j,e in enumerate(edges) if e[t]==i) for t in range(3) for i,q in enumerate(h[4*t:4*t+4])]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round24_asymmetric/review_quartic.py", line 151, in <genexpr>
+    inverse=[3*q-sum(weight*sums[j] for j,e in enumerate(edges) if e[t]==i) for t in range(3) for i,q in enumerate(h[4*t:4*t+4])]
+                     ^^^^^^
+NameError: name 'weight' is not defined

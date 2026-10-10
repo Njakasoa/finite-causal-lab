@@ -2,6 +2,47 @@
 
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
 
+
+## Vingt-quatrième boucle — profil quartique et rationalité invariante — vérifiés
+
+Base2e3cb75f675c8070c34c3da42758ed9659623519. IP réfute la rationalité de
+tous les profils CP : m4T3r1q2mod3, charges basses(±10,0),(±11,0),(±14,0)
+ordonnées dans chaque triplet, charges hautes0. E≈282.8098347301651,
+polynôme irréductible de degré4, primal unique18cellules positives.
+Certificat global54cellules,20cellules dualement tendues, rang20 ; revue
+Sol6.1Max et vérificateur root indépendant (mod103,v25 pour le rang).
+Témoin rationnel et dual exact : encadrement<2^−100. CP q≥44.
+
+Ce profil n’est pas équilibré BR ; la constante globale de sa classe vaut0.
+Six transferts équilibrés m8T3r3 sont tous rationnels, recherche bornée sans
+impossibilité générale. Faux transport par groupes séparés corrigé et
+contre-exemple conservé. Preuve proofs/irrational_profile_energy.md ;
+registreFCL115–117, notes experiments/round24/notes.md.
+
+Lot Claude terminé en925,118s, modèle servi Opus5.5High confirmé, sans timeout.
+Délai1800s demandé ; seuls tâche et deuxdocuments autorisés transmis.
+RT–K : petite dimension invariante≤2, ou3avecmodfixé, implique rationalité
+sous hypothèseB0positive. Preuve root précisée ; deux calculs manuels
+reconstruits,40inégalités duales, grainesq23/q28, Φ2675/164016 au profil
+binaire non minimal à trois valeurs. RegistreFCL118–119.
+
+Réduction certifiée à(4,5,6) : E≈52.4033740715007, degré4, primal unique,
+54inégalités et mineur20 modulo23. Graines entièresq20/q26, seuilCP20,
+encadrement rationnel<2^−100,7corruptions rejetées. Lot distinct gelé
+round24_reduced, preuve reduced_irrational_profile.md, FCL120. Le premier
+exemple et les échecs restent conservés. Tous les lots sont locaux.
+
+Validation globale PASS :415tests en53.082s puis toutes les reproductions,
+total180.12s. Nouveau lot2.084s,80empreintes, septcorruptions supplémentaires
+du lot réduit rejetées. Rapports round24_validation.log et round24_reproduction.log.
+Commit local et patch du vingt-troisième jalon basés sur2e3cb75 ; dernier
+commit par git log -1. Audit literature/round24.md :
+Sagnol, Nie–Ranestad, Sion, outils antérieurs ; nouveauté et percée non
+établies. Aucun résultat irrationnel sur le minimum global. Prochain axe :
+profils équilibrés hors de la classeRT–K et vrais supports optimaux ;
+aucune nouvelle recherche exhaustive large sans cible structurelle.
+Objectif actif.
+
 ## Vingt-troisième boucle : rationalité et supports optimaux — vérifiés
 
 Base14e03714eb424b8acc30a90307175715155afc9e. TR établit la rationalité

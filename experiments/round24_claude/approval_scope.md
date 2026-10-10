@@ -1,0 +1,1 @@
+Le contrôle automatique a refusé un prompt contenant des résumés détaillés provenant d’autres preuves. Cet appel limité ne contient que la tâche mathématique ci-dessus et les deux documents explicitement autorisés. Aucun extrait ou résumé supplémentaire n’est transmis.

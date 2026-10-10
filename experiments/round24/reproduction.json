@@ -1,0 +1,208 @@
+{
+  "algebraic": {
+    "cells": 54,
+    "cp_seed_q": 44,
+    "energy_degree": 4,
+    "energy_interval": [
+      "149442961430480139782118600949025599630085653349675489586421117560021620985569640549769616856136594185632549626153216916033/528422081124112476275133134277600831159528573504371970909140468594747030650786899779332274636572958182185369600000000000",
+      "28693048594652186838166771382212915128983014558632573291467040732857045729828744344897845636736624742610982260409414760117587/101457039575829595444825561781299359582629486112839418414554969970191429884951084757631796730222007970979590963200000000000"
+    ],
+    "parameter_degree": 4,
+    "positive_cells": 18,
+    "scope": "fixed CP profile; not the global IG constant",
+    "status": "PASS",
+    "tight_cells": 20
+  },
+  "all_certificate_bytes_identical": true,
+  "claude_controls": {
+    "cases": 2,
+    "global_dual_inequalities": 40,
+    "phi": [
+      "25/4288",
+      "2675/164016"
+    ],
+    "status": "PASS",
+    "three_value_integer_seeds": [
+      23,
+      28
+    ]
+  },
+  "claude_status": "success",
+  "elapsed_seconds": 2.0841024510009447,
+  "local_process_limit_seconds": 590,
+  "max_simultaneous_local_computations": 1,
+  "rational": {
+    "dual_inequalities": 54,
+    "precision_bits": 100,
+    "rational_cells": 54,
+    "status": "PASS"
+  },
+  "reduced": {
+    "experiment_timeout_seconds": 480,
+    "process_limit": 1,
+    "records": [
+      {
+        "artifact": "certificate.json",
+        "seconds": 0.26094437899882905,
+        "sha256": "de10101c2f53a1ace24983a8c9f386098b2ef2bf62e619d97105f0840ac2e6d1",
+        "status": "PASS"
+      },
+      {
+        "artifact": "rational_bounds.json",
+        "seconds": 0.03365123100229539,
+        "sha256": "1d8ad20b79d92fe2aa8ea4c3e760868c122b18cb7a82d34bc78a94c112cfe449",
+        "status": "PASS"
+      },
+      {
+        "artifact": "verification.json",
+        "seconds": 0.06005169499985641,
+        "sha256": "95dbe434939e959a360f02a53ef1f07e536efff0c7c741ee345b4fc2b5134110",
+        "status": "PASS"
+      },
+      {
+        "artifact": "audit.json",
+        "seconds": 0.11448599900177214,
+        "sha256": "527d32fab1d13d8288c8e1b1b1a6f59fed1ba24384d0c361c9b93a8af87cf779",
+        "status": "PASS"
+      }
+    ],
+    "status": "PASS",
+    "total_seconds": 0.47007412299717544
+  },
+  "sha256": {
+    "certificates/irrational_profile.py": "dfc0bc1013f9d5a44751724312c378e8a71a2a1a2bf812e77d65672425805fc5",
+    "experiments/round24/algebraic_candidate.json": "a355c418f15029e2f9b83854dadf979de3502d272c29244003b3bf849da7abaf",
+    "experiments/round24/algebraic_candidate.py": "484fd336ff43cfa0bc32f80aa4cc2700903cf6f51a9fbcbf8ccbd3f19a852b54",
+    "experiments/round24/build_claude_controls.py": "fbf69af0be07d08bffc579264be8fc79b1c62f36b0b51589132c32299f5d13ed",
+    "experiments/round24/build_rational_bounds.py": "311033460af55f6b5e090ebd97cef96cf34a72b4b7cce5431cca8f64a579a6fe",
+    "experiments/round24/claude_controls.json": "c66bb86cf6540fbde33b290268b87278dba0a8987a55faf30b1710f2cf809572",
+    "experiments/round24/claude_controls_verification.json": "59ee72dd67653a8de7a9556017c90d56576062db32948d6baab6f20eb96a19fa",
+    "experiments/round24/environment.json": "65ffbd7c64074675747f26b186b20ba588cdb38ba7b8f6b143e54b8f15cf6de4",
+    "experiments/round24/independent_unique.json": "85ae1b5b0620bc588c9e423f6e921d92ec6a775d994f2f2c798142603bd7b472",
+    "experiments/round24/independent_verification.json": "f17b43d87193b076605a6f38acca24b133bca9ccc782f2ce0c4ad8cdb64966dc",
+    "experiments/round24/initial_failure.log": "7044a683fe74b0a5d92d7a99449f1d8bcd3a903b6aa80deaf5635e1858575d90",
+    "experiments/round24/notes.md": "cc48dad20c7bf910a21cfe9308f106bd149e6022ff661c588eaa433dfe3670b8",
+    "experiments/round24/rank_prime_failure.log": "68d24088066147a066f2fbb3cc52c060b2379e7fa55051527e4c179d60b3120d",
+    "experiments/round24/rational_bounds.json": "a479def062980d527954f4348c51506c51c491069d892bd665bd5d74819ce293",
+    "experiments/round24/reproduce.py": "653a847f1228948d431e4bd64fa38299058ae2faf416aa72dfc56ef50767ce37",
+    "experiments/round24/smaller_candidates.json": "10ffb6590ef78256ab7cdaf708d6705b5657ac2286812353ccda27e48cf1afe1",
+    "experiments/round24/smaller_candidates.py": "87fb95dd535ab46cf37fc31f7deb85d37f47d2b737935e9addd9355365a486e2",
+    "experiments/round24/ternary_moment_polytope.py": "0652321f50e9d04bdbdc809a376940517f9cab99ac8a297d291fa5199007be5d",
+    "experiments/round24/ternary_moments.json": "acae8b5048607e5615e953e055746f37c3cb4aacc4bb4a146fe9be94438294f9",
+    "experiments/round24/verify_claude_controls.py": "9a4d7b7c3c3b3fefd513da22511af942e191ad85360b84030e9838319c9b9f2a",
+    "experiments/round24_asymmetric/RESULTS.md": "8e824729757be7cbc1458c5ca59e1663ac7765ffa68d24abc6bb3d61a8cb1fc0",
+    "experiments/round24_asymmetric/balanced_refinement.json": "7bc8be6f93c4768daa2b481523d69c26f1221677f3d0083d6b5fc6f9a5d64b22",
+    "experiments/round24_asymmetric/balanced_refinement.log": "7e64b6566a9e30c126c821bb83c6cfa5589b900e979079225e172733ab8269bb",
+    "experiments/round24_asymmetric/balanced_transfer.json": "17ac1569ef43ec2d296cf70fd05ae8a3bf4b0b16522a78ec1e2259ea80f82c52",
+    "experiments/round24_asymmetric/balanced_transfer.log": "a2ed8c568614168e4f156e546dd0a24691b1fa73fb758e91e1e09373bc67744c",
+    "experiments/round24_asymmetric/balanced_transfer.py": "cc15439a0adb1b45c14c0e0d54ce15175b8e3f5e77a67cc52193104f3044cdfa",
+    "experiments/round24_asymmetric/balanced_verification.json": "0c7dc2745d7d220f90155bd07045ecff4e26ab4dde016357be02dc94067bf987",
+    "experiments/round24_asymmetric/balanced_verification.log": "0c7dc2745d7d220f90155bd07045ecff4e26ab4dde016357be02dc94067bf987",
+    "experiments/round24_asymmetric/discover.py": "cc2f235c8e9da64a8ad901be55ee7fc513be66a722f9c4d7c2692ce8d9df4954",
+    "experiments/round24_asymmetric/discovery_initial.json": "128d1021d9a0d48d28b667088b53ccf02db0e71e5c8b0262af501f9b96b93b75",
+    "experiments/round24_asymmetric/discovery_initial.log": "8861718300eec6fd94426e246c183195206583b5210711af0d395e354d0f26d7",
+    "experiments/round24_asymmetric/independent_parent_check.json": "f17b43d87193b076605a6f38acca24b133bca9ccc782f2ce0c4ad8cdb64966dc",
+    "experiments/round24_asymmetric/independent_parent_check.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round24_asymmetric/manifest.json": "d683db3242a5dcd2083b60244db1f875a7e7aec29ef2b04413f2cb9d6a2f83cb",
+    "experiments/round24_asymmetric/optimal_rank.json": "1bd4b04616b0ee85ab0d0bab48a8b0f2b033c0108b9f41a1dba230767c1e97c7",
+    "experiments/round24_asymmetric/optimal_rank.log": "1bd4b04616b0ee85ab0d0bab48a8b0f2b033c0108b9f41a1dba230767c1e97c7",
+    "experiments/round24_asymmetric/optimal_rank.py": "3e25bb9bff293a07b5c68bee83617f5afe9587bbe4c6006a64a3e4734a7857f3",
+    "experiments/round24_asymmetric/quartic_review.json": "8a82188b440235855756d512e9384a87d2c240fcb03f5d968c14a26bfdb3613a",
+    "experiments/round24_asymmetric/quartic_review.log": "2921ef3e1f829f43f54d9a233ba5be5deb801640a80bc8ff6bc2230dfdc6a9a7",
+    "experiments/round24_asymmetric/quartic_review_failed_name.log": "e9275c241e8fe164814d2ee3931edf993f524f1dac547633e2a9230f7374bb5e",
+    "experiments/round24_asymmetric/refine_balanced.py": "f3e1052621cf102803d5e7b68f141b01e871fd7c6d94dac02d9c1da209993e90",
+    "experiments/round24_asymmetric/reproduce.py": "b1931876d69932832d5c797f569bf2d9989e64165929826f2ad82275d129ef42",
+    "experiments/round24_asymmetric/reproduction.json": "b36b5b1463e9fd47051c35cbbfa3186c34165d339a1ec2306cf6aea78930b850",
+    "experiments/round24_asymmetric/reproduction.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round24_asymmetric/review_quartic.py": "e8e2b489d1eb471a44f469d65d10901e5708479f42f2f00f10cf72f8a2c786fc",
+    "experiments/round24_asymmetric/verify_balanced.py": "0c19c5da916c302a4e23dbd5f76f5d7247797743d395712b1b0b78ba124154bb",
+    "experiments/round24_claude/approval_scope.md": "99a458ac53bf4f8ec6b45b89d4e0265ce23c085cc1185da6df25c832ef146688",
+    "experiments/round24_claude/assessment.md": "e81ed1093f3c138f656a0171c9db7c3c1a2cecc5b1b71f36ecf8adafafa1838c",
+    "experiments/round24_claude/command.json": "586075dd260321925a5997be27f53af62f00dedeebd0bdefaad359d71abddb95",
+    "experiments/round24_claude/input_snapshot.json": "5ab0b5a4669aef4149e6c3978cd4f445b403a6e46043526f1e285b9b78a108b5",
+    "experiments/round24_claude/invocation.py": "6cc01d212fb896c53415f3402b04128aa01c278c96fa7deb2417806bcf898448",
+    "experiments/round24_claude/metadata.json": "d32d2d54342f66d66e90158d72fbe97e5787c3e219aa93b8e8586e986208211d",
+    "experiments/round24_claude/prompt.txt": "92ccfac39de2b51681f9b5c578de4d75a8e3699ccc409e0804ec819b49bf067f",
+    "experiments/round24_claude/result.json": "892f72fa555afeeab437cef284f8d521e17f2cc40a83ef1db6d16070b3430fb2",
+    "experiments/round24_claude/review.md": "d1f8c4a89308737ef1bac855f4e7c77cc8729d2a6709447fb4625a7cfb5f1ce2",
+    "experiments/round24_claude/run.json": "fd3a09c4cab8d031e5a80a9d00c34fc5016576d87e19783c9c4b3be36a6f5794",
+    "experiments/round24_claude/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round24_reduced/RESULTS.md": "f11c3d4d5885fb61cae736d00c2687e84a6a6d0c2cfdab59a6e884b158f325cb",
+    "experiments/round24_reduced/approval_review_rejection.md": "c6b500873b8faec874f0b06d457601dc55acd8bdb0e21284646e22762ca8c6ca",
+    "experiments/round24_reduced/audit.json": "527d32fab1d13d8288c8e1b1b1a6f59fed1ba24384d0c361c9b93a8af87cf779",
+    "experiments/round24_reduced/audit.log": "527d32fab1d13d8288c8e1b1b1a6f59fed1ba24384d0c361c9b93a8af87cf779",
+    "experiments/round24_reduced/audit.py": "0bd827260f9739a67a59ecb8c5c152395701813b203a38ce5a8de9e20d2b47c8",
+    "experiments/round24_reduced/build.log": "630f8ab240d2277136c98fc90672fa93250761ddf4b754ab63f4852cd2a3768d",
+    "experiments/round24_reduced/build.py": "fda35efb017162c224f5de6ff9b2b3f7428b1d59740c6529ef388ce5956f6bdc",
+    "experiments/round24_reduced/build_rational.py": "d746b78913e5dc147f30fe239de8708f1ef69c273398e9ceb3a8e82d4d6cbb31",
+    "experiments/round24_reduced/certificate.json": "de10101c2f53a1ace24983a8c9f386098b2ef2bf62e619d97105f0840ac2e6d1",
+    "experiments/round24_reduced/manifest.json": "7dcc517aa9cf473136352a488f7693184f4d5f38ed7839d6a5f53c8f6e9c4b02",
+    "experiments/round24_reduced/rational_bounds.json": "1d8ad20b79d92fe2aa8ea4c3e760868c122b18cb7a82d34bc78a94c112cfe449",
+    "experiments/round24_reduced/reproduce.py": "38e7aba02186601667ef54d64a33cd5f25cbc17f48445611287f2ed021f5437a",
+    "experiments/round24_reduced/reproduction.json": "ca826cffb21d5004d00c06563508f43370bf341b3c419bdbb65f1cb69455fddf",
+    "experiments/round24_reduced/reproduction.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round24_reduced/verification.json": "95dbe434939e959a360f02a53ef1f07e536efff0c7c741ee345b4fc2b5134110",
+    "experiments/round24_reduced/verification.log": "95dbe434939e959a360f02a53ef1f07e536efff0c7c741ee345b4fc2b5134110",
+    "experiments/round24_reduced/verify.py": "0d83785291b0f95aa47cf911c14e041dc570f074b01f1aef69b29b669991bd77",
+    "literature/round24.md": "a57dbc0f5b7784dbe6a7da3aa2b7c629eb423ba4649c1685a33358df3cb553a8",
+    "proofs/asymmetric_profile_structure.md": "da3c440ea5df1caee9b66bea6949198389a448a60b77aae5ad829c2fb541b1d9",
+    "proofs/invariant_profile_rationality.md": "827dd566b13bf9a2a8e231d8ac02f5dcb26c0e47d9f63a1ec5478ee7eb2a3852",
+    "proofs/irrational_profile_energy.md": "8f26eea0bccab1e11dd46146dd27d0ea8d4e9e5023e6432937bbb6e9562166b5",
+    "proofs/reduced_irrational_profile.md": "d26e96946d20b2e75f374598980b3d60c69e789e884fdca15bd1deb933b09568",
+    "tests/test_irrational_profile.py": "614202f2a3925d0586d59337d211a56eb8d335744c0d35bbca072130d7ac0988"
+  },
+  "sol": {
+    "records": [
+      {
+        "artifact": "quartic_review.json",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round24_asymmetric/review_quartic.py",
+          "quartic_review.json"
+        ],
+        "seconds": 0.244076192000648,
+        "sha256": "8a82188b440235855756d512e9384a87d2c240fcb03f5d968c14a26bfdb3613a",
+        "status": "PASS"
+      },
+      {
+        "artifact": "optimal_rank.json",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round24_asymmetric/optimal_rank.py",
+          "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round24_asymmetric/quartic_review.json",
+          "optimal_rank.json"
+        ],
+        "seconds": 0.8273017289975542,
+        "sha256": "1bd4b04616b0ee85ab0d0bab48a8b0f2b033c0108b9f41a1dba230767c1e97c7",
+        "status": "PASS"
+      },
+      {
+        "artifact": "balanced_verification.json",
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round24_asymmetric/verify_balanced.py",
+          "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round24_asymmetric/balanced_transfer.json",
+          "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round24_asymmetric/balanced_refinement.json",
+          "balanced_verification.json"
+        ],
+        "seconds": 0.06581995799933793,
+        "sha256": "0c7dc2745d7d220f90155bd07045ecff4e26ab4dde016357be02dc94067bf987",
+        "status": "PASS"
+      }
+    ],
+    "scope": "exact certificates and independent balanced closures; numerical discovery archives retained",
+    "status": "PASS",
+    "total_seconds": 1.1381185580030433
+  },
+  "status": "PASS",
+  "unique": {
+    "column_rank": 20,
+    "parameter_residue": 25,
+    "prime": 103,
+    "status": "PASS",
+    "unique": true
+  }
+}

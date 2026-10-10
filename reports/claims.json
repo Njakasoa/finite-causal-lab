@@ -1797,6 +1797,134 @@
         "literature/round23.md"
       ],
       "novelty": "Nouveauté et importance majeure non établies ; outils classiques attribués dans literature/round23.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-115",
+      "statement": "Il existe un profil CP à trois tours dont l’énergie minimale est irrationnelle de degré4 : m4,T3,r1,q2mod3, triplets bas (−10,0,10),(−11,0,11),(−14,0,14), charges hautes nulles.",
+      "hypotheses": "q≥44 dans la classe indiquée ; minimum continu sur toutes les54cellules centrales, à profil fixé. E≈282.8098347301651, quartique donné par IP. Le profil nul est admissible et la constante globale de cette classe vaut0.",
+      "dependencies": [
+        "IP",
+        "CP",
+        "dualité variationnelle IG",
+        "irréductibilité modulo2"
+      ],
+      "status": [
+        "preuve analytique par certificat algébrique, relue par Sol6.1Max et root",
+        "vérification indépendante en arithmétique rationnelle des54inégalités"
+      ],
+      "evidence": [
+        "proofs/irrational_profile_energy.md",
+        "experiments/round24_asymmetric/quartic_review.json",
+        "certificates/irrational_profile.py"
+      ],
+      "novelty": "Nouveauté historique et importance majeure non établies ; optimisation conique et degré algébrique antérieurs audités dans literature/round24.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-116",
+      "statement": "Le couplage optimal du profil IP est unique et a18cellules positives ; aucun couplage optimal entièrement rationnel n’existe.",
+      "hypotheses": "Même profil fixé que FCL-115. Les20cellules dualement tendues satisfont un système de marges et d’équations inverses de rang colonne20.",
+      "dependencies": [
+        "FCL-115",
+        "rang exact dans Q[v]/P",
+        "réductions indépendantes modulo13 et103",
+        "résolution rationnelle des systèmes linéaires"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "rang exact et deux vérifications modulaires"
+      ],
+      "evidence": [
+        "proofs/irrational_profile_energy.md",
+        "experiments/round24_asymmetric/optimal_rank.json",
+        "experiments/round24/independent_unique.json",
+        "certificates/irrational_profile.py"
+      ],
+      "novelty": "Nouveauté historique et importance majeure non établies ; optimisation conique et degré algébrique antérieurs audités dans literature/round24.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-117",
+      "statement": "Le profil IP possède un témoin de masses rationnelles et un dual rationnel global donnant un encadrement exact de son énergie optimale de largeur inférieure à2^−100.",
+      "hypotheses": "Les masses sont des incidences limites, pas des noyaux opérationnels. L’encadrement seul ne démontre pas l’irrationalité ; celle-ci relève du certificat algébrique IP.",
+      "dependencies": [
+        "FCL-115",
+        "dualité sur54cellules",
+        "équation inverse rationnelle"
+      ],
+      "status": [
+        "certificat Fraction et vérificateur indépendant",
+        "tests de corruption du primal, dual, polynôme, racine et bornes"
+      ],
+      "evidence": [
+        "experiments/round24/rational_bounds.json",
+        "experiments/round24/build_rational_bounds.py",
+        "certificates/irrational_profile.py",
+        "tests/test_irrational_profile.py"
+      ],
+      "novelty": "Nouveauté historique et importance majeure non établies ; optimisation conique et degré algébrique antérieurs audités dans literature/round24.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-118",
+      "statement": "L’énergie optimale d’un profil rationnel invariant par G est rationnelle si dim(U^G)≤2, ou si dim(U^G)=3 et G fixe un mode.",
+      "hypotheses": "P rationnel compact des marges par couche, G préserve types et modes, δ∈U rationnel et G-invariant ; existence de B0 positif défini sur U. Cas T2,r=m/2 exclu. Valeur seulement, pas de réalisateur rationnel général affirmé.",
+      "dependencies": [
+        "RT–K",
+        "minimax de Sion",
+        "radical universel z0 et isotropie monomodale",
+        "factorisation sur les arêtes de la face exposée"
+      ],
+      "status": [
+        "proposition Claude Opus5.5High précisée par root puis relue par Sol6.1Max",
+        "preuve analytique"
+      ],
+      "evidence": [
+        "proofs/invariant_profile_rationality.md",
+        "experiments/round24_claude/review.md",
+        "experiments/round24_claude/assessment.md"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; antécédents primaires dans literature/round24.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-119",
+      "statement": "À m2,T5,r1,q3mod5, le profil de charges hautes (3,3,3,−2,−7)/5 a Φ optimale2675/164016.",
+      "hypotheses": "Charges basses opposées ; profil fixé non minimal. Primal/dual complets20cellules et graines entières q23/q28 ; cette valeur ne remplace pas la constante globale.",
+      "dependencies": [
+        "RT–K pour la classe de rationalité",
+        "dualité IG pour la valeur exacte",
+        "faisabilité entière CP"
+      ],
+      "status": [
+        "calcul manuel Claude reconstruit exactement par root",
+        "vérificateur séparé de40inégalités pour2profils dont le contrôleBO25/4288"
+      ],
+      "evidence": [
+        "experiments/round24/claude_controls.json",
+        "experiments/round24/verify_claude_controls.py",
+        "proofs/invariant_profile_rationality.md"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; antécédents primaires dans literature/round24.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-120",
+      "statement": "Le contre-exemple IP se réduit aux triplets bas (−4,0,4),(−5,0,5),(−6,0,6) : énergie optimale de degré4, E≈52.4033740715007, couplage unique18cellulespositives.",
+      "hypotheses": "m4,T3,r1,q2mod3 ; faisabilité exacte dèsq20, grainesq20/q26. Polynôme minimal2025E⁴−406701E³+30389427E²−999141867E+12161336473. Profil non minimal ; globaleIG=0. Aucune minimalité en mémoire, horizon ou amplitude revendiquée.",
+      "dependencies": [
+        "structure primale IP",
+        "54inégalités duales algébriques",
+        "irréductibilité modulo2",
+        "mineur20 non nul modulo23,v8"
+      ],
+      "status": [
+        "constructeur et vérificateur distincts, relus par root",
+        "7corruptions rejetées",
+        "bornes rationnelles de largeur<2^−100 et graines entières exactes"
+      ],
+      "evidence": [
+        "proofs/reduced_irrational_profile.md",
+        "experiments/round24_reduced/certificate.json",
+        "experiments/round24_reduced/verify.py",
+        "experiments/round24_reduced/reproduction.json"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; antécédents primaires dans literature/round24.md. Aucune formalisation compilée."
     }
   ]
 }

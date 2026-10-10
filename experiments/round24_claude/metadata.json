@@ -1,0 +1,75 @@
+{
+  "cost_note": "CLI-reported list-price estimate, not an independently verified charge",
+  "elapsed_seconds": 925.1184089890012,
+  "model_usage": {
+    "claude-opus-5-5": {
+      "cacheCreationInputTokens": 33084,
+      "cacheReadInputTokens": 2158,
+      "canonicalModel": "claude-opus-5-5",
+      "contextWindow": 1000000,
+      "costBasis": "list",
+      "costUSD": 2.2009916,
+      "inputTokens": 2,
+      "maxOutputTokens": 128000,
+      "outputTokens": 96794,
+      "provider": "firstParty",
+      "thinkingTokens": 91297,
+      "webSearchRequests": 0
+    }
+  },
+  "requested_effort": "high",
+  "requested_model": "claude-opus-5-5",
+  "returncode": 0,
+  "served_models": [
+    "claude-opus-5-5"
+  ],
+  "sha256": {
+    "approval_scope.md": "99a458ac53bf4f8ec6b45b89d4e0265ce23c085cc1185da6df25c832ef146688",
+    "assessment.md": "e81ed1093f3c138f656a0171c9db7c3c1a2cecc5b1b71f36ecf8adafafa1838c",
+    "command.json": "586075dd260321925a5997be27f53af62f00dedeebd0bdefaad359d71abddb95",
+    "input_snapshot.json": "5ab0b5a4669aef4149e6c3978cd4f445b403a6e46043526f1e285b9b78a108b5",
+    "invocation.py": "6cc01d212fb896c53415f3402b04128aa01c278c96fa7deb2417806bcf898448",
+    "prompt.txt": "92ccfac39de2b51681f9b5c578de4d75a8e3699ccc409e0804ec819b49bf067f",
+    "result.json": "892f72fa555afeeab437cef284f8d521e17f2cc40a83ef1db6d16070b3430fb2",
+    "review.md": "d1f8c4a89308737ef1bac855f4e7c77cc8729d2a6709447fb4625a7cfb5f1ce2",
+    "run.json": "fd3a09c4cab8d031e5a80a9d00c34fc5016576d87e19783c9c4b3be36a6f5794",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "status": "success",
+  "timed_out": false,
+  "timeout_seconds": 1800,
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 33084,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 33084,
+    "cache_read_input_tokens": 2158,
+    "fallback_credit": null,
+    "inference_geo": "global",
+    "input_tokens": 2,
+    "iterations": [
+      {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 33084,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 33084,
+        "cache_read_input_tokens": 2158,
+        "input_tokens": 2,
+        "output_tokens": 96794,
+        "type": "message"
+      }
+    ],
+    "output_tokens": 96794,
+    "output_tokens_details": {
+      "thinking_tokens": 91297
+    },
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

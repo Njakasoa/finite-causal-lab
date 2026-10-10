@@ -1,0 +1,46 @@
+{
+  "records": [
+    {
+      "artifact": "quartic_review.json",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round24_asymmetric/review_quartic.py",
+        "quartic_review.json"
+      ],
+      "seconds": 0.2312496230006218,
+      "sha256": "8a82188b440235855756d512e9384a87d2c240fcb03f5d968c14a26bfdb3613a",
+      "status": "PASS"
+    },
+    {
+      "artifact": "optimal_rank.json",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round24_asymmetric/optimal_rank.py",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round24_asymmetric/quartic_review.json",
+        "optimal_rank.json"
+      ],
+      "seconds": 0.8269033469987335,
+      "sha256": "1bd4b04616b0ee85ab0d0bab48a8b0f2b033c0108b9f41a1dba230767c1e97c7",
+      "status": "PASS"
+    },
+    {
+      "artifact": "balanced_verification.json",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round24_asymmetric/verify_balanced.py",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round24_asymmetric/balanced_transfer.json",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round24_asymmetric/balanced_refinement.json",
+        "balanced_verification.json"
+      ],
+      "seconds": 0.06543745499948272,
+      "sha256": "0c7dc2745d7d220f90155bd07045ecff4e26ab4dde016357be02dc94067bf987",
+      "status": "PASS"
+    }
+  ],
+  "scope": "exact certificates and independent balanced closures; numerical discovery archives retained",
+  "status": "PASS",
+  "total_seconds": 1.1252028909948422
+}

@@ -900,3 +900,30 @@ la factorisation récursive exclut aussi les trois supports candidats du lot.
 MS calcule tous les profils à même triplet bas centré pour m4T3r1q2mod3,
 et OP décrit exactement le trapèze des optima comprimés du cas m8T3r3.
 Les profils asymétriques et les sous-faces non certifiées restent ouverts.
+
+
+## Boucle24 — la rationalité des profils généraux est réfutée
+
+IP construit m4,T3,r1,q2mod3, charges basses(−10,0,10),(−11,0,11),
+(−14,0,14), hautes nulles, réalisables pour q≥44. Le minimum d’énergie
+sur toutes les54cellules centrales a degré4 sur Q. Son unique couplage
+optimal a18cellules positives et ne peut être entièrement rationnel.
+La preuve algébrique et les54inégalités sont vérifiées indépendamment ;
+un témoin rationnel approche l’énergie à moins de2^−100 avec dual global.
+
+TR à deux tours et IP à trois tours séparent donc la rationalité de tous
+les profils. Cette réponse ne tranche pas la rationalité des constantes
+IG : le profil IP est non minimal, avec constante globale0 dans sa classe.
+Cible suivante : profils équilibrés BR, puis comparaison exacte de leurs
+énergies sur toutes les répartitions modales admissibles. Six essais
+équilibrés rationnels ne fondent aucun théorème général. Priorité historique,
+importance majeure et formalisation compilée ne sont pas établies.
+
+
+La même construction est désormais certifiée avec amplitudes4,5,6 et
+seuilCPq20 : E≈52.4033740715007, degré4, primal unique. Les deuxexemples
+restent des profils non minimaux. RT–K, proposé par Claude puis précisé,
+démontre la rationalité lorsque dim(U^G)≤2, ou dim3avecunmodfixé, sous
+positivité d'une référenceB0 surU. Cela délimite une classe structurelle
+à éviter pour chercher une irrationalité globale. Les outils minimax et
+coniques sont attribués ; aucune priorité historique n'est établie.

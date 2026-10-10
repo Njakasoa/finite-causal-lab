@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Vingt-deuxième jalon : rationalité et supports optimaux, le 10 octobre 2026.**
+**Profil irrationnel certifié à trois tours, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -22,8 +22,8 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round23_validation.log` : 401 tests passent en 53.315 secondes, puis
-tous les certificats sont reproduits ; durée totale 178.185 secondes.
+`reports/round24_validation.log` : 415 tests passent en 53.082 secondes, puis
+tous les certificats sont reproduits ; durée totale 180.12 secondes.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
@@ -82,6 +82,25 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 PYTHONPATH=src python3 -m experiments.run --output /tmp/finite-causal-results
 python3 certificates/verify.py /tmp/finite-causal-results/certificate.json
 ```
+
+## Un profil irrationnel à trois tours
+
+La [preuve IP réduite](proofs/reduced_irrational_profile.md) donne un profil CP
+réalisable à quatre états et trois tours dont l’énergie optimale est
+irrationnelle de degré4 : E≈52.4033740715007. Un certificat algébrique
+sur les54cellules et un vérificateur indépendant établissent l’optimalité.
+Le couplage optimal est unique ; aucun optimum entièrement rationnel
+n’existe pour ce profil. Des masses rationnelles et un dual exact donnent
+néanmoins un encadrement de largeur inférieure à2^−100.
+
+Cela réfute la rationalité de tous les profils, après le théorème à deux
+tours. La rationalité des constantes globales IG reste ouverte : notre
+profil est non minimal et le minimum global de sa classe vaut zéro.
+L’[audit primaire](literature/round24.md) attribue les outils coniques connus ;
+la nouveauté historique et la portée majeure restent non établies.
+La [réduction RT–K](proofs/invariant_profile_rationality.md), proposée par Claude
+puis vérifiée, garantit la rationalité pour certaines classes de profils
+à petite dimension invariante.
 
 ## Rationalité à deux tours et supports optimaux
 
