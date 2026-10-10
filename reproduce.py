@@ -87,6 +87,8 @@ def main():
     print("Binary odd-horizon constants, seeds and variance counterexample: exact checks PASS")
     round_eighteen = json.loads(command(["-B", "-m", "experiments.round18.reproduce"], echo_output=False))
     print("Ternary four-round constants, seeds and arithmetic curvature: exact checks PASS")
+    round_nineteen = json.loads(command(["-B", "-m", "experiments.round19.reproduce"], echo_output=False))
+    print("Variance obstruction, exact global dual and ternary five-round witnesses: checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
                       "first_round_verified_cases": len(result["verified_cases"]),
                       "second_round_verified_cases": sum(len(item.get("verified_cases", [item]))
@@ -154,6 +156,9 @@ def main():
                       "binary_odd_gap_counterexample": round_seventeen["counterexample"],
                       "ternary_four_gap": round_eighteen["constants"],
                       "ternary_recovery_calendars": round_eighteen["recovery_calendars"],
+                      "variance_obstruction": round_nineteen["obstruction"],
+                      "ternary_five_gap": round_nineteen["ternary"],
+                      "attainment_scan": round_nineteen["scans"]["expanded_scan.jsonl"],
                       "exhaustive_pairs": 256,
                       "verifier_sha256": sha256((ROOT / "certificates/verify.py").read_bytes()).hexdigest(),
                       "total_seconds": round(time.perf_counter() - started, 3)}, indent=2))

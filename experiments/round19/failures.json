@@ -1,0 +1,23 @@
+{
+  "failures": [
+    {
+      "cause": "reader required missing joint key; archive represents skipped joint with null",
+      "command": "python3 -B certificates/attainment_scan.py experiments/round19/expanded_scan.jsonl",
+      "error": "ValueError: infeasible margins should end exploration",
+      "resolution": "accept joint:null and verify Farkas separation; archive unchanged",
+      "stage": "first_scan_verifier"
+    },
+    {
+      "command": "python3 -B -m experiments.round19.reproduce --report experiments/round19/reproduction.json",
+      "resolution": "call the pure review function; preserve first_reproduction.json and round19_first_reproduction.log",
+      "stage": "first_reproduction",
+      "status": "PASS but CLI helper rewrote its report to identical bytes"
+    },
+    {
+      "error": "tests/test_ternary_four.py did not exist",
+      "resolution": "read tests/test_ternary_four_gap.py; no mutation",
+      "stage": "initial_test_file_read"
+    }
+  ],
+  "schema": 1
+}

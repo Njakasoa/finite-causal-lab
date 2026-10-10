@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Dix-septième jalon vérifié : correction arithmétique et coefficient ternaire à quatre tours, le 10 octobre 2026.**
+**Dix-huitième jalon vérifié : obstruction à la borne scalaire et constante exacte, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -22,8 +22,8 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round18_validation.log` : 342 tests passent en 53,543 secondes, puis
-tous les certificats sont reproduits ; durée totale 129,018 secondes.
+`reports/round19_validation.log` : 358 tests passent en 49,927 secondes, puis
+tous les certificats sont reproduits ; durée totale 123,377 secondes.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
@@ -62,6 +62,8 @@ La dix-septième ajoute **24 constructions binaires**, un contre-exemple
 à la suffisance de la variance minimale et **21 tests** supplémentaires.
 La dix-huitième ajoute **4 graines ternaires**, 3 témoins limites,
 9 régularisations, 2 592 calendriers de récupération et **12 tests**.
+La dix-neuvième ajoute un certificat dual sur90cellules,864calendriers,
+quatre témoins ternaires à cinq tours et **16 tests**.
 
 Commandes individuelles :
 
@@ -70,6 +72,24 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 PYTHONPATH=src python3 -m experiments.run --output /tmp/finite-causal-results
 python3 certificates/verify.py /tmp/finite-causal-results/certificate.json
 ```
+
+## Une obstruction structurelle à la borne scalaire
+
+Pour m=5,T=3,n=5q+2 et q≡4 modulo9, la [preuve VO](proofs/variance_attainment_obstruction.md)
+donne q³(M_q−lambda_q)→11502/978125, strictement au-dessus de la borne
+scalaire324/27875. La variance minimale est réalisable, mais aucun témoin
+qui la réalise au profil minimal ne satisfait l’équation propre requise.
+Le coefficient exact est certifié par une inégalité duale sur toutes les
+90cellules centrales et par une récupération entière sur la classe modulo9.
+
+Le [critère SC](proofs/symmetry_covariance_criterion.md) ramène cette condition
+propre à des équations linéaires de covariance après symétrisation. Le
+[contrôle ternaire à cinq tours](proofs/attainment_obstruction_notes.md)
+atteint au contraire la borne dans toutes ses classes. Les [archives](experiments/round19/RESULTS.md)
+contiennent les témoins, les échecs et16nouveaux tests. Délégation équilibrée :
+un lot Sol6.1Max et une revue ClaudeOpus5.5High, avec modèle servi vérifié.
+L’[audit primaire](literature/round19.md) attribue les outils connus ; aucune
+nouveauté, percée majeure ou formalisation compilée n’est établie.
 
 ## Trois états et quatre tours : une nouvelle classe explicite
 

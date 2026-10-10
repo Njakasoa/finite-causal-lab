@@ -2,6 +2,39 @@
 
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
 
+## Dix-neuvième boucle : obstruction structurelle et dual exact
+
+Base9dfacdb569c843fa793d4865e66ab17174c706a9 ;342tests précédents et toutes
+reproductions validés. Patch dix-septième jalon447661octets,382fichiers,
+SHA256550aabceb3a2b56d100737abb207b676ff95e5ac7654f27fe06a31e187786e3b.
+
+VO réfute l’atteinte générale de AC au profil minimal : m5,T3,r2,q≡4mod9,
+variance minimale réalisable mais covariance forcée34/81 au lieu de188/405.
+Sur toute la classe, q³(M_q−lambda_q)→11502/978125>324/27875. Certificat
+dual sur90cellules, témoin63cellules,15équations inverses, graineq4 et
+incrément9. Autres profils exclus par une borne strictement supérieure.
+864calendriers finis contrôlés ; récupération analytique par IG à epsilon
+fixé avant q→infini. Ni optimum exact général à q fini ni nouveauté établie.
+
+SC donne le critère linéaire des covariances après symétrisation. Sol a
+construit le contrôle m3,T5,r1 : C=0,25/5184,175/41472,175/41472,25/5184
+pour t=(q−3)mod5, avec4témoins et5graines. Il a ensuite revérifié VO sur
+les90cellules étiquetées et relu SC. Un lot gpt-6.1-sol Max et un lot
+ClaudeOpus5.5High : répartition moitié/moitié conforme à la préférence.
+Claude a utilisé les deux seuls documents explicitement autorisés ; modèle
+servi claude-opus-5-5 confirmé, succès en433,886s. Deux imprécisions de sa
+réponse sont corrigées dans SC ; réponse brute et commande conservées.
+
+Exploration :702systèmes en44,124s,671atteintes,21obstructions de degrés,
+10obstructions propres. Vérification indépendante des systèmes archivés,
+sans certificat général de couverture d’orbites. L’argument VO ne dépend
+pas du balayage.16nouveaux tests ciblés PASS ; reproduction des2certificats
+aux octets identiques en1,537s. Validation globale PASS :358tests en49,927s,
+toutes reproductions validées, total123,377s ; journal reports/round19_validation.log. Registre FCL-088 à091 et revue round19.
+Audit primaire ciblé : Sagnol, Cossette–Marceau–Mutti–Semeraro et
+Fontana–Semeraro. C-optimalité et variance scalaire sont des outils connus.
+Aucune formalisation compilée ni percée majeure établie. Objectif actif.
+
 ## Dix-huitième boucle : borne arithmétique et coefficient ternaire
 
 Base b66686063174b20fbb4b24c446a72c8134eacbce, seizième jalon antérieur,
@@ -719,23 +752,24 @@ Les 34 cas,4 régimes,10 histogrammes,256 paires et tout round5 passent encore.
 Audits antérieurs conservés : rang1 Kubjas–Rosen connu ; reset Yang2023 sous
 KL, TV locale Wu–Noé2010 ; sMPS/NTT positives et compatibilité des coupures.
 OpenAI catalogue au commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb, audit
-initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-087.
+initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-091.
 
 ## Prochaine action précise
 
-1. Préserver les preuves et archives GH, ES, IG, CG, BO, AC et TF ;
-   le cas m3,T4,r1 est traité, ainsi que tous les horizons binaires fixés.
-2. Chercher la portée générale d’AC : l’atteinte de la variance minimale
-   et l’équation propre sont-elles compatibles au profil minimal ? Tester
-   d’abord m3,T5,r1 avec fractions exactes et conserver les obstructions.
-3. Ne pas accumuler des exemples sans cible structurelle : établir un
-   critère d’atteinte ou un contre-exemple qui explique l’échec général.
-   Distinguer toujours réseau de profils et graines entières réalisables.
-4. Approfondir l’audit au voisinage de ce critère ; 2504.17679v2 a été
-   examiné dans round18. La nouveauté et la portée majeure restent ouvertes.
-5. Délégation : Sol6.1Max et ClaudeOpus5.5High via WSL ; un lot de chaque
-   type a fonctionné. Préserver le périmètre des documents explicitement
-   autorisés à être transmis à Claude et vérifier le modèle servi.
+1. Préserver IG, AC, SC et VO, ainsi que les familles binaires et ternaires.
+2. Partir de VO.3 pour chercher un critère combinatoire de covariance forcée
+   qui traite une famille de paramètres ; distinguer échec des degrés,
+   échec propre et défaut de graine entière. Les systèmes archivés donnent
+   des pistes, sans preuve générale de couverture.
+3. Auditer ce critère dans les textes primaires de c-optimalité contrainte
+   et de couplages extrémaux. Éviter d’accumuler des exemples sans cible
+   structurelle. La nouveauté et l’importance majeure restent ouvertes.
+4. Conserver la délégation équilibrée Sol6.1Max / ClaudeOpus5.5High via WSL.
+   Le périmètre d’envoi explicitement autorisé est la tâche mathématique,
+   RESEARCH_QUESTION.md et proofs/integer_gap_limit.md ; pas d’autre fichier.
+5. Validation globale terminée. Conserver le commit local du jalon et le patch
+   reports/eighteenth-milestone.patch basé sur9dfacdb, ainsi que les échecs
+   de schéma, les contrôles négatifs et leurs empreintes.
 
 ## Dépôt
 
@@ -752,5 +786,6 @@ reports/thirteenth-milestone.patch, basé sur 0c8f22c. Le quatorzième utilise
 reports/fourteenth-milestone.patch, basé sur 41816fc. Le quinzième utilise
 reports/fifteenth-milestone.patch, basé sur 317b5de ; dernier commit via git log -1.
 Le seizième utilise reports/sixteenth-milestone.patch, basé sur abbcf1b.
+Le dix-huitième utilise reports/eighteenth-milestone.patch, basé sur9dfacdb.
 Aucun push, publication, contact, paiement, licence,
 installation globale, tâche planifiée ou calcul laissé en arrière-plan.

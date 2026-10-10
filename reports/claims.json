@@ -1231,6 +1231,109 @@
       "dependencies": ["FCL-086", "Fraction Python standard", "Vérificateur sans import du générateur"],
       "status": ["certifié exactement", "12tests ciblés validés", "reproduction aux octets identiques", "aucune formalisation compilée"],
       "evidence": ["experiments/round18_construction/certificate.json", "experiments/round18_construction/build.py", "certificates/ternary_four_gap.py", "tests/test_ternary_four_gap.py", "experiments/round18/reproduction.json", "experiments/round18/RESULTS.md", "reports/round18_targeted_tests.log"]
+    },
+    {
+      "hypotheses": "Paramètres fixés et contrat IG : un encodeur et un transducteur communs à toutes préparations et politiques adaptatives, action avant observation, m états persistants, horloge externe, aucune graine persistante extérieure. La portée asymptotique utilise IG et la récupération entière ; pas de valeur exacte générale à q fini.",
+      "novelty": "Outils connus de variance entière, symétrisation et c-optimalité contrainte. Audit primaire ciblé dans literature/round19.md ; priorité et importance scientifique majeure non établies.",
+      "id": "FCL-088",
+      "statement": "Pour un profil rationnel réalisable non nul delta, le minimum scalaire D* sur P et TN>D*, l’égalité au minorant c²N²/[2m(TN−D*)] équivaut à la faisabilité sur la face de variance minimale d’un tenseur invariant et de dim(W^G)−1 équations de covariance orthogonales à delta. Ici W=U intersect eta-perp et G conserve les types et delta. Si dim(W^G)=1, l’atteinte est automatique ; cette condition de dimension est suffisante, pas nécessaire. Une incompatibilité possède un certificat de Farkas rationnel.",
+      "dependencies": [
+        "FCL-075",
+        "FCL-085",
+        "Invariance de W et moyenne sur un groupe fini",
+        "Alternative linéaire rationnelle"
+      ],
+      "status": [
+        "démontré analytiquement",
+        "proposition Claude relue et corrigée par root",
+        "contre-revue Sol6.1Max",
+        "aucune formalisation compilée"
+      ],
+      "evidence": [
+        "proofs/symmetry_covariance_criterion.md",
+        "reports/round19_review.md",
+        "experiments/round19_claude/review.md"
+      ]
+    },
+    {
+      "hypotheses": "Paramètres fixés et contrat IG : un encodeur et un transducteur communs à toutes préparations et politiques adaptatives, action avant observation, m états persistants, horloge externe, aucune graine persistante extérieure. La portée asymptotique utilise IG et la récupération entière ; pas de valeur exacte générale à q fini.",
+      "novelty": "Outils connus de variance entière, symétrisation et c-optimalité contrainte. Audit primaire ciblé dans literature/round19.md ; priorité et importance scientifique majeure non établies.",
+      "id": "FCL-089",
+      "statement": "Pour m5,T3,r2 et q≡4 modulo9, q³(M_q−lambda_q) converge vers11502/978125, strictement supérieure au minorant scalaire324/27875. Le profil minimal est unique à symétries près. La variance minimale est réalisable sous les degrés, mais aucun tenseur la réalisant pour ce profil ne satisfait l’équation propre. Le témoin énergétique optimal conserve cette variance. Une covariance incidente forcée vaut34/81 au lieu des188/405 requis. Un certificat dual sur toutes les90cellules centrales et un témoin de63cellules prouvent la constante ; les autres profils ont une borne strictement supérieure. Une graine et un incrément9 donnent la récupération sur toute la classe. Les déficits relatif et absolu de succès aux échelles q⁴ et q⁷ ont coefficient3C.",
+      "dependencies": [
+        "FCL-072",
+        "FCL-073",
+        "FCL-075",
+        "FCL-085",
+        "Exclusion de tous les profils non minimaux par N>=38/9",
+        "Certificat primal-dual exact sur90cellules",
+        "Graineq4, incrément9 et régularisation positive"
+      ],
+      "status": [
+        "preuve analytique et certificat rationnel",
+        "contre-revue indépendante par sous-agent Sol6.1Max",
+        "vérificateur distinct du générateur",
+        "aucune formalisation compilée"
+      ],
+      "evidence": [
+        "proofs/variance_attainment_obstruction.md",
+        "experiments/round19/obstruction_certificate.json",
+        "certificates/variance_obstruction.py",
+        "experiments/round19_obstruction/root_review.json",
+        "reports/round19_review.md"
+      ]
+    },
+    {
+      "hypotheses": "Paramètres fixés et contrat IG : un encodeur et un transducteur communs à toutes préparations et politiques adaptatives, action avant observation, m états persistants, horloge externe, aucune graine persistante extérieure. La portée asymptotique utilise IG et la récupération entière ; pas de valeur exacte générale à q fini.",
+      "novelty": "Outils connus de variance entière, symétrisation et c-optimalité contrainte. Audit primaire ciblé dans literature/round19.md ; priorité et importance scientifique majeure non établies.",
+      "id": "FCL-090",
+      "statement": "Pour m3,T5,r1,n=3q+1, le coefficient limite q³(M_q−lambda_q) vaut0,25/5184,175/41472,175/41472,25/5184 pour t=(q−3) modulo5=0,1,2,3,4. AC est atteinte au profil minimal, avec L_B delta=(24/5)delta. Les profils non minimaux sont exclus par la croissance stricte de AC. Les graines couvrent les cinq classes avec un incrément5 ; la classe0 atteint GH dans le régime stabilisé. Les coefficients de déficit de succès sont cinq fois ces valeurs aux échelles q⁴ et q⁹.",
+      "dependencies": [
+        "FCL-075",
+        "FCL-085",
+        "Profils minimaux par identité entière de norme",
+        "Témoins propres, graines et incrément5",
+        "Régularisation avant la limite"
+      ],
+      "status": [
+        "preuve analytique par Sol6.1Max",
+        "témoins exacts et vérification séparée",
+        "relecture root",
+        "aucune formalisation compilée"
+      ],
+      "evidence": [
+        "proofs/attainment_obstruction_notes.md",
+        "experiments/round19_obstruction/certificate.json",
+        "experiments/round19_obstruction/verify.py",
+        "experiments/round19_obstruction/validation.json"
+      ]
+    },
+    {
+      "hypotheses": "Paramètres fixés et contrat IG : un encodeur et un transducteur communs à toutes préparations et politiques adaptatives, action avant observation, m états persistants, horloge externe, aucune graine persistante extérieure. La portée asymptotique utilise IG et la récupération entière ; pas de valeur exacte générale à q fini.",
+      "novelty": "Outils connus de variance entière, symétrisation et c-optimalité contrainte. Audit primaire ciblé dans literature/round19.md ; priorité et importance scientifique majeure non établies.",
+      "id": "FCL-091",
+      "statement": "Deux certificats déterministes sont régénérés aux octets identiques. Les contrôles portent sur90inégalités duales,15équations inverses,864calendriers,4témoins ternaires et5graines.16nouveaux tests passent, dont un dual altéré hors support tout en conservant ses égalités sur le témoin. Les702systèmes exploratoires archivés sont revérifiés indépendamment :671faisables,21obstructions de degrés et10obstructions propres. Cette vérification des systèmes ne certifie pas la couverture générale des paramètres ou des orbites par le générateur. Validation globale :358tests en49,927s, puis toutes les reproductions exactes, total123,377s.",
+      "dependencies": [
+        "FCL-089",
+        "FCL-090",
+        "Arithmétique Fraction Python standard",
+        "Vérificateurs sans import des générateurs"
+      ],
+      "status": [
+        "certifié exactement",
+        "16tests ciblés validés",
+        "reproduction aux octets identiques",
+        "aucune formalisation compilée"
+      ],
+      "evidence": [
+        "experiments/round19/reproduction.json",
+        "experiments/round19/RESULTS.md",
+        "certificates/attainment_scan.py",
+        "tests/test_variance_obstruction.py",
+        "tests/test_attainment_scan.py",
+        "reports/round19_targeted_tests.log",
+        "reports/round19_validation.log"
+      ]
     }
   ]
 }

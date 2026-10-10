@@ -1,0 +1,63 @@
+{
+  "certificate_bytes_reproduced": true,
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "experiments/round19_obstruction/verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.052505,
+      "stderr": "",
+      "stdout": "{\"failed_variance_only_candidates\": 1, \"full_eigen_coordinates\": 60, \"increment_support_cells\": 15, \"integer_seeds\": 5, \"limit_support_cells\": 358, \"limit_witnesses\": 4, \"seed_support_cells\": 67, \"status\": \"PASS\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "experiments/round19_obstruction/build.py",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round19_obstruction/reproduction_cx09xd2b/certificate.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.056736,
+      "stderr": "",
+      "stdout": "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round19_obstruction/reproduction_cx09xd2b/certificate.json\n"
+    }
+  ],
+  "corruptions": [
+    {
+      "mutation": "increase_one_limit_cell_by_1/1000",
+      "reason": "orbit uniformity",
+      "rejected": true,
+      "sha256": "4709c4ea4eb1e1fe6c2660ae84c82b922c6cb176bd55425db5ace3b4f462a665"
+    },
+    {
+      "mutation": "substitute_adjacent_variance_minimal_candidate_d1/5_h4/5",
+      "reason": "full eigen equation",
+      "rejected": true,
+      "sha256": "685c09fd9d49c3be03e0a72945ddb8135f4cda1d970d87857e59bfa5d272326c"
+    },
+    {
+      "mutation": "increase_one_integer_seed_cell_by_1",
+      "reason": "seed margins",
+      "rejected": true,
+      "sha256": "3aef5c23f3ec732caa3d767157a0c31f28cea57b3cb136643a8b2126ce26ff4a"
+    }
+  ],
+  "created_utc": "2026-10-10T16:02:00.944321+00:00",
+  "non_scientific_failures": [
+    {
+      "exit_code": 2,
+      "reason": "both assigned output paths did not exist; no files overwritten",
+      "stage": "initial_path_probe"
+    },
+    {
+      "reason": "one added line lacked patch prefix; corrected patch applied subsequently",
+      "stage": "first_markdown_patch",
+      "status": "rejected_without_mutation"
+    }
+  ],
+  "platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "schema": "round19_obstruction_validation_v1",
+  "status": "PASS"
+}

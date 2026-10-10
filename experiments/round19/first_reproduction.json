@@ -1,0 +1,96 @@
+{
+  "all_certificate_bytes_identical": true,
+  "archive_sha256": {
+    "experiments/round19/expanded_scan.jsonl": "5a1ee76c6a539b74ba40012856d61d3ce3146509a8702cff0c42091f9a475540",
+    "experiments/round19/expanded_scan.log": "f13a51a4c778e4da625cb02207840b0e6724e1b13990178992f97d4ae65364de",
+    "experiments/round19/face_energy.jsonl": "be10ed56d50091735d6bf7d83b95358b5f30dd5f30522986b779f4b272e91a5d",
+    "experiments/round19/face_optimum_dual.json": "19f4182bdafa0cb645efb8d71f5c544e1dd699e4c814b6ad1da872bbb62b81dd",
+    "experiments/round19/obstruction_certificate.json": "1ddec10fa8e55fd50ad5222512680778a22dd96d9d105fa33922b2e3ed3736a6",
+    "experiments/round19/scan.jsonl": "a00227e20356aa798259577493f11b3d67ed4163b2cd9bb23c769492d5ffb528",
+    "experiments/round19/scan.log": "22aaf99910101d077193c5750ff0f0772735d268bc573df240ad64484a861c40",
+    "experiments/round19_claude/command.txt": "0a9ea55279899e5ac849517a743b08ac858e0de359317d93be4522e1fca893e9",
+    "experiments/round19_claude/metadata.json": "45c053d1c360ce9a59f430f9d42791b8ce00d23edd6fcec4458254a734ad3ea6",
+    "experiments/round19_claude/prompt.txt": "93ec01b4be1ab0b20fe1483e50d658cc751b868be45e70f10a8b1842cf1742ab",
+    "experiments/round19_claude/result.json": "59deb2c145dfecbfc46d97ed9f20280f1e19fbc422b97762a315fbcc37a369a0",
+    "experiments/round19_claude/review.md": "6bea2a60bbb76716641128d042d762d027532ea3b225b1ef321ab08d35eb727e",
+    "experiments/round19_claude/run.txt": "b787aa8b8b8ac80024e594c870b3dd6c052b03104b14e7431d68b4db1892f4fb",
+    "experiments/round19_claude/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round19_obstruction/certificate.json": "2cb3512d92b2dcd34a605152a398db058d91974eab15a8ab1d17a84a8d39b3c0",
+    "experiments/round19_obstruction/manifest.json": "81f93fe111164e303debb71ffaba1b5d13cff295281b71db6d710b256f843f04",
+    "experiments/round19_obstruction/root_review.json": "45d387d1f8a6ae1ba3b4a5eadef86763c58237ba9beb74c9ee29d20041dc5f7c",
+    "experiments/round19_obstruction/validation.json": "667e8123873c67e5151f2643aa56aaf118ff7b0f6ed40119c58a82759fac0500"
+  },
+  "elapsed_seconds": 1.6041294250026112,
+  "independent_review": {
+    "all_labelled_central_cells_checked": 90,
+    "dual_and_primal_value": "284/313",
+    "inverse_coordinates_checked": 15,
+    "nonnegative_dual_slacks": 90,
+    "source": "experiments/round19/obstruction_certificate.json",
+    "source_sha256": "1ddec10fa8e55fd50ad5222512680778a22dd96d9d105fa33922b2e3ed3736a6",
+    "status": "PASS",
+    "strict_bounds": [
+      "324/27875",
+      "11502/978125",
+      "29241/1456250"
+    ],
+    "tight_cell_count": 67
+  },
+  "max_simultaneous_computations": 1,
+  "obstruction": {
+    "central_cells": 90,
+    "constant": "11502/978125",
+    "dual_tight_cells": 67,
+    "primal_cells": 63,
+    "ray_bound": "324/27875",
+    "recovery_calendars": 864,
+    "strict_gap": "29646/218121875",
+    "verified": true
+  },
+  "process_limit_seconds": 590,
+  "python": "3.12.3",
+  "regenerated_certificates": 2,
+  "scans": {
+    "expanded_scan.jsonl": {
+      "attained": 671,
+      "eigen_obstruction": 10,
+      "margin_obstruction": 21,
+      "records": 702,
+      "scope": "stored rational systems only; not a proof of parameter or orbit coverage"
+    },
+    "scan.jsonl": {
+      "attained": 58,
+      "records": 58,
+      "scope": "stored rational systems only; not a proof of parameter or orbit coverage"
+    }
+  },
+  "scope": "finite exact checks; asymptotic limits rely on VO, AC, IG and ternary proof",
+  "source_sha256": {
+    "certificates/attainment_scan.py": "68dae4d717eab74325069d7dd4f6e15a70460c94ed13f1ae9206d096558fbd5f",
+    "certificates/variance_obstruction.py": "cfdb17707756080ea5cb09a315c6019436c64a5611efcafba397a9d4b1bd20fe",
+    "experiments/round19/analyze_obstruction.py": "3b1e111e53bc43b7c7edd750fa81315b660c2e5ef5fed844b03415b1e1eb073e",
+    "experiments/round19/build_obstruction.py": "a1c77e41d507d2bb307016bc68a1388bff948c015965ac3f85856bd1cbf1c6f9",
+    "experiments/round19/check_face_optimum.py": "cb4a40e683b780eb46d4920b55dcaa4c81413b09b81e4b6b440e4bc0f6f77165",
+    "experiments/round19/explore_attainment.py": "b615d0526977ef1cc216501ae0e205051571d524a534954d30c6aaf74918e4a1",
+    "experiments/round19/reproduce.py": "b53bddec87d0acff1ac72c490ac36c6b2de2934cdb320296bc28e561b6b7e03c",
+    "experiments/round19_obstruction/build.py": "f5d7e0ab672b29bb043374dcb01f6bb6c89107b22ba0e9db534698d1918459e3",
+    "experiments/round19_obstruction/review_root_obstruction.py": "fbc8aedf64042c11dbc95cdb96ae5e972128278dce54e98b8d11f9e32e966ee8",
+    "experiments/round19_obstruction/verify.py": "55d016a57310f9f4e13769f330d5ebd5bda033c90b2e8118fee67190ad239053",
+    "literature/round19.md": "27f99f6d720ea7683cf9cc37bed4429cf1957c8a329a220499ec2cda555e6ad0",
+    "proofs/attainment_obstruction_notes.md": "db43cdf1bf00bfe745a3cd850ce077c6c125fc68a6be59386c39202cda6b1fed",
+    "proofs/symmetry_covariance_criterion.md": "593462972340898e10d6fdd24fa992e7205491fd5e7402726977cd74c769e4d5",
+    "proofs/variance_attainment_obstruction.md": "ef951d87061f63d9ae87d19ef0aa707e38ea61ba759bb04dbc553956d678d439",
+    "tests/test_attainment_scan.py": "9b4d61d86d77fe458ef458229a831aeb4682832f227548ee1cea400cd6e2a9d0",
+    "tests/test_variance_obstruction.py": "06a8d4be211310cc60b7c12d2bf15baab3816b664992b6bd184f9ef8af4aeede"
+  },
+  "ternary": {
+    "failed_variance_only_candidates": 1,
+    "full_eigen_coordinates": 60,
+    "increment_support_cells": 15,
+    "integer_seeds": 5,
+    "limit_support_cells": 358,
+    "limit_witnesses": 4,
+    "seed_support_cells": 67,
+    "status": "PASS"
+  }
+}
