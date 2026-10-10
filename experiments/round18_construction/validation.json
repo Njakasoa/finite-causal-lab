@@ -1,0 +1,68 @@
+{
+  "base_commit": "b666860",
+  "commands": [
+    "python3 -B experiments/round18_construction/build.py experiments/round18_construction/certificate.json",
+    "python3 -B experiments/round18_construction/check.py experiments/round18_construction/certificate.json",
+    "python3 -B experiments/round18_construction/validate.py experiments/round18_construction/validation.json"
+  ],
+  "compiled_formalization": false,
+  "independent_verification": {
+    "limit_witnesses": 3,
+    "recovery_calendar_checks": 2592,
+    "regularizations": 9,
+    "seconds": 1.1473962720010604,
+    "seeds": 4,
+    "status": "PASS"
+  },
+  "mathematical_failures": [],
+  "novelty_established": false,
+  "parameters": {
+    "T": 4,
+    "m": 3,
+    "period": 4,
+    "r": 1
+  },
+  "processes": 1,
+  "python": "3.12.3",
+  "reproduction": {
+    "bytes_identical": true,
+    "seconds": 0.3449212119994627
+  },
+  "schema": 1,
+  "scope": "finite exact identities and combinatorial witnesses; asymptotics require analytic proofs",
+  "source_and_archive_fingerprints": {
+    "experiments/round18_construction/RESULTS.md": {
+      "bytes": 3492,
+      "sha256": "5d102e2a389bd0b2bfadcd8ec0422b9536a27ecc169eeba2cdd21b7d8404789d"
+    },
+    "experiments/round18_construction/build.py": {
+      "bytes": 10577,
+      "sha256": "da5c295fc99b07bda8fa1b6e266a421317d6137998c6a97b7687f2d9926de838"
+    },
+    "experiments/round18_construction/certificate.json": {
+      "bytes": 108579,
+      "sha256": "54cb20111b902ada075c4abc9d001cf2cbc8db58f71a5e237ce45d00dd0eb98b"
+    },
+    "experiments/round18_construction/check.py": {
+      "bytes": 8193,
+      "sha256": "429dd84e19da653c3a34d07083d14e471cd2253cb9dd5b305e0ae4cbd0f0660d"
+    },
+    "experiments/round18_construction/validate.py": {
+      "bytes": 3375,
+      "sha256": "05cb7f3c95b3aa97a5864ff2db39147f92da5349fafb6ded1967f33f5d076b84"
+    },
+    "proofs/ternary_four_construction.md": {
+      "bytes": 12096,
+      "sha256": "ce57f7258f815abd92d5bf7a5762ee330a3bdbb5908ce99145023d62ccd5e404"
+    }
+  },
+  "status": "PASS",
+  "technical_incidents": [
+    {
+      "detail": "codex-linux-sandbox missing; initial read commands could not start",
+      "issue": "default sandbox executable unavailable",
+      "resolution": "explicit /bin/bash and working directory, local actions authorized by auto-review"
+    }
+  ],
+  "time_limit_seconds": 590
+}

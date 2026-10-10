@@ -1204,6 +1204,33 @@
       "status": ["certifié exactement", "21 tests ciblés validés", "reproduction aux octets identiques", "330 tests globaux et toutes les reproductions validés", "aucune formalisation compilée"],
       "evidence": ["experiments/round17/build.py", "experiments/round17/archive/certificate.json", "experiments/round17/archive/manifest.json", "experiments/round17/archive/failures.json", "experiments/round17/archive/counterexample.json", "certificates/binary_odd_gap.py", "tests/test_binary_odd_gap.py", "experiments/round17/reproduce.py", "experiments/round17/reproduction.json", "experiments/round17/RESULTS.md", "reports/round17_review.md", "reports/round17_targeted_tests.log", "reports/round17_validation.log"],
       "novelty": "Vérification indépendante au niveau des programmes, rédigés par le même agent ; aucune expertise externe, formalisation compilée ou priorité déduite."
+    },
+    {
+      "hypotheses": "Paramètres m,T,r fixés et contrat IG : un encodeur et un transducteur communs à toutes préparations et politiques adaptatives, action avant observation, m états persistants, temps externe, aucune graine persistante extérieure. Aucune formalisation compilée.",
+      "novelty": "Variance entière et c-optimalité sont des outils connus. Audit primaire borné dans literature/round18.md ; priorité et importance majeure non établies.",
+      "id": "FCL-085",
+      "statement": "Pour tout profil centré réalisable δ de IG et B dans son polytope de degrés par couche, N=||δ||²>0 et D=Σ_j w_j frac((T−j)d*_L+j d*_H)(1−frac((T−j)d*_L+j d*_H)), on a TN≥D et Phi≥c²N²/[2m(TN−D)] lorsque TN>D. Si TN=D, Phi est infini. Égalité finie exactement si chaque somme de cellule occupe les deux entiers translatés adjacents à zéro et L_Bδ=(T−D/N)δ.",
+      "dependencies": ["FCL-075", "Identité de variance sur Z−f", "Rayleigh dans la direction du profil"],
+      "status": ["démontré analytiquement", "relecture interne", "aucune formalisation compilée"],
+      "evidence": ["proofs/arithmetic_curvature_bound.md", "proofs/integer_gap_limit.md", "literature/round18.md"]
+    },
+    {
+      "hypotheses": "Paramètres m,T,r fixés et contrat IG : un encodeur et un transducteur communs à toutes préparations et politiques adaptatives, action avant observation, m états persistants, temps externe, aucune graine persistante extérieure. Aucune formalisation compilée.",
+      "novelty": "Variance entière et c-optimalité sont des outils connus. Audit primaire borné dans literature/round18.md ; priorité et importance majeure non établies.",
+      "id": "FCL-086",
+      "statement": "Pour m=3,T=4,r=1,n=3q+1, la limite de q³(M_q−lambda_q) vaut16/2025,0,16/2025,64/10125 pour q modulo4=0,1,2,3 respectivement. Dans la classe1, GH est atteint exactement. Les déficits relatif et absolu de succès aux échelles q⁴ et q⁸ ont coefficient4C. Ni valeur exacte générale à q fini ni classification des optima finis ne sont annoncées.",
+      "dependencies": ["FCL-072", "FCL-073", "FCL-075", "FCL-085", "Graines et incrément de période4", "Régularisation positive avant la limite"],
+      "status": ["démontré analytiquement", "construction séparée par sous-agent Sol6.1Max", "revue contradictoire ClaudeOpus5.5High traitée", "vérification rationnelle des témoins", "aucune formalisation compilée"],
+      "evidence": ["proofs/ternary_four_gap.md", "proofs/ternary_four_construction.md", "reports/round18_review.md", "literature/round18.md"]
+    },
+    {
+      "hypotheses": "Paramètres m,T,r fixés et contrat IG : un encodeur et un transducteur communs à toutes préparations et politiques adaptatives, action avant observation, m états persistants, temps externe, aucune graine persistante extérieure. Aucune formalisation compilée.",
+      "novelty": "Variance entière et c-optimalité sont des outils connus. Audit primaire borné dans literature/round18.md ; priorité et importance majeure non établies.",
+      "id": "FCL-087",
+      "statement": "Quatre graines, un incrément de période4, trois témoins limites et neuf régularisations sont certifiés exactement. Les2592calendriers de récupération et les équations propres complètes sont recalculés par un programme distinct du générateur. Douze tests ciblés passent ; la reproduction round18 régénère le certificat aux octets identiques. Validation globale :342tests en53,543s et toutes les reproductions, total129,018s.",
+      "dependencies": ["FCL-086", "Fraction Python standard", "Vérificateur sans import du générateur"],
+      "status": ["certifié exactement", "12tests ciblés validés", "reproduction aux octets identiques", "aucune formalisation compilée"],
+      "evidence": ["experiments/round18_construction/certificate.json", "experiments/round18_construction/build.py", "certificates/ternary_four_gap.py", "tests/test_ternary_four_gap.py", "experiments/round18/reproduction.json", "experiments/round18/RESULTS.md", "reports/round18_targeted_tests.log"]
     }
   ]
 }

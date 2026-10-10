@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Seizième jalon vérifié : coefficient explicite à deux états pour tout horizon fixé, le 10 octobre 2026.**
+**Dix-septième jalon vérifié : correction arithmétique et coefficient ternaire à quatre tours, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -22,8 +22,8 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round17_validation.log` : 330 tests passent en 51,752 secondes, puis
-tous les certificats sont reproduits ; durée totale 122,098 secondes.
+`reports/round18_validation.log` : 342 tests passent en 53,543 secondes, puis
+tous les certificats sont reproduits ; durée totale 129,018 secondes.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
@@ -60,6 +60,8 @@ les quatre branches de parité. Les 53 nouveaux tests contrôlent aussi
 le rejet de certificats altérés en conservant certaines marges.
 La dix-septième ajoute **24 constructions binaires**, un contre-exemple
 à la suffisance de la variance minimale et **21 tests** supplémentaires.
+La dix-huitième ajoute **4 graines ternaires**, 3 témoins limites,
+9 régularisations, 2 592 calendriers de récupération et **12 tests**.
 
 Commandes individuelles :
 
@@ -68,6 +70,33 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 PYTHONPATH=src python3 -m experiments.run --output /tmp/finite-causal-results
 python3 certificates/verify.py /tmp/finite-causal-results/certificate.json
 ```
+
+## Trois états et quatre tours : une nouvelle classe explicite
+
+Pour n=3q+1, la [preuve TF](proofs/ternary_four_gap.md) donne la limite
+de q³(M_q−lambda_q) dans chaque classe modulo4 :
+
+| q modulo4 | Coefficient |
+|---|---|
+| 0 ou2 | 16/2025 |
+| 1 | 0 : relaxation atteinte exactement |
+| 3 | 64/10125 |
+
+Le [lemme AC](proofs/arithmetic_curvature_bound.md) renforce la borne
+énergétique générale par une variance arithmétique dans chaque couche.
+La [construction](proofs/ternary_four_construction.md) réalise l’égalité
+propre et fournit les graines entières dans toutes les classes.
+Les déficits relatif et absolu de succès aux échelles q⁴ et q⁸ ont
+coefficient quatre fois celui du tableau. Le contrat garde un encodeur
+et un transducteur communs à toutes préparations et politiques adaptatives,
+action avant observation, trois états persistants et horloge externe.
+
+Les [certificats exacts](experiments/round18/RESULTS.md) couvrent quatre
+graines, trois témoins limites et neuf régularisations ; un vérificateur
+séparé contrôle2592calendriers. La preuve générale ne dépend pas de ces
+tests finis. Les valeurs exactes générales à q fini restent ouvertes.
+L’[audit primaire](literature/round18.md) attribue les outils connus ;
+aucune priorité, percée majeure ou formalisation compilée n’est établie.
 
 ## Deux états : coefficient explicite pour tous les horizons
 

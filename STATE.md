@@ -2,6 +2,46 @@
 
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
 
+## Dix-huitième boucle : borne arithmétique et coefficient ternaire
+
+Base b66686063174b20fbb4b24c446a72c8134eacbce, seizième jalon antérieur,
+330tests et reproductions validés. Patch antérieur :339532octets,
+354fichiers reconstruits identiques, SHA256
+fa6e546efc97549b9c3c3bb494ee451f4de382fc8bd581243b33356e3574b8e9.
+
+AC affine le minorant de IG par une variance entière conditionnelle à
+chaque couche : Phi≥c²N²/[2m(TN−D)]. La condition propre complète reste
+nécessaire pour l’égalité. TF calcule le coefficient pour m3,T4,r1 :
+16/2025,0,16/2025,64/10125 selon q modulo4. Preuves dans
+proofs/arithmetic_curvature_bound.md, proofs/ternary_four_gap.md et
+proofs/ternary_four_construction.md. Ce résultat ne résout pas les
+valeurs exactes à q fini. L’objectif majeur reste actif.
+
+4graines,3témoins limites,9régularisations,2592calendriers vérifiés.
+12tests ciblés PASS0,791s ; reproduction propre PASS1,094s aux octets
+identiques. Les342tests globaux ont passé lors du premier lancement,
+ensuite arrêté par l’ancienne empreinte de reproduce.py dans round4.
+Échec conservé et empreinte actualisée. Validation globale finale PASS :
+342tests en53,543s, toutes reproductions validées, total129,018s.
+Journal reports/round18_validation.log. Aucun calcul du lot en arrière-plan.
+Registre étendu à FCL-087 ; notes reports/round18_review.md.
+
+Préférence explicite utilisateur : sous-agents Codex gpt-6.1-sol effort max,
+moitié des lots délégués souhaitée à Claude Opus5.5High via CLI WSL.
+Lot Sol terminé. Commande Claude trouvée à /home/njakasoa/.local/bin/claude ;
+revue demandée avec --model claude-opus-5-5 --effort high, limite590s,
+outils désactivés. L’utilisateur a explicitement autorisé l’envoi de la
+tâche et de RESEARCH_QUESTION.md et proofs/integer_gap_limit.md après
+rejet automatique initial. Réponse reçue : succès code0 en413,392s, modèle servi claude-opus-5-5
+confirmé. La revue ne trouve pas d’erreur fatale ; ses demandes de
+compléments sont traitées dans reports/round18_review.md. Une imprécision
+de dénominateurs dans sa propre réponse est signalée, archive brute conservée.
+
+Audit primaire : variance minimale et c-optimalité déjà couvertes ;
+Cossette–Marceau–Mutti–Semeraro2504.17679v2 examiné, avec ses théorèmes
+sur les sommes de Bernoulli. Aucune nouveauté ni percée majeure établie,
+aucune formalisation compilée. Aucun push ou publication.
+
 ## Dix-septième boucle : coefficient binaire à tous horizons — vérifié
 
 Le tour précédent est un progrès vérifié : commit abbcf1b0abe03f6787d76fbc56492c4a35d561bb,
@@ -679,21 +719,23 @@ Les 34 cas,4 régimes,10 histogrammes,256 paires et tout round5 passent encore.
 Audits antérieurs conservés : rang1 Kubjas–Rosen connu ; reset Yang2023 sous
 KL, TV locale Wu–Noé2010 ; sMPS/NTT positives et compatibilité des coupures.
 OpenAI catalogue au commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb, audit
-initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-084.
+initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-087.
 
 ## Prochaine action précise
 
-1. Préserver les preuves et archives gelées ; ne pas refaire GH, ES, IG,
-   CG ni BO. Les coefficients binaires à tout horizon fixé sont résolus.
-2. Traiter le premier cas non commensurable à trois états : m=3,T=4,r=1,
-   puis T=5. Partir des profils de chaque couche, déterminer ceux qui
-   peuvent être exclus par leur norme, et résoudre l'énergie restante.
-3. Tester les réductions par symétrie sans supposer que la seule variance
-   minimale suffit : BO fournit un contre-exemple explicite. Contrôler
-   l'équation propre ou l'équation inverse complète et les graines entières.
-4. Approfondir l'audit des textes primaires sur les lois de Bernoulli et
-   la c-optimalité ; 2504.17679 reste une piste à lire. Ne pas confondre
-   résultat local, originalité candidate et importance scientifique majeure.
+1. Préserver les preuves et archives GH, ES, IG, CG, BO, AC et TF ;
+   le cas m3,T4,r1 est traité, ainsi que tous les horizons binaires fixés.
+2. Chercher la portée générale d’AC : l’atteinte de la variance minimale
+   et l’équation propre sont-elles compatibles au profil minimal ? Tester
+   d’abord m3,T5,r1 avec fractions exactes et conserver les obstructions.
+3. Ne pas accumuler des exemples sans cible structurelle : établir un
+   critère d’atteinte ou un contre-exemple qui explique l’échec général.
+   Distinguer toujours réseau de profils et graines entières réalisables.
+4. Approfondir l’audit au voisinage de ce critère ; 2504.17679v2 a été
+   examiné dans round18. La nouveauté et la portée majeure restent ouvertes.
+5. Délégation : Sol6.1Max et ClaudeOpus5.5High via WSL ; un lot de chaque
+   type a fonctionné. Préserver le périmètre des documents explicitement
+   autorisés à être transmis à Claude et vérifier le modèle servi.
 
 ## Dépôt
 

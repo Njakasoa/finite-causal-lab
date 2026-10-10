@@ -85,6 +85,8 @@ def main():
     print("Integer-gap quadratic constants, singular limits and exact coverage: checks PASS")
     round_seventeen = json.loads(command(["-B", "-m", "experiments.round17.reproduce"], echo_output=False))
     print("Binary odd-horizon constants, seeds and variance counterexample: exact checks PASS")
+    round_eighteen = json.loads(command(["-B", "-m", "experiments.round18.reproduce"], echo_output=False))
+    print("Ternary four-round constants, seeds and arithmetic curvature: exact checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
                       "first_round_verified_cases": len(result["verified_cases"]),
                       "second_round_verified_cases": sum(len(item.get("verified_cases", [item]))
@@ -150,6 +152,8 @@ def main():
                       "binary_odd_gap_dominant_cells": round_seventeen["dominant_cells"],
                       "binary_odd_gap_seed_cells": round_seventeen["seed_cells"],
                       "binary_odd_gap_counterexample": round_seventeen["counterexample"],
+                      "ternary_four_gap": round_eighteen["constants"],
+                      "ternary_recovery_calendars": round_eighteen["recovery_calendars"],
                       "exhaustive_pairs": 256,
                       "verifier_sha256": sha256((ROOT / "certificates/verify.py").read_bytes()).hexdigest(),
                       "total_seconds": round(time.perf_counter() - started, 3)}, indent=2))
