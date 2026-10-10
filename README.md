@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Troisième jalon : capacité mémoire et certificats globaux, le 10 octobre 2026.**
+**Quatrième jalon : préparations quelconques et seuil du gain dynamique, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -22,12 +22,13 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round4_validation.log`.
+`reports/round5_validation.log`.
 
-Dernière exécution : **69 tests, 34 cas vérifiés, 4 régimes étoile certifiés**,
-une exclusion globale couvrant 10 histogrammes et les 256 paires initiales ;
-PASS en 4,873 secondes. Les implications universelles utilisent les preuves
-analytiques identifiées dans chaque certificat.
+La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
+globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
+et **40 optima encadrés en rationnels**. Les implications universelles utilisent
+les preuves analytiques identifiées dans chaque certificat ; les tests ne les
+remplacent pas.
 
 Commandes individuelles :
 
@@ -37,7 +38,60 @@ PYTHONPATH=src python3 -m experiments.run --output /tmp/finite-causal-results
 python3 certificates/verify.py /tmp/finite-causal-results/certificate.json
 ```
 
-## À horizon long : tous les couples alphabet–mémoire fixés
+## Préparations quelconques : quand mettre à jour la mémoire aide-t-il ?
+
+Une source tire X selon p_1>=...>=p_n>0, puis le répète pendant T tours.
+Le simulateur dispose de m états persistants, de l'heure externe et de noyaux
+joints émission/transition arbitraires dépendant du temps. Pour chaque p,T,
+il utilise un seul modèle pour toutes les politiques adaptatives de l'interface
+modulaire ; il peut dépendre de p et de T.
+
+À **tous les horizons**, un optimum remplit les poids dans leur ordre décroissant :
+un préfixe plein, au plus un poids partiel, puis des zéros. Cette
+[réduction par majorisation](proofs/majorization_prefix.md) s'appuie sur la
+concavité du coût diagonal et reste valable sans uniformité.
+
+Lorsque **n=m+1**, l'optimum global est une étoile pour tout T>=2 : seule une
+paire reliant le poids partiel à un poids plein partage un état à chaque pas.
+Pour chaque allocation entière des rencontres, une équation monotone suffit.
+Pour trois labels et deux états, deux allocations voisines d'une solution
+continue suffisent à trouver l'optimum entier.
+
+Le [critère exact](proofs/nonuniform_one_missing_state.md), pour m>=2, est
+
+\[
+\exists T\ge2:\ E_{\rm dynamique}<E_{\rm statique}
+\quad\Longleftrightarrow\quad p_{m-1}<p_m+p_{m+1}.
+\]
+
+Ainsi, pour trois labels, la mémoire dynamique peut aider exactement lorsque
+le poids le plus lourd est **strictement inférieur à 1/2**. Au seuil d'égalité,
+la mémoire fixe reste optimale à tous les horizons. Pour `(9/20,3/10,1/4)`,
+les certificats montrent un premier gain à T=6 : T=3,4,5 sont encore statiques,
+et T=2 l'est pour toute loi. Le résultat compare toutes les mémoires fixes
+à m composantes, pas seulement un modèle choisi pour la comparaison.
+
+Pour **tous n>m et p fixés**, les étoiles sont globalement optimales à horizon
+suffisamment long. Leur allocation est généralement inégale. Définir c par
+`sum_(i<=m) max(p_i,c)=1`, puis `B=sum_(i<=m) log(c/p_i)_+`. Alors
+
+\[
+1-\sum_{i=1}^m p_i-E(p,m,N+1)
+\sim\frac{cB\,e^{-1-B/2}}{N}\left(\frac{B}{N}\right)^N.
+\]
+
+La fraction des rencontres avec le plein i tend vers `log(c/p_i)_+/B`.
+Voir [structure éventuelle](proofs/nonuniform_long_horizon.md) et
+[allocation et préfacteur](proofs/nonuniform_allocation.md). Il s'agit d'une
+suite d'optima réoptimisés à chaque horizon, avec p,m fixés dans la limite.
+
+Les [certificats pondérés](experiments/round5/RESULTS.md) distinguent 27 optima
+statiques et 13 gains dynamiques parmi 40 instances. Un témoin de TV393/1600
+bat aussi toute la classe des calendriers équilibrés pour `(1/2,1/4,1/4),T=3`.
+L'[audit primaire](literature/round5.md) et la [revue](reports/round5_review.md)
+distinguent les conséquences connues du rang un des résultats candidats.
+
+## Cas uniforme à horizon long : tous les couples alphabet–mémoire fixés
 
 Pour **tous n>m fixés**, un [nouveau théorème](proofs/long_horizon_star.md)
 caractérise un simulateur globalement optimal dès que l'horizon est assez long :

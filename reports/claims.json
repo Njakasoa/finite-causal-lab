@@ -228,6 +228,122 @@
       "status": ["démontré analytiquement", "revue contradictoire interne", "quatre critères suffisants vérifiés indépendamment en rationnels"],
       "evidence": ["proofs/long_horizon_star.md", "certificates/star_regime.py", "experiments/round4/star_regime_certificates.json", "reports/round4_review.md"],
       "novelty": "Extension générale candidate développée après l'audit des factorisations stochastiques ; priorité et portée majeure non établies. Aucun seuil minimal ni unicité de tous les noyaux optimaux revendiqués."
+    },
+    {
+      "id": "FCL-026",
+      "statement": "Pour toute préparation diagonale p triée, à tout horizon, un optimum TV remplit un préfixe des plus gros plafonds, puis au plus un plafond partiel. Si p majorise p′, E(p)<=E(p′).",
+      "hypotheses": "n,m,T finis ; classe invariante par permutation des labels ; noyaux joints dépendant du temps ; coût défini aussi sur les exigences nulles. Assertion d’existence, pas d’unicité.",
+      "dependencies": [
+        "FCL-013",
+        "FCL-019",
+        "coût symétrique concave",
+        "majorisation classique",
+        "compacité"
+      ],
+      "status": [
+        "démontré analytiquement",
+        "revue contradictoire interne"
+      ],
+      "evidence": [
+        "proofs/majorization_prefix.md",
+        "literature/round5.md"
+      ],
+      "novelty": "Outils de majorisation classiques ; application à cette classe candidate, priorité non établie."
+    },
+    {
+      "id": "FCL-027",
+      "statement": "Pour toute préparation positive p et n>m fixés, un optimum global est une étoile à tout horizon suffisamment long. Si sum_(i<=m)max(p_i,c)=1, B=sum log(c/p_i)_+, son gain F_N=1-sum_(i<=m)p_i-E vérifie F_N~cB exp(-1-B/2)(B/N)^N/N, et r_i/N tend vers log(c/p_i)_+/B.",
+      "hypotheses": "p triée, fixe ; N=T-1 ; m états persistants, horloge externe ; paramètres réoptimisés à chaque N ; aucune uniformité au bord de la simplex.",
+      "dependencies": [
+        "FCL-013",
+        "FCL-020",
+        "FCL-026",
+        "budget des collisions pleines",
+        "allocation sous contrainte exponentielle",
+        "relaxation des comptes et arrondi avec perte O(1/N)"
+      ],
+      "status": [
+        "démontré analytiquement",
+        "revue contradictoire interne"
+      ],
+      "evidence": [
+        "proofs/nonuniform_long_horizon.md",
+        "proofs/nonuniform_allocation.md",
+        "literature/round5.md",
+        "reports/round5_review.md"
+      ],
+      "novelty": "Branche à une paire active : conséquence de Kubjas–Rosen Th4.1 et Taylor. Structure globale et branche multiactive candidates ; antériorité et portée majeure non établies."
+    },
+    {
+      "id": "FCL-028",
+      "statement": "Pour n=m+1 et toute préparation positive, un optimum parmi tous les transducteurs à m états est une étoile pour tous T>=2. Une unique racine scalaire calcule chaque allocation entière ; pour m=2, les deux voisins du maximum continu suffisent.",
+      "hypotheses": "p triée ; noyaux joints dépendant du temps ; mêmes conventions mémoire et transfert contrôlé FCL-015 ; maximum réel, infimum rationnel égal.",
+      "dependencies": [
+        "FCL-026",
+        "exclusion de deux pleins partageant un état",
+        "concavité de perspective",
+        "stationnarité scalaire monotone"
+      ],
+      "status": [
+        "démontré analytiquement",
+        "revue contradictoire interne",
+        "40 instances encadrées en rationnels"
+      ],
+      "evidence": [
+        "proofs/nonuniform_one_missing_state.md",
+        "proofs/nonuniform_allocation.md",
+        "experiments/round5/optimal_counts.json",
+        "certificates/nonuniform_optima.py"
+      ],
+      "novelty": "Généralisation pondérée candidate ; aucun arrondi exact à deux voisins annoncé pour m>2."
+    },
+    {
+      "id": "FCL-029",
+      "statement": "Pour n=m+1 et m>=2, un avantage dynamique strict sur tous les mélanges statiques à m composantes existe à au moins un horizon si et seulement si p_(m-1)<p_m+p_(m+1). Dans le cas contraire, égalité comprise, la mémoire fixe est optimale à tous les horizons. Pour n3,m2, le critère est p_1<1/2.",
+      "hypotheses": "p positive triée ; TV globale, horloge externe ; existence puis validité à tout horizon assez grand dans la branche stricte ; le premier horizon fini exige une comparaison entière.",
+      "dependencies": [
+        "FCL-011",
+        "FCL-027",
+        "FCL-028",
+        "optimum statique sur la plus petite paire",
+        "activation du budget logarithmique"
+      ],
+      "status": [
+        "démontré analytiquement",
+        "revue contradictoire interne"
+      ],
+      "evidence": [
+        "proofs/nonuniform_one_missing_state.md",
+        "literature/round5.md",
+        "reports/round5_review.md"
+      ],
+      "novelty": "Critère dynamique global candidat ; la région diagonale de rang un couvre la valeur du bloc statique, sans établir ce iff. Pas de priorité démontrée."
+    },
+    {
+      "id": "FCL-030",
+      "statement": "81 témoins rationnels pondérés, une exclusion globale de la classe équilibrée à p=(1/2,1/4,1/4),T3 et 40 allocations globalement optimales sont vérifiés indépendamment. Les 40 instances se divisent en 27 optima statiques et 13 gains dynamiques stricts.",
+      "hypotheses": "Cinq préparations explicitement listées, n3,m2,T3..10 ; 9 duaux entiers complets pour l’exclusion, tous les comptes r=0..N pour chaque optimum ; optimalité conditionnelle aux lemmes analytiques.",
+      "dependencies": [
+        "FCL-019",
+        "FCL-028",
+        "FCL-029",
+        "inégalités rationnelles de racines et de budget"
+      ],
+      "status": [
+        "certificats exacts vérifiés indépendamment",
+        "reproduction byte-identique",
+        "tests d’altération"
+      ],
+      "evidence": [
+        "experiments/round5/RESULTS.md",
+        "experiments/round5/certificate.json",
+        "experiments/round5/optimal_counts.json",
+        "certificates/nonuniform.py",
+        "certificates/nonuniform_optima.py",
+        "tests/test_nonuniform_certificates.py",
+        "reports/round5_validation.log"
+      ],
+      "novelty": "Instances finies de contrôle ; ni preuve compilée des lemmes universels ni nouveauté autonome revendiquée."
     }
   ]
 }

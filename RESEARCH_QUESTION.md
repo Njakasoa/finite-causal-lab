@@ -1,8 +1,13 @@
-# Question formelle — premier jalon et extension de mémoire
+# Question formelle — mémoire finie et préparations quelconques
 
 Date d'audit : 10 octobre 2026. Statut : résultats analytiques et reproductions
 exactes ; nouveauté non établie. La sélection et les antécédents sont dans
 `literature/candidates.md` et `literature/comparison.md`.
+
+La famille actuelle permet toute préparation fixe p sur n labels ; les étapes
+ci-dessous conservent l'historique du cas uniforme. Le modèle Q peut dépendre
+de p et de l'horizon, mais reste commun à toutes les politiques autorisées.
+Il ne s'agit pas de construire un modèle commun à toutes les préparations.
 
 ## Interface et quantificateurs
 
@@ -161,3 +166,39 @@ long. Son optimum est une équation scalaire unique et le gain résiduel sur
 universel est existentiel ; quatre critères finis suffisants sont vérifiés
 en rationnels, sans revendiquer leur minimalité. Il s'agit d'une preuve
 analytique relue, pas d'un théorème compilé dans un assistant de preuve.
+
+## Extension pondérée : même cible C3, préparation fixe quelconque
+
+La source tire X selon p_1>=...>=p_n>0, émet X au premier tour puis X+u mod n.
+L'égalité minimax avec l'approximation diagonale vaut pour chaque préparation
+fixe, avec le même simulateur pour toutes les politiques. Les zéros éventuels
+se retirent du support ; aucune uniformité en p approchant le bord n'est annoncée.
+
+Pour tous les horizons, `majorization_prefix.md` prouve qu'un optimum peut
+couvrir entièrement un préfixe des plus gros poids, puis une masse partielle.
+Le coût diagonal est symétrique et concave ; le vecteur de remplissage par
+préfixe majorise tous les autres vecteurs admissibles de même recouvrement.
+La méthode ne prouve ni la convexité globale du problème ni l'unicité des optima.
+
+Pour n=m+1, la structure étoile est optimale à tous les horizons T>=2.
+`nonuniform_one_missing_state.md` donne une équation scalaire pour chaque
+allocation entière. Pour n3,m2, seuls les deux voisins du maximum continu
+restent à comparer. Un gain strict sur les mélanges statiques de m produits
+existe à un horizon si et seulement si p_(m-1)<p_m+p_(m+1), pour m>=2.
+L'égalité au seuil appartient au régime sans avantage dynamique à aucun horizon.
+
+Pour tous n>m et p fixés, une étoile devient optimale à tout horizon assez
+long (`nonuniform_long_horizon.md`). Poser sum_(i<=m)max(p_i,c)=1,
+B=sum_(i<=m)log(c/p_i)_+ et N=T-1. Le gain résiduel sur 1-sum_(i<=m)p_i
+est équivalent à cB exp(-1-B/2)(B/N)^N/N. Les fractions de rencontres tendent
+vers log(c/p_i)_+/B (`nonuniform_allocation.md`). Les preuves traitent les
+poids au seuil p_i=c ; l'assertion asymptotique seule ne force pas leur compte
+entier à devenir nul. Les noyaux optimaux changent avec N.
+
+Les 40 optima pondérés de la cinquième boucle sont encadrés en rationnels,
+avec couverture de tous les comptes concurrents. Leur portée globale est
+conditionnelle aux lemmes analytiques. La branche à une seule paire active
+du préfacteur est une conséquence de la région diagonale de rang un connue,
+puis d'un développement de Taylor. La classification globale dynamique
+et la branche à plusieurs pleins actifs restent des contributions candidates,
+sans priorité établie : voir `literature/round5.md` et `reports/round5_review.md`.

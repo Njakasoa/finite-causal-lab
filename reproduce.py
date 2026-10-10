@@ -61,6 +61,8 @@ def main():
     entropy_result = json.loads(command(["certificates/diagonal_capacity.py",
                                          "experiments/round4/entropy_lower_bound.json"]))
     print("Partition witnesses and entropy exclusions: provenance and independent checks PASS")
+    round_five = json.loads(command(["-B", "-m", "experiments.round5.reproduce"], echo_output=False))
+    print("Nonuniform witnesses and global count optima: independent exact checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
                       "first_round_verified_cases": len(result["verified_cases"]),
                       "second_round_verified_cases": sum(len(item.get("verified_cases", [item]))
@@ -70,6 +72,11 @@ def main():
                       "fourth_round_verified_cases": round_four["verified_cases"],
                       "verified_star_regimes": round_four["verified_star_regimes"],
                       "global_lower_bound": entropy_result,
+                      "nonuniform_verified_witnesses": round_five["verified_witnesses"],
+                      "nonuniform_balanced_exclusions": round_five["verified_balanced_exclusions"],
+                      "nonuniform_certified_optima": round_five["certified_global_optima"],
+                      "nonuniform_static_optima": round_five["optimal_count_check"]["static_optimal_instances"],
+                      "nonuniform_strict_dynamic_gains": round_five["optimal_count_check"]["strict_dynamic_gain_instances"],
                       "exhaustive_pairs": 256,
                       "verifier_sha256": sha256((ROOT / "certificates/verify.py").read_bytes()).hexdigest(),
                       "total_seconds": round(time.perf_counter() - started, 3)}, indent=2))

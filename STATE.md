@@ -1,133 +1,151 @@
 # État reprenable — 10 octobre 2026
 
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
-Ne pas clôturer cet objectif au seul motif qu’un jalon, une preuve interne ou
-une reproduction réussit. Une avancée générale est obtenue, mais sa priorité
-et son importance majeure restent à établir. Aucun blocage ni autorisation
-manquante. Tous les travaux restent dans la cible C3, classique et diagonale.
+Ne pas clôturer cet objectif parce qu'un jalon, une preuve interne ou une
+reproduction réussit. Aucun blocage ni autorisation manquante. Résultats
+généraux dans la cible C3 classique diagonale ; priorité et portée majeure
+non établies. Aucun service, expérience ou planificateur laissé en arrière-plan.
 
-## Résultat principal actuel
+## Résultat principal actuel : préparations quelconques
 
-Pour tous n>m fixés, un simulateur globalement optimal de la répétition uniforme
-à n symboles, parmi TOUS les transducteurs à m états, est une étoile équilibrée
-à tout horizon suffisamment long. Il couvre exactement m masses diagonales
-à 1/n et une masse partielle. Une équation scalaire monotone donne les biais.
+Pour p_1>=...>=p_n>0 fixée, la source tire X puis le répète pendant T tours.
+Tous les simulateurs à m états utilisent des noyaux joints émission/transition
+dépendant du temps, une horloge externe, sans historique ni graine persistante
+gratuits. Le modèle peut dépendre de p et de T. Dans l'interface modulaire,
+un même Q couvre toutes les politiques adaptatives pour chaque p fixé.
+Il ne s'agit pas encore d'un seul Q commun à toutes les préparations.
 
-Avec N=T−1, b=log(n/m), B=mb, son gain F_N=1−m/n−E est équivalent à
+**Préfixe à tous horizons.** Le coût diagonal C(d) est symétrique et concave
+sur l'orthant fermé. Par majorisation, un optimum remplit un préfixe des
+plus gros poids, puis un seul poids partiel et des zéros. Si p majorise p',
+E(p)<=E(p'). Preuve : proofs/majorization_prefix.md. Existence d'un optimum
+réduit, pas caractérisation de tous les noyaux optimaux ni convexité globale.
 
-    [b exp(−1−B/2)/N] (B/N)^N.
+**n=m+1 à tous horizons.** Une paire de labels pleins demanderait une masse
+initiale supérieure à un ; une étoile est donc globalement optimale pour
+tous T>=2. Chaque allocation entière se résout par une racine scalaire
+monotone. Pour m2, seuls les deux comptes voisins du maximum continu restent
+à comparer : proofs/nonuniform_one_missing_state.md.
 
-Preuve : proofs/long_horizon_star.md. Revue indépendante dans la même session,
-notamment du préfacteur, de la stationnarité et du cas limite sans rencontre
-rare–plein. L’énoncé garantit l’existence d’un optimum réduit en étoile,
-pas l’unicité de tous les noyaux. Seuil dépendant de n,m, non minimal.
+**Critère exact du gain dynamique, m>=2.** Il existe un horizon avec erreur
+strictement meilleure que toute mémoire latente fixe si et seulement si
 
-Les paramètres sont réels dans la preuve ; les rationnels ont le même infimum.
-Temps externe, noyaux joints émission/transition dépendant du temps, une seule
-préparation uniforme, aucun historique ou aléa persistant gratuit. La mémoire
-finale de l’expérimentateur reste illimitée. La bijection causale modulaire
-transfère ces valeurs à UN Q pour TOUTES politiques adaptatives autorisées.
-Aucune formalisation compilée ni extension quantique.
+    p_(m-1) < p_m+p_(m+1).
 
-## Capacité et résultats complémentaires
+L'égalité appartient au régime sans avantage à aucun horizon. Pour n3,m2,
+le critère est p_1<1/2. La branche stricte garantit un gain à tout horizon
+assez grand, pas dès T2. À p=(9/20,3/10,1/4), le premier horizon est T6 :
+T2 est statique pour toute loi, T3..5 sont certifiés statiques, T6 strict.
+Pour m1, les classes coïncident.
 
-- Forme normale universelle par partitions du dernier label :
-  proofs/partition_refresh.md. Elle domine les diagonales, pas toute la loi.
-- Optimum statique uniforme fermé pour tous n,m,T ; n=m+1 puis n=m+2 dynamiques
-  résolus pour tous les horizons : proofs/round2_candidates.md,
-  one_missing_state.md et round3_notes.md. Preuves antérieures conservées.
-- n=m+3,T3 : (21 sqrt21−69)/(10(m+3)), avec obstruction de rigidité entre
-  coupures et classification exhaustive de deux paires : round4_frontier.md.
-- Coût C_P(d) convexe en émissions à partitions fixées ; dual exact
-  somme w log d + H(w) + somme des entropies conditionnelles. Histogrammes
-  entiers de partitions puis saturation initiale caractérisent l’optimum TV
-  pour tous n,m,T. La partie combinatoire reste non convexe ; aucune complexité
-  polynomiale uniforme annoncée : proofs/diagonal_capacity.md.
-- Coût K diagonales pleines : K=mq+r, S=(m−r)q logq+r(q+1)log(q+1),
-  C>=A=K exp(NS/K). Pour K>m,r>0, égalité ssi K divise Nr(q+1).
-  Calendrier cyclique rationnel ; pour n=A, optimumTV=1−K/n.
-  Preuve : proofs/entropy_capacity.md.
-- Hors divisibilité, construction de coût <=1,061476 A ; à K,m fixés,
-  C/A=1+O(1/N). Coût dynamique exponentiellement inférieur au coût statique
-  lorsque K>m et m ne divise pas K : proofs/capacity_asymptotics.md.
+**Tous n>m à horizon long.** Un optimum est une étoile dès que T est assez
+grand, pour p,n,m fixés : proofs/nonuniform_long_horizon.md. Définir c par
+sum_(i<=m)max(p_i,c)=1, B=sum_(i<=m)log(c/p_i)_+, N=T-1. Alors
 
-## Vérification et archives
+    1-sum_(i<=m)p_i-E ~ [cB exp(-1-B/2)/N] (B/N)^N.
 
-Commande unique : python3 reproduce.py. Python3.12 standard, sans installation.
-Dernier résultat PASS en **4,873s** : **69 tests** (2,579s), **34 cas**,
-**4 régimes étoile**, un certificat global sur **10 histogrammes**,
-les **256 paires** initiales. Journal reports/round4_validation.log.
+Les fractions de rencontres tendent vers log(c/p_i)_+/B. Preuve d'allocation,
+relaxation réelle exacte et arrondi avec perte logarithmique O(1/N) :
+proofs/nonuniform_allocation.md. Au seuil p_i=c, la limite de fraction nulle
+n'implique pas à elle seule un compte entier finalement nul. Pas de limite
+uniforme quand p atteint le bord ; les noyaux sont réoptimisés pour chaque N.
+Le cas uniforme retrouve c=1/m, B=m log(n/m) et le préfacteur précédent.
 
-La borne globale entière à n5,m2,T3 vaut E>544681/1000000 ; le témoin
-rationnel E<=525509/964800 donne un intervalle de largeur <10^-6.
-La valeur exacte relève de la preuve analytique séparée.
+## Vérification de cette boucle
 
-Les quatre certificats de sélection d’étoile traitent (n,m,N)=(5,2,5),
-(8,2,10),(12,2,14),(8,3,11). Ils prouvent les critères suffisants à ces
-instances, ni la minimalité des horizons ni tous les horizons ultérieurs.
-La liste complète des J de collisions pleines et les intervalles de racines
-sont reconstruits et contrôlés par un programme indépendant.
+Commande unique : python3 -B reproduce.py. Python3.12 standard, aucune
+installation. Dernier résultat **PASS, 85 tests en 3,788 s**, total **7,726 s**.
+Journal reports/round5_validation.log ; revue reports/round5_review.md.
 
-Les constructions cycliques n8m3T3, n12m2T4, n24m4T4, n540m2T6 donnent
-respectivement TV1/2,3/4,3/4,107/108. Lois complètes clairsemées recalculées.
-Une erreur élevée est un benchmark d’impossibilité, pas une bonne approximation.
+La cinquième boucle ajoute :
+- 81 témoins rationnels pour cinq lois à n3,m2,T3..10 ;
+- neuf duaux entiers couvrant toute la classe équilibrée à p=(1/2,1/4,1/4),T3,
+  qui prouvent TV>393/1600, valeur d'un témoin non équilibré ;
+- 40 optima globaux de comptes encadrés en rationnels, avec TOUS les comptes
+  concurrents couverts :27 statiques et13 gains dynamiques stricts.
 
-Empreintes des nouvelles archives :
-- entropy_lower_bound.json : e9bab22afb59a453d85dcfad30bf3dc88c7270c04ea0837e4b3afceb430e5537
-- capacity_examples.json : cc0f4f6335d6fe2a17b0940b0a3e99fd2a5e1b5c9af241bcd1a7f16837c1dfec
-- star_regime_certificates.json : 982313809631819a3940571b72157e64f6de296f95fdb1c19c93d9cf1d65a10c
-- cycle12_certificate.json : d8af841a25e42a2a535004c64ba83320aed45da409d40d47b9d8eca8838be555
+L'optimalité universelle est conditionnelle aux lemmes analytiques identifiés,
+pas formalisée par les tests. Les vérificateurs séparés ne chargent ni le noyau
+ni les générateurs. Les16 nouveaux tests incluent altérations des racines,
+couvertures, duaux, normalisation et gagnants. Archives régénérées à l'identique
+en dossier temporaire ; la recherche flottante est archivée et non relancée.
 
-Les anciens certificats sont inchangés. La reproduction compare les octets,
-les sources et les dépendances nommées aux manifestes ; elle ne les réécrit
-pas par défaut. Les propositions flottantes sont distinctes des vérifications
-Fraction/entières. Le noyau src/finite_causal n’a pas changé. Les recherches
-flottantes archivées n’ont trouvé aucun meilleur modèle ; aucun théorème
-ne repose sur cet échec. Les critères ratés aux horizons antérieurs restent
-archivés comme échecs de recherche, pas comme exclusions.
+SHA256 :
+- experiments/round5/certificate.json :549ec03ef359ff13dc182d15ba567865b3ab68228746926a1c992dc4c88875da
+- experiments/round5/optimal_counts.json :6fd014535e84b2ae3fe5a93e11bdcd0dfd61bc967ddcbebe6f824e98c1e68f8c
 
-## Audit scientifique
+Le noyau initial reste inchangé. Seule l'empreinte de reproduce.py a changé
+dans experiments/round4/entropy_provenance.json pour intégrer la nouvelle
+boucle. Les anciens certificats restent inchangés et passent :34 cas,
+4 régimes étoile,10 histogrammes d'exclusion,256 paires initiales.
 
-Nouveauté candidate dans le périmètre audité uniquement. Le cas m1 est déjà
-relié à la région diagonale de rang un de Kubjas–Rosen et Kahle et al.
-Yang2023 fournit un précurseur de reset du dernier symbole sous KL prédictive.
-Wu–Noé2010 donne une compression à borne TV locale.
+## Acquis précédents conservés
 
-Le programme géométrique et son dual sont des outils connus (Boyd–Vandenberghe,
-Globerson–Jaakkola). Temme–Verstraete2010 signale explicitement la compatibilité
-entre coupures ; les sMPS/NTT nonnegative sont équivalents, après normalisation
-par masses suffixes, à la classe de transducteurs joints considérée. Leur borne
-de troncature ne donne pas le seuil étudié : à n8,m3,T3 la troncature a TV5/8
-contre notre optimum1/2. Cela exclut cette réduction précise, pas toute antériorité.
+- Forme normale universelle : tout HMM dominé sur les mots constants par
+  un HMM dont l'état après émission est le bloc du dernier label. La loi
+  entière n'est pas dominée : proofs/partition_refresh.md.
+- Optimum statique uniforme tous n,m,T ; dynamique n=m+1 et m+2 tous T,
+  séparation stricte m>=2,T>=3. Cas n=m+3,T3 : (21sqrt21-69)/(10(m+3)).
+- Coût C_P(d) convexe en émissions à partitions fixées, dual entropique
+  exact ; minimum fini combinatoire sur histogrammes. Outils GP connus,
+  aucune complexité polynomiale globale revendiquée : diagonal_capacity.md.
+- Capacité K=mq+r : A=K exp(NS/K), S=(m-r)qlogq+r(q+1)log(q+1), C>=A.
+  Si K>m,r>0, égalité ssi K divise Nr(q+1). Calendrier cyclique rationnel.
+  À n=A entier, TV optimale1-K/n ; n8m3T3 donne1/2, n12m2T4 donne3/4,
+  n24m4T4 donne3/4, n540m2T6 donne107/108 : entropy_capacity.md.
+- Hors divisibilité C/A<=2/(e log2)<1,062 ; C/A=1+O(1/N) à K,m fixés.
+  Séparation exponentielle des coûts statique/dynamique si K>m et m ne
+  divise pas K : capacity_asymptotics.md. Pas un écart TV constant.
+- E_(5,2,3)>544681/1000000 et témoin<=525509/964800 ; largeur<10^-6.
+  Quatre sélections globales d'étoile à (n,m,N)=(5,2,5),(8,2,10),(12,2,14),
+  (8,3,11), seuils suffisants pour ces instances uniquement. Le théorème
+  d'étoile éventuelle est analytique : long_horizon_star.md.
 
-Sources et passages lus : literature/round4.md. Les résultats asymptotiques
-et d’étoile éventuelle ont été développés APRÈS la dernière boucle primaire :
-leur antériorité propre reste à approfondir. Revue mathématique de ces résultats
-incluse en section9. Rapports : reports/round4_review.md, claims FCL-019 à025.
-Audit initial des huit entrées et catalogue OpenAI conservé, commit consulté
-fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb ; aucun audit exhaustif ni Lean compilé.
+## Antériorité et statut scientifique
+
+Claims FCL-001 à FCL-030 dans reports/claims.json. Dernier audit literature/round5.md.
+Trois textes primaires autour de HMM spectral, réduction locale et WFA/AAK
+ont été comparés avec leurs hypothèses. Une seconde boucle ciblée a relu
+Kubjas–Rosen Th4.1, Temme–Verstraete déf2/lemme2, Lim–Comon Th6.1/prop6.2/
+cor6.3 et leurs preuves. Lim–Comon couvre l'existence des approximants CP.
+Kubjas–Rosen couvre le gain du bloc binaire statique et son préfacteur après
+Taylor ; toute branche à une seule paire active est donc reliée à ce connu.
+
+Aucune réduction exacte trouvée dans les textes lus pour le critère HMM
+pondéré ou le préfacteur à plusieurs indices actifs. Cela ne prouve pas
+l'originalité. Le maillon non couvert demeure la domination diagonale
+universelle au même budget mémoire et ses conséquences globales. Les outils
+de majorisation, niveau d'allocation et arrondi ne sont pas présentés comme
+nouveaux. Revues internes dans la même session, pas expertise externe.
+
+Audits précédents conservés : Yang2023 reset unifilaire sous KL prédictive,
+Wu–Noé2010 TV locale ; Fliess1975 cônes positifs ; sMPS et NTT positives
+équivalentes après normalisation aux noyaux joints ; compatibilité entre
+coupures déjà soulignée par Temme–Verstraete. Audit initial des8 entrées et
+catalogue OpenAI au commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb conservé.
+Aucune formalisation Lean compilée ; Lean/lake absents, aucune installation.
 
 ## Prochaine action précise
 
-1. Faire une tentative bornée et contradictoire de réduction de la forme normale
-   et du théorème d’étoile éventuelle aux travaux sMPS, NTT nonnegative, automates
-   probabilistes et approximation de chaînes constantes. Lire les textes proches,
-   pas seulement des résumés. Ne pas recommencer l’audit initial entier.
-2. Tester une extension précise aux préparations non uniformes : le dual C_P(d)
-   les accepte, mais le théorème des m plafonds égaux et le préfacteur actuel
-   ne se transfèrent pas automatiquement. Commencer n3,m2 à poids inégaux.
-3. Autre frontière concrète : horizons intermédiaires n5,m2,T4/5 et coût non
-   divisible, en utilisant l’oracle entier ; ne pas annoncer une étoile globale
-   parce que la recherche flottante n’a rien amélioré.
-4. Envisager une formalisation ciblée du lemme de réduction ou du critère de
-   capacité. Lean/lake absents ; aucune installation globale autorisée. Les
-   certificats actuels sont conditionnels aux lemmes analytiques explicités.
+1. Traiter une classe non triviale de PLUSIEURS préparations avec un seul Q
+   commun et une initialisation explicitement indépendante du label caché.
+   Commencer la source répétée avec toutes les préparations ponctuelles :
+   tester le lien minimax avec le coût C(1,...,1), sans donner gratuitement
+   à Q le label de préparation. C'est une extension des quantificateurs
+   dans la même cible, pas une réorientation physique.
+2. Auditer le maillon structurel plutôt que réauditer indéfiniment les outils
+   d'optimisation classiques. Une antériorité positive impose d'expliciter
+   la réduction, comme pour la branche rang1.
+3. Frontière quantitative possible : premier horizon de gain à p_1 approchant
+   1/2 par valeurs inférieures, en distinguant activation continue et entière.
+   Autre frontière : horizons intermédiaires n>m+1 et collisions pleines.
+4. Formalisation ciblée du préfixe/forme normale seulement avec outils
+   disponibles ; les certificats présents ne compilent pas les théorèmes.
 
 ## Dépôt et autonomie
 
-Branche locale codex/first-milestone, Git isolé du parent, aucun distant.
-Jalons précédents cedc528 puis28d0a81 ; prochain commit contient cette boucle,
-identifié par git log -1. Patchs locaux reports/first-milestone.patch,
-second-milestone.patch, third-milestone.patch hors suivi pour éviter
-l’autoréférence. Aucun push, publication, contact, paiement, licence,
-planificateur ni calcul de recherche laissé en arrière-plan.
+Branche locale codex/first-milestone ; Git isolé, aucun distant. Jalons
+cedc528,28d0a81,60e0bc4 ; ce quatrième jalon est identifié par git log -1.
+Patch reports/fourth-milestone.patch basé sur 60e0bc4, hors suivi pour éviter
+l'autoréférence. Les trois anciens patchs restent disponibles. Aucun push,
+publication, contact, paiement, licence ou changement global du système.
