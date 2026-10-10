@@ -419,3 +419,14 @@ l’antériorité de cette stabilité entière reste non établie dans l’audit
 borné. Le résultat ne résout pas les dimensions et degrés sous le seuil,
 ne détermine pas les minimiseurs ni la constante exacte dans chaque
 classe, et ne s’étend pas ici aux horizons T>=3.
+
+
+## Complément ultérieur : constante exacte
+
+La dixième boucle renforce ces bornes dans
+[sharp_integer_gap_asymptotics.md](sharp_integer_gap_asymptotics.md) : pour
+chaque classe eta>0, l’écart multiplié par q³ converge vers la constante
+explicite C_eta. Une autre construction, à deux arrondis, atteint cette
+constante ; son ratio à l’écart optimal tend vers un. Les bornes et la
+construction du présent texte restent valides. L’équilibre éventuel des
+sous-degrés croisés est également démontré, avec seuil existentiel.

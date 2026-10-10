@@ -301,3 +301,32 @@ sont des limites explicites. La priorité de ce complément reste non établie.
 La frontière n’est plus l’existence d’un ordre positif pour chaque classe,
 mais sa constante exacte, le seuil nécessaire et la structure complète des
 minimiseurs entiers dans les classes obstructives.
+
+
+## Dixième boucle : constante générale désormais résolue
+
+La frontière quantitative précédente est résolue dans
+`proofs/sharp_integer_gap_asymptotics.md`. À m,r fixés et dans chaque classe
+eta=gD mod l non nulle, k=min(eta,l−eta), la limite est
+
+    q³(M(mq+r,m)−lambda) -> l²k(l−k)²/[m³(l²−gk)].
+
+Les notations sont celles de la neuvième boucle. Une construction entière
+symétrique à deux arrondis atteint la même constante. Le ratio des écarts
+entiers tend donc vers un ; ce n’est pas une formule exacte à q fini.
+Tous les minimiseurs ont éventuellement leurs sous-degrés croisés dans
+{floor(gD/l),ceil(gD/l)}, sans seuil effectif annoncé pour ce renforcement.
+La minoration couvre les matrices non symétriques et les limites réductibles.
+
+Le succès robuste s=M^-2 a déficit relatif équivalent à 2C_eta/q⁴ et écart
+absolu au relâché équivalent à 2C_eta/q⁶. Le même encodeur E et les mêmes
+noyaux couvrent toutes les préparations et politiques adaptatives ; l’heure
+est externe et les m états sont l’intégralité de la mémoire persistante.
+Le contrat ne change pas et l’horizon reste T=2.
+
+Preuve analytique relue, 16 témoins exacts, aucune formalisation compilée.
+`literature/round10.md` compare les textes primaires sur contraction,
+perturbation et énergie inverse ; McKee 2018 est maintenant accessible et lu.
+Les outils sont connus. La nouveauté de la constante et de la réduction
+opérationnelle reste non établie. La structure complète des minimiseurs et
+les horizons T>=3 restent ouverts ; l’objectif majeur n’est pas déclaré atteint.

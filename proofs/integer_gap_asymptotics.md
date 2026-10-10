@@ -227,3 +227,14 @@ q>=64m(4m)^(2m), puis l’ordre Theta(q^(-3)) dans chaque classe où la
 relaxation n’est pas atteinte. Ce résultat distinct utilise la construction
 supérieure et une stabilité quantitative ; il ne découle pas du seul cas
 d’égalité de la relaxation.
+
+
+## Complément ultérieur : constante exacte
+
+La dixième boucle renforce ces bornes dans
+[sharp_integer_gap_asymptotics.md](sharp_integer_gap_asymptotics.md) : pour
+chaque classe eta>0, l’écart multiplié par q³ converge vers la constante
+explicite C_eta. Une autre construction, à deux arrondis, atteint cette
+constante ; son ratio à l’écart optimal tend vers un. Les bornes et la
+construction du présent texte restent valides. L’équilibre éventuel des
+sous-degrés croisés est également démontré, avec seuil existentiel.

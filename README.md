@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Huitième jalon : équilibre entier éventuel et dichotomie quantitative, le 10 octobre 2026.**
+**Neuvième jalon : constante exacte de l’écart entier en toute dimension, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -22,7 +22,7 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round8_validation.log`.
+`reports/round10_validation.log` : 140 tests passent, puis tous les certificats.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
@@ -37,6 +37,9 @@ binaires du cas témoin et **23 lois conditionnelles** supplémentaires.
 La huitième certifie trois optima à quatre états sur un domaine de
 **12 302 424 matrices**, par exclusion exacte des marges puis énumération,
 et cinq constructions d'approximation en dimension cinq à dix.
+La dixième ajoute **16 constructions à deux arrondis**, avec encadrements
+rationnels de largeur 2^−192 et 85 mineurs dominants positifs recalculés
+indépendamment. Ces témoins n'ajoutent aucune optimalité finie certifiée.
 
 Commandes individuelles :
 
@@ -46,11 +49,11 @@ PYTHONPATH=src python3 -m experiments.run --output /tmp/finite-causal-results
 python3 certificates/verify.py /tmp/finite-causal-results/certificate.json
 ```
 
-## Une dichotomie entière dans chaque dimension
+## Une constante exacte dans chaque dimension
 
 Pour la source qui répète un symbole pendant deux tours, le problème de
 mémoire se réduit au minimum M(n,m) de la norme d’une matrice entière
-m×m de somme n. Pour chaque m et n=mq+r, avec 0<r<m, la [preuve de stabilité](proofs/eventual_integer_balance.md)
+non négative m×m de somme n. Pour chaque m et n=mq+r, avec 0<r<m, la [preuve de stabilité](proofs/eventual_integer_balance.md)
 établit que **tous les minimiseurs ont des marges équilibrées** dès
 que `q>=Q(m)=64m(4m)^(2m)`. Le seuil est explicite et très grossier.
 
@@ -62,12 +65,29 @@ La borne relâchée lambda est connue. Poser `g=min(r,m−r)`,
 
 La perte relative de succès est donc exactement d’ordre q^(-4) dans
 chaque classe obstructive, et son écart absolu d’ordre q^(-6).
-La construction explicite approche même l’écart entier à un facteur
-asymptotique au plus deux. Le résultat global ne suppose pas au départ l’équilibre des marges :
-il le déduit du lissage et d’un résidu entier. La preuve et le seuil
-ont été relus séparément. L’[audit ciblé](literature/round9_stability_notes.md)
-distingue ce complément des égalités de la relaxation connue ;
-la nouveauté reste non établie. Aucune extension à T>=3 n’est annoncée.
+La [preuve de la dixième boucle](proofs/sharp_integer_gap_asymptotics.md)
+détermine désormais la constante. Fixer la classe `eta=g(q+d) mod l>0`
+et poser `k=min(eta,l−eta)`. Alors
+
+\[
+q^3(M-\lambda)\longrightarrow
+C_\eta=\frac{l^2k(l-k)^2}{m^3(l^2-gk)}.
+\]
+
+Ici lambda est la racine positive de `z²−(F−t)z−Dt`, avec
+`D=q+d`, `F=2q+1−D`, `t=gD/l`. Les constantes du déficit relatif et de
+l’écart absolu de succès sont toutes deux `2C_eta`, aux échelles q⁴ et q⁶.
+La formule retrouve 4/81 à trois états et donne 9/128 à quatre états.
+
+Une construction explicite à deux arrondis réalise cette constante et
+approche l’écart entier à un facteur tendant vers **un**. Tous les minimiseurs
+finissent aussi par équilibrer leurs sous-degrés croisés ; le seuil de cette
+propriété supplémentaire est existentiel. Aucun équilibre ni aucune symétrie
+des concurrents n’est supposé au départ. Trois relectures internes ont
+contrôlé la preuve générale ; une dérivation séparée traite quatre états.
+L’[audit des textes primaires](literature/round10.md) distingue ces résultats
+des outils connus. La priorité et l’importance scientifique restent non
+établies ; aucune extension à T>=3 n’est annoncée.
 
 ## Une approximation constructive en dimension générale
 

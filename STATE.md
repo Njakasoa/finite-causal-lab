@@ -1,11 +1,68 @@
 # État reprenable — 10 octobre 2026
 
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
-La neuvième boucle résout le maillon des marges non équilibrées pour
-chaque dimension au-delà d’un seuil explicite. Elle donne une dichotomie
-arithmétique complète de l’ordre de l’écart entier. Contribution candidate
-relue, mais priorité et importance non établies : l’objectif de percée
-majeure reste actif. Aucun blocage ni autorisation manquante.
+La dixième boucle détermine la constante asymptotique exacte de l’écart
+entier en toute dimension fixée. La preuve est relue et les constructions
+sont vérifiées en rationnels. Priorité et importance scientifique restent
+non établies : l’objectif de percée majeure reste actif. Aucun blocage.
+
+## Dixième boucle : constante exacte et sous-degrés équilibrés
+
+Preuve générale proofs/sharp_integer_gap_asymptotics.md ; spécialisation
+indépendante à quatre états proofs/four_state_asymptotics.md. Pour m,r fixés,
+g=min(r,m−r), l=max(r,m−r), D=q+1 si r<m−r, D=q sinon ; F=2q+1−D,
+t=gD/l. Lambda est la racine positive de z²−(F−t)z−Dt. Dans une classe
+eta=gD mod l>0, poser k=min(eta,l−eta). Alors
+
+    q³(M(mq+r,m)−lambda) -> C_eta=l²k(l−k)²/[m³(l²−gk)].
+
+Eta=0 reste le cas exact connu. Les constantes des déficits de succès
+relatif et absolu sont 2C_eta, aux échelles q⁴ et q⁶. Une construction
+symétrique à deux arrondis donne le même équivalent, donc son écart entier
+sur l’écart optimal tend vers UN. Elle n’est pas annoncée comme optimale
+pour chaque q fini. Les constantes 4/81 (m3), 9/128 (m4) et 36/875
+(m5,g2,l3) sont des conséquences analytiques.
+
+Tous les minimiseurs éventuels ont les sous-degrés croisés floor(t)/ceil(t),
+sur les deux côtés du grand groupe. Le seuil de cette propriété est
+EXISTENTIEL. Le seuil effectif Q(m) de la boucle neuf concerne seulement
+les marges équilibrées et le bloc nul, pas cette conclusion renforcée.
+
+Mécanisme : le majorant O(q^-3) borne les offsets u,v dans un ensemble fini.
+Après extraction, Z/q converge vers cP, avec c=1−g/l et P bistochastique.
+La quantification des sommes u_i+v_j donne 2uᵀPv>=W−S, S>=2V. Un seul
+vecteur de Rayleigh z+(tau/q)R donne la constante inférieure, sans inverser
+un opérateur limite arbitraire. La stricte monotonie en S impose ensuite
+l’équilibre des sous-degrés. Deux arrondis cycliques donnent un témoin dont
+la limite agit sur u par −c k/(l−k) ; un complément de Schur avec gap prouvé
+fournit la borne supérieure exacte. Ni symétrie ni proximité d’un même
+quotient constant ne sont supposées pour les minimiseurs.
+
+Rédaction spectral_limits, relectures root/counterexamples/literature ;
+dérivation m4 counterexamples, relue root. Aucun défaut identifié, aucune
+formalisation compilée. Le contrat reste deux émissions, E commun à toutes
+préparations, mêmes noyaux pour toutes politiques modulaires, action avant
+observation, m états comptés, horloge externe et aucune graine persistante
+extérieure. L’erreur TV tend vers un : pas de gain constant annoncé.
+
+Audit literature/round10.md : McKee 2018 est désormais obtenu sur le dépôt
+institutionnel alternatif, preuves lues (l’ancien HTTP403 reste historique).
+Overton–Womersley 1995 et Ghosh–Boyd–Saberi 2008 documentent les outils de
+perturbation et d’énergie inverse connus. Aucun énoncé couvrant la constante
+arithmétique n’a été identifié dans les passages audités. Cette recherche
+bornée n’établit ni priorité ni percée majeure.
+
+16 témoins, 85 mineurs dominants positifs, 16 déterminants inférieurs
+négatifs ; intervalles rationnels de largeur 2^-192. Vérificateur séparé,
+revu par counterexamples ; aucun optimum fini ajouté. Génération 0,155 s,
+reproduction indépendante initiale 0,240 s. Validation globale : 140 tests
+PASS en 8,078 s, total 16,303 s. Journal reports/round10_validation.log,
+manifestes experiments/round10/reproduction.json ; registre FCL-049..051.
+Noyau src et anciens certificats inchangés ; seule l’empreinte du lanceur
+est actualisée dans le manifeste historique round4. Revue round10 complète.
+
+Les sections suivantes conservent les étapes antérieures ; leurs frontières
+et indisponibilités de sources décrivent leur date, pas l’état actuel.
 
 ## Neuvième boucle : équilibre éventuel et dichotomie de chaque classe
 
@@ -272,31 +329,32 @@ Les 34 cas,4 régimes,10 histogrammes,256 paires et tout round5 passent encore.
 Audits antérieurs conservés : rang1 Kubjas–Rosen connu ; reset Yang2023 sous
 KL, TV locale Wu–Noé2010 ; sMPS/NTT positives et compatibilité des coupures.
 OpenAI catalogue au commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb, audit
-initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-048.
+initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-051.
 
 ## Prochaine action précise
 
-1. La minoration dans chaque classe obstructive et l’équilibre éventuel
-   sont maintenant démontrés. Ne pas refaire ce maillon. La frontière
-   précise est la constante limite ou les valeurs d’accumulation de
-   q³(M−lambda), puis la structure des minimiseurs pour m>=4.
-2. Distinguer la construction proche du quotient à blocs constants des
-   minimiseurs possibles dont les entrées normalisées ne sont pas proches
-   de cette construction. Les degrés équilibrés et le bloc nul ne fixent
-   pas tous les sous-degrés ni le spectre transverse. Ne pas supposer
-   une simple perturbation bornée du même A* pour tous les minimiseurs.
-3. Le seuil Q(m) est délibérément grossier. Une amélioration doit apporter
-   une structure nouvelle ; ne pas accumuler des tests au-dessous du seuil
-   comme s’ils prouvaient l’équilibre pour tous q.
-4. Garder l’audit ciblé sur la stabilité et l’optimisation entière. Les
-   théorèmes relâchés et les cas équitables sont couverts par antériorité.
-   T>=3 reste une frontière distincte, sans nécessité de pivot immédiat.
+1. La constante asymptotique générale à T=2 et l’équilibre éventuel de tous
+   les sous-degrés sont résolus. Ne pas refaire ces maillons ni présenter
+   les anciennes bornes à facteur deux comme la frontière actuelle.
+2. Consolider l’antériorité de l’optimisation entière et la portée
+   opérationnelle de la réduction. L’audit actuel distingue trois outils
+   voisins connus et la relaxation connue ; l’absence de couverture trouvée
+   ne suffit pas à prouver une nouveauté ou une importance majeure.
+3. Une extension mathématique utile serait la structure complète des
+   minimiseurs (les blocs internes restent non classifiés), ou T>=3 avec
+   plus de trois labels. Toute étude doit poser une question précise et
+   conserver les quantificateurs robustes. Les certificats T=2 ne se
+   transposent pas automatiquement à ces horizons.
+4. Une amélioration des seuils ou un terme suivant doit apporter une
+   conséquence nouvelle ; éviter d’accumuler de petits tests ou de simples
+   raffinements asymptotiques comme preuve d’une percée majeure.
 
 ## Dépôt
 
 Branche codex/first-milestone, Git isolé, aucun distant. Commits antérieurs
-cedc528,28d0a81,60e0bc4,62a1838,1c71f85,57332a2,1575b87 ; dernier commit via git log -1.
+cedc528,28d0a81,60e0bc4,62a1838,1c71f85,57332a2,1575b87,7ed254b ; dernier commit via git log -1.
 Patch reports/seventh-milestone.patch basé sur 57332a2 (code et construction) ;
 reports/eighth-milestone.patch basé sur 1575b87 (stabilité générale). Les deux
-sont hors suivi ; anciens patchs conservés. Aucun push, publication, contact, paiement, licence,
+sont hors suivi ; anciens patchs conservés. Le patch du présent jalon est
+reports/ninth-milestone.patch, basé sur 7ed254b. Aucun push, publication, contact, paiement, licence,
 installation globale, tâche planifiée ou calcul laissé en arrière-plan.

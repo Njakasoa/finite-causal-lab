@@ -704,6 +704,78 @@
         "reports/round9_review.md"
       ],
       "novelty": "Complète l’ordre optimal uniforme par une dichotomie pour chaque classe arithmétique. Couverture exacte non identifiée dans l’audit borné ; originalité non établie."
+    },
+    {
+      "id": "FCL-049",
+      "statement": "Pour m,r fixés, g=min(r,m-r), l=max(r,m-r), D=q+1 si r<m-r et D=q sinon, eta=gD mod l>0 et k=min(eta,l-eta), q³[M(mq+r,m)-lambda] tend vers C_eta=l²k(l-k)²/[m³(l²-gk)] sur chaque progression où eta est constant. Les constantes du déficit relatif et de l’écart absolu de succès sont 2C_eta aux échelles q⁴ et q⁶.",
+      "hypotheses": "Minimum sur toutes matrices entières non négatives m×m de somme mq+r ; aucun concurrent supposé symétrique ou proche d’un même quotient constant. Lambda est la racine positive de z²-(F-t)z-Dt, F=2q+1-D, t=gD/l. Pour l’interprétation opérationnelle : T=2, encodeur commun, mêmes noyaux pour toutes préparations et politiques, m états, horloge externe, pas de graine persistante offerte. Eta=0 relève de l’égalité connue.",
+      "dependencies": [
+        "FCL-031",
+        "FCL-034",
+        "FCL-043",
+        "FCL-044",
+        "FCL-047",
+        "Variance minimale sur Z-2eta/l ; extraction d’offsets dans un ensemble fini ; Rayleigh z+(tau/q)R ; construction à deux arrondis"
+      ],
+      "status": [
+        "démontré analytiquement",
+        "trois relectures internes",
+        "spécialisation m4 dérivée séparément"
+      ],
+      "evidence": [
+        "proofs/sharp_integer_gap_asymptotics.md",
+        "proofs/four_state_asymptotics.md",
+        "literature/round10.md",
+        "reports/round10_review.md"
+      ],
+      "novelty": "Différence précise avec la relaxation connue et les outils classiques de perturbation ; aucune couverture exacte identifiée dans l’audit primaire borné. Nouveauté candidate dans ce périmètre, priorité et importance non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-050",
+      "statement": "Dans chaque classe eta>0 de FCL-049, tous les minimiseurs ont, pour q suffisamment grand, leurs sous-degrés croisés floor(gD/l) ou ceil(gD/l), des deux côtés du grand groupe.",
+      "hypotheses": "Mêmes matrices que FCL-049 ; propriété après permutations indépendantes et réduction éventuelle de FCL-047. Le nouveau seuil est existentiel, distinct du seuil explicite 64m(4m)^(2m) pour les marges et le bloc nul. Ne classifie pas tous les blocs internes ni les minimiseurs à q fini.",
+      "dependencies": [
+        "FCL-047",
+        "FCL-049",
+        "Stricte croissance de S²/[2((1+c)S-cW)] sur S>=2V ; extraction finie des offsets"
+      ],
+      "status": [
+        "démontré analytiquement",
+        "revue contradictoire interne"
+      ],
+      "evidence": [
+        "proofs/sharp_integer_gap_asymptotics.md#6-sous-degrés-équilibrés-pour-tous-les-minimiseurs-éventuels",
+        "literature/round10.md",
+        "reports/round10_review.md"
+      ],
+      "novelty": "Renforcement de la stabilité entière ; originalité non établie par la recherche bornée. Les relectures sont internes et ne constituent pas une compilation formelle."
+    },
+    {
+      "id": "FCL-051",
+      "statement": "La construction symétrique Cq à deux arrondis de FCL-049 vérifie (||Cq||-lambda)/(M-lambda)->1 dans chaque classe eta>0. Seize matrices de dimensions 3 à 10 possèdent des encadrements rationnels exacts de lambda et de ||Cq|| de largeur 2^-192 ; 85 mineurs dominants positifs et 16 déterminants inférieurs négatifs sont recalculés indépendamment.",
+      "hypotheses": "Le ratio limite est analytique. Les certificats portent seulement sur les seize paramètres archivés, les marges, la construction et ses encadrements ; zéro optimalité finie supplémentaire, aucune énumération universelle. Arithmétique entière et Fraction, pas de solveur flottant.",
+      "dependencies": [
+        "FCL-049",
+        "Arrondis cycliques ; gap de la limite du témoin ; complément de Schur",
+        "Générateur Bareiss et vérificateur séparé par élimination rationnelle ; Sylvester"
+      ],
+      "status": [
+        "ratio démontré analytiquement",
+        "témoins vérifiés exactement",
+        "reproduit",
+        "vérificateur relu séparément"
+      ],
+      "evidence": [
+        "proofs/sharp_integer_gap_asymptotics.md",
+        "experiments/round10/RESULTS.md",
+        "experiments/round10/certificate.json",
+        "experiments/round10/reproduction.json",
+        "certificates/double_rounded_spectrum.py",
+        "tests/test_double_rounded_certificates.py",
+        "reports/round10_validation.log",
+        "reports/round10_review.md"
+      ],
+      "novelty": "Réalisation entière de la constante candidate ; aucun statut de nouveauté déduit des seuls témoins. Validation machine finie distincte de la preuve universelle et d’une formalisation compilée."
     }
   ]
 }

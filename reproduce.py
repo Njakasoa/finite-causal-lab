@@ -69,6 +69,8 @@ def main():
     print("Integer spectral optima, exhaustive matrix coverage and rational models: exact checks PASS")
     round_eight = json.loads(command(["-B", "-m", "experiments.round8.reproduce"], echo_output=False))
     print("Four-state optima and rounded spectral-gap constructions: exact checks PASS")
+    round_ten = json.loads(command(["-B", "-m", "experiments.round10.reproduce"], echo_output=False))
+    print("Sharp asymptotic constructions and rational spectral brackets: exact checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
                       "first_round_verified_cases": len(result["verified_cases"]),
                       "second_round_verified_cases": sum(len(item.get("verified_cases", [item]))
@@ -95,6 +97,8 @@ def main():
                       "four_state_matrices_covered": round_eight["covered_integer_matrices"],
                       "four_state_tables_enumerated": round_eight["enumerated_fixed_margin_matrices"],
                       "rounded_gap_instances": round_eight["verified_rounded_gap_instances"],
+                      "double_rounded_witnesses": round_ten["verified_witnesses"],
+                      "double_rounded_positive_minors": round_ten["positive_leading_minors"],
                       "exhaustive_pairs": 256,
                       "verifier_sha256": sha256((ROOT / "certificates/verify.py").read_bytes()).hexdigest(),
                       "total_seconds": round(time.perf_counter() - started, 3)}, indent=2))
