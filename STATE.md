@@ -3,6 +3,29 @@
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
 
 
+## Vingt-sixième boucle — critère exact d’égalité globale
+
+Base9e152ae. EF ferme la réciproque SE sous h>0 : C_s=Lambda si et
+seulement si fL=fH=f et Tf entier. Valeur c_IG²f(1−f)/2, témoin limite
+rationnel. PG réduit les deux groupes de modes à une table axiale2×2×2,
+dont l’enveloppe entière possède exactement deux coupes de parité. Les
+inégalités sont prouvées pour tous les dénominateurs, sans grille prémisse.
+
+Trois classes certifiées, deux profils minimaux séparés par Farkas,
+six graines CP,279orbites duales ;70bases et huit arêtes du cube,
+32classes de parité, douze mutations root et huit Sol rejetées. Le filtre
+1264classes et les20564contrôles sont des découvertes arithmétiques finies.
+Registre FCL126–130, preuves PG/EF, notes experiments/round26/notes.md.
+Claude terminé en923,323s, modèle servi confirmé ; S3 classe tous les
+profils d’égalité à T3, relecture et comparaison exactes. Claude laisse
+T≥4 ouvert sans avoir reçu PG/EF. Reproduction : journaux de cette boucle.
+Délégation un lot Sol6.1Max et une revue ClaudeOpus5.5High à plafond1800s.
+Nouveauté et percée majeure non établies ; audit literature/round26.md.
+Validation complète PASS : 415tests en57.315s, toutes les reproductions
+exactes passent, total198.843s. Nouveau lot0,904s,44empreintes ; journaux
+reports/round26_validation.log et round26_reproduction.log.
+Objectif actif, classes strictes et rationalité globale encore ouvertes.
+
 ## Vingt-cinquième boucle — rayon universel et minima globaux
 
 Base1525138. BP ferme deux minima globaux (trois classes avec miroir) :

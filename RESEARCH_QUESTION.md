@@ -944,3 +944,24 @@ ouverte. Ne pas en déduire qu'une irrationalité globale exigerait fL≠fH.
 L'audit rapproche SE de la mixabilité de Bernoulli connue. Nouveauté et
 importance majeure restent non établies. Cible : structure globale sous
 contraintes conjointes de couches, au-delà de profils fixés non compétitifs.
+
+
+## Boucle26 — égalité globale complètement caractérisée sous h>0
+
+EF résout la réciproque laissée ouverte en boucle25 : C_s=Lambda équivaut
+à fL=fH=f et Tf entier. La valeur est c_IG²f(1−f)/2. Le cas rf non entier
+utilise deux groupes de modes ; PG caractérise exactement leurs tables à
+huit comptes par deux coupes de parité, et EF prouve que les coupes passent
+pour tous les paramètres IG concernés. Un témoin rationnel existe, avec
+récupération CP/IG. Les preuves analytiques sont relues ; les certificats
+finis et découvertes arithmétiques restent séparés.
+
+La suffisance n’était pas prouvée par SE seul ; la présente boucle la
+fournit. Deux Farkas montrent que tous les profils minimaux ne sont pas
+optimaux. Les classes où fL≠fH ou Tf n’est pas entier sont strictement
+au-dessus de la borne de norme ; leur rationalité globale n’est pas décidée.
+La borne AC peut être plus forte : aucune classification générale de son
+égalité n’est annoncée. Aucun optimum général à q fini ni nouveauté
+historique établie ; audit primaire literature/round26.md. Contrat causal,
+quantificateurs et mémoires inchangés. Cible suivante : structure et
+rationalité des classes strictes au sein du rayon universel UR.

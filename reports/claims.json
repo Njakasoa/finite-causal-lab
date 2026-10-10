@@ -2024,6 +2024,108 @@
         "experiments/round25/verify_controls.py"
       ],
       "novelty": "Nouveauté et importance majeure non établies ; literature/round25.md attribue les outils connus. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-126",
+      "statement": "L’enveloppe entière des tables axiales binaires 2×2×2 à marges entières est donnée exactement par les deux coupes de parité PG.4.",
+      "hypotheses": "T≥1 et marges dans[0,T] ; couvre les marges dégénérées ; preuve par sommets et troncatures.",
+      "dependencies": [
+        "PG"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels indépendants, portée explicitée"
+      ],
+      "evidence": [
+        "proofs/two_group_parity_criterion.md",
+        "experiments/round26/cube_certificate.json",
+        "experiments/round26/verify_cube.py"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; audit primaire literature/round26.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-127",
+      "statement": "Pour le profil à deux groupes équilibrés, PG.1–2 caractérisent exactement la faisabilité des sommes de charges nulles, avec décomposition rationnelle en au plus5tables par couche.",
+      "hypotheses": "h>0,fL=fH=f∈(0,1),Tf entier ; rf non entier ; huit comptes comprimés, pas une borne sur les cellules étiquetées.",
+      "dependencies": [
+        "PG",
+        "CP",
+        "SE"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels indépendants, portée explicitée"
+      ],
+      "evidence": [
+        "proofs/two_group_parity_criterion.md",
+        "experiments/round26/decompositions.json",
+        "experiments/round26/verify_decompositions.py"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; audit primaire literature/round26.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-128",
+      "statement": "Sous h>0, la constante globale atteint la borne de norme Lambda si et seulement si fL=fH=f et Tf est entier ; alors C_s=c_IG²f(1−f)/2, avec témoin limite rationnel.",
+      "hypotheses": "m,T,r fixés, classe CP de q ; toutes préparations et politiques adaptatives, contrat IG ; f=0 direct. Ne décide pas la rationalité des classes strictes ni leur optimum fini.",
+      "dependencies": [
+        "EF",
+        "PG",
+        "SE",
+        "CP",
+        "IG"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels indépendants, portée explicitée"
+      ],
+      "evidence": [
+        "proofs/equal_fraction_obstruction.md",
+        "proofs/two_group_parity_criterion.md",
+        "reports/round26_review.md"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; audit primaire literature/round26.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-129",
+      "statement": "Trois classes ont des témoins globaux exacts ; deux autres profils minimaux de m9T3r4q4mod10 sont infaisables sur la face de charge nulle. Tout profil minimal ne réalise donc pas nécessairement l’égalité.",
+      "hypotheses": "Classes m9T3r4q4mod10,m8T4r3q9mod15,m10T15r1q8mod27 ; trois primals, deux Farkas, six graines,279orbites duales.",
+      "dependencies": [
+        "EF",
+        "SE",
+        "CP",
+        "IG"
+      ],
+      "status": [
+        "preuve analytique relue",
+        "contrôles rationnels indépendants, portée explicitée"
+      ],
+      "evidence": [
+        "experiments/round26_equal/cases.json",
+        "experiments/round26_equal/check_cases.py",
+        "experiments/round26_equal/manifest.json"
+      ],
+      "novelty": "Nouveauté et importance majeure non établies ; audit primaire literature/round26.md. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-130",
+      "statement": "À T3,h>0,fL=fH=f et3f entier, tous les profils minimaux atteignant la borne de norme sont exactement ceux de l’intervalle S3.1 après normalisation f=1/3.",
+      "hypotheses": "Profils CP admissibles ; complémenter les marqués si f=2/3 ; critère appliqué à chaque mode.",
+      "dependencies": [
+        "S3",
+        "SE",
+        "CP",
+        "IG"
+      ],
+      "status": [
+        "preuve analytique Claude relue et précisée par root",
+        "comparaison exacte aux trois certificats Sol"
+      ],
+      "evidence": [
+        "proofs/three_round_equality_profiles.md",
+        "experiments/round26/claude_profile_check.json",
+        "experiments/round26_claude/assessment.md"
+      ],
+      "novelty": "Outils de transport classiques ; nouveauté et importance majeure non établies ; aucune formalisation compilée."
     }
   ]
 }

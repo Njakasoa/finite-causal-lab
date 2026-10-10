@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Rayon universel des profils compétitifs, le 10 octobre 2026.**
+**Classification de l’égalité à la borne de norme, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -22,8 +22,8 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round25_validation.log` : 415 tests passent en 53.810 secondes, puis
-tous les certificats sont reproduits ; durée totale 186.569 secondes.
+`reports/round26_validation.log` : 415 tests passent en 57.315 secondes, puis
+tous les certificats sont reproduits ; durée totale 198.843 secondes.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
@@ -82,6 +82,22 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 PYTHONPATH=src python3 -m experiments.run --output /tmp/finite-causal-results
 python3 certificates/verify.py /tmp/finite-causal-results/certificate.json
 ```
+
+## Une condition exacte d’égalité globale
+
+Sous h>0, la [preuve EF](proofs/equal_fraction_obstruction.md) ferme la
+question laissée ouverte par SE : C_s atteint la borne de norme si et
+seulement si fL=fH=f et Tf est entier. La valeur est alors
+c_IG²f(1−f)/2. La construction conserve toutes les marges de couche,
+y compris quand rf n’est pas entier, grâce au [critère PG](proofs/two_group_parity_criterion.md)
+sur huit comptes. Elle fournit un couplage limite rationnel.
+
+Les certificats vérifient70bases, huit directions d’arêtes, trois témoins
+globaux et six graines entières. Deux Farkas réfutent l’extension à tous
+les profils minimaux ; vingt altérations sont rejetées. La preuve universelle
+ne dépend pas des scans finis. La rationalité des classes strictes reste
+ouverte ; [audit primaire](literature/round26.md), nouveauté et portée majeure
+non établies, aucune formalisation compilée.
 
 ## Un domaine global de recherche beaucoup plus petit
 

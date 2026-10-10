@@ -1,0 +1,101 @@
+{
+  "cases": [
+    {
+      "C": "100/6561",
+      "E": "2",
+      "feasible": true,
+      "global_dual_orbits": 28,
+      "name": "m9_balanced",
+      "orbits": 10,
+      "positive_orbits": 10,
+      "seed_q": [
+        54,
+        64
+      ],
+      "threshold": 54
+    },
+    {
+      "C": "225/25088",
+      "E": "2",
+      "feasible": true,
+      "global_dual_orbits": 58,
+      "name": "m8_balanced",
+      "orbits": 20,
+      "positive_orbits": 8,
+      "seed_q": [
+        69,
+        84
+      ],
+      "threshold": 64
+    },
+    {
+      "farkas_gap": "-27/5",
+      "feasible": false,
+      "name": "m9_extreme",
+      "orbits": 12
+    },
+    {
+      "farkas_gap": "-12/5",
+      "feasible": false,
+      "name": "m9_other",
+      "orbits": 8
+    },
+    {
+      "C": "729/2000000",
+      "E": "8/5",
+      "feasible": true,
+      "global_dual_orbits": 193,
+      "name": "m10_forced",
+      "orbits": 16,
+      "positive_orbits": 6,
+      "seed_q": [
+        305,
+        332
+      ],
+      "threshold": 300
+    }
+  ],
+  "invalid_mutations": [
+    {
+      "name": "negative_primal",
+      "reason": "primal weights",
+      "rejected": true
+    },
+    {
+      "name": "wrong_primal_margin",
+      "reason": "primal separate layer margins",
+      "rejected": true
+    },
+    {
+      "name": "omitted_orbit",
+      "reason": "complete zero-sum orbits",
+      "rejected": true
+    },
+    {
+      "name": "wrong_mark_total",
+      "reason": "complete zero-sum orbits",
+      "rejected": true
+    },
+    {
+      "name": "wrong_cp_multiplicity",
+      "reason": "seed direct recount",
+      "rejected": true
+    },
+    {
+      "name": "wrong_farkas_sign",
+      "reason": "Farkas nonnegative on entire zero face",
+      "rejected": true
+    },
+    {
+      "name": "missing_minimal_profile",
+      "reason": "all first-class minimal profiles",
+      "rejected": true
+    },
+    {
+      "name": "wrong_ig_constant",
+      "reason": "IG normalization",
+      "rejected": true
+    }
+  ],
+  "status": "PASS"
+}

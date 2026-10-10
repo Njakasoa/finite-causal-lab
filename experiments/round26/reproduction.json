@@ -1,0 +1,208 @@
+{
+  "arithmetic_checks": 20564,
+  "arithmetic_classes": 1264,
+  "certificate_bytes_identical": true,
+  "claude_profiles": {
+    "profiles": [
+      {
+        "attains": true,
+        "lower": "4/13",
+        "name": "m9_balanced",
+        "normalized_counts": [
+          2,
+          1,
+          1
+        ],
+        "upper": "16/7"
+      },
+      {
+        "attains": false,
+        "lower": "4/13",
+        "name": "m9_extreme",
+        "normalized_counts": [
+          3,
+          1,
+          0
+        ],
+        "upper": "16/7"
+      },
+      {
+        "attains": false,
+        "lower": "4/13",
+        "name": "m9_other",
+        "normalized_counts": [
+          2,
+          2,
+          0
+        ],
+        "upper": "16/7"
+      }
+    ],
+    "status": "PASS"
+  },
+  "claude_status": "success",
+  "corruptions": {
+    "mutations": [
+      "missing_basis",
+      "wrong_determinant",
+      "wrong_inverse",
+      "wrong_edge",
+      "wrong_modular_integrality",
+      "missing_parity_counterexample",
+      "wrong_class",
+      "wrong_layer_mass",
+      "noninteger_table",
+      "wrong_convex_weight",
+      "missing_active_layer",
+      "wrong_parity_mass"
+    ],
+    "rejected": 12,
+    "status": "PASS"
+  },
+  "cube": {
+    "bases": 70,
+    "determinant_counts": {
+      "0": 12,
+      "1": 56,
+      "2": 2
+    },
+    "modular_classes": 32,
+    "nonintegral_margins_counterexample": true,
+    "rays": 8,
+    "status": "PASS"
+  },
+  "decompositions": {
+    "cases": [
+      {
+        "layers": [
+          {
+            "layer": 1,
+            "odd_mass": "26/15",
+            "positive": 5,
+            "vertices": 5
+          },
+          {
+            "layer": 2,
+            "odd_mass": "28/15",
+            "positive": 5,
+            "vertices": 5
+          }
+        ],
+        "parameters": [
+          9,
+          3,
+          4,
+          4
+        ]
+      },
+      {
+        "layers": [
+          {
+            "layer": 1,
+            "odd_mass": "37/15",
+            "positive": 5,
+            "vertices": 8
+          },
+          {
+            "layer": 2,
+            "odd_mass": "38/15",
+            "positive": 4,
+            "vertices": 6
+          }
+        ],
+        "parameters": [
+          8,
+          4,
+          3,
+          9
+        ]
+      },
+      {
+        "layers": [
+          {
+            "layer": 1,
+            "odd_mass": "269/45",
+            "positive": 3,
+            "vertices": 8
+          },
+          {
+            "layer": 2,
+            "odd_mass": "298/45",
+            "positive": 3,
+            "vertices": 9
+          }
+        ],
+        "parameters": [
+          10,
+          15,
+          1,
+          8
+        ]
+      }
+    ],
+    "status": "PASS"
+  },
+  "discovery_identical_except_duration": true,
+  "elapsed_seconds": 0.903793236000638,
+  "local_process_limit_seconds": 590,
+  "max_simultaneous_local_computations": 1,
+  "sha256": {
+    "experiments/round19/analyze_obstruction.py": "3b1e111e53bc43b7c7edd750fa81315b660c2e5ef5fed844b03415b1e1eb073e",
+    "experiments/round21_escape/search.py": "3f8338c338079533150f03595e45d745f6eac638225dda57ccd435032be1963a",
+    "experiments/round26/arithmetic_cases.json": "364353fcd96f0df6782f955e7defd9a94c3db46f62cca43e7a0828eb392abf89",
+    "experiments/round26/arithmetic_filter.py": "a32281174c12ecc032ef1a37eaa73f87137709ee8cd17f64b42eb22c2fa300ac",
+    "experiments/round26/audit_corruptions.py": "3696e2d9632417c4761a861c1ee769f4fcbc8a3d0793686fc2d0ab2649740853",
+    "experiments/round26/build_cube.py": "4bfcc4480ae100634ad8d6afd4b60604906ed1b90415fbeddc66fbbfcbe8cec3",
+    "experiments/round26/build_decompositions.py": "dbe87656418c239e9bfb6f26a2b63e5ffc0b9ff0618996b10f737558cd3a075c",
+    "experiments/round26/check_claude_profiles.py": "1ad81602fdab1f0a3914b4723b12c1ca9815eafaa4f210e8a19d9e1c472de025",
+    "experiments/round26/claude_profile_check.json": "2538199d8be642df736b08bba3d0f7f87bb2f5a03296b5187b06e56fabe94b33",
+    "experiments/round26/corruptions.json": "f1c02b9475bee9ce500b602dd7cb33b3c5775b2353e351de8cd49427708f8804",
+    "experiments/round26/cube_certificate.json": "3ca93f3ef1c3717acfc66e083cd2135978e65c4cff8f89f26568e2d93966963e",
+    "experiments/round26/cube_verification.json": "4402ebb6fec54e3644ee92c88f68b5c7f2c6b97670adff8e695afd3a14a37886",
+    "experiments/round26/decomposition_verification.json": "f84f66649f7b5fc2b8f4f4a3b5813ed4dc11320ae49fbbb87f40a158400b7149",
+    "experiments/round26/decompositions.json": "3d1f26f50b990c0c5c902dabada5b061e6568976d15bfa0c722e5ee7c3e009cf",
+    "experiments/round26/notes.md": "875879bec3ad094fcca24552daa81abffe6e46dfa8300b1281867689cd220006",
+    "experiments/round26/parity_arithmetic.py": "4e415a79b6377a3b8f2553ed45707bf423dcd0dc1bbd3a87ec3a998e43a71cf4",
+    "experiments/round26/parity_arithmetic_discovery.json": "43e1f7c82ac50ab1496384dd432b8f3e77a168b7100bb9f34a71b70f767a5843",
+    "experiments/round26/reproduce.py": "feab8e5fa16b0dc79d15b6cf21e9f582bfcfd50fe6ad967d84ae14292b13ff90",
+    "experiments/round26/verify_cube.py": "c9892478063328cc6b1648f356208885dd66acd3843a439d8a1276313c782ba9",
+    "experiments/round26/verify_decompositions.py": "c948065569c4d1e66c2a288dcfc41c564b364fb5dfb9c6b76c3fbf11c47841a3",
+    "experiments/round26_claude/approval_scope.md": "6738d112097bc830078fbd3b7d36a2e8c3772bc2e85b99eedd910330ba0fc33a",
+    "experiments/round26_claude/assessment.md": "615e6567fd8173ee15f52177979a34cd9d79350a8e3d73341442ac1d00c0ec5d",
+    "experiments/round26_claude/command.json": "658b5a275cee845d9b5d6373325389430ce529f5151fa0651cecacdc664b3973",
+    "experiments/round26_claude/input_snapshot.json": "fa6a055a4494d6ca4ccc8f7386ab547c2a23dec429e628791238d0ab2b95a0d2",
+    "experiments/round26_claude/invocation.py": "f66c0004b2e0215765d913e73ba14b1ec7e8a53db0cbf2d316c8dde38e7147b9",
+    "experiments/round26_claude/metadata.json": "a86043bce2d23b7ad7f0f879fc5ba3241a18fa7963137cd337856a571c469757",
+    "experiments/round26_claude/prompt.txt": "63638954468ae3575872385ef4552b15632096b3eab279ea057a394ef71acf6e",
+    "experiments/round26_claude/result.json": "fcc4b8251ae2e64e6ece3bcd7817fcec1cccb950e5d428e0481e17e69b52aa46",
+    "experiments/round26_claude/review.md": "a320b220c6fa3e9c1d365cb98c9331d0bc56406fae84e4daadef96c90ccd4038",
+    "experiments/round26_claude/run.json": "0401c548696ace91536c365dd89549e6d6b7e2013029045df4be5ea73628c247",
+    "experiments/round26_claude/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round26_equal/README.md": "e669ce5b73212536d28305acbb70f34a070ea82304267b7b43f9bd2f5208c73c",
+    "experiments/round26_equal/build_cases.py": "cd0fe300e8a94cb3ab04acadf41c9c2ecc70717aeb95e1ee883f8d3c8f5759a5",
+    "experiments/round26_equal/cases.json": "3cf157c7484f429557c1c3f0ed811b20d47f5a43749bbbae437167560af89894",
+    "experiments/round26_equal/check_cases.py": "2b2374dd292762cdf6b0ba12e7a80e4bc57c306fa54b9f742144145d58900737",
+    "experiments/round26_equal/manifest.json": "80fcf1d2ac4175a6e031d340753ff73720da2971fcb49babb7423c3d9a59e37f",
+    "experiments/round26_equal/reproduce.py": "40bcf4ef17c91766b5ff88950fcff546360bfccc1a4d27ece1aa8670a1c0f998",
+    "experiments/round26_equal/runs.md": "0f83d98bbede37490a0d78ab8b840d742e3b93c05d02e3a6483f751aa8f7bff9",
+    "experiments/round26_equal/verification.json": "ef1a2fed5d6ddc471a215a69ec918d5d4df31e3b2eb4a904e0e5eed99ba6694e",
+    "literature/round26.md": "3761b59abee1108c13edf23229f22ed464b5ff96d08dad560fb4925a2c8ec6a6",
+    "proofs/equal_fraction_obstruction.md": "5655fc41a47f719633807b21799825139570a53a8d6bd86a8ebde7b96f69bf1b",
+    "proofs/three_round_equality_profiles.md": "692257721b1e0d393d03fce32dfb41e6e2915f5d22253f67940fc37f2b847bd9",
+    "proofs/two_group_parity_criterion.md": "b8f65918a8c855ee117670afe45dc335cf1a3220d930593659b6bc1409ab976f",
+    "reports/round26_review.md": "11d1e783c7c7f39083a6839a3c70fca521546405c2f130dd236b2d7ffa88af28"
+  },
+  "sol": {
+    "checked_hashes": 14,
+    "deterministic_certificate": true,
+    "farkas_separations": 2,
+    "integer_cp_seeds": 6,
+    "invalid_mutations": 8,
+    "profiles": 5,
+    "rational_scalar_attainers": 3,
+    "seconds": 0.26486971599661047,
+    "selected_classes": 3,
+    "status": "PASS"
+  },
+  "status": "PASS"
+}

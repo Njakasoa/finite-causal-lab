@@ -1,0 +1,33 @@
+{
+  "base": "9e152ae",
+  "commands": [
+    "python3 experiments/round26_equal/build_cases.py /tmp/round26_equal_cases.json",
+    "python3 experiments/round26_equal/check_cases.py /tmp/round26_equal_cases.json",
+    "python3 experiments/round26_equal/reproduce.py"
+  ],
+  "kind": "round26_equal_manifest_v1",
+  "max_compute_processes": 1,
+  "per_experiment_seconds": 470,
+  "profiles": 5,
+  "scope": [
+    "experiments/round26_equal/",
+    "proofs/equal_fraction_obstruction.md"
+  ],
+  "selected_classes": 3,
+  "sha256": {
+    "experiments/round19/explore_attainment.py": "b615d0526977ef1cc216501ae0e205051571d524a534954d30c6aaf74918e4a1",
+    "experiments/round21_escape/build_profiles.py": "701c4bba4e4182a3f92b376563930805f3557284c1ad2afaa19a67e7d9836187",
+    "experiments/round26_equal/README.md": "e669ce5b73212536d28305acbb70f34a070ea82304267b7b43f9bd2f5208c73c",
+    "experiments/round26_equal/build_cases.py": "cd0fe300e8a94cb3ab04acadf41c9c2ecc70717aeb95e1ee883f8d3c8f5759a5",
+    "experiments/round26_equal/cases.json": "3cf157c7484f429557c1c3f0ed811b20d47f5a43749bbbae437167560af89894",
+    "experiments/round26_equal/check_cases.py": "2b2374dd292762cdf6b0ba12e7a80e4bc57c306fa54b9f742144145d58900737",
+    "experiments/round26_equal/reproduce.py": "40bcf4ef17c91766b5ff88950fcff546360bfccc1a4d27ece1aa8670a1c0f998",
+    "experiments/round26_equal/runs.md": "0f83d98bbede37490a0d78ab8b840d742e3b93c05d02e3a6483f751aa8f7bff9",
+    "experiments/round26_equal/verification.json": "ef1a2fed5d6ddc471a215a69ec918d5d4df31e3b2eb4a904e0e5eed99ba6694e",
+    "proofs/equal_fraction_obstruction.md": "5655fc41a47f719633807b21799825139570a53a8d6bd86a8ebde7b96f69bf1b",
+    "proofs/integer_gap_limit.md": "129905ebefb16db3e833e334585b4e06d02089d831f98726e24cf64387240227",
+    "proofs/scalar_equality_product.md": "3187421fb2effdb36275f0514a0fccdbd8baeaf4d53f89b07d41c7b0d4dad49c",
+    "proofs/uniform_profile_radius.md": "5bb0136a42e9f78bf145aa53704f1ee9147477b60bac53eae6af4b7baabc7d28",
+    "proofs/variance_escape.md": "91a9ca9072f1bcecafdec75a0c1ae18e4a6a606d23d8ccb9d184be54bbae2705"
+  }
+}
