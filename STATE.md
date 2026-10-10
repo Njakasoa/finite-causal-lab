@@ -1,11 +1,50 @@
 # État reprenable — 10 octobre 2026
 
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
-La dernière boucle est un progrès : optimum à trois états et deux tours
-pour TOUT nombre de préparations, famille à dimension variable, antécédents
-précis et certificats exhaustifs. Ne pas appeler cela une percée majeure
-acquise : priorité et portée restent non établies. Aucun blocage ni
+La huitième boucle apporte une borne constructive en dimension générale,
+avec ordre optimal et certificats indépendants. L'objectif de percée majeure
+reste ouvert : priorité et portée ne sont pas établies. Aucun blocage ni
 autorisation manquante. Même cible C3 et contrat de préparation commune.
+
+## Huitième boucle : écart entier, dimension générale et ordre optimal
+
+La relaxation globale est connue : Ben-Shimon–Eisner–Hoory, préprint
+arXiv:2607.17895v1 du 20 juillet 2026, théorèmes 1.4–1.5, preuves lues.
+Pour n=mq+r, renommer les groupes (g,D),(l,F), gD<=lF, degrés q/q+1.
+Avec t=gD/l, lambda est la racine positive de z²−(F−t)z−Dt.
+Pour toute matrice entière admissible, M(n,m)>=lambda. Égalité si et
+seulement si l divise gD ; les blocs équitables caractérisent tous les
+minimiseurs dans ce cas. Cela couvre les familles quadratiques m3,
+la demi-résidue pour m pair (tous q) et n=m²−1. Attribuer ces résultats.
+Voir proofs/dimension_general_extrema.md et literature/round8.md.
+
+Complément quantitatif : pour q>2m,
+0<=M−lambda<=1/[4q²(q−2m)]. Pour q>=4m, avec s=M^(-2),
+1−q^(-4)<=s/lambda^(-2)<=1 et lambda^(-2)−s<=q^(-6).
+Construction symétrique : X arrondi cyclique de (D/l)J ; colonnes c_j
+plancher/plafond de t ; Y=floor((F−t)/l)J+diag(F−c_j−l floor((F−t)/l)).
+C=[[0,X],[Xᵀ,Y]] garde exactement les marges ; E=C−A* a norme <=2m.
+Le vecteur de Perron à deux niveaux donne vᵀEv=0 et ||Ev||²<=1/(4q²).
+Le complément de Schur donne la borne. Outils d'arrondi et de perturbation
+connus ; l'écart additionnel des entrées entières est la cible distincte.
+
+Ordre optimal : pour m3, r1/q pair ou r2/q impair, les cubiques exactes
+donnent q³(M−lambda)->4/81, q⁴(1−lambda²/M²)->8/81 et
+q⁶(lambda^(-2)−M^(-2))->8/81. Ne pas annoncer la constante générale 1
+comme optimale, ni une constante positive pour chaque famille sans preuve.
+Preuve proofs/integer_gap_asymptotics.md, relue par root, counterexamples
+et literature. Pas de formalisation compilée ni de nouveauté établie.
+
+Validation globale : 126 tests PASS en 9,472 s, total 18,189 s ; journal
+reports/round8_validation.log. Trois optima m4,n9/10/11 couvrent exactement
+12 302 424 matrices via exclusions de marges et 2 103 tables énumérées.
+Valeurs carrées : (7+sqrt13)/2, (9+sqrt17)/2, plus grande racine de
+z⁴−15z³+61z²−39z+1. Types : 1,3,1 ; multiplicités : 96,648,576.
+Cinq constructions jusqu'à dimension dix passent 35 mineurs dominants
+rationnels directs, en plus des identités de résidu. Audits : 17 et 16
+altérations rejetées. Aucun nouveau transducteur opérationnel compté.
+Sources et archives régénérées sans réécriture, empreintes contrôlées.
+Registre FCL-043 à FCL-046. Noyau src inchangé, aucune dépendance nouvelle.
 
 ## Septième boucle : trois états, toutes les sommes
 
@@ -185,31 +224,28 @@ Les 34 cas,4 régimes,10 histogrammes,256 paires et tout round5 passent encore.
 Audits antérieurs conservés : rang1 Kubjas–Rosen connu ; reset Yang2023 sous
 KL, TV locale Wu–Noé2010 ; sMPS/NTT positives et compatibilité des coupures.
 OpenAI catalogue au commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb, audit
-initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-042.
+initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-046.
 
 ## Prochaine action précise
 
-1. La frontière m3,T2 est maintenant résolue : ne pas recommencer n7/n8.
-   Pour m>=4, distinguer explicitement les familles déjà connues (n<2m,
-   divisibilité, n=m²-1) des paramètres ouverts. Cibles concrètes m4,n9
-   et n10, puis recherche structurelle à marges équilibrées et exclusion
-   indépendante des autres marges. Une preuve dimension générale compte
-   davantage qu'une accumulation de cas finis.
-2. Piste non démontrée à explorer : m pair,r=m/2, quotient minimal
-   [[1,q],[q,0]], réalisation entière en blocs réguliers. Vérifier quand
-   l'écart de variance2/m exclut vraiment les autres marges ; ne pas
-   extrapoler l'argument m3 sans cette vérification.
-3. Autre frontière : T>=3 avec plus de trois labels. La réduction par
-   hypergraphes est connue ; choisir une question combinatoire précise
-   où les contraintes de parties et les multiplicités font une différence.
-4. Audit ciblé de la classification discrète et des cas proches, sans
-   confondre maximum/minimum, rayon/norme, simple/multiple ou connexité.
-   Ne pas qualifier un résultat de percée sur la seule absence d'antécédent.
+1. Étudier une minoration quantitative pour chaque obstruction de
+   divisibilité, à m fixé. La minoration sous marges équilibrées est
+   accessible par variance des sous-degrés ; il faut encore traiter
+   toutes les marges pour un résultat global. Une preuve par finitude
+   des contractions de lissage est en cours de rédaction/relecture
+   (brouillon séparé, hors affirmations du jalon 8).
+2. Ne pas refaire m3,T2 ni m4,n9/10/11, ni présenter les réalisations
+   équitables comme nouvelles. La relaxation globale est déjà couverte.
+3. La frontière T>=3 avec plus de trois labels demeure une autre cible ;
+   la réduction hypergraphique est connue. Garder la cible actuelle tant
+   qu'une extension quantitative précise progresse.
+4. Auditer le complément entier de manière ciblée ; ne jamais déduire
+   l'originalité ou l'importance d'une absence de résultat de recherche.
 
 ## Dépôt
 
 Branche codex/first-milestone, Git isolé, aucun distant. Commits antérieurs
-cedc528,28d0a81,60e0bc4,62a1838,1c71f85 ; ce jalon identifié par git log -1.
-Patch reports/sixth-milestone.patch basé sur1c71f85, hors suivi ; anciens
+cedc528,28d0a81,60e0bc4,62a1838,1c71f85,57332a2 ; ce jalon identifié par git log -1.
+Patch reports/seventh-milestone.patch basé sur 57332a2, hors suivi ; anciens
 patchs conservés. Aucun push, publication, contact, paiement, licence,
 installation globale, tâche planifiée ou calcul laissé en arrière-plan.

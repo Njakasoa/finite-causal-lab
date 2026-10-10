@@ -511,7 +511,7 @@
         "literature/round7.md",
         "reports/round7_review.md"
       ],
-      "novelty": "Outillage spectral connu et attribué ; couverture exacte non trouvée dans la recherche bornée. Originalité et portée non établies."
+      "novelty": "Les deux branches quadratiques sont couvertes par la relaxation de Ben-Shimon–Eisner–Hoory 2026. Les deux branches cubiques et leur écart entier restent distincts ; nouveauté non établie par l’audit borné de round8."
     },
     {
       "id": "FCL-040",
@@ -529,7 +529,7 @@
         "proofs/near_square_integer_extrema.md",
         "literature/round7.md"
       ],
-      "novelty": "Adaptation explicite d’une preuve connue dans le cas simple ; pas une nouvelle méthode ni une priorité affirmée."
+      "novelty": "Adaptation explicite de Cioabă–Gupta–Marques 2024 ; valeur et égalités également couvertes par transfert de Ben-Shimon–Eisner–Hoory 2026. Aucune nouveauté autonome revendiquée."
     },
     {
       "id": "FCL-041",
@@ -574,6 +574,92 @@
         "experiments/round7/certificate.json"
       ],
       "novelty": "Contre-exemples ciblés à deux restrictions de recherche ; aucune impossibilité générale ni revendication de priorité."
-    }
+    },
+      {
+        "id": "FCL-043",
+        "statement": "Pour n=mq+r, q>=1 et 0<r<m, la relaxation spectrale globale à marges entières donne M(n,m)>=lambda. Avec gD<=lF, g+l=m, D,F=q/q+1 et t=gD/l, lambda est la racine positive de z²-(F-t)z-Dt. Égalité entière si et seulement si l divise gD, avec tous les minimiseurs décrits par blocs équitables.",
+        "hypotheses": "Matrices entières non négatives, multiplicité et marges nulles admissibles ; norme opérateur ; aucune connexité supposée. L’équilibre de tous les minimiseurs entiers n’est conclu que si la relaxation est atteinte.",
+        "dependencies": [
+          "Ben-Shimon–Eisner–Hoory 2026, théorèmes 1.4–1.5",
+          "Dilation bipartie ; lissage bistochastique ; réalisation de marges entières"
+        ],
+        "status": [
+          "démontré analytiquement",
+          "revue contradictoire interne",
+          "antécédent couvrant identifié"
+        ],
+        "evidence": [
+          "proofs/dimension_general_extrema.md",
+          "literature/round8.md"
+        ],
+        "novelty": "Borne et égalités connues dans la relaxation ; transfert explicite aux matrices entières biparties, sans revendication de nouvelle borne."
+      },
+      {
+        "id": "FCL-044",
+        "statement": "Pour q>2m, une matrice entière symétrique explicite donne 0<=M(n,m)-lambda<=1/[4q²(q-2m)]. Pour q>=4m, le succès robuste s=M^(-2) vérifie 1-q^(-4)<=s/lambda^(-2)<=1 et lambda^(-2)-s<=q^(-6).",
+        "hypotheses": "n=mq+r, 0<r<m ; deux tours ; encodeur et noyaux communs à toutes les préparations et politiques modulaires ; horloge externe, aucune graine persistante offerte. Aucun équilibrage général des minimiseurs entiers supposé.",
+        "dependencies": [
+          "FCL-031",
+          "FCL-034",
+          "FCL-043",
+          "Arrondi cyclique symétrique ; annulation du terme de Rayleigh ; borne classique par résidu et complément de Schur"
+        ],
+        "status": [
+          "démontré analytiquement",
+          "revue contradictoire interne"
+        ],
+        "evidence": [
+          "proofs/integer_gap_asymptotics.md",
+          "literature/round8.md",
+          "reports/round8_review.md"
+        ],
+        "novelty": "Complément quantitatif candidat pour les entrées entières. Outils connus ; couverture exacte non identifiée par audit borné, originalité et portée non établies."
+      },
+      {
+        "id": "FCL-045",
+        "statement": "Pour m=3, n=3q+1 avec q pair ou n=3q+2 avec q impair, q³(M-lambda)->4/81, q⁴(1-lambda²/M²)->8/81 et q⁶(lambda^(-2)-M^(-2))->8/81. Les trois puissances de FCL-044 sont donc optimales pour une borne uniforme.",
+        "hypotheses": "q tend vers l’infini dans les deux suites prescrites ; minimum entier exact donné par les deux branches cubiques ; aucune optimalité annoncée pour la constante 1 du majorant général.",
+        "dependencies": [
+          "FCL-039",
+          "FCL-043",
+          "FCL-044",
+          "Réduction exacte des cubiques par la quadratique ; théorème des accroissements finis"
+        ],
+        "status": [
+          "démontré analytiquement",
+          "revue contradictoire interne"
+        ],
+        "evidence": [
+          "proofs/integer_gap_asymptotics.md",
+          "literature/round8.md"
+        ],
+        "novelty": "Les constantes concernent l’écart entier, distinct de l’asymptotique relâchée de la source. Priorité non établie ; pas de conclusion pour chaque famille non divisible."
+      },
+      {
+        "id": "FCL-046",
+        "statement": "Trois optima m4,n9/10/11 sont certifiés sur un domaine de 12302424 matrices, par exclusion exacte des marges déséquilibrées et énumération de 2103 tables. Cinq constructions d’arrondi, jusqu’à dimension 10, satisfont directement les bornes spectrales rationnelles.",
+        "hypotheses": "Portée finie ; couvertures combinatoires explicites, 15 mineurs principaux par table et 35 mineurs dominants sur les constructions. Aucun nouveau modèle opérationnel ajouté au compteur.",
+        "dependencies": [
+          "FCL-034",
+          "FCL-043",
+          "FCL-044",
+          "Générateurs et vérificateurs séparés ; arithmétique entière et rationnelle"
+        ],
+        "status": [
+          "vérifié exactement",
+          "reproduit",
+          "revue contradictoire interne"
+        ],
+        "evidence": [
+          "experiments/round8/RESULTS.md",
+          "experiments/round8/certificate.json",
+          "experiments/round8/gap_certificate.json",
+          "certificates/four_state_spectrum.py",
+          "certificates/rounded_spectral_gap.py",
+          "tests/test_general_integer_gap.py",
+          "reports/round8_validation.log"
+        ],
+        "novelty": "Certificats finis et tests de corruption ; aucune formalisation compilée ni nouveauté autonome déduite des instances."
+      }
   ]
 }

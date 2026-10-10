@@ -10,6 +10,11 @@ connected graphs of given order and size*, 2024,
 connexes. Le calcul ci-dessous vérifie l'extension aux matrices entières
 et ses cas d'égalité ; il n'est pas présenté comme une nouvelle méthode
 spectrale ni comme une priorité établie. Voir `literature/round7.md`.
+
+L'audit suivant a également identifié la relaxation globale et ses cas
+d'égalité de Ben-Shimon–Eisner–Hoory2026 comme couverture directe de cette
+famille après réalisation entière bipartie. Voir `literature/round8.md` et
+`dimension_general_extrema.md`. La preuve autonome ci-dessous est conservée.
 Une formulation du quotient équitable pour toute matrice non négative,
 sans connexité, figure aussi dans Cheng–Weng, *A matrix realization of
 spectral bounds*, 2025, corollaire 2.8, p.6,

@@ -19,6 +19,13 @@ théorèmes 2.7–2.8, page 3. Leur article porte sur les graphes simples ;
 la preuve autonome ci-dessous autorise les multiplicités et les matrices
 non symétriques. Aucune priorité scientifique n'est affirmée.
 
+**Complément d'antériorité, huitième boucle.** Les deux familles équitables
+quadratiques et la borne du quotient global découlent aussi directement
+de Ben-Shimon–Eisner–Hoory2026, théorèmes1.4–1.5, avec réalisation entière.
+Les deux familles cubiques ci-dessous traitent les cas où cette relaxation
+n'est pas atteinte. Voir `literature/round8.md` et
+`dimension_general_extrema.md` pour le transfert et les attributions.
+
 ## 1. Relâché exact lorsque les deux marges sont équilibrées
 
 Écrire `n=mq+r`, avec `q>=1`, `0<r<m`, et poser

@@ -1,0 +1,165 @@
+{
+  "archive_sha256": {
+    "experiments/round8/certificate.json": "648ed195f901b2cdb5d8e30dda3a8d9f3140c47b205287f3a884cfe7230278ae",
+    "experiments/round8/gap_certificate.json": "7e4c49c147c69cab72dfb9aeda05195bc3c37597b6456df53f189fcc9f7ca26d"
+  },
+  "commands": [
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/certificates/four_state_spectrum.py",
+      "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round8/certificate.json"
+    ],
+    [
+      "/usr/bin/python3",
+      "-B",
+      "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/certificates/rounded_spectral_gap.py",
+      "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round8/gap_certificate.json"
+    ]
+  ],
+  "covered_integer_matrices": 12302424,
+  "discovery_sha256": {
+    "experiments/round8/audit_results.json": "11b33251b44722ac67ba89f3fb02af6b20aa4957457de468f33a9083e30fe8a3",
+    "experiments/round8/discovery.json": "ee4f8acacfdf708eb750577eafb851cea8c86cab0c41f99f05060553279fefb5",
+    "experiments/round8/gap_audit_results.json": "0a50aa6d97d363d1ddc2eef2aff01f07fb3af5b2933e025aac53ec3718478f3a",
+    "experiments/round8/gap_timings.json": "d775824ff95090d1e8dd8c7299c45de52d616f11bcb3774713dd063180723425",
+    "experiments/round8/timings.json": "7c342b3e54a4e7e15a385e1f3100bef2d0d3ae028ba969bc17ffa27cf5987541"
+  },
+  "elapsed_seconds": 0.41951675999735016,
+  "enumerated_fixed_margin_matrices": 2103,
+  "independent_check": {
+    "cases": [
+      {
+        "balanced_integer_matrices": 6336,
+        "covered_integer_matrices": 1307504,
+        "enumerated_fixed_margin_matrices": 396,
+        "minimal_types": 1,
+        "minimizers": 96,
+        "n": 9,
+        "unbalanced_columns_after_balanced_rows_excluded": 73664,
+        "unbalanced_rows_excluded": 1227504
+      },
+      {
+        "balanced_integer_matrices": 22536,
+        "covered_integer_matrices": 3268760,
+        "enumerated_fixed_margin_matrices": 626,
+        "minimal_types": 3,
+        "minimizers": 648,
+        "n": 10,
+        "unbalanced_columns_after_balanced_rows_excluded": 217464,
+        "unbalanced_rows_excluded": 3028760
+      },
+      {
+        "balanced_integer_matrices": 17296,
+        "covered_integer_matrices": 7726160,
+        "enumerated_fixed_margin_matrices": 1081,
+        "minimal_types": 1,
+        "minimizers": 576,
+        "n": 11,
+        "unbalanced_columns_after_balanced_rows_excluded": 302704,
+        "unbalanced_rows_excluded": 7406160
+      }
+    ],
+    "covered_integer_matrices": 12302424,
+    "enumerated_fixed_margin_matrices": 2103,
+    "scope": "Exact finite matrix optimization; the common-encoder operational interpretation uses the cited analytic theorem.",
+    "verified_global_matrix_optima": 3
+  },
+  "independent_gap_check": {
+    "cases": [
+      {
+        "column_deviation_squared_sum": "2/3",
+        "dimension": 5,
+        "equitable_exact": false,
+        "eta": 2,
+        "m": 5,
+        "n": 107,
+        "norm_gap_upper": "1/19404",
+        "perturbation_infinity_norm": "16/9",
+        "positive_leading_minors": 5,
+        "q": 21,
+        "r": 2,
+        "relative_success_lower": "203741/203742"
+      },
+      {
+        "column_deviation_squared_sum": "3/4",
+        "dimension": 7,
+        "equitable_exact": false,
+        "eta": 3,
+        "m": 7,
+        "n": 199,
+        "norm_gap_upper": "1/43904",
+        "perturbation_infinity_norm": "39/8",
+        "positive_leading_minors": 7,
+        "q": 28,
+        "r": 3,
+        "relative_success_lower": "614655/614656"
+      },
+      {
+        "column_deviation_squared_sum": "6/5",
+        "dimension": 7,
+        "equitable_exact": false,
+        "eta": 3,
+        "m": 7,
+        "n": 208,
+        "norm_gap_upper": "1/50460",
+        "perturbation_infinity_norm": "176/25",
+        "positive_leading_minors": 7,
+        "q": 29,
+        "r": 5,
+        "relative_success_lower": "731669/731670"
+      },
+      {
+        "column_deviation_squared_sum": "4/3",
+        "dimension": 10,
+        "equitable_exact": false,
+        "eta": 2,
+        "m": 10,
+        "n": 404,
+        "norm_gap_upper": "1/128000",
+        "perturbation_infinity_norm": "25/9",
+        "positive_leading_minors": 10,
+        "q": 40,
+        "r": 4,
+        "relative_success_lower": "2559999/2560000"
+      },
+      {
+        "column_deviation_squared_sum": "0",
+        "dimension": 6,
+        "equitable_exact": true,
+        "eta": 0,
+        "m": 6,
+        "n": 147,
+        "norm_gap_upper": "1/27648",
+        "perturbation_infinity_norm": "4/3",
+        "positive_leading_minors": 6,
+        "q": 24,
+        "r": 3,
+        "relative_success_lower": "331775/331776"
+      }
+    ],
+    "equitable_exact_instances": 1,
+    "scope": "Exact finite constructions, perturbation identities and direct rational norm bounds; universal claims use the cited analytic proof.",
+    "verified_rounded_gap_instances": 5
+  },
+  "provenance_checked": false,
+  "python": "3.12.3",
+  "schema": "four-state-reproduction-v1",
+  "scope": "Three exact matrix optima and five rounded-gap constructions; no new operational transducer model is counted.",
+  "seed": null,
+  "source_sha256": {
+    "certificates/four_state_spectrum.py": "a5baf1a3a5587d066055df57f4f5ec609c9ccf4e8d7bc40a69c4ee9202cd993a",
+    "certificates/rounded_spectral_gap.py": "71f8ac8fee096b9c83acd97793d3c5775e6bbeadd0277c44b579678babf9ebb7",
+    "experiments/round8/audit.py": "57ab041b22d8d7684a79916840d1c1e5872ec01bb7771ddd6b4baeae421aaed2",
+    "experiments/round8/build.py": "64af8223d6486be889349c20b22eca58cd7d0f4d3e5bdd789733c07f46f805e1",
+    "experiments/round8/discover.py": "52b371e167a2785e93c127b4a4d6452646647644891625ee3941c4f51c4724b4",
+    "experiments/round8/gap.py": "5de23bc1d3f14ddb63cf9f82c9558a7160ddb01a165eae31e3e9be819bec03ea",
+    "experiments/round8/gap_audit.py": "e64805f6e08537d72f4e570a088d4b50c0694520e6ceaa79dfd64faa5f433b53",
+    "experiments/round8/reproduce.py": "b0c3f5c1daf65d8ad22c585e291d5423300c857441866eb5f6e474ff5b4a2e1b"
+  },
+  "verified": true,
+  "verified_cases": 0,
+  "verified_global_matrix_optima": 3,
+  "verified_rounded_gap_instances": 5,
+  "workers": 1
+}

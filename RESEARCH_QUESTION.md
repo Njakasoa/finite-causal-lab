@@ -262,3 +262,22 @@ et `literature/round7.md`. Les questions quantitatives ouvertes se déplacent
 vers m>=4 hors familles traitées, et T>=3 avec plus de trois labels.
 Résoudre une dimension ne permet pas de conclure une percée générale,
 ni une nouveauté sans couverture bibliographique et évaluation plus larges.
+
+La huitième boucle identifie un antécédent couvrant la relaxation générale :
+Ben-Shimon–Eisner–Hoory2026. Son transfert biparti donne un critère exact
+de divisibilité pour l'atteinte entière ; l'équilibre de la relaxation ne
+doit pas être extrapolé aux minimiseurs entiers quand ce critère échoue.
+
+Le complément quantitatif est une construction entière symétrique de norme
+à distance au plus1/[4q²(q−2m)] de la relaxation, pour q>2m. Le succès
+relatif perd au plus q^(-4) lorsque q>=4m. Cet ordre est optimal en général,
+par les constantes exactes4/81 sur la norme et8/81 sur le déficit relatif
+des deux familles cubiques à trois états. Voir `integer_gap_asymptotics.md`.
+Les outils d'arrondi et de perturbation sont classiques ; l'originalité
+de cette application et de ses constantes reste à établir.
+
+La frontière ouverte devient l'écart entier exact en dimension générale,
+ses constantes asymptotiques au-delà de trois états, et les horizons
+supérieurs. Les trois petits cas m4,n9/n10/n11 ont désormais des certificats
+finis couvrant toutes les matrices ; ils ne répondent pas à cette question
+générale. Le contrat causal et les mémoires autorisées restent inchangés.

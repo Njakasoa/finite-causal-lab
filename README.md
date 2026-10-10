@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Sixième jalon : trois états et deux tours, optimum pour tout nombre de préparations, le 10 octobre 2026.**
+**Septième jalon : approximation entière en dimension générale, avec ordre optimal, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -22,7 +22,7 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round7_validation.log`.
+`reports/round8_validation.log`.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
@@ -34,6 +34,9 @@ La sixième boucle ajoute **28 lois conditionnelles complètes**, trois calculs
 adaptatifs exhaustifs et un contre-exemple séparé avec graine extérieure.
 La septième couvre exactement **288 925 matrices entières**, les 36 matrices
 binaires du cas témoin et **23 lois conditionnelles** supplémentaires.
+La huitième certifie trois optima à quatre états sur un domaine de
+**12 302 424 matrices**, par exclusion exacte des marges puis énumération,
+et cinq constructions d'approximation en dimension cinq à dix.
 
 Commandes individuelles :
 
@@ -42,6 +45,31 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 PYTHONPATH=src python3 -m experiments.run --output /tmp/finite-causal-results
 python3 certificates/verify.py /tmp/finite-causal-results/certificate.json
 ```
+
+## Une approximation constructive en dimension générale
+
+À deux tours, écrire n=mq+r et noter lambda la borne spectrale de la
+relaxation à marges entières. Cette borne et ses cas d'égalité sont
+[connus depuis un préprint de juillet2026](literature/round8.md).
+Le [transfert explicite](proofs/dimension_general_extrema.md) caractérise
+quand la divisibilité permet une réalisation entière exacte.
+
+Lorsque cette divisibilité échoue, la
+[nouvelle preuve quantitative du laboratoire](proofs/integer_gap_asymptotics.md)
+construit une matrice entière symétrique telle que, pour q>2m,
+
+`0 <= M(n,m)−lambda <= 1/[4q²(q−2m)]`.
+
+En particulier, pour q>=4m, le succès robuste satisfait
+`1−q^(-4) <= s/lambda^(-2) <=1`. Les familles cubiques à trois états
+montrent que la puissance est optimale : le déficit relatif multiplié
+par q⁴ tend vers8/81. La constante générale du majorant n'est pas
+présentée comme optimale. La construction préserve exactement les marges
+et la symétrie ; un argument classique de perturbation contrôle le résidu.
+
+Ce résultat concerne le succès résiduel, avec une erreur TV égale à1−s.
+Son originalité reste non établie par l'audit borné. La preuve est relue
+et complétée par des certificats rationnels, sans formalisation compilée.
 
 ## Un même simulateur et un même encodeur pour toutes les préparations
 
