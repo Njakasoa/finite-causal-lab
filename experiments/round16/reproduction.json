@@ -1,0 +1,312 @@
+{
+  "all_certificate_bytes_identical": true,
+  "archive_sha256": {
+    "experiments/round16_commensurate/RESULTS.md": "367e52c7e49f4fc6edf84979aa79861a839af828214ada17fe7e7e98492954d9",
+    "experiments/round16_commensurate/archive/certificate.json": "30ce063239e46a9b7b071499f9ccb48c588e821304da0ae9f8ba31080c545d10",
+    "experiments/round16_commensurate/archive/failures.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "experiments/round16_commensurate/archive/manifest.json": "0458357c80dc5c2baac24ffcf0857ebfc53d10a6efe4e4ec1e16ecbb79f55881",
+    "experiments/round16_counterexamples/RESULTS.md": "3a7a6de8755339fcb3a1c9d29348e6cac64363c08e6c5943e9ceea04128bd997",
+    "experiments/round16_counterexamples/certificate.json": "33e936a4f889370d6b7381420e33f598d5bd9e7399906135698196ac49fc9b87",
+    "experiments/round16_counterexamples/manifest.json": "6e96293856716ea99091e5ad37d94d8cd2eb8955ee578145a96f706791946061",
+    "literature/round16.md": "17eb167b038311d6c5c54cf7745717071286fe16c2e562d7efbe57e8feab5286",
+    "proofs/commensurate_integer_gap.md": "06641b861d6ddc2ac6838ec8c8a0e9ae26d427e7f9bf1b00171efce9a1f53748",
+    "proofs/commensurate_integer_gap_review.md": "67c54b0a65e66e82528237b6e25539a023f70af51e329a6a02e3a0f7038f1ddf",
+    "proofs/integer_gap_limit.md": "129905ebefb16db3e833e334585b4e06d02089d831f98726e24cf64387240227",
+    "proofs/integer_gap_limit_review.md": "cd8f33673cf4f368645301491fc9e9676d8c6f555d2bb9afca4f00a59c2c2ace",
+    "proofs/integer_gap_variational_construction.md": "661b67dc28c873e5e1c2c5a7ba6b490876a5003f5c344ab64877b558e3063974",
+    "proofs/integer_gap_variational_counterexamples.md": "92cd6a3740855aa4f692ebb57f9ba981f99441a34b618a13f5b3f6ba677c5b2b"
+  },
+  "commensurate_check": {
+    "model_checks": [
+      {
+        "branch": "even_M_odd_t0",
+        "constant": "1/128",
+        "dominant_cells": 2,
+        "id": "m2_T4_r1",
+        "parameters": [
+          2,
+          4,
+          1
+        ],
+        "seed_cells": 3
+      },
+      {
+        "branch": "exact_f_zero",
+        "constant": "0",
+        "dominant_cells": 2,
+        "id": "m2_T6_r1",
+        "parameters": [
+          2,
+          6,
+          1
+        ],
+        "seed_cells": 5
+      },
+      {
+        "branch": "even_M_odd_t0",
+        "constant": "1/512",
+        "dominant_cells": 2,
+        "id": "m2_T8_r1",
+        "parameters": [
+          2,
+          8,
+          1
+        ],
+        "seed_cells": 5
+      },
+      {
+        "branch": "exact_f_zero",
+        "constant": "0",
+        "dominant_cells": 2,
+        "id": "m2_T10_r1",
+        "parameters": [
+          2,
+          10,
+          1
+        ],
+        "seed_cells": 7
+      },
+      {
+        "branch": "odd_M",
+        "constant": "1/81",
+        "dominant_cells": 3,
+        "id": "m3_T3_r1",
+        "parameters": [
+          3,
+          3,
+          1
+        ],
+        "seed_cells": 4
+      },
+      {
+        "branch": "exact_f_zero",
+        "constant": "0",
+        "dominant_cells": 3,
+        "id": "m3_T3_r2",
+        "parameters": [
+          3,
+          3,
+          2
+        ],
+        "seed_cells": 5
+      },
+      {
+        "branch": "odd_M",
+        "constant": "1/729",
+        "dominant_cells": 3,
+        "id": "m3_T9_r1",
+        "parameters": [
+          3,
+          9,
+          1
+        ],
+        "seed_cells": 7
+      },
+      {
+        "branch": "even_M_even_t0",
+        "constant": "1/128",
+        "dominant_cells": 4,
+        "id": "m4_T4_r1",
+        "parameters": [
+          4,
+          4,
+          1
+        ],
+        "seed_cells": 5
+      },
+      {
+        "branch": "even_M_odd_t0",
+        "constant": "1/128",
+        "dominant_cells": 4,
+        "id": "m4_T4_r2",
+        "parameters": [
+          4,
+          4,
+          2
+        ],
+        "seed_cells": 6
+      },
+      {
+        "branch": "even_M_odd_t0",
+        "constant": "3/2048",
+        "dominant_cells": 4,
+        "id": "m4_T8_r1",
+        "parameters": [
+          4,
+          8,
+          1
+        ],
+        "seed_cells": 9
+      },
+      {
+        "branch": "odd_M",
+        "constant": "3/625",
+        "dominant_cells": 5,
+        "id": "m5_T5_r1",
+        "parameters": [
+          5,
+          5,
+          1
+        ],
+        "seed_cells": 6
+      },
+      {
+        "branch": "odd_M",
+        "constant": "2/625",
+        "dominant_cells": 5,
+        "id": "m5_T5_r2",
+        "parameters": [
+          5,
+          5,
+          2
+        ],
+        "seed_cells": 7
+      },
+      {
+        "branch": "odd_M",
+        "constant": "3/2500",
+        "dominant_cells": 5,
+        "id": "m5_T10_r1",
+        "parameters": [
+          5,
+          10,
+          1
+        ],
+        "seed_cells": 11
+      },
+      {
+        "branch": "even_M_even_t0",
+        "constant": "1/324",
+        "dominant_cells": 6,
+        "id": "m6_T6_r1",
+        "parameters": [
+          6,
+          6,
+          1
+        ],
+        "seed_cells": 7
+      },
+      {
+        "branch": "odd_M",
+        "constant": "1/81",
+        "dominant_cells": 6,
+        "id": "m6_T3_r2",
+        "parameters": [
+          6,
+          3,
+          2
+        ],
+        "seed_cells": 8
+      },
+      {
+        "branch": "even_M_even_t0",
+        "constant": "1/128",
+        "dominant_cells": 8,
+        "id": "m8_T4_r2",
+        "parameters": [
+          8,
+          4,
+          2
+        ],
+        "seed_cells": 10
+      },
+      {
+        "branch": "even_M_odd_t0",
+        "constant": "1/128",
+        "dominant_cells": 8,
+        "id": "m8_T4_r4",
+        "parameters": [
+          8,
+          4,
+          4
+        ],
+        "seed_cells": 12
+      },
+      {
+        "branch": "odd_M",
+        "constant": "1/81",
+        "dominant_cells": 9,
+        "id": "m9_T3_r3",
+        "parameters": [
+          9,
+          3,
+          3
+        ],
+        "seed_cells": 12
+      },
+      {
+        "branch": "odd_M",
+        "constant": "2/625",
+        "dominant_cells": 10,
+        "id": "m10_T5_r4",
+        "parameters": [
+          10,
+          5,
+          4
+        ],
+        "seed_cells": 14
+      },
+      {
+        "branch": "even_M_odd_t0",
+        "constant": "3/2048",
+        "dominant_cells": 12,
+        "id": "m12_T8_r3",
+        "parameters": [
+          12,
+          8,
+          3
+        ],
+        "seed_cells": 27
+      }
+    ],
+    "parity_branches": {
+      "even_M_even_t0": 3,
+      "even_M_odd_t0": 6,
+      "exact_f_zero": 3,
+      "odd_M": 8
+    },
+    "scope": "Finite integer seeds, two simultaneous counts and exact Laplacian energies; asymptotic optimum depends on CG and IV.",
+    "total_dominant_cells": 103,
+    "total_seed_cells": 170,
+    "verified": true,
+    "verified_models": 20
+  },
+  "commensurate_dominant_cells": 103,
+  "commensurate_models": 20,
+  "commensurate_parity_branches": {
+    "even_M_even_t0": 3,
+    "even_M_odd_t0": 6,
+    "exact_f_zero": 3,
+    "odd_M": 8
+  },
+  "commensurate_seed_cells": 170,
+  "divergent_controls": 1,
+  "elapsed_seconds": 0.10158857800342957,
+  "finite_controls": 5,
+  "floating_discovery_rerun": false,
+  "manifest_identical_except_duration": true,
+  "max_simultaneous_computations": 1,
+  "primary_constants": {
+    "binary_T3": "9/320",
+    "binary_T4": "1/128",
+    "ternary_T3_r1": "1/81"
+  },
+  "primary_controls": 3,
+  "process_limit_seconds": 590,
+  "python": "3.12.3",
+  "recorded_reproduction_checked": false,
+  "schema": "integer-gap-limit-reproduction-v1",
+  "scope": "Exact quadratic identities and finite coverage; asymptotic interpretations depend on analytical proofs.",
+  "seed": null,
+  "source_sha256": {
+    "certificates/commensurate_gap.py": "ed53a8850f6150f188d7c248775d57e6047017dd8c0a12486d5226b69ec81550",
+    "certificates/integer_gap_limits.py": "d9deae2453159419aa8576918e8f66f58d4482da00541fe0204871e813ad050d",
+    "experiments/round16/reproduce.py": "1cf18630f52f3ad8f1103ceb67949507207e9c6e055aef82a386aa76d222ccc3",
+    "experiments/round16_commensurate/build.py": "bbd6ef0ff9eaf04f801b5855bbb352b9542e321c25326e0a4e726105eb5db96f",
+    "experiments/round16_counterexamples/build.py": "bd3c737e436902e1736c5e3be3a0ea8dfdd12916f8fc7347a314ae3615d93768",
+    "tests/test_commensurate_gap.py": "3901aa1330efe87ac675c604a77c22f624279f5168a88b1f9b1debf7ed67166c",
+    "tests/test_integer_gap_limits.py": "c86605d9283612bb1ce87c87bdc7687d0d93e86a9d8726d14cd82703752c37af"
+  },
+  "upper_patterns": 21,
+  "verified": true
+}

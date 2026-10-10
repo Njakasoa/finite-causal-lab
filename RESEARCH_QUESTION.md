@@ -600,3 +600,173 @@ les classes obstructives générales et la classification à l'intérieur
 des couches. Un horizon croissant avec q sort des quantificateurs :
 EL fournit un exemple qui invalide l'extension uniforme du plancher
 et du coût de cellule extérieure.
+
+## Seizième boucle : coefficient entier par classe arithmétique
+
+Le théorème IG de `proofs/integer_gap_limit.md` détermine désormais
+une caractérisation variationnelle du coefficient laissé ouvert par
+les bornes de la boucle quinze. Fixer m,T>=2 et 0<r<m, puis faire
+croître q avec n=mq+r. Il existe une période explicite suffisante P0
+telle que, pour CHAQUE classe s modulo P0,
+
+    lim_(q→infini, q≡s mod P0) q^3(M_q−lambda_q)=C_s.
+
+Cette limite par classe n'affirme pas l'existence d'une limite unique
+sur tous les entiers q. La période rend entier le tenseur B0 uniforme
+sur les couches dominantes, normalisé avec marges1 ; elle n'est pas
+annoncée minimale. La démonstration est analytique et s'appuie sur
+EC, ES et EL, sans utiliser les certificats finis comme prémisses.
+
+Après orientation des états bas/hauts, soit D_s une liste finie de
+profils de degrés de couche centrés delta, bornés explicitement et
+possédant une graine entière réalisable dans la classe s. Soit P le
+polytope des tenseurs limites B>=0 dont les degrés de CHAQUE couche
+sont les coefficients de q des degrés GH. Ses marges totales valent1.
+En posant U={x: somme des coordonnées nulle dans chaque mode},
+
+    x^t L_B x=sum_e B_e sum_(v<w dans e)(x_v−x_w)^2,
+    c=lim q(z_q−1)>0,
+    Phi(B,delta)=sup_(x dans U){−c delta·x/T−m x^t L_B x/(2T^2)},
+    C_s=min_(delta dans D_s) min_(B dans P) Phi(B,delta).
+
+Le minimum en B est atteint pour cette valeur étendue. Phi vaut
+`c^2 delta^t(L_B|U)^dagger delta/(2m)` lorsque delta annule le
+noyau tangent, et +infini sinon. Les limites B peuvent être
+déconnectées. La preuve utilise un liminf universel, l'égalité locale
+sur les supports connectés, puis une régularisation dense pour le
+limsup. Une graine et les incréments entiers réalisent le même
+profil sur TOUTE la classe, sans hypothèse de saturation d'un
+semi-groupe ni arrondi implicite des marges.
+
+Dans une classe où les divisibilités GH sont satisfaites, C_s=0 et
+le relaxé est atteint exactement. Dans chaque autre classe,
+0<C_s<infini et M_q−lambda_q est équivalent à C_s/q^3. Le cas
+T=2,r=m/2 est exactement GH pour tout q ; il ne requiert pas la
+connexité du support dominant. La liste de profils est finie ;
+ni son énumération rapide ni celle des tenseurs ne sont promises.
+
+Trois valeurs explicites sont établies dans
+`proofs/integer_gap_variational_counterexamples.md` :
+
+| Paramètres | Limite de q^3(M_q−lambda_q) |
+| --- | --- |
+| m=2,T=3,r=1 | 9/320 si q≡0 ou2 modulo3 ; 0 si q≡1 |
+| m=2,T=4,r=1 | 1/128 sur tous les q |
+| m=3,T=3,r=1 | 1/81 sur tous les q |
+
+Les deux premières utilisent les classifications binaires antérieures.
+La troisième emploie les21 possibilités de la couche supérieure de
+masse2, un minorant universel, une graine explicite et IG. Son
+réalisateur quadratique est déconnecté ; la régularisation donne
+l'infimum asymptotique sans supposer une égalité locale sur cette face.
+Cette constante ne détermine pas M_q exactement à q fini.
+
+Un renforcement ferme maintenant TOUS les paramètres commensurables
+`m|Tr`. Le théorème CG de `proofs/commensurate_integer_gap.md`,
+relu dans `proofs/commensurate_integer_gap_review.md`, pose
+
+    k=Tr/m, rho=k(T−k−1)/T, D=floor(rho), f=rho−D,
+    C=f(1−f)/(2T^2).
+
+Alors, à m,T,r fixés,
+
+    lim_(q→infini) q^3(M_q−lambda_q)=C
+
+sur TOUS les entiers q. La constante dépend seulement de T et k,
+donc pas de m lorsque r/m=k/T reste fixé. Si f=0, GH est atteint
+exactement dans le régime stabilisé q>=D+1. Si f>0, C est strictement
+positif. Aucune égalité supplémentaire pour les petits q avant
+stabilisation n'est affirmée.
+
+La preuve construit un profil minimal delta de valeurs f et f−1,
+puis un tenseur dominant entier B à marges1 dont chaque cellule a
+simultanément k indices hauts et Tf indices négatifs. Des décalages
+cycliques et une correction de parité donnent les intersections
+nécessaires aux degrés de chaque couche. Des fenêtres de colonnes
+réalisent une graine exacte à q0=D+1. L'identité L_B delta=T delta
+atteint la borne quadratique ; une régularisation connexe et
+l'incrément B entier fournissent ensuite la récupération pour tous q.
+La suite sans régularisation n'est pas supposée atteindre C.
+
+Avec le même contrat robuste — un encodeur et un transducteur pour
+toutes préparations et politiques adaptatives, action avant observation,
+m états persistants, temps externe et aucune graine persistante
+extérieure — le succès optimisé s_q=M_q^(-T) satisfait
+
+    q^4(1−s_q/lambda_q^(-T))→f(1−f)/(2T),
+    q^(T+4)(lambda_q^(-T)−s_q)→f(1−f)/(2T).
+
+Ces conclusions utilisent les probabilités optimisées ; elles ne
+garantissent ni l'atteinte rationnelle générale ni la même précision
+pour des poids arbitraires. La formule donne le coefficient principal,
+sans classifier les optima finis ni calculer M_q exactement à q fixé.
+
+Trois contre-exemples délimitent la méthode. Un profil borné dans les
+bonnes couches peut avoir Phi=+infini ; une limite déconnectée peut
+avoir Phi=27/640 alors que la vraie constante de la famille vaut
+27/320 ; un vecteur du bon réseau et de sommes tangentes nulles peut
+n'avoir aucune réalisation entière. La faisabilité par graine, la
+condition d'image et le traitement des faces ne sont donc pas facultatifs.
+Les détails figurent aussi dans
+`proofs/integer_gap_variational_construction.md`. La revue distincte
+`proofs/integer_gap_limit_review.md` consigne les versions et les
+vérifications des constantes, quantificateurs et récupérations.
+
+Le contrat opérationnel reste inchangé : UN encodeur et UN transducteur
+pour TOUTES les préparations et politiques adaptatives, action avant
+observation, m états persistants avant et après émission, temps externe,
+sans graine persistante extérieure. Pour le succès optimisé
+s_q=M_q^(-T), chaque classe obstructive vérifie
+
+    q^4(1−s_q/lambda_q^(-T))→T C_s,
+    q^(T+4)(lambda_q^(-T)−s_q)→T C_s.
+
+Les approximants rationnels n'impliquent pas l'atteinte rationnelle
+générale des probabilités optimales. Leurs poids arbitraires ne sont
+pas assimilés au succès optimisé.
+
+L'archive `experiments/round16_counterexamples/certificate.json`
+contient trois contrôles quadratiques principaux, deux contrôles
+finis de frontière, un contrôle divergent et les21 configurations
+ternaires. `certificates/integer_gap_limits.py` est le vérificateur
+rationnel distinct ; ses 25 tests ciblés passent. Ces identités finies
+ne constituent pas une preuve autonome
+de l'optimalité asymptotique ou de l'optimalité spectrale à q fini.
+
+L'archive commensurable
+`experiments/round16_commensurate/archive/certificate.json` ajoute
+20 cas couvrant quatre branches : 3 cas exacts f=0, 8 cas M impair,
+3 cas M pair avec tau pair et 6 cas M pair avec tau impair.
+Ici M=m/gcd(m,r) et tau=Mf.
+Elle comporte 103 cellules dominantes, 170 cellules de graines
+représentant 170 labels, et 556 sommets. Le vérificateur distinct
+`certificates/commensurate_gap.py` a validé ces objets exactement ;
+les 28 tests de `tests/test_commensurate_gap.py` passent. Le manifeste
+`experiments/round16_commensurate/archive/manifest.json` et
+`experiments/round16_commensurate/RESULTS.md` conservent paramètres
+et empreintes. Ces certificats combinatoires ne contiennent pas de
+noyaux optimisés et ne remplacent pas la preuve universelle CG ou
+sa régularisation des limites déconnectées.
+
+La boucle ajoute donc 53 tests ciblés validés (25+28). La validation
+globale a réussi : 309 tests en 49,493 secondes, puis toutes les
+reproductions exactes, pour un total de 119,033 secondes consigné
+dans `reports/round16_validation.log`. La reproduction de la boucle
+est conservée dans `experiments/round16/reproduction.json`, avec
+certificats régénérés aux octets identiques et manifestes identiques
+hors durées. `experiments/round16/RESULTS.md` et
+`reports/round16_review.md` réunissent les résultats et les relectures.
+Ces vérifications exactes portent sur les objets finis archivés ;
+les conclusions universelles IG et CG reposent sur leurs preuves
+analytiques relues, sans formalisation compilée.
+
+L'audit `literature/round16.md` attribue la faisabilité périodique aux
+ensembles semi-linéaires de Ginsburg–Spanier et le programme continu
+à la c-optimalité contrainte de Sagnol, y compris les matrices
+singulières sous condition d'image. L'énergie inverse et son
+optimisation conique sont des outils connus. L'identification à la
+limite entière a une preuve interne relue ; le corpus primaire borné
+ne tranche ni sa nouveauté ni son importance majeure. Aucune
+formalisation compilée n'est annoncée. Restent ouverts les valeurs
+entières exactes générales à q fini, leur classification interne et
+le calcul explicite de C_s pour les paramètres non commensurables généraux.

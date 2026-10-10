@@ -81,6 +81,8 @@ def main():
     print("Binary four-round models, small witnesses and calendar classifications: exact checks PASS")
     round_fifteen = json.loads(command(["-B", "-m", "experiments.round15.reproduce"], echo_output=False))
     print("Eventual-layer compressed calendars and rational kernels: exact checks PASS")
+    round_sixteen = json.loads(command(["-B", "-m", "experiments.round16.reproduce"], echo_output=False))
+    print("Integer-gap quadratic constants, singular limits and exact coverage: checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
                       "first_round_verified_cases": len(result["verified_cases"]),
                       "second_round_verified_cases": sum(len(item.get("verified_cases", [item]))
@@ -135,6 +137,13 @@ def main():
                       "eventual_layer_represented_labels": round_fifteen["represented_labels"],
                       "eventual_layer_residual_rows": round_fifteen["residual_rows"],
                       "eventual_layer_kernels": round_fifteen["kernels_checked"],
+                      "commensurate_models": round_sixteen["commensurate_models"],
+                      "commensurate_dominant_cells": round_sixteen["commensurate_dominant_cells"],
+                      "commensurate_seed_cells": round_sixteen["commensurate_seed_cells"],
+                      "integer_gap_finite_controls": round_sixteen["finite_controls"],
+                      "integer_gap_divergent_controls": round_sixteen["divergent_controls"],
+                      "integer_gap_upper_patterns": round_sixteen["upper_patterns"],
+                      "integer_gap_primary_constants": round_sixteen["primary_constants"],
                       "exhaustive_pairs": 256,
                       "verifier_sha256": sha256((ROOT / "certificates/verify.py").read_bytes()).hexdigest(),
                       "total_seconds": round(time.perf_counter() - started, 3)}, indent=2))

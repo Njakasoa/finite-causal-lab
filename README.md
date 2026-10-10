@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Quatorzième jalon : structure des optima entiers pour toute mémoire et tout horizon fixés, le 10 octobre 2026.**
+**Quinzième jalon vérifié : coefficient asymptotique général et formule fermée commensurable, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -22,8 +22,8 @@ compare leurs octets aux archives puis exécute les vérificateurs indépendants
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
 `experiments/results/run.json`, les manifestes des boucles et
-`reports/round15_validation.log` : 256 tests passent, puis tous les certificats
-sont reproduits ; durée totale 120,927 secondes.
+`reports/round16_validation.log` : 309 tests passent en 49,493 secondes, puis
+tous les certificats sont reproduits ; durée totale 119,033 secondes.
 
 La reproduction inclut les 34 cas et 4 régimes étoile antérieurs, une exclusion
 globale couvrant 10 histogrammes, les 256 paires initiales, **81 témoins pondérés**
@@ -54,6 +54,10 @@ deux classifications couvrant **9 033 664 tenseurs**, et trois témoins
 rationnels qui traitent les petits cas de la preuve générale.
 La quinzième ajoute **26 modèles comprimés**, 278 noyaux et 954 cellules
 représentant 52 482 labels, avec contrôle exact des probabilités par label.
+La seizième ajoute **5 contrôles quadratiques**, une direction divergente,
+21 multisets exhaustifs et **20 constructions commensurables** couvrant
+les quatre branches de parité. Les 53 nouveaux tests contrôlent aussi
+le rejet de certificats altérés en conservant certaines marges.
 
 Commandes individuelles :
 
@@ -62,6 +66,47 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 PYTHONPATH=src python3 -m experiments.run --output /tmp/finite-causal-results
 python3 certificates/verify.py /tmp/finite-causal-results/certificate.json
 ```
+
+## Coefficient principal de l’écart entier, à toute mémoire et tout horizon fixés
+
+Le [théorème général](proofs/integer_gap_limit.md) établit maintenant
+l’existence de la limite de q³(M_q−lambda_q) dans chaque classe d’une
+période arithmétique explicite. Ici M_q est la norme minimale entière
+pour n=mq+r et lambda_q la relaxation GH. La constante est donnée par
+un minimum sur des profils entiers réalisables et un programme continu
+d’énergie de Laplacien. Elle est strictement positive quand la relaxation
+n’est pas atteignable, et nulle dans les classes d’atteinte exacte.
+
+Le [théorème commensurable](proofs/commensurate_integer_gap.md) donne
+une formule fermée pour TOUS m,T,r fixés tels que m divise Tr. Poser
+
+    k=Tr/m, f=partie_fractionnaire[k(T−k−1)/T].
+
+Alors, le long de tous les entiers q,
+
+    q³(M_q−lambda_q) → C=f(1−f)/(2T²).
+
+Si f=0, la relaxation est exactement atteinte dès que les couches sont
+stabilisées. Sinon, le déficit relatif de succès est équivalent à
+TC/q⁴, et son déficit absolu à TC/q^(T+4). Par exemple, C=1/81 pour
+m=3,T=3,r=1 ; C=1/128 pour m=2,T=4,r=1 ; C=1/512 pour m=2,T=8,r=1.
+Ces résultats concernent les probabilités optimisées, avec UN encodeur
+et UN transducteur pour toutes les préparations et politiques adaptatives.
+Toutes les mémoires persistantes restent comptées.
+
+La preuve construit simultanément les nombres d’indices hauts et de
+sommets marqués, corrige une obstruction de parité, puis réalise exactement
+les degrés par couches. Les limites déconnectées exigent une régularisation :
+un [contre-exemple](proofs/integer_gap_variational_construction.md) donne
+une vraie constante 27/320 alors que le calcul local au point uniforme
+ne donne que 27/640. Les profils et le support seuls ne déterminent pas
+la constante de chaque calendrier.
+
+Les preuves ont plusieurs relectures internes. L’[audit primaire](literature/round16.md)
+attribue notamment le programme continu au c-optimal design connu ;
+il n’établit ni priorité de la limite entière ni percée majeure.
+Les valeurs exactes à q fini et la classification générale des calendriers
+optimaux restent ouvertes. Aucune formalisation compilée.
 
 ## Toute mémoire et tout horizon fixés : structure et approximation asymptotique
 
@@ -139,7 +184,8 @@ Les cas n=9 et11 sont aussi [certifiés par énumération](proofs/binary_four_ro
 L'[audit primaire](literature/round14.md) attribue les outils connus mais
 n'établit pas la priorité de cette classification. La preuve analytique
 est relue dans la session ; aucune formalisation compilée ni percée majeure
-certifiée. Le problème entier général à tout horizon reste ouvert.
+certifiée. Les optima entiers exacts à q fini restent ouverts pour les
+paramètres généraux ; leur coefficient asymptotique est traité ci-dessus.
 
 ## Toute mémoire et tout horizon : une borne exacte et ses classes d'atteinte
 

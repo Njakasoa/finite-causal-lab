@@ -1,0 +1,316 @@
+{
+  "analytic_dependencies": [
+    "proofs/general_horizon_integer_margins.md",
+    "proofs/eventual_integer_structure.md",
+    "proofs/integer_gap_variational_construction.md",
+    "proofs/commensurate_integer_gap.md"
+  ],
+  "archives": {
+    "certificate.json": {
+      "bytes": 137983,
+      "sha256": "30ce063239e46a9b7b071499f9ccb48c588e821304da0ae9f8ba31080c545d10"
+    },
+    "failures.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  },
+  "counts": {
+    "built_models": 20,
+    "dominant_cells": 103,
+    "failures": 0,
+    "lower_cells": 56,
+    "parity_branches": {
+      "even_M_even_t0": 3,
+      "even_M_odd_t0": 6,
+      "exact_f_zero": 3,
+      "odd_M": 8
+    },
+    "requested_models": 20,
+    "seed_labels": 170,
+    "upper_cells": 114,
+    "vertices": 556
+  },
+  "limitations": [
+    "finite combinatorial certificates; asymptotic optimality uses CG and IV regularization",
+    "The seed and integer dominant increment alone are not claimed to attain the asymptotic constant.",
+    "The theorem uses a fixed positive rational regularization before taking q to infinity.",
+    "No full Laplacian matrices or probabilistic kernels are stored."
+  ],
+  "maximum_simultaneous_calculations": 1,
+  "parameters": [
+    [
+      2,
+      4,
+      1
+    ],
+    [
+      2,
+      6,
+      1
+    ],
+    [
+      2,
+      8,
+      1
+    ],
+    [
+      2,
+      10,
+      1
+    ],
+    [
+      3,
+      3,
+      1
+    ],
+    [
+      3,
+      3,
+      2
+    ],
+    [
+      3,
+      9,
+      1
+    ],
+    [
+      4,
+      4,
+      1
+    ],
+    [
+      4,
+      4,
+      2
+    ],
+    [
+      4,
+      8,
+      1
+    ],
+    [
+      5,
+      5,
+      1
+    ],
+    [
+      5,
+      5,
+      2
+    ],
+    [
+      5,
+      10,
+      1
+    ],
+    [
+      6,
+      6,
+      1
+    ],
+    [
+      6,
+      3,
+      2
+    ],
+    [
+      8,
+      4,
+      2
+    ],
+    [
+      8,
+      4,
+      4
+    ],
+    [
+      9,
+      3,
+      3
+    ],
+    [
+      10,
+      5,
+      4
+    ],
+    [
+      12,
+      8,
+      3
+    ]
+  ],
+  "reproduction": "python3 experiments/round16_commensurate/build.py --output-dir NEW_DIRECTORY; certificate.json and failures.json must match byte for byte; manifest.json differs only in timings",
+  "schema_version": 1,
+  "scope": "commensurate_integer_gap_construction",
+  "sources": {
+    "experiments/round16_commensurate/build.py": "bbd6ef0ff9eaf04f801b5855bbb352b9542e321c25326e0a4e726105eb5db96f"
+  },
+  "status": "PASS",
+  "time_limit_seconds": 590,
+  "timings": {
+    "models": [
+      {
+        "parameters": [
+          2,
+          4,
+          1
+        ],
+        "seconds": 0.00027256999965175055
+      },
+      {
+        "parameters": [
+          2,
+          6,
+          1
+        ],
+        "seconds": 0.00018599999748403206
+      },
+      {
+        "parameters": [
+          2,
+          8,
+          1
+        ],
+        "seconds": 0.00026490700111025944
+      },
+      {
+        "parameters": [
+          2,
+          10,
+          1
+        ],
+        "seconds": 0.00025161800294881687
+      },
+      {
+        "parameters": [
+          3,
+          3,
+          1
+        ],
+        "seconds": 0.0001338319998467341
+      },
+      {
+        "parameters": [
+          3,
+          3,
+          2
+        ],
+        "seconds": 0.00013301600120030344
+      },
+      {
+        "parameters": [
+          3,
+          9,
+          1
+        ],
+        "seconds": 0.0003330039980937727
+      },
+      {
+        "parameters": [
+          4,
+          4,
+          1
+        ],
+        "seconds": 0.0002795889995468315
+      },
+      {
+        "parameters": [
+          4,
+          4,
+          2
+        ],
+        "seconds": 0.0002638710029714275
+      },
+      {
+        "parameters": [
+          4,
+          8,
+          1
+        ],
+        "seconds": 0.00034080199839081615
+      },
+      {
+        "parameters": [
+          5,
+          5,
+          1
+        ],
+        "seconds": 0.0002711199995246716
+      },
+      {
+        "parameters": [
+          5,
+          5,
+          2
+        ],
+        "seconds": 0.00029313699997146614
+      },
+      {
+        "parameters": [
+          5,
+          10,
+          1
+        ],
+        "seconds": 0.0005369020000216551
+      },
+      {
+        "parameters": [
+          6,
+          6,
+          1
+        ],
+        "seconds": 0.0003469180010142736
+      },
+      {
+        "parameters": [
+          6,
+          3,
+          2
+        ],
+        "seconds": 0.0002057310011878144
+      },
+      {
+        "parameters": [
+          8,
+          4,
+          2
+        ],
+        "seconds": 0.00030659899857710116
+      },
+      {
+        "parameters": [
+          8,
+          4,
+          4
+        ],
+        "seconds": 0.000307972000882728
+      },
+      {
+        "parameters": [
+          9,
+          3,
+          3
+        ],
+        "seconds": 0.00027335800041328184
+      },
+      {
+        "parameters": [
+          10,
+          5,
+          4
+        ],
+        "seconds": 0.0005146250005054753
+      },
+      {
+        "parameters": [
+          12,
+          8,
+          3
+        ],
+        "seconds": 0.0008388640017074067
+      }
+    ],
+    "total_seconds": 0.010425309999845922
+  }
+}

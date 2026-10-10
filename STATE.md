@@ -2,6 +2,60 @@
 
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
 
+## Seizième boucle : limite générale et formule commensurable — vérifiées
+
+Le tour précédent est un progrès vérifié : commit 317b5de, 256 tests,
+toutes reproductions PASS en 120,927 s. Patch du quatorzième jalon appliqué
+à 41816fc : 313 fichiers identiques, 1 420 584 octets, SHA256
+3d13109f2adc66a77857209e2f7b59bebb11a334ef4ce86c8d62de94667ca0c9.
+
+IG (`proofs/integer_gap_limit.md`) établit l’existence de la limite
+q³(M_q−lambda_q) dans chaque classe d’une période P0 explicite, à
+m,T,r fixés. La constante minimise, sur une liste finie de profils
+entiers réalisables et un polytope de degrés limites, une énergie
+quadratique de Laplacien. Les singularités restent admises par valeur
+étendue ; une régularisation dense donne la récupération globale.
+La constante est positive dans chaque classe obstructive et nulle dans
+les classes d’atteinte GH. Succès : coefficients T C_s aux échelles
+q⁴ (relatif) et q^(T+4) (absolu). Preuve et constantes relues en interne.
+
+CG (`proofs/commensurate_integer_gap.md`) donne une formule fermée
+pour TOUS m,T,r tels que m divise Tr : k=Tr/m, f={k(T−k−1)/T},
+C=f(1−f)/(2T²). La limite porte sur tous q. Si f=0, GH est exactement
+atteint dès le régime stabilisé q>k(T−k−1)/T. La construction cyclique
+compte simultanément indices hauts et sommets marqués, traite une
+obstruction de parité et réalise les degrés par couches. Le tenseur
+limite B est entier, à marges 1, et L_B delta=T delta. L’égalité limite
+utilise une régularisation dense, puis une récupération sur tous q.
+Trois relectures internes n’ont identifié aucun défaut ; aucune
+formalisation compilée ni expertise externe n’est annoncée.
+
+Les outils continus sont déjà couverts par Sagnol 2011 Th.4.3
+(c-optimalité contrainte), la périodicité de faisabilité par
+Ginsburg–Spanier 1966 et certains équilibrages scalaires par Haus 2015 /
+Bellini–Karaşan–Pınar 2016. L’identification à l’écart spectral entier
+n’est pas couverte dans le corpus lu ; priorité et importance majeure
+restent non établies. Audit : `literature/round16.md`.
+
+Contre-exemples conservés : limite déconnectée à énergie infinie ;
+énergie finie 27/640 mais vraie constante 27/320 par somme directe ;
+profil du bon réseau irréalisable faute de graine. Le certificat donne
+5 contrôles quadratiques finis, une direction divergente et 21 multisets
+supérieurs exhaustifs. Constantes 9/320, 1/128, 1/81 recalculées exactement.
+Trois corruptions coordonnées ont renforcé le vérificateur avant sa
+validation. Le complément CG vérifie 20 constructions, les quatre branches
+de parité, 103 cellules dominantes, 170 cellules de graines et 556 sommets.
+
+Validation globale : **309 tests PASS en 49,493 s**, dont 53 nouveaux ;
+toutes les reproductions PASS, total **119,033 s**. Journal :
+`reports/round16_validation.log`. La reproduction propre à round16
+régénère les archives sans les écraser et protège 7 sources et 14 archives
+par SHA256. Son premier lancement a réussi en 0,102 s. Registre :
+FCL-001 à FCL-080. Rapport et revue : `experiments/round16/RESULTS.md`,
+`reports/round16_review.md`. Aucun calcul laissé en arrière-plan.
+La base du patch du quinzième jalon local est indiquée ci-dessous ;
+l’objectif majeur demeure actif.
+
 ## Quinzième boucle : structure entière éventuelle pour tous m,T fixés
 
 Le tour précédent constitue un progrès vérifié : commit41816fc, preuve
@@ -40,7 +94,8 @@ centrés en nombre borné. Cela ne borne pas le nombre de tenseurs.
 Le succès optimal a déficit absolu O(q^(-(T+4))) à lambda^(-T),
 relatif O(q^-4). Avec p=r/m,beta=Tp−floor(Tp),g=Tp(1−p),
 V=T²p(1−p)−beta(1−beta)>0, normeoptimale=q+p+g²/(2Vq)+O(q^-2).
-La constante de l'écart entier d'ordre q^-3 reste ouverte.
+La constante restait ouverte à cette boucle ; IG/CG la traitent désormais
+ci-dessus par caractérisation générale et formule commensurable.
 
 Trois relectures des pièces analytiques sans défaut identifié, avec
 empreintes dans `proofs/eventual_layer_independent_notes.md`.
@@ -342,8 +397,10 @@ La construction C vérifie en plus, pour q>=Q et eta!=0,
 Le limsup q³(M−lambda) est <=l eta(l−eta)/m³, deux fois la
 constante inférieure. Le succès relatif a déficit Theta(q^-4),
 l’écart absolu Theta(q^-6).
-Pas de convergence de q³(M−lambda) ni de constante optimale générale
-annoncée. Cas r=0 trivial, M=q ; m pair/r=m/2 donne toujours égalité.
+Cette neuvième boucle ne démontrait ni convergence de q³(M−lambda)
+ni constante optimale générale ; la dixième boucle résout ensuite T=2,
+et IG traite désormais tout T fixé. Cas r=0 trivial, M=q ;
+m pair/r=m/2 donne toujours égalité.
 
 Rédaction initiale counterexamples ; relectures root et literature. Seuil
 quantitatif ajouté par root, relu par les deux autres. Les identités de
@@ -580,20 +637,22 @@ Les 34 cas,4 régimes,10 histogrammes,256 paires et tout round5 passent encore.
 Audits antérieurs conservés : rang1 Kubjas–Rosen connu ; reset Yang2023 sous
 KL, TV locale Wu–Noé2010 ; sMPS/NTT positives et compatibilité des coupures.
 OpenAI catalogue au commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb, audit
-initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-074.
+initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-080.
 
 ## Prochaine action précise
 
-1. Ne pas refaire m2,T3, m2,T4, GH ni ES : résultats acquis dans leurs
-   quantificateurs propres. Préserver les preuves et archives gelées.
-2. Déterminer la constante principale de q³(M_q−lambda_q) dans les
-   classes obstructives à m,T,r fixés, ou exhiber une obstruction à
-   l'existence d'une limite sur chaque classe de résidus de q.
-3. Partir des profils centrés finis et dériver un problème variationnel
-   quadratique. Ne pas supposer toutes les limites de tenseurs connectées
-   ni leur Hessienne non dégénérée ; traiter les directions plates.
-4. Auditer les textes primaires proches de cet énoncé précis. Conserver
-   la distinction priorité candidate, importance, preuve analytique,
+1. Ne pas refaire m2,T3, m2,T4, GH, ES, IG ni CG : résultats acquis
+   dans leurs quantificateurs propres. Préserver preuves et archives gelées.
+2. Résoudre explicitement la constante non commensurable, en commençant
+   par m=2, r=1, T=5 puis T=7. IG donne son existence par classe ; CG ne
+   couvre pas les horizons impairs binaires. Exploiter les profils finis,
+   l’action des permutations de tours et les graines arithmétiques réelles.
+3. Comparer la borne universelle de Laplacien à l’énergie minimale exacte.
+   Conserver les éventuels écarts et contre-exemples ; ne pas confondre
+   profil entier formel, profil réalisable et calendrier asymptotiquement
+   optimal lorsque le support limite est déconnecté.
+4. Auditer les textes primaires proches de cet énoncé précis et de la
+   formule CG. Distinguer priorité candidate, importance, preuve analytique,
    certificats finis et formalisation compilée absente.
 
 ## Dépôt
@@ -608,5 +667,7 @@ reports/tenth-milestone.patch, basé sur 30fda07. Le onzième dispose de
 reports/eleventh-milestone.patch, basé sur ebe732b. Le douzième dispose de
 reports/twelfth-milestone.patch, basé sur 1c3a625. Le treizième utilise
 reports/thirteenth-milestone.patch, basé sur 0c8f22c. Le quatorzième utilise
-reports/fourteenth-milestone.patch, basé sur 41816fc. Aucun push, publication, contact, paiement, licence,
+reports/fourteenth-milestone.patch, basé sur 41816fc. Le quinzième utilise
+reports/fifteenth-milestone.patch, basé sur 317b5de ; dernier commit via git log -1.
+Aucun push, publication, contact, paiement, licence,
 installation globale, tâche planifiée ou calcul laissé en arrière-plan.
