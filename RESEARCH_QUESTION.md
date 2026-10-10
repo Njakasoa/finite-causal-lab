@@ -1,0 +1,97 @@
+# Question formelle — premier jalon
+
+Date d'audit : 10 octobre 2026. Statut : résultats analytiques et reproductions
+exactes ; nouveauté non établie. La sélection et les antécédents sont dans
+`literature/candidates.md` et `literature/comparison.md`.
+
+## Interface et quantificateurs
+
+Un processus fini est `(S,U,Y,rho,K_1,...,K_T)`. Au pas t, l'expérimentateur
+choisit `u_t`, puis le noyau `K_t(y_t,s_t | s_(t-1),u_t)` produit conjointement
+l'observation et le nouvel état. `H_t=((u_1,y_1),...,(u_t,y_t))` est le transcript.
+Le temps t est public ; le modèle peut dépendre de T et de t. Les alphabets
+sont finis et non vides. Les expériences exactes ont des paramètres rationnels.
+
+Une politique choisit ses actions à partir de H seul, avec éventuellement
+de l'aléa privé indépendant du système. Elle ne voit ni l'état caché ni
+l'hypothèse P/Q. Au premier jalon, `B=all` : aucune limite de calcul ou de
+mémoire de l'expérimentateur. Une politique commune est appliquée aux deux modèles.
+
+`Delta_T(P,Q) = sup_pi TV(Law_P(H_T|pi), Law_Q(H_T|pi))`,
+où `TV(p,q)=sum_h |p(h)-q(h)|/2`. Le même supremum est atteint par une politique
+déterministe (preuve dans `proofs/semantics.md`). `Delta_ol` restreint les
+actions à un mot fixé avant l'expérience. La randomisation indépendante du mot
+ne change pas ce maximum. Ces distances comparent des modèles à interface égale ;
+elles sont des pseudodistances sur leurs représentations internes.
+
+La famille principale a UNE préparation : X uniforme dans {0,1}. Le pas 1
+émet X et ignore u_1. Chaque pas t>=2 répond `y_t=1` si et seulement si `u_t=X`.
+P conserve X dans deux états. Le bit est donc caché dans le système, mais révélé
+à l'expérimentateur dès la première observation. Q ne peut pas relire ses
+anciennes sorties ; son état interne doit les mémoriser s'il veut les réutiliser.
+
+La cible est, pour chaque T>=2,
+
+    e_T = inf_{UN Q_T à un état, initialisation fixe} sup_{TOUTES pi} Delta_pi(P_T,Q_T).
+
+L'infimum porte sur tous les noyaux stochastiques à un état, dépendant du temps
+et de l'action courante. Il ne s'agit pas de choisir un Q différent pour chaque
+politique. L'initialisation ne contient aucun label de préparation ni graine
+persistante gratuite. Les tirages de Q sont frais ; un aléa corrélé entre pas
+nécessite une mémoire comptée. Les règles de Q sont publiques mais ne dépendent
+pas de la politique choisie. Le problème n'est pas une optimisation convexe.
+
+## Résultat retenu et pivot documenté
+
+Le cas T=2 donne `e_2=sqrt(2)-1`. Cette valeur est **déjà connue** dans
+l'approximation de corrélations par des distributions produits. Le labo explicite
+la réduction du problème contrôlé à cet antécédent. La conjecture `e_2>=1/2`
+sans contrainte sur la première marginale est réfutée par des paramètres
+rationnels donnant `5/12`.
+
+La question adjacente retenue dans la même famille est la lecture répétée,
+pour tout T :
+
+    e_T = 1/2 - (1 - 2^(-1/T))^T.
+
+La preuve analytique traite tous les noyaux à un état, y compris ceux qui
+dépendent arbitrairement des actions. Un test constant donne la borne inférieure,
+et une bijection causale des transcripts donne la borne supérieure uniforme
+pour toutes les politiques adaptatives. Le cas général est une conséquence
+élémentaire d'une optimisation de distributions produits ; son originalité
+n'est pas établie et aucun résultat inédit n'est annoncé.
+
+Sur les réels, le minimum est atteint avec T bits indépendants de même biais
+`Pr(bit=0)=2^(-1/T)` ; le premier est émis, puis chaque autre est comparé à l'action.
+Sur les rationnels, c'est un infimum non atteint pour T>=2 ; des encadrements
+rationnels et des modèles approchants sont certifiés. Si la première observation
+de Q doit rester exactement uniforme, le meilleur écart est `1/2`.
+Avec deux états, Q=P donne erreur zéro. Il n'existe pas d'autre taille entière
+entre un et deux états : c'est le profil mémoire-erreur complet **pour cette
+famille et ces conventions**, pas un résultat général de compression.
+
+## Ressources et portée
+
+- Mémoire système : nombre maximal d'états internes à un instant ; m états
+  demandent au plus `ceil(log2(m))` bits. Ici P : 2 états/1 bit, Q : 1 état/0 bit.
+- Horloge : indice de pas externe, gratuit dans le modèle non stationnaire.
+  Une implémentation autonome doit ajouter son compteur ; on ne revendique
+  pas le même nombre d'états pour elle.
+- Paramètres : la précision des rationnels est distincte de la mémoire d'état.
+  L'optimum réel utilise un nombre algébrique ; les certificats utilisent des
+  rationnels dyadiques avec 24 itérations de dichotomie.
+- Expérimentateur : transcript complet disponible. Les bornes auxiliaires avec
+  contrôleur m-états limitent seulement la sélection des actions ; l'enregistreur
+  et le test final restent illimités.
+- Adaptateur : état séparé, compté multiplicativement avec les états du système ;
+  pas d'accès caché à l'historique ni au label de préparation.
+
+Le contrôle a/b/c est un autre problème, avec DEUX préparations adverses a et b
+et la même information initiale visible C=0. Un prédicteur unique, initialisé
+seulement par C, a erreur minimax 1/2 au prochain pas. Donner le label a/b au
+prédicteur lève cette obstruction. Le noyau ne fournit aucun tel label implicitement.
+
+Pas d'extension quantique au premier jalon. Pas de post-sélection implicite.
+Les noyaux sur états inaccessibles restent normalisés, mais leur différence
+n'affecte pas Delta pour une préparation fixée. Les histoires nulles sous les
+deux modèles n'imposent aucune décision au témoin.

@@ -1,0 +1,98 @@
+{
+  "audit_date": "2026-10-10",
+  "note": "Vérification machine désigne exclusivement les instances et certificats finis ; aucune formalisation compilée.",
+  "claims": [
+    {
+      "id": "FCL-001",
+      "statement": "Le maximum de TV sur les politiques causales finies est atteint par une politique déterministe et calculé par la récurrence max-action/somme-observation sur masses sous-normalisées.",
+      "hypotheses": "Même interface, horizon fini, aléa de politique indépendant du système, transcript complet.",
+      "dependencies": ["convexité de TV", "induction rétrograde"],
+      "status": ["démontré analytiquement", "reproduit", "instances vérifiées par machine"],
+      "evidence": ["proofs/semantics.md", "src/finite_causal/core.py", "tests/test_core.py", "certificates/verify.py"],
+      "novelty": "Structure connue : Vaudenay 1999, Maurer 2002 ; aucune nouveauté revendiquée."
+    },
+    {
+      "id": "FCL-002",
+      "statement": "Le contrôle a/b/c a erreur minimax de prédiction unique égale à 1/2 au prochain pas.",
+      "hypotheses": "Préparations adverses a,b ; seule C=0 fournie au prédicteur ; pas de label ni graine corrélée.",
+      "dependencies": ["max(q,1-q)>=1/2"],
+      "status": ["reproduit", "démontré", "témoins vérifiés par machine"],
+      "evidence": ["proofs/semantics.md", "experiments/results/certificate.json"],
+      "novelty": "Contrôle obligatoire classique, aucune."
+    },
+    {
+      "id": "FCL-003",
+      "statement": "Un simulateur à un état du bit lu deux fois doit avoir erreur >=1/2, même s'il peut biaiser la première sortie.",
+      "hypotheses": "Un Q commun à toutes politiques, temps accessible, paramètres rationnels autorisés.",
+      "dependencies": ["FCL-001"],
+      "status": ["conjecturé puis réfuté"],
+      "evidence": ["proofs/memory_minimax.md#4-rationnels-et-témoin-exact-réfutant-la-borne-12", "experiments/results/certificate.json : rational_refutation_half"],
+      "counterexample": "p=2/3, x=3/4, y=1/4 donne Delta=5/12 pour chaque politique déterministe.",
+      "novelty": "Réfutation interne d'une conjecture ; pas une découverte revendiquée."
+    },
+    {
+      "id": "FCL-004",
+      "statement": "Pour le bit uniforme mémorisé lu pendant T>=2 tours, minimum réel à un état =1/2-(1-2^(-1/T))^T ; même infimum rationnel, non atteint ; deux états suffisent et sont nécessaires à erreur zéro.",
+      "hypotheses": "Préparation unique uniforme ; actions et observations binaires ; horloge externe ; Q ne lit que temps/action, tirages frais indépendants, aucun registre de graine persistant gratuit.",
+      "dependencies": ["FCL-001", "Hölder", "bijection causale de transcripts", "continuité"],
+      "status": ["démontré analytiquement", "revue contradictoire interne", "approximants rationnels T=2..6 vérifiés par machine"],
+      "evidence": ["proofs/memory_minimax.md#7-famille-à-lectures-répétées--optimum-pour-tout-horizon", "reports/review.md", "experiments/results/certificate.json"],
+      "novelty": "T=2 couvert par Aaronson et al. 2013 Eq19 et Ganardi 2022 Th3.3 après réduction ; tous T : audit limité, nouveauté non établie."
+    },
+    {
+      "id": "FCL-005",
+      "statement": "Si le simulateur à un état doit garder exactement la première observation uniforme, son erreur minimax vaut 1/2 pour tout T>=2.",
+      "hypotheses": "Conventions FCL-004 plus contrainte exacte de préfixe.",
+      "dependencies": ["produit des lois sous actions constantes", "bijection de FCL-004"],
+      "status": ["démontré analytiquement"],
+      "evidence": ["proofs/memory_minimax.md"],
+      "novelty": "Conséquence de l'optimisation produit ; non revendiquée."
+    },
+    {
+      "id": "FCL-006",
+      "statement": "Delta_m <= min(1,min(m,|U|,|Y|)^(T-1) Delta_ol), facteur atteint pour |Y|>=2 ; m limite seulement la sélection des actions.",
+      "hypotheses": "Pas de signal avant première action ; m états du contrôleur, horloge publique, enregistreur final complet hors budget.",
+      "dependencies": ["convexité TV", "partition des transcripts par mots d'actions"],
+      "status": ["démontré analytiquement", "témoins rationnels vérifiés par machine"],
+      "evidence": ["proofs/adaptivity.md", "experiments/results/certificate.json : challenge_*"],
+      "novelty": "Comparaison de normes connues ; raffinement de mémoire sans priorité établie."
+    },
+    {
+      "id": "FCL-007",
+      "statement": "Delta_ol est contractante sous tout adaptateur causal fini.",
+      "hypotheses": "Adaptateur reçoit les sorties et peut choisir les entrées futures.",
+      "dependencies": ["FCL-006"],
+      "status": ["réfuté"],
+      "evidence": ["proofs/adaptivity.md#4-composition--règle-corrigée-et-échec-en-boucle-ouverte"],
+      "correction": "Delta_m(A[P],A[Q])<=Delta_(mr)(P,Q) pour un adaptateur r états à un appel par tour.",
+      "novelty": "Clôture par contexte connue ; aucune revendication fondationnelle."
+    },
+    {
+      "id": "FCL-008",
+      "statement": "Dans l'espace des 16 tables binaires déterministes après un bit révélé équitable, 32 des 256 paires ordonnées ont gain adaptatif strict ; ratio maximal 2.",
+      "hypotheses": "Espace fini spécifié seulement ; horizon2, deux actions, deux observations.",
+      "dependencies": ["FCL-001"],
+      "status": ["énuméré exhaustivement dans cet espace", "vérifié par machine séparée"],
+      "evidence": ["experiments/run.py", "certificates/verify.py", "experiments/results/certificate.json"],
+      "novelty": "Aucune minimalité sur tous les transducteurs, ni nouveauté revendiquée."
+    },
+    {
+      "id": "FCL-009",
+      "statement": "Un quotient satisfaisant des erreurs locales epsilon_t et initiale eta dans [0,1] a erreur adaptative <=1-(1-eta)prod(1-epsilon_t).",
+      "hypotheses": "Uniformité par état/action, couplage des observations et blocs suivants, initialisation compatible.",
+      "dependencies": ["couplage maximal pas à pas"],
+      "status": ["démontré", "contrôle local reproduit"],
+      "evidence": ["proofs/semantics.md", "tests/test_resources.py"],
+      "novelty": "Antériorité bisimulation/simulation : BA17, HSA16 ; non revendiquée."
+    },
+    {
+      "id": "FCL-010",
+      "statement": "Petite TV non conditionnée n'implique pas petite TV après événement rare ; avec P(E),Q(E)>0, borne delta/max(P(E),Q(E)).",
+      "hypotheses": "Lois finies ; deux masses strictement positives.",
+      "dependencies": ["caractérisation événementielle de TV"],
+      "status": ["démontré", "contre-exemple et grille bornée vérifiés"],
+      "evidence": ["proofs/semantics.md", "tests/test_resources.py"],
+      "novelty": "Contrôle élémentaire, aucune."
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+Python 3.12.3 | one child process at a time | 600s timeout per command
+RUN -m unittest discover -s tests -v
+test_complete_archived_campaign_and_independent_check (test_certificates.CertificateTests.test_complete_archived_campaign_and_independent_check) ... ok
+test_duplicate_policy_and_invalid_actions_rejected (test_certificates.CertificateTests.test_duplicate_policy_and_invalid_actions_rejected) ... ok
+test_exhaustive_space_summary_recomputed (test_certificates.CertificateTests.test_exhaustive_space_summary_recomputed) ... ok
+test_false_open_loop_optimum_rejected (test_certificates.CertificateTests.test_false_open_loop_optimum_rejected) ... ok
+test_invalid_rational_kernel_and_preparation_rejected (test_certificates.CertificateTests.test_invalid_rational_kernel_and_preparation_rejected) ... ok
+test_optimum_checked_independently_of_a_valid_suboptimal_policy (test_certificates.CertificateTests.test_optimum_checked_independently_of_a_valid_suboptimal_policy) ... ok
+test_recorded_sources_match_files (test_certificates.CertificateTests.test_recorded_sources_match_files) ... ok
+test_rehashed_false_achieved_error_rejected (test_certificates.CertificateTests.test_rehashed_false_achieved_error_rejected) ... ok
+test_rehashed_false_root_interval_rejected (test_certificates.CertificateTests.test_rehashed_false_root_interval_rejected) ... ok
+test_rehashed_incomplete_campaign_rejected (test_certificates.CertificateTests.test_rehashed_incomplete_campaign_rejected) ... ok
+test_suboptimal_policy_and_missing_history_rejected (test_certificates.CertificateTests.test_suboptimal_policy_and_missing_history_rejected) ... ok
+test_transport_hash_tampering_rejected (test_certificates.CertificateTests.test_transport_hash_tampering_rejected) ... ok
+test_adaptation_strictly_beats_open_loop (test_core.DistanceTests.test_adaptation_strictly_beats_open_loop) ... ok
+test_branch_masses_must_not_be_normalized (test_core.DistanceTests.test_branch_masses_must_not_be_normalized) ... ok
+test_exact_lumping (test_core.DistanceTests.test_exact_lumping) ... ok
+test_finite_search_budgets (test_core.DistanceTests.test_finite_search_budgets) ... ok
+test_identity_and_zero_horizon (test_core.DistanceTests.test_identity_and_zero_horizon) ... ok
+test_independent_exhaustive_policy_cross_checks (test_core.DistanceTests.test_independent_exhaustive_policy_cross_checks) ... ok
+test_null_histories_and_unreachable_states (test_core.DistanceTests.test_null_histories_and_unreachable_states) ... ok
+test_preparation_is_explicit (test_core.DistanceTests.test_preparation_is_explicit) ... ok
+test_state_renaming (test_core.DistanceTests.test_state_renaming) ... ok
+test_three_state_transition_and_one_step_preparation_minimax (test_core.DistanceTests.test_three_state_transition_and_one_step_preparation_minimax) ... ok
+test_time_dependence_and_correlations (test_core.DistanceTests.test_time_dependence_and_correlations) ... ok
+test_checks_unreachable_rows (test_core.ValidationTests.test_checks_unreachable_rows) ... ok
+test_freezes_and_checks_dimensions (test_core.ValidationTests.test_freezes_and_checks_dimensions) ... ok
+test_interface_mismatch_rejected (test_core.ValidationTests.test_interface_mismatch_rejected) ... ok
+test_invalid_laws_and_policies (test_core.ValidationTests.test_invalid_laws_and_policies) ... ok
+test_rejects_inexact_and_invalid_probabilities (test_core.ValidationTests.test_rejects_inexact_and_invalid_probabilities) ... ok
+test_sparse_rows_and_labels_are_strict (test_core.ValidationTests.test_sparse_rows_and_labels_are_strict) ... ok
+test_conditioning_bound_exhaustive_rational_laws (test_resources.ResourceTests.test_conditioning_bound_exhaustive_rational_laws) ... ok
+test_example_interfaces_reject_implicit_changes (test_resources.ResourceTests.test_example_interfaces_reject_implicit_changes) ... ok
+test_free_persistent_seed_would_change_memory_model (test_resources.ResourceTests.test_free_persistent_seed_would_change_memory_model) ... ok
+test_local_coupling_bound_is_sharp (test_resources.ResourceTests.test_local_coupling_bound_is_sharp) ... ok
+test_randomized_tester_is_a_common_mixture (test_resources.ResourceTests.test_randomized_tester_is_a_common_mixture) ... ok
+test_rare_conditioning_can_destroy_small_error (test_resources.ResourceTests.test_rare_conditioning_can_destroy_small_error) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 1.345s
+
+OK
+RUN -m experiments.run --output /tmp/finite-causal-reproduction-swd2mt76
+{
+  "cases": 14,
+  "exhaustive": {
+    "table_count": 16,
+    "ordered_pairs": 256,
+    "gap_count": 32,
+    "maximum_ratio": "2",
+    "first_gap": {
+      "left": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "right": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "adaptive": "1",
+      "open_loop": "1/2"
+    }
+  },
+  "seconds": 0.424,
+  "sha256": "6a1554f070c2943bc418e12132cfe2033f980423bf3b252345b1a32e6feb171e"
+}
+RUN certificates/verify.py /tmp/finite-causal-reproduction-swd2mt76/certificate.json
+{
+  "verified_cases": [
+    {
+      "name": "abc_a",
+      "adaptive": "1/2",
+      "open_loop": "1/2",
+      "nodes": 3
+    },
+    {
+      "name": "abc_b",
+      "adaptive": "1/2",
+      "open_loop": "1/2",
+      "nodes": 3
+    },
+    {
+      "name": "identity",
+      "adaptive": "0",
+      "open_loop": "0",
+      "nodes": 85
+    },
+    {
+      "name": "rational_refutation_half",
+      "adaptive": "5/12",
+      "open_loop": "5/12",
+      "nodes": 21
+    },
+    {
+      "name": "memory_frontier_T2",
+      "adaptive": "466363022963087/1125899906842624",
+      "open_loop": "466363022963087/1125899906842624",
+      "nodes": 21
+    },
+    {
+      "name": "memory_frontier_T3",
+      "adaptive": "18557767123888190389203/37778931862957161709568",
+      "open_loop": "18557767123888190389203/37778931862957161709568",
+      "nodes": 85
+    },
+    {
+      "name": "memory_frontier_T4",
+      "adaptive": "39563312175461872717854874543/79228162514264337593543950336",
+      "open_loop": "39563312175461872717854874543/79228162514264337593543950336",
+      "nodes": 341
+    },
+    {
+      "name": "memory_frontier_T5",
+      "adaptive": "664565680872134152572137812656913287/1329227995784915872903807060280344576",
+      "open_loop": "664565680872134152572137812656913287/1329227995784915872903807060280344576",
+      "nodes": 1365
+    },
+    {
+      "name": "memory_frontier_T6",
+      "adaptive": "713621439341938650067645241822242941446384831/1427247692705959881058285969449495136382746624",
+      "open_loop": "713621439341938650067645241822242941446384831/1427247692705959881058285969449495136382746624",
+      "nodes": 5461
+    },
+    {
+      "name": "challenge_d1_T2",
+      "adaptive": "1",
+      "open_loop": "1",
+      "nodes": 7
+    },
+    {
+      "name": "challenge_d2_T2",
+      "adaptive": "1",
+      "open_loop": "1/2",
+      "nodes": 21
+    },
+    {
+      "name": "challenge_d2_T3",
+      "adaptive": "1",
+      "open_loop": "1/4",
+      "nodes": 85
+    },
+    {
+      "name": "challenge_d2_T5",
+      "adaptive": "1",
+      "open_loop": "1/16",
+      "nodes": 1365
+    },
+    {
+      "name": "challenge_d3_T3",
+      "adaptive": "1",
+      "open_loop": "1/9",
+      "nodes": 820
+    }
+  ],
+  "exhaustive_pairs": 256,
+  "certificate_sha256": "6a1554f070c2943bc418e12132cfe2033f980423bf3b252345b1a32e6feb171e",
+  "seconds": 0.37,
+  "scope": "exact finite certificates; universal theorems remain analytical proofs"
+}
+{
+  "status": "PASS",
+  "certificate_sha256": "6a1554f070c2943bc418e12132cfe2033f980423bf3b252345b1a32e6feb171e",
+  "verified_cases": 14,
+  "exhaustive_pairs": 256,
+  "verifier_sha256": "4de3532fd368bf2af8f33d1673cd62431c64c8d966bfcb4f66906696dd5c8df5",
+  "total_seconds": 2.277
+}
