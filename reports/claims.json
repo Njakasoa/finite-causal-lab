@@ -660,6 +660,50 @@
           "reports/round8_validation.log"
         ],
         "novelty": "Certificats finis et tests de corruption ; aucune formalisation compilée ni nouveauté autonome déduite des instances."
-      }
+      },
+    {
+      "id": "FCL-047",
+      "statement": "Pour m>=2, 0<r<m et q>=64m(4m)^(2m), tous les minimiseurs entiers de M(mq+r,m) ont leurs marges équilibrées. Après permutations indépendantes, leur bloc g×g est nul, où g=min(r,m-r) est la classe de plus faible masse pour ces q.",
+      "hypotheses": "Matrices entières non négatives m×m, somme mq+r, norme opérateur ; aucune hypothèse de connexité ni de symétrie sur les concurrents. Seuil effectif très grossier ; aucune affirmation générale sous ce seuil.",
+      "dependencies": [
+        "FCL-043",
+        "FCL-044",
+        "Variance des degrés ; lissage rationnel à dénominateurs bornés ; test bilinéaire à deux niveaux ; résidu de la dilation"
+      ],
+      "status": [
+        "démontré analytiquement",
+        "revue contradictoire interne"
+      ],
+      "evidence": [
+        "proofs/eventual_integer_balance.md",
+        "literature/round9_stability_notes.md",
+        "reports/round9_review.md"
+      ],
+      "novelty": "Stabilité entière distincte du cas d’égalité relâché connu. Nouveauté candidate dans le périmètre audité ; priorité et importance non établies."
+    },
+    {
+      "id": "FCL-048",
+      "statement": "À m,r fixés, g=min(r,m-r), l=max(r,m-r), D=q+d avec d=1 si r<m-r et 0 sinon, la classe l|gD a M=lambda. Chaque autre classe modulo l/gcd(g,l) satisfait M-lambda=Theta(q^(-3)). Avec eta=gD mod l, liminf q³(M-lambda)>=l eta(l-eta)/(2m³), et pour q>=64m(4m)^(2m), M-lambda>=eta(l-eta)/(256mlq³). Les déficits de succès relatif et absolu sont Theta(q^(-4)) et Theta(q^(-6)). La construction C satisfait 1<=(||C||-lambda)/(M-lambda)<=(2q+2)/(q-2m) pour q>=Q et eta non nul ; le facteur asymptotique est donc au plus deux.",
+      "hypotheses": "Deux émissions, encodeur informé commun et mêmes noyaux pour toutes préparations et politiques modulaires ; mémoire m états, horloge externe, pas de graine offerte. Limites prises dans chaque classe avec eta non nul ; aucune limite ou constante optimale générale annoncée.",
+      "dependencies": [
+        "FCL-031",
+        "FCL-034",
+        "FCL-043",
+        "FCL-044",
+        "FCL-047",
+        "Variance minimale de sous-degrés entiers ; borne du résidu par M²-lambda²"
+      ],
+      "status": [
+        "démontré analytiquement",
+        "revue contradictoire interne"
+      ],
+      "evidence": [
+        "proofs/eventual_integer_balance.md",
+        "proofs/integer_gap_asymptotics.md",
+        "literature/round9_stability_notes.md",
+        "reports/round9_review.md"
+      ],
+      "novelty": "Complète l’ordre optimal uniforme par une dichotomie pour chaque classe arithmétique. Couverture exacte non identifiée dans l’audit borné ; originalité non établie."
+    }
   ]
 }

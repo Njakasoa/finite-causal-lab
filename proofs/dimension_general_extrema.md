@@ -255,3 +255,11 @@ La frontière restante est l'optimisation ENTIÈRE lorsque la divisibilité
 échoue, ainsi que le transfert opérationnel déjà explicité. Aucun
 contre-exemple à l'équilibre des marges des minimiseurs entiers n'est
 établi ici, et aucune conclusion générale à ce sujet n'est présumée.
+
+
+**Complément ultérieur (même session).** `eventual_integer_balance.md`
+prouve l’équilibre de tous les minimiseurs entiers pour
+q>=64m(4m)^(2m), puis l’ordre Theta(q^(-3)) dans chaque classe où la
+relaxation n’est pas atteinte. Ce résultat distinct utilise la construction
+supérieure et une stabilité quantitative ; il ne découle pas du seul cas
+d’égalité de la relaxation.

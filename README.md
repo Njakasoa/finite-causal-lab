@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Septième jalon : approximation entière en dimension générale, avec ordre optimal, le 10 octobre 2026.**
+**Huitième jalon : équilibre entier éventuel et dichotomie quantitative, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -45,6 +45,29 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 PYTHONPATH=src python3 -m experiments.run --output /tmp/finite-causal-results
 python3 certificates/verify.py /tmp/finite-causal-results/certificate.json
 ```
+
+## Une dichotomie entière dans chaque dimension
+
+Pour la source qui répète un symbole pendant deux tours, le problème de
+mémoire se réduit au minimum M(n,m) de la norme d’une matrice entière
+m×m de somme n. Pour chaque m et n=mq+r, avec 0<r<m, la [preuve de stabilité](proofs/eventual_integer_balance.md)
+établit que **tous les minimiseurs ont des marges équilibrées** dès
+que `q>=Q(m)=64m(4m)^(2m)`. Le seuil est explicite et très grossier.
+
+La borne relâchée lambda est connue. Poser `g=min(r,m−r)`,
+`l=max(r,m−r)` et `d=1` si r<m−r, sinon d=0. Au-delà du seuil,
+
+- si l divise g(q+d), l’écart M−lambda est nul ;
+- dans chaque autre classe arithmétique, `M−lambda=Theta(q^(-3))`.
+
+La perte relative de succès est donc exactement d’ordre q^(-4) dans
+chaque classe obstructive, et son écart absolu d’ordre q^(-6).
+La construction explicite approche même l’écart entier à un facteur
+asymptotique au plus deux. Le résultat global ne suppose pas au départ l’équilibre des marges :
+il le déduit du lissage et d’un résidu entier. La preuve et le seuil
+ont été relus séparément. L’[audit ciblé](literature/round9_stability_notes.md)
+distingue ce complément des égalités de la relaxation connue ;
+la nouveauté reste non établie. Aucune extension à T>=3 n’est annoncée.
 
 ## Une approximation constructive en dimension générale
 

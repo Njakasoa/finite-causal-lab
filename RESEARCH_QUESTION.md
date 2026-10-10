@@ -281,3 +281,23 @@ ses constantes asymptotiques au-delà de trois états, et les horizons
 supérieurs. Les trois petits cas m4,n9/n10/n11 ont désormais des certificats
 finis couvrant toutes les matrices ; ils ne répondent pas à cette question
 générale. Le contrat causal et les mémoires autorisées restent inchangés.
+
+
+## Neuvième boucle : stabilité entière globale au-delà d’un seuil
+
+Le maillon des marges non équilibrées est résolu pour q suffisamment grand,
+avec un seuil effectif commun aux restes : Q(m)=64m(4m)^(2m). Tous les
+minimiseurs de M(n,m) ont alors leurs marges équilibrées et le bloc interdit
+nul. Preuve analytique relue dans proofs/eventual_integer_balance.md.
+L’argument utilise une borne sur les offsets, la finitude quantitative du
+lissage, puis un résidu entier ; il ne suppose pas une conjecture d’équilibre.
+
+Pour m,r fixés, g=min(r,m−r), l=max(r,m−r), D=q+d avec d=1 si r<m−r et
+0 sinon. La divisibilité l | gD donne la classe d’égalité exacte connue.
+Dans chaque autre classe modulo l/gcd(g,l), M−lambda=Theta(q^(-3)), donc
+le déficit relatif de succès est Theta(q^(-4)). Le seuil grossier, la
+constante inférieure non optimale, l’horizon T=2 et la multiplicité autorisée
+sont des limites explicites. La priorité de ce complément reste non établie.
+La frontière n’est plus l’existence d’un ordre positif pour chaque classe,
+mais sa constante exacte, le seuil nécessaire et la structure complète des
+minimiseurs entiers dans les classes obstructives.

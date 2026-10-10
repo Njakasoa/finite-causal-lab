@@ -1,10 +1,58 @@
 # État reprenable — 10 octobre 2026
 
 **Objectif actif : « continuer jusqu’à ce qu’on a un percée majeur ».**
-La huitième boucle apporte une borne constructive en dimension générale,
-avec ordre optimal et certificats indépendants. L'objectif de percée majeure
-reste ouvert : priorité et portée ne sont pas établies. Aucun blocage ni
-autorisation manquante. Même cible C3 et contrat de préparation commune.
+La neuvième boucle résout le maillon des marges non équilibrées pour
+chaque dimension au-delà d’un seuil explicite. Elle donne une dichotomie
+arithmétique complète de l’ordre de l’écart entier. Contribution candidate
+relue, mais priorité et importance non établies : l’objectif de percée
+majeure reste actif. Aucun blocage ni autorisation manquante.
+
+## Neuvième boucle : équilibre éventuel et dichotomie de chaque classe
+
+Preuve proofs/eventual_integer_balance.md. Pour m>=2, 0<r<m et
+q>=Q(m)=64m(4m)^(2m), TOUS les minimiseurs entiers de M(mq+r,m) ont
+leurs deux marges équilibrées et le bloc de la classe de plus faible
+masse nul. Le seuil est effectif, très grossier, non présenté comme optimal.
+
+Mécanisme : IG.1 et degré² bornent la variance des marges par 2m ; les
+lissages ont au plus m étapes par côté et un dénominateur commun <=K,
+K=(4m)^m. Une masse positive du bloc interdit après lissage est >=K^-2
+et coûte Omega(q^-2). Une contraction stricte du vecteur Perron à deux
+niveaux a défaut >=h²/K² et coûte Omega(q^-1). Ces pertes sont incompatibles
+avec le majorant O(q^-3). Sans pertes, les vecteurs tirés en arrière gardent
+exactement deux niveaux. Un degré entier erroné produit ensuite un résidu
+Omega(1), que le contrôle spectral exclut. Aucun équilibre initial supposé.
+
+Avec g=min(r,m−r), l=max(r,m−r), D=q+d et d=1 si r<m−r, 0 sinon :
+- l | gD : M=lambda exactement, critère connu ;
+- chaque autre classe modulo l/gcd(g,l) : M−lambda=Theta(q^-3).
+Plus précisément, eta=gD mod l non nul donne
+liminf q³(M−lambda)>=l eta(l−eta)/(2m³)>0 et, pour q>=Q(m),
+M−lambda>=eta(l−eta)/(256 m l q³).
+La construction C vérifie en plus, pour q>=Q et eta!=0,
+1<=(||C||−lambda)/(M−lambda)<=(2q+2)/(q−2m), facteur limite <=2.
+Le limsup q³(M−lambda) est <=l eta(l−eta)/m³, deux fois la
+constante inférieure. Le succès relatif a déficit Theta(q^-4),
+l’écart absolu Theta(q^-6).
+Pas de convergence de q³(M−lambda) ni de constante optimale générale
+annoncée. Cas r=0 trivial, M=q ; m pair/r=m/2 donne toujours égalité.
+
+Rédaction initiale counterexamples ; relectures root et literature. Seuil
+quantitatif ajouté par root, relu par les deux autres. Les identités de
+quotient, la finitude, le ratio résiduel et toutes les constantes ont été
+contrôlés analytiquement. Agent kernel indisponible (déconnexion technique) ;
+ne pas lui attribuer de revue de ce résultat. Aucune formalisation compilée.
+
+Audit literature/round9_stability_notes.md : preuves et asymptotique de
+Ben-Shimon–Eisner–Hoory relues ; la stabilité entière n’est pas un énoncé
+de ces passages. Recherche complémentaire bornée sans couverture précise
+identifiée. McKee 2018 sur contraction de multigraphes identifié ; texte
+complet inaccessible HTTP403, preuve non vérifiée. Nouveauté non établie.
+
+Cette boucle ne change que les preuves et documents. Validation de code
+conservée : 126 tests PASS, reproduction 18,189 s au commit 1575b87 ; aucun
+nouveau test ou certificat numérique prétendu pour le théorème universel.
+Registre FCL-047 et FCL-048 ; revue reports/round9_review.md.
 
 ## Huitième boucle : écart entier, dimension générale et ordre optimal
 
@@ -224,28 +272,31 @@ Les 34 cas,4 régimes,10 histogrammes,256 paires et tout round5 passent encore.
 Audits antérieurs conservés : rang1 Kubjas–Rosen connu ; reset Yang2023 sous
 KL, TV locale Wu–Noé2010 ; sMPS/NTT positives et compatibilité des coupures.
 OpenAI catalogue au commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb, audit
-initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-046.
+initial des 8 entrées. Registre reports/claims.json : FCL-001 à FCL-048.
 
 ## Prochaine action précise
 
-1. Étudier une minoration quantitative pour chaque obstruction de
-   divisibilité, à m fixé. La minoration sous marges équilibrées est
-   accessible par variance des sous-degrés ; il faut encore traiter
-   toutes les marges pour un résultat global. Une preuve par finitude
-   des contractions de lissage est en cours de rédaction/relecture
-   (brouillon séparé, hors affirmations du jalon 8).
-2. Ne pas refaire m3,T2 ni m4,n9/10/11, ni présenter les réalisations
-   équitables comme nouvelles. La relaxation globale est déjà couverte.
-3. La frontière T>=3 avec plus de trois labels demeure une autre cible ;
-   la réduction hypergraphique est connue. Garder la cible actuelle tant
-   qu'une extension quantitative précise progresse.
-4. Auditer le complément entier de manière ciblée ; ne jamais déduire
-   l'originalité ou l'importance d'une absence de résultat de recherche.
+1. La minoration dans chaque classe obstructive et l’équilibre éventuel
+   sont maintenant démontrés. Ne pas refaire ce maillon. La frontière
+   précise est la constante limite ou les valeurs d’accumulation de
+   q³(M−lambda), puis la structure des minimiseurs pour m>=4.
+2. Distinguer la construction proche du quotient à blocs constants des
+   minimiseurs possibles dont les entrées normalisées ne sont pas proches
+   de cette construction. Les degrés équilibrés et le bloc nul ne fixent
+   pas tous les sous-degrés ni le spectre transverse. Ne pas supposer
+   une simple perturbation bornée du même A* pour tous les minimiseurs.
+3. Le seuil Q(m) est délibérément grossier. Une amélioration doit apporter
+   une structure nouvelle ; ne pas accumuler des tests au-dessous du seuil
+   comme s’ils prouvaient l’équilibre pour tous q.
+4. Garder l’audit ciblé sur la stabilité et l’optimisation entière. Les
+   théorèmes relâchés et les cas équitables sont couverts par antériorité.
+   T>=3 reste une frontière distincte, sans nécessité de pivot immédiat.
 
 ## Dépôt
 
 Branche codex/first-milestone, Git isolé, aucun distant. Commits antérieurs
-cedc528,28d0a81,60e0bc4,62a1838,1c71f85,57332a2 ; ce jalon identifié par git log -1.
-Patch reports/seventh-milestone.patch basé sur 57332a2, hors suivi ; anciens
-patchs conservés. Aucun push, publication, contact, paiement, licence,
+cedc528,28d0a81,60e0bc4,62a1838,1c71f85,57332a2,1575b87 ; dernier commit via git log -1.
+Patch reports/seventh-milestone.patch basé sur 57332a2 (code et construction) ;
+reports/eighth-milestone.patch basé sur 1575b87 (stabilité générale). Les deux
+sont hors suivi ; anciens patchs conservés. Aucun push, publication, contact, paiement, licence,
 installation globale, tâche planifiée ou calcul laissé en arrière-plan.
