@@ -1,0 +1,17 @@
+{
+  "arithmetic": "integer powers only in the independent checker",
+  "generation_command": "python3 -m experiments.round4.entropy_certificate",
+  "python": "3.12.3",
+  "schema": "entropy-certificate-provenance-v1",
+  "scope": "global exclusion conditional on the named analytical normal-form and entropy-duality lemmas",
+  "sha256": {
+    "certificates/diagonal_capacity.py": "3763d8790724e6895eba999280289625aafefc96ddc780326be55fad570f5643",
+    "experiments/round4/entropy_certificate.py": "47b11b3e3aeeb67a4b57e53c62f60d56dfa4358e612d36eea66f255d8e5e100b",
+    "experiments/round4/entropy_lower_bound.json": "e9bab22afb59a453d85dcfad30bf3dc88c7270c04ea0837e4b3afceb430e5537",
+    "proofs/diagonal_capacity.md": "e1aa199db6661b22fe1bbba69d9b3d138286c8038fb2e1cfaae9d722d064646b",
+    "proofs/partition_refresh.md": "a33ee73541ad74c7b6ade319ebfbee47796a3921492e5b8bdc3564f39b141184",
+    "reproduce.py": "a4b941fb5d7483facb6991b3dd5549e3475bb9891b5c9aa8e55ff0bed6997b35",
+    "tests/test_capacity_certificates.py": "2326d8ee8e97f70eb190f9fe0694841137a77da69e21386aea677dd1b7be85ce"
+  },
+  "verification_command": "python3 certificates/diagonal_capacity.py experiments/round4/entropy_lower_bound.json"
+}

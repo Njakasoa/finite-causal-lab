@@ -1,0 +1,2625 @@
+{
+  "command": "PYTHONPATH=src python3 -m experiments.round4.search_partitions --seconds 90 --restarts 4",
+  "equal_mass_cost": [
+    {
+      "best_float_cost": 9.0,
+      "exact_cost": "9",
+      "partitions": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "probabilities": [
+        [
+          "1/2",
+          "1/2",
+          "1"
+        ],
+        [
+          "1/2",
+          "1/2",
+          "1"
+        ]
+      ],
+      "scope": "feasible cost upper bound; not a numerical lower bound"
+    },
+    {
+      "best_float_cost": 7.729031537981422,
+      "exact_cost": "7813959146421265206210043/1010988130663265971514672",
+      "partitions": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "probabilities": [
+        [
+          "4913596/8622759",
+          "3709163/8622759",
+          "1"
+        ],
+        [
+          "469524/823957",
+          "1",
+          "354433/823957"
+        ]
+      ],
+      "scope": "feasible cost upper bound; not a numerical lower bound"
+    }
+  ],
+  "python": "3.12.3",
+  "results": [
+    {
+      "all_partition_orbits_examined": true,
+      "best_float_overlap": 0.45531820811853846,
+      "best_partitions": [
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "elapsed_seconds": 0.14708581999911985,
+      "exact_error": "6149310851063109059841937/11289730890070539739702215",
+      "horizon": 3,
+      "initial_symbol_probabilities": [
+        "1189025882161/4194318665245",
+        "1489809/4158485",
+        "1806723/5043085",
+        "0"
+      ],
+      "kernels": [
+        [
+          [
+            [
+              "1189025882161/4194318665245",
+              "0"
+            ],
+            [
+              "1489809/4158485",
+              "0"
+            ],
+            [
+              "0",
+              "1806723/5043085"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "1189025882161/4194318665245",
+              "0"
+            ],
+            [
+              "1489809/4158485",
+              "0"
+            ],
+            [
+              "0",
+              "1806723/5043085"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "658112/1489809",
+              "0"
+            ],
+            [
+              "0",
+              "831697/1489809"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "798106/1806723",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1008617/1806723",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ]
+      ],
+      "m": 2,
+      "n": 5,
+      "orbits": [
+        {
+          "active_labels": 2,
+          "best_overlap": 0.4,
+          "multiplicity": 1,
+          "partitions": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 3,
+          "best_overlap": 0.4405353713070647,
+          "multiplicity": 3,
+          "partitions": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 3,
+          "best_overlap": 0.45531820811853146,
+          "multiplicity": 6,
+          "partitions": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 4,
+          "best_overlap": 0.44053537130697074,
+          "multiplicity": 4,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 4,
+          "best_overlap": 0.45531820811852947,
+          "multiplicity": 12,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 4,
+          "best_overlap": 0.45531820811853385,
+          "multiplicity": 24,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 4,
+          "best_overlap": 0.4405353713070281,
+          "multiplicity": 3,
+          "partitions": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 4,
+          "best_overlap": 0.45531820811853846,
+          "multiplicity": 6,
+          "partitions": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.44053537130700504,
+          "multiplicity": 5,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.4553182081185372,
+          "multiplicity": 20,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.45531820811853146,
+          "multiplicity": 40,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.45531820811853146,
+          "multiplicity": 60,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.44053537130705583,
+          "multiplicity": 10,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.4553182081185245,
+          "multiplicity": 60,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.4553182081185245,
+          "multiplicity": 30,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        }
+      ],
+      "rational_probabilities": [
+        [
+          "658112/1489809",
+          "831697/1489809",
+          "1",
+          "0"
+        ],
+        [
+          "798106/1806723",
+          "1",
+          "1008617/1806723",
+          "0"
+        ]
+      ],
+      "restarts_per_orbit": 4,
+      "scope": "continuous optimization remains heuristic",
+      "seconds_budget": 90.0,
+      "seed": 20261453
+    },
+    {
+      "all_partition_orbits_examined": true,
+      "best_float_overlap": 0.4166666666666667,
+      "best_partitions": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "elapsed_seconds": 0.37591299599989725,
+      "exact_error": "7/12",
+      "horizon": 3,
+      "initial_symbol_probabilities": [
+        "1/3",
+        "1/3",
+        "1/3"
+      ],
+      "kernels": [
+        [
+          [
+            [
+              "1/3",
+              "0"
+            ],
+            [
+              "1/3",
+              "0"
+            ],
+            [
+              "0",
+              "1/3"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "1/3",
+              "0"
+            ],
+            [
+              "1/3",
+              "0"
+            ],
+            [
+              "0",
+              "1/3"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "1/2",
+              "0"
+            ],
+            [
+              "0",
+              "1/2"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "1/2",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1/2",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ]
+      ],
+      "m": 2,
+      "n": 6,
+      "orbits": [
+        {
+          "active_labels": 2,
+          "best_overlap": 0.3333333333333333,
+          "multiplicity": 1,
+          "partitions": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 3,
+          "best_overlap": 0.3929791042318566,
+          "multiplicity": 3,
+          "partitions": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 3,
+          "best_overlap": 0.4166666666666667,
+          "multiplicity": 6,
+          "partitions": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 4,
+          "best_overlap": 0.3929791042318244,
+          "multiplicity": 4,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 4,
+          "best_overlap": 0.4166666666666667,
+          "multiplicity": 12,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 4,
+          "best_overlap": 0.4166666666666667,
+          "multiplicity": 24,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 4,
+          "best_overlap": 0.3929791042318563,
+          "multiplicity": 3,
+          "partitions": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 4,
+          "best_overlap": 0.4166666666666667,
+          "multiplicity": 6,
+          "partitions": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.3929791042318649,
+          "multiplicity": 5,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.4166666666666667,
+          "multiplicity": 20,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.4166666666666667,
+          "multiplicity": 40,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.4166666666666667,
+          "multiplicity": 60,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.3929791042319088,
+          "multiplicity": 10,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.4166666666666667,
+          "multiplicity": 60,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.4166666666666667,
+          "multiplicity": 30,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 6,
+          "best_overlap": 0.3929791042318824,
+          "multiplicity": 6,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 6,
+          "best_overlap": 0.4166666666666667,
+          "multiplicity": 30,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 6,
+          "best_overlap": 0.4166666666666667,
+          "multiplicity": 60,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 6,
+          "best_overlap": 0.4166666666666667,
+          "multiplicity": 120,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 6,
+          "best_overlap": 0.4166666666666667,
+          "multiplicity": 120,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 6,
+          "best_overlap": 0.3929791042318745,
+          "multiplicity": 15,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 6,
+          "best_overlap": 0.4166666666666667,
+          "multiplicity": 120,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 6,
+          "best_overlap": 0.4166666666666127,
+          "multiplicity": 120,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 6,
+          "best_overlap": 0.4166666666666667,
+          "multiplicity": 90,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0,
+              0
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 6,
+          "best_overlap": 0.4166666666666667,
+          "multiplicity": 180,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 6,
+          "best_overlap": 0.3929791042318673,
+          "multiplicity": 10,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 6,
+          "best_overlap": 0.4166666666666667,
+          "multiplicity": 90,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        }
+      ],
+      "rational_probabilities": [
+        [
+          "1/2",
+          "1/2",
+          "1"
+        ],
+        [
+          "1/2",
+          "1",
+          "1/2"
+        ]
+      ],
+      "restarts_per_orbit": 4,
+      "scope": "continuous optimization remains heuristic",
+      "seconds_budget": 90.0,
+      "seed": 20261463
+    },
+    {
+      "all_partition_orbits_examined": true,
+      "best_float_overlap": 0.40963280246388606,
+      "best_partitions": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "elapsed_seconds": 0.6222346899994591,
+      "exact_error": "16813399155303447617301649943016175255399/28479561915827713569559061521075970804640",
+      "horizon": 4,
+      "initial_symbol_probabilities": [
+        "80856021074363070379/366308170761207073035",
+        "0",
+        "31023583837164/69470213866235",
+        "8771276/26364405"
+      ],
+      "kernels": [
+        [
+          [
+            [
+              "80856021074363070379/366308170761207073035",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "31023583837164/69470213866235",
+              "0"
+            ],
+            [
+              "0",
+              "8771276/26364405"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "80856021074363070379/366308170761207073035",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "31023583837164/69470213866235",
+              "0"
+            ],
+            [
+              "0",
+              "8771276/26364405"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "3136837/9483128",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "6346291/9483128"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "3498395/8771276",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "5272881/8771276"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              "2164267/6542901",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "4378634/6542901",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ]
+      ],
+      "m": 2,
+      "n": 5,
+      "orbits": [
+        {
+          "active_labels": 2,
+          "best_overlap": 0.4,
+          "multiplicity": 1,
+          "partitions": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 3,
+          "best_overlap": 0.40588745030449414,
+          "multiplicity": 3,
+          "partitions": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 3,
+          "best_overlap": 0.4096328024638452,
+          "multiplicity": 18,
+          "partitions": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 3,
+          "best_overlap": 0.4013701844871858,
+          "multiplicity": 6,
+          "partitions": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 4,
+          "best_overlap": 0.40588745030451046,
+          "multiplicity": 4,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 4,
+          "best_overlap": 0.4096328024638529,
+          "multiplicity": 36,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 4,
+          "best_overlap": 0.4096328024637131,
+          "multiplicity": 36,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 4,
+          "best_overlap": 0.40137018448720924,
+          "multiplicity": 36,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 4,
+          "best_overlap": 0.400032824469647,
+          "multiplicity": 24,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 4,
+          "best_overlap": 0.40963280246388606,
+          "multiplicity": 72,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 4,
+          "best_overlap": 0.4096328024637449,
+          "multiplicity": 36,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 4,
+          "best_overlap": 0.40137018448720624,
+          "multiplicity": 72,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 4,
+          "best_overlap": 0.4058874503045015,
+          "multiplicity": 3,
+          "partitions": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 4,
+          "best_overlap": 0.40963280246388073,
+          "multiplicity": 18,
+          "partitions": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 4,
+          "best_overlap": 0.4013701844872336,
+          "multiplicity": 6,
+          "partitions": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.40588745030455375,
+          "multiplicity": 5,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.4000312304850883,
+          "multiplicity": 60,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.4096328024638705,
+          "multiplicity": 60,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.4096328024638746,
+          "multiplicity": 90,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.40137018448720135,
+          "multiplicity": 60,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.4013701844872175,
+          "multiplicity": 60,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.40963280246386413,
+          "multiplicity": 360,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.4013701844871813,
+          "multiplicity": 180,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.40588745030450424,
+          "multiplicity": 60,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.405887450304396,
+          "multiplicity": 180,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.409632802463568,
+          "multiplicity": 360,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.4096328024638721,
+          "multiplicity": 360,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.4096328024638662,
+          "multiplicity": 90,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.4013701844871564,
+          "multiplicity": 90,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.4000328244696015,
+          "multiplicity": 360,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.4058874503042034,
+          "multiplicity": 10,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.40963280246383316,
+          "multiplicity": 180,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.40588745030446555,
+          "multiplicity": 90,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.4013701844871645,
+          "multiplicity": 60,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.4096328024638282,
+          "multiplicity": 180,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.40963280246373923,
+          "multiplicity": 120,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          "restarts": 4
+        },
+        {
+          "active_labels": 5,
+          "best_overlap": 0.409632802463834,
+          "multiplicity": 360,
+          "partitions": [
+            [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0
+            ]
+          ],
+          "restarts": 4
+        }
+      ],
+      "rational_probabilities": [
+        [
+          "3136837/9483128",
+          "0",
+          "6346291/9483128",
+          "1"
+        ],
+        [
+          "3498395/8771276",
+          "0",
+          "1",
+          "5272881/8771276"
+        ],
+        [
+          "2164267/6542901",
+          "0",
+          "4378634/6542901",
+          "1"
+        ]
+      ],
+      "restarts_per_orbit": 4,
+      "scope": "continuous optimization remains heuristic",
+      "seconds_budget": 90.0,
+      "seed": 20261454
+    }
+  ],
+  "source_sha256": "6af7ad204844eb33190636f24ca9b62eef0dfb716d39d389faf397e363828864",
+  "workers": 1
+}

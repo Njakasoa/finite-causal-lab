@@ -1,4 +1,4 @@
-"""One-command, dependency-free, bounded reproduction of both archived rounds."""
+"""One-command, dependency-free, bounded reproduction of the archived research."""
 
 from hashlib import sha256
 import json
@@ -47,11 +47,30 @@ def main():
     if round_three.encode() != (ROOT / "experiments/round3/four_symbol_witness.json").read_bytes():
         raise RuntimeError("four-symbol witness differs byte-for-byte from the archive")
     print("Four-symbol extension: byte-identical witness and independent check PASS")
+    round_four = json.loads(command(["-B", "-m", "experiments.round4.reproduce"], echo_output=False))
+    entropy_manifest = json.loads((ROOT / "experiments/round4/entropy_provenance.json").read_text())
+    for relative, expected in entropy_manifest["sha256"].items():
+        path = (ROOT / relative).resolve()
+        if not path.is_relative_to(ROOT) or sha256(path.read_bytes()).hexdigest() != expected:
+            raise RuntimeError("entropy certificate provenance differs: " + relative)
+    entropy_fresh = command(["-B", "-c", "import json; "
+                             "from experiments.round4.entropy_certificate import build; "
+                             "print(json.dumps(build(), indent=2, sort_keys=True))"], echo_output=False)
+    if entropy_fresh.encode() != (ROOT / "experiments/round4/entropy_lower_bound.json").read_bytes():
+        raise RuntimeError("entropy lower bound differs byte-for-byte from the archive")
+    entropy_result = json.loads(command(["certificates/diagonal_capacity.py",
+                                         "experiments/round4/entropy_lower_bound.json"]))
+    print("Partition witnesses and entropy exclusions: provenance and independent checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
                       "first_round_verified_cases": len(result["verified_cases"]),
                       "second_round_verified_cases": sum(len(item.get("verified_cases", [item]))
                                                          for item in round_two["verified"]),
-                      "third_round_verified_cases": 1, "exhaustive_pairs": 256,
+                      "third_round_verified_cases": 1,
+                      "fourth_round_verified": round_four["verified"],
+                      "fourth_round_verified_cases": round_four["verified_cases"],
+                      "verified_star_regimes": round_four["verified_star_regimes"],
+                      "global_lower_bound": entropy_result,
+                      "exhaustive_pairs": 256,
                       "verifier_sha256": sha256((ROOT / "certificates/verify.py").read_bytes()).hexdigest(),
                       "total_seconds": round(time.perf_counter() - started, 3)}, indent=2))
 

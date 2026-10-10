@@ -1,0 +1,79 @@
+{
+  "archive_sha256": {
+    "experiments/round4/capacity_examples.json": "cc0f4f6335d6fe2a17b0940b0a3e99fd2a5e1b5c9af241bcd1a7f16837c1dfec",
+    "experiments/round4/cycle12_certificate.json": "d8af841a25e42a2a535004c64ba83320aed45da409d40d47b9d8eca8838be555",
+    "experiments/round4/partition_search_results.json": "3172532e26ce8c313b68fa1a988ad59d9d29c2b32a75ce26b85072a59751ca89",
+    "experiments/round4/simple_stars_certificate.json": "60ef78f1e138b781981085b0646d3277b7440f2ab7733671e6514a24c48e23fe",
+    "experiments/round4/star_regime_certificates.json": "982313809631819a3940571b72157e64f6de296f95fdb1c19c93d9cf1d65a10c"
+  },
+  "auxiliary_equal_mass_cost_examples": 2,
+  "discovery_command": "PYTHONPATH=src python3 -m experiments.round4.search_partitions --seconds 90 --restarts 4",
+  "elapsed_seconds": 0.4713842390010541,
+  "independent_checks": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round4/verify_cycle12.py"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"verified\": true,\n  \"distance\": \"3/4\",\n  \"diagonal_probabilities\": [\n    \"1/12\",\n    \"1/12\",\n    \"1/12\",\n    \"0\",\n    \"0\",\n    \"0\",\n    \"0\",\n    \"0\",\n    \"0\",\n    \"0\",\n    \"0\",\n    \"0\"\n  ],\n  \"coefficient_cost\": \"12\",\n  \"fixed_partition_cost_formula\": \"17\",\n  \"scope\": \"feasible witness and arithmetic formulas; universal optimality is analytical\",\n  \"certificate_sha256\": \"d8af841a25e42a2a535004c64ba83320aed45da409d40d47b9d8eca8838be555\"\n}\n"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round4/verify_search.py"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"verified\": true,\n  \"witnesses\": [\n    {\n      \"n\": 5,\n      \"horizon\": 3,\n      \"error\": \"6149310851063109059841937/11289730890070539739702215\",\n      \"positive_initial_labels\": 3,\n      \"diagonal_probabilities\": [\n        \"624527682979214783979392/11289730890070539739702215\",\n        \"1/5\",\n        \"1/5\",\n        \"0\",\n        \"0\"\n      ]\n    },\n    {\n      \"n\": 6,\n      \"horizon\": 3,\n      \"error\": \"7/12\",\n      \"positive_initial_labels\": 3,\n      \"diagonal_probabilities\": [\n        \"1/12\",\n        \"1/6\",\n        \"1/6\",\n        \"0\",\n        \"0\",\n        \"0\"\n      ]\n    },\n    {\n      \"n\": 5,\n      \"horizon\": 4,\n      \"error\": \"16813399155303447617301649943016175255399/28479561915827713569559061521075970804640\",\n      \"positive_initial_labels\": 3,\n      \"diagonal_probabilities\": [\n        \"54867598838636104886757393925881445477/5695912383165542713911812304215194160928\",\n        \"0\",\n        \"1/5\",\n        \"1/5\",\n        \"0\"\n      ]\n    }\n  ],\n  \"equal_mass_cost_upper_bounds\": [\n    \"9\",\n    \"7813959146421265206210043/1010988130663265971514672\"\n  ],\n  \"scope\": \"feasibility and fixed-emissions initial LP only; no global optimality\",\n  \"sha256\": \"3172532e26ce8c313b68fa1a988ad59d9d29c2b32a75ce26b85072a59751ca89\"\n}\n{\n  \"verified\": true,\n  \"cases\": [\n    {\n      \"horizon\": 3,\n      \"error\": \"525509/964800\",\n      \"diagonal\": [\n        \"53371/964800\",\n        \"1/5\",\n        \"1/5\",\n        \"0\",\n        \"0\"\n      ]\n    },\n    {\n      \"horizon\": 4,\n      \"error\": \"797/1350\",\n      \"diagonal\": [\n        \"13/1350\",\n        \"1/5\",\n        \"1/5\",\n        \"0\",\n        \"0\"\n      ]\n    }\n  ],\n  \"sha256\": \"60ef78f1e138b781981085b0646d3277b7440f2ab7733671e6514a24c48e23fe\",\n  \"scope\": \"finite feasible upper bounds only\"\n}\n"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/certificates/cyclic_capacity.py"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"verified\": true,\n  \"cases\": [\n    {\n      \"K\": 4,\n      \"m\": 3,\n      \"N\": 2,\n      \"n\": 8,\n      \"distance\": \"1/2\",\n      \"law_support_size\": 8,\n      \"static_cost\": 10,\n      \"arithmetic_equality_condition\": true,\n      \"law_sha256\": \"15e5e10ededb5a381fc843526ede131a0ea08bf84d9e5d8c3b673048c6f29c8f\"\n    },\n    {\n      \"K\": 3,\n      \"m\": 2,\n      \"N\": 3,\n      \"n\": 12,\n      \"distance\": \"3/4\",\n      \"law_support_size\": 13,\n      \"static_cost\": 17,\n      \"arithmetic_equality_condition\": true,\n      \"law_sha256\": \"898a487cc698ac86bd2d65a4396e46823cafc2614d1563f38a9b670ea6955b73\"\n    },\n    {\n      \"K\": 6,\n      \"m\": 4,\n      \"N\": 3,\n      \"n\": 24,\n      \"distance\": \"3/4\",\n      \"law_support_size\": 24,\n      \"static_cost\": 34,\n      \"arithmetic_equality_condition\": true,\n      \"law_sha256\": \"d9e55fc51f916128e8ead146583481db423fd84085e4d1c57f6468d9badf74f7\"\n    },\n    {\n      \"K\": 5,\n      \"m\": 2,\n      \"N\": 5,\n      \"n\": 540,\n      \"distance\": \"107/108\",\n      \"law_support_size\": 557,\n      \"static_cost\": 793,\n      \"arithmetic_equality_condition\": true,\n      \"law_sha256\": \"e585735392e6b806427799fc1ca50cef282eadfcdf94e26629b7356dd8ecd010\"\n    }\n  ],\n  \"certificate_sha256\": \"cc0f4f6335d6fe2a17b0940b0a3e99fd2a5e1b5c9af241bcd1a7f16837c1dfec\",\n  \"scope\": \"finite laws and arithmetic verified; global optimality relies on proofs/entropy_capacity.md\"\n}\n"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/certificates/star_regime.py"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"verified\": true,\n  \"cases\": [\n    {\n      \"n\": 5,\n      \"m\": 2,\n      \"N\": 5,\n      \"admissible_J\": [\n        1\n      ],\n      \"rare_diagonal_probability\": \"1540270419589352039828717639889140684298646015901424580112312358508849654770439/8936964952858578504208397779724450366683800000000000000000000000000000000000000000\",\n      \"distance\": \"5360638701295557750485209950194781079325981353984098575419887687641491150345229561/8936964952858578504208397779724450366683800000000000000000000000000000000000000000\",\n      \"conditional_star_class_selection\": true\n    },\n    {\n      \"n\": 8,\n      \"m\": 2,\n      \"N\": 10,\n      \"admissible_J\": [\n        1\n      ],\n      \"rare_diagonal_probability\": \"10208256418916940473714964212320815655392764268064567460383314423505060164754477411564113539008967130745743913174003181439960243/285604265921843362076485772551988969935661707000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\n      \"distance\": \"214203189233126102640423855699027515130930624857235731935432539616685576494939835245522588435886460991032869254256086825996818560039757/285604265921843362076485772551988969935661707000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\n      \"conditional_star_class_selection\": true\n    },\n    {\n      \"n\": 12,\n      \"m\": 2,\n      \"N\": 14,\n      \"admissible_J\": [\n        1,\n        2\n      ],\n      \"rare_diagonal_probability\": \"24497111971492537842150387572128745832900411335883610470026253461011531320983491445493414610063464718775559259278023442245769951018720116727540815796143000329/567164527770144297487674263422270994310785583123153519210000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\n      \"distance\": \"472637106450623135934902681676408774353525906769727521339116389529973746538988468679016508554506585389936535281224440740721976557754230048981279883272459184203856999671/567164527770144297487674263422270994310785583123153519210000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\n      \"conditional_star_class_selection\": true\n    },\n    {\n      \"n\": 8,\n      \"m\": 3,\n      \"N\": 11,\n      \"admissible_J\": [\n        1,\n        2\n      ],\n      \"rare_diagonal_probability\": \"685905240587095136723545034086813810742308455336652958644185661203846798584598335502987948480111906588736694693874976156174897521406874362703652029691399/176549386586114594654159540769639083967057947774538404236292491000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\n      \"distance\": \"110343365930416381071754576257479393392597406616778047311029848230814338796153201415401664497012051519888093411263305306125023843825102478593125637296347970308601/176549386586114594654159540769639083967057947774538404236292491000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\n      \"conditional_star_class_selection\": true\n    }\n  ],\n  \"certificate_sha256\": \"982313809631819a3940571b72157e64f6de296f95fdb1c19c93d9cf1d65a10c\",\n  \"scope\": \"exact witnesses and inequalities; class selection conditional on proofs/long_horizon_star.md\",\n  \"minimal_horizon_proved\": false,\n  \"algebraic_optimum_formalized\": false\n}\n"
+    }
+  ],
+  "provenance_checked": false,
+  "python": "3.12.3",
+  "regenerated_byte_identically": [
+    "cycle12_certificate.json",
+    "simple_stars_certificate.json",
+    "capacity_examples.json",
+    "star_regime_certificates.json"
+  ],
+  "schema": "round4-partition-reproduction-v1",
+  "scope": "finite partition witnesses and fixed-emission LPs; global entropy oracle is separate",
+  "source_sha256": {
+    "certificates/cyclic_capacity.py": "c0f6c799350bad11c1c9e19cf4e841776be9171f325343b7d70f4b413032214d",
+    "certificates/star_regime.py": "73e0fbc75c9b39c5da9be49491f8c85388765a02dd1ed0ce7dba3c71b8bd6a10",
+    "experiments/round4/capacity_examples.py": "4c811cb68ea92487d5b0f3ec7ace14fa13f15f2c308f101f59dc87bf704fa4fc",
+    "experiments/round4/cycle12.py": "d0ed4c587a1d0498795453ab5075994d783bd5a1c245f0b2493e79e474cebdb1",
+    "experiments/round4/normal_form.py": "8eec03d81743a35333c87b9d03e302733d48144b9f868f644fe4e0306cf75c6c",
+    "experiments/round4/reproduce.py": "573e71ef32fd135da8e1fce3fc7559bdd86ccce271504ade05b3b0955c836148",
+    "experiments/round4/search_partitions.py": "6af7ad204844eb33190636f24ca9b62eef0dfb716d39d389faf397e363828864",
+    "experiments/round4/simple_stars.py": "07f3b5dd25d7dd09ccc4def1833d8209b34ea64ad73cd827f169bf56353cf105",
+    "experiments/round4/star_regime.py": "18c76e78cd8eb7a9e791014424ea8ca6138b36800f178d40627f680a0042daf3",
+    "experiments/round4/verify_cycle12.py": "df38f2d8381e35fee80ecef7f629b39987b51f0be0d7c23b14f3f5283f0580af",
+    "experiments/round4/verify_search.py": "b776846f3fe8815c27794ce685307b7a2a2a95fab79fd0836f4bff4f470a0001",
+    "src/finite_causal/__init__.py": "c6f740f1119da4dbf5e3fdee1d2bb425d7199c6b7d7eb1b8a346b1515f6ddae8",
+    "src/finite_causal/core.py": "92ac8a87ba9a01ead30d2f48fb77e56fc8a0176d4013178f1eebf596ea4589f9"
+  },
+  "verified": true,
+  "verified_cases": 10,
+  "verified_star_regimes": 4,
+  "workers": 1
+}

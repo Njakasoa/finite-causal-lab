@@ -127,5 +127,37 @@ optimum dynamique pour n=m+1 puis n=m+2 et tous m,T. Les modèles dépendent de 
 La preuve générale est dans `proofs/one_missing_state.md` ; l'audit est dans
 `literature/round2.md`. L'optimalité est analytique ; la vérification machine
 ne certifie que les témoins, calculs finis et encadrements étiquetés comme tels.
-L'extension n=m+2 et la frontière ouverte n=m+3 sont détaillées dans
-`proofs/round3_notes.md`.
+L'extension n=m+2 figure dans `proofs/round3_notes.md`. Le cas n=m+3,T=3
+est désormais résolu dans `proofs/round4_frontier.md` ; l'argument ancien
+ne s'y étendait pas directement.
+
+## Capacité et optimisation globale de la même cible
+
+Pour une exigence diagonale positive d sur K labels, définir C_*(d) comme
+la masse initiale non normalisée minimale permettant de dominer d avec m états,
+tous les noyaux restant stochastiques. Alors C_*(d)<=1 équivaut à la faisabilité
+d'une loi normalisée dominant d. Cette domination est la propriété requise
+pour la TV ; on ne prétend pas conserver chaque égalité lors de la normalisation.
+
+À partitions temporelles fixées, ce coût est un programme convexe avec dual
+entropique exact. L'ordre des partitions disparaît au profit d'un histogramme
+entier. Le minimum sur ces histogrammes reste une optimisation combinatoire.
+La saturation de l'initialisation donne une caractérisation de l'optimum TV
+pour tous n,m,T, puis des certificats rationnels d'exclusion stricte complets.
+Voir `proofs/diagonal_capacity.md` ; les outils généraux de dualité ne sont
+pas revendiqués comme nouveaux.
+
+Pour K exigences identiques à un, la borne universelle de `entropy_capacity.md`
+est atteinte selon une condition de divisibilité nécessaire et suffisante.
+Les calendriers cycliques fournissent des familles uniformes dont l'optimum
+global est rationnel, ainsi qu'un facteur universel inférieur à 1,062 hors
+égalité (`capacity_asymptotics.md`). Ces résultats gardent la même cible C3,
+les mêmes interventions modulaires et les mêmes conventions de mémoire.
+
+Enfin `proofs/long_horizon_star.md` prouve que, pour tous n>m fixés, la classe
+des étoiles équilibrées devient globalement optimale pour tout horizon assez
+long. Son optimum est une équation scalaire unique et le gain résiduel sur
+1-m/n possède un équivalent précis, d'ordre (m log(n/m)/N)^N/N. Le seuil
+universel est existentiel ; quatre critères finis suffisants sont vérifiés
+en rationnels, sans revendiquer leur minimalité. Il s'agit d'une preuve
+analytique relue, pas d'un théorème compilé dans un assistant de preuve.

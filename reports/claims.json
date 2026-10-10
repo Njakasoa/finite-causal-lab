@@ -165,6 +165,69 @@
       "status": ["démontré analytiquement", "revue contradictoire interne", "témoin rationnel vérifié par deux calculs"],
       "evidence": ["proofs/round3_notes.md", "experiments/round3/check_four_symbols.py", "experiments/round3/four_symbol_witness.json"],
       "novelty": "Corollaire candidat développé après l'audit ciblé n=m+1 ; audit d'antériorité propre à cette extension incomplet."
+    },
+    {
+      "id": "FCL-019",
+      "statement": "À partitions fixées, le coût diagonal a un programme convexe et un dual exact H(w)+somme des entropies conditionnelles+somme w log d. La minimisation finie sur histogrammes et la saturation de l'initialisation caractérisent exactement l'optimum TV uniforme pour tous n,m,T.",
+      "hypotheses": "Diagonales positives, noyaux joints dépendant du temps, m états, horloge externe ; domination des diagonales après normalisation.",
+      "dependencies": ["FCL-013", "dualité géométrique classique", "sac à dos de l'initialisation"],
+      "status": ["démontré analytiquement", "revue contradictoire interne"],
+      "evidence": ["proofs/diagonal_capacity.md", "literature/round4.md"],
+      "novelty": "Programme géométrique et dualité connus ; application globale à cette classe candidate, priorité non établie. Ni convexité globale ni complexité polynomiale uniforme annoncées."
+    },
+    {
+      "id": "FCL-020",
+      "statement": "Pour K=mq+r labels, le coût diagonal C est au moins A=K exp(N[(m-r)q log q+r(q+1)log(q+1)]/K). Si K>m,r>0, égalité si et seulement si K divise Nr(q+1), avec construction rationnelle cyclique ; sinon inégalité stricte.",
+      "hypotheses": "K,m,N entiers positifs ; T=N+1 ; masse initiale analytique non normalisée, noyaux normalisés ; cas K<=m et r=0 séparés.",
+      "dependencies": ["FCL-013", "AM-GM", "équilibrage entier des blocs", "condition d'égalité", "compacité"],
+      "status": ["démontré analytiquement", "revue contradictoire interne"],
+      "evidence": ["proofs/entropy_capacity.md", "literature/round4.md"],
+      "novelty": "Condition de capacité précise candidate dans le corpus audité ; outils d'entropie et calendriers équilibrés classiques."
+    },
+    {
+      "id": "FCL-021",
+      "statement": "Lorsque A est atteint dans FCL-020 et n=A, l'optimum TV uniforme est exactement 1-K/n. Pour K>m,r>0, tout mélange statique de m produits a une erreur strictement plus grande.",
+      "hypotheses": "Conventions FCL-020 ; préparation uniforme sur n labels ; comparaison globale de classes ; transfert contrôlé par FCL-015.",
+      "dependencies": ["FCL-020", "FCL-012", "saturation de l'initialisation", "épuisement de la masse initiale"],
+      "status": ["démontré analytiquement", "revue contradictoire interne", "quatre lois rationnelles recalculées par machine séparée"],
+      "evidence": ["proofs/entropy_capacity.md", "experiments/round4/capacity_examples.json", "certificates/cyclic_capacity.py"],
+      "novelty": "Familles exactes candidates ; les calculs finis certifient les témoins, pas seuls leur optimalité universelle."
+    },
+    {
+      "id": "FCL-022",
+      "statement": "Les exclusions strictes C_*(1^K,theta)>n admettent des certificats rationnels entropiques couvrant chaque histogramme, vérifiables par puissances entières. Une instance prouve E_(5,2,3)>544681/1000000 ; le témoin 525509/964800 donne un intervalle de largeur inférieure à 10^-6.",
+      "hypotheses": "theta rationnel dans (0,1) ; complétude combinatoire vérifiée ; quantificateur global conditionnel aux lemmes analytiques de réduction et de dualité.",
+      "dependencies": ["FCL-019", "densité rationnelle", "continuité de l'entropie", "finitude des histogrammes"],
+      "status": ["démontré analytiquement", "certificat entier vérifié indépendamment", "altérations de couverture et d'inégalités rejetées"],
+      "evidence": ["proofs/diagonal_capacity.md", "experiments/round4/entropy_lower_bound.json", "certificates/diagonal_capacity.py", "tests/test_capacity_certificates.py"],
+      "novelty": "Technique de certification par dualité connue ; application candidate. Aucune procédure de décision des égalités annoncée."
+    },
+    {
+      "id": "FCL-023",
+      "statement": "Pour n=m+3 et m>=2,T=3, l'optimum TV vaut (21 sqrt(21)-69)/(10(m+3)). Couvrir m+1 diagonales pleines est possible à T=2 mais impossible dès T>=3.",
+      "hypotheses": "Cible uniforme, noyaux joints dépendant du temps ; obstruction à une borne scalaire par coupure, sans assertion de rang de toutes les matricisations.",
+      "dependencies": ["FCL-013", "rigidité de saturation", "classification de deux paires", "optimisation scalaire"],
+      "status": ["démontré analytiquement", "revue contradictoire interne", "témoins et encadrement rationnels vérifiés"],
+      "evidence": ["proofs/round4_frontier.md", "experiments/round4/simple_stars_certificate.json", "experiments/round4/entropy_lower_bound.json"],
+      "novelty": "Constante et classification candidates ; la compatibilité entre coupures a notamment un antécédent explicite chez Temme–Verstraete2010."
+    },
+    {
+      "id": "FCL-024",
+      "statement": "Pour tout K,m,N, A<=C_dyn<=2A/(e log2). À K,m fixés, C_dyn/A=1+O(1/N). Si K>m et m ne divise pas K, le rapport C_static/C_dyn croît exponentiellement avec un taux explicite positif.",
+      "hypotheses": "Capacité diagonale de FCL-020 ; borne numérique uniforme 1,0614757, constante O(1/N) dépendante de K,m ; l'écart de coût ne signifie pas un écart TV constant.",
+      "dependencies": ["FCL-020", "FCL-019", "calendrier cyclique", "rotations à union connexe", "concavité forte locale du dual"],
+      "status": ["démontré analytiquement", "revue contradictoire interne"],
+      "evidence": ["proofs/capacity_asymptotics.md", "reports/round4_review.md"],
+      "novelty": "Résultat développé après l'audit ciblé du coût ; nouveauté spécifique et importance scientifique non établies."
+    },
+    {
+      "id": "FCL-025",
+      "statement": "Pour tous n>m fixés, un optimum global parmi tous les transducteurs à m états est une étoile équilibrée à tout horizon suffisamment long. Le gain F_N=1-m/n-E vérifie F_N~[b exp(-1-mb/2)/N]*(mb/N)^N, b=log(n/m).",
+      "hypotheses": "Source uniforme répétée, N=T-1, noyaux joints dépendant du temps, m états persistants et horloge externe ; n,m fixés dans la limite ; transfert adaptatif modulaire FCL-015.",
+      "dependencies": ["FCL-013", "FCL-019", "FCL-020", "budget des paires de labels pleins", "Hölder", "concavité en comptes et biais", "stationnarité intérieure"],
+      "status": ["démontré analytiquement", "revue contradictoire interne", "quatre critères suffisants vérifiés indépendamment en rationnels"],
+      "evidence": ["proofs/long_horizon_star.md", "certificates/star_regime.py", "experiments/round4/star_regime_certificates.json", "reports/round4_review.md"],
+      "novelty": "Extension générale candidate développée après l'audit des factorisations stochastiques ; priorité et portée majeure non établies. Aucun seuil minimal ni unicité de tous les noyaux optimaux revendiqués."
     }
   ]
 }

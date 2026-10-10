@@ -3,7 +3,7 @@
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
-**Deuxième boucle : théorèmes généraux candidats, le 10 octobre 2026.**
+**Troisième jalon : capacité mémoire et certificats globaux, le 10 octobre 2026.**
 Preuves analytiques relues dans cette session, expériences rationnelles et
 vérificateur séparé ; aucune formalisation Lean compilée et aucune publication.
 L'objectif de percée majeure reste ouvert : l'originalité et la portée ne sont
@@ -17,11 +17,17 @@ Python **3.12+**, bibliothèque standard uniquement ; aucune installation néces
 python3 reproduce.py
 ```
 
-La commande lance les tests, régénère les certificats des deux boucles,
+La commande lance les tests, régénère les certificats déterministes,
 compare leurs octets aux archives puis exécute les vérificateurs indépendants. Un seul
 processus enfant à la fois, limite de 600 secondes par commande. Les données
 archivées ne sont pas écrasées. Versions, empreintes et mesures se trouvent dans
-`experiments/results/run.json` et `reports/validation.log`.
+`experiments/results/run.json`, les manifestes des boucles et
+`reports/round4_validation.log`.
+
+Dernière exécution : **69 tests, 34 cas vérifiés, 4 régimes étoile certifiés**,
+une exclusion globale couvrant 10 histogrammes et les 256 paires initiales ;
+PASS en 4,873 secondes. Les implications universelles utilisent les preuves
+analytiques identifiées dans chaque certificat.
 
 Commandes individuelles :
 
@@ -31,7 +37,89 @@ PYTHONPATH=src python3 -m experiments.run --output /tmp/finite-causal-results
 python3 certificates/verify.py /tmp/finite-causal-results/certificate.json
 ```
 
-## Résultat principal actuel : un état de mémoire manquant
+## À horizon long : tous les couples alphabet–mémoire fixés
+
+Pour **tous n>m fixés**, un [nouveau théorème](proofs/long_horizon_star.md)
+caractérise un simulateur globalement optimal dès que l'horizon est assez long :
+il reproduit exactement m masses diagonales, ajoute une masse partielle et
+répartit les ambiguïtés avec ce dernier symbole aussi également que possible.
+Il suffit alors de résoudre une équation scalaire monotone. Le résultat
+couvre tous les noyaux joints à m états dépendant du temps.
+
+Si E est l'erreur optimale, N=T−1 et B=m log(n/m), le gain F=1−m/n−E vérifie
+
+\[
+F\sim\frac{\log(n/m)\,e^{-1-B/2}}{N}\left(\frac{B}{N}\right)^N.
+\]
+
+L'erreur tend donc vers **1−m/n** ; le petit avantage restant décroît plus vite
+que toute exponentielle fixe. Cela quantifie la perte de précision lorsque
+la même information doit être maintenue de plus en plus longtemps.
+
+Un critère fini certifié sélectionne déjà cette classe aux paramètres
+`(n,m,T)=(5,2,6),(8,2,11),(12,2,15),(8,3,12)`. Ces seuils sont suffisants
+pour ces instances ; leur minimalité et leur validité à tous les horizons
+suivants ne sont pas déduites des seuls certificats. L'existence d'un seuil
+valable pour tous les horizons suivants est démontrée analytiquement.
+
+## Capacité mémoire : caractérisation générale et seuils exacts
+
+Pour reproduire K mots constants avec m états pendant T=N+1 tours, notons C
+la masse initiale totale minimale permettant de donner une unité à chacune
+de ces diagonales. Cette masse non normalisée est un outil de calcul ; les
+simulateurs physiques restent des lois normalisées.
+
+Écrivons K=mq+r, avec 0<=r<m. La [borne de capacité](proofs/entropy_capacity.md) est
+
+\[
+C\ge A=K\exp\!\left(\frac{N}{K}[(m-r)q\log q+r(q+1)\log(q+1)]\right).
+\]
+
+Pour K>m et r>0, **l'égalité a lieu exactement lorsque K divise Nr(q+1)**.
+Un calendrier de partitions équilibrées réalise alors A avec des probabilités
+rationnelles. Sur une source uniforme de taille n=A, l'erreur TV optimale
+de tous les simulateurs à m états vaut exactement **1−K/n**. Ces optima
+se transfèrent à toutes les politiques adaptatives de l'interface modulaire
+définie ci-dessous, avec un même simulateur.
+
+| Symboles cibles n | États m | Tours T | Erreur optimale |
+|---:|---:|---:|---:|
+| 8 | 3 | 3 | 1/2 |
+| 12 | 2 | 4 | 3/4 |
+| 24 | 4 | 4 | 3/4 |
+| 540 | 2 | 6 | 107/108 |
+
+Les quatre lois complètes sont recalculées par un
+[vérificateur indépendant](certificates/cyclic_capacity.py). L'optimalité
+universelle repose sur la preuve analytique, pas sur ces seules instances.
+Ces exemples sont des seuils d'impossibilité de compression précise ; une
+erreur proche de un n'est pas une bonne approximation.
+
+Pour n,m,T quelconques, une [caractérisation exacte](proofs/diagonal_capacity.md)
+réduit l'optimum uniforme à un ensemble fini d'histogrammes de partitions,
+un programme convexe par histogramme et une recherche scalaire. Le choix
+global des partitions reste combinatoire. Le dual entropique fournit des
+certificats rationnels complets pour les exclusions strictes : leur contrôle
+utilise uniquement des puissances entières et couvre chaque histogramme.
+À n=5,m=2,T=3, le certificat et un témoin donnent
+
+\[
+\frac{544681}{1000000}<E_{5,2,3}\le\frac{525509}{964800}.
+\]
+
+L'écart est inférieur à un millionième. Une [preuve séparée](proofs/round4_frontier.md)
+donne l'optimum exact `(21 sqrt(21)-69)/50` et s'étend à n=m+3,T=3.
+La programmation géométrique et sa dualité sont des outils connus ; l'
+[audit](literature/round4.md) compare aussi les factorisations stochastiques
+en produits de matrices et leurs bornes de troncature.
+
+Même lorsque la condition de divisibilité échoue, une construction explicite
+a un coût à moins d'un facteur **1,061476** de la borne universelle. À K,m
+fixés, le vrai rapport coût/borne tend vers un, avec écart O(1/N). Le
+[taux de croissance exact](proofs/capacity_asymptotics.md) donne une séparation
+exponentielle des coûts de couverture entre mémoire dynamique et mémoire fixe.
+
+## Familles résolues à tous les horizons : un ou deux états manquants
 
 Une source tire un symbole uniforme parmi **m+1** possibilités et le répète
 pendant T tours. Nous déterminons l'erreur TV minimale de **tous** les
@@ -81,9 +169,9 @@ pour la cible uniforme. L'optimum **dynamique** n'est pas résolu pour tous n,m.
 Une [extension relue](proofs/round3_notes.md) résout aussi **n=m+2**, tous horizons,
 avec un label ignoré à l'optimum. À n=4,m=2,T=3, elle donne
 `(17 sqrt(17)-55)/32`. Le témoin rationnel **17/36** est vérifié par deux calculs
-distincts. La frontière n=m+3 reste ouverte ; le même argument ne s'y applique
-plus. La reproduction intégrée passe **46 tests et 24 cas certifiés**, en plus
-de l'énumération des 256 paires initiales.
+distincts. La frontière n=m+3 est également résolue à T=3 par une
+classification de toutes les paires de partitions ; l'argument à un seul bloc
+ambigu ne suffisait pas à la résoudre.
 
 **Statut scientifique :** énoncés démontrés et relus en interne ; contribution
 candidate dans le périmètre audité, priorité non établie. Les travaux antérieurs
@@ -164,6 +252,9 @@ du contrôleur, de l'adaptateur et de l'enregistreur final.
 - [Rapport du jalon](reports/milestone.md), [état reprenable](STATE.md)
 - [Revue de la deuxième boucle](reports/round2_review.md),
   [audit ciblé](literature/round2.md), [preuve générale](proofs/one_missing_state.md)
+- [Revue du troisième jalon](reports/round4_review.md),
+  [audit de capacité et revue asymptotique](literature/round4.md),
+  [archives de la quatrième boucle](experiments/round4/RESULTS.md)
 
 Le dépôt local est isolé du Git parent et n'a aucun distant. Aucune licence
 de diffusion n'a été ajoutée : décision réservée au propriétaire. Le patch

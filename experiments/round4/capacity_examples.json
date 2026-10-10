@@ -1,0 +1,823 @@
+{
+  "cases": [
+    {
+      "actions": [
+        0
+      ],
+      "alphabet_size": 8,
+      "arithmetic": {
+        "A": 8,
+        "D": 1,
+        "L": 2,
+        "q": 1,
+        "r": 1,
+        "static_cost": 10
+      },
+      "cuts": 2,
+      "diagonal_probabilities": [
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      "distance": "1/2",
+      "emission_layers": [
+        [
+          [
+            [
+              0,
+              1,
+              "1/2"
+            ],
+            [
+              1,
+              2,
+              "1/2"
+            ]
+          ],
+          [
+            [
+              2,
+              0,
+              "1"
+            ]
+          ],
+          [
+            [
+              3,
+              0,
+              "1"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              2,
+              0,
+              "1/2"
+            ],
+            [
+              3,
+              0,
+              "1/2"
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              "1"
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              "1"
+            ]
+          ]
+        ]
+      ],
+      "horizon": 3,
+      "ignored_diagonal_count": 4,
+      "initial_joint": [
+        [
+          0,
+          0,
+          "1/4"
+        ],
+        [
+          1,
+          0,
+          "1/4"
+        ],
+        [
+          2,
+          1,
+          "1/4"
+        ],
+        [
+          3,
+          2,
+          "1/4"
+        ]
+      ],
+      "initial_state": 0,
+      "large_block_counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "law_sha256": "15e5e10ededb5a381fc843526ede131a0ea08bf84d9e5d8c3b673048c6f29c8f",
+      "law_support_size": 8,
+      "overlap": "1/2",
+      "partitions": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "preparations": "single fixed preparation",
+      "states": 3,
+      "useful_labels": 4
+    },
+    {
+      "actions": [
+        0
+      ],
+      "alphabet_size": 12,
+      "arithmetic": {
+        "A": 12,
+        "D": 2,
+        "L": 2,
+        "q": 1,
+        "r": 1,
+        "static_cost": 17
+      },
+      "cuts": 3,
+      "diagonal_probabilities": [
+        "1/12",
+        "1/12",
+        "1/12"
+      ],
+      "distance": "3/4",
+      "emission_layers": [
+        [
+          [
+            [
+              0,
+              0,
+              "1/2"
+            ],
+            [
+              1,
+              1,
+              "1/2"
+            ]
+          ],
+          [
+            [
+              2,
+              0,
+              "1"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              2,
+              0,
+              "1/2"
+            ],
+            [
+              0,
+              1,
+              "1/2"
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              "1"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              0,
+              "1/2"
+            ],
+            [
+              2,
+              0,
+              "1/2"
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              "1"
+            ]
+          ]
+        ]
+      ],
+      "horizon": 4,
+      "ignored_diagonal_count": 9,
+      "initial_joint": [
+        [
+          0,
+          0,
+          "1/3"
+        ],
+        [
+          1,
+          0,
+          "1/3"
+        ],
+        [
+          2,
+          1,
+          "1/3"
+        ]
+      ],
+      "initial_state": 0,
+      "large_block_counts": [
+        2,
+        2,
+        2
+      ],
+      "law_sha256": "898a487cc698ac86bd2d65a4396e46823cafc2614d1563f38a9b670ea6955b73",
+      "law_support_size": 13,
+      "overlap": "1/4",
+      "partitions": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            0
+          ]
+        ]
+      ],
+      "preparations": "single fixed preparation",
+      "states": 2,
+      "useful_labels": 3
+    },
+    {
+      "actions": [
+        0
+      ],
+      "alphabet_size": 24,
+      "arithmetic": {
+        "A": 24,
+        "D": 2,
+        "L": 4,
+        "q": 1,
+        "r": 2,
+        "static_cost": 34
+      },
+      "cuts": 3,
+      "diagonal_probabilities": [
+        "1/24",
+        "1/24",
+        "1/24",
+        "1/24",
+        "1/24",
+        "1/24"
+      ],
+      "distance": "3/4",
+      "emission_layers": [
+        [
+          [
+            [
+              0,
+              1,
+              "1/2"
+            ],
+            [
+              1,
+              1,
+              "1/2"
+            ]
+          ],
+          [
+            [
+              2,
+              2,
+              "1/2"
+            ],
+            [
+              3,
+              3,
+              "1/2"
+            ]
+          ],
+          [
+            [
+              4,
+              0,
+              "1"
+            ]
+          ],
+          [
+            [
+              5,
+              0,
+              "1"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4,
+              1,
+              "1/2"
+            ],
+            [
+              5,
+              1,
+              "1/2"
+            ]
+          ],
+          [
+            [
+              0,
+              2,
+              "1/2"
+            ],
+            [
+              1,
+              3,
+              "1/2"
+            ]
+          ],
+          [
+            [
+              2,
+              0,
+              "1"
+            ]
+          ],
+          [
+            [
+              3,
+              0,
+              "1"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              2,
+              0,
+              "1/2"
+            ],
+            [
+              3,
+              0,
+              "1/2"
+            ]
+          ],
+          [
+            [
+              4,
+              0,
+              "1/2"
+            ],
+            [
+              5,
+              0,
+              "1/2"
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              "1"
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              "1"
+            ]
+          ]
+        ]
+      ],
+      "horizon": 4,
+      "ignored_diagonal_count": 18,
+      "initial_joint": [
+        [
+          0,
+          0,
+          "1/6"
+        ],
+        [
+          1,
+          0,
+          "1/6"
+        ],
+        [
+          2,
+          1,
+          "1/6"
+        ],
+        [
+          3,
+          1,
+          "1/6"
+        ],
+        [
+          4,
+          2,
+          "1/6"
+        ],
+        [
+          5,
+          3,
+          "1/6"
+        ]
+      ],
+      "initial_state": 0,
+      "large_block_counts": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "law_sha256": "d9e55fc51f916128e8ead146583481db423fd84085e4d1c57f6468d9badf74f7",
+      "law_support_size": 24,
+      "overlap": "1/4",
+      "partitions": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        [
+          [
+            4,
+            5
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "preparations": "single fixed preparation",
+      "states": 4,
+      "useful_labels": 6
+    },
+    {
+      "actions": [
+        0
+      ],
+      "alphabet_size": 540,
+      "arithmetic": {
+        "A": 540,
+        "D": 3,
+        "L": 3,
+        "q": 2,
+        "r": 1,
+        "static_cost": 793
+      },
+      "cuts": 5,
+      "diagonal_probabilities": [
+        "1/540",
+        "1/540",
+        "1/540",
+        "1/540",
+        "1/540"
+      ],
+      "distance": "107/108",
+      "emission_layers": [
+        [
+          [
+            [
+              0,
+              0,
+              "1/3"
+            ],
+            [
+              1,
+              1,
+              "1/3"
+            ],
+            [
+              2,
+              1,
+              "1/3"
+            ]
+          ],
+          [
+            [
+              3,
+              0,
+              "1/2"
+            ],
+            [
+              4,
+              0,
+              "1/2"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              3,
+              0,
+              "1/3"
+            ],
+            [
+              4,
+              1,
+              "1/3"
+            ],
+            [
+              0,
+              1,
+              "1/3"
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              "1/2"
+            ],
+            [
+              2,
+              0,
+              "1/2"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              0,
+              "1/3"
+            ],
+            [
+              2,
+              1,
+              "1/3"
+            ],
+            [
+              3,
+              1,
+              "1/3"
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              "1/2"
+            ],
+            [
+              4,
+              0,
+              "1/2"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4,
+              0,
+              "1/3"
+            ],
+            [
+              0,
+              1,
+              "1/3"
+            ],
+            [
+              1,
+              1,
+              "1/3"
+            ]
+          ],
+          [
+            [
+              2,
+              0,
+              "1/2"
+            ],
+            [
+              3,
+              0,
+              "1/2"
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              2,
+              0,
+              "1/3"
+            ],
+            [
+              3,
+              0,
+              "1/3"
+            ],
+            [
+              4,
+              0,
+              "1/3"
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              "1/2"
+            ],
+            [
+              1,
+              0,
+              "1/2"
+            ]
+          ]
+        ]
+      ],
+      "horizon": 6,
+      "ignored_diagonal_count": 535,
+      "initial_joint": [
+        [
+          0,
+          0,
+          "1/5"
+        ],
+        [
+          1,
+          0,
+          "1/5"
+        ],
+        [
+          2,
+          0,
+          "1/5"
+        ],
+        [
+          3,
+          1,
+          "1/5"
+        ],
+        [
+          4,
+          1,
+          "1/5"
+        ]
+      ],
+      "initial_state": 0,
+      "large_block_counts": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "law_sha256": "e585735392e6b806427799fc1ca50cef282eadfcdf94e26629b7356dd8ecd010",
+      "law_support_size": 557,
+      "overlap": "1/108",
+      "partitions": [
+        [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          [
+            3,
+            4,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        [
+          [
+            4,
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "preparations": "single fixed preparation",
+      "states": 2,
+      "useful_labels": 5
+    }
+  ],
+  "interface": "one action before each observation; external clock; no extra persistent seed",
+  "schema": "cyclic-capacity-examples-v1",
+  "scope": "exact feasible laws and arithmetic; universal optimality uses the separate analytical theorem",
+  "target": "uniform distribution on constant words over alphabet_size labels",
+  "theorem": "proofs/entropy_capacity.md, EC.2 through EC.4"
+}
