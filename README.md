@@ -1,5 +1,12 @@
 # finite-causal-lab
 
+**La branche à une paire dure dispose maintenant d’un catalogue structurel exact.**
+[SP51](proofs/single_pair_support_reduction.md) réduit les liaisons mixtes ;
+[SC51](proofs/single_pair_soft_catalogue.md) couvre222supports doux. Leurs
+78circuits non triviaux sont classés et projetés exactement. Ces réductions
+ne prouvent pas encore leur exclusion énergétique ni la rationalité générale.
+Voir la [revue51](reports/round51_review.md).
+
 **La branche à deux paires dures est exclue sous le contrat TP39.**
 [LC50](proofs/low_collision_obstruction.md) ferme la collision basse complète
 par164835coefficients exacts. [TP50](proofs/two_hard_pair_exclusion.md)

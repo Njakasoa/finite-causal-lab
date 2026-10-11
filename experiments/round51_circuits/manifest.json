@@ -1,0 +1,26 @@
+{
+  "schema": "finite-causal/soft-circuits-manifest/v1",
+  "base": "07b583de96f03697749ddab4869eb40cb4fe0052",
+  "owned_files": {
+    "experiments/round51_circuits/README.md": "63667520d1c2999dc6439ff291e10ad294f46bbb729a66be1f890026f91095bd",
+    "experiments/round51_circuits/RESULTS.md": "e0ba3b41bc2d85a8c63b6694f0987c59f852a768b2e734ac0ce1f5218588205c",
+    "experiments/round51_circuits/build.py": "9eaca874a9a0e93046702adec23f87700ba048148f83f1b7db51482f8bf44849",
+    "experiments/round51_circuits/certificate.json": "7e4675b149f2f9cf7a8cb7e5ff6857f139cd24b4cbaac7a86abc4248866309a5",
+    "experiments/round51_circuits/check.py": "fd3d24dbacfce2240102cf8001608f3c92360faa6d21bbc185684f9c44968844",
+    "experiments/round51_circuits/errors.md": "cb56e5c50ffbea9191d18c0d3835ad3568bc65f85d3e2a8fef1f5dabb5d77b56",
+    "experiments/round51_circuits/proof.md": "faa6f3be08fdab4780b1aa3d41c3b1c5de76e3dd4b174fdf2d90a8d95cdd1226",
+    "experiments/round51_circuits/verification.json": "fe21318771d4615e2756d06ec9cfde647eb0a76e06e185b0f3e96f912bc64575"
+  },
+  "read_dependencies": {
+    "experiments/round51/soft_orders.json": "04dfb7dd41ef15bf2ffa2d126d58b50a8fec7d143f859aac22eb4e76ffd0b1c2",
+    "proofs/single_pair_soft_catalogue.md": "bb5cab6f1f80cafe119ab929bb8eca8ca742bd1a1253c219cc68085483ecc831",
+    "proofs/single_pair_support_reduction.md": "8a8f07b5c9a98ad603a18824240d899a7d145ed1c3cfbc41f05e879e909157c4",
+    "proofs/full_three_round_degree.md": "534ad1444bb627e762be98bc451283bf43a5b4eff76f06fd0367a682eb1facbe",
+    "experiments/round51/circuits_root_review.md": "21ae8fd0e4b2a617b755c855607056364b05942f0986827010ba2447fe13534e"
+  },
+  "commands": [
+    "python3 experiments/round51_circuits/build.py",
+    "python3 experiments/round51_circuits/check.py --output /tmp/ck51-verification.json"
+  ],
+  "scope": "Exact circuit and rational projection classification; no energy stationarity or feasibility claim"
+}

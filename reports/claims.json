@@ -4029,6 +4029,70 @@
         "experiments/round50/tp50_sol_review.md"
       ],
       "novelty": "Branche à une paire dure et populations absentes non couvertes. Rationalité générale, priorité historique et formalisation compilée non établies."
+    },
+    {
+      "id": "FCL-215",
+      "statement": "SP51 : insertion des colonnes tendues de ligne et réduction des liaisons mixtes douces pour une seule paire dure.",
+      "hypotheses": "ContratIG/CP/PB conservé ;T3,k1,c,h>0,huitpopulations positives,couche1strictement durex>max(z,u)>0,tétraèdre1000ou1110 àquatrecolonnes utilisables,exactementune paire dure utilisable.",
+      "dependencies": [
+        "FD,HM,ST",
+        "Variation de masses conservant total de chaque ligne et momentn",
+        "Prix commun des fibres et orientationK=1−Lh"
+      ],
+      "status": [
+        "preuve analytique contre-relue root",
+        "24rangs et24directions exactes ;64collisions,512coefficientsBernstein,huitdoublescollisions,64compléments et10mutations rejetées",
+        "Une liaison douce implique une fibre unique ;deuxliaisons distinctes imposentu=z etP10 doux"
+      ],
+      "evidence": [
+        "proofs/single_pair_support_reduction.md",
+        "experiments/round51_single_pair/verification.json",
+        "experiments/round51/sp51_root_review.md"
+      ],
+      "novelty": "Réduction structurelle uniquement. Les sixmotifs restants ne sont pas exclus énergétiquement ;aucune prioritéhistorique ni formalisation compilée."
+    },
+    {
+      "id": "FCL-216",
+      "statement": "SC51 : couverture combinatoire complète des supports doux par deux triangles et les extensions faibles de huitseuils, sansw=x.",
+      "hypotheses": "ContratIG/CP/PB conservé ;mêmes catégories positives ;couche1dure1000,0<a=z/x,b=u/x<1,t=w/x>0 ;une paire dure(εh,Lh),y/x=εh+Lh t−ab ;complément général1110.",
+      "dependencies": [
+        "Différence croisée du carré doux au moinsw(x−z)>0",
+        "Quatre seuilscubeJ+tK etquatrelseuilsligneεh+Lh t−ab+εa+Lb",
+        "Comparaisons strictes universelles lorsqueK=Lh ;toutesextensionsfaibles compatibles"
+      ],
+      "status": [
+        "preuve analytique contre-relueSol6.1Max",
+        "260ordresfaibles,7800instancesphase/triangle,222supports distincts",
+        "Contrôle indépendant par extensionslinéaires/coupures ;167rangs6,55rangs5 ;solutionsaffines etnoyaux vérifiés ;3mutationsrejetées"
+      ],
+      "evidence": [
+        "proofs/single_pair_soft_catalogue.md",
+        "experiments/round51/soft_orders.json",
+        "experiments/round51/orders_verification.json"
+      ],
+      "novelty": "Sur-couverture exacte contenant des ordres et marges infaisables. Aucun optimum, impossibilité générale ou nouveauté historique déduit de ce catalogue."
+    },
+    {
+      "id": "FCL-217",
+      "statement": "CK51 : classification exacte des libertés des64supports doux SC51 à7/8colonnes et annulation après restrictions rationnelles.",
+      "hypotheses": "ContratSP51/SC51 avecz>0 ; implications des circuits conditionnées à exposition du support considéré, sans transférer les circuits d’un sur-support à un sous-support non exposant.",
+      "dependencies": [
+        "SC51 couvre les supports doux ;SP51 traite les contextes à une seule paire dure",
+        "Enumeration exhaustive des dépendances minimales de chaque matrice de marges",
+        "Variations de coûts égales àzfois une forme linéaire rationnelle"
+      ],
+      "status": [
+        "57supports à7colonnes :42mixtes,9ligne,6cube ;7supports à8colonnes mixtes+ligne",
+        "78circuits minimaux,14formes rationnelles distinctes,696polarisations exactes ;7mutations rejetées",
+        "Deux supports purecube exclus de la branche à une paire dure parSP51 ;62sur-supports restants, sans assertion de faisabilité",
+        "contre-revue root favorable"
+      ],
+      "evidence": [
+        "experiments/round51_circuits/certificate.json",
+        "experiments/round51_circuits/verification.json",
+        "experiments/round51/circuits_root_review.md"
+      ],
+      "novelty": "Raccord structurel et contrôle rationnel exact uniquement. Aucun optimum, rationalité générale, priorité historique ou formalisation compilée revendiqué."
     }
   ]
 }

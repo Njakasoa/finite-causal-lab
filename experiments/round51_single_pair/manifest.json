@@ -1,0 +1,37 @@
+{
+  "schema": "finite-causal/single-pair-manifest/v1",
+  "base": "07b583de96f03697749ddab4869eb40cb4fe0052",
+  "recorded_utc": "2026-10-11T10:54:06.963981+00:00",
+  "owned_files": {
+    "proofs/single_pair_support_reduction.md": "8a8f07b5c9a98ad603a18824240d899a7d145ed1c3cfbc41f05e879e909157c4",
+    "experiments/round51_single_pair/README.md": "59821f2b7872ae1e2503ff962df6a116e4e784e31c3f1aa11cdceb39b0777b2a",
+    "experiments/round51_single_pair/RESULTS.md": "82f1feea2956eb61d6eb2949dcff377bb98e490169ac2d18b3e00d68dad8da17",
+    "experiments/round51_single_pair/build.py": "a66f842170de6a3408fc70e08c57bacfb15fac127ff803083b727633a225366d",
+    "experiments/round51_single_pair/certificate.json": "73e96d2a0885fe2bbd923bdd5446206a7cd5994775c9b7e5574101c46ee3b864",
+    "experiments/round51_single_pair/check.py": "ed2ca1538daed12b30373eb0081ef6d21e2838f9799c1929677c64f98d596663",
+    "experiments/round51_single_pair/errors.md": "fcc0f77ee2e0c17fe8c1da78de0a754fdc3ae0d39e4e9a039f9a9c8d5acb064a",
+    "experiments/round51_single_pair/rejection_replay/exact_rejection.json": "9b0a9005db4d69b8e7f2e93a356d2088bec84d52d5365ef0cdf1d7a4a782c541",
+    "experiments/round51_single_pair/root_rejection_review.md": "bd5682831a5536439824dc95f54db94297fb18fa5ac2702e92598ded03329fce",
+    "experiments/round51_single_pair/sc51_read_only_check.json": "eda6fb1af32089c7354bca5f5fbc558b57143ba2e966ad81a00299a1cffc3d44",
+    "experiments/round51_single_pair/sc51_review.md": "8905f93e7de6af0bd357ac28f505aa481b4269d2cb7bca408117129d56ac50ef",
+    "experiments/round51_single_pair/verification.json": "1328bc41bc3221a1734965f5c259c37cca7f8b97aa924b2deba137c8566752aa"
+  },
+  "read_dependencies": {
+    "proofs/full_three_round_degree.md": "534ad1444bb627e762be98bc451283bf43a5b4eff76f06fd0367a682eb1facbe",
+    "proofs/hard_face_margin_constraints.md": "b02804fe654ffdc0e6d74a19d6b812f539ec8a07629735c4d9e008a6c2523b10",
+    "proofs/singleton_stationarity_bounds.md": "eb35151ca8c098c80e12a413efc89539b91ddaffee18bcec45df523ecd167755",
+    "proofs/single_pair_soft_catalogue.md": "bb5cab6f1f80cafe119ab929bb8eca8ca742bd1a1253c219cc68085483ecc831",
+    "experiments/round51/sp51_root_review.md": "ebbb0e48d44e0acab5fb2e52671f21391fd7fa12177b693359c808ab19b31e56",
+    "experiments/round51/soft_orders.py": "b125fbe81a130c1ef68e2423a36f6557f3dc7f2f1a2c68775e9b49850c91941d",
+    "experiments/round51/check_orders.py": "00d18e2c760b5b31b677d5ffa4073e23cc47f28a9429186f41c6f98c8d6a7864",
+    "experiments/round51/soft_orders.json": "04dfb7dd41ef15bf2ffa2d126d58b50a8fec7d143f859aac22eb4e76ffd0b1c2",
+    "experiments/round51/exact_rejection.py": "c7a3c04fdb048afdf9534061f1eb87674cbc19bf2e67478c338740bb29e7a8ff",
+    "experiments/round51/exact_rejection.json": "495a3be4e9d79d77e01d41dfd5543d166be524f97bcdf3a7b71a115965c5c771"
+  },
+  "commands": [
+    "python3 experiments/round51_single_pair/build.py",
+    "python3 experiments/round51_single_pair/check.py"
+  ],
+  "scope": "SP51 structural reduction; SC51 and root-rejection source review and read-only replay; no universal energy exclusion",
+  "replay_command": "python3 experiments/round51_single_pair/check.py --output /tmp/sp51-verification.json"
+}
