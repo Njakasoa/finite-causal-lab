@@ -1,0 +1,94 @@
+{
+  "status": "FROZEN_FAVORABLE_EXACT_REVIEW",
+  "base_commit": "6e108536632e9c22c08ad13db62f22bd7b5cd014",
+  "owned_files": [
+    {
+      "path": "proofs/energetic_exclusion_ef56.md",
+      "sha256": "8310343d2f056421042969f7575f0981960a8305ea32bea394ee6e2979cf6a63"
+    },
+    {
+      "path": "experiments/round57_review/README.md",
+      "sha256": "e0d9bbe378d5044652c5e845d82d5c6d8a1c40ad2e30f8345bc316f1fda97013"
+    },
+    {
+      "path": "experiments/round57_review/review.md",
+      "sha256": "72fdf73a9527a8aac8ad8d024d5d416cab72116d3f358dddae4cc8a4a6d09e89"
+    },
+    {
+      "path": "experiments/round57_review/errors.md",
+      "sha256": "b8bb3e359b481652a4d713e0aaf7ab57aa23e11a9ec9c536b5e3537dbd7440fd"
+    },
+    {
+      "path": "experiments/round57_review/commands.json",
+      "sha256": "08f0b2b51bfb43f370cbe078fea02c3f533c0836295fbbfd9f349d358d1f0227"
+    },
+    {
+      "path": "experiments/round57_review/check_exchanges.py",
+      "sha256": "ccaf2abf8c85d147f20bfcecc765652ea0350832a89f4fcaf494a508c223aceb"
+    },
+    {
+      "path": "experiments/round57_review/exchange_verification.json",
+      "sha256": "bf4a02001e2aab50bdbf69d50f881610c37a3f1893ffac80c1886466d1e038ed"
+    },
+    {
+      "path": "experiments/round57_review/check_scalar.py",
+      "sha256": "fe2c808f77417da517e610ff4ed020965637b71deb1d1d03d52040e575a2f538"
+    },
+    {
+      "path": "experiments/round57_review/scalar_verification.json",
+      "sha256": "081b6d325708fcfa6ffdefcc73b92535ba7417742b4616b26d463bf74097b904"
+    }
+  ],
+  "read_dependencies": [
+    {
+      "path": "proofs/global_contrast_order.md",
+      "sha256": "5169a435885b72d8aae9b10c13ff79507bae48716478731fc79d39f4d394135f"
+    },
+    {
+      "path": "proofs/canonical_contrast_order.md",
+      "sha256": "3e8ed67805d50885090b2dfc9c609a33dd84fe736ccebba959005039149fd781"
+    },
+    {
+      "path": "proofs/exposed_rank_five_circuit.md",
+      "sha256": "d9f23536075bb4515b6dd165469b414ce54625474e9fde2bdb7ea347a93f5e55"
+    },
+    {
+      "path": "proofs/integer_gap_limit.md",
+      "sha256": "129905ebefb16db3e833e334585b4e06d02089d831f98726e24cf64387240227"
+    },
+    {
+      "path": "proofs/population_balancing_global.md",
+      "sha256": "33057b5796015258636d1882e8167366912bdb8a43571cc7c5f9d04cb284437a"
+    },
+    {
+      "path": "proofs/four_round_scalar_optimum.md",
+      "sha256": "ef4d9f247b1e0bd5ea21accc2f1f2a6c3013cefc8e807e5575e07b2088c02656"
+    },
+    {
+      "path": "experiments/round57_exact/certificate.json",
+      "sha256": "9801bba5cb828a6c8442024bfd5202cde180250e617efe429a63e1b70c329f52"
+    },
+    {
+      "path": "experiments/round57_exact/check.py",
+      "sha256": "0ba889a0b534b38a19cc3e0961b27e305ef36e989e8aa19f5aa50b9185e9eb9c"
+    },
+    {
+      "path": "experiments/round57_exact/verification.json",
+      "sha256": "798bf5817d94bc11dfdd0e3a522ac49f76ea21a488c920cdefa1ef7dfe9b69fb"
+    }
+  ],
+  "analytical_verdict": "EE57 and SO57 favorable; scope and distinct endpoint exclusion in review.md",
+  "exact_checks": [
+    "PASS_EXACT_IDENTITIES_EE57",
+    "PASS_INDEPENDENT_EXACT_SCALAR_AND_CLOSED_SEGMENT_GAP"
+  ],
+  "historical_files_modified": false,
+  "mutable_orientation_files_excluded": [
+    "README.md",
+    "STATE.md",
+    "RESEARCH_QUESTION.md"
+  ],
+  "proof_review": "Parent root: full analytical review favorable, including h_old clarification; communicated before freeze.",
+  "formalization": "none",
+  "novelty_priority": "not_claimed"
+}

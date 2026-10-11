@@ -1,5 +1,26 @@
 # État reprenable — 11 octobre 2026
 
+## Jalon57 — optimum exact à quatre tours et exclusion énergétique EF56
+
+SO57/FCL-229 certifie, pour m9T4r5q6mod40, l'énergie16854/7949 et la
+constante IG4494400/558234423. Un témoin rationnel à16orbites satisfait
+les marges, la stationnarité et le dual complet sur4400cellules. Le potentiel
+optimal est unique ; le couplage ne l'est pas nécessairement.
+Toute la face EF56 de ce profil, extrémités comprises et avec n'importe
+quelle complétion admissible, reste à distance énergétique au moins
+15730400/63186601 de l'optimum.
+
+EE57/FCL-230 exclut plus généralement la saturation énergétique simultanée
+des sept orbites EF56 pour les profils à quatre tours, groupes2+2 et huit
+catégories non vides. Preuve analytique uniforme, échanges polynomiaux
+contrôlés exactement ; les autres circuits ne sont pas exclus.
+
+Contre-revues root/Sol6.1Max favorables, pas de formalisation compilée.
+Le balayage de160profils et quatre essais à cinq tours restent numériques.
+Aucun degré supérieur à six, priorité historique ou portée majeure externe
+établi. Objectif actif ; voir proofs/four_round_scalar_optimum.md,
+proofs/energetic_exclusion_ef56.md et reports/round57_next_steps.md.
+
 ## Jalon56 — circuit de rang cinq avec marges CP et exposition stricte
 
 EF56 réunit trois conditions : circuit à quatre tours de variation de rang5,
@@ -2389,3 +2410,24 @@ prompt préparé bloqué par contrôle automatique et autorisation utilisateur
 explicitement demandée. Aucun résultat ne dépend de cette revue éventuelle.
 Tour56 classé progrès exact de construction ; objectif majeur actif,
 nouveauté spécifique et portée majeure extérieure non établies.
+
+## Validation57 PASS — appel Claude56 toujours en cours
+
+Les trois nouveaux contrôles exacts sont exécutés depuis le raccord réel
+du lanceur global en0,833s,1,022s validation comprise. Ils couvrent4400cellules,
+72marges,36stationnarités,4identités d'échange,1280contrôles d'étendue et
+5mutations rejetées. Inventaire2383entrées ;2659fichiers historiques hors
+sixsuivi/lanceur et228anciennes affirmations inchangés ; registre230.
+Les415tests historiques inchangés dujalon45 ne sont pas relancés.
+
+SO57 etEE57 sont gelés et contre-relus. Les sorties numériques restent
+séparées des certificats. Objectif majeur actif, aucune portée majeure
+extérieure ou priorité historique annoncée.
+
+Claude56 : accord explicite utilisateur reçu, UN appel Opus5.5High lancé,
+sans limite de durée. Session exec79442 ; PID lanceur246334, Claude246336.
+Observer le même appel, ne pas relancer. Le prompt et la commande sont
+gelés ; result.json,stderr.log et futur run.json de round56_claude restent
+évolutifs et exclus de l'inventaire scientifique57. Aucun résultat Claude
+importé à ce checkpoint. La photographie56 « autorisation en attente »
+est historique et volontairement préservée.

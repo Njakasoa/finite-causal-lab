@@ -1,0 +1,141 @@
+{
+  "status": "PASS_EXACT_IDENTITIES_EE57",
+  "omega2_size": 34,
+  "column_rank": 6,
+  "moment_rank": 5,
+  "exchanges": [
+    {
+      "first": 2,
+      "second": 6,
+      "unmarked_category": 6,
+      "new_columns": [
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "cost_change": "-2w(x+w)"
+    },
+    {
+      "first": 2,
+      "second": 1,
+      "unmarked_category": 0,
+      "new_columns": [
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "cost_change": "2x(y+z-x-w)"
+    },
+    {
+      "first": 4,
+      "second": 5,
+      "unmarked_category": 4,
+      "new_columns": [
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "cost_change": "2u(x-y-z-u)"
+    },
+    {
+      "first": 4,
+      "second": 1,
+      "unmarked_category": 4,
+      "new_columns": [
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "cost_change": "2u(w-y-u)"
+    }
+  ],
+  "forced_additional_tight_column": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+  ],
+  "circuit_at_w_zero": "2[y(y+z-x)-u^2]",
+  "conditional_patterns_by_layer": {
+    "1": 32,
+    "2": 96,
+    "3": 96,
+    "4": 32
+  },
+  "range_checks_case_A": 1024,
+  "range_checks_case_B": 256,
+  "scope": "Polynomial and range identities; universal conclusion also uses analytic CO and stationarity.",
+  "elapsed_seconds": 0.0027265560056548566
+}

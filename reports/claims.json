@@ -4338,6 +4338,48 @@
         "Aucune formalisation compilée ni point-selle énergétique global affirmé"
       ],
       "novelty": "Résultat fini de construction, priorité non auditée dans ce lot ; aucune portée majeure externe ou degré énergétique>6 annoncé."
+    },
+    {
+      "id": "FCL-229",
+      "statement": "SO57 : le profil canonique m9T4r5q6mod40 atteint exactement E=16854/7949 et C_IG=4494400/558234423 avec un couplage rationnel à16orbites et un unique potentiel optimal. Toute la face EF56 fermée reste à un écart énergétique au moins15730400/63186601, quelle que soit sa complétion admissible.",
+      "hypotheses": "Contrat IG/CP/PB, m9T4r5 fixes avant q→infini, classe q6mod40 ; marges séparées des couches2et3, couplages non invariants inclus.",
+      "dependencies": [
+        "IG/CP/PB : profil canonique et passage asymptotique",
+        "UD : transport à marges séparées et dual inférieur",
+        "CO : contrastes dans un même type entre0et1/(T−1)"
+      ],
+      "status": [
+        "Preuve analytique et contrôles finis exacts distincts",
+        "Contre-revues root/Sol6.1Max favorables",
+        "Pas de formalisation compilée"
+      ],
+      "evidence": [
+        "proofs/four_round_scalar_optimum.md",
+        "experiments/round57_exact/verification.json",
+        "experiments/round57_review/scalar_verification.json"
+      ],
+      "novelty": "Application des outils existants ; nouveauté historique non auditée dans ce lot. Aucun degré>6 ou portée majeure externe revendiqué."
+    },
+    {
+      "id": "FCL-230",
+      "statement": "EE57 : aucun potentiel énergétiquement optimal ne peut avoir les sept orbites EF56 simultanément serrées ; aucun couplage optimal ne peut leur donner à toutes une masse agrégée strictement positive.",
+      "hypotheses": "Contrat IG/CP/PB à T4, groupes2+2, huit catégories non vides, marges de couche identiques pour les marques d’un même type. Les extrémités à six orbites ne sont pas exclues par ce seul résultat.",
+      "dependencies": [
+        "IG/CP/PB : profil canonique et passage asymptotique",
+        "UD : transport à marges séparées et dual inférieur",
+        "CO : contrastes dans un même type entre0et1/(T−1)"
+      ],
+      "status": [
+        "Preuve analytique et contrôles finis exacts distincts",
+        "Contre-revues root/Sol6.1Max favorables",
+        "Pas de formalisation compilée"
+      ],
+      "evidence": [
+        "proofs/energetic_exclusion_ef56.md",
+        "experiments/round57_review/exchange_verification.json",
+        "experiments/round57/root_review.md"
+      ],
+      "novelty": "Application des outils existants ; nouveauté historique non auditée dans ce lot. Aucun degré>6 ou portée majeure externe revendiqué."
     }
   ]
 }

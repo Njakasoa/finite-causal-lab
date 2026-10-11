@@ -1,0 +1,39 @@
+{
+  "base_commit": "6e108536632e9c22c08ad13db62f22bd7b5cd014",
+  "working_directory": "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab",
+  "shell": "/bin/bash",
+  "python": "standard_library_only",
+  "maximum_seconds_per_checker": 540,
+  "historical_files_modified": false,
+  "reads": [
+    "README.md; STATE.md; RESEARCH_QUESTION.md (orientation, read before scientific work)",
+    "sed -n '1,260p' proofs/global_contrast_order.md",
+    "sed -n '1,280p' proofs/exposed_rank_five_circuit.md",
+    "proofs/canonical_contrast_order.md (full read before compaction)",
+    "sed -n '1,250p' proofs/integer_gap_limit.md",
+    "sed -n '1,210p' proofs/population_balancing_global.md",
+    "cat experiments/round57_exact/certificate.json",
+    "sed -n '1,280p' experiments/round57_exact/check.py",
+    "cat experiments/round57_exact/verification.json",
+    "cat proofs/four_round_scalar_optimum.md"
+  ],
+  "reference_runs": [
+    {
+      "command": "python3 -B experiments/round57_review/check_exchanges.py",
+      "output": "experiments/round57_review/exchange_verification.json",
+      "result": "PASS_EXACT_IDENTITIES_EE57"
+    },
+    {
+      "command": "python3 -B experiments/round57_review/check_scalar.py",
+      "output": "experiments/round57_review/scalar_verification.json",
+      "result": "PASS_INDEPENDENT_EXACT_SCALAR_AND_CLOSED_SEGMENT_GAP"
+    }
+  ],
+  "nonmutating_replay_commands": [
+    "python3 -B experiments/round57_review/check_exchanges.py --output /tmp/ee57-replay.json",
+    "python3 -B experiments/round57_review/check_scalar.py --output /tmp/so57-review-replay.json"
+  ],
+  "errors_preserved_in": "experiments/round57_review/errors.md",
+  "no_discovery_solver_or_root_checker_imports": true,
+  "new_agents_started": 0
+}

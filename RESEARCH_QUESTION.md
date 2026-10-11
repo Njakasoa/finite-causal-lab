@@ -1,5 +1,26 @@
 # Question formelle — mémoire finie et préparations quelconques
 
+## Jalon57 — optimum exact à quatre tours et exclusion énergétique EF56
+
+SO57/FCL-229 certifie, pour m9T4r5q6mod40, l'énergie16854/7949 et la
+constante IG4494400/558234423. Un témoin rationnel à16orbites satisfait
+les marges, la stationnarité et le dual complet sur4400cellules. Le potentiel
+optimal est unique ; le couplage ne l'est pas nécessairement.
+Toute la face EF56 de ce profil, extrémités comprises et avec n'importe
+quelle complétion admissible, reste à distance énergétique au moins
+15730400/63186601 de l'optimum.
+
+EE57/FCL-230 exclut plus généralement la saturation énergétique simultanée
+des sept orbites EF56 pour les profils à quatre tours, groupes2+2 et huit
+catégories non vides. Preuve analytique uniforme, échanges polynomiaux
+contrôlés exactement ; les autres circuits ne sont pas exclus.
+
+Contre-revues root/Sol6.1Max favorables, pas de formalisation compilée.
+Le balayage de160profils et quatre essais à cinq tours restent numériques.
+Aucun degré supérieur à six, priorité historique ou portée majeure externe
+établi. Objectif actif ; voir proofs/four_round_scalar_optimum.md,
+proofs/energetic_exclusion_ef56.md et reports/round57_next_steps.md.
+
 ## Jalon56 — circuit de rang cinq avec marges CP et exposition stricte
 
 EF56 réunit trois conditions : circuit à quatre tours de variation de rang5,

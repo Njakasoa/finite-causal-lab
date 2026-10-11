@@ -1,0 +1,51 @@
+{
+  "base": "6e108536632e9c22c08ad13db62f22bd7b5cd014",
+  "exact_replays": [
+    "python3 -B experiments/round57_exact/check.py --output /tmp/round57-root.json",
+    "python3 -B experiments/round57_review/check_scalar.py --output /tmp/round57-scalar.json",
+    "python3 -B experiments/round57_review/check_exchanges.py --output /tmp/round57-exchanges.json"
+  ],
+  "discovery_modules": [
+    "experiments.round57_search.optimize",
+    "experiments.round57_search.general_optimize",
+    "experiments.round57_search.scan",
+    "experiments.round57_search.higher_horizon",
+    "experiments.round57_physical_search.search"
+  ],
+  "higher_horizon_calls": [
+    {
+      "l": 6,
+      "r": 10,
+      "T": 5,
+      "q": 1,
+      "iteration_limit": 4000,
+      "time_limit": 60
+    },
+    {
+      "l": 6,
+      "r": 10,
+      "T": 5,
+      "q": 31,
+      "iteration_limit": 4000,
+      "time_limit": 60
+    },
+    {
+      "l": 6,
+      "r": 10,
+      "T": 5,
+      "q": 61,
+      "iteration_limit": 4000,
+      "time_limit": 60
+    },
+    {
+      "l": 6,
+      "r": 10,
+      "T": 5,
+      "q": 16,
+      "iteration_limit": 4000,
+      "time_limit": 60
+    }
+  ],
+  "claude_command": "python3 experiments/round56/claude_launcher_prepared.py",
+  "claude_timeout_seconds": null
+}
