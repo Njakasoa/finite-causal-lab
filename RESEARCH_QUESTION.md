@@ -1,5 +1,14 @@
 # Question formelle — mémoire finie et préparations quelconques
 
+## Résultat44 — inversibilité du système médian
+
+MD44/FCL-202 établit D>0 sur les quatre domaines nécessaires p10/A<B,
+λ∈[0,1] et les deux bords inclus. Les92400 coefficients exacts sont
+reconstruits indépendamment ;56 simplexes,290 faces et493 chaînes sont
+audités. Cette inversion permet une reconstruction unique à λ fixé, sans
+prouver existence, absence ou unicité de racine critique. Aucun nouveau
+cas exclu :40 cas signés restent ouverts. Voir proofs/middle_support_determinant.md.
+
 ## Résultats38 — centre strict et exclusion universelle de CH
 
 CC38/FCL-191 réfute l’ordre entre modes x≤u,z≤w même lorsque les deux

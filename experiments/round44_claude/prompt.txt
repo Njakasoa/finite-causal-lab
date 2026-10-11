@@ -1,0 +1,37 @@
+Mission mathématique44, Claude Opus5.5High, effort high, un appel, délai1800s. Répondre en français avec preuve et limites. Aucun outil, aucune exécution à supposer, aucun fichier du dépôt joint ; tâche mathématique autonome autorisée. Ne revendiquer aucune nouveauté historique.
+
+OBJECTIF : traiter le support doux p10 dans l'ordre0<λ<ν<1 (nom A<B), motif dur1000/P10. C'est une branche centrale restante, pas le support p10 de l'ordre inverse. Chercher une exclusion énergétique ou une construction admissible vérifiable. Ne présupposer ni rationalité globale ni impossibilité. Un autre agent étudie les certificats exacts de faible degré ; root teste des candidats entiers IG et audite les domaines. Ta contribution doit être analytique : inégalité stationnaire, barrière, second ordre, contrainte de masse réellement nouvelle.
+
+ACQUIS43 : les supports doux BASπ0/p00 (autres colonnes) ont été exclus. Pour ces anciens supports seulement, D>0, C a une racine uniqueλ*>1/2 siC(1)<0, etH=L+G>0, oùG=NU−NX,ds=d0+d1,S=K00+2K01+K11,L=2ds′S−dsS′. On a NS=Dds²+G² et CS²=D²dsL+2GG′DS−G²(DS)′. G(1)≥0, ses zéros physiques ontC(1)=0. La continuité donneG(λ*)>0, contradictionν<1. Ce résultat nouveau a été reconstruit indépendamment. NE PAS transférer D>0, l'unicité deC, la borne1/2 ni H>0 au support44 sans preuve. L'identité2×2, elle, est générale. Les formulesΨ explicites de la tâche précédente étaient spécifiques aux supports bas ; elles ne sont PAS fournies ici pour éviter une substitution erronée.
+
+PARAMÈTRES : l,r,a,b entiers, s=±1, c=2l−r>0,h=2r−l>0 ; huit populations (l−a,a,r−b,b) et(l−a+s,a−s,r−b−s,b+s)≥1. α=a/l,ρ=b/r,αS=(a−s)/l,ρS=(b+s)/r ; f=(a−s/3)/l,g=(b+s/3)/r,μ1=2f+g,μ2=f+2g. t1=c/3,t2=h/3,T=(l+r)/3. Les variables de potentiel sontv=(x,y,z,u,w). Les huit valeurs sur catégories sont(0,x,y,y+z,0,u,0,w). Action avant observation, un transducteur pour toutes préparations/politiques, mémoire comptée sans graine externe gratuite ; les calculs ci-dessous concernent un programme limite IG déjà dérivé, pas un changement d'interface.
+
+BRANCHE : x=w=X>max(z,u)>0,λ=z/X,ν=u/X, y=X−zu/X=X(1−λν),0<λ<ν<1. Les bornes nécessaires sontX,z,u≤1/2,
+ u≥1/2−z−c(X−z)/(3l),
+ X≥1/2−X+h(X−z)/(3r).
+Doncν≥(l+r)(1−λ)/(3l), maisν>λ ne borne pasλloin0.
+
+COUPLAGE DUR (masses normalisées par t1) : colonnes de cube100,010,001,011 ont massesq00=2−2ρ−2αS+θ,2ρ−θ,2αS−θ,θ. Lignes10,20,01,11 ont masses1−ρS−η,η,ρS−v1+η,v1−η, oùv1=3μ1−3−θ. Toutes ces huit masses≥0 ; masses nulles permises. L'existence d'unη pour les marges donneθ∈J=[max(0,2ρ+2αS−2,3μ1−4),min(2ρ,2αS,3μ1−3)]. Leη effectif doit encore satisfaire la rangée w.
+
+NOUVEAU COUPLAGE DOUX p10/A<B (masses normalisées par t2). Triangle basα+ρS≤1 : cube100,110,101 de masses2−2α−2ρS,2α,2ρS. Triangle hautα+ρS≥1 : cube110,101,011 de masses2−2ρS,2−2α,2α+2ρS−2. Dans les deux cas lignes10,20,01. Leurs masses sont respectivement :
+ bas : 4−4ρ−2αS, 4ρ−3+αS, αS ;
+ haut : 6−4ρ−2α−2ρS−2αS, 4ρ−5+2α+2ρS+αS, αS.
+Toutes sont≥0. Les six marges imposent ces masses, y compris aux bords ; il ne reste aucun paramètre doux. Une preuve combinatoire de leur support seul n'exclut pas un optimum.
+
+MODÈLE QUADRATIQUE EXACT, en unités PHYSIQUES (pas les coordonnées inverses normalisées). Pour éviter toute ambiguïté, voici une construction par différences de valeurs. Numéroter les huit catégories de0à7. Poser
+ e0=e4=e6=(0,0,0,0,0),e1=(1,0,0,0,0),e2=(0,1,0,0,0),e3=(0,1,1,0,0),e5=(0,0,0,1,0),e7=(0,0,0,0,1).
+Pour un triplet de catégoriesw=(i,j,k), B_w=Σsurles3paires (e_i−e_j)(e_i−e_j)^T, répétitions comprises. Les colonnes dures correspondent aux triplets :
+ cube100→(1,2,4),010→(0,3,4),001→(0,2,5),011→(0,3,5) ;
+ ligne10→(1,0,6),20→(1,1,6),01→(0,0,7),11→(1,0,7).
+Les colonnes douces cube(I,J,K) correspondent au triplet(2+I,J,6+K). Une ligne(n,L) correspond ànfois3 puis2−nfois2, et4+L. Poser v0=(a,l,b,−(a−s),−(b+s)),w0=(−2α,2,2ρ,−αS,ρS). Alors
+ M(θ,η)=t1Σmassesdures B_w+t2Σmassesdouces B_w−2/(l+r)v0v0^T−2(l+r)/9 w0w0^T,
+ b5=(2a(1−f),−2s/3,2b(1−g),(a−s)(1−f),(b+s)(1−g)).
+Une stationnarité complète exige M(θ,η)v=b5 avec toutes les masses≥0 et les égalités de branche. La PSD deM vient d'un vrai couplage, pas des seules expressionsàθ=η0.
+
+RÉDUCTION : Pλ(X,U)=(X,X−λU,λX,U,X). K=Pλ^T M(θ,η)Pλ et d=Pλ^T b5 sont indépendants deθ,η par identité polynomiale. NX=K11d0−K01d1,NU=K00d1−K01d0,D=detK,N=d0NX+d1NU,C=N′D−ND′. SiD≠0 alors(X,U)=(NX,NU)/D. Toute stationnarité complète donneC=0. K11>0 est connu par les variations du singleton, maisD>0 doit être justifié ; D0 ne doit pas être perdu. L'identité d'enveloppe C=2(NU R̃_y−NX R̃_z), R̃=M(0,0)Pλ(NX,NU)−b5D, reste valable. Reconstruireθpar t1 NX θ=R̃_y ; puisη=−(R̃_y+R̃_w)/(t1 NX). Cette identité de masses est spécifique à la normalisationphysique écriteici, vérifier les facteurs si tu changes d'unités.
+
+On peut également restreindrex=w et écrireξ=(y,X,z,u),Ψ=Q^T M(0,0)Q,b'=Q^Tb5. h(ξ)=Xy−X²+zu=ξ^THξ,detH=1/16. Ψθ=Ψ−2t1θH ; la stationnarité4×4 estΨθξ=b',h=0. La rangée w reste séparée. Une singularitéΨθ4×4 n'équivaut pas àD0.
+
+DERNIÈRE REVUE CLAUDE : formeplanaireξ=X(1−λν,1,λ,ν),ψ=Ψξhat,m=2Hξhat. À la racine b'=Xψ−τm,τ=t1θX. Poserβν=b_z−νb_y>0 etV=ψ_z−νψ_y. AlorsX=βν/V et t1θ=(b_zψ_y−b_yψ_z)/βν ; les bornesJ deviennent six formesbilinéaires enλ,ν. Cette réduction est une piste ; ne présume pasΩvide. Degré faible n'est pas preuve de signe. Correctionsàconserver : C1<0 n'implique pas existence d'un zéro dans la boîte physique ; les filtresstricts enθ supposentdetΨθ≠0 ; les sixbornesJ ne remplacent pas la rangéew pourη.
+
+À LIVRER : une tentative développée et contrôlable sur ce NOUVEAU support. Idéalement exclusion universelle ou témoin stationnaire satisfaisant toutes masses, dominance etdualités ; sinon une identité/borne de faible degré qui réduit réellement le problème. Tout calcul manuel générique doit être étiqueté à vérifier, sans exécutioninventée. Une simple recommandation de refaire les tests déjà connus ne suffit pas. Distinguer contexte acquis et résultats démontrés ici.

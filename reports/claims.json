@@ -3714,6 +3714,30 @@
         "reports/round43_review.md"
       ],
       "novelty": "40cas signés restent ouverts,20aprèscomplément. Rationalité centrale générale, optimum IG irrationnel, priorité historique, portée majeure externe et formalisation compilée non établis."
+    },
+    {
+      "id": "FCL-202",
+      "statement": "MD44 : le déterminant du système projeté au support doux p10/A<B est strictement positif pour tout λ∈[0,1], sur les quatre domaines nécessaires (deux triangles, s±1).",
+      "hypotheses": "T3,k1,c=2l−r>0,h=2r−l>0 ; huit populations entières positives ; motif dur1000/P10, x=w=X>max(z,u)>0, ν>λ. Support doux contenu dans p10/A<B, masses nulles admises. Normalisation Mhat=9pq(p+q)M, bhat=3pq b.",
+      "dependencies": [
+        "56 simplexes des quatre domaines nécessaires39, couverture indépendante44",
+        "D divisible exactement par p+q",
+        "92400 coefficients Bernstein non négatifs de degrés(7,4)",
+        "Toutes faces nulles exclues par p,q,2p−q,2q−p strictement positifs ; les deux endpoints vérifiés"
+      ],
+      "status": [
+        "preuve analytique relue Sol6.1Max",
+        "modèle39 indépendant du producteur40, conversion combinatoire directe et inverse",
+        "24 mutations de certificat et4 mutations géométriques rejetées"
+      ],
+      "evidence": [
+        "proofs/middle_support_determinant.md",
+        "experiments/round44_middle/low_degree_inspection.json",
+        "experiments/round44/domain_verification.json",
+        "experiments/round44/determinant_verification_-1.json",
+        "experiments/round44/determinant_verification_1.json"
+      ],
+      "novelty": "Aucune exclusion de cas supplémentaire :40cas signés restent ouverts. Ne prouve ni existence/absence de selle, ni unicité critique, ni rationalité générale, ni nouveauté historique, ni formalisation compilée."
     }
   ]
 }

@@ -1,5 +1,13 @@
 # finite-causal-lab
 
+**Le système projeté du support médian p10/A<B est inversible.**
+[MD44](proofs/middle_support_determinant.md) établit D>0 sur les quatre
+domaines nécessaires et λ∈[0,1], bords inclus. Les92400 coefficients sont
+reconstruits indépendamment. Ce lemme ne ferme aucun cas :40 cas signés
+restent ouverts. Voir la [revue44](reports/round44_review.md).
+Validation ciblée44 PASS :415 tests,29 mutations et cinq contrôles nouveaux
+réellement reproduits depuis le lanceur global.
+
 **Les deux supports bas sont entièrement exclus sous leur contrat.**
 [LB43](proofs/lower_physical_obstruction.md) combine la racine unique42
 avec un certificat conditionnel : toute racine impose u>x, incompatible

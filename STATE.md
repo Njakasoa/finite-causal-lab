@@ -1,5 +1,14 @@
 # État reprenable — 11 octobre 2026
 
+## Tour44 en cours — p10 dans l’ordre u>z
+
+Base0b2d851 propre ;43 classé progrès vérifié. Sol6.1Max traite les
+certificats de p10/A<B, root la couverture et les candidats IG exacts.
+ClaudeOpus5.5High reçoit le nouveau modèle par différences de valeurs,
+un appel1800s sans document joint. LP42 n’est pas transféré à cette
+branche sans preuve ;40cas signés restent ouverts.
+
+
 ## Jalon43 validé — exclusion des supports bas
 
 LB43/FCL201 exclutπ0/p00 et leurs compléments sous le contrat précis :
@@ -1777,3 +1786,41 @@ Tour43 classé progrès vérifié :24cas signés nouveaux exclus,40restants.
 Prochaine cible : p10/A<B, avecν>λ, sans transférer gratuitement
 l’unicité LP42 à ces supports. Rationalité générale, priorité historique
 et portée majeure externe restent ouvertes ; objectif majeur actif.
+
+
+## Jalon44 — inversibilité du support médian p10/A<B
+
+MD44/FCL-202 : D>0 sur les quatre domaines nécessaires, pour λ∈[0,1],
+les deux bords inclus. 56 simplexes,92400 coefficients exacts reconstruits
+indépendamment,24 mutations de certificat et4 géométriques rejetées.
+Contre-revue analytique Sol6.1Max favorable. Aucun cas exclu par ce lemme ;
+40 cas signés restent ouverts. Rationalité générale et objectif majeur ouverts.
+
+Seize profils IG réalisés contrôlés exactement n'ont pas de racine critique
+dans(0,1) ; diagnostic borné uniquement. Les essais directs sur C et sur
+deux masses sont conservés comme échecs de représentation, sans conclusion
+de signe général. Claude44 a terminé en810,477s, délai1800s sans relance ;
+une erreur de transcription du prompt (v0_y=l au lieu de r) est documentée.
+Aucune conclusion de sa matrice erronée n’est incorporée. Son exemple symétrique
+est vérifié mais incompatible avec les fractions IG ; le filtre global
+reste conditionnel et ne donne aucune exclusion dans l’essai ciblé.
+
+## Validation44 ciblée PASS
+
+415 tests en48,996s. Le nouveau raccord du lanceur global exécute réellement
+les cinq contrôles44 vers un répertoire temporaire : PASS en37,070s.
+92400 coefficients,56 cartes,29 mutations distinctes rejetées (24 certificat,
+4 géométrie,1 manifeste). Inventaire82 entrées ;1978 fichiers historiques
+hors les six fichiers de suivi/lanceur inchangés ;201 affirmations préservées,
+registre202. Les lots scientifiques≤43 ne sont pas rejoués.
+
+Un Claude Opus5.5High (810,477s sur1800s), un Sol6.1Max. Erreur du prompt
+Claude documentée ; aucun résultat de matrice fautive accepté. La revue
+MD44 est persistée, la revue conditionnelle R3 reçue et intégrée ; tous
+les calculs sont terminés. Tour44 classé progrès vérifié structurel,
+sans nouveau cas exclu ni percée majeure. Les40 cas signés restent ouverts.
+
+Piste suivante : exploiter la comparaison globale d'énergie sous PSD et
+stationnarité, en distinguant le rang singulier et les contraintes physiques.
+Les correcteurs constants de masses déjà réfutés dans cette représentation
+ne doivent pas être relancés sans modification mathématique motivée.
