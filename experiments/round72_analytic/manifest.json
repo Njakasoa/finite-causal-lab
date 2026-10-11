@@ -1,0 +1,115 @@
+{
+  "status": "FROZEN_FAVORABLE_EXACT_REVIEW",
+  "base_commit": "89e7464eefa1509dead0900e7b59a75717d45023",
+  "owner": "/root/single_pair51",
+  "round": 72,
+  "scope": "Independent two-angle SC51 mixed domains, exact categorical companion bounds, twelve uniform CO exclusions with tight-column/support and diagonal raccord; null masses and singular matrices admitted. No universal H0/H1 coverage.",
+  "owned_files": [
+    {
+      "path": "experiments/round72_analytic/README.md",
+      "sha256": "db359ce834dc4d54cb43af1129ca171e75416dec79da954f5b40cdd19c0a509b"
+    },
+    {
+      "path": "experiments/round72_analytic/check.py",
+      "sha256": "dcb9ad2f8f566e8db5106592f18e1bc63ffe7f1f7eebdc590c64756bc4c76d45"
+    },
+    {
+      "path": "experiments/round72_analytic/circuits_and_domains.md",
+      "sha256": "fea86954f9c442f0399601f9ab172562715dcc15e47b1099f304c7736407d0e8"
+    },
+    {
+      "path": "experiments/round72_analytic/co_obstructions.md",
+      "sha256": "3364e0ec1f9a039149368d895fafdc5f54b87b87959bd16385123ddc25966a95"
+    },
+    {
+      "path": "experiments/round72_analytic/errors.md",
+      "sha256": "695ea383f061cafdaaa9149429ad9a26dd2a8b97c67fb9d26575a7a8cb1200aa"
+    },
+    {
+      "path": "experiments/round72_analytic/model.py",
+      "sha256": "2def843a53c62c31b03ffe1d0dbea9aa28ffbfd86fd511a9526da1ee4b444348"
+    },
+    {
+      "path": "experiments/round72_analytic/mx72_review.md",
+      "sha256": "bc5ffd92b008e398034447f6311cb84476dc30e5e7aa605dda8cc49e4b84aa25"
+    },
+    {
+      "path": "experiments/round72_analytic/review.md",
+      "sha256": "e749f54deda4de2b7add5069d6272d26135797f037e08c0345d710fb8a98be07"
+    },
+    {
+      "path": "experiments/round72_analytic/session.md",
+      "sha256": "8f70ad899ef151bcc704273324ffac6d3e342460bbe27b672daf7701348bd7ca"
+    },
+    {
+      "path": "experiments/round72_analytic/verification.json",
+      "sha256": "490d0feedd3c7510dbbdefa68cc0ea4a8ee5b1e52273166cf67d8abd8ac816a4"
+    }
+  ],
+  "read_dependencies": [
+    {
+      "path": "experiments/round51/soft_orders.json",
+      "sha256": "04dfb7dd41ef15bf2ffa2d126d58b50a8fec7d143f859aac22eb4e76ffd0b1c2"
+    },
+    {
+      "path": "experiments/round64_review/catalogue_alignment.md",
+      "sha256": "d2f58f06baf6569722d9e58660314815e5680f33809a1f9c249a44fafe5af631"
+    },
+    {
+      "path": "experiments/round64_review/double_link_bounds.md",
+      "sha256": "b686ee0a7fbe6ef1eddd3df0ef9206413e7f654740b1c9d67d9df9115c6a648f"
+    },
+    {
+      "path": "experiments/round64_review/inventory.json",
+      "sha256": "9f484b0fb48732ce7b9149cc0e309c0c522d2991442287374d059647d3b3f585"
+    },
+    {
+      "path": "proofs/double_link_integer_obstruction.md",
+      "sha256": "c5141d3569cfac91b3320f01d59f67ac41a238d1596e458ea48748b8ba1238d8"
+    },
+    {
+      "path": "proofs/global_contrast_order.md",
+      "sha256": "5169a435885b72d8aae9b10c13ff79507bae48716478731fc79d39f4d394135f"
+    },
+    {
+      "path": "proofs/mixed_co_obstructions.md",
+      "sha256": "d33c37eec40b93918c6cf0c082278d6e304b83b82b1be00a206be151633c46a2"
+    },
+    {
+      "path": "proofs/mixed_full_stationarity_reconstruction.md",
+      "sha256": "aebf8dc1d1c57119b678a5de203da38b1d1b2c33f067d85b4cb8e59de5cdfaff"
+    },
+    {
+      "path": "proofs/single_pair_support_reduction.md",
+      "sha256": "8a8f07b5c9a98ad603a18824240d899a7d145ed1c3cfbc41f05e879e909157c4"
+    },
+    {
+      "path": "proofs/singleton_stationarity_bounds.md",
+      "sha256": "eb35151ca8c098c80e12a413efc89539b91ddaffee18bcec45df523ecd167755"
+    }
+  ],
+  "commands": [
+    "python3 -B -m experiments.round72_analytic.check --output /tmp/round72_analytic_replay.json"
+  ],
+  "replay_archive": "experiments/round72_analytic/verification.json",
+  "replay_stable_exclusions": [],
+  "excluded_labels": [
+    50,
+    52,
+    53,
+    74,
+    75,
+    76,
+    77,
+    107,
+    108,
+    163,
+    172,
+    173
+  ],
+  "limits": [
+    "Thirty mixed labels remain, including26 outside H0/H1.",
+    "No CP feasibility or global optimum inferred from exposure alone.",
+    "No compiled formalization or external novelty audit."
+  ]
+}

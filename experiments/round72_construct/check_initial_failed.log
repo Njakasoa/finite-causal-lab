@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round72_construct/check.py", line 138, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round72_construct/check.py", line 101, in main
+    rows=model_checks()
+         ^^^^^^^^^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round72_construct/check.py", line 72, in model_checks
+    A,B=scalar_energy(data);same(A,data['A']);same(B,data['B'])
+                            ^^^^^^^^^^^^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round72_construct/model.py", line 27, in same
+    assert not (left-right).terms
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

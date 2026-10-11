@@ -1,0 +1,11 @@
+{
+  "status": "LOCAL_ASSERTION_FAILURE_PRESERVED",
+  "command": "python3 -B -m experiments.round72_review.inventory",
+  "assertion": "t_order==implied_t_order",
+  "cause": "SC51 is an abstract over-cover; some source t-orders contradict the actual mixed-circuit forced t, even after the second-hard-pair filter",
+  "resolution": "Keep the source contexts and mark exact forced-t-order contradictions separately instead of asserting realizability",
+  "source_sha256": {
+    "inventory.py": "a158ab0ba7b4abf37062a0ea75dfa15865e78e6fbda105e53f9ebe345868b35a",
+    "model.py": "44b17551f81a69696cbfda16923f205a1feba36f09fd90b6c0c10b1a52a852b8"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "status": "IMPLEMENTATION_ERROR_NOT_MATHEMATICAL_RESULT",
+  "command": "python3 -B - <<PY: reconstruct(48,-1,0,0,0)",
+  "error": "TypeError: unsupported operand type(s) for /: Poly and Fraction",
+  "cause": "Scalar k/direction must be formed before multiplying the Poly anchor; Poly deliberately has no division operation.",
+  "correction": "anchor*(k/direction)"
+}

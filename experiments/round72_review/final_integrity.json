@@ -1,0 +1,58 @@
+{
+  "status": "PASS_FINAL_FIVE_OUTPUT_DEPENDENCIES_AND_STATIC_OUTPUT_CONTRACTS",
+  "outputs": {
+    "inventory.json": {
+      "sha256": "ae8c8934f3df2fea735349b8d1a822a5fd0efb5b9ea9b91fc8728c17e04fe9ac",
+      "dependency_count": 4,
+      "status": "PASS_INDEPENDENT_MIXED_CARD_INVENTORY_AND_BOUNDED_EXPOSURE_SAMPLES"
+    },
+    "verification.json": {
+      "sha256": "e2e420d0f2dc48a0e58d7f4c3a350c489cdec6eeee78f94e8c50be8c49ed0a41",
+      "dependency_count": 6,
+      "status": "PASS_INDEPENDENT_EXACT_MIXED_STATIONARITY_IDENTITIES"
+    },
+    "exposure_verification.json": {
+      "sha256": "2a8f28ad141f4ed4b9745c555cf0fbdeed2be33d5ffc79fbcebc1ab7af8ac242",
+      "dependency_count": 8,
+      "status": "PASS_EXACT_ALL_SLACKS_AND_DIAGONAL_DOUBLE_LINK_SCOPE"
+    },
+    "co_verification.json": {
+      "sha256": "c0e5e11efc7d7842a8145a078cb5a768e09bc84e7a6012da71cc9b7ea0b46edd",
+      "dependency_count": 7,
+      "status": "PASS_INDEPENDENT_CATEGORY_CO_OBSTRUCTIONS_TWELVE_MIXED_LABELS"
+    },
+    "points.json": {
+      "sha256": "4c575a6c37c9e62b30f28048b29923f6e1dd10b12a87c2ef9b27c0237bf8cafd",
+      "dependency_count": 4,
+      "status": "PASS_BOUNDED_EXACT_EXPOSURE_AND_MARGIN_WITNESSES"
+    }
+  },
+  "write_contracts": {
+    "inventory.py": {
+      "single_write_target": "args.output",
+      "source_sha256": "86f5d396fc3dd219ccde0cf88435aadeaf1f390d9fa15dddde9f09f09810b2f3"
+    },
+    "check.py": {
+      "single_write_target": "args.output",
+      "source_sha256": "9e79ddd3936c0799bad0702f1a2c78f10f1a1929fb6aceb79b21a334aca6e98a"
+    },
+    "exposure_check.py": {
+      "single_write_target": "args.output",
+      "source_sha256": "61d4a1b3add44bc1c5015d3f5dc6f14b593e72b03b3d827830b33d90320a23b2"
+    },
+    "co_check.py": {
+      "single_write_target": "args.output",
+      "source_sha256": "8ae533757507674568e6cb84510d12bfc3850ddbecd2ee9802b8ffcdcbfe3d78"
+    },
+    "point_check.py": {
+      "single_write_target": "args.output",
+      "source_sha256": "22d6d748c3bb4fbc413e04f39c06e9ad72d14fd1f62b400a9c17fd410cdaa5e2"
+    }
+  },
+  "initial_failure_source_copies_match": true,
+  "read_dependencies_count": 21,
+  "all_read_dependency_hashes_match": true,
+  "root_comparison_input_matches": true,
+  "scientific_calculation_repeated_for_integrity": false,
+  "temporary_replays_left_to_root_runner": true
+}

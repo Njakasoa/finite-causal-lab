@@ -1,0 +1,121 @@
+{
+  "status": "FAVORABLE_EXACT_INDEPENDENT_REVIEW",
+  "base_commit": "89e7464eefa1509dead0900e7b59a75717d45023",
+  "owner": "/root/non_above69_review",
+  "configuration": "Sol6.1Max inherited",
+  "owned_directory": "experiments/round72_review",
+  "runtime": "Python standard library; fractions.Fraction; one calculation at a time; alarm540seconds",
+  "new_root_analytic_construct_imports": false,
+  "other_leaf_manifests_read_before_freeze": false,
+  "scientific_results": {
+    "mixed_labels": 42,
+    "raw_contexts": 80,
+    "normalized_contexts": 48,
+    "physical_raw_contexts": 70,
+    "physical_normalized_contexts": 42,
+    "signed_overcover": 96,
+    "physical_signed_contexts": 84,
+    "mass_numerators": 1344,
+    "canonical_hashes_compared": 1920,
+    "mutations_rejected": 4,
+    "exposure_domains": 98,
+    "exposure_off_support_slacks": 1372,
+    "exposure_bernstein_slots": 6696,
+    "exposure_positive_slots": 3682,
+    "diagonal_extra_columns": 28,
+    "CO_labels": [
+      50,
+      52,
+      53,
+      74,
+      75,
+      76,
+      77,
+      107,
+      108,
+      163,
+      172,
+      173
+    ],
+    "CO_category_pair_bounds": 115,
+    "CO_bernstein_slots": 176,
+    "CO_positive_slots": 87,
+    "CO_conditional_identities": 36,
+    "remaining_mixed_labels": 30,
+    "remaining_outside_alignment_labels": 26,
+    "bounded_witnesses": 116,
+    "bounded_signed_contexts": 140,
+    "bounded_population_max": 12
+  },
+  "proofs_sha256": {
+    "proofs/mixed_full_stationarity_reconstruction.md": "aebf8dc1d1c57119b678a5de203da38b1d1b2c33f067d85b4cb8e59de5cdfaff",
+    "proofs/mixed_co_obstructions.md": "d33c37eec40b93918c6cf0c082278d6e304b83b82b1be00a206be151633c46a2"
+  },
+  "read_dependencies_sha256": {
+    "experiments/round51/soft_orders.json": "04dfb7dd41ef15bf2ffa2d126d58b50a8fec7d143f859aac22eb4e76ffd0b1c2",
+    "experiments/round64_review/inventory.json": "9f484b0fb48732ce7b9149cc0e309c0c522d2991442287374d059647d3b3f585",
+    "experiments/round64_review/inventory.py": "682ab8437eab388114c852e14c027773c7cd17ac78dd11066f909b12921cb031",
+    "experiments/round62_pure_cube/universal_polynomial.py": "df5ff9503a3d119b6a862c9a73aa718c9549c0d72db91c242503b869469638ec",
+    "proofs/single_pair_support_reduction.md": "8a8f07b5c9a98ad603a18824240d899a7d145ed1c3cfbc41f05e879e909157c4",
+    "proofs/single_pair_soft_catalogue.md": "bb5cab6f1f80cafe119ab929bb8eca8ca742bd1a1253c219cc68085483ecc831",
+    "experiments/round51_circuits/proof.md": "faa6f3be08fdab4780b1aa3d41c3b1c5de76e3dd4b174fdf2d90a8d95cdd1226",
+    "experiments/round51_circuits/errors.md": "cb56e5c50ffbea9191d18c0d3835ad3568bc65f85d3e2a8fef1f5dabb5d77b56",
+    "proofs/double_link_integer_obstruction.md": "c5141d3569cfac91b3320f01d59f67ac41a238d1596e458ea48748b8ba1238d8",
+    "proofs/global_contrast_order.md": "5169a435885b72d8aae9b10c13ff79507bae48716478731fc79d39f4d394135f",
+    "proofs/canonical_contrast_order.md": "3e8ed67805d50885090b2dfc9c609a33dd84fe736ccebba959005039149fd781",
+    "experiments/round60/exposure_stationarity.md": "86e47fe7b6a3e788fadbb73a7fd519eadb7acc80171d2fdc7a70d9378b4e294e",
+    "reports/round71_next_steps.md": "a53b648e60e4bbae7175f1106c63ead07f361bf0a67c068895cab3252c161f2a",
+    "experiments/round72/full_stationarity.py": "22083904b9b441febe646636338273eda105d5f6b1da25a6c5cb8d8f6129f2fc",
+    "experiments/round72/check_full_stationarity.py": "02d37f645c1cc1c8c44109643f2f4c1d0ffc8c8ce5228c74f91fb07077bc87fd",
+    "experiments/round72/full_stationarity_verification.json": "e9cc96636128e127b1fe9d8b6fcb456196feda6eda2b2b17c031afd55659d1a0",
+    "experiments/round72_analytic/model.py": "2def843a53c62c31b03ffe1d0dbea9aa28ffbfd86fd511a9526da1ee4b444348",
+    "experiments/round72_analytic/co_obstructions.md": "3364e0ec1f9a039149368d895fafdc5f54b87b87959bd16385123ddc25966a95",
+    "experiments/round72_analytic/circuits_and_domains.md": "fea86954f9c442f0399601f9ab172562715dcc15e47b1099f304c7736407d0e8",
+    "proofs/mixed_full_stationarity_reconstruction.md": "aebf8dc1d1c57119b678a5de203da38b1d1b2c33f067d85b4cb8e59de5cdfaff",
+    "proofs/mixed_co_obstructions.md": "d33c37eec40b93918c6cf0c082278d6e304b83b82b1be00a206be151633c46a2"
+  },
+  "mutable_tracking_excluded": [
+    "README.md",
+    "STATE.md",
+    "RESEARCH_QUESTION.md",
+    "reports/claims.json",
+    "reproduce.py",
+    "experiments/round4/entropy_provenance.json"
+  ],
+  "replay_modules": [
+    {
+      "module": "experiments.round72_review.inventory",
+      "output_archive": "inventory.json"
+    },
+    {
+      "module": "experiments.round72_review.check",
+      "output_archive": "verification.json",
+      "extra_arguments": [
+        "--root-verification",
+        "experiments/round72/full_stationarity_verification.json"
+      ]
+    },
+    {
+      "module": "experiments.round72_review.exposure_check",
+      "output_archive": "exposure_verification.json"
+    },
+    {
+      "module": "experiments.round72_review.co_check",
+      "output_archive": "co_verification.json"
+    },
+    {
+      "module": "experiments.round72_review.point_check",
+      "output_archive": "points.json",
+      "extra_arguments": [
+        "--population-bound",
+        "12"
+      ]
+    }
+  ],
+  "all_replays_output_only": true,
+  "compiled_formalization": false,
+  "global_alignment_closed": false,
+  "new_CP_realization_claimed": false,
+  "new_primary_priority_claimed": false,
+  "root_final_documentary_authorization": "Final stable versions message; root favorable exposure_check,co_check,category results and DL65; freeze authorized after documents/dependency verification"
+}
