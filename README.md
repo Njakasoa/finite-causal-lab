@@ -1,5 +1,12 @@
 # finite-causal-lab
 
+**La branche à deux paires dures est exclue sous le contrat TP39.**
+[LC50](proofs/low_collision_obstruction.md) ferme la collision basse complète
+par164835coefficients exacts. [TP50](proofs/two_hard_pair_exclusion.md)
+raccorde les104cas de collision aux240cas hors collision déjà couverts.
+La branche à une paire dure et la rationalité générale restent ouvertes.
+Voir la [revue50](reports/round50_review.md) ; aucune priorité historique revendiquée.
+
 **Le catalogue de 240 cas hors collision est maintenant entièrement couvert.**
 Les quatre résultats49 ferment les14cas signés restants :
 [ML49](proofs/middle_low_minus_obstruction.md),

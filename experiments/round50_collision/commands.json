@@ -1,0 +1,31 @@
+{
+  "base": "fbb9428",
+  "language": "Python standard library and Fraction",
+  "process_policy": "One mathematical calculation at a time; alarm530s per process",
+  "commands": [
+    {
+      "command": "python3 -B experiments/round50_collision/domain.py",
+      "result": "PASS;21/6vertices,35/2simplexes"
+    },
+    {
+      "command": "python3 -B experiments/round50_collision/check_reduction.py",
+      "result": "PASS;32marginal identities,44polynomial identities,154faces,282chains,5mutations",
+      "elapsed_seconds": 1.1302242789970478
+    },
+    {
+      "command": "python3 -B experiments/round50_collision/build.py",
+      "result": "PACKAGED_ROOT_RECORDS;164835coefficients;independent verification follows"
+    },
+    {
+      "command": "python3 -B experiments/round50_collision/check.py",
+      "result": "PASS;164835coefficients,132683positive,32152zero,1147parameter faces,37rational evaluations,22certificate mutations",
+      "elapsed_seconds": 7.097227832011413
+    },
+    {
+      "command": "python3 -B experiments/round50_collision/asymptotic_probe.py",
+      "result": "PRESERVED_DIAGNOSTIC;negative pureC/T with feasible masses but ST violation"
+    }
+  ],
+  "root_construction": "experiments/round50_scalar/check_J_charts.py/.json;37records compared independently",
+  "non_claims": "No CP realization for arbitrary relaxed point; no physical counterexample; no general rationality or historical novelty"
+}

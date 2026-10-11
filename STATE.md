@@ -2061,3 +2061,56 @@ Le catalogue240horscollision est fermé :14nouveauxcas exclus,0restant.
 Cette clôture régionale ne prouve pas encore la rationalité générale,
 ni une priorité historique. L'objectif majeur reste actif ; le prochain
 raccord porte sur la collision complète et les autres branches globales.
+
+## Tour50 en cours — collision complète
+
+Basefbb9428 ; lots≤49 gelés. La projection scalaire suru=z,w=x conserve
+le couplage libreκ et annule exactement les variationsθ,η,κ sur la courbe.
+La faisabilité des masses douces donne3≤4ρ+αS≤4. Les domaines fermés
+ont35cartes s− et2cartes s+. Deux reconstructions, par paires et parcomptes,
+concordent surles matrices, marges etpolynômes.
+
+Le critique purC/T échoue enreprésentationBernstein surles domainescontinus,
+malgré1373profils entiers finis de signepositif. L'obstructionphysiqueJ/T,
+avecJ=3qλC−2B(1−λ)²Q, passe les37cartes pourλ∈(1/3,1).
+Contrôle indépendantPASS :164835coefficients,1147faces,37évaluations,
+44identités polynomiales et32marginales ;22mutationscertificat et5réduction.
+La preuve sansdivision etla contre-revue du raccord sont en finalisation.
+
+Le raccord conditionnel vérifie104cas signés de collision,24certificats
+Farkasdirects etleurs compléments, sixidentités de prix. Il vise l'exclusion
+de toute la brancheTP39àdeuxpairesdures, pasla rationalité générale ni les
+branches àune seulepaire. Claude50 autorisé explicitement après refus du
+contrôle automatique : ununiqueappelOpus5.5High sanslimite de durée reste
+en cours, sansinterruption nirelance. Objectifmajeur actif.
+
+## Jalon50 — branche à deux paires dures fermée sous contrat
+
+LC50/FCL213 exclut la collision basse complète, masse libre et matrices
+singulières incluses. Le certificat J/(p+q)>0 contredit la stationnarité
+et ST sans division :164835coefficients exacts,37cartes,1147faces.
+TP50/FCL214 raccorde les104cas signés de collision aux240cas hors collision
+déjà fermés. La contre-revue Sol6.1Max est favorable.
+
+Un appel ClaudeOpus5.5High autorisé, terminé en1066,409s sans limite de
+durée ;24identités sélectionnées vérifiées. Un facteurλ manquant dans
+une reconstruction de masse est détecté et conservé dans l’audit. Aucune
+exclusion universelle n’est importée de cette réponse.
+
+La branche à une paire dure, les populations absentes et le raccord global
+restent ouverts. Aucune irrationalité IG, priorité historique ou formalisation
+compilée établie. Objectif majeur actif ; voir reports/round50_next_steps.md.
+
+## Validation50 finale PASS
+
+Les cinq nouveaux contrôles sont réellement rejoués depuis le lanceur
+global en8,260s (validation totale8,432s) :164835coefficients,1147faces
+paramétriques,104cas de collision,107identités comptées sans double emploi
+et32mutations rejetées. Inventaire2144entrées,2373fichiers historiques
+hors six fichiers de suivi/lanceur préservés ;212anciennes affirmations
+conservées, registre214. La suite415tests dujalon45 n’est pas relancée ;
+ses sources et tous les anciens certificats restent inchangés.
+
+Tous les processus50 sont terminés. La clôture TP50 concerne uniquement
+la branche à deux paires dures sous contrat. Objectif majeur actif ;
+la branche à une paire dure reste la prochaine cible.

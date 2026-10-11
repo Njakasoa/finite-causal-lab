@@ -3985,6 +3985,50 @@
         "experiments/round49/coverage_after.json"
       ],
       "novelty": "Aucun texteprimaire nouveau audité ; aucune priorité historique, rationalité générale ouformalisation compilée revendiquée."
+    },
+    {
+      "id": "FCL-213",
+      "statement": "LC50 : exclusion du support complet de collision basse u=z, avec les quatre lignes douces et leur masse libre.",
+      "hypotheses": "Interface IG/CP inchangée ; T3,k1,c,h>0, huit populations entières positives, contrat TP39 : motif dur1000/P10 ou complément1110, x=w=X>max(z,u)>0 ; masses nulles et matrices singulières admises. u=z=λX, 0<λ<1 ; support doux cube100,110,101 et lignes10,20,01,11, ou complément.",
+      "dependencies": [
+        "Stationnarité radiale et tangente XA=B, XA′=2B′ sans division",
+        "ST impose Q≥0 et λ>1/3 ; J=3qλC−2B(1−λ)²Q≤0",
+        "Certificat J/(p+q)>0 sur les37cartes des deux signes"
+      ],
+      "status": [
+        "preuve analytique et vérification rationnelle exacte",
+        "164835coefficients reconstruits indépendamment ;1147faces paramétriques ;22mutations du certificat et5de réduction rejetées",
+        "contre-revue root favorable"
+      ],
+      "evidence": [
+        "proofs/low_collision_obstruction.md",
+        "experiments/round50_collision/verification.json",
+        "experiments/round50_collision/reduction_verification.json",
+        "experiments/round50/lc50_root_review.md"
+      ],
+      "novelty": "Aucune priorité historique ni formalisation compilée revendiquée ; exclusion sous contrat, pas de rationalité générale."
+    },
+    {
+      "id": "FCL-214",
+      "statement": "TP50 : exclusion complète de la branche à deux paires dures sous le contrat TP39, collisions comprises.",
+      "hypotheses": "Interface IG/CP inchangée ; T3,k1,c,h>0, huit populations entières positives, contrat TP39 : motif dur1000/P10 ou complément1110, x=w=X>max(z,u)>0 ; masses nulles et matrices singulières admises. Support doux exposé arbitraire du catalogue TP39.",
+      "dependencies": [
+        "240cas hors collision couverts au round49",
+        "104cas signés de collision : LC50,CU38,LB43,TP39,P1148,EX49 et certificats affines",
+        "Identité p10=p01 et cinq écarts strictement positifs :13phases de collision, complément explicite"
+      ],
+      "status": [
+        "preuve analytique par raccord des théorèmes et couverture exacte",
+        "24certificats de Farkas directs rejoués ;6identités de seuils ;4mutations rejetées",
+        "contre-revue Sol6.1Max favorable"
+      ],
+      "evidence": [
+        "proofs/two_hard_pair_exclusion.md",
+        "experiments/round50/collision_catalogue.json",
+        "experiments/round50/collision_coverage_verification.json",
+        "experiments/round50/tp50_sol_review.md"
+      ],
+      "novelty": "Branche à une paire dure et populations absentes non couvertes. Rationalité générale, priorité historique et formalisation compilée non établies."
     }
   ]
 }
