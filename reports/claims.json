@@ -4859,6 +4859,57 @@
         "reports/round73_validation.json"
       ],
       "novelty": "Contre-exemples classiques et contrôle de transposition ; aucune nouveauté mathématique revendiquée, aucun changement aux résultats72."
+    },
+    {
+      "hypotheses": "IG/CP/PB, T=3, huit populations entières strictement positives, c=2l-r>0,h=2r-l>0, hard1000 strict, exactement une paire dure utilisable, sept colonnes douces tendues pour un même dual ; masses nulles et matrices singulières admises. Angles a=z/X,b=u/X indépendants. Aucun transfert par simple inclusion aux sous-supports.",
+      "novelty": "Conséquences locales certifiées des modèles archivés ; aucun audit primaire externe de priorité nouveau, aucune percée majeure revendiquée.",
+      "id": "FCL-248",
+      "statement": "Les branches signées49-,51-,109+,145-,165-,189-,191-,193-,207-,209- sont exclues uniformément par dix identités Farkas de marges ; le raccord diagonal109+ utilise séparément DL65.",
+      "dependencies": [
+        "SC51 et inventaire64",
+        "MX72 pour le support effectif",
+        "DL65 sur la diagonale109+"
+      ],
+      "status": [
+        "Preuve analytique et vérification rationnelle directe des 140 poids de colonnes et 50 coefficients de marges",
+        "Contre-vérification indépendante depuis les huit catégories",
+        "Aucun signe opposé fermé par ces seules identités",
+        "Aucune formalisation compilée"
+      ],
+      "evidence": [
+        "experiments/round74_analytic/margin_certificate.json",
+        "experiments/round74_analytic/margin_verification.json",
+        "experiments/round74/margin_covector_verification.json",
+        "experiments/round74_review/verification.json",
+        "proofs/mixed_mass_obstructions.md"
+      ]
+    },
+    {
+      "hypotheses": "IG/CP/PB, T=3, huit populations entières strictement positives, c=2l-r>0,h=2r-l>0, hard1000 strict, exactement une paire dure utilisable, sept colonnes douces tendues pour un même dual ; masses nulles et matrices singulières admises. Angles a=z/X,b=u/X indépendants. Aucun transfert par simple inclusion aux sous-supports.",
+      "novelty": "Conséquences locales certifiées des modèles archivés ; aucun audit primaire externe de priorité nouveau, aucune percée majeure revendiquée.",
+      "id": "FCL-249",
+      "statement": "Les cartes mixtes144 et145 sont exclues pour les deux signes :144-/144+/145+ par contradiction de masse au stationnaire complet,145- par FCL-248. Restent28 cartes mixtes,24 hors H0∪H1.",
+      "dependencies": [
+        "FCL-248 pour145-",
+        "MX72 : B>0, numérateur N00 et Ga=Gb=0",
+        "Raccord dual72 du contenu effectif du support"
+      ],
+      "status": [
+        "Preuve analytique par P=-N00+cGa+dGb>0",
+        "Certificat rationnel couvrant90 simplexes,329670 positions Bernstein,310915 positives,79 faces nulles physiquement exclues",
+        "Couverture, masse et coefficients reconstruits indépendamment puis conversion inverse exacte",
+        "Construction et deux contrelectures Sol 6.1 Max favorables ; aucune formalisation compilée",
+        "Aucune couverture générale H0∪H1 ni changement de degré"
+      ],
+      "evidence": [
+        "experiments/round74_construct/certificate.json",
+        "experiments/round74_construct/verification.json",
+        "experiments/round74_review/verification.json",
+        "experiments/round74_analytic/mass_obstruction_review.md",
+        "proofs/mixed_mass_obstructions.md",
+        "reports/round74_review.md",
+        "reports/round74_validation.json"
+      ]
     }
   ],
   "external_source_audits": [

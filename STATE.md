@@ -1,5 +1,42 @@
 # État reprenable — 12 octobre 2026
 
+## Jalon 74 — deux cartes mixtes supplémentaires exclues
+
+MM74 ferme les cartes 144 et 145 pour les deux signes, sous IG/CP/PB, T=3,
+huit populations entières positives, c,h>0, hard1000 strict, une paire dure
+utilisable et sept colonnes douces tendues pour le même dual. Les masses
+nulles, singularités et deux contrastes indépendants sont conservés.
+
+FCL-248 rend explicites dix obstructions signées de marges par covecteurs
+Farkas exacts. FCL-249 ferme 144−/144+/145+ par la masse douce ligne00 et
+les deux gradients, puis utilise 145− de FCL-248. Le certificat et sa
+reconstruction indépendante couvrent 90 simplexes, 329 670 positions de
+coefficients Bernstein, 310 915 positifs et 79 faces nulles non physiques.
+La frontière a=b n’ajoute aucune colonne pour 144/145 ; 109+ utilise DL65
+sur sa diagonale, sans supprimer silencieusement une masse additionnelle.
+
+Restent 28 étiquettes mixtes, 24 hors H0∪H1, et 47 contextes signés après les
+obstructions 74. Les quatre compatibles 113, 161, 164, 165 n’ont pas pour autant
+une réalisation ou optimalité démontrée. Les 158 supports sans circuit,
+populations absentes et raccord global restent ouverts. Borne universelle 32
+et degré maximal certifié 6 inchangés. Pas de formalisation compilée,
+priorité externe nouvelle ou percée majeure établie. Objectif majeur actif.
+
+Trois agents Sol 6.1 Max ont assuré construction et contre-vérifications.
+Le contrôle de jauges PB vérifie 60 identités de contextes signés, sans
+nouvelle exclusion. Claude Opus 5.5 High est prévu avec un timeout d’une heure pour
+ce problème approfondi, mais le contrôle automatique a rejeté l’envoi du
+nouveau payload interne 74 avant création du processus ; autorisation
+spécifique demandée et en attente. Aucun contenu 74 transmis à Claude.
+Voir proofs/mixed_mass_obstructions.md et reports/round74_review.md.
+
+Validation74 finale PASS : huit contrôles réellement rejoués depuis le
+raccord global en 60.706 s. Les 3 581 fichiers historiques hors
+six fichiers de suivi et les 247 affirmations antérieures sont préservés ;
+registre 249, inventaire 3 679 empreintes. Les trois agents74 ont terminé.
+Les 415 tests historiques inchangés ne sont pas relancés. Voir
+reports/round74_validation.json et experiments/round74/session_terminal.md.
+
 ## Jalon 73 — complément d’audit public OpenAI math
 
 Deux agents Luna Max ont examiné la mémoire finie (famille 140), le transport
