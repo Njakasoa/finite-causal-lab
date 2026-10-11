@@ -1,0 +1,67 @@
+{
+  "status": "PASS_THREE_TEMPORARY_REPLAYS_AND_NO_ARCHIVE_WRITE",
+  "created_at_utc": "2026-10-11T21:43:23.895248+00:00",
+  "owned_files_unchanged_during_replays": 24,
+  "snapshot_sha256": {
+    "experiments/round71_review/README.md": "df202c486ec2fd1826c55b14c048198c5bf0254980bf46d134bb6706058811a9",
+    "experiments/round71_review/algebra.py": "dd3d4ee48a231756413d25650b965814088cc0dd1bf4684ddaa12430551709ee",
+    "experiments/round71_review/audit.md": "6935ed479aa56609ba482dc9265a1dea906c18d54ade152621038eecba47603d",
+    "experiments/round71_review/candidate_separator_check.log": "1d188f6635f0e1160dbbc58e53413830dfae6d0565922b5b85c6e204719f4ff8",
+    "experiments/round71_review/candidate_separator_verification.json": "5316fc8807221fd39885a1ea7210397cef073a3b0b92df9ce49e4c7c110578fe",
+    "experiments/round71_review/check.log": "953be94542d2839322d3653ee1223c1dcf8b5a4cfa3ff0aa3966ebd967440b62",
+    "experiments/round71_review/check.py": "a59746dcb75794afd15c52c5ad442774627a5e0173b3260d9782c749dba654f8",
+    "experiments/round71_review/identities.md": "37fceb52755c9d4e563ac06b1a30a809c2f6e5524daa3000169fd9751a41c41f",
+    "experiments/round71_review/initial_check_failed.log": "39ba636af63414e10c3ae630c975bce732c1f0bee328a5ed21d362a78ae453de",
+    "experiments/round71_review/initial_check_failed.py": "23ea9f6e0a04b671ec5605c488115a150205af385360545ca9ba3ad05e9c7cd3",
+    "experiments/round71_review/initial_comparison_failure.json": "05affcff927e81823012f236c4bbeaa3df03158e542928422912d968ee947479",
+    "experiments/round71_review/initial_probe.json": "e636b45ed83db5abe2754996265ce1fcb18cbe72fd360686aafbd7331b1c7dad",
+    "experiments/round71_review/initial_probe.log": "b3be032b87486080efe6d3f6345b8ea8044fea8c9c7b89787eb3b090768374f1",
+    "experiments/round71_review/initial_separator_check.py": "5a661a13dd85ec40cf88c6c7ea0bc9c3e3c70c061894ce990559bde822f23601",
+    "experiments/round71_review/initial_tools.py": "c88ebe65c11ff29ba1b35b54cfae228584e48e231941b304378a4e17cbd7ed40",
+    "experiments/round71_review/probe.json": "18a4ed88eff21a89c916039ac82e70f291af79764942bc6dd18158ff53071dbf",
+    "experiments/round71_review/probe.log": "60f948af9ee07f7a0652dbfe5f7a532165a76f3f5a44f2abe88563c3d1346040",
+    "experiments/round71_review/probe.py": "fdc953ac00e55399534818aaabeef84be78c3aca5c6666aeaa4e07b7421c1750",
+    "experiments/round71_review/separator_check.log": "f408a8b93f22c63185a989c341d698a206625c4f36dc5e0de25781e52cd5eb42",
+    "experiments/round71_review/separator_check.py": "fecee7e96db50ca6d1524d5904c7f9a764216b31ab91f3ae644b6c14bd2af8cc",
+    "experiments/round71_review/separator_verification.json": "c541757cc930c5da477c8ec8403dcef9d16cb4691bc1183036dbf96ad55d99c1",
+    "experiments/round71_review/session.md": "5f6e2ce42796555a891098614a7e2a4750e134ae13e20dcb8240891ef7872943",
+    "experiments/round71_review/tools.py": "4506ba4d3127c1e6ef92dd64d893a9784ccd191602a31c3ec57b97ac9ed8e05c",
+    "experiments/round71_review/verification.json": "79a0d873b073acfebb3590e7177e7cea9f4127bcc890998d9b7ba7d21b7d3812"
+  },
+  "replays": [
+    {
+      "command": "python3 -B -m experiments.round71_review.check --root-verification experiments/round71/verification.json --output /tmp/round71_integer_review_replay.json",
+      "archive": "experiments/round71_review/verification.json",
+      "temporary_output": "/tmp/round71_integer_review_replay.json",
+      "archive_sha256": "79a0d873b073acfebb3590e7177e7cea9f4127bcc890998d9b7ba7d21b7d3812",
+      "temporary_output_sha256": "c3aaeb91f19764f4ebafdf09a20c912dcf8d9bf576774e4fc9ee189906e7e4b8",
+      "terminal_status": "PASS_INDEPENDENT_EXACT_INTEGER_PROFILE_RESULTANT_26_CELLS",
+      "elapsed_seconds": 48.051134078006726,
+      "comparison": "EXACT_JSON_EQUAL_EXCEPT_ELAPSED_SECONDS"
+    },
+    {
+      "command": "python3 -B -m experiments.round71_review.separator_check --output /tmp/round71_separator_review_replay.json",
+      "archive": "experiments/round71_review/separator_verification.json",
+      "temporary_output": "/tmp/round71_separator_review_replay.json",
+      "archive_sha256": "c541757cc930c5da477c8ec8403dcef9d16cb4691bc1183036dbf96ad55d99c1",
+      "temporary_output_sha256": "0e85f472191c9a23fcb45bdc7ec5d87b1cfb7c26afa277c71e36eab9ead42799",
+      "terminal_status": "PASS_INDEPENDENT_EXACT_THETA_EXPOSURE_SEPARATORS_THREE_BOXES",
+      "elapsed_seconds": 0.5992010229965672,
+      "comparison": "EXACT_JSON_EQUAL_EXCEPT_ELAPSED_SECONDS"
+    },
+    {
+      "command": "python3 -B -m experiments.round71_review.probe --output /tmp/round71_combination_review_replay.json",
+      "archive": "experiments/round71_review/probe.json",
+      "temporary_output": "/tmp/round71_combination_review_replay.json",
+      "archive_sha256": "18a4ed88eff21a89c916039ac82e70f291af79764942bc6dd18158ff53071dbf",
+      "temporary_output_sha256": "4dac16cb9c5627c78dbaebbdef730d17bbe2350d02f9888a2d700bfd3e7bd2e1",
+      "terminal_status": "BOUNDED_EXACT_INDEPENDENT_COMBINATION_PILOT",
+      "elapsed_seconds": 0.31589786597760394,
+      "comparison": "EXACT_JSON_EQUAL_EXCEPT_ELAPSED_SECONDS"
+    }
+  ],
+  "simultaneous_computations": 1,
+  "only_output_argument_written": true,
+  "bytecode_disabled": true,
+  "scientific_dependencies_unchanged": true
+}

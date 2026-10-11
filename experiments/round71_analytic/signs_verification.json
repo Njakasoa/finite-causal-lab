@@ -1,0 +1,225 @@
+{
+  "status": "INDEPENDENT_EXACT_SIGN_CERTIFICATE_PASS",
+  "certificate_path": "experiments/round71_construct/certificate.json",
+  "certificate_sha256": "e5fd6d2654cef626e1b82eb303966409274cbe8121632baefde5353c3f6d3aba",
+  "cases": [
+    {
+      "k": 2,
+      "z_interval": [
+        "7/8",
+        "8/5"
+      ],
+      "L_coefficients": [
+        "8",
+        "-2"
+      ],
+      "reconstructed_identities": 4,
+      "rows": {
+        "A1": {
+          "slots": 390,
+          "positive": 390,
+          "minimum": "274640625/16384",
+          "inverse_identity": true
+        },
+        "E": {
+          "slots": 390,
+          "positive": 387,
+          "minimum": "-7191293115234375/134217728",
+          "inverse_identity": true
+        },
+        "Fexp": {
+          "slots": 390,
+          "positive": 313,
+          "minimum": "-208106496/15625",
+          "inverse_identity": true
+        },
+        "Ftheta": {
+          "slots": 390,
+          "positive": 387,
+          "minimum": "-408768240234375/67108864",
+          "inverse_identity": true
+        }
+      },
+      "witness": {
+        "exposure_multiplier": "10000",
+        "theta_multiplier": "1",
+        "slots": 390,
+        "minimum": "3109507365234375/134217728"
+      },
+      "necessary_signs": "A1>0; Fexp=A1(T-t)>=0; Ftheta=A1*Nh>=0 at angular=0",
+      "singular_matrices_allowed": true,
+      "zero_hard_mass_allowed": true
+    },
+    {
+      "k": 2,
+      "z_interval": [
+        "8/5",
+        "2"
+      ],
+      "L_coefficients": [
+        "0",
+        "3"
+      ],
+      "reconstructed_identities": 4,
+      "rows": {
+        "A1": {
+          "slots": 390,
+          "positive": 390,
+          "minimum": "380215296/15625",
+          "inverse_identity": true
+        },
+        "E": {
+          "slots": 390,
+          "positive": 390,
+          "minimum": "13392533249851392/48828125",
+          "inverse_identity": true
+        },
+        "Fexp": {
+          "slots": 390,
+          "positive": 313,
+          "minimum": "-42768",
+          "inverse_identity": true
+        },
+        "Ftheta": {
+          "slots": 390,
+          "positive": 389,
+          "minimum": "0",
+          "inverse_identity": true
+        }
+      },
+      "witness": {
+        "exposure_multiplier": "0",
+        "theta_multiplier": "1",
+        "slots": 390,
+        "minimum": "478304758923264/1953125"
+      },
+      "necessary_signs": "A1>0; Fexp=A1(T-t)>=0; Ftheta=A1*Nh>=0 at angular=0",
+      "singular_matrices_allowed": true,
+      "zero_hard_mass_allowed": true
+    },
+    {
+      "k": 3,
+      "z_interval": [
+        "5/4",
+        "2"
+      ],
+      "L_coefficients": [
+        "12",
+        "-2"
+      ],
+      "reconstructed_identities": 4,
+      "rows": {
+        "A1": {
+          "slots": 390,
+          "positive": 390,
+          "minimum": "10185615/64",
+          "inverse_identity": true
+        },
+        "E": {
+          "slots": 390,
+          "positive": 388,
+          "minimum": "-7445939205375/4096",
+          "inverse_identity": true
+        },
+        "Fexp": {
+          "slots": 390,
+          "positive": 312,
+          "minimum": "-193536",
+          "inverse_identity": true
+        },
+        "Ftheta": {
+          "slots": 390,
+          "positive": 385,
+          "minimum": "-1175674611375/4096",
+          "inverse_identity": true
+        }
+      },
+      "witness": {
+        "exposure_multiplier": "0",
+        "theta_multiplier": "7",
+        "slots": 390,
+        "minimum": "391891537125/2048"
+      },
+      "necessary_signs": "A1>0; Fexp=A1(T-t)>=0; Ftheta=A1*Nh>=0 at angular=0",
+      "singular_matrices_allowed": true,
+      "zero_hard_mass_allowed": true
+    }
+  ],
+  "strict_coefficient_slots": 2340,
+  "old_CP_counterexamples": [
+    {
+      "k": 2,
+      "profile": [
+        101,
+        89,
+        1,
+        87,
+        -1
+      ],
+      "CP_residue": 20822,
+      "CP_period": 26967,
+      "z": "89/101",
+      "box_number": 0,
+      "x": "25/2929",
+      "v": "630/8989",
+      "theta_interval": [
+        "0",
+        "5/8989"
+      ],
+      "phi_interval": [
+        "81/89",
+        "8359/8989"
+      ],
+      "old_negative_Q": "-42940319921011953910217635/12906192083378331156645289614142078976",
+      "old_angle": "1023/1024",
+      "separator_angle_bernstein": [
+        "7520213824964582590968355806796800000/10129030195856275819023535789",
+        "7039764332071215024738472381473750000/10129030195856275819023535789",
+        "69258363067118260316022046017300000/113809328043328941786781301",
+        "4343193619286824068101573743530900000/10129030195856275819023535789",
+        "608592904209577803249498748233600000/10129030195856275819023535789"
+      ],
+      "conclusion": "All angular roots in [1/2,1) fail at least one necessary sign; no root isolation repeated."
+    },
+    {
+      "k": 3,
+      "profile": [
+        395,
+        494,
+        1,
+        491,
+        -1
+      ],
+      "CP_residue": 225536,
+      "CP_period": 292695,
+      "z": "494/395",
+      "box_number": 2,
+      "x": "1/1185",
+      "v": "1876/97565",
+      "theta_interval": [
+        "0",
+        "1/97565"
+      ],
+      "phi_interval": [
+        "241/247",
+        "95689/97565"
+      ],
+      "old_negative_Q": "-69402345629181956740797967110583834269/25754961184878270349426888279174689383946631983923200000",
+      "old_angle": "1048575/1048576",
+      "separator_angle_bernstein": [
+        "729974364240997613394156431264452411141914624/11260279831650954638008381181640625",
+        "684887343865608520521630899605203860338900992/11260279831650954638008381181640625",
+        "601297518189486077222305783794596100324458496/11260279831650954638008381181640625",
+        "416215325856715002014406446920661831035256832/11260279831650954638008381181640625",
+        "16557656211677327471387830107833627418034176/11260279831650954638008381181640625"
+      ],
+      "conclusion": "All angular roots in [1/2,1) fail at least one necessary sign; no root isolation repeated."
+    }
+  ],
+  "rejected_mutations": [
+    "wrong_q_factor",
+    "altered_A1_coefficient",
+    "reversed_mass_sign"
+  ],
+  "scope": "card114-,hard10,t>1,a0=1,seven soft columns tight"
+}

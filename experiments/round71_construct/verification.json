@@ -1,0 +1,211 @@
+{
+  "status": "PASS_EXACT_COMPATIBILITY_NORMAL_SEPARATORS_K2_K3",
+  "boxes": 3,
+  "coefficient_slots": 2340,
+  "positive_coefficients": 2340,
+  "rows": [
+    {
+      "number": 0,
+      "k": 2,
+      "z_interval": [
+        "7/8",
+        "8/5"
+      ],
+      "L_coefficients": [
+        "8",
+        "-2"
+      ],
+      "mu": "10000",
+      "nu": "1",
+      "orientation": 1,
+      "sources": {
+        "A1": [
+          4,
+          3
+        ],
+        "E": [
+          9,
+          5
+        ],
+        "Fexp": [
+          5,
+          2
+        ],
+        "Ftheta": [
+          9,
+          4
+        ]
+      },
+      "rows": [
+        {
+          "name": "A1",
+          "coefficient_slots": 390,
+          "positive_coefficients": 390,
+          "minimum": "274640625/16384",
+          "coefficient_sha256": "9551a6f320975cb7208c25d8cf7c7250a26d4097b7f5e421236917b90d1b988f",
+          "inverse_identity": true
+        },
+        {
+          "name": "separator",
+          "coefficient_slots": 390,
+          "positive_coefficients": 390,
+          "minimum": "3109507365234375/134217728",
+          "coefficient_sha256": "656e5c12c2b526598e9d1c74e8fa52c244e1cda53cd02ee5754891b05ce89c8b",
+          "inverse_identity": true
+        }
+      ],
+      "strict_on_closed_unit_cube": true
+    },
+    {
+      "number": 1,
+      "k": 2,
+      "z_interval": [
+        "8/5",
+        "2"
+      ],
+      "L_coefficients": [
+        "0",
+        "3"
+      ],
+      "mu": "0",
+      "nu": "1",
+      "orientation": 1,
+      "sources": {
+        "A1": [
+          4,
+          3
+        ],
+        "E": [
+          9,
+          5
+        ],
+        "Fexp": [
+          5,
+          2
+        ],
+        "Ftheta": [
+          9,
+          4
+        ]
+      },
+      "rows": [
+        {
+          "name": "A1",
+          "coefficient_slots": 390,
+          "positive_coefficients": 390,
+          "minimum": "380215296/15625",
+          "coefficient_sha256": "55ac6d7e5c47634afb863c89dc4dd926ccf04686d313b03a9e4ddc4dd7cb35cf",
+          "inverse_identity": true
+        },
+        {
+          "name": "separator",
+          "coefficient_slots": 390,
+          "positive_coefficients": 390,
+          "minimum": "478304758923264/1953125",
+          "coefficient_sha256": "5d8da70244c860c829bbae3da418930f162c5006ed4a91f1122b962b536d4599",
+          "inverse_identity": true
+        }
+      ],
+      "strict_on_closed_unit_cube": true
+    },
+    {
+      "number": 2,
+      "k": 3,
+      "z_interval": [
+        "5/4",
+        "2"
+      ],
+      "L_coefficients": [
+        "12",
+        "-2"
+      ],
+      "mu": "0",
+      "nu": "7",
+      "orientation": 1,
+      "sources": {
+        "A1": [
+          4,
+          3
+        ],
+        "E": [
+          9,
+          5
+        ],
+        "Fexp": [
+          5,
+          2
+        ],
+        "Ftheta": [
+          9,
+          4
+        ]
+      },
+      "rows": [
+        {
+          "name": "A1",
+          "coefficient_slots": 390,
+          "positive_coefficients": 390,
+          "minimum": "10185615/64",
+          "coefficient_sha256": "2b3ab1b7ddb1957fa0bc4ee612eebf14a54fa161fae90ee6a65eb5bddf7ebc8c",
+          "inverse_identity": true
+        },
+        {
+          "name": "separator",
+          "coefficient_slots": 390,
+          "positive_coefficients": 390,
+          "minimum": "391891537125/2048",
+          "coefficient_sha256": "92abe2acd36fc818d8250ce13c5d7e0c528eb67b4b0142c8d131209c4ad9f909",
+          "inverse_identity": true
+        }
+      ],
+      "strict_on_closed_unit_cube": true
+    }
+  ],
+  "coverage": {
+    "k2_z_interval": [
+      "7/8",
+      "2"
+    ],
+    "k2_switch": "8/5",
+    "k3_z_interval": [
+      "5/4",
+      "2"
+    ],
+    "required_bounds": [
+      "q>0",
+      "z<2",
+      "8z>=3k+1",
+      "q(4k−2z)<=1",
+      "3zq<=1"
+    ],
+    "cap_partition_exact": true,
+    "mass_zero_faces_retained": true,
+    "energy_matrix_inverse": false
+  },
+  "source_model": "Frozen category-matrix68_review",
+  "transform": "Local direct binomial expansion and sequential tensor conversion with inverse",
+  "necessary_identities": [
+    "Ftheta=A1*Nh−N1*angular",
+    "Fexp=angular+A1*(T0−t)"
+  ],
+  "scope": "Uniform114-,A=1,k2/3,hard10 with exposure and theta>=0; no global result beyond the fixed seven tight soft columns contract",
+  "certificate_sha256": "e5fd6d2654cef626e1b82eb303966409274cbe8121632baefde5353c3f6d3aba",
+  "read_dependencies_sha256": {
+    "experiments/__init__.py": "559079e19e70d61c5bceefe1e0c07e5c6236a85d4cd29bf57127e27a745a3601",
+    "experiments/round51/soft_orders.json": "04dfb7dd41ef15bf2ffa2d126d58b50a8fec7d143f859aac22eb4e76ffd0b1c2",
+    "experiments/round62_pure_cube/probe_universal.py": "9746fe57cbd8f71666a554db5fc337b550492011685f03cca709719376ca3df3",
+    "experiments/round62_pure_cube/profile_domain.py": "b998d2bf0dbfcd5fe3ed89877dcf2152b70487d932272f5686db0c183f752849",
+    "experiments/round62_pure_cube/universal_polynomial.py": "df5ff9503a3d119b6a862c9a73aa718c9549c0d72db91c242503b869469638ec",
+    "experiments/round63_review/transforms.py": "2ad2dba48fc27f5ff99b09b8ec0aba47653f9e3b466dcfe0cb3589f1b7a3014e",
+    "experiments/round64_review/check.py": "3d7156b3aebbb544a3605ef99ddaae1f5d63405ec20060eefb989ba628a37d2a",
+    "experiments/round64_review/coverage.py": "52d50a898ed9ac4afdbc5335cfd7b2d57db6ca167af9698e96b936eaec4e0f92",
+    "experiments/round64_review/inventory.py": "682ab8437eab388114c852e14c027773c7cd17ac78dd11066f909b12921cb031",
+    "experiments/round66_review/model.py": "0c01bc083a304467eb703bf8cffc0cc2d8b1f961cedc17c363d43b076fbc8cc2",
+    "experiments/round67_review/full_stationarity.py": "765e7f2dc41c71b7b1e75a40727168e9f8fbde9b3685a887e6482a1e8704b90d",
+    "experiments/round68_review/full_stationarity.py": "65d85cfb35773162c64d3b1c2ba9f5d8263321f9d448bc604067a847c06c3279",
+    "experiments/round70_analytic/integer_reduction.md": "46648adc811957492decb163359ac39dc4cde596fdd1590876fc3385a9c63c55",
+    "experiments/round70_analytic/normal_reparam.md": "e6841945ca48278736bdea298b03eb768a3dc88ee129757dce053b4d0506b09a",
+    "experiments/round71_construct/check.py": "e44210fe36f37adbc4f4a09f729d4ad6f9beac2222befb1a3ab554fc93b5eb17"
+  },
+  "elapsed_seconds": 0.4477635429939255
+}

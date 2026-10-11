@@ -1,0 +1,9 @@
+{
+  "status": "PRESERVED_LOCAL_COMPARISON_SCHEMA_FAILURE",
+  "command": "python3 -B -m experiments.round71_review.check --root-verification experiments/round71/verification.json",
+  "all26_source_geometry_inverse_and_face_checks_passed_before_failure": true,
+  "error": "KeyError:index; root verification rows omit index/sign and bind them through certificate_sha256",
+  "failed_checker_sha256": "23ea9f6e0a04b671ec5605c488115a150205af385360545ca9ba3ad05e9c7cd3",
+  "scientific_disagreement_observed": false,
+  "correction": "Compare branch/number/simplex/stats/hash/faces and bind root certificate_sha256 to the independently verified candidate."
+}

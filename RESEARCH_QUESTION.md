@@ -1,5 +1,45 @@
 # Question formelle — mémoire finie et préparations quelconques
 
+## Jalon 71 — les neuf cartes pures ligne sont exclues sous contrat
+
+PL71/FCL-245 exclut uniformément la dernière carte 114−. Avec PL66–PL70,
+les neuf étiquettes 54, 55, 56, 57, 114, 115, 166, 194 et 195 sont fermées.
+Le contrat requiert IG/CP/PB, T=3, huit populations entières positives,
+c=2l−r>0, h=2r−l>0, hard1000 strict, exactement une paire dure utilisable
+et les sept colonnes douces tendues pour le même dual. Les masses nulles
+et matrices singulières restent admises. Aucun transfert automatique
+aux sous-supports dont les colonnes cessent d'être tendues.
+
+La réduction entière k≤4A et 26 cellules donnent 130 130 positions de
+coefficients, 67 680 positifs et 126 faces physiquement exclues. Les deux
+branches A=1, k=2/3 sont fermées par trois séparateurs de masse et
+d'exposition : 2 340 coefficients strictement positifs, listes rationnelles
+et empreintes comparées directement au certificat canonique. L'audit
+indépendant contrôle couverture, transformations et inverses de base.
+NR71 vérifie aussi 46 identités de reconstruction, outil auxiliaire.
+
+Les contre-exemples CP70 à Q<0 et les essais infructueux restent conservés.
+Les trois revues Sol 6.1 Max sont favorables. Voir
+proofs/pure_line_last_card_obstruction.md,
+proofs/pure_line_integer_profile_reduction.md et reports/round71_review.md.
+
+H0∪H1 reste ouvert : 42 cartes mixtes, 158 sans circuit, populations
+absentes et raccord global demandent encore leurs propres arguments.
+Borne universelle 32 et degré maximal certifié 6 inchangés. Aucune
+formalisation compilée, nouvelle priorité historique ou percée majeure
+externe établie. L'objectif majeur reste actif.
+
+Claude Opus 5.5 High est prévu avec un timeout de 3 600 s. Le seul prompt68
+préparé attend l'accord précis déjà demandé après rejet automatique ;
+aucun appel Claude71. Aucun push ou publication.
+
+Validation 71 finale PASS : huit contrôles réellement rejoués depuis le
+raccord global en 75,603 s. Les 3 345 fichiers historiques hors six suivis
+et les 244 affirmations antérieures sont préservés ; registre 245,
+inventaire 3 430 empreintes. Tous les calculs 71 sont terminés.
+Les 415 tests historiques inchangés ne sont pas relancés. Voir
+reports/round71_validation.json et experiments/round71/session_terminal.md.
+
 ## Jalon70 — seule la carte pure ligne114− reste ouverte
 
 PL70/FCL-244 exclut uniformément114+ et115+ par l'identité

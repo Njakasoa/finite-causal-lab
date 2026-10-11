@@ -1,0 +1,27 @@
+a0_ge3 12 4 PASS
+a0_eq2_k1 2 2 PASS
+a0_eq2_k2 2 2 PASS
+a0_eq2_k3 2 2 PASS
+a0_eq2_k4 1 2 PASS
+a0_eq2_k5 1 2 PASS
+a0_eq2_k6 1 2 PASS
+a0_eq2_k7 1 2 PASS
+a0_eq2_k8 1 2 PASS
+a0_eq1_k1 2 2 PASS
+a0_eq1_k4 1 2 PASS
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round71_review/check.py", line 167, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round71_review/check.py", line 129, in main
+    comparison=compare_root(rows,args.root_verification) if args.root_verification else None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round71_review/check.py", line 99, in compare_root
+    assert all(local[k]==external[k] for k in keys)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round71_review/check.py", line 99, in <genexpr>
+    assert all(local[k]==external[k] for k in keys)
+                         ~~~~~~~~^^^
+KeyError: 'index'

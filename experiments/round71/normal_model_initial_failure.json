@@ -1,0 +1,8 @@
+{
+  "status": "FAILED_AUDIT_IMPLEMENTATION_BEFORE_ANY_MATH_CLAIM",
+  "command": "python3 -B -m experiments.round71.check_normal_model",
+  "assertion": "positive_soft_denominator",
+  "source_sha256": "2ee418388d95b7fb618ef19f6a80857ce63433d08f77d1aa3db74252f099da9e",
+  "cause": "The audit multiplied new-coordinate a at axis2 into an old-coordinate polynomial before profile substitution; axis2 was then interpreted as old p. Candidate model is unchanged.",
+  "repair": "Multiply new-coordinate 2a after substitution of old J*C."
+}

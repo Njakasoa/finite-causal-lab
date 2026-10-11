@@ -1,0 +1,240 @@
+{
+  "schema": "finite-causal-lab.independent-review-manifest.v1",
+  "status": "GEL71_FAVORABLE_INDEPENDENT_INTEGER_AND_THETA_EXPOSURE_REVIEW",
+  "created_at_utc": "2026-10-11T21:43:23.902311+00:00",
+  "base_commit": "8d40a4cd64d243e2659556676b521b0b60d25394",
+  "assigned_directory": "experiments/round71_review",
+  "scope": "114-minus under PL71: IG/CP/PB,T3,eight positive integer populations,hard1000 strict,exactly one usable hard pair,seven soft columns tight for the same dual; zero masses and singular matrices included",
+  "verdict_integer_component": "FAVORABLE_26_CELLS_ONLY_LEAVES_A1K2_AND_A1K3",
+  "integer_statistics": {
+    "cells": 26,
+    "coefficient_slots": 130130,
+    "positive_coefficients": 67680,
+    "excluded_faces": 126,
+    "strict_anchor_faces": 680,
+    "arithmetic_exceptional_faces": 0,
+    "inverse_basis_identities": 26,
+    "elapsed_seconds": 47.67492496300838
+  },
+  "integer_disjunction": {
+    "mass_sum_identity": "U=hard_line20+hard_cube011=6alpha+3rho+2p-q-3",
+    "generic_A_identity": "alpha=A*p,rho=1-k*q => U=(6A+2)p-(3k+1)q",
+    "k_bound": "U+(6A+2)*(2q-p)=3*(4A+1-k)*q; U>=0,2q-p>0,q>0 imply k<4A+1, hence integer k<=4A",
+    "partition": "A>=3 OR A=2,k1..8 OR A=1,k1..4",
+    "certified_branches": [
+      "a0_ge3",
+      "a0_eq2_k1",
+      "a0_eq2_k2",
+      "a0_eq2_k3",
+      "a0_eq2_k4",
+      "a0_eq2_k5",
+      "a0_eq2_k6",
+      "a0_eq2_k7",
+      "a0_eq2_k8",
+      "a0_eq1_k1",
+      "a0_eq1_k4"
+    ],
+    "remaining_branches": [
+      "a0_eq1_k2",
+      "a0_eq1_k3"
+    ],
+    "exact_mass_sum_identities": "PASS"
+  },
+  "integer_root_comparison": {
+    "status": "PASS_ALL26_HASHES_AND_EXCLUDED_FACES",
+    "rows_compared": 26,
+    "excluded_faces_compared": 126,
+    "path": "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round71/verification.json",
+    "sha256": "82f6a20b96fb52f26410a6dd2beab338547414438a985ac2530b9d9caa9dac6f"
+  },
+  "verdict_separator_component": "FAVORABLE_ALL_THREE_CANONICAL_BOXES_CLOSE_A1K2_AND_A1K3",
+  "separator_statistics": {
+    "boxes": 3,
+    "coefficient_slots": 2340,
+    "positive_coefficients": 2340,
+    "inverse_basis_identities": 6,
+    "all_coefficients_strict": true,
+    "excluded_faces": 0,
+    "elapsed_seconds": 0.5612459219992161
+  },
+  "separator_canonical_comparison": {
+    "status": "PASS_DIRECT_CANONICAL_ALL_SIX_LISTS_AND_HASHES_MINIMA_DOMAINS_NORMALIZATIONS",
+    "certificate_path": "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round71_construct/certificate.json",
+    "certificate_sha256": "e5fd6d2654cef626e1b82eb303966409274cbe8121632baefde5353c3f6d3aba",
+    "coefficient_lists_compared": 6,
+    "coefficients_compared": 2340,
+    "cases": [
+      {
+        "number": 0,
+        "k": 2,
+        "coefficient_hashes": {
+          "A1": "9551a6f320975cb7208c25d8cf7c7250a26d4097b7f5e421236917b90d1b988f",
+          "separator": "656e5c12c2b526598e9d1c74e8fa52c244e1cda53cd02ee5754891b05ce89c8b"
+        }
+      },
+      {
+        "number": 1,
+        "k": 2,
+        "coefficient_hashes": {
+          "A1": "55ac6d7e5c47634afb863c89dc4dd926ccf04686d313b03a9e4ddc4dd7cb35cf",
+          "separator": "5d8da70244c860c829bbae3da418930f162c5006ed4a91f1122b962b536d4599"
+        }
+      },
+      {
+        "number": 2,
+        "k": 3,
+        "coefficient_hashes": {
+          "A1": "2b3ab1b7ddb1957fa0bc4ee612eebf14a54fa161fae90ee6a65eb5bddf7ebc8c",
+          "separator": "92abe2acd36fc818d8250ce13c5d7e0c528eb67b4b0142c8d131209c4ad9f909"
+        }
+      }
+    ]
+  },
+  "separator_domain_cover": {
+    "status": "PASS_EXACT_PHYSICAL_COVER_AND_DENOMINATORS",
+    "necessary_profile_bounds": "z>= (3k+1)/8,z<2,q>0,q*(4k-2z)<=1,q*(3z)<=1",
+    "q_cap_sources": "hard_line20+hard_cube011>=0; soft_line11+soft_line20>=0; population l-A-1>=1 with A=1 implies p<=1/3",
+    "k2_partition": [
+      "[7/8,8/5],L=8-2z",
+      "[8/5,2],L=3z"
+    ],
+    "k3_cover": "[5/4,2],L=12-2z; L>=3z throughout",
+    "switch": "8/5 included in both closed boxes; no uncovered face",
+    "q_zero_boundary": "Included in polynomial certificate after multiplication identities; q>0 at every physical profile",
+    "a_interval": "[1/2,1] certified, physical upper endpoint1 excluded by strict hard contract"
+  },
+  "integer_component_alone_excludes_114_minus": false,
+  "combined_114_minus_exclusion_under_stated_contract": true,
+  "nine_pure_line_cards_excluded_cumulatively_under_stated_contract": [
+    54,
+    55,
+    56,
+    57,
+    114,
+    115,
+    166,
+    194,
+    195
+  ],
+  "historical_components_PL66_through_PL70_all_replayed_here": false,
+  "remaining_global_scope": "42 mixed cards,158 circuit-free cards,absent populations and H0 union H1 remain open; universal bound32 and certified maximal degree6 unchanged",
+  "compiled_formalization": false,
+  "novelty_or_priority_established": false,
+  "major_external_breakthrough_claimed": false,
+  "other_leaf71_manifests_read_before_gel": false,
+  "all_preexisting_through70_preserved_during71": true,
+  "root_tracking_modified_by_this_agent": false,
+  "initial_diagnostics_and_comparison_failure_preserved": true,
+  "process_policy": {
+    "maximum_simultaneous_computation_processes": 1,
+    "signal_alarm_seconds_per_experiment": 540,
+    "standard_library_only": true,
+    "exact_rationals": "fractions.Fraction",
+    "network_or_claude_used": false,
+    "other_agents_spawned": false
+  },
+  "manifest_field_meanings": {
+    "files_sha256": "All owned files, excluding this manifest to avoid a self-hash",
+    "dependencies_sha256": "Current three outputs code and imported data dependencies, including owned source files",
+    "inputs_sha256": "Scientific texts and canonical data actually read",
+    "read_dependencies_sha256": "Union of external dependencies and scientific inputs; excludes owned files and the six mutable root tracking files"
+  },
+  "mutable_root_tracking_files_excluded_from_frozen_dependencies": [
+    "README.md",
+    "STATE.md",
+    "RESEARCH_QUESTION.md",
+    "reports/claims.json",
+    "reproduce.py",
+    "experiments/round4/entropy_provenance.json"
+  ],
+  "files_sha256": {
+    "experiments/round71_review/README.md": "df202c486ec2fd1826c55b14c048198c5bf0254980bf46d134bb6706058811a9",
+    "experiments/round71_review/algebra.py": "dd3d4ee48a231756413d25650b965814088cc0dd1bf4684ddaa12430551709ee",
+    "experiments/round71_review/audit.md": "6935ed479aa56609ba482dc9265a1dea906c18d54ade152621038eecba47603d",
+    "experiments/round71_review/candidate_separator_check.log": "1d188f6635f0e1160dbbc58e53413830dfae6d0565922b5b85c6e204719f4ff8",
+    "experiments/round71_review/candidate_separator_verification.json": "5316fc8807221fd39885a1ea7210397cef073a3b0b92df9ce49e4c7c110578fe",
+    "experiments/round71_review/check.log": "953be94542d2839322d3653ee1223c1dcf8b5a4cfa3ff0aa3966ebd967440b62",
+    "experiments/round71_review/check.py": "a59746dcb75794afd15c52c5ad442774627a5e0173b3260d9782c749dba654f8",
+    "experiments/round71_review/identities.md": "37fceb52755c9d4e563ac06b1a30a809c2f6e5524daa3000169fd9751a41c41f",
+    "experiments/round71_review/initial_check_failed.log": "39ba636af63414e10c3ae630c975bce732c1f0bee328a5ed21d362a78ae453de",
+    "experiments/round71_review/initial_check_failed.py": "23ea9f6e0a04b671ec5605c488115a150205af385360545ca9ba3ad05e9c7cd3",
+    "experiments/round71_review/initial_comparison_failure.json": "05affcff927e81823012f236c4bbeaa3df03158e542928422912d968ee947479",
+    "experiments/round71_review/initial_probe.json": "e636b45ed83db5abe2754996265ce1fcb18cbe72fd360686aafbd7331b1c7dad",
+    "experiments/round71_review/initial_probe.log": "b3be032b87486080efe6d3f6345b8ea8044fea8c9c7b89787eb3b090768374f1",
+    "experiments/round71_review/initial_separator_check.py": "5a661a13dd85ec40cf88c6c7ea0bc9c3e3c70c061894ce990559bde822f23601",
+    "experiments/round71_review/initial_tools.py": "c88ebe65c11ff29ba1b35b54cfae228584e48e231941b304378a4e17cbd7ed40",
+    "experiments/round71_review/probe.json": "18a4ed88eff21a89c916039ac82e70f291af79764942bc6dd18158ff53071dbf",
+    "experiments/round71_review/probe.log": "60f948af9ee07f7a0652dbfe5f7a532165a76f3f5a44f2abe88563c3d1346040",
+    "experiments/round71_review/probe.py": "fdc953ac00e55399534818aaabeef84be78c3aca5c6666aeaa4e07b7421c1750",
+    "experiments/round71_review/replay_integrity.json": "f3ed7b9fd120352152a8c0e7ce74511b8fe0202249b994e63938059d43698a2e",
+    "experiments/round71_review/separator_check.log": "f408a8b93f22c63185a989c341d698a206625c4f36dc5e0de25781e52cd5eb42",
+    "experiments/round71_review/separator_check.py": "fecee7e96db50ca6d1524d5904c7f9a764216b31ab91f3ae644b6c14bd2af8cc",
+    "experiments/round71_review/separator_verification.json": "c541757cc930c5da477c8ec8403dcef9d16cb4691bc1183036dbf96ad55d99c1",
+    "experiments/round71_review/session.md": "5f6e2ce42796555a891098614a7e2a4750e134ae13e20dcb8240891ef7872943",
+    "experiments/round71_review/tools.py": "4506ba4d3127c1e6ef92dd64d893a9784ccd191602a31c3ec57b97ac9ed8e05c",
+    "experiments/round71_review/verification.json": "79a0d873b073acfebb3590e7177e7cea9f4127bcc890998d9b7ba7d21b7d3812"
+  },
+  "dependencies_sha256": {
+    "experiments/round51/soft_orders.json": "04dfb7dd41ef15bf2ffa2d126d58b50a8fec7d143f859aac22eb4e76ffd0b1c2",
+    "experiments/round62_pure_cube/universal_polynomial.py": "df5ff9503a3d119b6a862c9a73aa718c9549c0d72db91c242503b869469638ec",
+    "experiments/round64_review/coverage.py": "52d50a898ed9ac4afdbc5335cfd7b2d57db6ca167af9698e96b936eaec4e0f92",
+    "experiments/round64_review/inventory.py": "682ab8437eab388114c852e14c027773c7cd17ac78dd11066f909b12921cb031",
+    "experiments/round69_certificate_review/algebra.py": "dd3d4ee48a231756413d25650b965814088cc0dd1bf4684ddaa12430551709ee",
+    "experiments/round69_certificate_review/check.py": "96a88c270982ecc45024985012bdefcea1c3a0db6564f9c8b2f8dc669769d137",
+    "experiments/round69_construct/resultants.json": "67edc97fc36d469f770537d5723988d573e564daf1188f35fd3a0422fd6dca8a",
+    "experiments/round70_certificate_review/pilot_check.py": "07863717a6c3e0c7e1bec84109a7a439fe817d7033296357a67cf9171b9e77b5",
+    "experiments/round71_review/algebra.py": "dd3d4ee48a231756413d25650b965814088cc0dd1bf4684ddaa12430551709ee",
+    "experiments/round71_review/check.py": "a59746dcb75794afd15c52c5ad442774627a5e0173b3260d9782c749dba654f8",
+    "experiments/round71_review/probe.py": "fdc953ac00e55399534818aaabeef84be78c3aca5c6666aeaa4e07b7421c1750",
+    "experiments/round71_review/separator_check.py": "fecee7e96db50ca6d1524d5904c7f9a764216b31ab91f3ae644b6c14bd2af8cc",
+    "experiments/round71_review/tools.py": "4506ba4d3127c1e6ef92dd64d893a9784ccd191602a31c3ec57b97ac9ed8e05c"
+  },
+  "inputs_sha256": {
+    "AGENTS.md": "4a2c1bb3b60e4a732526a9b49a58beef68796a7313ab77ee19409455e5c6c991",
+    "experiments/round70_analytic/integer_reduction.md": "46648adc811957492decb163359ac39dc4cde596fdd1590876fc3385a9c63c55",
+    "experiments/round70_analytic/normal_reparam.md": "e6841945ca48278736bdea298b03eb768a3dc88ee129757dce053b4d0506b09a",
+    "experiments/round71/certificate.json": "f3029fa3eab86db4e7c5d851ea69ae5859fca5d5a5026e3125d94004c9125399",
+    "experiments/round71/verification.json": "82f6a20b96fb52f26410a6dd2beab338547414438a985ac2530b9d9caa9dac6f",
+    "experiments/round71_construct/certificate.json": "e5fd6d2654cef626e1b82eb303966409274cbe8121632baefde5353c3f6d3aba",
+    "experiments/round71_construct/separator_candidates.json": "feb6fb58ed4445f668ae66d48f67a6ca21243fe9935173e8e26bcdf95b6e5660",
+    "proofs/pure_line_asymmetric_reduction_final.md": "9a6921c64c9f6f4dac95bf66bced6f0f671437bad824c87c55f0cf5b5e6acfaf",
+    "proofs/pure_line_integer_profile_reduction.md": "660fc99494f7c9fd1b041c76872c089d51fe30415dc25513b0ddea3c99a3026b",
+    "proofs/pure_line_last_card_obstruction.md": "9cd06e6bf0381acd150e7e97397c4ba43f3e5786f25389b738f6c92c47c9a74f",
+    "proofs/pure_line_positive_resultant_obstruction.md": "3d77190207434969bec5ee9f077a826b54dbe110552fe31dd60ae6a5fa6ca024",
+    "reports/round70_next_steps.md": "3e645e75a437ece3696008b5215189c50d65cb3b1866ba70e5a76a1ca5ed5e1c"
+  },
+  "read_dependencies_sha256": {
+    "AGENTS.md": "4a2c1bb3b60e4a732526a9b49a58beef68796a7313ab77ee19409455e5c6c991",
+    "experiments/round51/soft_orders.json": "04dfb7dd41ef15bf2ffa2d126d58b50a8fec7d143f859aac22eb4e76ffd0b1c2",
+    "experiments/round62_pure_cube/universal_polynomial.py": "df5ff9503a3d119b6a862c9a73aa718c9549c0d72db91c242503b869469638ec",
+    "experiments/round64_review/coverage.py": "52d50a898ed9ac4afdbc5335cfd7b2d57db6ca167af9698e96b936eaec4e0f92",
+    "experiments/round64_review/inventory.py": "682ab8437eab388114c852e14c027773c7cd17ac78dd11066f909b12921cb031",
+    "experiments/round69_certificate_review/algebra.py": "dd3d4ee48a231756413d25650b965814088cc0dd1bf4684ddaa12430551709ee",
+    "experiments/round69_certificate_review/check.py": "96a88c270982ecc45024985012bdefcea1c3a0db6564f9c8b2f8dc669769d137",
+    "experiments/round69_construct/resultants.json": "67edc97fc36d469f770537d5723988d573e564daf1188f35fd3a0422fd6dca8a",
+    "experiments/round70_analytic/integer_reduction.md": "46648adc811957492decb163359ac39dc4cde596fdd1590876fc3385a9c63c55",
+    "experiments/round70_analytic/normal_reparam.md": "e6841945ca48278736bdea298b03eb768a3dc88ee129757dce053b4d0506b09a",
+    "experiments/round70_certificate_review/pilot_check.py": "07863717a6c3e0c7e1bec84109a7a439fe817d7033296357a67cf9171b9e77b5",
+    "experiments/round71/certificate.json": "f3029fa3eab86db4e7c5d851ea69ae5859fca5d5a5026e3125d94004c9125399",
+    "experiments/round71/verification.json": "82f6a20b96fb52f26410a6dd2beab338547414438a985ac2530b9d9caa9dac6f",
+    "experiments/round71_construct/certificate.json": "e5fd6d2654cef626e1b82eb303966409274cbe8121632baefde5353c3f6d3aba",
+    "experiments/round71_construct/separator_candidates.json": "feb6fb58ed4445f668ae66d48f67a6ca21243fe9935173e8e26bcdf95b6e5660",
+    "proofs/pure_line_asymmetric_reduction_final.md": "9a6921c64c9f6f4dac95bf66bced6f0f671437bad824c87c55f0cf5b5e6acfaf",
+    "proofs/pure_line_integer_profile_reduction.md": "660fc99494f7c9fd1b041c76872c089d51fe30415dc25513b0ddea3c99a3026b",
+    "proofs/pure_line_last_card_obstruction.md": "9cd06e6bf0381acd150e7e97397c4ba43f3e5786f25389b738f6c92c47c9a74f",
+    "proofs/pure_line_positive_resultant_obstruction.md": "3d77190207434969bec5ee9f077a826b54dbe110552fe31dd60ae6a5fa6ca024",
+    "reports/round70_next_steps.md": "3e645e75a437ece3696008b5215189c50d65cb3b1866ba70e5a76a1ca5ed5e1c"
+  },
+  "replay_commands": [
+    "python3 -B -m experiments.round71_review.check --root-verification experiments/round71/verification.json --output /tmp/round71_integer_review_replay.json",
+    "python3 -B -m experiments.round71_review.separator_check --output /tmp/round71_separator_review_replay.json",
+    "python3 -B -m experiments.round71_review.probe --output /tmp/round71_combination_review_replay.json"
+  ],
+  "replay_write_contract": "Each module writes exclusively args.output; -B disables bytecode. After GEL use only temporary --output paths and do not modify the assigned directory.",
+  "final_temporary_replay_verification": "experiments/round71_review/replay_integrity.json",
+  "not_independently_replayed": [
+    "NR71 normal reparametrization and its46 root identities",
+    "all earlier historical exclusion proofs",
+    "constructor LP/discovery and large CP scans"
+  ]
+}

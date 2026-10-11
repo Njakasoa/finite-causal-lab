@@ -1,0 +1,325 @@
+{
+  "status": "PASS_EXACT_NORMAL_MODEL_MULTIPLICATION_BACK",
+  "cases": [
+    {
+      "k": 2,
+      "identities": [
+        "negative_t_slope",
+        "t_reconstruction_from_theta",
+        "positive_hard_denominator",
+        "positive_soft_denominator",
+        "angular_compatibility",
+        "radial_compatibility",
+        "exposure",
+        "strict_t_above_one",
+        "positive_eta_denominator",
+        "soft_phi_reconstruction",
+        "hard_cube100",
+        "hard_cube010",
+        "hard_cube001",
+        "hard_theta",
+        "hard_line10",
+        "hard_line20",
+        "soft_line01",
+        "soft_line10",
+        "soft_line11",
+        "soft_line20",
+        "positive_R",
+        "scale_X",
+        "scale_w"
+      ],
+      "identity_count": 23,
+      "automatic_positive_masses": [
+        {
+          "layer": 1,
+          "kind": "line",
+          "cell": [
+            0,
+            1
+          ],
+          "mass_terms": [
+            [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "1"
+            ],
+            [
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "-3"
+            ]
+          ]
+        },
+        {
+          "layer": 2,
+          "kind": "cube",
+          "cell": [
+            1,
+            0,
+            0
+          ],
+          "mass_terms": [
+            [
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "6"
+            ],
+            [
+              [
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "-2"
+            ]
+          ]
+        },
+        {
+          "layer": 2,
+          "kind": "cube",
+          "cell": [
+            1,
+            0,
+            1
+          ],
+          "mass_terms": [
+            [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "2"
+            ],
+            [
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "-6"
+            ]
+          ]
+        },
+        {
+          "layer": 2,
+          "kind": "cube",
+          "cell": [
+            1,
+            1,
+            0
+          ],
+          "mass_terms": [
+            [
+              [
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "2"
+            ]
+          ]
+        }
+      ],
+      "slope_certificate_minimum": "45",
+      "strict_positive_factors": "z,q,a,D,Es,Eh; Eh>0 uses z<2, all remaining factors use NR70 and positive populations",
+      "zero_masses_preserved": true,
+      "energy_matrix_inverse_used": false
+    },
+    {
+      "k": 3,
+      "identities": [
+        "negative_t_slope",
+        "t_reconstruction_from_theta",
+        "positive_hard_denominator",
+        "positive_soft_denominator",
+        "angular_compatibility",
+        "radial_compatibility",
+        "exposure",
+        "strict_t_above_one",
+        "positive_eta_denominator",
+        "soft_phi_reconstruction",
+        "hard_cube100",
+        "hard_cube010",
+        "hard_cube001",
+        "hard_theta",
+        "hard_line10",
+        "hard_line20",
+        "soft_line01",
+        "soft_line10",
+        "soft_line11",
+        "soft_line20",
+        "positive_R",
+        "scale_X",
+        "scale_w"
+      ],
+      "identity_count": 23,
+      "automatic_positive_masses": [
+        {
+          "layer": 1,
+          "kind": "line",
+          "cell": [
+            0,
+            1
+          ],
+          "mass_terms": [
+            [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "1"
+            ],
+            [
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "-4"
+            ]
+          ]
+        },
+        {
+          "layer": 2,
+          "kind": "cube",
+          "cell": [
+            1,
+            0,
+            0
+          ],
+          "mass_terms": [
+            [
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "8"
+            ],
+            [
+              [
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "-2"
+            ]
+          ]
+        },
+        {
+          "layer": 2,
+          "kind": "cube",
+          "cell": [
+            1,
+            0,
+            1
+          ],
+          "mass_terms": [
+            [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "2"
+            ],
+            [
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "-8"
+            ]
+          ]
+        },
+        {
+          "layer": 2,
+          "kind": "cube",
+          "cell": [
+            1,
+            1,
+            0
+          ],
+          "mass_terms": [
+            [
+              [
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "2"
+            ]
+          ]
+        }
+      ],
+      "slope_certificate_minimum": "17919/64",
+      "strict_positive_factors": "z,q,a,D,Es,Eh; Eh>0 uses z<2, all remaining factors use NR70 and positive populations",
+      "zero_masses_preserved": true,
+      "energy_matrix_inverse_used": false
+    }
+  ],
+  "identity_count": 46,
+  "scope": "Necessary stationarity/exposure/mass reconstruction only; no energetic exclusion",
+  "dependencies_sha256": {
+    "experiments/round71/check_normal_model.py": "2712c6037d487dff2e48f3cd2484d95375db6465231d78ba7f373c2350d1b8f2",
+    "experiments/round71_analytic/model.py": "ab38fd75cce50e34c93f1667e13bfde907ad2016d07cabe708e1954b288ba2a5",
+    "experiments/round68/model.py": "bcdcbcc505336475b3bed82960f611a44a8b26182aadd861098b37d9009816ef",
+    "experiments/round66_line/model.py": "0669a1261819406021d114eaef7c63bfcbfcd3ed446a0d09a416be97c0fa8f2b",
+    "experiments/round70_analytic/normal_reparam.py": "28232f2e08786d52db3d5f373a31a912da9b39f1892b645fa399c79a20272208"
+  },
+  "elapsed_seconds": 1.2899172760080546
+}
