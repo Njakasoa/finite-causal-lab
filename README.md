@@ -1,5 +1,44 @@
 # finite-causal-lab
 
+## Jalon70 — seule la carte pure ligne114− reste ouverte
+
+PL70/FCL-244 exclut uniformément114+ et115+ par l'identité
+E=36*C*(p+q)*Q : cinq cellules,25025positions de coefficients,
+18060positifs et19faces physiquement exclues. La reconstruction indépendante
+contrôle matrices, domaines, couverture et inverse de base. Masses nulles
+et matrices singulières restent admises ; sept colonnes douces tendues
+pour le même dual sont requises.
+
+Avec PL66–PL69, seule114−,hard10,t>1,l≠r demeure ouverte parmi les
+cartes pures ligne. Sa réduction entière donne a0≥2 ou a0=1,k1..4.
+NR70 prouve ∂tNh<0 uniformément pourk2/3 par30coefficients stricts,
+minima45 et17919/64 ; cela prépare la reconstruction de t sans exclure114−.
+Deux profils relaxés non entiers ont Q<0, même avec a<1. Les échecs
+de subdivisions et ces contre-exemples sont conservés.
+Deux profilsCPintérieurs ont aussiQ<0 : ajouter CP seul ne suffit pas.
+
+Les7918contrôles sans racine restent bornés. Une bande distincte jusqu'à
+l=1000 contient1900profilsCPmarginaux et1479racines, toutes rejetées
+par l'exposition. Ce diagnostic n'est pas une exclusion uniforme114−.
+Les42cartes mixtes,158sans circuit,populations absentes et raccord global
+restent distincts. H0∪H1 ouvert, borne32 et degré maximal certifié6
+inchangés ; aucune formalisation compilée, priorité historique ou percée
+majeure établie. Objectif majeur actif.
+
+Voir proofs/pure_line_positive_resultant_obstruction.md,
+reports/round70_review.md et reports/round70_next_steps.md.
+Trois contre-revues Sol6.1Max, aucun Astra. Claude Opus5.5High reste
+prévu avec timeout3600s : son prompt68 précis attend l'accord déjà demandé
+après rejet automatique ; aucun nouvel envoi. Pas de push ou publication.
+
+Validation70 finale PASS : treize contrôles réellement rejoués depuis le
+raccord global corrigé en181,523s. Les3243fichiers historiques hors six
+fichiers de suivi et les243affirmations antérieures sont préservés ;
+registre244, inventaire3341empreintes. Le premier défaut de chemin de
+sortie reste archivé ; un adaptateur contre-relu redirige la seule écriture,
+avec calcul et sources gelés inchangés. Tous les calculs70 sont terminés.
+Les415tests historiques inchangés ne sont pas relancés.
+
 ## Jalon69 — les cartes114/115 se réduisent à trois cas asymétriques
 
 PL69/FCL-243 exclut les 14 contextes signés autres que hard10,t>1

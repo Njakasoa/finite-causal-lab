@@ -1,0 +1,232 @@
+{
+  "status": "PASS_INDEPENDENT_EXACT_DT_NH_K2_K3",
+  "scope": "Auxiliary derivative lemma only; no general114-minus exclusion",
+  "rows": [
+    {
+      "k": 2,
+      "z_interval": [
+        "7/8",
+        "2"
+      ],
+      "q_bound": "0<q<=1/(4*k-2*z)",
+      "source_derivative_identity": "dt(N_h)=6*(k+1)*z*q^4*F_k(z,q)",
+      "source_derivative_identity_result": "PASS_EXACT_ALL_COEFFICIENTS",
+      "cleared_polynomial": "G(z,v)=-(4*k-2*z)^2*F_k(z,v/(4*k-2*z))",
+      "tensor_degrees": [
+        4,
+        2
+      ],
+      "coefficient_slots": 15,
+      "positive_coefficients": 15,
+      "minimum_coefficient": "45",
+      "inverse_basis_identity": "PASS",
+      "formula_sha256": "ffb0bd59fa9bf752504f762af0f00c2e472d3a8c1b0f65680321ca683bdd36e6",
+      "source_after_substitution_sha256": "ad43b666c80475c468b3ec138015e96e4a24d967a380fd0fc70bd702b0a9cce0",
+      "cleared_polynomial_sha256": "2061bf646302edd795cc980ccd53c7065f4fe2246bcff33e7fbc9d794733040a",
+      "rational_coefficient_sha256": "c206a5d6923af808c2b6f94966d04627ac63d25065a3cb1f73aa308e9d9d34a5",
+      "coefficients": [
+        {
+          "z_index": 0,
+          "v_index": 0,
+          "coefficient": "174375/1024"
+        },
+        {
+          "z_index": 0,
+          "v_index": 1,
+          "coefficient": "122175/1024"
+        },
+        {
+          "z_index": 0,
+          "v_index": 2,
+          "coefficient": "79911/1024"
+        },
+        {
+          "z_index": 1,
+          "v_index": 0,
+          "coefficient": "101025/512"
+        },
+        {
+          "z_index": 1,
+          "v_index": 1,
+          "coefficient": "17631/128"
+        },
+        {
+          "z_index": 1,
+          "v_index": 2,
+          "coefficient": "44667/512"
+        },
+        {
+          "z_index": 2,
+          "v_index": 0,
+          "coefficient": "6147/32"
+        },
+        {
+          "z_index": 2,
+          "v_index": 1,
+          "coefficient": "135"
+        },
+        {
+          "z_index": 2,
+          "v_index": 2,
+          "coefficient": "10323/128"
+        },
+        {
+          "z_index": 3,
+          "v_index": 0,
+          "coefficient": "171"
+        },
+        {
+          "z_index": 3,
+          "v_index": 1,
+          "coefficient": "1971/16"
+        },
+        {
+          "z_index": 3,
+          "v_index": 2,
+          "coefficient": "2115/32"
+        },
+        {
+          "z_index": 4,
+          "v_index": 0,
+          "coefficient": "144"
+        },
+        {
+          "z_index": 4,
+          "v_index": 1,
+          "coefficient": "108"
+        },
+        {
+          "z_index": 4,
+          "v_index": 2,
+          "coefficient": "45"
+        }
+      ],
+      "conclusion": "dt(N_h)<0 on the stated physical k branch"
+    },
+    {
+      "k": 3,
+      "z_interval": [
+        "5/4",
+        "2"
+      ],
+      "q_bound": "0<q<=1/(4*k-2*z)",
+      "source_derivative_identity": "dt(N_h)=6*(k+1)*z*q^4*F_k(z,q)",
+      "source_derivative_identity_result": "PASS_EXACT_ALL_COEFFICIENTS",
+      "cleared_polynomial": "G(z,v)=-(4*k-2*z)^2*F_k(z,v/(4*k-2*z))",
+      "tensor_degrees": [
+        4,
+        2
+      ],
+      "coefficient_slots": 15,
+      "positive_coefficients": 15,
+      "minimum_coefficient": "17919/64",
+      "inverse_basis_identity": "PASS",
+      "formula_sha256": "8b9e011b9268d74e74e230d575669b3d1d714b147aa71d09cc8b7a28c0991b30",
+      "source_after_substitution_sha256": "d8fbb02015d6416ed72c98d6c770fad23cf9a9b7fd632e901e5fff7815e6d9df",
+      "cleared_polynomial_sha256": "7bb624993bca4f062dce5b14cfe96dbaf0ecae76ed43c8ad58d310ff8e243bd3",
+      "rational_coefficient_sha256": "ff4167073fef95aba62b8d4d41d8423f9a5a881b7cb671e677e09231149ea8b9",
+      "coefficients": [
+        {
+          "z_index": 0,
+          "v_index": 0,
+          "coefficient": "35739/64"
+        },
+        {
+          "z_index": 0,
+          "v_index": 1,
+          "coefficient": "25821/64"
+        },
+        {
+          "z_index": 0,
+          "v_index": 2,
+          "coefficient": "17919/64"
+        },
+        {
+          "z_index": 1,
+          "v_index": 0,
+          "coefficient": "37791/64"
+        },
+        {
+          "z_index": 1,
+          "v_index": 1,
+          "coefficient": "54819/128"
+        },
+        {
+          "z_index": 1,
+          "v_index": 2,
+          "coefficient": "4725/16"
+        },
+        {
+          "z_index": 2,
+          "v_index": 0,
+          "coefficient": "4803/8"
+        },
+        {
+          "z_index": 2,
+          "v_index": 1,
+          "coefficient": "7017/16"
+        },
+        {
+          "z_index": 2,
+          "v_index": 2,
+          "coefficient": "300"
+        },
+        {
+          "z_index": 3,
+          "v_index": 0,
+          "coefficient": "594"
+        },
+        {
+          "z_index": 3,
+          "v_index": 1,
+          "coefficient": "1755/4"
+        },
+        {
+          "z_index": 3,
+          "v_index": 2,
+          "coefficient": "297"
+        },
+        {
+          "z_index": 4,
+          "v_index": 0,
+          "coefficient": "576"
+        },
+        {
+          "z_index": 4,
+          "v_index": 1,
+          "coefficient": "432"
+        },
+        {
+          "z_index": 4,
+          "v_index": 2,
+          "coefficient": "288"
+        }
+      ],
+      "conclusion": "dt(N_h)<0 on the stated physical k branch"
+    }
+  ],
+  "source_derivative_sha256": "a2feb7ef8ea3a4b48cac58e248f4b45c4bd725128bb288aeb8bfce56a71514cb",
+  "coefficient_slots": 30,
+  "positive_coefficients": 30,
+  "inverse_basis_identities": 2,
+  "general_114_minus_exclusion_established": false,
+  "compiled_formalization": false,
+  "forbidden_imports_confirmed_absent": [
+    "experiments.round62_pure_cube.probe_universal",
+    "experiments.round63_review.transforms",
+    "experiments.round40_central.rational_lp",
+    "experiments.round64_review.check",
+    "experiments.round66_review.model",
+    "experiments.round68_review.full_stationarity",
+    "experiments.round68.model",
+    "experiments.round68.transform",
+    "experiments.round70.resultant_probe"
+  ],
+  "dependencies_sha256": {
+    "experiments/round70_certificate_review/derivative_check.py": "a4eb0d6744aa370ac33b9cb89aa1ff47c5a411bbf0f1fdcc02876dd8c1032d92",
+    "experiments/round69_certificate_review/algebra.py": "dd3d4ee48a231756413d25650b965814088cc0dd1bf4684ddaa12430551709ee",
+    "experiments/round62_pure_cube/universal_polynomial.py": "df5ff9503a3d119b6a862c9a73aa718c9549c0d72db91c242503b869469638ec",
+    "experiments/round51/soft_orders.json": "04dfb7dd41ef15bf2ffa2d126d58b50a8fec7d143f859aac22eb4e76ffd0b1c2"
+  },
+  "elapsed_seconds": 0.15694464999251068
+}

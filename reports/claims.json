@@ -4729,6 +4729,42 @@
         "reports/round69_validation.json"
       ],
       "novelty": "Réduction interne uniforme à trois cas asymétriques. Aucun nouvel audit primaire de priorité69 ; aucune nouveauté historique ni percée majeure extérieure établie. Claude68 attend toujours un accord précis sur le prompt, sans nouveau résultat importé."
+    },
+    {
+      "id": "FCL-244",
+      "statement": "PL70 : exclusion uniforme des cartes pures ligne114+/115+ comme points-selles énergétiques globaux ; avec PL66–PL69, seule114−,hard10,t>1,l≠r reste ouverte parmi les neuf étiquettes pures ligne.",
+      "hypotheses": "IG/CP/PB,T=3,huit populations entières positives,c=2l−r>0,h=2r−l>0,hard1000 strict et exactement une paire dure utilisable ; sept colonnes douces tendues pour le même dual,u=z=aX. Masses nulles et matrices singulières admises. Aucun transfert automatique aux sous-supports.",
+      "dependencies": [
+        "FCL-243 : réduction aux trois cas asymétriques",
+        "FCL-242 : reconstruction de la stationnarité et des masses",
+        "FCL-240 : exposition et CO",
+        "Résultant E=36*C*(p+q)*Q, identité polynomiale vérifiée par multiplication retour indépendante"
+      ],
+      "status": [
+        "Preuve analytique contre-relue favorablement Sol6.1Max",
+        "Cinq cellules114+/115+ :25025positions,18060positifs,19faces p/q/h/c nulles ; transformations indépendantes, inverse de base et géométrie exacte",
+        "Réduction entière114−nécessaire en cinq branches ; deux quotients réellement négatifs sur profils relaxés non entiers conservés ; aucune exclusion générale114−",
+        "NR70 : ∂tNh<0 uniformément poura0=1,k2/3 ;30coefficients tensoriels stricts,minima45 et17919/64 ; reparamétrisationθ=qζ,masse nulle admise",
+        "7918contrôles sans racine et bande1900CP/1479racines rejetées par exposition : portées bornées uniquement",
+        "Deux profilsCPintérieurs ont Q<0 à un angle rationnel a<1 ; leurs racines violent exposition et trois signes de masses, aucune optimalité annoncée",
+        "H0∪H1,42mixtes,158sans circuit,populations absentes,raccord global ouverts ; borne32 et degré maximal certifié6 inchangés ; pas de formalisation compilée"
+      ],
+      "evidence": [
+        "proofs/pure_line_positive_resultant_obstruction.md",
+        "experiments/round70/certificate.json",
+        "experiments/round70/verification.json",
+        "experiments/round70/negative_points_verification.json",
+        "experiments/round70_analytic/verification.json",
+        "experiments/round70_analytic/normal_verification.json",
+        "experiments/round70_construct/verification.json",
+        "experiments/round70_construct/verification_large.json",
+        "experiments/round70_certificate_review/verification.json",
+        "experiments/round70_certificate_review/integer_verification.json",
+        "experiments/round70_certificate_review/derivative_verification.json",
+        "reports/round70_review.md",
+        "reports/round70_validation.json"
+      ],
+      "novelty": "Progrès interne uniforme et lemme préparatoire. Aucun nouvel audit primaire de priorité70 ; nouveauté historique et percée majeure externe non établies. Claude68 attend toujours l’accord précis déjà demandé, sans nouveau résultat importé."
     }
   ],
   "external_source_audits": [

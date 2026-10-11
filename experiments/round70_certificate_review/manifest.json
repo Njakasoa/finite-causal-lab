@@ -1,0 +1,122 @@
+{
+  "status": "GEL70_FAVORABLE_INDEPENDENT_POSITIVE_RESULTANT_REVIEW",
+  "created_at_utc": "2026-10-11T20:53:32.752170+00:00",
+  "base_commit": "657c7785cf8ebb4e18216c48b6b51a962b47fd7c",
+  "assigned_directory": "experiments/round70_certificate_review",
+  "scope": "114+/115+,hard10,t>1 under PL70 contract; necessary integer114-minus reduction and auxiliary dtNh lemma; general114-minus remains open",
+  "verdict_positive_certificate": "FAVORABLE",
+  "positive_statistics": {
+    "cells": 5,
+    "coefficient_slots": 25025,
+    "positive_coefficients": 18060,
+    "excluded_faces": 19,
+    "strict_anchor_faces": 136,
+    "arithmetic_exceptional_faces": 0,
+    "inverse_basis_identities": 5,
+    "elapsed_seconds": 5.580221126991091
+  },
+  "root_comparison": {
+    "status": "PASS_ALL_FIVE_RATIONAL_HASHES_AND_NINETEEN_FACES",
+    "path": "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round70/verification.json",
+    "sha256": "c7160c749bfe585dc7fa3896470f7d3b0b8030c4469bfc3ffa5b728bd000b1d3",
+    "rows_compared": 5,
+    "excluded_faces_compared": 19
+  },
+  "integer_statistics": {
+    "cells": 25,
+    "strict_cells": 22,
+    "coefficient_slots": 125125,
+    "positive_coefficients": 87593,
+    "negative_coefficients": 47,
+    "excluded_faces": 58,
+    "elapsed_seconds": 30.16893767201691
+  },
+  "integer_disjunction": "FAVORABLE_NECESSARY_REDUCTION_ONLY",
+  "relaxed_counterexamples": "TWO_EXACT_NEGATIVE_Q_VALUES_AT_A1_AND_A_LESS_THAN1; NONINTEGER_PROFILES_ON_U0",
+  "derivative_statistics": {
+    "coefficient_slots": 30,
+    "positive_coefficients": 30,
+    "inverse_basis_identities": 2,
+    "elapsed_seconds": 0.15694464999251068
+  },
+  "derivative_verdict": "FAVORABLE_DT_NH_STRICTLY_NEGATIVE_K2_K3_ONLY",
+  "pilot_statistics": {
+    "cells": 36,
+    "strict_cells": 33,
+    "coefficient_slots": 180180,
+    "positive_coefficients": 150313,
+    "negative_coefficients": 17,
+    "excluded_faces": 57,
+    "elapsed_seconds": 27.893030133011052
+  },
+  "general_114_minus_exclusion_established": false,
+  "compiled_formalization": false,
+  "novelty_or_priority_established": false,
+  "other_leaf70_manifests_read_before_gel": false,
+  "all_preexisting_through69_preserved_during70": true,
+  "root_tracking_modified_by_this_agent": false,
+  "process_policy": {
+    "maximum_simultaneous_computation_processes": 1,
+    "signal_alarm_seconds_per_experiment": 540,
+    "standard_library_only": true,
+    "exact_rationals": "fractions.Fraction",
+    "network_or_claude_used": false,
+    "other_agents_spawned": false
+  },
+  "not_independently_replayed": [
+    "root depth4/depth8 refinement trees",
+    "root CP scans including large-profile band",
+    "other historical exclusion components"
+  ],
+  "files_sha256": {
+    "experiments/round70_certificate_review/README.md": "c83eb2d48b447b2e159286d4d4159feb6170657f83239edc523b1360d2b35d9d",
+    "experiments/round70_certificate_review/audit.md": "63b790776323d56ee2b17b9faed38bafa320dea02224af1a3c3552f984efa67e",
+    "experiments/round70_certificate_review/check.log": "8bbd8af4cf847fae7b3e1d954c1c1ce2891b655c65af2936c132d3ee13e08310",
+    "experiments/round70_certificate_review/check.py": "8c63e7b63fa0bf1580cac86b69c9491c7bcac2b9c6b954c2dfab03d81ddac733",
+    "experiments/round70_certificate_review/derivative_check.log": "f9be72dde313d9de9bb8cfd835a46c22b32d6bc7868ee9eae83d20d9b522e724",
+    "experiments/round70_certificate_review/derivative_check.py": "a4eb0d6744aa370ac33b9cb89aa1ff47c5a411bbf0f1fdcc02876dd8c1032d92",
+    "experiments/round70_certificate_review/derivative_verification.json": "b6344e515cb9600f20c56d44f5ea446c1a6da7909828aba5c0bba7c4f1d7a684",
+    "experiments/round70_certificate_review/integer_check.log": "fee4c430b739bfc2e9095cb88751798402a4aae3f274e8dbc21ccd6dc30d99ed",
+    "experiments/round70_certificate_review/integer_check.py": "adffde9e3d4678627cc4bdc7cf5e31054e43b831be3b0b10de657f6f2d54d30e",
+    "experiments/round70_certificate_review/integer_verification.json": "712880ebb51a4a83345fff0bdf7597aecc8eab87665a323456fb5e99b30a5f59",
+    "experiments/round70_certificate_review/pilot_check.log": "730391efb269a9b3656b2387da23cdd260503bfaf5242e09b4519c0d2d507b67",
+    "experiments/round70_certificate_review/pilot_check.py": "07863717a6c3e0c7e1bec84109a7a439fe817d7033296357a67cf9171b9e77b5",
+    "experiments/round70_certificate_review/pilot_verification.json": "20269d5c8efaa73e1124a414e9c1bfa08a867685031491b4b572d0f5c037c770",
+    "experiments/round70_certificate_review/positive_certificate.json": "acfa8652c6140682b6f05e8f4956892715aa3387e124de979f694949ecb5af5b",
+    "experiments/round70_certificate_review/provisional_check.log": "cde2873bcd7fd0a6abea50c6256f61ddfd8350f87da7fb0e28e2dafd1ce27b62",
+    "experiments/round70_certificate_review/provisional_verification.json": "1040a7c3f6bec4c755c9800212d62d9ee041cfbdff9203add2ab3d792051e877",
+    "experiments/round70_certificate_review/resultant_argument.md": "a0004ca58abcd6aa3ed674350235e2fab903e17a83b16f30bf9cf34a241b41d7",
+    "experiments/round70_certificate_review/session.md": "916ab14a32bbd2066a32435dc5f928c70517d227abce39298a52e98d93e37128",
+    "experiments/round70_certificate_review/verification.json": "5da468a6e0209d4f57ebc6409a6a53baf7db52cce2094cc7b2e6136cc79d563d"
+  },
+  "dependencies_sha256": {
+    "experiments/round70_certificate_review/check.py": "8c63e7b63fa0bf1580cac86b69c9491c7bcac2b9c6b954c2dfab03d81ddac733",
+    "experiments/round70_certificate_review/pilot_check.py": "07863717a6c3e0c7e1bec84109a7a439fe817d7033296357a67cf9171b9e77b5",
+    "experiments/round69_certificate_review/algebra.py": "dd3d4ee48a231756413d25650b965814088cc0dd1bf4684ddaa12430551709ee",
+    "experiments/round69_certificate_review/check.py": "96a88c270982ecc45024985012bdefcea1c3a0db6564f9c8b2f8dc669769d137",
+    "experiments/round62_pure_cube/universal_polynomial.py": "df5ff9503a3d119b6a862c9a73aa718c9549c0d72db91c242503b869469638ec",
+    "experiments/round64_review/coverage.py": "52d50a898ed9ac4afdbc5335cfd7b2d57db6ca167af9698e96b936eaec4e0f92",
+    "experiments/round64_review/inventory.py": "682ab8437eab388114c852e14c027773c7cd17ac78dd11066f909b12921cb031",
+    "experiments/round51/soft_orders.json": "04dfb7dd41ef15bf2ffa2d126d58b50a8fec7d143f859aac22eb4e76ffd0b1c2",
+    "experiments/round69_construct/resultants.json": "67edc97fc36d469f770537d5723988d573e564daf1188f35fd3a0422fd6dca8a",
+    "proofs/pure_line_positive_resultant_obstruction.md": "3d77190207434969bec5ee9f077a826b54dbe110552fe31dd60ae6a5fa6ca024",
+    "experiments/round70_certificate_review/integer_check.py": "adffde9e3d4678627cc4bdc7cf5e31054e43b831be3b0b10de657f6f2d54d30e",
+    "experiments/round70/integer_partition_pilot.json": "96e17988a022b9913c9da80f39f4e90c13d112cf481f1d2c933c11aaffd4751b",
+    "experiments/round70_certificate_review/derivative_check.py": "a4eb0d6744aa370ac33b9cb89aa1ff47c5a411bbf0f1fdcc02876dd8c1032d92",
+    "experiments/round70/cover_all_cells.json": "4269fc390f39e2167564f25f7c583f1d19704869f5f751a480520ed3458d70c5"
+  },
+  "inputs_sha256": {
+    "proofs/pure_line_positive_resultant_obstruction.md": "3d77190207434969bec5ee9f077a826b54dbe110552fe31dd60ae6a5fa6ca024",
+    "experiments/round70/certificate.json": "dbdf7a6ea4738630d57fcfaa97db722ca2f44a2e14e3fc32276a9e18b49de466",
+    "experiments/round70/verification.json": "c7160c749bfe585dc7fa3896470f7d3b0b8030c4469bfc3ffa5b728bd000b1d3",
+    "experiments/round70/integer_partition_pilot.json": "96e17988a022b9913c9da80f39f4e90c13d112cf481f1d2c933c11aaffd4751b",
+    "experiments/round70/cover_all_cells.json": "4269fc390f39e2167564f25f7c583f1d19704869f5f751a480520ed3458d70c5",
+    "experiments/round69_construct/resultants.json": "67edc97fc36d469f770537d5723988d573e564daf1188f35fd3a0422fd6dca8a"
+  },
+  "replay_commands": [
+    "python3 -B -m experiments.round70_certificate_review.check --candidate experiments/round70/certificate.json --output /tmp/round70_positive_review_replay.json",
+    "python3 -B -m experiments.round70_certificate_review.integer_check --output /tmp/round70_integer_review_replay.json",
+    "python3 -B -m experiments.round70_certificate_review.derivative_check --output /tmp/round70_derivative_review_replay.json",
+    "python3 -B -m experiments.round70_certificate_review.pilot_check --output /tmp/round70_pilot_review_replay.json"
+  ]
+}

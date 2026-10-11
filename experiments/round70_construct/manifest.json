@@ -1,0 +1,107 @@
+{
+  "schema": "finite-causal-lab.scientific-freeze.v1",
+  "status": "FROZEN_FAVORABLE_EXACT_BOUNDED_CONSTRUCTION_REVIEW",
+  "round": 70,
+  "agent": "certificate68",
+  "base_commit": "657c7785cf8ebb4e18216c48b6b51a962b47fd7c",
+  "owned_directory": "experiments/round70_construct",
+  "review": "Root counter-review favorable for code, exact verdicts and final audit; canonical proof read with no requested correction.",
+  "conclusions": {
+    "initial_no_root_profile_cases": 7918,
+    "initial_bernstein_coefficient_slots": 39590,
+    "band_CP_marginally_feasible_profiles": 1900,
+    "band_roots": 1479,
+    "band_roots_by_k": {
+      "2": 663,
+      "3": 816
+    },
+    "band_exposure_rejections": 1479,
+    "band_roots_with_same_three_negative_masses": 1479,
+    "CP_interior_negative_Q_examples": 2,
+    "pilots_separate_from_band": true,
+    "feasible_stationary_countercandidate_found": false,
+    "uniform_114_minus_exclusion_established": false,
+    "global_saddle_established": false,
+    "compiled_formalization": false
+  },
+  "negative_masses": [
+    "hard cube100",
+    "hard cube011=theta",
+    "soft line01"
+  ],
+  "reproduction_commands": [
+    "python3 -B -m experiments.round70_construct.check --output /tmp/round70_initial_check.json",
+    "python3 -B -m experiments.round70_construct.check_large --output /tmp/round70_large_check.json"
+  ],
+  "observed_seconds": {
+    "initial_check": 79.46153834601864,
+    "initial_reproduction": 78.864395,
+    "large_check": 36.19095562398434,
+    "sum_initial_and_large": 115.65249397000298
+  },
+  "limits": {
+    "stdlib_exact_Fraction": true,
+    "maximum_computation_processes_here": 1,
+    "maximum_seconds_per_process": 540,
+    "initial_and_large_replay_total_under_540_seconds": true,
+    "no_new_scan_after_final_band": true,
+    "no_Claude_network_installation_publication_push": true
+  },
+  "canonical_proof_sha256": "3d77190207434969bec5ee9f077a826b54dbe110552fe31dd60ae6a5fa6ca024",
+  "certificate_ledgers_sha256": {
+    "initial": "0d33b61c263eec6075940ad5ad8e2b1baaedaa1705c653188321dec165e9dbc9",
+    "large": "f87c0265f98c56a05cb142a72ece9c4e75afb41ab93793fa7d210303d2f99b25"
+  },
+  "files_sha256": {
+    "experiments/round70_construct/audit.md": "37ee79d1ac7288223e19eec57a8eecdd3b4c9dbe11d03147e13d9794a62452da",
+    "experiments/round70_construct/check.log": "932bec2b0515fd07bfdafbd794a5c5f363badc57352a8f3da8330f770940d07d",
+    "experiments/round70_construct/check.py": "8d1c18c6e1c677c04c0b4bbbc130b44fefdd26bc86284fb6d2c2f2def7523619",
+    "experiments/round70_construct/check_large.py": "7077c0aead24c7d37ddf134a65b941b343748604cbc8d92e3be620455236f78f",
+    "experiments/round70_construct/continuous.json": "f208d6b08fe8c0bad1af1c2b7923d896fbbf28becc60a12c960fe34370828be9",
+    "experiments/round70_construct/continuous.log": "d397b762ddb1138ae23c242971690a1d75cdd3068ae819886e98d1945114cf20",
+    "experiments/round70_construct/cp30.json": "b0c7df26fe23b0f85341a839873ca0394f9d77548ac311093d9a1eb6aceeacd8",
+    "experiments/round70_construct/cp30.log": "e0a9d1ad3eee864f57f7504ef7d12f448ad51ad004d22f44a3a3559394671484",
+    "experiments/round70_construct/large_band.json": "cd56a372add1e36ecc4c91a08df02a669612f39af2dc44ac490f527e81f49d19",
+    "experiments/round70_construct/large_band.log": "ec51bd630b778475109f85fbb277e0823d17a692b286ba611b29de7a5f21592e",
+    "experiments/round70_construct/large_pilot.json": "38bd2f1877ec8118037367cb185c509db557a2fa0ada55653183d4f76876265a",
+    "experiments/round70_construct/large_pilot.log": "6164f416a1df7ab8681af0d6408bc69b18d0587bafe70560ecfd01ab3a4106e5",
+    "experiments/round70_construct/large_pilot_v2.json": "676fd8713a774c660d99eb2d87fa55619b4684359b3e6e0e1dcb3bccb21fd00c",
+    "experiments/round70_construct/large_pilot_v2.log": "136b89efb94268214500f1bfa82284bd98e1384804ecb7835aee618620229593",
+    "experiments/round70_construct/large_profiles.py": "abe497a9e6758338f3e44486f2935ebbd894fe9a4f5ec840757e0fdcfd42067f",
+    "experiments/round70_construct/point_review.json": "a296f2e5ef66e5e39ce3c2fd9d8fc615afc984bf025886edd029c2ac8d0fad4a",
+    "experiments/round70_construct/point_review.log": "fd8abbfa5160e99020af76bc49d06b6f4e55977ac44d0bf89ad1ccd3f04ec402",
+    "experiments/round70_construct/point_review.py": "355e0fe84bb47774cf34456bdb9f6dfa42782e93d2682e6d523f4e644ef78384",
+    "experiments/round70_construct/search.py": "5500b0c6ad5df6fda8fc48a4f16eb7078515fd0cb18d050477fd3d59478efe83",
+    "experiments/round70_construct/targeted.py": "ff9d3aba268539bf361ad865f9e05d45b7b11b13be4772a9cab7682e791a45c9",
+    "experiments/round70_construct/targeted12.json": "156a2c06615410bdf5cca814c91e49c656efaea87610e39355fec731fd837122",
+    "experiments/round70_construct/targeted12.log": "18bea4cb6b843bc2b4ca42c2818ea272358295862de6bb85eff7951912580049",
+    "experiments/round70_construct/verification.json": "3b967f6b1bb98659825c29ee81786820eba23c29c63615cab870606aebfcf452",
+    "experiments/round70_construct/verification_large.json": "ec5c3d8e04c8ea7e3b59e47b5323a15c7d4ac2055a115a8b2d87547e0c60f355",
+    "experiments/round70_construct/verification_large.log": "b26f014440171d5db7e2f4b2de482cd9715922a47e6fc26ca9cd82019307d17a"
+  },
+  "read_dependencies_sha256": {
+    "experiments/__init__.py": "559079e19e70d61c5bceefe1e0c07e5c6236a85d4cd29bf57127e27a745a3601",
+    "experiments/round51/soft_orders.json": "04dfb7dd41ef15bf2ffa2d126d58b50a8fec7d143f859aac22eb4e76ffd0b1c2",
+    "experiments/round52_arithmetic/realization.py": "5646fa58cfb462e4badfc187e3f40fad0dd736b6605c7c0270cc2de9c08fff96",
+    "experiments/round62_pure_cube/probe_universal.py": "9746fe57cbd8f71666a554db5fc337b550492011685f03cca709719376ca3df3",
+    "experiments/round62_pure_cube/profile_domain.py": "b998d2bf0dbfcd5fe3ed89877dcf2152b70487d932272f5686db0c183f752849",
+    "experiments/round62_pure_cube/universal_polynomial.py": "df5ff9503a3d119b6a862c9a73aa718c9549c0d72db91c242503b869469638ec",
+    "experiments/round63_review/transforms.py": "2ad2dba48fc27f5ff99b09b8ec0aba47653f9e3b466dcfe0cb3589f1b7a3014e",
+    "experiments/round64_review/check.py": "3d7156b3aebbb544a3605ef99ddaae1f5d63405ec20060eefb989ba628a37d2a",
+    "experiments/round64_review/coverage.py": "52d50a898ed9ac4afdbc5335cfd7b2d57db6ca167af9698e96b936eaec4e0f92",
+    "experiments/round64_review/inventory.py": "682ab8437eab388114c852e14c027773c7cd17ac78dd11066f909b12921cb031",
+    "experiments/round66_review/model.py": "0c01bc083a304467eb703bf8cffc0cc2d8b1f961cedc17c363d43b076fbc8cc2",
+    "experiments/round67_review/full_stationarity.py": "765e7f2dc41c71b7b1e75a40727168e9f8fbde9b3685a887e6482a1e8704b90d",
+    "experiments/round68/inequalities.py": "a78101344186d2ca53d13c553f9582060167047d1feb64a2a3f2c535bbc4cc01",
+    "experiments/round68/model.py": "bcdcbcc505336475b3bed82960f611a44a8b26182aadd861098b37d9009816ef",
+    "experiments/round68_review/conditional_co.py": "9db444a67e9d2f4156ee60e01850513599f2c9876909f98816546093002d4161",
+    "experiments/round68_review/full_stationarity.py": "65d85cfb35773162c64d3b1c2ba9f5d8263321f9d448bc604067a847c06c3279",
+    "experiments/round69/pilot_integer_gaps_first_cells.json": "45ca7fd00a36ef2a87fb86829b7675903ef2f889c0e9e49a8455983b872717b4",
+    "experiments/round69_construct/resultants.json": "67edc97fc36d469f770537d5723988d573e564daf1188f35fd3a0422fd6dca8a",
+    "experiments/round69_construct/search.py": "600edb2b541525fee73f94f5e7a8f3cb38168431b9d999a9e9ee3ff5c75f9e7e",
+    "experiments/round70_construct/check.py": "8d1c18c6e1c677c04c0b4bbbc130b44fefdd26bc86284fb6d2c2f2def7523619",
+    "experiments/round70_construct/check_large.py": "7077c0aead24c7d37ddf134a65b941b343748604cbc8d92e3be620455236f78f",
+    "proofs/pure_line_positive_resultant_obstruction.md": "3d77190207434969bec5ee9f077a826b54dbe110552fe31dd60ae6a5fa6ca024"
+  },
+  "manifest_hash_rule": "SHA256 of this JSON file is reported externally; manifest excludes itself from files_sha256."
+}

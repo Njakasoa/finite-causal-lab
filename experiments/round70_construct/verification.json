@@ -1,0 +1,110 @@
+{
+  "status": "PASS_EXACT_BOUNDED_CONSTRUCTION_SEARCHES",
+  "searches": [
+    {
+      "data": "continuous.json",
+      "counters": {
+        "profile_cases": 1094,
+        "nonphysical_samples": 103,
+        "marginally_feasible_cases": 991,
+        "isolated_roots": 0
+      },
+      "discovery_ledger_sha256": "49acf9568b148c471d4e60a1b1aee7f9b6460e6cc01901d12868b9c8811a1ea5",
+      "verified": true
+    },
+    {
+      "data": "targeted12.json",
+      "counters": {
+        "profile_cases": 4551,
+        "nonphysical_samples": 533,
+        "marginally_feasible_cases": 4018,
+        "isolated_roots": 0
+      },
+      "discovery_ledger_sha256": "9c30b057d28be38228a0135952e84ee5ce8f65e62d108acd80220ff5bae90382",
+      "verified": true
+    },
+    {
+      "data": "cp30.json",
+      "counters": {
+        "positive_integer_profiles": 242900,
+        "CP_profiles": 94906,
+        "profile_cases": 142359,
+        "marginally_feasible_cases": 2909,
+        "isolated_roots": 0,
+        "marginally_empty_cases": 139450
+      },
+      "discovery_ledger_sha256": "dba983c12550aa4cfbabde1b2ba29df84217feb43ce6c04c78bd796235dabdbb",
+      "verified": true
+    }
+  ],
+  "resultant_certificates": {
+    "strict_univariate_bernstein": 7918
+  },
+  "certificate_ledger_sha256": "0d33b61c263eec6075940ad5ad8e2b1baaedaa1705c653188321dec165e9dbc9",
+  "feasible_cases_by_context": {
+    "114:-1": 7051,
+    "114:1": 506,
+    "115:1": 361
+  },
+  "geometry": [
+    {
+      "index": 114,
+      "sign": -1,
+      "vertices": 19,
+      "dimension": 4,
+      "facets": 10,
+      "simplices": 31,
+      "convex_faces": 105,
+      "simplex_chains": 214
+    },
+    {
+      "index": 114,
+      "sign": 1,
+      "vertices": 6,
+      "dimension": 4,
+      "facets": 6,
+      "simplices": 2,
+      "convex_faces": 39,
+      "simplex_chains": 43
+    },
+    {
+      "index": 115,
+      "sign": 1,
+      "vertices": 7,
+      "dimension": 4,
+      "facets": 7,
+      "simplices": 3,
+      "convex_faces": 47,
+      "simplex_chains": 55
+    }
+  ],
+  "scope": "Only the7918 enumerated physical marginally feasible profile cases. No uniform exclusion, stationary candidate, CP counterexample or global saddle is established.",
+  "targeted_grid_definition": "barycentric weights k_i/12 with nonnegative integers summing12, plus one explicit denominator10 point; not every denominator<=12",
+  "data_sha256": {
+    "continuous.json": "f208d6b08fe8c0bad1af1c2b7923d896fbbf28becc60a12c960fe34370828be9",
+    "targeted12.json": "156a2c06615410bdf5cca814c91e49c656efaea87610e39355fec731fd837122",
+    "cp30.json": "b0c7df26fe23b0f85341a839873ca0394f9d77548ac311093d9a1eb6aceeacd8"
+  },
+  "read_dependencies_sha256": {
+    "experiments/__init__.py": "559079e19e70d61c5bceefe1e0c07e5c6236a85d4cd29bf57127e27a745a3601",
+    "experiments/round51/soft_orders.json": "04dfb7dd41ef15bf2ffa2d126d58b50a8fec7d143f859aac22eb4e76ffd0b1c2",
+    "experiments/round52_arithmetic/realization.py": "5646fa58cfb462e4badfc187e3f40fad0dd736b6605c7c0270cc2de9c08fff96",
+    "experiments/round62_pure_cube/probe_universal.py": "9746fe57cbd8f71666a554db5fc337b550492011685f03cca709719376ca3df3",
+    "experiments/round62_pure_cube/profile_domain.py": "b998d2bf0dbfcd5fe3ed89877dcf2152b70487d932272f5686db0c183f752849",
+    "experiments/round62_pure_cube/universal_polynomial.py": "df5ff9503a3d119b6a862c9a73aa718c9549c0d72db91c242503b869469638ec",
+    "experiments/round63_review/transforms.py": "2ad2dba48fc27f5ff99b09b8ec0aba47653f9e3b466dcfe0cb3589f1b7a3014e",
+    "experiments/round64_review/check.py": "3d7156b3aebbb544a3605ef99ddaae1f5d63405ec20060eefb989ba628a37d2a",
+    "experiments/round64_review/coverage.py": "52d50a898ed9ac4afdbc5335cfd7b2d57db6ca167af9698e96b936eaec4e0f92",
+    "experiments/round64_review/inventory.py": "682ab8437eab388114c852e14c027773c7cd17ac78dd11066f909b12921cb031",
+    "experiments/round66_review/model.py": "0c01bc083a304467eb703bf8cffc0cc2d8b1f961cedc17c363d43b076fbc8cc2",
+    "experiments/round67_review/full_stationarity.py": "765e7f2dc41c71b7b1e75a40727168e9f8fbde9b3685a887e6482a1e8704b90d",
+    "experiments/round68/inequalities.py": "a78101344186d2ca53d13c553f9582060167047d1feb64a2a3f2c535bbc4cc01",
+    "experiments/round68/model.py": "bcdcbcc505336475b3bed82960f611a44a8b26182aadd861098b37d9009816ef",
+    "experiments/round68_review/full_stationarity.py": "65d85cfb35773162c64d3b1c2ba9f5d8263321f9d448bc604067a847c06c3279",
+    "experiments/round69/pilot_integer_gaps_first_cells.json": "45ca7fd00a36ef2a87fb86829b7675903ef2f889c0e9e49a8455983b872717b4",
+    "experiments/round69_construct/resultants.json": "67edc97fc36d469f770537d5723988d573e564daf1188f35fd3a0422fd6dca8a",
+    "experiments/round69_construct/search.py": "600edb2b541525fee73f94f5e7a8f3cb38168431b9d999a9e9ee3ff5c75f9e7e",
+    "experiments/round70_construct/check.py": "8d1c18c6e1c677c04c0b4bbbc130b44fefdd26bc86284fb6d2c2f2def7523619"
+  },
+  "elapsed_seconds": 79.46153834601864
+}

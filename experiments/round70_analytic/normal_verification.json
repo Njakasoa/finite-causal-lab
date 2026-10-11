@@ -1,0 +1,98 @@
+{
+  "status": "PASS_EXACT_NEGATIVE_NORMAL_SLOPE_K2_K3",
+  "cases": [
+    {
+      "k": 2,
+      "z_interval": [
+        "7/8",
+        "2"
+      ],
+      "v_interval": [
+        "0",
+        "1"
+      ],
+      "v_definition": "v=q*(4*k-2*z)",
+      "polynomial": "-(4*k-2*z)^2*Fk(z,v/(4*k-2*z))",
+      "bernstein_degrees": {
+        "z": 4,
+        "v": 2
+      },
+      "coefficients_by_v_then_z": [
+        [
+          "174375/1024",
+          "101025/512",
+          "6147/32",
+          "171",
+          "144"
+        ],
+        [
+          "122175/1024",
+          "17631/128",
+          "135",
+          "1971/16",
+          "108"
+        ],
+        [
+          "79911/1024",
+          "44667/512",
+          "10323/128",
+          "2115/32",
+          "45"
+        ]
+      ],
+      "minimum_coefficient": "45",
+      "scalar_moment_identity": true,
+      "inverse_tensor_identity": true,
+      "historical_model_imported": false
+    },
+    {
+      "k": 3,
+      "z_interval": [
+        "5/4",
+        "2"
+      ],
+      "v_interval": [
+        "0",
+        "1"
+      ],
+      "v_definition": "v=q*(4*k-2*z)",
+      "polynomial": "-(4*k-2*z)^2*Fk(z,v/(4*k-2*z))",
+      "bernstein_degrees": {
+        "z": 4,
+        "v": 2
+      },
+      "coefficients_by_v_then_z": [
+        [
+          "35739/64",
+          "37791/64",
+          "4803/8",
+          "594",
+          "576"
+        ],
+        [
+          "25821/64",
+          "54819/128",
+          "7017/16",
+          "1755/4",
+          "432"
+        ],
+        [
+          "17919/64",
+          "4725/16",
+          "300",
+          "297",
+          "288"
+        ]
+      ],
+      "minimum_coefficient": "17919/64",
+      "scalar_moment_identity": true,
+      "inverse_tensor_identity": true,
+      "historical_model_imported": false
+    }
+  ],
+  "strict_positive_coefficients": 30,
+  "scope": "114-,a0=1,k=2 or3,marginal domain; no energetic exclusion",
+  "reconstruction": "t=(N_h(t=0)-H*C*q*zeta)/(-d_t_N_h), theta=q*zeta",
+  "denominator_strict_positive": true,
+  "singular_energy_matrices_excluded": false
+}
