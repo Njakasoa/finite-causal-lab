@@ -1,5 +1,22 @@
 # Question formelle — mémoire finie et préparations quelconques
 
+## Jalon60 — critère local d’alignement et obstruction stationnaire
+
+Un rectangle de quatre colonnes serrées à contraste strictement positif
+force y=0 ouY=0. Quinze occurrences sont vérifiées exactement dans trois
+témoins déjà certifiés. L’existence d’un tel rectangle à tout optimum
+reste ouverte ; les deux candidats flottants raffinés ne la réfutent pas.
+
+Le potentiel exposant CT29 divisé par8 respecte les bornes des contrastes
+mais reste hors des deux plans. Toute complétion de sa face exposée échoue
+à la stationnarité : défaut de l’équation AL au moins151/640.
+
+Si un optimum appartient à l’un des deux plans, la borne de degré devient12.
+Cette implication est conditionnelle : la borne universelle établie reste32,
+le plus grand degré exact certifié reste6, la percée majeure non établie.
+Voir experiments/round60/exposure_stationarity.md et
+experiments/round60_review/conditional_degree.md.
+
 ## Jalon59 — un décalage intergroupe non nul est nécessaire
 
 O59/FCL-232 réfute la suppression universelle de la coordonnée y, même

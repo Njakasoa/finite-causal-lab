@@ -4424,6 +4424,30 @@
         "experiments/round59_review/review.md"
       ],
       "novelty": "Réfutation d’une réduction envisagée dans ce labo, sans priorité historique auditée. Énergies rationnelles, aucune borne améliorée ni degré>6 ou portée majeure externe annoncée."
+    },
+    {
+      "id": "FCL-233",
+      "statement": "Critère suffisant local : quatre colonnes formant un rectangle serré et un contraste strictement positif imposent y=0 ou Y=0. Pour le potentiel CT29 projeté divisé par8, toute complétion de la face exposée échoue à la stationnarité AL avec défaut au moins151/640. Un optimum dans H0∪H1 implique un degré au plus12, sans preuve de couverture universelle.",
+      "hypotheses": "Contrat IG/CP/PB ; marges séparées par couche. Rectangles dans une même couche et sous un même minorant. Exclusion au potentiel CT29 fixé, m9T3r4q6mod10. Borne12 conditionnelle à existence d’un optimum aligné.",
+      "dependencies": [
+        "Identité du rectangle quadratique et complémentarité",
+        "CO/EE57 : ordre des moyennes conditionnelles et équations de stationnarité",
+        "CT29 : face exposée de dimension1",
+        "CS et DG54/Q54 : réduction rationnelle et borne algébrique"
+      ],
+      "status": [
+        "Preuves analytiques à portée explicitement conditionnelle",
+        "Vérifications rationnelles finies sur témoins précis",
+        "Aucune formalisation compilée ; couverture générale ouverte"
+      ],
+      "evidence": [
+        "experiments/round60_review/conditional_alignment.md",
+        "experiments/round60_review/conditional_degree.md",
+        "experiments/round60/exposure_stationarity.md",
+        "experiments/round60_rectangles/verification.json",
+        "experiments/round60_rectangles/scaled_exposure_verification.json"
+      ],
+      "novelty": "Identité élémentaire et application interne ; aucune priorité historique ou percée majeure revendiquée. Borne universelle32 inchangée."
     }
   ]
 }
