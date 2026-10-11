@@ -4471,6 +4471,53 @@
         "experiments/round61_ray/verification.json"
       ],
       "novelty": "Critère de rejet et application interne ; aucune priorité historique ou percée majeure annoncée. Aucune nouvelle borne universelle."
+    },
+    {
+      "id": "FCL-235",
+      "statement": "Sur les120profils CP archivés au tour62, les quatre cartes strictes pure cube78,79,218,219 ne peuvent être stationnaires :450cartes ont des marges impossibles,30sont exclues par signes polynomiaux rationnels exacts. Ce résultat est fini, pas uniforme.",
+      "hypotheses": "Contrat IG/CP/PB, T3, groupes2+1, huit catégories positives, hard1000, w=x, 0<u<x et0<z<x ; uniquement les profils contenus dans experiments/round62_search/projected.json.",
+      "dependencies": [
+        "PC52 : restriction de la matrice énergétique à la surface pure cube",
+        "SC51 : paramètres rationnels des poids doux",
+        "Positivité de Bernstein et subdivision rationnelle"
+      ],
+      "status": [
+        "Vérification exacte finie, distincte de la découverte numérique",
+        "Déterminants strictement positifs sur(0,1) pour les30cartes à marges admissibles",
+        "Contrôles root et reconstruction indépendante Sol6.1Max favorables",
+        "Pas de formalisation compilée ni exclusion générale"
+      ],
+      "evidence": [
+        "experiments/round62_search/check_finite.py",
+        "experiments/round62_search/finite_verification.json",
+        "experiments/round62_search/finite_scope.md"
+      ],
+      "novelty": "Contrôle interne fini ; aucune nouveauté historique ou percée majeure revendiquée. Borne universelle32 inchangée."
+    },
+    {
+      "id": "FCL-236",
+      "statement": "PC62.79 : aucun point-selle énergétique canonique sous le contrat strict pure cube1000 ne peut être supporté sur la carte douce79, pour les deux signes. Les masses nulles et matrices singulières sont incluses.",
+      "hypotheses": "Contrat IG/CP/PB, T3, groupesA2/S1, huit populations entières positives,2l>r et2r>l, x=w>max(z,u)>0,y=-zu/x, supports durs et doux explicités dans card79_obstruction.md.",
+      "dependencies": [
+        "Contraintes exactes de marges et réduction entière à trois familles pour s+1",
+        "Contradiction marginale directe pour s-1",
+        "Identité tangentielle Ga=0 sans division par un déterminant",
+        "256coefficients Bernstein rationnels avec blocs positifs aux frontières de profil"
+      ],
+      "status": [
+        "Preuve analytique uniforme pour une carte, distincte du balayage fini",
+        "Reconstructions symbolique Sol6.1Max et matricielle root concordantes",
+        "Contre-revues favorables ; validation ciblée consignée dans reports/round62_validation.json",
+        "Pas de formalisation compilée"
+      ],
+      "evidence": [
+        "experiments/round62_pure_cube/card79_obstruction.md",
+        "experiments/round62_pure_cube/certificate79.py",
+        "experiments/round62_uniform/check.py",
+        "experiments/round62_uniform/verification.json",
+        "experiments/round62_uniform/reconstruction.md"
+      ],
+      "novelty": "Obstruction spécifique interne, sans priorité historique établie. Les cartes78,218,219 restent ouvertes ; couverture H0∪H1 et percée majeure non établies."
     }
   ]
 }

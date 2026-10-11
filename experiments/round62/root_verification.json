@@ -1,0 +1,48 @@
+{
+  "status": "PASS_ROOT62_REPLAY",
+  "exact_finite_profiles": 120,
+  "exact_finite_cards": 480,
+  "margin_infeasible": 450,
+  "stationary_exclusions": 30,
+  "symbolic_soft_facets": 28,
+  "preserved_error_replayed": true,
+  "uniform_energetic_exclusion": false,
+  "replays": [
+    {
+      "module": "check_finite",
+      "saved": "finite_verification.json",
+      "status": "PASS_EXACT_FINITE_ONLY"
+    },
+    {
+      "module": "eliminate_soft_mass",
+      "saved": "soft_facets.json",
+      "status": "PASS_EXACT_SYMBOLIC_PHI_ELIMINATION"
+    },
+    {
+      "module": "audit_facets",
+      "saved": "facet_verification.json",
+      "status": "MISMATCH"
+    },
+    {
+      "module": "audit_facets",
+      "saved": "facet_corrected_verification.json",
+      "status": "PASS_FINITE_FACET_COMPARISON"
+    }
+  ],
+  "sha256": {
+    "experiments/round62_search/eliminate_soft_mass.py": "35115649824fcb56bd37173aff9c81d603c22a6ca2aee2aecd8990833231386c",
+    "experiments/round62_search/finite_scope.md": "0d5b4e4ef2446fff2aee3780f0a2f0fc7ddced029c55202dbd8c6ce208b164b7",
+    "experiments/round62_search/finite_verification.json": "79c8e90861819a94023a9b59f6d530a48c879534db6e013c90744b66820e9e93",
+    "experiments/round62_search/soft_facets_proof.md": "55c08f436833aaba1e71709b590285c082786d7b677a8041489350eab12a40ef",
+    "experiments/round62_search/projected.json": "28f1e8c881cde1d3cbdb32845c070cb20f53dc5ea06e928e31419f4e807ca26e",
+    "experiments/round62_search/soft_facets.json": "9a094e10b0fbf32bd3a2fb1797f40c2afb3ff2b34f09e03a3349454c9bcd294a",
+    "experiments/round62_search/audit_facets.py": "57a80f4abc97e49f106629a49eb6938f1575f2e63f13a9459e332d99c241f3d5",
+    "experiments/round62_search/facet_corrected_verification.json": "d36aad4c271663acdd5a4bc17e333a056ac751e8f8613f5dd2524afa4780a61a",
+    "experiments/round62_search/errors.md": "c0bb3fa8e73c9a84876d8aa9dded119f1ff5822b37c30d401cb5277914c346b9",
+    "experiments/round62_search/facet_verification.json": "520ff04012a794d5d1fb0fd0f90e9c720566f35da1dcf70bbac221f3610d6059",
+    "experiments/round62_search/feasible_bernstein.json": "89d5c4c312fe4486f029a0d74bd0c02dbc3b61e6b942d48e83c367af20e8c812",
+    "experiments/round62_search/check_finite.py": "08f3d9da642117e14b7d1cb9fb2e91e0fda0aeebed6cfb035ccac6555e5e517c",
+    "experiments/round62_search/projected.py": "70426d991e66bdbc5b42c6b978dd9aa04ab1e23663c7a3f3d1b0549a4ca7e667"
+  },
+  "elapsed_seconds": 18.522258455006522
+}

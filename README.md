@@ -1,5 +1,26 @@
 # finite-causal-lab
 
+## Jalon62 — carte79 exclue uniformément, masses nulles comprises
+
+PC62.79 exclut la carte pure cube79 pour les deux signes. Le signe négatif
+contredit les marges ; le signe positif se réduit à trois familles entières.
+Un polynôme tangentiel strictement positif contredit la stationnarité,
+sans inversion de matrice ni hypothèse de positivité de toutes les masses.
+Deux reconstructions exactes concordent :256coefficients Bernstein,
+248positifs et8nuls, avec minoration stricte sur chaque famille.
+
+Séparément, le contrôle fini de120profils CP exclut les480cartes archivées :
+450par marges impossibles et30par signes exacts. Il ne prouve aucune
+exclusion uniforme des trois autres cartes78,218,219. Une inégalité de
+marge omise a été corrigée ; le diagnostic erroné reste conservé.
+
+La couverture H0∪H1 reste ouverte, la borne32 inchangée et la portée
+majeure non établie. Six contrôles rejoués depuis le lanceur global en
+25,966s ;234anciennes affirmations préservées, registre236. Validation
+consignée dans reports/round62_validation.json.
+Voir experiments/round62_pure_cube/card79_obstruction.md et
+experiments/round62_uniform/reconstruction.md.
+
 ## Jalon61 — exclusion d’un rayon sans contraste saturé
 
 Pour le rayon positif du potentiel exposant CT29, les équations AL etAH
