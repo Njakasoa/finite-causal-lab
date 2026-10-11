@@ -1,5 +1,36 @@
 # Question formelle — mémoire finie et préparations quelconques
 
+## Jalon67 — deux cartes exclues par la stationnarité complète
+
+PL67/FCL-241 exclut56 et57 pour les deux signes sous IG/CP/PB, T3,
+huit populations entières positives et hard strict1000. Les sept colonnes
+douces doivent être tendues ; les masses nulles et matrices singulières
+restent admises. Le cas57− est raccordé à l'obstruction marginale PL66.
+
+Les cinq équations reconstruisent les deux masses libres. Leurs quatorze
+signes et trois contraintes d'échelle donnent un certificat rationnel
+uniforme sur80cellules. Deux constructions exactes concordent :396000
+positions de coefficients,335447positifs,293faces exclues. Trois faces
+sont des profils précis non entier ou nonCP ; aucune face convexe entre
+profils nonCP distincts n'est supprimée. Preuve contre-relue favorablement.
+
+Restent54,55,114,115 pures ligne,42mixtes et158sans circuit. H0∪H1
+reste ouvert, borne32 inchangée, degré maximal certifié6 ; pas de
+formalisation compilée, priorité historique ou percée majeure établie.
+Voir proofs/pure_line_full_mass_obstruction.md, reports/round67_review.md,
+reports/round67_next_steps.md et reports/round67_validation.json.
+
+Un appel Claude Opus5.5 High terminé en674,593s, timeout3600s demandé
+par l'utilisateur, sans résultat mathématique exploitable importé. Le délai
+d'une heure remplace l'ancienne consigne sans limite. Sol6.1Max pour la
+contre-revue ; aucun Astra. Objectif majeur actif.
+
+Validation67 finale PASS : trois contrôles scientifiques réellement rejoués
+par le raccord global en40,349s. Les3070fichiers historiques hors six
+fichiers de suivi et les240affirmations antérieures sont préservés ;
+registre241, inventaire3121empreintes. Tous les processus67 sont terminés.
+Les415tests historiques inchangés ne sont pas relancés.
+
 ## Jalon66 — trois supports purs ligne sont exclus
 
 PL66/FCL-240 exclut les cartes166,194,195 pour les deux signes sous
