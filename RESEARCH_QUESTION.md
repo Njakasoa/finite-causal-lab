@@ -1,5 +1,16 @@
 # Question formelle — mémoire finie et préparations quelconques
 
+## Résultat47 — fermeture de la branche médiane bas/s+
+
+ML47/FCL-206 exclut le simplexe1 bas/s+ grâce à NZ>0 et
+Cν+49(p+q)³(1−α−ρS)²H>0. À une vraie stationnarité,Cν=0 etH≤0
+par la masse ligne11 ; contradiction. NZ et l'adjugée justifient D>0,NX>0
+avant toute division.124170 coefficients indépendants,62 faces et20
+mutations contrôlés. MR46 couvre le simplexe0 ; les masses nulles et
+sous-supports contenus sont inclus, les collisions actives complètes séparées.
+Le complément ferme deux cas signés nouveaux au total :34 restent ouverts,
+17 après complément. Rationalité centrale générale et priorité non établies.
+
 ## Résultats46 — exclusions régionales précises
 
 MS46/FCL-204 exclut17 simplexes bas/s− et11 haut/s+ par la région ST

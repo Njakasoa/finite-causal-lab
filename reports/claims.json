@@ -3810,6 +3810,33 @@
         "experiments/round46/contract_verification.json"
       ],
       "novelty": "Une région supplémentaire, aucune phase entière fermée ;36 cas signés ouverts. Ne prouve ni existence sur la région restante, ni rationalité générale, ni nouveauté historique, ni formalisation compilée."
+    },
+    {
+      "id": "FCL-206",
+      "statement": "ML47 : la branche médiane 1000/P10, p10/A<B, triangle bas/s+, est entièrement exclue, ainsi que son complément1110/p01 haut/s−.",
+      "hypotheses": "T3,k1 ; huit populations entières positives ; c,h>0 ; x=w=X>u>z>0 ; ST et X≤1/2 ; masses nulles et sous-supports contenus admis. Les collisions actives complètes restent hors du contrat strictλ<ν.",
+      "dependencies": [
+        "MR46 exclut le simplexe0 ; ML47 traite le simplexe1, ensemble ils couvrent tout le domaine bas/s+",
+        "NZ>0 et DZ=3(p+q)NZ imposentD>0 puisNX>0 sans inversion préalable",
+        "Cν=2(NZ Ry−NX Ru)=0 ; H=−Rw−(3μ1−3)τNX≤0 par la masse11",
+        "γ=49(p+q)^3(1−α−ρS)^2≥0 et Cν+γH>0 donnent contradiction",
+        "124170 coefficients exacts ; seules faces nullesp=q=0, hors tailles finies"
+      ],
+      "status": [
+        "preuve analytique relue root",
+        "modèle40 par différences versus modèle45 par comptes ; Pascal direct, conversion inverse et évaluation rationnelle",
+        "62 faces et20 mutations scientifiques ;4 mutations de couverture",
+        "deux cas signés nouveaux exclus,34 restants et17 après complément"
+      ],
+      "evidence": [
+        "proofs/middle_low_plus_obstruction.md",
+        "experiments/round47_critical/certificate.json",
+        "experiments/round47_critical/verification.json",
+        "experiments/round47/critical_identity_verification.json",
+        "experiments/round47/contract_verification.json",
+        "experiments/round47/coverage_after.json"
+      ],
+      "novelty": "Fermeture interne de cette branche seulement. Aucune rationalité centrale générale, priorité historique, formalisation compilée ou percée majeure générale établie. Les diagnostics IG et propositions Claude ne sont pas des dépendances de ML47."
     }
   ]
 }

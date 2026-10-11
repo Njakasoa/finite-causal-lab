@@ -1,5 +1,21 @@
 # État reprenable — 11 octobre 2026
 
+## Jalon47 — branche médiane bas/s+ fermée
+
+ML47/FCL-206 validé indépendamment :124170 coefficients,62 faces,20
+mutations scientifiques ; preuve relue root. Le correcteur
+49(p+q)³(1−α−ρS)²H transforme l'équation critique en contradiction à
+la masse11. NZ>0 traite les singularités avant inversion. Avec MR46 et
+le complément, deux cas signés nouveaux sont exclus :34 restent ouverts,
+17 après complément ;20 simplexes paramétriques restent non certifiés.
+
+Un Sol6.1Max et un Claude Opus5.5High ; Claude1144,168s sous plafond1800s,
+un appel sans relance. Ses annonces de fichiers/exécutions absents sont
+rejetées comme preuves. Root vérifie cinq identités de résidu,25 pivotsLDL
+sur un profil,17 identités critiques et quatre diagnostics IG. Aucun de
+ces diagnostics ni résultat Claude n'est une dépendance de ML47.
+Objectif majeur actif ; rationalité centrale générale non établie.
+
 ## Tour44 en cours — p10 dans l’ordre u>z
 
 Base0b2d851 propre ;43 classé progrès vérifié. Sol6.1Max traite les
@@ -1901,3 +1917,38 @@ historiques hors suivi/lanceur sont préservés ; registre205. Le noyau et
 ses tests sont inchangés : la suite415 du jalon45 reste la référence,
 sans nouvelle exécution annoncée. Tous les calculs et revues sont terminés.
 Tour46 classé progrès vérifié régional, sans fermeture de phase entière.
+
+## Tour47 en cours — équation critique selon ν
+
+Base1b70e67 ; lots≤46 gelés. Un Sol6.1Max examine le seul simplexe restant
+bas/s+ par la projection Pν et l'équation critique d'enveloppe ; un Claude
+Opus5.5High travaille les coupes duales et l'hypothèse PD, un seul appel
+avec délai1800s, sans relance. L'identité Cν=2(NZ Ry−NX Ru) passe dans le
+modèle constructeur. Le premier certificat Bernstein a un coefficient
+négatif ; une élévation23→24 ne l'élimine pas. Ces diagnostics ne ferment
+aucun cas et restent en attente d'une vérification indépendante.
+
+Root a vérifié quatre profils IG intérieurs au simplexe1, dont trois
+approchent son sommet limiteV5 : aucune racine critique dans(0,1).
+Sept identités polynomiales justifient la famille arithmétique infinie
+(l,r,a,b,s)=(3n+1,3n+2,n−3,2n+3,+1), n pair≥10. Le contrôle critique
+reste limité aux trois valeurs n=10,100,1000 ; aucune conclusion générale
+en n. Les36 cas signés restent ouverts ; fermer cette branche retirerait
+exactement deux cas nouveaux selon le catalogue45. Objectif majeur actif.
+
+## Validation47 ciblée PASS — état final
+
+Les cinq nouveaux contrôles sont réellement rejoués depuis le raccord du
+lanceur global en40,538s :124170 coefficients,17 identités critiques,
+cinq identités Claude,25 pivotsLDL,quatre profils et sept identités de
+famille.25 mutations sont rejetées ; inventaire120 entrées. Les205
+anciennes affirmations et2130 fichiers historiques hors les six fichiers
+de suivi/lanceur restent préservés ; registre206. La suite415 inchangée
+du jalon45 n'a pas été relancée. Aucun calcul ni revue en cours.
+
+ML47 ferme bas/s+ avec MR46 ;34 cas signés restent ouverts,17 après
+complément. Tour47 classé progrès vérifié, sans percée majeure générale
+revendiquée. Prochaine cible : les13 simplexes bas/s− et7 haut/s+ restants
+du support p10/A<B, en recherchant une implication critique–masse nouvelle
+et sans transférer automatiquement le multiplicateur ML47. Les autres
+supports et les collisions complètes conservent leur statut antérieur.

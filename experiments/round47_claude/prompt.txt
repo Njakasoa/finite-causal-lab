@@ -1,0 +1,44 @@
+Mission mathématique47 autonome autorisée, aucun document joint. Un appel Claude Opus5.5High, effort high, plafond1800s. Français ; aucune exécution prétendue, aucun résultat historique revendiqué. Modèle corrigé v0_y=r.
+
+OBJECTIF global : trouver une selle irrationnelle IG certifiable OU exclure toute la branche p10/A<B bas/s+. Un sous-agent travaille Cν pour la projection inverse. Root examine un profil IG précis du domaine non couvert, (l,r,a,b,s)=(37,43,9,31,+1), plus ses variations motivées si besoin. Ta mission distincte : rendre tes coupes duales46 effectives par un argument analytique de noyau/PD et un choix explicite de multiplicateurs rationnels. Une preuve conditionnelle supplémentaire non testable ne suffit pas si tu peux fournir un vrai signe à contrôler. Ne pas recommander simplement un nouveau solveur ou balayage.
+
+ÉTAT46 : haut/s− entièrement exclu, autresbranches régionales exclues. En bas/s+, domaine marges=(α,ρ,p,q) convexe de sixsommets : V0=(0,1,0,0),V1=(2/15,11/15,1/15,2/15),V2=(1/7,5/7,0,0),V3=(2/13,19/26,1/13,1/26),V4=(2/9,13/18,1/9,1/18),V5=(1/3,2/3,0,0). Simplexe[0,1,2,3,4] EXCLU parMR46. Reste[0,1,2,4,5]. Les bornesψ(0),ψ(∞),ΓS1,ΓS2 àBsharp sont INSUFFISANTES partout dans ce derniersimplexe (comparaisons exactement≤0). Ne pas refaire T1 ici. Ne pas transférer unicitéLP42 (autressupports). Dλ>0[0,1] déjà prouvé. Racinecritique physique ouirrationalité non obtenue.
+
+ACQUIS nouveau : Pν(X,Z)=(X,X−νZ,Z,νX,X),Kν=PνᵀMhatPν,dν=Pνᵀbhat, NX,NZ=adjKν dν. D Z=3(p+q)NZ ; NZstrictementpositif surν∈(1/3,1) a été exploréexactement, vérifiéindépendammentseulementsimplexe0 pourpreuveMR46. À vraiestationnarité Z>0 ⇒D>0 puisNX>0. R=MhatPν(NX,NZ)−bhatD ;θ=Ry/(τNX),η=−(Ry+Rw)/(τNX),m11=[Rw+(3μ1−3)τNX]/(τNX). MR46 exclutsimplexe0 par−Rw−(3μ1−3)τNX>0, maiscesigne reste MIXTEsimplexe1, mêmeavecν>(p+q)/(p+4q). L'agent traite l'équation critiqueν quecescalculs n'utilisentpas.
+
+TES IDENTITÉS46 validées328identités exactes : vᵀM(θ,η)v=vᵀM0v−2t1θh(v)+2t1(θ+η)x(w−x),h=xy−x²+zu. Avecm=m11,v0=3μ1−3,θ+η=v0−m : M=Mref−2t1θH−2t1mJ ; P={max(0,2ρ+2αS−2)≤θ≤min(2ρ,2αS),0≤m≤ρS,v0+ρS−1≤θ+m≤v0}. Z={h=0,x(w−x)=0}. SousstationnaritéM(pc)vc=b,vc∈Z,M(pc)PSD, Γ=sup_Z(2b·v−vᵀM0v)=φ(pc)=min_p φ(p),φ=sup_v(2b·v−vᵀM(p)v). SousM(p)PD,∇φ=2t1(h,x(w−x)), coupestricte g(p)·(pc−p)<0 si g≠0.
+Corrections46 : auD0 employer supremumquadratique aveccompatibilitérange ; PD ne découlepasgratuitement dePnonvide. Monotonie seulementnon décroissante saufM'v≠0. Z=unionrangePλ union{x0z0} union{x0u0}. Multiplicateursuniquesaunotrebranche cargradnormalesindépendantes ; horsbranche convexitéseuleneprouvepaspointousegment. Aucunminimumcubiquemanuelnonvérifié commeacquis.
+
+PISTE : une matriceM associée à un vrai couplage est PSD car énergie deLaplacien après éliminationde décalagesdegroupes. Quand les quatrecolonnesducubedur sontutilisables, les égalitésdesvaleurs danscescellulesimposentlescontrastesx,z,u0 ; la ligneoùwexistepeutforcerw0. Prouver précisément PD 5×5, y compris y et lesdécalageséliminés, ou identifierle noyau résiduel. Puis choisir p surune arête deP et prouver quelegradient orientetoujoursversl'extérieur, en tenantcompte desmarges. Si impossible, fournir uncontreexempledececritère (pasuneaffirmationd'impossibilité). Une coupe exacte sansM PD peututiliserlaPSD etla compatibilitéde b si elleestprouvée.
+
+PARAMÈTRES : l,r,a,b entiers, s=±1, c=2l−r>0,h=2r−l>0 ; huit populations (l−a,a,r−b,b) et(l−a+s,a−s,r−b−s,b+s)≥1. α=a/l,ρ=b/r,αS=(a−s)/l,ρS=(b+s)/r ; f=(a−s/3)/l,g=(b+s/3)/r,μ1=2f+g,μ2=f+2g. t1=c/3,t2=h/3,T=(l+r)/3. Les variables de potentiel sontv=(x,y,z,u,w). Les huit valeurs sur catégories sont(0,x,y,y+z,0,u,0,w). Action avant observation, un transducteur pour toutes préparations/politiques, mémoire comptée sans graine externe gratuite ; les calculs ci-dessous concernent un programme limite IG déjà dérivé, pas un changement d'interface.
+
+BRANCHE : x=w=X>max(z,u)>0,λ=z/X,ν=u/X, y=X−zu/X=X(1−λν),0<λ<ν<1. Les bornes nécessaires sontX,z,u≤1/2,
+ u≥1/2−z−c(X−z)/(3l),
+ X≥1/2−X+h(X−z)/(3r).
+Doncν≥(l+r)(1−λ)/(3l), maisν>λ ne borne pasλloin0.
+
+COUPLAGE DUR (masses normalisées par t1) : colonnes de cube100,010,001,011 ont massesq00=2−2ρ−2αS+θ,2ρ−θ,2αS−θ,θ. Lignes10,20,01,11 ont masses1−ρS−η,η,ρS−v1+η,v1−η, oùv1=3μ1−3−θ. Toutes ces huit masses≥0 ; masses nulles permises. L'existence d'unη pour les marges donneθ∈J=[max(0,2ρ+2αS−2,3μ1−4),min(2ρ,2αS,3μ1−3)]. Leη effectif doit encore satisfaire la rangée w.
+
+NOUVEAU COUPLAGE DOUX p10/A<B (masses normalisées par t2). Triangle basα+ρS≤1 : cube100,110,101 de masses2−2α−2ρS,2α,2ρS. Triangle hautα+ρS≥1 : cube110,101,011 de masses2−2ρS,2−2α,2α+2ρS−2. Dans les deux cas lignes10,20,01. Leurs masses sont respectivement :
+ bas : 4−4ρ−2αS, 4ρ−3+αS, αS ;
+ haut : 6−4ρ−2α−2ρS−2αS, 4ρ−5+2α+2ρS+αS, αS.
+Toutes sont≥0. Les six marges imposent ces masses, y compris aux bords ; il ne reste aucun paramètre doux. Une preuve combinatoire de leur support seul n'exclut pas un optimum.
+
+MODÈLE QUADRATIQUE EXACT, en unités PHYSIQUES (pas les coordonnées inverses normalisées). Pour éviter toute ambiguïté, voici une construction par différences de valeurs. Numéroter les huit catégories de0à7. Poser
+ e0=e4=e6=(0,0,0,0,0),e1=(1,0,0,0,0),e2=(0,1,0,0,0),e3=(0,1,1,0,0),e5=(0,0,0,1,0),e7=(0,0,0,0,1).
+Pour un triplet de catégoriesw=(i,j,k), B_w=Σsurles3paires (e_i−e_j)(e_i−e_j)^T, répétitions comprises. Les colonnes dures correspondent aux triplets :
+ cube100→(1,2,4),010→(0,3,4),001→(0,2,5),011→(0,3,5) ;
+ ligne10→(1,0,6),20→(1,1,6),01→(0,0,7),11→(1,0,7).
+Les colonnes douces cube(I,J,K) correspondent au triplet(2+I,J,6+K). Une ligne(n,L) correspond ànfois3 puis2−nfois2, et4+L. Poser v0=(a,r,b,−(a−s),−(b+s)),w0=(−2α,2,2ρ,−αS,ρS). Alors
+ M(θ,η)=t1Σmassesdures B_w+t2Σmassesdouces B_w−2/(l+r)v0v0^T−2(l+r)/9 w0w0^T,
+ b5=(2a(1−f),−2s/3,2b(1−g),(a−s)(1−f),(b+s)(1−g)).
+Une stationnarité complète exige M(θ,η)v=b5 avec toutes les masses≥0 et les égalités de branche. La PSD deM vient d'un vrai couplage, pas des seules expressionsàθ=η0.
+
+RÉDUCTION : Pλ(X,U)=(X,X−λU,λX,U,X). K=Pλ^T M(θ,η)Pλ et d=Pλ^T b5 sont indépendants deθ,η par identité polynomiale. NX=K11d0−K01d1,NU=K00d1−K01d0,D=detK,N=d0NX+d1NU,C=N′D−ND′. SiD≠0 alors(X,U)=(NX,NU)/D. Toute stationnarité complète donneC=0. K11>0 est connu par les variations du singleton, et D>0 est désormais prouvé sur les quatre domaines nécessaires pour λ∈[0,1], bords inclus (MD44,92400 coefficients indépendamment vérifiés). L'identité d'enveloppe C=2(NU R̃_y−NX R̃_z), R̃=M(0,0)Pλ(NX,NU)−b5D, reste valable. Reconstruireθpar t1 NX θ=R̃_y ; puisη=−(R̃_y+R̃_w)/(t1 NX). Cette identité de masses est spécifique à la normalisationphysique écriteici, vérifier les facteurs si tu changes d'unités.
+
+On peut également restreindrex=w et écrireξ=(y,X,z,u),Ψ=Q^T M(0,0)Q,b'=Q^Tb5. h(ξ)=Xy−X²+zu=ξ^THξ,detH=1/16. Ψθ=Ψ−2t1θH ; la stationnarité4×4 estΨθξ=b',h=0. La rangée w reste séparée. Une singularitéΨθ4×4 n'équivaut pas àD0.
+
+
+
+Normalisation scripts : Mhat=9pq(p+q)M,bhat=3pq b,τ=3(p+q)(2q−p). Energie physique=(l+r)Nhat/Dhat. Les nouvellesquantités deprojectionν suiventla mêmeconvention. Aucune classificationhistorique demandée. Livrer uneconstructionanalytique réellementexploitable ou uncandidatavec touteslesconditionsrestantes précisées, et signalerclairement lescalculsmanuels nonexécutés.

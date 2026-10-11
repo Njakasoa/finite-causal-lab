@@ -1,5 +1,13 @@
 # finite-causal-lab
 
+**La branche médiane bas/s+ est entièrement exclue.**
+[ML47](proofs/middle_low_plus_obstruction.md) combine l'équation critique
+avec une contrainte de masse ;124170 coefficients sont reconstruits
+indépendamment,62 faces contrôlées et20 mutations scientifiques rejetées.
+Avec MR46 et le complément, deux cas signés supplémentaires sont fermés :
+**34 cas restent ouverts,17 après complément.** La rationalité centrale
+générale demeure ouverte. Voir la [revue47](reports/round47_review.md).
+
 **Deux obstructions réduisent les régions de paramètres encore possibles.**
 [MS46](proofs/middle_stationarity_region.md) certifie28 simplexes par les
 bornes de stationnarité ; [MR46](proofs/middle_reverse_region.md) en exclut
