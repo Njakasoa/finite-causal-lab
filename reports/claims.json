@@ -4599,6 +4599,39 @@
         "reports/round65_validation.json"
       ],
       "novelty": "Exclusion interne uniforme du sous-problème doubles liaisons ; aucune priorité historique ou percée majeure extérieure établie. La borne universelle32 reste inchangée."
+    },
+    {
+      "id": "FCL-240",
+      "statement": "PL66 : les cartes pures ligne SC51 166,194,195 sont exclues pour les deux signes comme points-selles énergétiques globaux de la branche strictement dure1000 à une paire utilisable. Les marges excluent aussi57− ;57+ et56± restent ouvertes.",
+      "hypotheses": "IG/CP/PB ; T=3, huit populations entières positives, c=2l−r>0 et h=2r−l>0 ; mêmes encodeur/transducteur, préparations et politiques ; circuits tous tendus, u=z=aX avec0<a<1 et w>0. Masses nulles et matrices singulières admises.",
+      "dependencies": [
+        "FCL-215",
+        "FCL-216",
+        "FCL-217",
+        "CO.1/CO.2 : a>=1/2 ; CO66 : t<=2a",
+        "Exposition faible166 : eta>=1+t ;194/195 : 1<=eta<=t",
+        "Stationnarité radiale et deux directions tangentielles sans inversion",
+        "195− : marges imposant p=q=0 ;57− : 3H+5L+23C=−4−11p−20q"
+      ],
+      "status": [
+        "Preuve analytique contre-relue favorablement Sol6.1Max",
+        "38 modèles signés reconstruits indépendamment ; domaines et couvertures exacts",
+        "133 cellules :735570 positions de coefficients,658551 positifs et228 faces interdites",
+        "Certificats Ga+cGt>0 sur une demi-droite non bornée en t ; trois mutations rejetées",
+        "Pas de formalisation compilée ; H0∪H1 ouvert et borne32 inchangée"
+      ],
+      "evidence": [
+        "proofs/pure_line_halfline_obstruction.md",
+        "experiments/round66_line/certificate.json",
+        "experiments/round66_line/verification.json",
+        "experiments/round66_review/models_verification.json",
+        "experiments/round66_review/verification.json",
+        "reports/round66_review.md",
+        "reports/round66_validation.json",
+        "experiments/round66_review/exposure_and_co.md",
+        "experiments/round66_review/marginal_obstructions.md"
+      ],
+      "novelty": "Exclusion interne uniforme de trois supports ; aucun nouvel audit primaire de priorité66, aucune nouveauté historique ou percée majeure extérieure établie. L’audit Luna ciblé openai/math ne fournit pas un théorème IG importable."
     }
   ],
   "external_source_audits": [

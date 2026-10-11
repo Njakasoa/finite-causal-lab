@@ -1,0 +1,170 @@
+{
+  "status": "FROZEN_FAVORABLE_EXACT_REVIEW",
+  "date": "2026-10-11",
+  "base": "f8b9fd332a6f4d6d12283d83ca5c0229bbf3a550",
+  "scope": "T3 strict hard1000 one usable hard pair;eight positive populations;pure-line166/194/195 both signs excluded;57-minus margins excluded;null masses and singular matrices allowed",
+  "commands": [
+    "python3 -B -m experiments.round66_review.check_models --output /tmp/round66_models.json",
+    "python3 -B -m experiments.round66_review.check --output /tmp/round66_review.json"
+  ],
+  "owned_files": [
+    {
+      "path": "experiments/round66_review/README.md",
+      "sha256": "c6d9453d26e0d88586472d1291846f937b819dd1fabedb82f04dee3f1394349c"
+    },
+    {
+      "path": "experiments/round66_review/check.py",
+      "sha256": "9f71723be792e6f86b882a3e3c7650111af97750ffd1ef05fac4d3e86ca3db37"
+    },
+    {
+      "path": "experiments/round66_review/check_models.py",
+      "sha256": "24d5a8908eac1ef491a1a426c7a6cf5551576aab08d5b524680288c39351a66a"
+    },
+    {
+      "path": "experiments/round66_review/errors.md",
+      "sha256": "47c0b47235359ab8417da9169ddff4d486c4bca5cbd1aa20e39da5942d4e2224"
+    },
+    {
+      "path": "experiments/round66_review/exposure_and_co.md",
+      "sha256": "3fd4f9329db00b68faeaa029dd49d50e3236818bccb7f26a8cb1e96899c05503"
+    },
+    {
+      "path": "experiments/round66_review/marginal_obstructions.md",
+      "sha256": "1b7b0f9f543890829b4271192fa11517b4d82d0b110e2227fb601a754cfc530c"
+    },
+    {
+      "path": "experiments/round66_review/model.py",
+      "sha256": "0c01bc083a304467eb703bf8cffc0cc2d8b1f961cedc17c363d43b076fbc8cc2"
+    },
+    {
+      "path": "experiments/round66_review/models_verification.json",
+      "sha256": "972456bdb1656fbf47f97d6de953f410c5cbd010d43efd2bf3b0926b6fc193bf"
+    },
+    {
+      "path": "experiments/round66_review/review.md",
+      "sha256": "4400a430971671db253921d173692b01e130bbb01c1a3dce095d5986516bd80e"
+    },
+    {
+      "path": "experiments/round66_review/verification.json",
+      "sha256": "07051a1061a69908dfe71b6e81f347224bdf23b8c5026c9f554b036e3105be85"
+    }
+  ],
+  "read_dependencies": [
+    {
+      "path": "experiments/round51/soft_orders.json",
+      "sha256": "04dfb7dd41ef15bf2ffa2d126d58b50a8fec7d143f859aac22eb4e76ffd0b1c2"
+    },
+    {
+      "path": "experiments/round51_circuits/certificate.json",
+      "sha256": "7e4675b149f2f9cf7a8cb7e5ff6857f139cd24b4cbaac7a86abc4248866309a5"
+    },
+    {
+      "path": "experiments/round51_circuits/proof.md",
+      "sha256": "faa6f3be08fdab4780b1aa3d41c3b1c5de76e3dd4b174fdf2d90a8d95cdd1226"
+    },
+    {
+      "path": "experiments/round62_pure_cube/probe_universal.py",
+      "sha256": "9746fe57cbd8f71666a554db5fc337b550492011685f03cca709719376ca3df3"
+    },
+    {
+      "path": "experiments/round62_pure_cube/profile_domain.py",
+      "sha256": "b998d2bf0dbfcd5fe3ed89877dcf2152b70487d932272f5686db0c183f752849"
+    },
+    {
+      "path": "experiments/round62_pure_cube/universal_polynomial.py",
+      "sha256": "df5ff9503a3d119b6a862c9a73aa718c9549c0d72db91c242503b869469638ec"
+    },
+    {
+      "path": "experiments/round63_review/transforms.py",
+      "sha256": "2ad2dba48fc27f5ff99b09b8ec0aba47653f9e3b466dcfe0cb3589f1b7a3014e"
+    },
+    {
+      "path": "experiments/round64_double/domain.py",
+      "sha256": "469ae6e37c1fa992b12ec5ea43221cd5bc40a78bc4920a998a1beed02cc3e9fd"
+    },
+    {
+      "path": "experiments/round64_double/model.py",
+      "sha256": "9ee32825c0a3d08cd805e4fb439396e91ffdf95820dd0618c213b354fb961efe"
+    },
+    {
+      "path": "experiments/round64_double/strict_probe.py",
+      "sha256": "6c7f82b2e7dbf32c7dc90768d14871c121c54cf9b46c2784879c2b22a2391eac"
+    },
+    {
+      "path": "experiments/round64_review/check.py",
+      "sha256": "3d7156b3aebbb544a3605ef99ddaae1f5d63405ec20060eefb989ba628a37d2a"
+    },
+    {
+      "path": "experiments/round64_review/coverage.py",
+      "sha256": "52d50a898ed9ac4afdbc5335cfd7b2d57db6ca167af9698e96b936eaec4e0f92"
+    },
+    {
+      "path": "experiments/round64_review/double_link_bounds.md",
+      "sha256": "b686ee0a7fbe6ef1eddd3df0ef9206413e7f654740b1c9d67d9df9115c6a648f"
+    },
+    {
+      "path": "experiments/round64_review/inventory.json",
+      "sha256": "9f484b0fb48732ce7b9149cc0e309c0c522d2991442287374d059647d3b3f585"
+    },
+    {
+      "path": "experiments/round64_review/inventory.py",
+      "sha256": "682ab8437eab388114c852e14c027773c7cd17ac78dd11066f909b12921cb031"
+    },
+    {
+      "path": "experiments/round65_separator/domain.py",
+      "sha256": "191b66cd3bedaa48ebb514d8a09fc145acb30467c3c0985e5962c7e8b3689128"
+    },
+    {
+      "path": "experiments/round66_line/certificate.json",
+      "sha256": "1b3f8737e07b28d887a84d81d953f2230e77534fb92ddbe3c5b2d6eb1e018970"
+    },
+    {
+      "path": "experiments/round66_line/check.py",
+      "sha256": "adaa2c077c4774363237322f93de5d937df1ac58208b67f19519da53e3c6289b"
+    },
+    {
+      "path": "experiments/round66_line/domain.py",
+      "sha256": "60ea4f934da8916a1be958d37b5d7b899b585ec24f12431524a0e5660164035d"
+    },
+    {
+      "path": "experiments/round66_line/model.py",
+      "sha256": "0669a1261819406021d114eaef7c63bfcbfcd3ed446a0d09a416be97c0fa8f2b"
+    },
+    {
+      "path": "proofs/global_contrast_order.md",
+      "sha256": "5169a435885b72d8aae9b10c13ff79507bae48716478731fc79d39f4d394135f"
+    },
+    {
+      "path": "proofs/pure_line_halfline_obstruction.md",
+      "sha256": "1e8947c20bd043065bc765b5f81dd62e765d1de6ad42bf5106e61f47d3d0a713"
+    },
+    {
+      "path": "proofs/single_pair_soft_catalogue.md",
+      "sha256": "bb5cab6f1f80cafe119ab929bb8eca8ca742bd1a1253c219cc68085483ecc831"
+    },
+    {
+      "path": "proofs/single_pair_support_reduction.md",
+      "sha256": "8a8f07b5c9a98ad603a18824240d899a7d145ed1c3cfbc41f05e879e909157c4"
+    },
+    {
+      "path": "proofs/singleton_stationarity_bounds.md",
+      "sha256": "eb35151ca8c098c80e12a413efc89539b91ddaffee18bcec45df523ecd167755"
+    },
+    {
+      "path": "proofs/two_hard_pair_exclusion.md",
+      "sha256": "b56058a2d10a5acc94926ac07b61ca1434d7aa2764856a6e13917c29fdad2fb3"
+    }
+  ],
+  "verification_status": [
+    "PASS_INDEPENDENT_38_MODELS_AND_MARGINAL_OBSTRUCTIONS",
+    "PASS_INDEPENDENT_PURE_LINE_HALF_LINE_CERTIFICATE"
+  ],
+  "unresolved": "Six other pure-line labels and universal H0/H1 coverage remain open;general degree32 unchanged",
+  "excluded_mutable_files": [
+    "README.md",
+    "STATE.md",
+    "RESEARCH_QUESTION.md",
+    "reports/claims.json",
+    "reports/round66_review.md"
+  ]
+}

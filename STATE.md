@@ -1,5 +1,26 @@
 # État reprenable — 11 octobre 2026
 
+## Jalon66 — trois supports purs ligne sont exclus
+
+PL66/FCL-240 exclut les cartes166,194,195 pour les deux signes sous
+IG/CP/PB, T3, huit populations entières positives et hard strict1000.
+Les masses nulles et matrices singulières restent admises. 195− n'a aucun
+profil physique ; les cinq autres cas ont Ga+cGt>0 sur133cellules et une
+demi-droite entière de t, alors que la stationnarité exige Ga=Gt=0.
+
+Deux contrôles exacts concordent :735570positions de coefficients,
+658551positifs et228faces physiquement exclues. Les38modèles signés,
+les domaines et couvertures sont contre-vérifiés indépendamment.
+En complément, les marges excluent57− et CO donne t≤2a pour les neuf
+cartes pures ligne. Les essais sur56±/57+ restent insuffisants et sont conservés.
+
+Restent six étiquettes pures ligne54,55,56,57,114,115,42 mixtes et158sans
+circuit. H0∪H1 demeure ouvert, la borne32 inchangée et la percée majeure
+non établie. Pas de formalisation compilée. Voir
+proofs/pure_line_halfline_obstruction.md, reports/round66_review.md et
+reports/round66_next_steps.md. L'audit demandé sur openai/math, mené par
+deux agents Luna Max, est consigné dans reports/openai_math_audit.md.
+
 ## Jalon65 — les sept doubles liaisons sont exclues
 
 DL65/FCL-239 ferme les14 cas signés58/59/116/117/167/196/197 sous
