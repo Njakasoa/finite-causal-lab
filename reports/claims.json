@@ -4567,6 +4567,48 @@
         "reports/round63_validation.json"
       ],
       "novelty": "Fermeture interne du sous-problème pure cube ; aucune priorité historique ou portée majeure établie. H0∪H1 reste ouvert et la borne universelle32 inchangée."
+    },
+    {
+      "id": "FCL-239",
+      "statement": "DL65 : les sept doubles liaisons SC51 58,59,116,117,167,196,197 sont exclues pour les deux signes comme points-selles énergétiques globaux de la branche strictement dure1000 à une paire utilisable.",
+      "hypotheses": "IG/CP/PB, T=3, huit populations entières positives, mêmes encodeur/transducteur et quantificateurs, égalités des circuits présentes, x>max(z,u)>0 et w>0. Masses nulles et matrices singulières admises.",
+      "dependencies": [
+        "FCL-215",
+        "FCL-216",
+        "FCL-217",
+        "CO.1/CO.2",
+        "Stationnarité radiale/tangentielle sans inversion",
+        "Ntheta=B*theta*3*(p+q)*(2*q-p)*(1+a^2)>=0",
+        "Partition entière a0>=2 ou a0=1 avec r-b0=1 ou>=2"
+      ],
+      "status": [
+        "Preuve analytique contre-relue Sol6.1Max",
+        "Reconstruction rationnelle indépendante des14 modèles et couvertures",
+        "80 cellules de signes pour six cas ;197− sans profil physique ; six cas par CO",
+        "196− :33 cellules,54450 coefficients non négatifs,36143 positifs ; trois mutations rejetées",
+        "Pas de formalisation compilée ; alignement universel ouvert"
+      ],
+      "evidence": [
+        "proofs/double_link_integer_obstruction.md",
+        "experiments/round64_review/double_link_bounds.md",
+        "experiments/round64_review/verification.json",
+        "experiments/round65_separator/certificate.json",
+        "experiments/round65_separator/verification.json",
+        "experiments/round65_analytic/verification.json",
+        "reports/round65_review.md",
+        "reports/round65_validation.json"
+      ],
+      "novelty": "Exclusion interne uniforme du sous-problème doubles liaisons ; aucune priorité historique ou percée majeure extérieure établie. La borne universelle32 reste inchangée."
     }
-  ]
+  ],
+  "external_source_audits": [
+  {
+    "source": "https://github.com/openai/math.git",
+    "commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+    "date": "2026-10-11",
+    "status": "audit documentaire ciblé ; aucune compilation ni certificat externe rejoué",
+    "report": "reports/openai_math_audit.md",
+    "effect_on_scientific_claims": "Aucun nouveau théorème IG importé ; nouveauté historique et percée majeure non établies."
+  }
+]
 }

@@ -1,5 +1,25 @@
 # finite-causal-lab
 
+## Jalon65 — les sept doubles liaisons sont exclues
+
+DL65/FCL-239 ferme les14 cas signés58/59/116/117/167/196/197 sous
+IG/CP/PB, T3, huit populations entières positives et hard strict1000.
+Les masses nulles et matrices singulières restent admises.
+
+Le dernier cas196− exige de conserver l’intégralité des populations :
+a0≥2, ou a0=1 avec r−b0=1 ou≥2. Sur ces trois branches,33 cellules
+portent des certificats G+cNθ>0, c≤0, incompatibles avec G=0 etNθ≥0.
+Les54450 coefficients sont non négatifs, dont36143 positifs ; modèles,
+couvertures, transformations et frontières sont contre-vérifiés indépendamment.
+Les13 autres cas sont raccordés aux preuves et contrôles64.
+
+Les42 étiquettes mixtes,9 pures ligne et158 sans circuit restent des
+obligations distinctes ; aucune exclusion automatique de sous-supports.
+H0∪H1 reste ouvert, la borne32 inchangée et la percée majeure non établie.
+Trois replays scientifiques PASS en67,761s ;238 affirmations antérieures
+préservées, registre239. Pas de formalisation compilée. Voir proofs/double_link_integer_obstruction.md,
+reports/round65_review.md et reports/round65_next_steps.md.
+
 ## Jalon63 — les quatre cartes strictes pure cube sont exclues
 
 Les cartes78,79,218,219 sont désormais exclues pour les deux signes comme

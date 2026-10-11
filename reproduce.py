@@ -153,6 +153,7 @@ def main():
     round_sixty_one = json.loads(command(["-B", "-m", "experiments.round61.reproduce"], echo_output=False))
     round_sixty_two = json.loads(command(["-B", "-m", "experiments.round62.reproduce"], echo_output=False))
     round_sixty_three = json.loads(command(["-B", "-m", "experiments.round63.reproduce"], echo_output=False))
+    round_sixty_five = json.loads(command(["-B", "-m", "experiments.round65.reproduce"], echo_output=False))
     round_fifty_five = json.loads(command(["-B", "-m", "experiments.round55.reproduce"], echo_output=False))
     print("Irrational fixed-profile energy, uniqueness and rational bounds: checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
@@ -272,6 +273,7 @@ def main():
                       "positive_ray_stationarity_exclusion": {k:v for k,v in round_sixty_one.items() if k not in ("sha256", "elapsed_seconds")},
                       "pure_cube_finite_and_margin_reduction": {k:v for k,v in round_sixty_two.items() if k not in ("sha256", "elapsed_seconds")},
                       "uniform_pure_cube_exclusion": {k:v for k,v in round_sixty_three.items() if k not in ("sha256", "elapsed_seconds")},
+                      "uniform_double_link_exclusion": {k:v for k,v in round_sixty_five.items() if k not in ("sha256", "elapsed_seconds")},
                       "universal_algebraic_witness_audit": {k:v for k,v in round_fifty_five.items() if k not in ("sha256", "elapsed_seconds")},
                       "universal_algebraic_degree_audit": {k:v for k,v in round_fifty_four.items() if k not in ("sha256", "elapsed_seconds")},
                       "nonperiodic_sharp_integer_gap": {k:v for k,v in round_fifty_three.items() if k not in ("sha256", "elapsed_seconds")},

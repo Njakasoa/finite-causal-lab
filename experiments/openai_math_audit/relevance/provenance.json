@@ -1,0 +1,178 @@
+{
+  "audit": "OpenAI Math mathematical relevance review for finite-causal-lab",
+  "language": "fr",
+  "source_repository": "https://github.com/openai/math.git",
+  "source_commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+  "source_checkout": ".research_sources/openai-math",
+  "source_handling": {
+    "read_only": true,
+    "scripts_from_source_executed": false,
+    "dependencies_installed": false,
+    "network_or_external_contact": false,
+    "proof_review_level": "Read the catalog and overview, then the cited theorem statements and central arguments in three manuscripts. No complete line-by-line audit of long proofs; no Lean compilation; no execution of the Hellinger verification suite."
+  },
+  "catalog_sources": [
+    {
+      "path": ".research_sources/openai-math/README.md",
+      "sha256": "5e8878ee04866f52ec942852552b9c28db278f65691c7ab49a87c9e93a9199fd"
+    },
+    {
+      "path": ".research_sources/openai-math/CONTENTS.md",
+      "sha256": "cc7c0b8a1cdedd845a777e77cf682657308503daf8346c1349e06e9259d063c2"
+    },
+    {
+      "path": ".research_sources/openai-math/overview.tex",
+      "sha256": "aa54c8e14b7647226264045ae846df7ce6803d2ded48aa3183195e45f9f91962"
+    },
+    {
+      "path": ".research_sources/openai-math/history.md",
+      "sha256": "41c2a2d470014b3628695c7aabf5fd0c93f6f687621fca172062f22b59ed6a1e"
+    }
+  ],
+  "lab_context_read": [
+    {
+      "path": "README.md",
+      "sha256": "6c9936c1e803c95b98541aaadd7cd3f067c81270d5a114b8358a8c5304926438"
+    },
+    {
+      "path": "STATE.md",
+      "sha256": "cd0256720c97aaae3fc2873ca74aa3851bdce7dac7e84730eaa8d2ca68421936",
+      "note": "SHA256 enregistré lors de la lecture initiale; le coordinateur a modifié STATE.md ultérieurement pendant cet audit."
+    },
+    {
+      "path": "RESEARCH_QUESTION.md",
+      "sha256": "8ef3c71004b419c9d50f75175533ea77955677290bdab18100cf796daac0c93b"
+    }
+  ],
+  "primary_text_files_and_hashes": {
+    "matching_polytope": {
+      "pdf": "preprints/Entropy-and-Face-Dimension-of-the-Perfect-Matching-Polytope-September-23-2026/main.pdf",
+      "pdf_sha256": "c0b726a089502900b6b0c6b26b3d024cc55c440ce5d4abc71584b2c9ffe2fae4",
+      "read": [
+        {
+          "path": "preprints/Entropy-and-Face-Dimension-of-the-Perfect-Matching-Polytope-September-23-2026/build/sections/01-introduction.tex",
+          "sha256": "b5dac47840e40de4d2b31a3cbe326544fcb0612d33625676b5c632837ec435ce",
+          "lines": "19-54"
+        },
+        {
+          "path": "preprints/Entropy-and-Face-Dimension-of-the-Perfect-Matching-Polytope-September-23-2026/build/sections/02-polytope.tex",
+          "sha256": "daf1345bd7604938bcc57e839c7b7c76998284870900a29c08b4683478114ac7",
+          "lines": "160-221; 224-315; 335-369"
+        },
+        {
+          "path": "preprints/Entropy-and-Face-Dimension-of-the-Perfect-Matching-Polytope-September-23-2026/build/sections/03-entropy.tex",
+          "sha256": "aa18dcaff7bf375812469f2e4a059a85b13851fbc445e16618de9dc27a410899",
+          "lines": "58-111; 113-225"
+        },
+        {
+          "path": "lean/docs/113.md",
+          "sha256": "988234abb376528ffa180cd07778d5349ed15190b9d21c961117dd9d011c7e00"
+        }
+      ]
+    },
+    "hellinger": {
+      "pdf": "preprints/Hellinger-contraction-with-arbitrary-Boolean-output-bias-September-24-2026/main.pdf",
+      "pdf_sha256": "cc0bdb9cca4c6ab467288c435beeab2e3ff69a851d45a125998c38f96785029b",
+      "read": [
+        {
+          "path": "preprints/Hellinger-contraction-with-arbitrary-Boolean-output-bias-September-24-2026/build/main.tex",
+          "sha256": "b286e05e0e9321c4a0cb925734a078b127e9d8694e8fccc5d4f6a484bfb0347b",
+          "lines": "44-71; 126-173"
+        },
+        {
+          "path": "preprints/Hellinger-contraction-with-arbitrary-Boolean-output-bias-September-24-2026/build/sections/scalar.tex",
+          "sha256": "8b7936e2e2aead6a7f10a1d9fe283d2b9345be59ab93278c5e875c80cdff73e5",
+          "lines": "500-580; 647-806"
+        },
+        {
+          "path": "preprints/Hellinger-contraction-with-arbitrary-Boolean-output-bias-September-24-2026/verification/README.md",
+          "sha256": "a7ba6c6c45759facfd33e99c420fed56282e680c742af895309951e4cd3dfa6b",
+          "lines": "1-40"
+        },
+        {
+          "path": "preprints/Hellinger-contraction-with-arbitrary-Boolean-output-bias-September-24-2026/verification/provenance.json",
+          "sha256": "fad9901cff5088300bc7077af016783cb4e2ce5f37d19e02d8e18b4d2566514d"
+        },
+        {
+          "path": "preprints/Hellinger-contraction-with-arbitrary-Boolean-output-bias-September-24-2026/SOURCE-LINEAGE.md",
+          "sha256": "7c465440e4d1930f9f1d1681a7dee198c2c862f7da10df9f2f9f54559f0d09f5"
+        },
+        {
+          "path": "lean/docs/119.md",
+          "sha256": "402cb8d3a1043a4f7b4fe44983b258ca3d8e05a85642c55f92aacd403054ab9a"
+        }
+      ]
+    },
+    "contingency_tables": {
+      "pdf": "preprints/Exact-Uniform-Sampling-of-Contingency-Tables-with-Arbitrary-Margins-September-24-2026/main.pdf",
+      "pdf_sha256": "be1d677ab515ceb23e7ee9fd369d705345ec0c9254585ac96ded3aa97732cd89",
+      "read": [
+        {
+          "path": "preprints/Exact-Uniform-Sampling-of-Contingency-Tables-with-Arbitrary-Margins-September-24-2026/build/sections/introduction.tex",
+          "sha256": "173a0eaf3df62e2e7833be0b13abbaa4db0650f082c77a3d1faddda9ed65f242",
+          "lines": "1-40"
+        },
+        {
+          "path": "preprints/Exact-Uniform-Sampling-of-Contingency-Tables-with-Arbitrary-Margins-September-24-2026/build/sections/model-and-graph.tex",
+          "sha256": "417050fcb6ad3f4830ae339fbc7c0078d87f960fa438d0c8ce1dfd03d45afc4b",
+          "lines": "40-120"
+        },
+        {
+          "path": "preprints/Exact-Uniform-Sampling-of-Contingency-Tables-with-Arbitrary-Margins-September-24-2026/build/sections/transport.tex",
+          "sha256": "1791a326f1e5ac907808c450e371ae3176e592a9fe8994c6d47b5ac65523a882",
+          "lines": "55-95; 265-345"
+        },
+        {
+          "path": "lean/docs/115.md",
+          "sha256": "7503f6655041af845dd16fb16746316e877356e75bcb3793ba68917585e02fb6"
+        }
+      ]
+    }
+  },
+  "local_196_minus_diagnostics": [
+    {
+      "path": "experiments/round64_double/model.py",
+      "sha256": "9ee32825c0a3d08cd805e4fb439396e91ffdf95820dd0618c213b354fb961efe",
+      "relevant_lines": "55-56"
+    },
+    {
+      "path": "experiments/round64_double/hard_mass.py",
+      "sha256": "098f2e7f0c20d0c91477f6b51023c300d6a6fc510a9a38dfa62a53d7fd06a08b",
+      "relevant_lines": "6-19"
+    },
+    {
+      "path": "experiments/round64_double/domain.py",
+      "sha256": "469ae6e37c1fa992b12ec5ea43221cd5bc40a78bc4920a998a1beed02cc3e9fd"
+    },
+    {
+      "path": "experiments/round64_double/probe_mass.py",
+      "sha256": "52c295efec23f1da09548250fa7c9196f9093bae66b40b2f273ba3b6eba341c5",
+      "relevant_lines": "15-33"
+    },
+    {
+      "path": "experiments/round64_double/subdivide.py",
+      "sha256": "f1ae49dd4220af0fa7bae125c0f552e6f7d861b25712eb8e55f4ea7c2e75cf7f",
+      "relevant_lines": "30-40"
+    },
+    {
+      "path": "experiments/round64_double/mass_separator.json",
+      "sha256": "ef3eb1c7a114648038f25be8bb4f39b427a2674f226a4a8a53d65162c8f90dd0",
+      "observation": "EXACT_SEPARATOR_DIAGNOSTIC; degree 7; 26/32 feasible simplex separators, six fail."
+    },
+    {
+      "path": "experiments/round64_double/variable_mass_separator.json",
+      "sha256": "1d4a44f7f5698b90a4965dccf7e99d55d53c955065e5d765e5467ea6bded2eb8",
+      "observation": "EXACT_DIAGNOSTIC_ONLY; combination G-2(2a-1)Ntheta; negative Bernstein coefficients on all 32 simplices."
+    },
+    {
+      "path": "experiments/round64_double/subdivision.json",
+      "sha256": "7e5283152ccd3ccbd0e05c2aba777f5c8aad999d6efd77e11b9067554a55eaab",
+      "observation": "EXACT_SIGN_DIAGNOSTIC_NEEDS_BOUNDARY_AND_COVERAGE_AUDIT; 24 leaves, eight unresolved."
+    }
+  ],
+  "written_outputs": [
+    "experiments/openai_math_audit/relevance/rapport.md",
+    "experiments/openai_math_audit/relevance/selection.json",
+    "experiments/openai_math_audit/relevance/provenance.json"
+  ]
+}

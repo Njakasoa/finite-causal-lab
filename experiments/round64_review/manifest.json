@@ -1,0 +1,134 @@
+{
+  "status": "FROZEN_FAVORABLE_EXACT_REVIEW",
+  "date": "2026-10-11",
+  "base": "f3b691662591777182911c535b2f8f33f99d7b92",
+  "scope": "SC51 exact structural inventory;13 signed double-link cases certified here;196-minus separately closed in65",
+  "verification_status": "PASS_INDEPENDENT_DOUBLE_LINK_AUDIT_196_MINUS_OPEN",
+  "commands": [
+    "python3 -B -m experiments.round64_review.inventory --output /tmp/round64_inventory.json",
+    "python3 -B -m experiments.round64_review.check --output /tmp/round64_review.json"
+  ],
+  "owned_files": [
+    {
+      "path": "experiments/round64_review/README.md",
+      "sha256": "725558921803fbb2eb03bf0679f12845ca0e16dbb63c30995fa931d35b5fea6d"
+    },
+    {
+      "path": "experiments/round64_review/catalogue_alignment.md",
+      "sha256": "d2f58f06baf6569722d9e58660314815e5680f33809a1f9c249a44fafe5af631"
+    },
+    {
+      "path": "experiments/round64_review/check.py",
+      "sha256": "3d7156b3aebbb544a3605ef99ddaae1f5d63405ec20060eefb989ba628a37d2a"
+    },
+    {
+      "path": "experiments/round64_review/coverage.py",
+      "sha256": "52d50a898ed9ac4afdbc5335cfd7b2d57db6ca167af9698e96b936eaec4e0f92"
+    },
+    {
+      "path": "experiments/round64_review/double_link_bounds.md",
+      "sha256": "b686ee0a7fbe6ef1eddd3df0ef9206413e7f654740b1c9d67d9df9115c6a648f"
+    },
+    {
+      "path": "experiments/round64_review/errors.md",
+      "sha256": "de7b3447a5dcb9422259662b6d84677fa38a3219de49fe1f0eda57e4e2a2c8d1"
+    },
+    {
+      "path": "experiments/round64_review/inventory.json",
+      "sha256": "9f484b0fb48732ce7b9149cc0e309c0c522d2991442287374d059647d3b3f585"
+    },
+    {
+      "path": "experiments/round64_review/inventory.py",
+      "sha256": "682ab8437eab388114c852e14c027773c7cd17ac78dd11066f909b12921cb031"
+    },
+    {
+      "path": "experiments/round64_review/review.md",
+      "sha256": "a6275dad91868bb614354a2e026cf922a498102c2186f44fc1dc80d8186c97bc"
+    },
+    {
+      "path": "experiments/round64_review/verification.json",
+      "sha256": "bb6066994252b4d3fa54b05d1c11b7eac2601d6a9b1579fe64c35362be18490a"
+    }
+  ],
+  "read_dependencies": [
+    {
+      "path": "experiments/round51/soft_orders.json",
+      "sha256": "04dfb7dd41ef15bf2ffa2d126d58b50a8fec7d143f859aac22eb4e76ffd0b1c2"
+    },
+    {
+      "path": "experiments/round51_circuits/certificate.json",
+      "sha256": "7e4675b149f2f9cf7a8cb7e5ff6857f139cd24b4cbaac7a86abc4248866309a5"
+    },
+    {
+      "path": "experiments/round51_circuits/proof.md",
+      "sha256": "faa6f3be08fdab4780b1aa3d41c3b1c5de76e3dd4b174fdf2d90a8d95cdd1226"
+    },
+    {
+      "path": "experiments/round62_pure_cube/card79_obstruction.md",
+      "sha256": "dd26078d85d09c94d7177761f1b7fa5bb6f39e4a328156b21f442643f04aab95"
+    },
+    {
+      "path": "experiments/round62_pure_cube/probe_universal.py",
+      "sha256": "9746fe57cbd8f71666a554db5fc337b550492011685f03cca709719376ca3df3"
+    },
+    {
+      "path": "experiments/round62_pure_cube/profile_domain.py",
+      "sha256": "b998d2bf0dbfcd5fe3ed89877dcf2152b70487d932272f5686db0c183f752849"
+    },
+    {
+      "path": "experiments/round62_pure_cube/universal_polynomial.py",
+      "sha256": "df5ff9503a3d119b6a862c9a73aa718c9549c0d72db91c242503b869469638ec"
+    },
+    {
+      "path": "experiments/round63_margins/uniform_obstruction.md",
+      "sha256": "d56666356a241baef04f08cf3b4d5f231791ed8579889549dbdc40d8894db759"
+    },
+    {
+      "path": "experiments/round63_review/card78_obstruction.md",
+      "sha256": "9fe7578bdec4252ca2c79b2d47273f83a9c459841865172f5a6176d5562b20e5"
+    },
+    {
+      "path": "experiments/round63_review/transforms.py",
+      "sha256": "2ad2dba48fc27f5ff99b09b8ec0aba47653f9e3b466dcfe0cb3589f1b7a3014e"
+    },
+    {
+      "path": "experiments/round64_double/domain.py",
+      "sha256": "469ae6e37c1fa992b12ec5ea43221cd5bc40a78bc4920a998a1beed02cc3e9fd"
+    },
+    {
+      "path": "experiments/round64_double/model.py",
+      "sha256": "9ee32825c0a3d08cd805e4fb439396e91ffdf95820dd0618c213b354fb961efe"
+    },
+    {
+      "path": "proofs/full_three_round_degree.md",
+      "sha256": "534ad1444bb627e762be98bc451283bf43a5b4eff76f06fd0367a682eb1facbe"
+    },
+    {
+      "path": "proofs/global_contrast_order.md",
+      "sha256": "5169a435885b72d8aae9b10c13ff79507bae48716478731fc79d39f4d394135f"
+    },
+    {
+      "path": "proofs/single_pair_soft_catalogue.md",
+      "sha256": "bb5cab6f1f80cafe119ab929bb8eca8ca742bd1a1253c219cc68085483ecc831"
+    },
+    {
+      "path": "proofs/single_pair_support_reduction.md",
+      "sha256": "8a8f07b5c9a98ad603a18824240d899a7d145ed1c3cfbc41f05e879e909157c4"
+    },
+    {
+      "path": "proofs/singleton_stationarity_bounds.md",
+      "sha256": "eb35151ca8c098c80e12a413efc89539b91ddaffee18bcec45df523ecd167755"
+    },
+    {
+      "path": "proofs/two_hard_pair_exclusion.md",
+      "sha256": "b56058a2d10a5acc94926ac07b61ca1434d7aa2764856a6e13917c29fdad2fb3"
+    }
+  ],
+  "excluded_mutable_files": [
+    "README.md",
+    "STATE.md",
+    "RESEARCH_QUESTION.md",
+    "reports/claims.json"
+  ],
+  "root_proof_inventory": "proofs/double_link_integer_obstruction.md reviewed favorably; hashed separately by root"
+}

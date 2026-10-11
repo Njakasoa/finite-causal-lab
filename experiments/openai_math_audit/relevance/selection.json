@@ -1,0 +1,142 @@
+{
+  "repository": "https://github.com/openai/math.git",
+  "commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+  "selection_method": {
+    "catalog_files": [
+      "CONTENTS.md",
+      "overview.tex",
+      "history.md"
+    ],
+    "topics_screened": [
+      "fixed marginals and couplings",
+      "transportation and matching polytopes",
+      "quadratic optimization and graph energies",
+      "Laplacians and spectral gaps",
+      "rank and dimension of faces",
+      "algebraic degree of optimizers",
+      "polynomial positivity and exact certificates"
+    ],
+    "assessment": "No direct antecedent for the lab's IG optimization or degree result was identified in this repository snapshot. Three closest manuscripts were selected and their theorem statements and central proof arguments were read; this is not a global literature search or complete proof audit."
+  },
+  "papers": [
+    {
+      "title": "Entropy and Face Dimension of the Perfect-Matching Polytope",
+      "author": "OpenAI",
+      "date": "2026-09-23",
+      "pdf": "preprints/Entropy-and-Face-Dimension-of-the-Perfect-Matching-Polytope-September-23-2026/main.pdf",
+      "pdf_sha256": "c0b726a089502900b6b0c6b26b3d024cc55c440ce5d4abc71584b2c9ffe2fae4",
+      "primary_sources": [
+        {
+          "path": "preprints/Entropy-and-Face-Dimension-of-the-Perfect-Matching-Polytope-September-23-2026/build/sections/01-introduction.tex",
+          "lines": "19-54; theorem 33-40",
+          "sha256": "b5dac47840e40de4d2b31a3cbe326544fcb0612d33625676b5c632837ec435ce"
+        },
+        {
+          "path": "preprints/Entropy-and-Face-Dimension-of-the-Perfect-Matching-Polytope-September-23-2026/build/sections/02-polytope.tex",
+          "lines": "166-221; proposition 246-313; lemma 341-369",
+          "sha256": "daf1345bd7604938bcc57e839c7b7c76998284870900a29c08b4683478114ac7"
+        },
+        {
+          "path": "preprints/Entropy-and-Face-Dimension-of-the-Perfect-Matching-Polytope-September-23-2026/build/sections/03-entropy.tex",
+          "lines": "63-111; lemma 118-197; proof 199-225",
+          "sha256": "aa18dcaff7bf375812469f2e4a059a85b13851fbc445e16618de9dc27a410899"
+        },
+        {
+          "path": "lean/docs/113.md",
+          "lines": "scope paragraphs 1-18",
+          "sha256": "988234abb376528ffa180cd07778d5349ed15190b9d21c961117dd9d011c7e00"
+        }
+      ],
+      "fit": "Fixed edge marginals, matching polytope face geometry, tangent rank, and covariance trace; relevant as a proof-pattern for active faces and rank bounds.",
+      "obstacle": "Maximum entropy of discrete matching laws is not the lab's quadratic objective over real couplings; no IG or optimizer-degree theorem transfers directly.",
+      "claimed_vs_checked": "Analytic proof read in the cited sections, not fully audited line by line. The repo's Lean scope note declares the entropy bound formalized but says the sharp global face-dimension bound is outside that selected formalized statement; no Lean build was run.",
+      "action": "Consider face stratification and tangent-rank analysis for the lab's own coupling domain; prove the required rank/trace statement independently."
+    },
+    {
+      "title": "Hellinger contraction with arbitrary Boolean output bias",
+      "author": "OpenAI",
+      "date": "2026-09-24",
+      "pdf": "preprints/Hellinger-contraction-with-arbitrary-Boolean-output-bias-September-24-2026/main.pdf",
+      "pdf_sha256": "cc0bdb9cca4c6ab467288c435beeab2e3ff69a851d45a125998c38f96785029b",
+      "primary_sources": [
+        {
+          "path": "preprints/Hellinger-contraction-with-arbitrary-Boolean-output-bias-September-24-2026/build/main.tex",
+          "lines": "46-71; theorem 54-61; proof strategy 126-171",
+          "sha256": "b286e05e0e9321c4a0cb925734a078b127e9d8694e8fccc5d4f6a484bfb0347b"
+        },
+        {
+          "path": "preprints/Hellinger-contraction-with-arbitrary-Boolean-output-bias-September-24-2026/build/sections/scalar.tex",
+          "lines": "505-580; 650-732; 736-806",
+          "sha256": "8b7936e2e2aead6a7f10a1d9fe283d2b9345be59ab93278c5e875c80cdff73e5"
+        },
+        {
+          "path": "preprints/Hellinger-contraction-with-arbitrary-Boolean-output-bias-September-24-2026/verification/README.md",
+          "lines": "1-40",
+          "sha256": "a7ba6c6c45759facfd33e99c420fed56282e680c742af895309951e4cd3dfa6b"
+        },
+        {
+          "path": "lean/docs/119.md",
+          "lines": "scope paragraphs 1-12",
+          "sha256": "402cb8d3a1043a4f7b4fe44983b258ca3d8e05a85642c55f92aacd403054ab9a"
+        }
+      ],
+      "fit": "Useful exact-positivity workflow: rational domain maps, Bernstein bounds, subdivision, strict integer sign checks, and explicit domain coverage.",
+      "obstacle": "No mass-multiplier certificate and no coupling/IG result. The nearby Lean scope document concerns a different manuscript, so it does not certify this Hellinger theorem.",
+      "claimed_vs_checked": "The manuscript and verification README claim exact finite scalar checks linked to an analytic proof. Their statements and arithmetic recipe were read; verification scripts and Lean were not run, and the long theorem proof was not fully audited.",
+      "action": "Use only as a certificate-engineering reference for a future exact simplex-by-simplex positivity attempt, including boundaries and coverage."
+    },
+    {
+      "title": "Exact Uniform Sampling of Contingency Tables with Arbitrary Margins",
+      "author": "OpenAI",
+      "date": "2026-09-24",
+      "pdf": "preprints/Exact-Uniform-Sampling-of-Contingency-Tables-with-Arbitrary-Margins-September-24-2026/main.pdf",
+      "pdf_sha256": "be1d677ab515ceb23e7ee9fd369d705345ec0c9254585ac96ded3aa97732cd89",
+      "primary_sources": [
+        {
+          "path": "preprints/Exact-Uniform-Sampling-of-Contingency-Tables-with-Arbitrary-Margins-September-24-2026/build/sections/introduction.tex",
+          "lines": "3-32; theorem 18-32",
+          "sha256": "173a0eaf3df62e2e7833be0b13abbaa4db0650f082c77a3d1faddda9ed65f242"
+        },
+        {
+          "path": "preprints/Exact-Uniform-Sampling-of-Contingency-Tables-with-Arbitrary-Margins-September-24-2026/build/sections/model-and-graph.tex",
+          "lines": "47-75; 108-115",
+          "sha256": "417050fcb6ad3f4830ae339fbc7c0078d87f960fa438d0c8ce1dfd03d45afc4b"
+        },
+        {
+          "path": "preprints/Exact-Uniform-Sampling-of-Contingency-Tables-with-Arbitrary-Margins-September-24-2026/build/sections/transport.tex",
+          "lines": "59-85; theorem 273-338",
+          "sha256": "1791a326f1e5ac907808c450e371ae3176e592a9fe8994c6d47b5ac65523a882"
+        },
+        {
+          "path": "lean/docs/115.md",
+          "lines": "scope paragraphs 1-15",
+          "sha256": "7503f6655041af845dd16fb16746316e877356e75bcb3793ba68917585e02fb6"
+        }
+      ],
+      "fit": "Integer tables with prescribed row/column sums; a weighted state graph, quadratic Dirichlet energy, flow transport, and a graph Poincare bound.",
+      "obstacle": "Discrete integer state space and sampler variance are different from real coupling-energy optimization under the lab's common-transducer quantifiers.",
+      "claimed_vs_checked": "Central flow and Poincare arguments read; repo scope note declares sampler formalized, but no formal compilation or complete sampler audit was done.",
+      "action": "Keep as a spectral-gap reference only if a future lab reduction becomes discrete or graph-based."
+    }
+  ],
+  "196_minus_mass_multiplier_audit": {
+    "target": "exclude admissible points satisfying G=0 and Ntheta>=0",
+    "idea_status": "Classical Farkas/Lagrange-style proposal from this audit; neither imported from these OpenAI Math papers nor a result or novelty claim.",
+    "candidate": "P = G + c*Ntheta - sum_i lambda_i*g_i + sum_j mu_j*h_j, where g_i>=0 are inequality slacks, h_j=0 are equalities, c<=0 and lambda_i>=0; certify P>0 exactly on every closed domain simplex.",
+    "failed_existing_trials": [
+      "Per-simplex constant c: exact diagnostic succeeds on 26/32 simplices and fails on 6; no global certificate.",
+      "c(a)=-2(2a-1): Bernstein diagnostic has negative coefficients on all 32 simplices; no certificate.",
+      "Subdivision diagnostic: 24 leaves and 8 unresolved; recorded status still requires boundary and coverage audit."
+    ],
+    "source_files": [
+      "experiments/round64_double/model.py",
+      "experiments/round64_double/hard_mass.py",
+      "experiments/round64_double/domain.py",
+      "experiments/round64_double/probe_mass.py",
+      "experiments/round64_double/subdivide.py",
+      "experiments/round64_double/mass_separator.json",
+      "experiments/round64_double/variable_mass_separator.json",
+      "experiments/round64_double/subdivision.json"
+    ]
+  }
+}
