@@ -1,0 +1,24 @@
+{
+  "base": "7b82d191caa7fd8ebbb24b0f6b895185346223dc",
+  "language": "Python standard library only",
+  "compute_processes": 1,
+  "max_seconds_per_invocation": 540,
+  "discovery": "No new floating discovery performed by this reviewer; candidate supplied by parent.",
+  "commands": [
+    {
+      "command": "python3 -B experiments/round52_candidate_review/independent.py",
+      "purpose": "Independent physical reconstruction; rational univariate determinant and hard relation."
+    },
+    {
+      "command": "python3 -B experiments/round52_candidate_review/check.py",
+      "purpose": "Final exact labeled, energy and CP check with six negative mutations.",
+      "output": "experiments/round52_candidate_review/verification.json"
+    },
+    {
+      "command": "python3 -B experiments/round52_candidate_review/check.py --output /tmp/d6-review.json",
+      "purpose": "Reproduction without changing the frozen report."
+    }
+  ],
+  "frozen_round51_modified": false,
+  "additional_agents_or_claude_calls": 0
+}

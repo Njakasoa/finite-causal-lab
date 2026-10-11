@@ -1,5 +1,29 @@
 # finite-causal-lab
 
+## Résultat52 — irrationalité globale et borne six atteinte
+
+**D6/FCL-218 : une constante IG de degré exactement six est certifiée.**
+Pour m=16,T=3,r=10,q≡7 modulo45, le coefficient limite de
+q³(M_q−lambda_q) est irrationnel. Le résultat réfute la rationalité
+universelle et atteint la borne FD dans son propre domaine.
+
+Deux reconstructions exactes indépendantes contrôlent le polynôme,
+l'irréductibilité modulo53, le degré de l'énergie, les14 masses, le dual
+complet,96 marges et48 stationnarités sur2880 triples autorisés.
+Le support positif est connexe ; PB transfère l'optimalité au problème
+global et IG/CP donne la limite. Aucun optimum à q fini n'est annoncé.
+Voir [la preuve D6](proofs/degree_six_integer_gap.md) et
+[l'audit primaire52](literature/round52.md).
+
+Reproduction ciblée : `python3 -B -m experiments.round52.reproduce`
+(cinq contrôles exacts, environ16secondes).
+
+Il s'agit d'une avancée substantielle du laboratoire. L'irrationalité en
+optimisation conique est connue ; la nouveauté spécifique IG reste candidate,
+la priorité historique et la portée majeure externe non établies.
+Les mentions antérieures de rationalité ouverte ci-dessous sont historiques.
+
+
 **La branche à une paire dure dispose maintenant d’un catalogue structurel exact.**
 [SP51](proofs/single_pair_support_reduction.md) réduit les liaisons mixtes ;
 [SC51](proofs/single_pair_soft_catalogue.md) couvre222supports doux. Leurs

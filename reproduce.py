@@ -142,6 +142,7 @@ def main():
     round_forty_nine = json.loads(command(["-B", "-m", "experiments.round49.reproduce"], echo_output=False))
     round_fifty = json.loads(command(["-B", "-m", "experiments.round50.reproduce"], echo_output=False))
     round_fifty_one = json.loads(command(["-B", "-m", "experiments.round51.reproduce"], echo_output=False))
+    round_fifty_two = json.loads(command(["-B", "-m", "experiments.round52.reproduce"], echo_output=False))
     print("Irrational fixed-profile energy, uniqueness and rational bounds: checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
                       "first_round_verified_cases": len(result["verified_cases"]),
@@ -252,6 +253,7 @@ def main():
                       "middle_regional_obstruction_audit": {k:v for k,v in round_forty_six.items() if k not in ("sha256", "elapsed_seconds")},
                       "middle_low_plus_obstruction_audit": {k:v for k,v in round_forty_seven.items() if k not in ("sha256", "elapsed_seconds")},
                       "critical_high_and_p11_obstructions": {k:v for k,v in round_forty_eight.items() if k not in ("sha256", "elapsed_seconds")},
+                      "degree_six_integer_gap": {k:v for k,v in round_fifty_two.items() if k not in ("sha256", "elapsed_seconds")},
                       "single_hard_pair_structure": {k:v for k,v in round_fifty_one.items() if k not in ("sha256", "elapsed_seconds")},
                       "two_hard_pair_branch_closure": {k:v for k,v in round_fifty.items() if k not in ("sha256", "elapsed_seconds")},
                       "off_collision_catalogue_closure": {k:v for k,v in round_forty_nine.items() if k not in ("sha256", "elapsed_seconds")},

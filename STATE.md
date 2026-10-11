@@ -1,5 +1,26 @@
 # État reprenable — 11 octobre 2026
 
+## Résultat52 — irrationalité globale et borne six atteinte
+
+**D6/FCL-218 : une constante IG de degré exactement six est certifiée.**
+Pour m=16,T=3,r=10,q≡7 modulo45, le coefficient limite de
+q³(M_q−lambda_q) est irrationnel. Le résultat réfute la rationalité
+universelle et atteint la borne FD dans son propre domaine.
+
+Deux reconstructions exactes indépendantes contrôlent le polynôme,
+l'irréductibilité modulo53, le degré de l'énergie, les14 masses, le dual
+complet,96 marges et48 stationnarités sur2880 triples autorisés.
+Le support positif est connexe ; PB transfère l'optimalité au problème
+global et IG/CP donne la limite. Aucun optimum à q fini n'est annoncé.
+Voir [la preuve D6](proofs/degree_six_integer_gap.md) et
+[l'audit primaire52](literature/round52.md).
+
+Il s'agit d'une avancée substantielle du laboratoire. L'irrationalité en
+optimisation conique est connue ; la nouveauté spécifique IG reste candidate,
+la priorité historique et la portée majeure externe non établies.
+Les mentions antérieures de rationalité ouverte ci-dessous sont historiques.
+
+
 ## Jalon47 — branche médiane bas/s+ fermée
 
 ML47/FCL-206 validé indépendamment :124170 coefficients,62 faces,20
@@ -2181,3 +2202,38 @@ Les contre-revues sont favorables ; les erreurs de réponse et de provenance
 sont conservées. Tour51 classé progrès structurel vérifié, pas percée
 majeure. Rationalité générale et nouveauté historique non établies ;
 objectif majeur actif. Suite énergétique dansreports/round51_next_steps.md.
+
+## Validation52 ciblée PASS — D6 gelé
+
+Les quatre nouveaux contrôles sont réellement exécutés depuis le lanceur
+global en15,615s (15,782s validation comprise), chacun sous600s. Sept mutations
+rejetées : six scientifiques D6 et une arithmétique. Inventaire2214entrées ;
+2488fichiers historiques hors sixfichiers de suivi/lanceur préservés ;
+217affirmations antérieures conservées, registre219. Les415tests historiques
+inchangés n'ont pas été relancés ; leur validation45 reste identifiée.
+
+La preuve D6 est contre-relue, y compris le passage de la période2700 à45
+et le corollaire excluant tout couplage limite optimal rationnel. Reproduction :
+`python3 -B -m experiments.round52.reproduce`. Les résultats scientifiques
+D6 etAR52 sont gelés ; l'appelClaude52 séparé reste en cours sans limite
+de durée à ce checkpoint et ne constitue pas une dépendance du théorème.
+Aucune formalisation compilée ou priorité historique annoncée.
+
+## Validation52 finale — tous les appels terminés
+
+D6/FCL-218 etAR52/FCL-219 sont gelés et contre-relus. Les cinq contrôles
+nouveaux, incluant l'audit limité Claude, passent réellement depuis le
+lanceur global en15,363s (15,529s au total). Inventaire2227entrées ;
+2488fichiers historiques et217affirmations antérieures préservés ;registre219.
+Sept mutations rejetées. Les anciens415tests inchangés ne sont pas relancés.
+
+Claude52 a terminé normalement son unique appel autorisé en1581,727s,
+sans limite de durée.116instances d'identités sélectionnées sont contrôlées,
+aucune exclusion universelle importée. Tous les calculs et revues52 sont
+terminés ; aucun appel à relancer. La découverte D6 reste indépendante de
+Claude52 et de la recherche purecube suspendue.
+
+Bilan : rationalité universelle IG réfutée, borne6 atteinte, aucun couplage
+limite global optimal entièrement rationnel dans la classe16/3/10/q7mod45.
+Nouveauté spécifique candidate ; priorité historique et portée majeure externe
+non établies. Objectif actif ; suite dansreports/round52_next_steps.md.

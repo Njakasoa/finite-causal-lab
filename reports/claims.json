@@ -4093,6 +4093,50 @@
         "experiments/round51/circuits_root_review.md"
       ],
       "novelty": "Raccord structurel et contrôle rationnel exact uniquement. Aucun optimum, rationalité générale, priorité historique ou formalisation compilée revendiqué."
+    },
+    {
+      "id": "FCL-218",
+      "statement": "D6 : la constante asymptotique IG pour m16,T3,r10,q≡7mod45 est algébrique de degré exactement6 ; rationalité universelle réfutée et borne FD atteinte.",
+      "hypotheses": "Contrat uniforme IG/CP, paramètres fixes, q→infini dans la classe ; toutes les marges de chaque couche conservées. Dépend des théorèmes analytiques IG, CP et PB.",
+      "dependencies": [
+        "IG identification de la limite",
+        "CP réalisation et période",
+        "PB profil canonique global",
+        "Certificat exact du point-selle et irréductibilité modulo53 ; rang des six puissances de énergie"
+      ],
+      "status": [
+        "preuve analytique et deux reconstructions exactes indépendantes root/Sol6.1Max",
+        "2880 triples autorisés ;96 marges et48 stationnarités étiquetées ;connexité et dual global",
+        "Degré du paramètre ET de la valeur vérifiés séparément"
+      ],
+      "evidence": [
+        "proofs/degree_six_integer_gap.md",
+        "experiments/round52_candidate/verification.json",
+        "experiments/round52_candidate_review/verification.json",
+        "literature/round52.md"
+      ],
+      "novelty": "Nouveauté candidate dans le périmètre audité ;irrationalité générale des SDP/SOCP connue. Priorité historique, portée majeure externe et formalisation compilée non établies."
+    },
+    {
+      "id": "FCL-219",
+      "statement": "AR52 : critère CRT exact de réalisation des populations canoniques A2/S1 à trois tours par une classe CP.",
+      "hypotheses": "T3,k1,c=2l−r>0,h=2r−l>0 ;huit populations positives ;s=±1.",
+      "dependencies": [
+        "Définition des fréquences CP",
+        "PB identification des populations canoniques",
+        "Théorème chinois généralisé"
+      ],
+      "status": [
+        "preuve analytique contre-relue Sol6.1Max",
+        "1376 profils et79392 résidus contrôlés exactement ;542 réalisables et834 non réalisables",
+        "Un candidat numérique exclu par parité avant toute assertion IG"
+      ],
+      "evidence": [
+        "proofs/canonical_profile_congruences.md",
+        "experiments/round52_arithmetic/verification.json",
+        "experiments/round52_candidate_review/arithmetic_review.md"
+      ],
+      "novelty": "Application élémentaire de congruences classiques ;aucune priorité revendiquée. Ne décide pas la faisabilité énergétique."
     }
   ]
 }
