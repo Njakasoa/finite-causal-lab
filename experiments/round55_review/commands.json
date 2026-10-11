@@ -1,0 +1,99 @@
+{
+  "schema": "finite-causal/algebraic-witness-review-commands/v1",
+  "base": "6377a8c6fe4756a63ec6104e9e9ffc7d5ea1181b",
+  "shell": "/bin/bash",
+  "sandbox_permissions": "require_escalated",
+  "workdir": "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab",
+  "scope": "Analytical review; principal read commands and final provenance operation. No scientific experiment executed.",
+  "commands": [
+    {
+      "command": "git status --short; git rev-parse HEAD",
+      "purpose": "Read checkout state and base."
+    },
+    {
+      "command": "rg --files proofs experiments reports | rg '(round55|universal_degree|constant_support|uniform_dimension)'",
+      "purpose": "Locate current proof and frozen reductions."
+    },
+    {
+      "command": "cat proofs/universal_algebraic_witnesses.md",
+      "purpose": "Read full successive draft including optimal-polytope corollary."
+    },
+    {
+      "command": "cat proofs/constant_support_global_optimizer.md",
+      "purpose": "Check CS.5, sparse support and field reconstruction."
+    },
+    {
+      "command": "cat proofs/uniform_dimension_global_algorithm.md",
+      "purpose": "Check physical categories, minimax attainment and layer margins."
+    },
+    {
+      "command": "cat proofs/universal_degree_thirty_two.md",
+      "purpose": "Check Q54 path, critical algebra, normalization and generic exceptions."
+    },
+    {
+      "command": "cat README.md",
+      "purpose": "Read current scope; historical output partly truncated."
+    },
+    {
+      "command": "cat STATE.md",
+      "purpose": "Read current state; historical output partly truncated."
+    },
+    {
+      "command": "cat RESEARCH_QUESTION.md",
+      "purpose": "Read current question; historical output partly truncated."
+    },
+    {
+      "command": "sed -n '1,120p' STATE.md",
+      "purpose": "Reread current milestones separately."
+    },
+    {
+      "command": "sed -n '1,105p' RESEARCH_QUESTION.md",
+      "purpose": "Reread current question separately."
+    },
+    {
+      "command": "sed -n '55,115p' proofs/integer_gap_limit.md",
+      "purpose": "Check exceptional zero energy and labeled Laplacian."
+    },
+    {
+      "command": "sed -n '1,58p' proofs/integer_gap_limit.md",
+      "purpose": "Derive explicitly d*_L=d*_H=q for T2,r=m/2."
+    },
+    {
+      "command": "sed -n '1,145p' proofs/population_balancing_global.md",
+      "purpose": "Check canonical charges and population lift."
+    },
+    {
+      "command": "rg -n 'exception|r=m/2|r = m/2|delta=0|delta = 0|commensur' proofs/integer_gap_limit.md proofs/variance_escape.md proofs/population_balancing_global.md",
+      "purpose": "Locate zero-energy statements."
+    },
+    {
+      "command": "rg -n 'dL|dH|d_L|d_H|d\\*|T=2|T2' proofs/canonical_profile*.md proofs/variance_escape.md proofs/escape_construction.md proofs/equality_commensurability.md",
+      "purpose": "Historical diagnostic with two nonexistent paths; exit2 retained in errors.md."
+    },
+    {
+      "command": "rg --files experiments/round55 literature | rg '(round55|sepfield)'",
+      "purpose": "Locate source audit."
+    },
+    {
+      "command": "cat literature/round55.md",
+      "purpose": "Read parent primary-source audit."
+    },
+    {
+      "command": "cat experiments/round54_review/manifest.json",
+      "purpose": "Check frozen audit provenance."
+    },
+    {
+      "tool": "web.open",
+      "url": "https://math.stanford.edu/~conrad/210BPage/handouts/sepfield.pdf",
+      "passages": "Section2, Theorem2.1 and proof, p2",
+      "purpose": "Direct primary check of rational linear primitive element."
+    },
+    {
+      "command": "python3 -B - <<'PY' ... PY",
+      "purpose": "Write final review, commands and SHA-256 manifest using only stdlib; read each hashed file and validate JSON. No scientific calculation."
+    }
+  ],
+  "initial_context_note": "README/STATE/RQ and DG54/CS/UD had also been read before context compaction; no substantive conclusion depends on an unrecorded experiment.",
+  "scientific_calculations_performed": 0,
+  "new_agents_or_claude_calls": 0
+}

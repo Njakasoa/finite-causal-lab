@@ -1,5 +1,25 @@
 # finite-causal-lab
 
+## Jalon55 — témoins optimaux dans un même corps de degré≤32
+
+UW55/FCL-225 renforce DG54 : un potentiel et un couplage limite globalement
+optimaux peuvent être choisis dans UN même corps réel de degré≤32, avec
+au plus16orbites pour le couplage. La valeur appartient aussi à ce corps.
+JT55/FCL-224 obtient la borne JOINTE par spécialisation des combinaisons
+rationnelles d'un même tuple limite, puis élément primitif.
+
+Pour le profil canonique fixé, tous les couplages optimaux, même non
+invariants, forment un polytope défini sur ce corps. Ses sommets y
+appartiennent et ses points dans ce corps sont denses, même à support fixé.
+Cela ne borne pas le degré de tous les optima et n'affirme pas leur rationalité.
+
+Preuve analytique contre-relue Sol6.1Max, singularités et cas nuls inclus.
+Pas de formalisation compilée, de solveur exécuté ni d'optimum à q fini.
+La borne32 n'est pas annoncée atteinte ; nouveauté spécifique et portée
+majeure extérieure non établies. Voir proofs/universal_algebraic_witnesses.md
+et literature/round55.md.
+
+
 ## Jalon54 — degré algébrique au plus32 à tout horizon
 
 DG54/FCL-223 donne une borne explicite universelle : toute constante

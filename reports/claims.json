@@ -4229,6 +4229,72 @@
         "literature/round54.md"
       ],
       "novelty": "Comptage critique classique attribué. Application IG candidate ; aucune priorité historique, borne optimale, portée majeure externe ou formalisation compilée revendiquée."
+    },
+    {
+      "id": "FCL-224",
+      "statement": "JT55 : un maximum coercif fini de polynômes rationnels de degré≤2 sur R^k possède un minimiseur dont le corps JOINT a degré≤max_a 2^a binom(k,a), avec la valeur dans le même corps.",
+      "hypotheses": "Famille finie et coercivité du maximum ; pas de convexité individuelle requise. Un minimiseur est affirmé, pas tous.",
+      "dependencies": [
+        "Q54 perturbation et algèbre critique finie sur Q(epsilon)",
+        "Élément primitif en caractéristique zéro après spécialisation de toute combinaison rationnelle du même tuple",
+        "DG54 normalisation et CS support16 pour le seul raccord UW55",
+        "Sommets de polytopes sur un sous-corps réel et point-selle primal/dual"
+      ],
+      "status": [
+        "Preuve analytique contre-relue root/Sol6.1Max",
+        "Cas nuls, singularités, non-invariance et support fixé explicités",
+        "Audit de provenance uniquement ; aucune preuve universelle mécanique"
+      ],
+      "evidence": [
+        "proofs/universal_algebraic_witnesses.md",
+        "experiments/round55/root_review.md",
+        "experiments/round55_review/review.md",
+        "literature/round55.md"
+      ],
+      "novelty": "Outils classiques attribués, application spécifique candidate. Aucun degré minimal annoncé, priorité historique, portée majeure externe ou formalisation compilée."
+    },
+    {
+      "id": "FCL-225",
+      "statement": "UW55 : à tout horizon IG admissible, potentiel et couplage optimaux dans un même corps réel K de degré≤32, couplage sur≤16orbites ; polytope de tous les optima du profil canonique fixé défini sur K, sommets dans K et points K denses à support fixé.",
+      "hypotheses": "Contrat IG/CP/PB, m,T≥2,0<r<m fixés avant q→infini sur une classe. Le polytope concerne un seul profil canonique, y compris ses couplages non invariants.",
+      "dependencies": [
+        "Q54 perturbation et algèbre critique finie sur Q(epsilon)",
+        "Élément primitif en caractéristique zéro après spécialisation de toute combinaison rationnelle du même tuple",
+        "DG54 normalisation et CS support16 pour le seul raccord UW55",
+        "Sommets de polytopes sur un sous-corps réel et point-selle primal/dual"
+      ],
+      "status": [
+        "Preuve analytique contre-relue root/Sol6.1Max",
+        "Cas nuls, singularités, non-invariance et support fixé explicités",
+        "Audit de provenance uniquement ; aucune preuve universelle mécanique"
+      ],
+      "evidence": [
+        "proofs/universal_algebraic_witnesses.md",
+        "experiments/round55/root_review.md",
+        "experiments/round55_review/review.md",
+        "literature/round55.md"
+      ],
+      "novelty": "Outils classiques attribués, application spécifique candidate. Aucun degré minimal annoncé, priorité historique, portée majeure externe ou formalisation compilée."
+    },
+    {
+      "id": "FCL-226",
+      "statement": "CR55 : existence d’un circuit de sept orbites de la couche2 à quatre tours, groupes2+2, dont la variation quadratique Σd_c ccᵀ a rang exactement5.",
+      "hypotheses": "Transport catégoriel abstrait, deux comptes par groupe et deux hauts par cellule. Les marges construites ne sont pas annoncées IG/CP.",
+      "dependencies": [
+        "Énumération des34orbites de cette couche",
+        "Mineur6×6 non nul, relation entière à sept coefficients non nuls",
+        "Trois directions de noyau et mineur principal5×5 égal192"
+      ],
+      "status": [
+        "Découverte exacte bornée : graine55056,13e essai sur plafond5000",
+        "Contrôle distinct par déterminants entiers ;une direction altérée rejetée"
+      ],
+      "evidence": [
+        "experiments/round55_rank5/candidate.json",
+        "experiments/round55_rank5/verification.json",
+        "experiments/round55_rank5/README.md"
+      ],
+      "novelty": "Préparation combinatoire uniquement : ni réalisation CP, ni exposition énergétique, ni optimum global, ni degré>6 établi. Aucune priorité revendiquée."
     }
   ]
 }

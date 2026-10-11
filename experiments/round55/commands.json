@@ -1,0 +1,36 @@
+{
+  "base": "6377a8c6fe4756a63ec6104e9e9ffc7d5ea1181b",
+  "commands": [
+    [
+      "python3",
+      "-u",
+      "/tmp/run-finite-causal-round55-claude.py"
+    ],
+    [
+      "python3",
+      "-B",
+      "experiments/round55_rank5/search.py"
+    ],
+    [
+      "python3",
+      "-B",
+      "experiments/round55_rank5/check.py"
+    ],
+    [
+      "python3",
+      "-B",
+      "-m",
+      "experiments.round55.reproduce",
+      "--report",
+      "experiments/round55/reproduction.json"
+    ],
+    [
+      "python3",
+      "-B",
+      "/tmp/finite-causal-round55-validation.py"
+    ]
+  ],
+  "claude_timeout_seconds": null,
+  "python_alarm_seconds": 540,
+  "scope": "Analytical proof reviews separate from finite rank5 circuit control."
+}

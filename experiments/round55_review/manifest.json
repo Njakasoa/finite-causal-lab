@@ -1,0 +1,77 @@
+{
+  "schema": "finite-causal/algebraic-witness-analytic-review/v1",
+  "base": "6377a8c6fe4756a63ec6104e9e9ffc7d5ea1181b",
+  "status": "FROZEN_FAVORABLE_ANALYTIC_REVIEW",
+  "verdict": "JT55 and UW55 analytically approved: one real common field of degree at most32, one optimal invariant coupling on at most16 orbits, and the full labeled optimal polytope for one fixed canonical profile defined over that field.",
+  "owned_files": [
+    {
+      "path": "experiments/round55_review/README.md",
+      "sha256": "f54e6bea4ebd25f8a06c295fe894aec366cd29c331b30d1a9e109544627891d4"
+    },
+    {
+      "path": "experiments/round55_review/commands.json",
+      "sha256": "a4d11e8246e416eb13d327edc4a2504be83d15c4598d019eaebd99e3d8ffaab1"
+    },
+    {
+      "path": "experiments/round55_review/errors.md",
+      "sha256": "60a3589786a444501d630d797739141c218fd923d0701a62453340358f12fa14"
+    },
+    {
+      "path": "experiments/round55_review/review.md",
+      "sha256": "96db5ff6273a9c8f02ef0889e064bc0814d7033609172cf2fe8c9bbd05bee4a9"
+    }
+  ],
+  "read_dependencies": [
+    {
+      "path": "proofs/universal_algebraic_witnesses.md",
+      "sha256": "a8f6662233e9bab950b5a28dd6c7b3b1cb8a3549ed347603970a8fc26a2dd7fd"
+    },
+    {
+      "path": "proofs/universal_degree_thirty_two.md",
+      "sha256": "ad32bdd9f417f6f6a1d01134f48578bc12b41ca5a279775a30a636927d5f88b9"
+    },
+    {
+      "path": "proofs/constant_support_global_optimizer.md",
+      "sha256": "f210d40f950033ed080213a2f6a9c82b171a11e787c7302342aac5de8b1d4c11"
+    },
+    {
+      "path": "proofs/uniform_dimension_global_algorithm.md",
+      "sha256": "ad4f13dceef16fae11b2a0eaaad3f586a9fddde406400348a69e1067a83ad390"
+    },
+    {
+      "path": "proofs/population_balancing_global.md",
+      "sha256": "33057b5796015258636d1882e8167366912bdb8a43571cc7c5f9d04cb284437a"
+    },
+    {
+      "path": "proofs/integer_gap_limit.md",
+      "sha256": "129905ebefb16db3e833e334585b4e06d02089d831f98726e24cf64387240227"
+    },
+    {
+      "path": "experiments/round54_review/manifest.json",
+      "sha256": "32f1bfad1a7f24b5ded05e67fbf8f4861c1f022b17af57879f32c3294b047f36"
+    }
+  ],
+  "scientific_calculations_performed": 0,
+  "new_agents_or_claude_calls": 0,
+  "external_primary_sources": [
+    {
+      "title": "Brian Conrad, Math210B. Differential criterion and primitivity",
+      "url": "https://math.stanford.edu/~conrad/210BPage/handouts/sepfield.pdf",
+      "passages_read": "Section2, Theorem2.1 and proof, p2",
+      "scope": "Finite separable extensions and rational linear primitive elements; directly read by this reviewer."
+    }
+  ],
+  "inherited_primary_audit": "Nie-Ranestad generic critical count: frozen round54 review manifest listed in read_dependencies.",
+  "frozen_rounds_through_54_modified_by_this_reviewer": false,
+  "limitations": [
+    "existence of joint witnesses, not algebraicity of every optimizer",
+    "one fixed canonical charge profile for the optimal-polytope statement",
+    "real embedding, not total reality",
+    "fixed finite horizon before the asymptotic size limit",
+    "at most16 orbits, not16 labeled cells or persistent states",
+    "no finite-size optimum or implemented algebraic solver",
+    "degree32 not claimed sharp",
+    "no compiled formalization or historical priority claim"
+  ],
+  "self_hash_note": "This manifest is excluded from owned_files to avoid a self-reference."
+}
