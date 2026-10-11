@@ -1,0 +1,14 @@
+{
+  "discovery": [
+    "python3 -B experiments/round56_cp/search.py",
+    "python3 -B experiments/round56_exposure_search/search.py",
+    "python3 -B -m experiments.round56_stationarity.probe"
+  ],
+  "exact_checks": [
+    "python3 -B experiments/round56_cp/check.py --output experiments/round56_cp/verification.json",
+    "python3 -B experiments/round56_exposure_search/check.py --output experiments/round56_exposure_search/verification.json"
+  ],
+  "python_timeout_seconds": 540,
+  "claude_started": false,
+  "historical_tests": "415 tests unchanged, last evidence round45; not rerun for this isolated certificate"
+}

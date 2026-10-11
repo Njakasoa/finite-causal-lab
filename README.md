@@ -1,5 +1,22 @@
 # finite-causal-lab
 
+## Jalon56 — circuit de rang cinq avec marges CP et exposition stricte
+
+EF56 réunit trois conditions : circuit à quatre tours de variation de rang5,
+marges CP strictement positives pour m9T4r5q6mod40 et minorant quadratique
+dont exactement sept orbites sont serrées. Les27autres slacks sont stricts,
+certifiés dans un corps quadratique par deux reconstructions exactes distinctes.
+
+Le premier candidat CR55 ne satisfaisait pas cette exposition stricte :
+une huitième orbite est forcée par une identité de milieu. Sa compression
+sur les potentiels exposants a rang3 ; aucune borne énergétique n'en découle.
+Les erreurs de signe dual et de jauges de calcul sont conservées et corrigées.
+
+Ce jalon ne prouve ni stationnarité énergétique, ni optimum global IG,
+ni degré de valeur supérieur à six. Prochaine obligation : point-selle des
+deux couches. Preuve et contrôles dans proofs/exposed_rank_five_circuit.md.
+Nouveauté spécifique et portée majeure extérieure non établies.
+
 ## Jalon55 — témoins optimaux dans un même corps de degré≤32
 
 UW55/FCL-225 renforce DG54 : un potentiel et un couplage limite globalement

@@ -4295,6 +4295,49 @@
         "experiments/round55_rank5/README.md"
       ],
       "novelty": "Préparation combinatoire uniquement : ni réalisation CP, ni exposition énergétique, ni optimum global, ni degré>6 établi. Aucune priorité revendiquée."
+    },
+    {
+      "id": "FCL-227",
+      "statement": "CR56 : CR55 possède des marges CP positives mais ne peut être exactement le support serré d’un minorant quadratique : une huitième orbite est forcée. Sa compression bilinéaire aux potentiels exposants a rang3 ; une saturation faible non triviale reste possible.",
+      "evidence": [
+        "proofs/exposed_rank_five_circuit.md",
+        "experiments/round56_cp/verification.json",
+        "experiments/round56_review/verification.json",
+        "experiments/round56_review/review.md"
+      ],
+      "hypotheses": "Contrat IG/CP/PB inchangé ; deux groupes de deux modes, catégories L0,L1,H0,H1 non vides ; couche2 et dual inférieur UD.4.",
+      "dependencies": [
+        "UD.2–4 : orbites, marges et dual inférieur",
+        "CP/PB : profil m9T4r5q6mod40",
+        "Arithmétique rationnelle et corps quadratique exact"
+      ],
+      "status": [
+        "Preuve analytique et certificats finis exacts distincts",
+        "Contre-reconstruction autonome Sol6.1Max",
+        "Aucune formalisation compilée ni point-selle énergétique global affirmé"
+      ],
+      "novelty": "Résultat fini de construction, priorité non auditée dans ce lot ; aucune portée majeure externe ou degré énergétique>6 annoncé."
+    },
+    {
+      "id": "FCL-228",
+      "statement": "EF56 : existence d’un nouveau circuit à sept orbites de variation quadratique de rang5, avec marges CP positives m9T4r5q6mod40, strictement exposé par un minorant du coût (c·x)^2 ; sept slacks nuls et27strictement positifs dans Q(t),303t²−168t+5=0.",
+      "evidence": [
+        "proofs/exposed_rank_five_circuit.md",
+        "experiments/round56_exposure_search/verification.json",
+        "experiments/round56_review/strict_verification.json"
+      ],
+      "hypotheses": "Contrat IG/CP/PB inchangé ; deux groupes de deux modes, catégories L0,L1,H0,H1 non vides ; couche2 et dual inférieur UD.4.",
+      "dependencies": [
+        "UD.2–4 : orbites, marges et dual inférieur",
+        "CP/PB : profil m9T4r5q6mod40",
+        "Arithmétique rationnelle et corps quadratique exact"
+      ],
+      "status": [
+        "Preuve analytique et certificats finis exacts distincts",
+        "Contre-reconstruction autonome Sol6.1Max",
+        "Aucune formalisation compilée ni point-selle énergétique global affirmé"
+      ],
+      "novelty": "Résultat fini de construction, priorité non auditée dans ce lot ; aucune portée majeure externe ou degré énergétique>6 annoncé."
     }
   ]
 }

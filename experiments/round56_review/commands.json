@@ -1,0 +1,68 @@
+{
+  "schema": "finite-causal/exposure-review-commands/v1",
+  "base": "6258af201f00124ce2ad4c756fbb76cedb98fd76",
+  "shell": "/bin/bash",
+  "sandbox_permissions": "require_escalated",
+  "workdir": "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab",
+  "read_commands": [
+    "sed -n '1,95p' README.md",
+    "sed -n '1,95p' STATE.md",
+    "sed -n '1,95p' RESEARCH_QUESTION.md",
+    "git rev-parse HEAD",
+    "cat experiments/round55_rank5/candidate.json",
+    "cat proofs/constant_support_global_optimizer.md",
+    "cat experiments/round56_cp/candidate.json",
+    "cat experiments/round56_exposure_search/candidate.json",
+    "cat experiments/round56_exposure_search/verification.json",
+    "cat proofs/exposed_rank_five_circuit.md",
+    "rg --files experiments/round56_cp experiments/round56_exposure_search",
+    "cat experiments/round56_cp/verification.json",
+    "sed -n '105,165p' proofs/exposed_rank_five_circuit.md"
+  ],
+  "exact_check_runs": [
+    {
+      "command": "python3 -B experiments/round56_review/check.py",
+      "status": "PASS",
+      "elapsed_seconds": 0.0067795970098814,
+      "version": "Initial CR55, midpoint and CP margins certificate."
+    },
+    {
+      "command": "python3 -B experiments/round56_review/check.py",
+      "status": "PASS",
+      "elapsed_seconds": 0.007916737988125533,
+      "version": "Added physical W counterexample for the actual CP profile."
+    },
+    {
+      "command": "python3 -B experiments/round56_review/strict_check.py",
+      "status": "PASS",
+      "elapsed_seconds": 0.007541479004430585,
+      "version": "Independent quadratic-field strict exposure and physical W projection."
+    },
+    {
+      "command": "python3 -B experiments/round56_review/check.py",
+      "status": "PASS",
+      "elapsed_seconds": 0.014513499991153367,
+      "version": "Added independent layer3 completion and exact energy improvement."
+    },
+    {
+      "command": "python3 -B experiments/round56_review/check.py",
+      "status": "PASS",
+      "elapsed_seconds": 0.01569157899939455,
+      "version": "Final frozen artifact and corrected scope metadata."
+    },
+    {
+      "command": "python3 -B experiments/round56_review/strict_check.py",
+      "status": "PASS",
+      "elapsed_seconds": 0.009131276005064137,
+      "version": "Final frozen artifact; exact transport value explicitly checked."
+    }
+  ],
+  "replay_commands_without_overwriting_frozen_outputs": [
+    "python3 -B experiments/round56_review/check.py --output /tmp/round56-review.json",
+    "python3 -B experiments/round56_review/strict_check.py --output /tmp/round56-strict-review.json"
+  ],
+  "final_provenance_operation": "Python stdlib reads SHA-256 of owned files and scientific dependencies, validates JSON, and checks imports statically by ast; it is not a mathematical test.",
+  "new_agents_or_claude_calls": 0,
+  "bounded_parameter_searches": 0,
+  "root_verification_outputs_note": "Read only for comparison; neither root checker code nor its outputs are imported as scientific premises. Both exact reconstructions are independent."
+}

@@ -1,5 +1,22 @@
 # État reprenable — 11 octobre 2026
 
+## Jalon56 — circuit de rang cinq avec marges CP et exposition stricte
+
+EF56 réunit trois conditions : circuit à quatre tours de variation de rang5,
+marges CP strictement positives pour m9T4r5q6mod40 et minorant quadratique
+dont exactement sept orbites sont serrées. Les27autres slacks sont stricts,
+certifiés dans un corps quadratique par deux reconstructions exactes distinctes.
+
+Le premier candidat CR55 ne satisfaisait pas cette exposition stricte :
+une huitième orbite est forcée par une identité de milieu. Sa compression
+sur les potentiels exposants a rang3 ; aucune borne énergétique n'en découle.
+Les erreurs de signe dual et de jauges de calcul sont conservées et corrigées.
+
+Ce jalon ne prouve ni stationnarité énergétique, ni optimum global IG,
+ni degré de valeur supérieur à six. Prochaine obligation : point-selle des
+deux couches. Preuve et contrôles dans proofs/exposed_rank_five_circuit.md.
+Nouveauté spécifique et portée majeure extérieure non établies.
+
 ## Jalon55 — témoins optimaux dans un même corps de degré≤32
 
 UW55/FCL-225 renforce DG54 : un potentiel et un couplage limite globalement
@@ -2350,3 +2367,25 @@ sans limite de durée. Sa revue est auditée, ses erreurs et allégations de
 calcul non vérifiées ne sont pas importées. Tous les processus55 terminés.
 Tour55 classé progrès analytique et géométrique vérifié ; objectif majeur
 actif, nouveauté spécifique et portée majeure extérieure non établies.
+
+## Validation56 finale PASS — exposition stricte et marges CP
+
+CR56/FCL-227 et EF56/FCL-228 sont gelés après contre-revue indépendante.
+Le nouveau circuit a variation de rang5 et sa face de transport optimale
+est exactement un segment sur sept orbites ;27slacksstricts sont certifiés.
+Les marges CP sont positives pour m9T4r5q6mod40. Ni point-selle énergétique
+global, ni valeur IG de degré>6 n'est établi.
+
+Les quatre contrôles exacts passent depuis le vrai raccord du lanceur global
+en0,611s ; audit total0,794s, quatre mutations rejetées,2337empreintes.
+2623fichiers historiques hors sixsuivi/lanceur et226affirmations antérieures
+sont préservés ; registre228. Les415tests historiques inchangés ne sont pas
+relancés. Rapport reports/round56_validation.json.
+
+Une complétion particulière de couche3 testée numériquement n'est pas un
+candidat global ; aucune exclusion générale n'en est tirée. Sol6.1Max a
+terminé et gelé17empreintes. Claude56 : aucun appel lancé ; envoi du seul
+prompt préparé bloqué par contrôle automatique et autorisation utilisateur
+explicitement demandée. Aucun résultat ne dépend de cette revue éventuelle.
+Tour56 classé progrès exact de construction ; objectif majeur actif,
+nouveauté spécifique et portée majeure extérieure non établies.

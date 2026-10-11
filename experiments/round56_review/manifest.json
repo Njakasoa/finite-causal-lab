@@ -1,0 +1,100 @@
+{
+  "schema": "finite-causal/exposed-rank-five-independent-review/v1",
+  "base": "6258af201f00124ce2ad4c756fbb76cedb98fd76",
+  "status": "FROZEN_FAVORABLE_EXACT_REVIEW",
+  "verdict": "EF56 approved within exact finite transport scope: a strict seven-orbit lower face, positive CP layer margins and moment rank5. CR55 sign error, forced eighth orbit and compression limitations preserved.",
+  "owned_files": [
+    {
+      "path": "experiments/round56_review/README.md",
+      "sha256": "36c788ab361fb27d16b30fd1d1d87712b705c1c15e644ddb948a49a9b62a6828"
+    },
+    {
+      "path": "experiments/round56_review/check.py",
+      "sha256": "15db1c1462af7047f3c5c015758b7ea9daa3baf6fab52be9bed21e35a322f36c"
+    },
+    {
+      "path": "experiments/round56_review/commands.json",
+      "sha256": "0742e91171ab0eb16cfc75bfb6ba6b82229232634577d3c144d61cd80285c0bf"
+    },
+    {
+      "path": "experiments/round56_review/errors.md",
+      "sha256": "f81ac1ad0d71e1a6eeb1161d165064a215845759f33779aa22e7c506348d4b53"
+    },
+    {
+      "path": "experiments/round56_review/review.md",
+      "sha256": "8cb62b58cc7742298cf589e419414409c1003831f09b5e367d58b09704dfb5d5"
+    },
+    {
+      "path": "experiments/round56_review/strict_check.py",
+      "sha256": "14eab2e9659d847ec0f2a2a6ac2e733ae7448dede2e6ff6791feabcad055494b"
+    },
+    {
+      "path": "experiments/round56_review/strict_review.md",
+      "sha256": "9e4aa34a033282f984a5b7b6b38810188d97e675638305fd8273c719eb7d5571"
+    },
+    {
+      "path": "experiments/round56_review/strict_verification.json",
+      "sha256": "3e0bcdc74fdb709ad66010732123ee0ce574a5670d53457173c51823420d1cce"
+    },
+    {
+      "path": "experiments/round56_review/verification.json",
+      "sha256": "663f36b84749044eb70ec05ed7aa1f0140aa427da1a0f1696296dafb3e2a8c55"
+    }
+  ],
+  "read_dependencies": [
+    {
+      "path": "proofs/exposed_rank_five_circuit.md",
+      "sha256": "d9f23536075bb4515b6dd165469b414ce54625474e9fde2bdb7ea347a93f5e55"
+    },
+    {
+      "path": "experiments/round55_rank5/candidate.json",
+      "sha256": "fe99d3f7dc01f7bd0126a02c846f64d4a8f6522b82ce3de536bc73addaa69faa"
+    },
+    {
+      "path": "experiments/round56_exposure_search/candidate.json",
+      "sha256": "b64a7a5c41fe9e1abe4df3d9bfaa9fb0d5a22adbeb17dcc523ed39e2478a8f0a"
+    },
+    {
+      "path": "experiments/round56_cp/candidate.json",
+      "sha256": "415ce6498b3e7f0eec4f4aac0939368c42bf08890ae5a6ffded5b261be30b2cd"
+    },
+    {
+      "path": "proofs/constant_support_global_optimizer.md",
+      "sha256": "f210d40f950033ed080213a2f6a9c82b171a11e787c7302342aac5de8b1d4c11"
+    },
+    {
+      "path": "proofs/uniform_dimension_global_algorithm.md",
+      "sha256": "ad4f13dceef16fae11b2a0eaaad3f586a9fddde406400348a69e1067a83ad390"
+    },
+    {
+      "path": "proofs/integer_gap_limit.md",
+      "sha256": "129905ebefb16db3e833e334585b4e06d02089d831f98726e24cf64387240227"
+    },
+    {
+      "path": "proofs/population_balancing_global.md",
+      "sha256": "33057b5796015258636d1882e8167366912bdb8a43571cc7c5f9d04cb284437a"
+    }
+  ],
+  "targeted_exact_checkers": 2,
+  "bounded_parameter_searches": 0,
+  "new_agents_or_claude_calls": 0,
+  "root_checkers_imported": false,
+  "physical_projection_verified_exactly": true,
+  "optimal_transport_face": "beta+s*d for -7/40<=s<=7/40; layer2 only at the certified potential.",
+  "finite_CR55_energy_improvement_verified": true,
+  "new_candidate_energy_stationarity_claimed": false,
+  "global_IG_optimality_claimed": false,
+  "frozen_rounds_through_55_modified_by_this_reviewer": false,
+  "limitations": [
+    "CR55 cannot be the exact seven-orbit tight set, but additional tight orbits may have zero primal weights",
+    "CR55 compression rank3 differs from full operator rank5 and image rank4 on the same restricted domain",
+    "the new strict circuit differs from CR55",
+    "positive CP populations and transport exposure do not imply a global energy saddle",
+    "the quadratic transport value is not an IG constant",
+    "no exclusion of all supports, all optima, or any universal energy degree bound",
+    "no compiled formalization or historical priority claim"
+  ],
+  "external_primary_sources_newly_used": [],
+  "primary_source_note": "Only internal frozen UD/CS/IG/PB and elementary identities are used; no new historical-priority claim.",
+  "self_hash_note": "This manifest is excluded from owned_files to avoid a self-reference."
+}

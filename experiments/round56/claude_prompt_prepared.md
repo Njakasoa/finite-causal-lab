@@ -1,0 +1,9 @@
+Please investigate this self-contained finite convex-geometry question. Use mathematical reasoning only; no tools or file access are available. Distinguish proof from conjecture and numerical suggestions.
+
+Let Omega be the integer vectors c in N^8 with c0+c1+c2+c3=2, c4+c5+c6+c7=2, and c2+c3+c6+c7=2. Thus there are 34 vectors. For a real potential h in R^8, consider the transport LP MINIMIZING sum_c beta_c (c dot h)^2 with fixed feasible first moments sum_c beta_c c=b and beta>=0. Its dual uses a LOWER supporting functional lambda dot c <= (c dot h)^2 on every c in Omega. A support is tight when equality holds on all its columns.
+
+For a minimally linearly dependent support S (a column circuit), write its nonzero relation sum_c d_c c=0 and D=sum_c d_c c c^T. The two group indicators and the total high-coordinate indicator lie in ker D, hence rank D<=5. Tightness implies h^T D h=0 but that condition alone need not suffice for all the dual inequalities.
+
+Question: can a circuit with rank D=5 be simultaneously tight for such a LOWER dual at a potential h outside the three-dimensional span of the group indicators and high indicator? Give either a rigorously verified explicit example or a general obstruction, or a useful exact necessary condition if undecided. Concentrate on exposure by this rank-one quadratic cost, not on arbitrary regular subdivisions. The sign LOWER is essential: an argument about an upper supporting plane would solve a different problem. A nontrivial h can still produce a flat tight face with many extra columns; distinguish this from a circuit forming the exact tight set. We care especially about an exact tight set of seven columns with column rank six, although a smaller partial theorem is useful if accurately scoped.
+
+No claims about novelty are needed. Please give a concise auditable derivation, and do not report unexecuted computations as verified.
