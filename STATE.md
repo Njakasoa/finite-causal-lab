@@ -1,5 +1,23 @@
 # État reprenable — 11 octobre 2026
 
+## Jalon54 — degré algébrique au plus32 à tout horizon
+
+DG54/FCL-223 donne une borne explicite universelle : toute constante
+asymptotique IG a degré algébrique≤32, indépendamment de m et T, sous
+le contrat IG/CP/PB. Chaque horizon est fixé pendant la limite en q.
+La réduction CS à cinq coordonnées devient un minimax quadratique en
+quatre variables après normalisation. Q54/FCL-222 traite les dégénérescences
+par une perturbation rationnelle unique et une spécialisation non nulle.
+
+Preuve analytique contre-relue Sol6.1Max ; ClaudeOpus5.5High retrouve
+indépendamment la borne32 du lemme générique. Le comptage critique est
+classique, dû à Nie–Ranestad. Pas de formalisation compilée, de solveur
+exécuté ni d'optimum à taille finie. La borne32 n'est pas annoncée optimale ;
+D6 donne une borne inférieure6 et la borne FD reste plus fine à trois tours.
+Nouveauté spécifique et portée majeure externe non établies.
+Voir proofs/universal_degree_thirty_two.md et literature/round54.md.
+
+
 ## Jalon53 — limites des constructions additives fixes
 
 NP53/FCL-220–221 déduit de D6 une obstruction quantitative : aucun incrément
@@ -2269,3 +2287,22 @@ Claude ou Sol53 restant ; Claude a terminé en70,459s sans limite de durée.
 Tour53 classé progrès vérifié. Objectif majeur actif : la portée externe
 reste à établir. Prochaine cible théorique : borne universelle explicite
 sur le degré algébrique, sans annoncer la conjecture64 comme démontrée.
+
+## Validation54 finale — preuve analytique et audit de provenance
+
+Q54/FCL-222 et DG54/FCL-223 sont contre-relus et gelés : degré universel
+au plus32, sans hypothèse de non-dégénérescence originale. Le lemme Q54
+couvre même les quadratiques individuelles indéfinies lorsque leur maximum
+est coercif. Le manifeste Sol compte13empreintes (4propres,9dépendances).
+
+L'audit54 est exécuté depuis le vrai lanceur global : empreintes, provenance
+et tableau binomial uniquement, AUCUN nouveau test scientifique ni preuve
+mécanique. 2566fichiers historiques hors sixsuivi/lanceur et221affirmations
+antérieures préservés ; registre223. Les415tests historiques inchangés
+ne sont pas relancés. Rapport dans reports/round54_validation.json.
+
+Claude54 a terminé son unique appel générique en377,744s, sans délai maximal,
+et retrouve indépendamment la réduction32 ; aucun appel ne reste actif.
+Tour54 classé progrès analytique vérifié par contre-revue. La nouveauté
+spécifique et la portée majeure extérieure restent non établies. Objectif
+actif ; questions suivantes dans reports/round54_next_steps.md.

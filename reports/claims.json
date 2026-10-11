@@ -4183,6 +4183,52 @@
         "literature/round53.md"
       ],
       "novelty": "Conséquence spécifique de D6 candidate ; outils classiques attribués. Aucune priorité, indécidabilité, borne de mémoire ou formalisation compilée revendiquée."
+    },
+    {
+      "id": "FCL-222",
+      "statement": "Q54 : le minimum d’un maximum coercif fini de polynômes rationnels de degré≤2 sur R^k est algébrique de degré≤max_a 2^a binom(k,a), dégénérescences incluses.",
+      "hypotheses": "Famille finie, coefficients rationnels, coercivité du maximum ; convexité individuelle non requise. k=0 traité directement.",
+      "dependencies": [
+        "Nie–Ranestad2008 théorème2.2, comptage critique générique",
+        "Perturbation rationnelle commune, coercivité uniforme, ensemble actif récurrent et spécialisation non nulle",
+        "PB/UD/CS et IG pour le seul raccord DG54"
+      ],
+      "status": [
+        "Preuve analytique contre-relue Sol6.1Max",
+        "Claude retrouve indépendamment le lemme de borne32 ; raccord IG relu séparément",
+        "Audit de provenance et arithmétique finie uniquement ; aucun certificat universel calculé"
+      ],
+      "evidence": [
+        "proofs/universal_degree_thirty_two.md",
+        "experiments/round54/root_review.md",
+        "experiments/round54_review/review.md",
+        "experiments/round54/claude_review.md",
+        "literature/round54.md"
+      ],
+      "novelty": "Comptage critique classique attribué. Application IG candidate ; aucune priorité historique, borne optimale, portée majeure externe ou formalisation compilée revendiquée."
+    },
+    {
+      "id": "FCL-223",
+      "statement": "DG54 : toute constante asymptotique globale IG a degré algébrique≤32, uniformément en m,T,r et dans la classe CP.",
+      "hypotheses": "Contrat uniforme IG/CP/PB ; m,T≥2,0<r<m fixés, q→infini sur une classe CP. Aucun T variant avec q dans la même limite.",
+      "dependencies": [
+        "Nie–Ranestad2008 théorème2.2, comptage critique générique",
+        "Perturbation rationnelle commune, coercivité uniforme, ensemble actif récurrent et spécialisation non nulle",
+        "PB/UD/CS et IG pour le seul raccord DG54"
+      ],
+      "status": [
+        "Preuve analytique contre-relue Sol6.1Max",
+        "Claude retrouve indépendamment le lemme de borne32 ; raccord IG relu séparément",
+        "Audit de provenance et arithmétique finie uniquement ; aucun certificat universel calculé"
+      ],
+      "evidence": [
+        "proofs/universal_degree_thirty_two.md",
+        "experiments/round54/root_review.md",
+        "experiments/round54_review/review.md",
+        "experiments/round54/claude_review.md",
+        "literature/round54.md"
+      ],
+      "novelty": "Comptage critique classique attribué. Application IG candidate ; aucune priorité historique, borne optimale, portée majeure externe ou formalisation compilée revendiquée."
     }
   ]
 }

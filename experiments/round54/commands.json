@@ -1,0 +1,26 @@
+{
+  "base": "df5e4f8b69ae508cc9cccb20d7ab71dcdd8351ec",
+  "commands": [
+    [
+      "python3",
+      "-u",
+      "/tmp/run-finite-causal-round54-claude.py"
+    ],
+    [
+      "python3",
+      "-B",
+      "-m",
+      "experiments.round54.reproduce",
+      "--report",
+      "experiments/round54/reproduction.json"
+    ],
+    [
+      "python3",
+      "-B",
+      "/tmp/finite-causal-round54-validation.py"
+    ]
+  ],
+  "scope": "Claude command and input fully archived separately; Python audit checks provenance and degree arithmetic, not the universal analytical theorem.",
+  "claude_timeout_seconds": null,
+  "python_alarm_seconds": 540
+}
