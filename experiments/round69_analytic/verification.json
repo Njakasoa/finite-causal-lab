@@ -1,0 +1,348 @@
+{
+  "status": "PASS",
+  "method": "autonomous affine identities and analytical integer reductions",
+  "cases": 4,
+  "layers_checked": 8,
+  "margin_coefficient_checks": 336,
+  "margin_rank_each_layer": 6,
+  "free_mass_per_layer": 1,
+  "identities": [
+    {
+      "index": 114,
+      "sign": -1,
+      "nonnegative_sum": "hard20+theta+soft11+phi",
+      "diagonal": "7*(a0+b0)-6*L-2*s"
+    },
+    {
+      "index": 114,
+      "sign": 1,
+      "nonnegative_sum": "hard20+theta+soft11+phi",
+      "diagonal": "7*(a0+b0)-6*L-2*s"
+    },
+    {
+      "index": 115,
+      "sign": -1,
+      "nonnegative_sum": "hard10+hard001+2*soft011",
+      "equals": "-2*q"
+    },
+    {
+      "index": 115,
+      "sign": 1,
+      "nonnegative_sum": "hard10+hard001+2*soft011",
+      "equals": "2*q"
+    }
+  ],
+  "diagonal_cp_classification": {
+    "114_plus": "impossible",
+    "115_plus": "impossible",
+    "115_minus": "impossible for all l,r",
+    "114_minus": "l=r=3*n+1,a0=n,b0=2*n+1,s=-1,Q=0 mod3,n>=1"
+  },
+  "strict_family_mass_witness": [
+    {
+      "layer": 1,
+      "kind": "cube",
+      "cell": [
+        1,
+        0,
+        0
+      ],
+      "affine_in_p": [
+        "2/3",
+        "-5/3"
+      ],
+      "limits_on_closed_interval": [
+        "0",
+        "1/4"
+      ],
+      "values": [
+        "2/3",
+        "1/4"
+      ],
+      "strict_for_p_positive": true
+    },
+    {
+      "layer": 1,
+      "kind": "cube",
+      "cell": [
+        0,
+        1,
+        0
+      ],
+      "affine_in_p": [
+        "2/3",
+        "1/3"
+      ],
+      "limits_on_closed_interval": [
+        "0",
+        "1/4"
+      ],
+      "values": [
+        "2/3",
+        "3/4"
+      ],
+      "strict_for_p_positive": true
+    },
+    {
+      "layer": 1,
+      "kind": "cube",
+      "cell": [
+        0,
+        0,
+        1
+      ],
+      "affine_in_p": [
+        "0",
+        "1"
+      ],
+      "limits_on_closed_interval": [
+        "0",
+        "1/4"
+      ],
+      "values": [
+        "0",
+        "1/4"
+      ],
+      "strict_for_p_positive": true
+    },
+    {
+      "layer": 1,
+      "kind": "cube",
+      "cell": [
+        0,
+        1,
+        1
+      ],
+      "affine_in_p": [
+        "2/3",
+        "1/3"
+      ],
+      "limits_on_closed_interval": [
+        "0",
+        "1/4"
+      ],
+      "values": [
+        "2/3",
+        "3/4"
+      ],
+      "strict_for_p_positive": true
+    },
+    {
+      "layer": 1,
+      "kind": "line",
+      "cell": [
+        1,
+        0
+      ],
+      "affine_in_p": [
+        "0",
+        "1"
+      ],
+      "limits_on_closed_interval": [
+        "0",
+        "1/4"
+      ],
+      "values": [
+        "0",
+        "1/4"
+      ],
+      "strict_for_p_positive": true
+    },
+    {
+      "layer": 1,
+      "kind": "line",
+      "cell": [
+        2,
+        0
+      ],
+      "affine_in_p": [
+        "1/3",
+        "-1/3"
+      ],
+      "limits_on_closed_interval": [
+        "0",
+        "1/4"
+      ],
+      "values": [
+        "1/3",
+        "1/4"
+      ],
+      "strict_for_p_positive": true
+    },
+    {
+      "layer": 1,
+      "kind": "line",
+      "cell": [
+        0,
+        1
+      ],
+      "affine_in_p": [
+        "2/3",
+        "-2/3"
+      ],
+      "limits_on_closed_interval": [
+        "0",
+        "1/4"
+      ],
+      "values": [
+        "2/3",
+        "1/2"
+      ],
+      "strict_for_p_positive": true
+    },
+    {
+      "layer": 2,
+      "kind": "cube",
+      "cell": [
+        1,
+        0,
+        0
+      ],
+      "affine_in_p": [
+        "0",
+        "2"
+      ],
+      "limits_on_closed_interval": [
+        "0",
+        "1/4"
+      ],
+      "values": [
+        "0",
+        "1/2"
+      ],
+      "strict_for_p_positive": true
+    },
+    {
+      "layer": 2,
+      "kind": "cube",
+      "cell": [
+        1,
+        0,
+        1
+      ],
+      "affine_in_p": [
+        "4/3",
+        "-4/3"
+      ],
+      "limits_on_closed_interval": [
+        "0",
+        "1/4"
+      ],
+      "values": [
+        "4/3",
+        "1"
+      ],
+      "strict_for_p_positive": true
+    },
+    {
+      "layer": 2,
+      "kind": "cube",
+      "cell": [
+        1,
+        1,
+        0
+      ],
+      "affine_in_p": [
+        "2/3",
+        "-2/3"
+      ],
+      "limits_on_closed_interval": [
+        "0",
+        "1/4"
+      ],
+      "values": [
+        "2/3",
+        "1/2"
+      ],
+      "strict_for_p_positive": true
+    },
+    {
+      "layer": 2,
+      "kind": "line",
+      "cell": [
+        0,
+        1
+      ],
+      "affine_in_p": [
+        "1/3",
+        "-1/3"
+      ],
+      "limits_on_closed_interval": [
+        "0",
+        "1/4"
+      ],
+      "values": [
+        "1/3",
+        "1/4"
+      ],
+      "strict_for_p_positive": true
+    },
+    {
+      "layer": 2,
+      "kind": "line",
+      "cell": [
+        1,
+        0
+      ],
+      "affine_in_p": [
+        "2/3",
+        "-5/3"
+      ],
+      "limits_on_closed_interval": [
+        "0",
+        "1/4"
+      ],
+      "values": [
+        "2/3",
+        "1/4"
+      ],
+      "strict_for_p_positive": true
+    },
+    {
+      "layer": 2,
+      "kind": "line",
+      "cell": [
+        1,
+        1
+      ],
+      "affine_in_p": [
+        "0",
+        "1"
+      ],
+      "limits_on_closed_interval": [
+        "0",
+        "1/4"
+      ],
+      "values": [
+        "0",
+        "1/4"
+      ],
+      "strict_for_p_positive": true
+    },
+    {
+      "layer": 2,
+      "kind": "line",
+      "cell": [
+        2,
+        0
+      ],
+      "affine_in_p": [
+        "0",
+        "1"
+      ],
+      "limits_on_closed_interval": [
+        "0",
+        "1/4"
+      ],
+      "values": [
+        "0",
+        "1/4"
+      ],
+      "strict_for_p_positive": true
+    }
+  ],
+  "energy_stationarity_claim": false,
+  "alignment_claim": false,
+  "elapsed_seconds": 0.008682515006512403,
+  "checker_sha256": "08db6c4815a16daae891bfead08168452ff4319ab7a6cad38d20ba733f5f35dd"
+}

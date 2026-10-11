@@ -1,0 +1,93 @@
+{
+  "status": "FROZEN_FAVORABLE_EXACT_BOUNDED_SEARCH_AND_DIAGONAL_RESULTANT",
+  "created_utc": "2026-10-11T20:08:25.916895+00:00",
+  "base_commit_requested": "c4871dd2b21220b7008a4121cf281432542c630c",
+  "owned_directory": "experiments/round69_construct",
+  "scope": "Exclusion uniforme seulement de la famille diagonale114\u2212 l=r=3n+1,a0=n,b0=2n+1,s=\u22121,n>=1 dans hard10,t>1. Absence born\u00e9e CP3<=l,r<=12. Quatre identit\u00e9s g\u00e9n\u00e9rales de r\u00e9sultants sans signe uniforme affirm\u00e9.",
+  "checker_command": "python3 -B -m experiments.round69_construct.check --output /tmp/round69_construct_verification.json",
+  "checker_status": "PASS_EXACT_BOUNDED_SCAN_AND_DIAGONAL_EXCLUSION",
+  "reproduction_stable_except": [
+    "elapsed_seconds"
+  ],
+  "bounded_counters": {
+    "positive_integer_profiles": 5050,
+    "CP_profiles": 1720,
+    "CP_profile_cases": 3440,
+    "marginally_feasible_cases": 97,
+    "marginally_empty_115_-1": 860,
+    "marginally_empty_114_1": 860,
+    "marginally_empty_115_1": 857,
+    "marginally_empty_114_-1": 766,
+    "isolated_roots": 0
+  },
+  "diagonal": {
+    "parameters": "l=r=3n+1,a0=n,b0=2n+1,s=-1,n integer>=1",
+    "populations_positive": true,
+    "CP_class": "Q_IG congruent 0 mod3",
+    "a_interval": [
+      "1/2",
+      "1"
+    ],
+    "p_interval": [
+      "0",
+      "1/4"
+    ],
+    "p_physical_strictly_positive": true,
+    "identity": "E=(64/27)*p^6*Q",
+    "bernstein_slots": 35,
+    "minimum_bernstein": "1701/64",
+    "strict_positive": true,
+    "no_stationary_a_for_any_t": true
+  },
+  "diagonal_coefficients_sha256": "31ceb84b59bf46cb9cc8286c5b6f5387410a50b3ca9a05638fb824c558305ba5",
+  "files_sha256": {
+    "experiments/round69_construct/audit.md": "37dd1f1fc3a599f931fd88b9ede8215671baaf6737b9ce48f9042e25351fbf61",
+    "experiments/round69_construct/check.log": "13ee715b4075bc8511b875497786a4eb3a52f4afbc296f362ea39c71b90f38b7",
+    "experiments/round69_construct/check.py": "0f5f73fab9f0bf854f6d083a9c1a1c63ac94f3ff6d9c972e77e0fb2ba1e73501",
+    "experiments/round69_construct/check_final.log": "e1e7435e9231c700d3aa626668f9d262055c42b59c2789f6b935f2b218e7b39c",
+    "experiments/round69_construct/check_frozen.log": "6799dea092452f127cbb24b566d6f22b5e3d1ec6fec07acc4e2dd10203d0a52c",
+    "experiments/round69_construct/resultant.py": "8a4f11c6ca963cecc99e3b3499110f42bc9181f6c4f99a771e422392ada05b6d",
+    "experiments/round69_construct/resultants.json": "67edc97fc36d469f770537d5723988d573e564daf1188f35fd3a0422fd6dca8a",
+    "experiments/round69_construct/resultants.log": "5f61897454ceac396c0cf5ca053e1bde751497a0570bbc156754b92925111586",
+    "experiments/round69_construct/search.py": "600edb2b541525fee73f94f5e7a8f3cb38168431b9d999a9e9ee3ff5c75f9e7e",
+    "experiments/round69_construct/search12.json": "5d9d7d7bf8939a1c84d50a2ae28756a270f8fe7dbe9eee6333f5076f569d2610",
+    "experiments/round69_construct/search12.log": "84b2f4a6b4afcaebb6626f7e8772b2a86cdcb5cd8462e44c811e8fd43635058c",
+    "experiments/round69_construct/selfcheck.json": "863aedd41a1580d1ea0afafa66d8c3bcf9eb7b493b687eafa5c22cab4689cb63",
+    "experiments/round69_construct/selfcheck.log": "edb9b273cbbeff09aa7ec3574ff9f78be7df589ebfc4b287de80b87d71a7203d",
+    "experiments/round69_construct/selfcheck.py": "fba46550675394bac257a67ebd0983d8d61c89b1455405d1a10a0ae3f75fe420",
+    "experiments/round69_construct/structure.py": "a2d93c0d3cde6d156323e1ae23369874c30d3c6521652d130f94e616e0c5a768",
+    "experiments/round69_construct/structure12.json": "5e0fa378cacb1154d190fba3141434cb29b0dfb14c66c80687365e501470294c",
+    "experiments/round69_construct/structure12.log": "dd2df5a6c070c9fac84dfb9844399cbff48dcc77e9d81a40ac669b17e039be56",
+    "experiments/round69_construct/verification.json": "59138778d73ba55f46edc5cc49285c1bbc7cb547fa53162699e8a125340f5717"
+  },
+  "read_dependencies_sha256": {
+    "experiments/__init__.py": "559079e19e70d61c5bceefe1e0c07e5c6236a85d4cd29bf57127e27a745a3601",
+    "experiments/round51/exact_rejection.py": "c7a3c04fdb048afdf9534061f1eb87674cbc19bf2e67478c338740bb29e7a8ff",
+    "experiments/round51/soft_orders.json": "04dfb7dd41ef15bf2ffa2d126d58b50a8fec7d143f859aac22eb4e76ffd0b1c2",
+    "experiments/round52_arithmetic/realization.py": "5646fa58cfb462e4badfc187e3f40fad0dd736b6605c7c0270cc2de9c08fff96",
+    "experiments/round62_pure_cube/probe_universal.py": "9746fe57cbd8f71666a554db5fc337b550492011685f03cca709719376ca3df3",
+    "experiments/round62_pure_cube/profile_domain.py": "b998d2bf0dbfcd5fe3ed89877dcf2152b70487d932272f5686db0c183f752849",
+    "experiments/round62_pure_cube/universal_polynomial.py": "df5ff9503a3d119b6a862c9a73aa718c9549c0d72db91c242503b869469638ec",
+    "experiments/round63_review/transforms.py": "2ad2dba48fc27f5ff99b09b8ec0aba47653f9e3b466dcfe0cb3589f1b7a3014e",
+    "experiments/round64_review/check.py": "3d7156b3aebbb544a3605ef99ddaae1f5d63405ec20060eefb989ba628a37d2a",
+    "experiments/round64_review/coverage.py": "52d50a898ed9ac4afdbc5335cfd7b2d57db6ca167af9698e96b936eaec4e0f92",
+    "experiments/round64_review/inventory.py": "682ab8437eab388114c852e14c027773c7cd17ac78dd11066f909b12921cb031",
+    "experiments/round66_review/model.py": "0c01bc083a304467eb703bf8cffc0cc2d8b1f961cedc17c363d43b076fbc8cc2",
+    "experiments/round67_review/full_stationarity.py": "765e7f2dc41c71b7b1e75a40727168e9f8fbde9b3685a887e6482a1e8704b90d",
+    "experiments/round68/inequalities.py": "a78101344186d2ca53d13c553f9582060167047d1feb64a2a3f2c535bbc4cc01",
+    "experiments/round68/model.py": "bcdcbcc505336475b3bed82960f611a44a8b26182aadd861098b37d9009816ef",
+    "experiments/round68_review/full_stationarity.py": "65d85cfb35773162c64d3b1c2ba9f5d8263321f9d448bc604067a847c06c3279",
+    "experiments/round69_construct/check.py": "0f5f73fab9f0bf854f6d083a9c1a1c63ac94f3ff6d9c972e77e0fb2ba1e73501",
+    "proofs/pure_line_asymmetric_reduction.md": "d74627ff31be26cae9858293bd25f10df3bf711476f419bbe0b444f9d3e83453"
+  },
+  "root_proof_review": "Section R\u00e9sultant strict de proofs/pure_line_asymmetric_reduction.md : aucune correction math\u00e9matique requise avant gel.",
+  "limits": {
+    "stdlib_only": true,
+    "max_calculation_seconds": 540,
+    "maximum_own_calculation_processes": 1,
+    "global_saddle_established": false,
+    "general_asymmetric_exclusion_established": false,
+    "compiled_formalization": false,
+    "historical_novelty_claim": false
+  }
+}

@@ -4698,6 +4698,37 @@
         "reports/round68_validation.json"
       ],
       "novelty": "Exclusion interne uniforme de deux supports et réduction algébrique commune ; aucun nouvel audit primaire de priorité68, aucune nouveauté historique ou percée majeure extérieure établie. Aucun résultat mathématique Claude68 : lancement rejeté, accord précis demandé."
+    },
+    {
+      "id": "FCL-243",
+      "statement": "PL69 : tout point-selle global des cartes pures ligne114/115 doit être114−,114+ ou115+, dans le contexte hard10,t>1 avec l≠r.",
+      "hypotheses": "IG/CP/PB ; T=3 ; huit populations entières positives ; c=2l−r>0,h=2r−l>0 ; hard1000 strict et une seule paire dure utilisable ; sept colonnes douces tendues pour le même dual, u=z=aX. Masses nulles et matrices singulières admises.",
+      "dependencies": [
+        "FCL-240 : exposition et CO",
+        "FCL-242 : reconstruction uniforme des cinq équations et des14masses",
+        "Congruences CP nécessaires du jalon52 ; aucun retrait automatique de colonne tendue"
+      ],
+      "status": [
+        "Preuve analytique contre-relue favorablement Sol6.1Max",
+        "14contextes :290cellules,1133550positions,936124positifs,1102faces toutes p/q/h/c nulles ; constructions exactes indépendantes",
+        "115−,hard10,t>1 : somme de masses non négatives égale−2q<0",
+        "Diagonale l=r : réduction CP/marges et famille114− exclue par35coefficients tensoriels stricts ; minimum1701/64 ; inversion exacte de base",
+        "Balayage3≤l,r≤12 borné :97résultants à cinq coefficients stricts ; aucune exclusion uniforme asymétrique",
+        "Pas de formalisation compilée ; H0∪H1 ouvert, borne32 et degré maximal certifié6 inchangés"
+      ],
+      "evidence": [
+        "proofs/pure_line_asymmetric_reduction_final.md",
+        "experiments/round69/certificate_below.json",
+        "experiments/round69/verification_below.json",
+        "experiments/round69/verification_marginal_identities.json",
+        "experiments/round69/verification_diagonal_resultant.json",
+        "experiments/round69_analytic/verification.json",
+        "experiments/round69_construct/verification.json",
+        "experiments/round69_certificate_review/verification.json",
+        "reports/round69_review.md",
+        "reports/round69_validation.json"
+      ],
+      "novelty": "Réduction interne uniforme à trois cas asymétriques. Aucun nouvel audit primaire de priorité69 ; aucune nouveauté historique ni percée majeure extérieure établie. Claude68 attend toujours un accord précis sur le prompt, sans nouveau résultat importé."
     }
   ],
   "external_source_audits": [

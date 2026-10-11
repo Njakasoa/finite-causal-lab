@@ -1,5 +1,40 @@
 # finite-causal-lab
 
+## Jalon69 — les cartes114/115 se réduisent à trois cas asymétriques
+
+PL69/FCL-243 exclut les 14 contextes signés autres que hard10,t>1
+par 290 cellules : 1 133 550 positions de coefficients, 936 124 positifs
+et 1 102 faces physiquement exclues. La cellule restante du diagnostic68
+est fermée par la somme de deux témoins. Un contrôle indépendant reconstruit
+la couverture et les coefficients ; aucune exception arithmétique de face.
+
+Les marges excluent115− dans hard10,t>1. Sur l=r, CP et les marges
+éliminent114+ et115+ ; la famille restante114− est exclue uniformément
+par un résultant à 35 coefficients Bernstein strictement positifs, minimum
+1701/64. Les masses nulles et matrices singulières restent admises.
+
+Restent seulement114−,114+,115+ avec hard10,t>1 et l≠r dans ces deux
+cartes, toujours sous sept colonnes douces tendues, IG/CP/PB et huit
+populations positives. Les 42 cartes mixtes, 158 sans circuit, populations
+absentes et raccord global restent distincts. H0∪H1 demeure ouvert ; borne32
+et degré maximal certifié6 inchangés. Pas de formalisation compilée, de
+nouvelle priorité historique ou de percée majeure établie. Objectif actif.
+
+Le balayage exact 3≤l,r≤12 et ses 97 résultants sans racine restent bornés.
+Les échecs de multiplicateurs et la comparaison CO locale réfutée sont
+conservés. Voir proofs/pure_line_asymmetric_reduction_final.md,
+reports/round69_review.md et reports/round69_next_steps.md.
+
+Claude Opus5.5 High reste prévu avec timeout3600s. L'envoi du seul prompt68
+attend l'accord précis déjà demandé après rejet automatique ; aucun nouvel
+appel Claude. Trois contre-revues Sol6.1Max, aucun Astra. Pas de push.
+
+Validation69 finale PASS : sept contrôles scientifiques réellement rejoués
+par le raccord global en135,435s. Les3176fichiers historiques hors six
+fichiers de suivi et les242affirmations antérieures sont préservés ;
+registre243, inventaire3240empreintes. Tous les calculs69 sont terminés.
+Les415tests historiques inchangés ne sont pas relancés.
+
 ## Jalon68 — cartes54/55 exclues, deux cartes pures ligne restent ouvertes
 
 PL68/FCL-242 exclut54 et55 pour les deux signes sous IG/CP/PB, T3,
