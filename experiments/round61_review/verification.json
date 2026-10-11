@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "ray": {
+    "status": "PASS_INDEPENDENT_VERTEX_RAY_EXCLUSION",
+    "method": "All independent positive column subsets; direct L_B v at every product vertex",
+    "layer_ranks": [
+      6,
+      6
+    ],
+    "tight_counts": [
+      7,
+      6
+    ],
+    "vertex_counts": [
+      2,
+      1
+    ],
+    "coefficient_intervals": [
+      [
+        "831/640",
+        "837/640"
+      ],
+      [
+        "8/15",
+        "17/30"
+      ],
+      [
+        "3/5",
+        "5/8"
+      ],
+      [
+        "81/80",
+        "89/80"
+      ]
+    ],
+    "scale_intervals": [
+      [
+        "640/837",
+        "640/831"
+      ],
+      [
+        "30/17",
+        "15/8"
+      ],
+      [
+        "8/5",
+        "5/3"
+      ],
+      [
+        "80/89",
+        "80/81"
+      ]
+    ],
+    "contrast_response_gap": "281/384",
+    "excluded_scales": "all s>0 on this fixed ray only",
+    "source_sha256": "fce2c2b7d4500680e3bd8e16aab11dcb8651e7dfb4c256382cb517fe75821001",
+    "ray_data_sha256": "fae45fba699648776bc4f1c7949953bceb5605ec553a1c6a1cbedc519396aba0"
+  },
+  "t3_catalogue": {
+    "status": "PASS_ARCHIVED_LINEAR_RESTRICTION_AUDIT",
+    "source_supports": 222,
+    "soft_kernel_zero_sur_supports": 158,
+    "nonzero_kernel_families": {
+      "mixed": 42,
+      "line": 9,
+      "mixed_and_line": 7,
+      "cube": 4
+    },
+    "direct_alignment_by_linear_span": {
+      "H0": [
+        113
+      ],
+      "H1": [
+        161
+      ]
+    },
+    "pure_cube_remaining": [
+      78,
+      79,
+      218,
+      219
+    ],
+    "scope": "Archived sur-supports only; no margin feasibility, energy exclusion or universal alignment claim"
+  },
+  "universal_alignment_proved": false,
+  "universal_alignment_refuted": false,
+  "elapsed_seconds": 0.03245054499711841
+}

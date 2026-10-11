@@ -1,5 +1,19 @@
 # Question formelle — mémoire finie et préparations quelconques
 
+## Jalon61 — exclusion d’un rayon sans contraste saturé
+
+Pour le rayon positif du potentiel exposant CT29, les équations AL etAH
+imposent des intervalles d’échelle disjoints. Seize certificats rationnels
+primaux-duaux donnent une séparation des réponses d’au moins281/384.
+Aucune échelle positive ne permet la stationnarité, même quand tous les
+contrastes restent strictement sous leur borne. Ce résultat concerne une
+direction fixe, pas toutes les faces ni tous les optima.
+
+Le scan de20profils à8–10tours reste numérique ; son candidat principal
+redevient scalaire après raffinement. La couverture H0∪H1 reste ouverte,
+la borne générale32 inchangée et la portée majeure non établie.
+Voir experiments/round61/ray_stationarity.md.
+
 ## Revue Claude56 — issue terminale après le jalon60
 
 L’appel unique a terminé sur une erreur API de limite de sortie128000tokens,

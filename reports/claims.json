@@ -4448,6 +4448,29 @@
         "experiments/round60_rectangles/scaled_exposure_verification.json"
       ],
       "novelty": "Identité élémentaire et application interne ; aucune priorité historique ou percée majeure revendiquée. Borne universelle32 inchangée."
+    },
+    {
+      "id": "FCL-234",
+      "statement": "R61 : aucune échelle positive du potentiel CT29 projeté divisé par8 ne peut être un potentiel énergétique optimal. Les réponses de contraste AL et AH sur les faces de transport diffèrent d’au moins281/384, incompatible avec leur stationnarité commune.",
+      "hypotheses": "Contrat IG/CP/PB ; m9T3r4q6mod10, populations(4,1,1,3;3,2,2,2), groupes2+1, direction fixée v, tous s>0. Toutes les marges par couche sont conservées. Couplages non invariants inclus par moyennage.",
+      "dependencies": [
+        "Invariance des faces de transport par échelle positive",
+        "Différences des équations L_B(sv)=delta",
+        "Bornes primales-duales rationnelles des réponses conditionnelles",
+        "CT29 : direction et classe arithmétique"
+      ],
+      "status": [
+        "Preuve analytique du critère de rejet sur un rayon",
+        "Seize certificats exacts contrôlés sans solveur",
+        "Aucune formalisation compilée ; couverture universelle ouverte"
+      ],
+      "evidence": [
+        "experiments/round61/ray_stationarity.md",
+        "experiments/round61_ray/discovery.json",
+        "experiments/round61_ray/check.py",
+        "experiments/round61_ray/verification.json"
+      ],
+      "novelty": "Critère de rejet et application interne ; aucune priorité historique ou percée majeure annoncée. Aucune nouvelle borne universelle."
     }
   ]
 }
