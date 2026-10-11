@@ -3260,6 +3260,74 @@
         "experiments/round35/type_verification.json"
       ],
       "novelty": "Priorité spécifique et portée majeure non établies. RC.2 ne suffisait pas car A possède quatre catégories ; CS ne fournissait qu’une réduction algébrique. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-185",
+      "statement": "HO : sur la branche extérieure stricte1000/P2, la matrice énergétique est définie positive à tout paramètre intérieur ; la stationnarité se réduit à la racine unique éventuelle de R′=2c(xy+zu)/3. Les masses et duals explicités donnent un critère nécessaire et suffisant de point-selle sur cette branche. Les limites singulières finies aux bords sont rationnelles ; une source hors image donne une limite infinie.",
+      "hypotheses": "T3,k1,c,h>0, profil PB, huit catégories positives, μ1≤1, x>max(z,u)>0,w>0,ν>0, faisabilité P2. Ne concerne ni les tétraèdres amputés ni ν=0 ni1110 ni les branches hors P2.",
+      "dependencies": [
+        "PB",
+        "HM",
+        "P2 corrigé",
+        "connexité du support",
+        "convexité énergétique",
+        "dualité de transport"
+      ],
+      "status": [
+        "preuve analytique Sol6.1Max relue par root",
+        "certificat indépendant exact"
+      ],
+      "evidence": [
+        "proofs/outer_hard_stationarity.md",
+        "experiments/round36_outer/certificate.json",
+        "experiments/round36_outer/check.py",
+        "experiments/round36_outer/verification.json"
+      ],
+      "novelty": "Nouveauté spécifique et portée majeure non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-186",
+      "statement": "RP36 : dans le régime rare/rare μ1,μ2≤1 avec huit catégories présentes, la projection stationnaire sur y=0 est unique, rationnelle et ses quatre contrastes sont au moins1/4. Le complément de Schur est défini positif et un certificat de2400 coefficients Bernstein positifs prouve la borne sur tout le domaine continu.",
+      "hypotheses": "T3,k1,c,h>0, profil canonique PB A2/S1,s±1,l,r≥3. Projection sur y=0 seulement : la faisabilité de la dernière équation de stationnarité n’est pas démontrée universellement. Aucune rationalité globale universelle déduite.",
+      "dependencies": [
+        "projection des jauges",
+        "Woodbury et complément de Schur",
+        "Cramer",
+        "identités polynomiales en base de Bernstein"
+      ],
+      "status": [
+        "argument analytique root et revue indépendante Sol6.1Max",
+        "2400 coefficients rationnels reconstruits indépendamment"
+      ],
+      "evidence": [
+        "proofs/rare_projection_bounds.md",
+        "experiments/round36_outer/review_v_projection.md",
+        "experiments/round36/gap_certificate.json",
+        "experiments/round36_gap_review/review.md",
+        "experiments/round36_gap_review/check.py",
+        "experiments/round36_gap_review/verification.json"
+      ],
+      "novelty": "Nouveauté spécifique et portée majeure non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-187",
+      "statement": "OT36 : les deux orientations de la branche stricte HO sont exclues pour la classe m13,T3,r5,q≡39mod60. Les matrices aux bords sont définies positives et la quadrique xy+zu est strictement positive au bord gauche ; la convexité exclut toute stationnarité intérieure.",
+      "hypotheses": "Cible f1/3,g4/15,a3,b1,s+1 et miroir formel. Seulement branches strictes1000/P2 ; ni valeur globale ni rationalité globale nouvelle ne sont calculées.",
+      "dependencies": [
+        "HO",
+        "marges exactes",
+        "convexité"
+      ],
+      "status": [
+        "preuve analytique et contrôle rationnel exact"
+      ],
+      "evidence": [
+        "proofs/outer_target_exclusion.md",
+        "experiments/round36/endpoint_certificate.json",
+        "experiments/round36/check_endpoint_certificate.py",
+        "experiments/round36/endpoint_verification.json"
+      ],
+      "novelty": "Nouveauté spécifique et portée majeure non établies ; aucune formalisation compilée."
     }
   ]
 }

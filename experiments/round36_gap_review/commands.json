@@ -1,0 +1,27 @@
+{
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "experiments/round36_gap_review/build.py"
+      ],
+      "elapsed_seconds": 0.126284111996938,
+      "limit_seconds": 550,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\"blocks\": 16, \"coefficients\": 2400, \"minimum\": \"10\", \"negative\": 0, \"status\": \"PASS\"}\n"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "experiments/round36_gap_review/check.py"
+      ],
+      "elapsed_seconds": 1.7242748520002351,
+      "limit_seconds": 550,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\"basis_identities\": 16, \"blocks\": 16, \"coefficients\": 2400, \"minimum\": \"10\", \"mutations_rejected\": 21, \"power_identities\": 16, \"status\": \"PASS\", \"zero_coefficients\": 0}\n"
+    }
+  ],
+  "scope": "sequential local exact arithmetic; no class scan"
+}

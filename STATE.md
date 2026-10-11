@@ -1389,3 +1389,40 @@ rejetées, régénération aux octets identiques.181affirmations antérieures
 préservées ; registre184entrées. ClaudeOpus5.5High : un appel1059,315s
 sur1800, avec un Sol6.1Max. Aucune irrationalité IG ni portée majeure
 externe établie ; objectif majeur toujours actif.
+
+
+## Boucle36 en cours — fermeture du système extérieur
+
+Base de85af7 propre. Sol6.1Max ferme HO avec singularités et duals ;
+ClaudeOpus5.5High cherche une obstruction structurelle, appel unique
+délai1800s. Root cible m13r5q39mod60 et son miroir : échantillons
+exactement positifs pour la quadrique, à convertir en preuve d’exclusion
+sur tout l’intervalle. Aucun résultat global nouveau encore inscrit.
+
+
+### Résultats36 relus — HO, RP36 et OT36
+
+FCL185 : critère complet sur la branche stricte1000/P2, connexité intérieure,
+convexité et traitement correct des extrémités singulières. FCL186 : la
+projection rare/rare sur y=0 est rationnelle, unique, et ses quatre contrastes
+sont≥1/4 ;2400 coefficients Bernstein vérifiés indépendamment, minimum10.
+FCL187 : exclusion des deux orientations HO strictes pour m13r5q39mod60,
+sans énergie globale nouvelle. RP36 et OT36 relus intégralement par Sol6.1Max.
+
+Recherche exacte bornée :11892 classes jusqu’à m50 satisfont la dernière
+équation de faisabilité, mais son universalité reste ouverte. Une proposition
+de simplification U1=4α pour s=+1 a été rejetée au contrôle root : la différence
+exacte est2(3f+g−1)−2s/(3r), non2(μ1−1)−2s/(3r). La cible m13 contredit
+cette simplification. Les min/max de RP36 restent indispensables.
+
+ClaudeOpus5.5High : un appel, délai1800s, succès591,361s, corrections
+archivées. Répartition respectée : un Claude et un Sol6.1Max. Nouveauté
+historique, rationalité universelle et portée majeure externe non établies ;
+objectif majeur toujours actif.
+
+
+Validation intégrale36 PASS :415 tests et toutes les reproductions,
+code0, 234.009042276s murales. Lot36 :65 empreintes,
+50 mutations rejetées, certificats régénérés aux octets identiques.
+Registre187 entrées,184 antérieures préservées. Tour36 classé progrès ;
+objectif majeur actif, équation globale restante ouverte.

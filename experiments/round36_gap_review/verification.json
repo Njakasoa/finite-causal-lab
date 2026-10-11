@@ -1,0 +1,288 @@
+{
+  "basis_identities": 16,
+  "block_minima": [
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10",
+    "10"
+  ],
+  "blocks": 16,
+  "certificate_sha256": "74a1c898c78911cdc5971b6e75f994d5a764a0488fc93895f25dcddc2023dde8",
+  "coefficients": 2400,
+  "failed_third": {
+    "coefficients": 2400,
+    "negative_coefficients": [
+      {
+        "coefficient": "-8/3",
+        "gap": "u",
+        "index": [
+          0,
+          0,
+          1,
+          2
+        ],
+        "sign": -1,
+        "triangle": 0
+      },
+      {
+        "coefficient": "-77/12",
+        "gap": "u",
+        "index": [
+          0,
+          1,
+          1,
+          2
+        ],
+        "sign": -1,
+        "triangle": 0
+      },
+      {
+        "coefficient": "-31/3",
+        "gap": "u",
+        "index": [
+          0,
+          2,
+          1,
+          2
+        ],
+        "sign": -1,
+        "triangle": 0
+      },
+      {
+        "coefficient": "-21/2",
+        "gap": "u",
+        "index": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "sign": -1,
+        "triangle": 0
+      },
+      {
+        "coefficient": "-3",
+        "gap": "u",
+        "index": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "sign": -1,
+        "triangle": 0
+      },
+      {
+        "coefficient": "-5/3",
+        "gap": "u",
+        "index": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "sign": -1,
+        "triangle": 0
+      },
+      {
+        "coefficient": "-3",
+        "gap": "u",
+        "index": [
+          1,
+          3,
+          1,
+          2
+        ],
+        "sign": -1,
+        "triangle": 0
+      },
+      {
+        "coefficient": "-23/12",
+        "gap": "x",
+        "index": [
+          0,
+          1,
+          1,
+          2
+        ],
+        "sign": 1,
+        "triangle": 0
+      },
+      {
+        "coefficient": "-29/6",
+        "gap": "x",
+        "index": [
+          0,
+          2,
+          1,
+          2
+        ],
+        "sign": 1,
+        "triangle": 0
+      },
+      {
+        "coefficient": "-6",
+        "gap": "x",
+        "index": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "sign": 1,
+        "triangle": 0
+      },
+      {
+        "coefficient": "-3/2",
+        "gap": "x",
+        "index": [
+          1,
+          3,
+          1,
+          2
+        ],
+        "sign": 1,
+        "triangle": 0
+      },
+      {
+        "coefficient": "-8/3",
+        "gap": "w",
+        "index": [
+          0,
+          0,
+          1,
+          2
+        ],
+        "sign": 1,
+        "triangle": 1
+      }
+    ],
+    "scope": "negative Bernstein coefficients do not refute a one-third gap bound",
+    "status": "CERTIFICATE_FAILURE_CONFIRMED"
+  },
+  "minimum": "10",
+  "mutations": [
+    {
+      "mutation": "lower",
+      "reason": "wrong lower bound",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "scaling",
+      "reason": "wrong scaling",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "source_hash",
+      "reason": "source hash mismatch",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "domain_radius",
+      "reason": "wrong variables",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "domain_triangle",
+      "reason": "wrong positivity domain",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "missing_block",
+      "reason": "wrong number of blocks",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "duplicate_block",
+      "reason": "missing or duplicate sign/triangle/gap",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "sign",
+      "reason": "missing or duplicate sign/triangle/gap",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "triangle",
+      "reason": "missing or duplicate sign/triangle/gap",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "gap_swap",
+      "reason": "power numerator disagrees with full Cramer system",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "degree",
+      "reason": "unexpected degree array",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "power_coefficient",
+      "reason": "power numerator disagrees with full Cramer system",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "power_exponent",
+      "reason": "duplicate power exponent",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "power_float",
+      "reason": "floating-point value in an exact certificate",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "power_duplicate",
+      "reason": "duplicate power exponent",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "bernstein_coefficient",
+      "reason": "Bernstein expansion disagrees with Cramer numerator",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "bernstein_negative",
+      "reason": "negative Bernstein coefficient",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "bernstein_missing",
+      "reason": "incomplete Bernstein coefficient table",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "bernstein_duplicate",
+      "reason": "invalid or repeated Bernstein index",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "bernstein_index",
+      "reason": "invalid or repeated Bernstein index",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "metadata_float",
+      "reason": "floating-point value in an exact certificate",
+      "status": "REJECTED"
+    }
+  ],
+  "mutations_rejected": 21,
+  "normalization": "full Cramer numerator divided exactly by (N+3)^3",
+  "power_identities": 16,
+  "status": "PASS",
+  "zero_coefficients": 0
+}

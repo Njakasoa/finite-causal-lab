@@ -1,0 +1,16 @@
+{
+  "base_commit": "de85af7573048ce8b7cb2818cefe99ca4e7bf3ae",
+  "schema": "finite-causal-lab/outer-hard-runs/v1",
+  "commands": [
+    "python3 -B experiments/round36_outer/build.py experiments/round36_outer/certificate.json > experiments/round36_outer/build.log 2> experiments/round36_outer/build.stderr",
+    "python3 -B experiments/round36_outer/check.py experiments/round36_outer/certificate.json experiments/round36_outer/verification.json > experiments/round36_outer/check.log 2> experiments/round36_outer/check.stderr",
+    "python3 -B experiments/round36_outer/reproduce.py > experiments/round36_outer/reproduce.log 2> experiments/round36_outer/reproduce.stderr"
+  ],
+  "first_build_seconds": 0.0016539119969820604,
+  "first_check_seconds": 0.07701015900238417,
+  "limits": "580 seconds per calculation; sequential child processes; standard Python/Fraction.",
+  "IG_instances_computed": 0,
+  "abstract_singular_controls": 3,
+  "floating_discovery": false,
+  "root_targets_not_recomputed": ["m13,T3,r5,q39mod60", "its type mirror"]
+}
