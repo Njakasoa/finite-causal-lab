@@ -1,0 +1,134 @@
+{
+  "chart_count": 81,
+  "coefficient_count": 4363065,
+  "compiled_formalization": false,
+  "domain_count": 4,
+  "finite_mutations_rejected": 3,
+  "finite_report": {
+    "elapsed_seconds": 17.069422514003236,
+    "feasible_phase_count": 38,
+    "generic_model_identities": 28,
+    "isolated_root_count": 1,
+    "mutation_names": [
+      "affine coefficient",
+      "critical coefficient",
+      "auxiliary counterexample contrast"
+    ],
+    "mutations_rejected": 3,
+    "phase_count": 120,
+    "primal_stationary_candidate_count": 0,
+    "profile_count": 10,
+    "rank5_count": 72,
+    "rank6_count": 48,
+    "scope": "finite diagnostics and generic identities; no universal exclusion by these profiles",
+    "status": "PASS"
+  },
+  "mutations_rejected": 47,
+  "priority_established": false,
+  "root_independent_audits": [
+    "experiments/round39/piA_coverage_audit.json",
+    "experiments/round39/piA_polytope_cover_audit.json",
+    "experiments/round39/phase_table_audit.json"
+  ],
+  "scope": "TP39.7: soft couplings contained in the cube-price reference support; includes adjacent open phases, u=z, zero masses and D=0; other central branches remain open",
+  "status": "PASS",
+  "universal_domain_mutations_rejected": 44,
+  "universal_reports": [
+    {
+      "certificate_sha256": "5180679b66e977555bcceccc458c89fc66e4dc2c8eef04505c47165acae9a43a",
+      "chart_count": 32,
+      "coefficient_count": 1723680,
+      "elapsed_seconds": 224.25920485999086,
+      "mutation_names": [
+        "schema",
+        "polynomial normalization",
+        "positive factor",
+        "domain inequality",
+        "missing simplex",
+        "simplex vertex",
+        "parameter degree",
+        "contrast degree",
+        "negative multiplier",
+        "coefficient digest",
+        "positive multiplier with stale identity"
+      ],
+      "mutations_rejected": 11,
+      "report": "experiments/round39_central/piA_verification_s-1_low.json",
+      "s": -1,
+      "status": "PASS",
+      "triangle": "low"
+    },
+    {
+      "certificate_sha256": "e3f295d58b37612130fe07fb92aa9499ba24efc2646d833f16d166305fcef6f0",
+      "chart_count": 1,
+      "coefficient_count": 53865,
+      "elapsed_seconds": 8.437227289003204,
+      "mutation_names": [
+        "schema",
+        "polynomial normalization",
+        "positive factor",
+        "domain inequality",
+        "missing simplex",
+        "simplex vertex",
+        "parameter degree",
+        "contrast degree",
+        "negative multiplier",
+        "coefficient digest",
+        "positive multiplier with stale identity"
+      ],
+      "mutations_rejected": 11,
+      "report": "experiments/round39_central/piA_verification_s-1_high.json",
+      "s": -1,
+      "status": "PASS",
+      "triangle": "high"
+    },
+    {
+      "certificate_sha256": "e5fd3390a3fc7f48aa319e6dc1e9245a1e9d8cf07b624c5d3ca7513031ece635",
+      "chart_count": 20,
+      "coefficient_count": 1077300,
+      "elapsed_seconds": 142.8817656589963,
+      "mutation_names": [
+        "schema",
+        "polynomial normalization",
+        "positive factor",
+        "domain inequality",
+        "missing simplex",
+        "simplex vertex",
+        "parameter degree",
+        "contrast degree",
+        "negative multiplier",
+        "coefficient digest",
+        "positive multiplier with stale identity"
+      ],
+      "mutations_rejected": 11,
+      "report": "experiments/round39_central/piA_verification_s1_low.json",
+      "s": 1,
+      "status": "PASS",
+      "triangle": "low"
+    },
+    {
+      "certificate_sha256": "44619b883c2cf845a2e3576ed69dbdf6b21f1ae77cc2037e190cb777086af2e7",
+      "chart_count": 28,
+      "coefficient_count": 1508220,
+      "elapsed_seconds": 201.4131298220018,
+      "mutation_names": [
+        "schema",
+        "polynomial normalization",
+        "positive factor",
+        "domain inequality",
+        "missing simplex",
+        "simplex vertex",
+        "parameter degree",
+        "contrast degree",
+        "negative multiplier",
+        "coefficient digest",
+        "positive multiplier with stale identity"
+      ],
+      "mutations_rejected": 11,
+      "report": "experiments/round39_central/piA_verification_s1_high.json",
+      "s": 1,
+      "status": "PASS",
+      "triangle": "high"
+    }
+  ]
+}

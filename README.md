@@ -4,6 +4,16 @@ Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
 
+**Une famille de supports centraux est exclue sans recherche bornée.**
+La [preuve TP39](proofs/central_two_pair_general.md) classe120 phases et
+exclut le support doux du prixπ=λ ainsi que ses sous-supports :24 phases,
+avec extension à u=z et aux matrices singulières. Les4363065 coefficients
+exacts sont reconstruits indépendamment sur81 simplexes. Les autres
+supports centraux et la rationalité générale restent ouverts. Voir la
+[revue39](reports/round39_review.md) pour la portée et les échecs conservés.
+Validation intégrale39 PASS :415 tests,57 mutations rejetées ; toutes
+les reproductions exactes réussies en commandes séparées sous600s.
+
 **Une branche centrale dure est désormais exclue pour tous ses paramètres.**
 La [preuve CU38](proofs/central_branch_universal.md) combine une borne de
 stationnarité avec un certificat polynomial sur16 domaines et un complément

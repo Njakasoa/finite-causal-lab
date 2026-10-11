@@ -112,6 +112,15 @@ def main():
     round_thirty_six = json.loads(command(["-B", "-m", "experiments.round36.reproduce"], echo_output=False))
     round_thirty_seven = json.loads(command(["-B", "-m", "experiments.round37.reproduce"], echo_output=False))
     round_thirty_eight = json.loads(command(["-B", "-m", "experiments.round38.reproduce"], echo_output=False))
+    # Each universal round39 domain is a separate experiment with its own
+    # 570-second alarm and this launcher's 600-second subprocess limit.
+    round_thirty_nine = json.loads(command(["-B", "-m", "experiments.round39.reproduce"], echo_output=False))
+    round_thirty_nine_baseline = json.loads(command(["-B", "experiments/round39_central/reproduce.py", "--baseline"], echo_output=False))
+    round_thirty_nine_domains = [
+        json.loads(command(["-B", "experiments/round39_central/reproduce.py",
+                            "--s", str(sign), "--triangle", triangle], echo_output=False))
+        for sign, triangle in ((-1, "low"), (-1, "high"), (1, "low"), (1, "high"))
+    ]
     print("Irrational fixed-profile energy, uniqueness and rational bounds: checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
                       "first_round_verified_cases": len(result["verified_cases"]),
@@ -205,6 +214,9 @@ def main():
                       "outer_stationarity_and_rare_projection": {k:v for k,v in round_thirty_six.items() if k not in ("sha256", "elapsed_seconds")},
                       "universal_outer_rationality": {k:v for k,v in round_thirty_seven.items() if k not in ("sha256", "elapsed_seconds")},
                       "central_order_and_branch_obstructions": {k:v for k,v in round_thirty_eight.items() if k not in ("sha256", "elapsed_seconds")},
+                      "two_pair_soft_phase_audit": {k:v for k,v in round_thirty_nine.items() if k not in ("sha256", "elapsed_seconds")},
+                      "two_pair_soft_phase_baseline": round_thirty_nine_baseline,
+                      "soft_cube_price_event_exclusion": round_thirty_nine_domains,
                       "total_seconds": round(time.perf_counter() - started, 3)}, indent=2))
 
 

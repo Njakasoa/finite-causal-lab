@@ -3454,6 +3454,67 @@
         "experiments/round38/root_branch_audit.md"
       ],
       "novelty": "Exclusion de branche seulement : localisation CH, autres faces dures, rationalité centrale générale et priorité historique non établies. Aucun exemple IG irrationnel ; aucune formalisation compilée ni percée majeure externe revendiquée."
+    },
+    {
+      "id": "FCL-193",
+      "statement": "TP39.1–6 : catalogue exhaustif de120 phases douces hors u=z pour les deux motifs1000/P10 et1110/P10. Les masses sont affines avec leurs équations de compatibilité ;72 cas ont rang5,48 rang6 et8 ont un noyau de dimension1. La réduction stationnaire est rationnelle à une variable lorsque K est définie positive.",
+      "hypotheses": "T3,k1,l=m−r,c,h>0, profil canonique A2/S1 à huit catégories positives ; x=w>max(z,u)>0 ; égalité du motif dur et support exposé maintenus. Catalogue avant suppression des masses forcées nulles. Inversion générale sous K>0 ; aucune exclusion générale de la collision active des lignes douces.",
+      "dependencies": [
+        "IG",
+        "PB",
+        "ST",
+        "prix commun des marges",
+        "complément des marques",
+        "réduction de Schur"
+      ],
+      "status": [
+        "classification analytique relue root et Sol6.1Max",
+        "720 identités affines et lieux de compatibilité contrôlés indépendamment",
+        "50 comparaisons au modèle gelé,99 compléments et342 reconstructions finis",
+        "240 cas de relaxation réelle contrôlés :100 contradictions Farkas et140 points rationnels"
+      ],
+      "evidence": [
+        "proofs/central_two_pair_general.md",
+        "experiments/round39_central/phase_tables.json",
+        "experiments/round39/check_phase_tables.py",
+        "experiments/round39/phase_table_audit.json",
+        "experiments/round39/affine_feasibility_audit.json",
+        "experiments/round39/reconstruction_audit.json"
+      ],
+      "novelty": "Catalogue de supports, pas classification des optima. Les diagnostics sur dix profils et les points de relaxation ne sont pas une preuve universelle ni une réalisation CP. Priorité historique et formalisation compilée non établies."
+    },
+    {
+      "id": "FCL-194",
+      "statement": "TP39.7 : aucun point-selle ne peut avoir son couplage contenu dans le support doux du prixπ=λ=z/x, avec motif dur1000/P10 ou1110/P10 et x=w>max(z,u)>0. L’exclusion vaut sur tous les paramètres entiers admissibles à huit catégories positives, inclut u=z et les matrices K singulières. Par inclusion, elle exclut aussi les deux intervalles voisins, soit24 phases du catalogue hors collision.",
+      "hypotheses": "T3,k1,c,h>0, populations A=(l−a,a,r−b,b),S=(l−a+s,a−s,r−b−s,b+s) strictement positives, entiers l,r,a,b,s±1. Égalités du motif dur maintenues ; masses nulles autorisées. Intervalles1000 :p00<π<min(p10,p01),1110 :max(p10,p01)<π<p11. Événements bornes couverts seulement si toutes leurs colonnes supplémentaires ont masse nulle.",
+      "dependencies": [
+        "TP39",
+        "70 implications rationnelles de marges",
+        "couverture indépendante de quatre polytopes par81 simplexes",
+        "Hκ=[Pcrit+κDd0(NU−NX)]/(p+q)",
+        "raccord singulier par adjugée",
+        "inclusion des supports"
+      ],
+      "status": [
+        "preuve analytique relue root et Sol6.1Max",
+        "28 identités polynomiales du modèle reconstruit indépendamment",
+        "4363065 coefficients Bernstein régénérés et contrôlés avec identités inverses",
+        "44 mutations rejetées par les quatre contrôleurs de domaine",
+        "couverture géométrique indépendante :328 faces,627 chaînes orientées"
+      ],
+      "evidence": [
+        "proofs/central_two_pair_general.md",
+        "experiments/round39_central/independent_piA.py",
+        "experiments/round39_central/check_piA_domain.py",
+        "experiments/round39_central/piA_verification_s-1_low.json",
+        "experiments/round39_central/piA_verification_s-1_high.json",
+        "experiments/round39_central/piA_verification_s1_low.json",
+        "experiments/round39_central/piA_verification_s1_high.json",
+        "experiments/round39/piA_coverage_audit.json",
+        "experiments/round39/piA_polytope_cover_audit.json",
+        "experiments/round39/root_audit.md"
+      ],
+      "novelty": "Obstruction de supports seulement. Autres événements doux, une seule paire dure, rationalité centrale générale, priorité historique et portée majeure externe non établis. Aucun optimum IG irrationnel ; aucune formalisation compilée."
     }
   ]
 }

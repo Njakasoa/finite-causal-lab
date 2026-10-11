@@ -1433,3 +1433,42 @@ Registre192 entrées,190 antérieures préservées. ClaudeOpus5.5High : un appel
 553,291s, plafond1800s ; un Sol6.1Max. Aucune formalisation compilée,
 aucun optimum IG irrationnel ni priorité historique établis. Tour38 classé
 progrès ; objectif majeur actif.
+
+
+## Boucle39 en cours — toutes les phases à deux paires dures
+
+Base40addfc propre, tour38 classé progrès vérifié. Sol6.1Max généralise
+CU38 à u≠z et à tous les supports doux ; ClaudeOpus5.5High traite une paire
+dure ou une obstruction centrale plus globale, appel unique1800s en cours.
+Root a énuméré exactement les70 bases affines du cube doux : quatre
+facettes pour tout0<z/x<1, sans subdivision interne omise. Ce catalogue
+n’est pas encore une exclusion énergétique. Les bornes ST donnent
+ν≥m(1−λ)/(3l) lorsque x=w,λ=z/x,ν=u/x ; une combinaison polynomiale
+généralisant CU38 est proposée, sans signe universel encore prouvé.
+Aucune irrationalité ni nouveauté historique établies ; objectif actif.
+
+
+## Résultat39 — obstruction de supports à deux paires dures
+
+TP39/FCL-193 classe120 phases douces hors collision ;72 rang5,48 rang6,
+avec leurs compatibilités affines. TP39.7/FCL-194 exclut le support du prix
+cubeπ=λ et tous ses sous-supports, pour tous les paramètres entiers à huit
+catégories positives, T3,k1,c,h>0 et x=w>max(z,u)>0. Cela inclut u=z,
+les matrices K singulières et24 phases du catalogue, grâce aux deux
+intervalles voisins. Les égalités des motifs1000/P10 ou1110/P10 sont
+maintenues ; les autres supports centraux restent ouverts.
+
+Les quatre domaines couvrent81 simplexes ;4363065 coefficients Bernstein
+sont contrôlés indépendamment avec44 mutations rejetées. Root vérifie
+70 implications Farkas,328 faces et627 chaînes orientées sans importer
+le triangulateur. Le modèle indépendant confirme28 identités génériques.
+Catalogue et audits finis restent distingués de cette exclusion universelle.
+Les essais sur les événements de ligne ont échoué et sont conservés.
+
+ClaudeOpus5.5High : un appel703,709s avec délai1800s ; Sol6.1Max pour la
+construction et la revue. Registre194 entrées,192 antérieures préservées.
+Validation intégrale39 PASS :415 tests et toutes les reproductions exactes,
+code0,1049,319s agrégées ; chaque enfant≤600s. Lot39 :127 empreintes
+root,50 empreintes centrales,57 mutations rejetées.
+Aucune rationalité centrale générale, irrationalité IG ni priorité historique
+établies. Aucune formalisation compilée ; objectif majeur toujours actif.

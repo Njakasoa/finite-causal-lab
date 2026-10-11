@@ -1,0 +1,8 @@
+{
+  "status": "REJECTED_INCOMPLETE_BASIS_NO_MATHEMATICAL_CONCLUSION",
+  "command": "python3 -B experiments/round39_central/piA_bernstein_attempt.py --s -1 --triangle low --simplex 0 --combine --output experiments/round39_central/piA_combination_s-1_low_0.json",
+  "failure": "AssertionError at inverse Bernstein identity for S=D d0 (NU-NX)/(p+q)",
+  "cause": "The multiplier has lambda degree8, whereas the initial transformation assumed degree6. Terms of degree7/8 were dropped and the inverse identity correctly rejected the attempt.",
+  "repair": "Compute both actual parameter and lambda degrees before conversion; integer positive denominator clearing additionally accelerates exact substitution.",
+  "subsequent_display_failure": "The repaired run built and saved a valid chart, then its console-only json.dumps lacked default=str for the rational kappa. The certificate files were already saved; this display error was repaired."
+}
