@@ -1,5 +1,12 @@
 # État reprenable — 11 octobre 2026
 
+## Revue Claude56 — issue terminale après le jalon60
+
+L’appel unique a terminé sur une erreur API de limite de sortie128000tokens,
+après5677secondes, sans timeout imposé. Aucune revue mathématique exploitable
+n’a été reçue ou intégrée, aucune relance effectuée. Provenance conservée
+sous experiments/round60_claude_outcome/. La recherche locale reste active.
+
 ## Jalon60 — critère local d’alignement et obstruction stationnaire
 
 Un rectangle de quatre colonnes serrées à contraste strictement positif
