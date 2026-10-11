@@ -1,5 +1,22 @@
 # finite-causal-lab
 
+## Jalon59 — un décalage intergroupe non nul est nécessaire
+
+O59/FCL-232 réfute la suppression universelle de la coordonnée y, même
+avec huit catégories présentes. Pour m29T5r23q287mod345, le potentiel
+optimal est unique et y=−18375/201452299. Le certificat rationnel contrôle
+88orbites, couvrant12775350cellules étiquetées par symétrie.
+
+Une seconde construction complète les marques du témoin NS58 : classe
+m23T5r10q229mod325, même énergie, y=−17515/656100279 dans l'ordre des
+groupes conservé. Les congruences CP sont vérifiées séparément.
+
+Cette réfutation n'interdit pas une autre réduction, éventuellement sur
+plusieurs hyperplans. Le scan de100profils ne prouve aucune couverture
+universelle par les deux plans échangés par complément. La borne32 reste
+inchangée ; aucun degré>6 ni portée majeure externe établi.
+Voir proofs/nonzero_intergroup_offset.md et reports/round59_next_steps.md.
+
 ## Jalon58 — un optimum central non scalaire, mais rationnel
 
 NS58/FCL-231 certifie le profil m23T5r10q81mod325 :

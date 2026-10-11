@@ -1,5 +1,22 @@
 # État reprenable — 11 octobre 2026
 
+## Jalon59 — un décalage intergroupe non nul est nécessaire
+
+O59/FCL-232 réfute la suppression universelle de la coordonnée y, même
+avec huit catégories présentes. Pour m29T5r23q287mod345, le potentiel
+optimal est unique et y=−18375/201452299. Le certificat rationnel contrôle
+88orbites, couvrant12775350cellules étiquetées par symétrie.
+
+Une seconde construction complète les marques du témoin NS58 : classe
+m23T5r10q229mod325, même énergie, y=−17515/656100279 dans l'ordre des
+groupes conservé. Les congruences CP sont vérifiées séparément.
+
+Cette réfutation n'interdit pas une autre réduction, éventuellement sur
+plusieurs hyperplans. Le scan de100profils ne prouve aucune couverture
+universelle par les deux plans échangés par complément. La borne32 reste
+inchangée ; aucun degré>6 ni portée majeure externe établi.
+Voir proofs/nonzero_intergroup_offset.md et reports/round59_next_steps.md.
+
 ## Jalon58 — un optimum central non scalaire, mais rationnel
 
 NS58/FCL-231 certifie le profil m23T5r10q81mod325 :
@@ -2472,3 +2489,25 @@ Claude56 toujours non terminal lors de la dernière observation sur79442,
 PID246334/246336, sans limite de durée ni relance. Aucun résultat importé.
 Objectif majeur actif : pas de nouveau degré>6, de priorité historique ou
 de portée majeure extérieure établie.
+
+## Validation59 finale PASS
+
+Les deux nouveaux contrôles exacts sont réellement exécutés depuis le
+raccord du lanceur global en0,585s,0,774s validation comprise. Ils valident
+le témoin direct O59, le complément de NS58 et la relecture exacte VO19,
+avec unicité des potentiels par connexité. Cinq mutations sont rejetées.
+Inventaire2454entrées ;2758fichiers historiques hors sixsuivi/lanceur
+et231anciennes affirmations inchangés ; registre232. Les415tests historiques
+inchangés dujalon45 ne sont pas relancés.
+
+O59 réfute y0 universel, même avec huit catégories présentes. La réunion
+des deux plans y0/y=x−u−z+w reste une question distincte. Le scan100profils
+T3à7 a terminé78,414s sans candidat convergé violant les deux seuils ;
+aucune preuve universelle. La file de raffinement conserve notamment un
+profil m32T7r26q9283 encore numériquement imprécis.
+
+L'appel Claude56 reste vivant sur session79442, PID246334/246336, sans
+limite de durée ni relance. Aucun résultat importé ; ses sorties évolutives
+restent hors inventaire. Tous les nouveaux calculs Python sont terminés,
+chacun sous600s. Objectif majeur actif, borne32 inchangée, aucun nouveau
+degré>6 ni priorité historique ou portée majeure extérieure établi.

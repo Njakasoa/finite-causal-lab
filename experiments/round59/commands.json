@@ -1,0 +1,32 @@
+{
+  "base": "ea32448086d5c1f2aa05d46e94872aba7069a5cd",
+  "refinement": {
+    "module": "experiments.round58_search.precise_optimize",
+    "function": "optimize",
+    "calls": [
+      {
+        "l": 6,
+        "r": 23,
+        "q": 287,
+        "T": 5,
+        "iteration_limit": 30000,
+        "time_limit": 180
+      },
+      {
+        "l": 17,
+        "r": 16,
+        "q": 644,
+        "T": 5,
+        "iteration_limit": 30000,
+        "time_limit": 180
+      }
+    ],
+    "process_alarm_seconds": 540
+  },
+  "constructor": "python3 -B -m experiments.round59_offset.build",
+  "root_check": "python3 -B -m experiments.round59_offset.check --output /tmp/o59.json",
+  "alignment_scan": "python3 -B -m experiments.round59_search.alignment_scan",
+  "claude_session": 79442,
+  "claude_new_calls": 0,
+  "claude_timeout_seconds": null
+}

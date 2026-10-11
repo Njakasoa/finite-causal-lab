@@ -148,6 +148,7 @@ def main():
     round_fifty_six = json.loads(command(["-B", "-m", "experiments.round56.reproduce"], echo_output=False))
     round_fifty_seven = json.loads(command(["-B", "-m", "experiments.round57.reproduce"], echo_output=False))
     round_fifty_eight = json.loads(command(["-B", "-m", "experiments.round58.reproduce"], echo_output=False))
+    round_fifty_nine = json.loads(command(["-B", "-m", "experiments.round59.reproduce"], echo_output=False))
     round_fifty_five = json.loads(command(["-B", "-m", "experiments.round55.reproduce"], echo_output=False))
     print("Irrational fixed-profile energy, uniqueness and rational bounds: checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
@@ -262,6 +263,7 @@ def main():
                       "strict_rank_five_exposure": {k:v for k,v in round_fifty_six.items() if k not in ("sha256", "elapsed_seconds")},
                       "four_round_scalar_and_ef56_exclusion": {k:v for k,v in round_fifty_seven.items() if k not in ("sha256", "elapsed_seconds")},
                       "central_nonscalar_five_round": {k:v for k,v in round_fifty_eight.items() if k not in ("sha256", "elapsed_seconds")},
+                      "nonzero_intergroup_offset": {k:v for k,v in round_fifty_nine.items() if k not in ("sha256", "elapsed_seconds")},
                       "universal_algebraic_witness_audit": {k:v for k,v in round_fifty_five.items() if k not in ("sha256", "elapsed_seconds")},
                       "universal_algebraic_degree_audit": {k:v for k,v in round_fifty_four.items() if k not in ("sha256", "elapsed_seconds")},
                       "nonperiodic_sharp_integer_gap": {k:v for k,v in round_fifty_three.items() if k not in ("sha256", "elapsed_seconds")},
