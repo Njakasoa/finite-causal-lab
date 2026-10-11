@@ -1,5 +1,17 @@
 # Question formelle — mémoire finie et préparations quelconques
 
+## Résultats46 — exclusions régionales précises
+
+MS46/FCL-204 exclut17 simplexes bas/s− et11 haut/s+ par la région ST
+ν≥k(1−λ) et les trois bords rationnels de la forme bilinéaire de masse.
+MR46/FCL-205 exclut le simplexe0 bas/s+ par la projection Pν(X,Z), les
+identités d'adjugée et une masse ligne11 nécessairement négative. Les87385
+coefficients sont reconstruits indépendamment. Masses nulles et sous-supports
+contenus admis ; régions complémentées par TP39, collisions actives séparées.
+Ces29 simplexes parmi50 ne ferment aucune phase entière :36 cas signés
+restent ouverts. Rationalité générale et priorité historique non établies.
+
+
 ## Résultat45 — obstruction planaire de masses
 
 MP45/FCL-203 exclut la selle globale1000/P10 au support doux p10/A<B,

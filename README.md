@@ -1,5 +1,14 @@
 # finite-causal-lab
 
+**Deux obstructions réduisent les régions de paramètres encore possibles.**
+[MS46](proofs/middle_stationarity_region.md) certifie28 simplexes par les
+bornes de stationnarité ; [MR46](proofs/middle_reverse_region.md) en exclut
+un autre par projection selonν. Les87385 coefficients sont vérifiés
+indépendamment. Il reste21 simplexes non exclus parmi les50 étudiés après45 ;
+ce comptage ne mesure ni un volume ni des phases entières. **Les36 cas
+signés restent ouverts.** Voir la [revue46](reports/round46_review.md).
+
+
 **Une obstruction planaire ferme quatre cas supplémentaires.**
 [MP45](proofs/middle_planar_obstruction.md) exclut p10/A<B dans le triangle
 haut avec s=−1, ses sous-supports et leur complément. Les3780 coefficients

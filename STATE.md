@@ -1858,3 +1858,46 @@ Piste suivante : combiner les bornes affines sur λ avec les contraintes de
 masses et ST sur les branches restantes. Les fenêtres et résultants mixtes
 archivés ne suffisent pas ; une nouvelle implication analytique est requise
 avant toute extension des calculs.
+
+## Jalon46 — restrictions régionales vérifiées
+
+Le tour45 constitue un progrès vérifié. MS46/FCL-204 exclut17 simplexes
+bas/s− et11 haut/s+ en conservant la contrainte ST ν≥k(1−λ). Les trois
+bords rationnels rendent la forme de masse strictement positive :81060
+coefficients indépendants,20 mutations rejetées. MR46/FCL-205 exclut en plus
+le simplexe0 bas/s+ par la projection Pν(X,Z). L'identité d'adjugée
+DZ=3(p+q)NZ>0 donne D>0 sans inversion préalable ; H>0 impose une masse
+ligne11 négative.6325 coefficients indépendants,10 mutations rejetées.
+
+Les29 simplexes sont une couverture régionale, pas29 phases ou une fraction
+de volume. Parmi les50 simplexes encore étudiés après45,21 ne sont pas
+exclus. Les36 cas signés restent ouverts. Quatre mutations de couverture
+et48 identités des pivots/projecteurs sont contrôlées. Rationalité centrale
+générale, nouveauté historique et percée majeure non établies.
+
+Un Sol6.1Max et un Claude Opus5.5High ; Claude terminé en646,613s sous
+plafond1800s, un appel sans relance. Ses propositions de dualité sont
+séparées des preuves MS/MR46. Les diagnostics mixtes sont conservés ;
+ils ne donnent aucun candidat admissible.
+
+Claude46 T0 final :328 identités exactes. Le premier essai avec trois
+divisions flottantes est archivé et rejeté comme validation exacte ;
+la version Fraction et ses contrôles de types passent. Dualité conditionnelle
+relue : singularités par supremum quadratique, monotonie seulement large
+sans hypothèse supplémentaire, coupes strictes avec gradient non nul.
+Sur le simplexe1 bas/s+ restant, les quatre comparaisons ψ0,ψ∞,ΓS1,ΓS2
+à Bsharp ne donnent aucune exclusion ; leurs coefficients de différence
+sont tous non positifs. Ne pas relancer ces mêmes comparateurs sur cette
+région. Prochaine cible : une contrainte supplémentaire de stationnarité
+ou une coupe duale certifiée sur ce simplexe, avec PSD/PD explicitement
+établie. Les hypothèses conditionnelles ne doivent pas devenir des acquis.
+
+Validation46 ciblée PASS : les quatre nouveaux contrôles sont réellement
+rejoués depuis le raccord du lanceur global en29,111s.87385 coefficients,
+328 identités T0,48 identités de pivots et35 mutations rejetées ; inventaire
+102 entrées. Trois profils IG réalisés confirment la non-vacuité arithmétique
+des régions sélectionnées. Les203 anciennes affirmations et2074 fichiers
+historiques hors suivi/lanceur sont préservés ; registre205. Le noyau et
+ses tests sont inchangés : la suite415 du jalon45 reste la référence,
+sans nouvelle exécution annoncée. Tous les calculs et revues sont terminés.
+Tour46 classé progrès vérifié régional, sans fermeture de phase entière.

@@ -3765,6 +3765,51 @@
         "experiments/round45/coverage_after.json"
       ],
       "novelty": "Aucune rationalité centrale générale ni priorité historique établie. Pas de formalisation compilée ;36cas signés demeurent ouverts,18aprèscomplément."
+    },
+    {
+      "id": "FCL-204",
+      "statement": "MS46 : exclusion régionale de la selle 1000/P10, p10/A<B, sur 17 simplexes bas/s− et 11 simplexes haut/s+, avec complément par échange des marques.",
+      "hypotheses": "T3,k1,c,h>0 ; huit populations entières positives ; x=w=X>u>z>0 ; masses nulles et sous-supports contenus admis ; contraintes ST et X≤1/2. Régions exactement indiquées dans la preuve, pas les autres simplexes.",
+      "dependencies": [
+        "ST impose ν≥k(1−λ), k=(p+q)/(3q), et ν>(p+q)/(p+4q)",
+        "Trois bords rationnels couvrent le domaine relaxé ; F=Θ−2αSτβ est affine enλ",
+        "81060 coefficients exacts et faces imposent F>0, contraire à θ≤2αS"
+      ],
+      "status": [
+        "preuve analytique auditée root",
+        "modèles indépendants45 et40, coefficients directs et conversion inverse",
+        "20 mutations scientifiques rejetées ; 28 simplexes régionaux, aucune nouvelle phase entière exclue"
+      ],
+      "evidence": [
+        "proofs/middle_stationarity_region.md",
+        "experiments/round46_planar/region_certificate.json",
+        "experiments/round46_planar/verification.json",
+        "experiments/round46/parameter_coverage.json"
+      ],
+      "novelty": "Région partielle vérifiée ; les36 cas signés restent ouverts. Rationalité centrale générale, priorité historique, formalisation compilée et percée majeure non établies."
+    },
+    {
+      "id": "FCL-205",
+      "statement": "MR46 : la branche 1000/P10, p10/A<B, bas/s+ est exclue sur le simplexe0 de son domaine de marges, ainsi que sur la région complémentée.",
+      "hypotheses": "Même contrat physique que MS46, avec paramètres dans le simplexe de sommets0,1,2,3,4 du domaine bas/s+ ; 1/3<ν<1. Le simplexe1 et les collisions actives complètes restent séparés.",
+      "dependencies": [
+        "Projection Pν(X,Z)=(X,X−νZ,Z,νX,X), indépendante des masses θ,η",
+        "NZ>0 et identité DZ=3(p+q)NZ impliquent D>0 puis NX>0 sans inversion préalable",
+        "H=−Rw−(3μ1−3)τNX>0 implique une masse ligne11 négative",
+        "6325 coefficients rationnels reconstruits indépendamment ; 48 identités de projection/pivots contrôlées"
+      ],
+      "status": [
+        "preuve analytique relue Sol6.1Max",
+        "modèle40 par différences versus modèle45 par comptes ; conversion directe et inverse",
+        "10 mutations scientifiques et4 mutations de couverture rejetées"
+      ],
+      "evidence": [
+        "proofs/middle_reverse_region.md",
+        "experiments/round46/reverse_certificate.json",
+        "experiments/round46/reverse_verification.json",
+        "experiments/round46/contract_verification.json"
+      ],
+      "novelty": "Une région supplémentaire, aucune phase entière fermée ;36 cas signés ouverts. Ne prouve ni existence sur la région restante, ni rationalité générale, ni nouveauté historique, ni formalisation compilée."
     }
   ]
 }

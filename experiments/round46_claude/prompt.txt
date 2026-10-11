@@ -1,0 +1,48 @@
+Mission mathématique46 autonome autorisée, aucun document joint. Un seul appel Claude Opus5.5High, délai1800s. Réponse française ; ne prétendre à aucune exécution. Construction analytique distincte du calcul de certificats délégué à Sol. Le modèle ci-dessous est corrigé v0_y=r.
+
+OBJECTIF : résoudre les branches p10/A<B restantes ou trouver un vrai candidat physique. Ne pas répéter les conditions seulement nécessaires U/W/F de ta réponse45 : elles sont vérifiées mais leur région d'exclusion proposée est vide. Chercher un argument de monotonie/dualité/Farkas qui combine masses dures et rangées y,z,w avec ST ou la rangée u. Un agent étudie un nouveau domaine polygonal (λ,ν) défini par ν≥k(1−λ), λ≤ν ; ne pas dupliquer ses certificats.
+
+ACQUIS45 : haut,s− est EXCLU : ν>1/3, β=bz−νby>0, Θ=bzψy−byψz ; Θ−2αS t1 β>0 sur0≤λ≤ν,ν∈(1/3,1), contradiction θ≤2αS. Il reste bas,s− ; bas,s+ ; haut,s+. Toutes masses nulles permises. Aucun signe général C ni racine unique acquis pour ces branches. D>0 pourλ∈[0,1] acquis. Les16 profils précédents n'avaient pas de racine et48 fenêtres fixes étaient vides, sans théorème. Ton ancienne région Fstar(0)≥0,F1≥0 est VIDE car −3pqF1=10q+7p−12αq−12ρp>0 sur tous les domaines nécessaires. Ta borne conditionnelleλ>Fstar0/(Fstar0−F1) siFstar0>0 reste correcte mais insuffisante.
+
+Question prioritaire : peut-on utiliser l'absence de dépendanceλν dans la somme U/αS+W/ρS, et les contraintes individuelles, pour une contradiction générale sur ces trois branches ? Autre voie acceptée : identifier une condition simple nécessaire à une vraie racine qui contredit les marges. Donner preuve réelle ou contre-exemple rationnel satisfaisant les conditions annoncées ; ne pas déclarer une recherche difficile impossible. Tout dénominateur et rang singulier explicite.
+
+PARAMÈTRES : l,r,a,b entiers, s=±1, c=2l−r>0,h=2r−l>0 ; huit populations (l−a,a,r−b,b) et(l−a+s,a−s,r−b−s,b+s)≥1. α=a/l,ρ=b/r,αS=(a−s)/l,ρS=(b+s)/r ; f=(a−s/3)/l,g=(b+s/3)/r,μ1=2f+g,μ2=f+2g. t1=c/3,t2=h/3,T=(l+r)/3. Les variables de potentiel sontv=(x,y,z,u,w). Les huit valeurs sur catégories sont(0,x,y,y+z,0,u,0,w). Action avant observation, un transducteur pour toutes préparations/politiques, mémoire comptée sans graine externe gratuite ; les calculs ci-dessous concernent un programme limite IG déjà dérivé, pas un changement d'interface.
+
+BRANCHE : x=w=X>max(z,u)>0,λ=z/X,ν=u/X, y=X−zu/X=X(1−λν),0<λ<ν<1. Les bornes nécessaires sontX,z,u≤1/2,
+ u≥1/2−z−c(X−z)/(3l),
+ X≥1/2−X+h(X−z)/(3r).
+Doncν≥(l+r)(1−λ)/(3l), maisν>λ ne borne pasλloin0.
+
+COUPLAGE DUR (masses normalisées par t1) : colonnes de cube100,010,001,011 ont massesq00=2−2ρ−2αS+θ,2ρ−θ,2αS−θ,θ. Lignes10,20,01,11 ont masses1−ρS−η,η,ρS−v1+η,v1−η, oùv1=3μ1−3−θ. Toutes ces huit masses≥0 ; masses nulles permises. L'existence d'unη pour les marges donneθ∈J=[max(0,2ρ+2αS−2,3μ1−4),min(2ρ,2αS,3μ1−3)]. Leη effectif doit encore satisfaire la rangée w.
+
+NOUVEAU COUPLAGE DOUX p10/A<B (masses normalisées par t2). Triangle basα+ρS≤1 : cube100,110,101 de masses2−2α−2ρS,2α,2ρS. Triangle hautα+ρS≥1 : cube110,101,011 de masses2−2ρS,2−2α,2α+2ρS−2. Dans les deux cas lignes10,20,01. Leurs masses sont respectivement :
+ bas : 4−4ρ−2αS, 4ρ−3+αS, αS ;
+ haut : 6−4ρ−2α−2ρS−2αS, 4ρ−5+2α+2ρS+αS, αS.
+Toutes sont≥0. Les six marges imposent ces masses, y compris aux bords ; il ne reste aucun paramètre doux. Une preuve combinatoire de leur support seul n'exclut pas un optimum.
+
+MODÈLE QUADRATIQUE EXACT, en unités PHYSIQUES (pas les coordonnées inverses normalisées). Pour éviter toute ambiguïté, voici une construction par différences de valeurs. Numéroter les huit catégories de0à7. Poser
+ e0=e4=e6=(0,0,0,0,0),e1=(1,0,0,0,0),e2=(0,1,0,0,0),e3=(0,1,1,0,0),e5=(0,0,0,1,0),e7=(0,0,0,0,1).
+Pour un triplet de catégoriesw=(i,j,k), B_w=Σsurles3paires (e_i−e_j)(e_i−e_j)^T, répétitions comprises. Les colonnes dures correspondent aux triplets :
+ cube100→(1,2,4),010→(0,3,4),001→(0,2,5),011→(0,3,5) ;
+ ligne10→(1,0,6),20→(1,1,6),01→(0,0,7),11→(1,0,7).
+Les colonnes douces cube(I,J,K) correspondent au triplet(2+I,J,6+K). Une ligne(n,L) correspond ànfois3 puis2−nfois2, et4+L. Poser v0=(a,r,b,−(a−s),−(b+s)),w0=(−2α,2,2ρ,−αS,ρS). Alors
+ M(θ,η)=t1Σmassesdures B_w+t2Σmassesdouces B_w−2/(l+r)v0v0^T−2(l+r)/9 w0w0^T,
+ b5=(2a(1−f),−2s/3,2b(1−g),(a−s)(1−f),(b+s)(1−g)).
+Une stationnarité complète exige M(θ,η)v=b5 avec toutes les masses≥0 et les égalités de branche. La PSD deM vient d'un vrai couplage, pas des seules expressionsàθ=η0.
+
+RÉDUCTION : Pλ(X,U)=(X,X−λU,λX,U,X). K=Pλ^T M(θ,η)Pλ et d=Pλ^T b5 sont indépendants deθ,η par identité polynomiale. NX=K11d0−K01d1,NU=K00d1−K01d0,D=detK,N=d0NX+d1NU,C=N′D−ND′. SiD≠0 alors(X,U)=(NX,NU)/D. Toute stationnarité complète donneC=0. K11>0 est connu par les variations du singleton, et D>0 est désormais prouvé sur les quatre domaines nécessaires pour λ∈[0,1], bords inclus (MD44,92400 coefficients indépendamment vérifiés). L'identité d'enveloppe C=2(NU R̃_y−NX R̃_z), R̃=M(0,0)Pλ(NX,NU)−b5D, reste valable. Reconstruireθpar t1 NX θ=R̃_y ; puisη=−(R̃_y+R̃_w)/(t1 NX). Cette identité de masses est spécifique à la normalisationphysique écriteici, vérifier les facteurs si tu changes d'unités.
+
+On peut également restreindrex=w et écrireξ=(y,X,z,u),Ψ=Q^T M(0,0)Q,b'=Q^Tb5. h(ξ)=Xy−X²+zu=ξ^THξ,detH=1/16. Ψθ=Ψ−2t1θH ; la stationnarité4×4 estΨθξ=b',h=0. La rangée w reste séparée. Une singularitéΨθ4×4 n'équivaut pas àD0.
+
+
+ÉLIMINATION PLANAIRE exacte en unités physiques : v=X(1,1−λν,λ,ν,1),ψ=M(0,0)(1,1−λν,λ,ν,1),β=bz−νby>0,V=ψz−νψy,Θ=bzψy−byψz. Les rangées y,z,w imposent X=β/V>0, θ=Θ/(t1β), η=(bwV−βψw−Θ)/(t1β). Chaque numérateur est affine enλ àν fixé. On aν>1/3 et plus précisémentν≥(l+r)/(4l+r) etν≥(l+r)(1−λ)/(3l). Les numérateursη àλ0 sont négatifs par un certificat exploratoire sur tous domaines ; λν reste mixte, le résultantθ≤2αS/η≥0 aussi. Aucun signe global de leur pente disponible ; ne pas présumer un certificat mixte négatif.
+
+TES IDENTITÉS45 validées : N=l+r=3T,ŷ=1−λν,P=a+rŷ+bλ−(a−s)ν−(b+s),W=−2α+2ŷ+2ρλ−αSν+ρS,κ=α+ρS.
+U : t1λXθ=αS[XΦu−l(1−f)], Φu=2lν−2Tŷ+(2l/N)P+(2N/9)W.
+W : t1Xm11=ρS[XΦw'−r(1−g)]−2t2(κ−1)X(1−λ) pourhaut ; sansdernièrecorrectionpourbas. Φw'=2t1+2t2(1−λ+λν)+(2r/N)P−(2N/9)W, m11=3μ1−3−θ−η≥0.
+Somme : t1X(λθ/αS+m11/ρS)=XG−(N−a−b).
+Gbas=2[(r+a−b−s)+(b−t2)λ+(l−a+s)ν]. Ghaut=Gbas−2t2(κ−1)(1−λ)/ρS.
+L=λθ/αS+m11/ρS∈[0,1+2λ], D0=N−a−b>0 ; STu donne X≥1/(2A), A=ν+c/(3l)+(1−c/(3l))λ. Alors G−t1(1+2λ)≤D0/X≤2D0A.
+La différence est Fstar(λ)+2(r−b−s)(1−ν), donc Fstar<0 nécessaire. Poser qnew=D0/l : Fbas=2a−t1(1+2qnew)+2λ[b−T(1+qnew)], Fhaut=Fbas−2t2(κ−1)(1−λ)/ρS. F1=4(a+b)−(10l+7r)/3 STRICTEMENT NÉGATIF sur les marges étudiées.
+
+Une implication nouvelle qui exige une condition additionnelle peut être utile si elle ferme effectivement une partie des domaines. Préférer une formule brève prouvée à plusieurs pages de réécriture. Distinguer complètement condition nécessaire, preuve universelle et candidat global. Aucun audit historique ici.
