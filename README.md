@@ -1,5 +1,11 @@
 # finite-causal-lab
 
+**Une obstruction planaire ferme quatre cas supplémentaires.**
+[MP45](proofs/middle_planar_obstruction.md) exclut p10/A<B dans le triangle
+haut avec s=−1, ses sous-supports et leur complément. Les3780 coefficients
+sont vérifiés indépendamment ; aucune inversion du polynôme critique
+n'est utilisée. **36 cas signés restent ouverts**,18 après complément.
+
 **Le système projeté du support médian p10/A<B est inversible.**
 [MD44](proofs/middle_support_determinant.md) établit D>0 sur les quatre
 domaines nécessaires et λ∈[0,1], bords inclus. Les92400 coefficients sont

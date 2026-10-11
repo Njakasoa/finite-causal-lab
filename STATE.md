@@ -1824,3 +1824,37 @@ Piste suivante : exploiter la comparaison globale d'énergie sous PSD et
 stationnarité, en distinguant le rang singulier et les contraintes physiques.
 Les correcteurs constants de masses déjà réfutés dans cette représentation
 ne doivent pas être relancés sans modification mathématique motivée.
+
+
+## Jalon45 — obstruction planaire vérifiée
+
+MP45/FCL-203 : aucune selle globale p10/A<B, triangle haut, s−, ni son
+complément1110/p01/bas/s+, sous le contrat précis. Deux rangées donnent
+θ=Θ/(τβ), β>0 ; ST imposeν>1/3. F=Θ−2αSτβ est strictement positif
+aux deux bordsλ0 etλν, donc par affinité dans l'intervalle : contradiction
+à la masse cube001 non négative.3780 coefficients indépendants sur six
+simplexes,2327 positifs ;10 mutations scientifiques rejetées.
+
+Contrat complémenté et couverture audités :4cas supplémentaires exclus,
+36 ouverts,18 après complément ;4mutations de couverture rejetées. Les
+collisions avec colonnes supplémentaires et les autres branches restent
+séparées. Aucune inversionD/Ψ ni équationC n'est requise par MP45.
+
+Claude45 terminé en511,231s, un appel Opus5.5High sous plafond1800s.
+Son modèle est corrigé avant envoi ; propositions U/W/F auditées :82 identités exactes. F(1)<0 partout
+sur les domaines nécessaires, contrôlé par840 coefficients indépendants ;
+la région d’exclusion proposée est donc vide ici. Aucune nouvelle case
+exclue par ces propositions, distinctes de l’affirmation203. Un Sol6.1Max. Objectif majeur
+actif ; aucun résultat de rationalité centrale générale revendiqué.
+
+Validation45 ciblée PASS : 415 tests en 48,984 s ; quatre nouveaux contrôles
+rejoués depuis le raccord réel du lanceur global en 10,989 s. Quinze mutations
+rejetées (10 certificat, 4 couverture, 1 manifeste), inventaire de 81 entrées.
+Les 202 affirmations antérieures et 2028 fichiers historiques hors les six
+fichiers de suivi/lanceur sont préservés. Aucun ancien calcul lourd rejoué.
+Tour45 classé progrès vérifié ; aucune percée majeure générale revendiquée.
+
+Piste suivante : combiner les bornes affines sur λ avec les contraintes de
+masses et ST sur les branches restantes. Les fenêtres et résultants mixtes
+archivés ne suffisent pas ; une nouvelle implication analytique est requise
+avant toute extension des calculs.

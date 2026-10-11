@@ -1,5 +1,15 @@
 # Question formelle — mémoire finie et préparations quelconques
 
+## Résultat45 — obstruction planaire de masses
+
+MP45/FCL-203 exclut la selle globale1000/P10 au support doux p10/A<B,
+triangle haut, s=−1, et le complément1110/bas/s+ au prixp01. ST donne
+ν>1/3 ; deux rangées donnent θ=Θ/(τβ), β>0. L'affinité enλ et3780
+coefficients exacts imposent θ>2αS, contraire à la positivité d'une masse.
+Masses nulles et sous-supports inclus ; collision active complète distincte.
+Quatre cas signés nouveaux sont exclus ;36 restent ouverts. Rationalité
+centrale générale et nouveauté historique toujours non établies.
+
 ## Résultat44 — inversibilité du système médian
 
 MD44/FCL-202 établit D>0 sur les quatre domaines nécessaires p10/A<B,

@@ -1,0 +1,44 @@
+Mission mathématique45. Claude Opus5.5High, effort high, un seul appel, plafond1800s. Tâche mathématique autonome autorisée, aucun document joint, aucun outil. Réponse en français, calculs manuels signalés comme tels, pas de nouveauté historique revendiquée.
+
+ATTENTION CORRECTION : dans la mission44 le prompt avait v0_y=l, ce qui était FAUX. La composante correcte est r. Le modèle ci-dessous est corrigé et concorde avec deux reconstructions indépendantes. Ne reprendre aucune expression de K44 fondée sur l hors des profils l=r.
+
+MISSION DISTINCTE : chercher une obstruction physique dans les coordonnées indépendantes λ=z/X et ν=u/X, 0<λ<ν<1, en éliminant X etθ par deux rangées. Ne pas redévelopper seulement K,d,C et ne pas proposer un nouveau balayage numérique. Un agent étudie les six bornes de θ par certificats exacts ; apporter une construction analytique structurée, notamment en utilisant la rangée w ou les contraintes d'amplitude. Une preuve universelle ou un vrai candidat admissible est préféré à une simple condition nécessaire supplémentaire.
+
+ÉTAT : MD44 prouve D>0 sur[0,1], mais aucun signe général de C, aucune unicité critique ou borneλ>1/2 n'est acquis pour ce support. Les supports différents basπ0/p00 sont déjà exclus et ne sont pas la cible. Les essais de Bernstein sur C, sur -masse dure cube001 et -masse dure ligne20 sont mixtes ; des correcteurs constants utilisant G=NU−NX etJ=NU−λNX restent bloqués par des coefficients où les deux correcteurs sont nuls. Ne pas refaire ces essais dans la même représentation. Une comparaison d'énergie à λ=1 a également une représentation mixte. 16 petits profils IG réalisés n'ont pas de racine critique, ce qui n'est pas une preuve générale.
+
+TON RÉSULTAT44 R3 : sous M*PSD et M*v*=b, le candidat minimise F0 surΣ={x=w,xy−x²+zu=0} ; R(λ*)≥R(t) pour tout t avecD(t)>0. Cela est relu favorablement. Mais le second ordre contraint seul n'implique pas M*PSD. À D=0, d∈ImK, et au rang zéro d=0 est requis en plus des adjugées nulles. ΨθPD est une hypothèse distincte ; son test de signe aux bornes ne décide que h=0 dans cet intervalle, pas les autres contraintes physiques. L'exemple44 l=r=3 est confirmé mais INCOMPATIBLE avec la réalisation arithmétique IG. Ne pas le représenter comme témoin IG.
+
+PARAMÈTRES : l,r,a,b entiers, s=±1, c=2l−r>0,h=2r−l>0 ; huit populations (l−a,a,r−b,b) et(l−a+s,a−s,r−b−s,b+s)≥1. α=a/l,ρ=b/r,αS=(a−s)/l,ρS=(b+s)/r ; f=(a−s/3)/l,g=(b+s/3)/r,μ1=2f+g,μ2=f+2g. t1=c/3,t2=h/3,T=(l+r)/3. Les variables de potentiel sontv=(x,y,z,u,w). Les huit valeurs sur catégories sont(0,x,y,y+z,0,u,0,w). Action avant observation, un transducteur pour toutes préparations/politiques, mémoire comptée sans graine externe gratuite ; les calculs ci-dessous concernent un programme limite IG déjà dérivé, pas un changement d'interface.
+
+BRANCHE : x=w=X>max(z,u)>0,λ=z/X,ν=u/X, y=X−zu/X=X(1−λν),0<λ<ν<1. Les bornes nécessaires sontX,z,u≤1/2,
+ u≥1/2−z−c(X−z)/(3l),
+ X≥1/2−X+h(X−z)/(3r).
+Doncν≥(l+r)(1−λ)/(3l), maisν>λ ne borne pasλloin0.
+
+COUPLAGE DUR (masses normalisées par t1) : colonnes de cube100,010,001,011 ont massesq00=2−2ρ−2αS+θ,2ρ−θ,2αS−θ,θ. Lignes10,20,01,11 ont masses1−ρS−η,η,ρS−v1+η,v1−η, oùv1=3μ1−3−θ. Toutes ces huit masses≥0 ; masses nulles permises. L'existence d'unη pour les marges donneθ∈J=[max(0,2ρ+2αS−2,3μ1−4),min(2ρ,2αS,3μ1−3)]. Leη effectif doit encore satisfaire la rangée w.
+
+NOUVEAU COUPLAGE DOUX p10/A<B (masses normalisées par t2). Triangle basα+ρS≤1 : cube100,110,101 de masses2−2α−2ρS,2α,2ρS. Triangle hautα+ρS≥1 : cube110,101,011 de masses2−2ρS,2−2α,2α+2ρS−2. Dans les deux cas lignes10,20,01. Leurs masses sont respectivement :
+ bas : 4−4ρ−2αS, 4ρ−3+αS, αS ;
+ haut : 6−4ρ−2α−2ρS−2αS, 4ρ−5+2α+2ρS+αS, αS.
+Toutes sont≥0. Les six marges imposent ces masses, y compris aux bords ; il ne reste aucun paramètre doux. Une preuve combinatoire de leur support seul n'exclut pas un optimum.
+
+MODÈLE QUADRATIQUE EXACT, en unités PHYSIQUES (pas les coordonnées inverses normalisées). Pour éviter toute ambiguïté, voici une construction par différences de valeurs. Numéroter les huit catégories de0à7. Poser
+ e0=e4=e6=(0,0,0,0,0),e1=(1,0,0,0,0),e2=(0,1,0,0,0),e3=(0,1,1,0,0),e5=(0,0,0,1,0),e7=(0,0,0,0,1).
+Pour un triplet de catégoriesw=(i,j,k), B_w=Σsurles3paires (e_i−e_j)(e_i−e_j)^T, répétitions comprises. Les colonnes dures correspondent aux triplets :
+ cube100→(1,2,4),010→(0,3,4),001→(0,2,5),011→(0,3,5) ;
+ ligne10→(1,0,6),20→(1,1,6),01→(0,0,7),11→(1,0,7).
+Les colonnes douces cube(I,J,K) correspondent au triplet(2+I,J,6+K). Une ligne(n,L) correspond ànfois3 puis2−nfois2, et4+L. Poser v0=(a,r,b,−(a−s),−(b+s)),w0=(−2α,2,2ρ,−αS,ρS). Alors
+ M(θ,η)=t1Σmassesdures B_w+t2Σmassesdouces B_w−2/(l+r)v0v0^T−2(l+r)/9 w0w0^T,
+ b5=(2a(1−f),−2s/3,2b(1−g),(a−s)(1−f),(b+s)(1−g)).
+Une stationnarité complète exige M(θ,η)v=b5 avec toutes les masses≥0 et les égalités de branche. La PSD deM vient d'un vrai couplage, pas des seules expressionsàθ=η0.
+
+RÉDUCTION : Pλ(X,U)=(X,X−λU,λX,U,X). K=Pλ^T M(θ,η)Pλ et d=Pλ^T b5 sont indépendants deθ,η par identité polynomiale. NX=K11d0−K01d1,NU=K00d1−K01d0,D=detK,N=d0NX+d1NU,C=N′D−ND′. SiD≠0 alors(X,U)=(NX,NU)/D. Toute stationnarité complète donneC=0. K11>0 est connu par les variations du singleton, et D>0 est désormais prouvé sur les quatre domaines nécessaires pour λ∈[0,1], bords inclus (MD44,92400 coefficients indépendamment vérifiés). L'identité d'enveloppe C=2(NU R̃_y−NX R̃_z), R̃=M(0,0)Pλ(NX,NU)−b5D, reste valable. Reconstruireθpar t1 NX θ=R̃_y ; puisη=−(R̃_y+R̃_w)/(t1 NX). Cette identité de masses est spécifique à la normalisationphysique écriteici, vérifier les facteurs si tu changes d'unités.
+
+On peut également restreindrex=w et écrireξ=(y,X,z,u),Ψ=Q^T M(0,0)Q,b'=Q^Tb5. h(ξ)=Xy−X²+zu=ξ^THξ,detH=1/16. Ψθ=Ψ−2t1θH ; la stationnarité4×4 estΨθξ=b',h=0. La rangée w reste séparée. Une singularitéΨθ4×4 n'équivaut pas àD0.
+
+DERNIÈRE REVUE CLAUDE : formeplanaireξ=X(1−λν,1,λ,ν),ψ=Ψξhat,m=2Hξhat. À la racine b'=Xψ−τm,τ=t1θX. Poserβν=b_z−νb_y>0 etV=ψ_z−νψ_y. AlorsX=βν/V et t1θ=(b_zψ_y−b_yψ_z)/βν ; les bornesJ deviennent six formesbilinéaires enλ,ν. Cette réduction est une piste ; ne présume pasΩvide. Degré faible n'est pas preuve de signe. Correctionsàconserver : C1<0 n'implique pas existence d'un zéro dans la boîte physique ; les filtresstricts enθ supposentdetΨθ≠0 ; les sixbornesJ ne remplacent pas la rangéew pourη.
+
+
+PISTE CENTRALE À DÉVELOPPER : βν=b_z−νb_y est strictement positif puisque b_z=2b(1−g)>0 et b_y=−2s/3 ; pour s−, vérifier la marge à ν=1 à partir des populations entières. Poser Θ=b_zψ_y−b_yψ_z. La borne θ≤2αS devient Θ≤2αS t1 βν. Les cinq autres bornes J sont analogues, sans hypothèseΨPD ni inversion4×4. Les formes sont bilinéaires dans λ,ν. La rangée w reconstruit σ=θ+η et les quatre masses de lignes dures ; X=βν/(ψ_z−νψ_y) doit être positif et respecter X≤1/2. Exploiter des combinaisons entre ces fenêtres pour montrer leur incompatibilité dans0<λ<ν<1, ou localiser précisément une région susceptible d'être admissible. Distinguer une obstruction réelle d'une simple difficulté de Bernstein. Aucun contenu extérieur non lu ne doit être supposé.
+
+LIVRABLE : dérivation contrôlable sur le modèle corrigé et proposition analytique réellement nouvelle ; tout cas singulier, dénominateur, marge nulle et condition restante doit être explicite. Ne pas inventer d'exécution ni déduire universalité d'une grille. Une preuve sous hypothèses supplémentaires doit les déclarer.

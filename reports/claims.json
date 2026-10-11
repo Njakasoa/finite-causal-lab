@@ -3738,6 +3738,33 @@
         "experiments/round44/determinant_verification_1.json"
       ],
       "novelty": "Aucune exclusion de cas supplémentaire :40cas signés restent ouverts. Ne prouve ni existence/absence de selle, ni unicité critique, ni rationalité générale, ni nouveauté historique, ni formalisation compilée."
+    },
+    {
+      "id": "FCL-203",
+      "statement": "MP45 : aucune selle globale de la branche1000/P10 avec ordreλ<ν, signe s=−1 et triangle doux haut ne peut être portée par p10/A<B ou ses sous-supports. Le complément1110, s=+1, triangle bas, p01/A<B est également exclu.",
+      "hypotheses": "T3,k1,c=2l−r>0,h=2r−l>0 ; huit populations entières positives ; x=w=X>max(z,u)>0. Masses nulles admises. Nécessité des bornes physiques ST et X≤1/2. Collisionλ=ν seulement pour supports contenus, sans colonnes actives supplémentaires.",
+      "dependencies": [
+        "ST et dominance donnent ν>1/3",
+        "Élimination des rangées y,z : θ=Θ/(τβ), β>0",
+        "F=Θ−2αSτβ bilinéaire ; F/p>0 aux bordsλ0 etλν par3780coefficients exacts sur six simplexes",
+        "Affinitéλ et borne de masseθ≤2αS",
+        "Contrat complémenté et couverture indépendante45"
+      ],
+      "status": [
+        "preuve analytique relue root",
+        "modèles indépendants45 comptes et40 différences de paires",
+        "3780coefficients reconstruits par formule directe et conversion inverse,2327positifs",
+        "10mutations scientifiques et4mutations de couverture rejetées",
+        "4cas signés nouveaux exclus,36restants"
+      ],
+      "evidence": [
+        "proofs/middle_planar_obstruction.md",
+        "experiments/round45_planar/high_minus_certificate.json",
+        "experiments/round45_planar/high_minus_verification.json",
+        "experiments/round45/contract_verification.json",
+        "experiments/round45/coverage_after.json"
+      ],
+      "novelty": "Aucune rationalité centrale générale ni priorité historique établie. Pas de formalisation compilée ;36cas signés demeurent ouverts,18aprèscomplément."
     }
   ]
 }
