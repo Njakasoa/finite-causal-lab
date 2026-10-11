@@ -1,0 +1,18 @@
+{
+  "status": "FAIL_PRESERVED",
+  "comparison": "first chart evaluation against model.restrict",
+  "parameters": {
+    "s": -1,
+    "orientation": 0,
+    "triangle": 0,
+    "n": "10",
+    "T": "1/3",
+    "u": "1/4",
+    "v": "1/3",
+    "lambda": "2/5"
+  },
+  "actual": "2503028031881216/18225",
+  "expected": "2884796903063552/18225",
+  "cause": "group projection numerator used -s H in place of -s H/3; a-b-s=lf-rg-s/3",
+  "resolution": "corrected polynomial_attempt.py; historical first coefficient attempt remains preserved"
+}

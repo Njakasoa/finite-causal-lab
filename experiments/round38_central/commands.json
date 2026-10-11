@@ -1,0 +1,78 @@
+{
+  "language": "Python standard library; Fraction exact",
+  "max_experiment_seconds": 570,
+  "maximum_active_calculations_for_this_agent": 1,
+  "commands": [
+    {
+      "command": "python3 -B experiments/round38_central/diagnostic.py --maximum-size 12",
+      "result": "diagnostic.json",
+      "status": "BOUNDED_DIAGNOSTIC",
+      "note": "5050 integer population cases,339 feasible supports, no stationary root; not a universal proof"
+    },
+    {
+      "command": "python3 -B experiments/round38_central/continuous_diagnostic.py",
+      "result": "continuous_diagnostic.json",
+      "status": "BOUNDED_DIAGNOSTIC"
+    },
+    {
+      "command": "python3 -B experiments/round38_central/weak_domain.py",
+      "result": "weak_domain.json",
+      "status": "BOUNDED_DIAGNOSTIC",
+      "note": "negative Bernstein coefficients do not imply a root or a feasible saddle"
+    },
+    {
+      "command": "python3 -B experiments/round38_central/polynomial_attempt.py --single",
+      "result": "polynomial_attempt.json",
+      "status": "FAILED_INITIAL_ATTEMPT_PRESERVED",
+      "note": "original polygon and erroneous group projection before correction; symbolic_identity_failure.json records exact rejection and correction"
+    },
+    {
+      "command": "python3 -B experiments/round38_central/polynomial_attempt.py",
+      "result": "polygon_attempt.json",
+      "status": "FAILED_POSITIVITY_ATTEMPT",
+      "note": "corrected symbolic formula on larger mean polygon; negative coefficients"
+    },
+    {
+      "command": "exact Sturm diagnostic for n=15,30,100,300,1000,3000,10000; l=r=n; (s,a,b)=(-1,2,n-1),(-1,3,n-1),(1,2,n-2),(1,3,n-2);bits32",
+      "result": "large_boundary_roots.json",
+      "status": "BOUNDED_DIAGNOSTIC",
+      "note": "exact root isolation; masses only evaluated at rational interval midpoints; no CP realization claimed"
+    },
+    {
+      "command": "python3 -B experiments/round38_central/st_multiplier_diagnostic.py",
+      "result": "st_multiplier_diagnostic.json",
+      "status": "BOUNDED_DIAGNOSTIC"
+    },
+    {
+      "command": "python3 -B experiments/round38_central/st_polynomial_attempt.py --mode linear --lambda-degree 7",
+      "result": "st_polynomial_attempt.json",
+      "status": "FAILED_POSITIVITY_ATTEMPT"
+    },
+    {
+      "command": "python3 -B experiments/round38_central/st_polynomial_attempt.py --mode squared --sign -1 --orientation 0 --triangle 0 --single --output experiments/round38_central/st_squared_first.json",
+      "result": "st_squared_first.json",
+      "status": "CANDIDATE_NONNEGATIVE"
+    },
+    {
+      "command": "python3 -B experiments/round38_central/st_polynomial_attempt.py --mode squared --output experiments/round38_central/st_squared_all.json",
+      "result": "st_squared_all.json",
+      "status": "CANDIDATE_NONNEGATIVE"
+    },
+    {
+      "command": "python3 -B experiments/round38_central/build.py",
+      "result": "build_summary.json",
+      "status": "EXACT_CONSTRUCTION"
+    },
+    {
+      "command": "python3 -B experiments/round38_central/check.py",
+      "result": "verification.json",
+      "status": "PASS",
+      "note": "independent full orbit reconstruction,199800 coefficient identities,2983 integer profiles,26 mutations; final replay also checks added quartic cancellation guards"
+    },
+    {
+      "command": "python3 -B experiments/round38_central/reproduce.py --report OUTPUT.json",
+      "result": "caller-selected reproduction report",
+      "status": "FROZEN_REPLAY_ENTRY_POINT"
+    }
+  ]
+}

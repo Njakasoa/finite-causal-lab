@@ -3402,6 +3402,58 @@
         "experiments/round37_boundary/optimal_verification.json"
       ],
       "novelty": "Une éventuelle irrationalité globale nécessite désormais une moyenne strictement centrale dans ce régime. Rationalité générale, priorité historique et portée majeure externe non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-191",
+      "statement": "CC38 : l’ordre x≤u,z≤w et l’égalité x=u,z=w entre modes sont faux même lorsque les deux moyennes sont strictement centrales. La classe CP m19,T3,r9,q≡91mod135 possède un unique potentiel optimal avec x−u=206409060/81848099501>0, z=w>x. Un second témoin m15,T3,r7,q≡21mod28 est sur la frontière centrale.",
+      "hypotheses": "Cadre IG/CP/PB ; action avant observation ; encodeur et transducteur communs à toutes préparations et politiques ; énergie limite, non noyau optimal à q fini. Huit catégories présentes. Le témoin strict a μ1=136/135 et μ2=218/135.",
+      "dependencies": [
+        "IG",
+        "CP",
+        "PB",
+        "point-selle de transport complet",
+        "connexité du support et unicité sur U"
+      ],
+      "status": [
+        "preuve par certificats rationnels indépendamment vérifiés",
+        "revue conceptuelle Sol6.1Max"
+      ],
+      "evidence": [
+        "proofs/strict_central_order_counterexample.md",
+        "experiments/round38/strict_central_counterexample.json",
+        "experiments/round38/strict_central_verification.json",
+        "experiments/round38/central_counterexample.json",
+        "experiments/round38/central_verification.json",
+        "experiments/round38/check_central_counterexample.py"
+      ],
+      "novelty": "Réfutation interne ; nouveauté historique et portée majeure externe non établies. Aucun optimum irrationnel ; la condition suffisante CM sur le type dominant reste compatible. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-192",
+      "statement": "CU38 : aucun point-selle global à huit catégories positives ne peut appartenir à la branche CH1000/P10, avec x=w>z=u>0, y=x−z²/x et triangle doux110/101/011/P10. L’exclusion vaut pour tous les paramètres entiers admissibles, sans restriction à la famille l3n,r5n.",
+      "hypotheses": "T3,k1,c=2l−r>0,h=2r−l>0 ; populations A=(l−a,a,r−b,b),S=(l−a+s,a−s,r−b−s,b+s) strictement positives, l,r,a,b entiers,s±1. Support et égalités CH conservés. Domaine formel plus large que les classes CP ; application IG/CP/PB seulement lorsqu’elles sont réalisées.",
+      "dependencies": [
+        "CH35",
+        "CO : contrastes ≤1/2",
+        "ST : stationnarité singleton",
+        "H=λC−2B(1−λ)²Q",
+        "couverture analytique par seize cartes",
+        "complément entier exhaustif"
+      ],
+      "status": [
+        "preuve analytique de branche relue root et Sol6.1Max",
+        "199800 coefficients rationnels reconstruits indépendamment",
+        "2983 petits profils admissibles exhaustifs ;14915 coefficients strictement positifs",
+        "26 mutations rejetées"
+      ],
+      "evidence": [
+        "proofs/central_branch_universal.md",
+        "experiments/round38_central/certificate.json.gz",
+        "experiments/round38_central/check.py",
+        "experiments/round38_central/verification.json",
+        "experiments/round38/root_branch_audit.md"
+      ],
+      "novelty": "Exclusion de branche seulement : localisation CH, autres faces dures, rationalité centrale générale et priorité historique non établies. Aucun exemple IG irrationnel ; aucune formalisation compilée ni percée majeure externe revendiquée."
     }
   ]
 }

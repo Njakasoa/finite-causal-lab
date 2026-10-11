@@ -4,6 +4,21 @@ Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
 
+**Une branche centrale dure est désormais exclue pour tous ses paramètres.**
+La [preuve CU38](proofs/central_branch_universal.md) combine une borne de
+stationnarité avec un certificat polynomial sur16 domaines et un complément
+entier exhaustif. Elle conserve le support et les égalités CH ; les autres
+branches centrales et la rationalité générale restent ouvertes.
+
+**L’ordre entre modes est réfuté même au centre strict.**
+Le [certificat CC38](proofs/strict_central_order_counterexample.md) donne
+un potentiel optimal unique avec x>u alors que les deux moyennes sont
+dans(1,2). Le critère portant sur le type dominant reste compatible avec
+ce témoin rationnel ; la rationalité générale reste ouverte.
+
+Validation intégrale38 :415 tests et toutes les reproductions exactes
+réussies ;58 mutations rejetées. Voir la [revue38](reports/round38_review.md).
+
 **Rationalité démontrée pour tous les régimes extérieurs à trois tours.**
 Les preuves [RF37](proofs/rare_feasibility.md) et
 [RB37](proofs/rare_boundary_feasibility.md) ferment le régime rare/rare,
