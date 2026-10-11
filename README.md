@@ -1,5 +1,16 @@
 # finite-causal-lab
 
+**Le support central p01 est exclu dans l’ordre u≤z.**
+[CL41](proofs/central_p01_events.md) utilise une identité d’adjugée sans
+division et184800coefficients exacts sur112simplexes. Les masses nulles,
+matrices singulières, sous-supports et complément sont inclus ; une
+collision active avec colonnes supplémentaires reste distincte. Le
+catalogue conserve64cas signés ouverts. Voir la [revue41](reports/round41_review.md).
+La rationalité centrale générale et la nouveauté historique restent ouvertes.
+Validation ciblée41 PASS :415tests et75mutations rejetées.
+
+
+
 Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 

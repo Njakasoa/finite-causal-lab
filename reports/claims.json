@@ -3579,6 +3579,35 @@
         "experiments/round40/coverage_after.json"
       ],
       "novelty": "20 cas signés supplémentaires exclus après les exclusions affines etTP39, plus8parEG40. Il reste72cas signés dans ce catalogue. Rationalité centrale générale, optimum IG irrationnel, nouveauté historique et formalisation compilée non établis."
+    },
+    {
+      "id": "FCL-197",
+      "statement": "CL41.1 : aucun point-selle global du motif1000/P10 avec x=w>max(z,u)>0 et u≤z ne peut être porté par le support doux p01/A>B. Ses sous-supports et le complément1110/p10 sont exclus, y compris aux masses nulles et lorsque K est singulière.",
+      "hypotheses": "T3,k1,c,h>0, huit populations entières strictement positives, s±1 ; cube100/110/101 en bas ou110/101/011 en haut, lignes10/01/11. À u=z, les colonnes supplémentaires de la collision doivent être nulles. Aucun résultat sur u>z ou sur la collision active complète.",
+      "dependencies": [
+        "TP39 et CL40 : modèles et marges",
+        "ST/CO : λ>1/3 sousν≤λ",
+        "quatre domaines nécessaires couverts par112simplexes",
+        "NU−λNX>0 sur[1/3,1)",
+        "identité D(U−λX)=3(p+q)(NU−λNX) et K PSD",
+        "complément et inclusion des supports"
+      ],
+      "status": [
+        "preuve analytique relue root et Sol6.1Max",
+        "184800 coefficients exacts reconstruits par deux modèles et par conversion combinatoire indépendante",
+        "112simplexes,358faces et733chaînes orientées audités indépendamment",
+        "68mutations de certificats et4mutations géométriques rejetées",
+        "12identités de marges,6phases contenues,4frontières et2compléments contrôlés"
+      ],
+      "evidence": [
+        "proofs/central_p01_events.md",
+        "experiments/round41_central/verification_all.json",
+        "experiments/round41_central/contract_verification.json",
+        "experiments/round41/domain_verification.json",
+        "experiments/round41/order_gap_verification.json",
+        "experiments/round41/coverage_after.json"
+      ],
+      "novelty": "Huit cas signés supplémentaires exclus ;64restent ouverts dans le catalogue. Rationalité centrale générale, irrationalité IG, priorité historique, portée majeure externe et formalisation compilée non établies."
     }
   ]
 }

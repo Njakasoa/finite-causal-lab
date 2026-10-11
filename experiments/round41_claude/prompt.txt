@@ -1,0 +1,46 @@
+Mission mathématique41, revue autonome Claude Opus5.5High. Délai1800s, un seul appel. Répondre en français avec preuves et limites, sans revendiquer de nouveauté. Tu n'as pas accès aux outils et ne dois supposer aucune exécution. Aucun fichier du dépôt joint. Toutes les données ci-dessous constituent la tâche mathématique autorisée.
+
+OBJECTIF CIBLÉ : dépasser une reformulation et obtenir une obstruction uniforme ou une famille explicite vérifiable sur les deux supports doux π0/p00 décrits ci-dessous. La précédente revue a donné une matrice4×4 et une convexité utiles ; leurs formules corrigées ont maintenant été vérifiées par100identités polynomiales indépendantes. Ne refais pas ces dérivations. Travaille sur le signe aux bornes du paramètreθ, la positivité définie, ou une inégalité stationnaire combinée aux masses. Priorité à une preuve concise valable pour tous paramètres. Si tu ne fermes pas la branche, donne une identité ou une réduction nouvelle falsifiable, pas seulement la même liste de questions.
+
+PARAMÈTRES : entiers l,r,a,b, s∈{−1,+1}, c=2l−r>0,h=2r−l>0. Les huit populations (l−a,a,r−b,b) et(l−a+s,a−s,r−b−s,b+s) sont≥1. Poser α=a/l,ρ=b/r,αS=(a−s)/l,ρS=(b+s)/r, f=(a−s/3)/l,g=(b+s/3)/r, μ1=2f+g, μ2=f+2g. Poser t1=c/3,t2=h/3,T=t1+t2=(l+r)/3, Q=t1²+3t1t2+t2²>0. Ainsi l=2t1+t2,r=t1+2t2.
+
+BRANCHE : potentiel du groupe répétéA=(0,x,y,y+z), groupe solitaireS=(0,u,0,w). x=w=X>max(z,u)>0. λ=z/X,ν=u/X∈(0,1), motif1000 : y=X−zu/X=X(1−λν). Nécessairement X,z,u≤1/2. Les bornes stationnaires universelles sont
+ u≥1/2−z−c(X−z)/(3l),
+ X≥1/2−X+h(X−z)/(3r).
+Donc ν≥(l+r)(1−λ)/(3l). Siν≤λ, λ>1/3. L'autre ordre admetλ→0 sous ces seules bornes.
+
+COUPLAGES DURS : normalisés par t1. Cube100,010,001,011 a masses q00=2−2ρ−2αS+θ, 2ρ−θ, 2αS−θ, θ. Lignes10,20,01,11 : 1−ρS−η,η,ρS−v1+η,v1−η, avec v1=4α−q00+ρS−1. Ces huit masses sont≥0 ; les zéros sont autorisés. L'intervalle nécessaire et suffisant d'existence d'un η pour les marges est
+ J=[max(0,2ρ+2αS−2,3μ1−4), min(2ρ,2αS,3μ1−3)].
+
+SUPPORTS DOUX, normalisés par t2, trianglebas α+ρS≤1 :
+(1) π0 : cubes000,100,010,001 masses 2−4ρ−2α−2ρS,4ρ,2α,2ρS ; lignes00,01 masses1−αS,αS. Définir IMPÉRATIVEMENT ω=0 dans toutes les formules pour ce support. Ici α+3g≤1 et μ2<1.
+(2) p00 : cubes100,010,001 masses2−2α−2ρS,2α,2ρS ; lignes00,10,01 masses1−αS−ω,ω,αS, où ω=2(α+3g−1)=4ρ−2+2α+2ρS≥0. La masse ligne00=3(1−μ2)≥0. Ici α+3g≥1 et μ2≤1.
+À la frontière α+3g=1 les deux supports donnent le même couplage. Les marges sont rigoureusement forcées et le couplage doux est l'unique minimiseur de son coût sur chaque support, pour tout0<λ,ν<1. Une preuve combinatoire seule n'exclut donc pas ces supports. Leur région physiquement nécessaire a1≤μ1<2 etμ2≤1.
+
+FORME RÉDUITE VÉRIFIÉE : coordonnées ξ=(y,X,z,u). Poser A=a−b−s, B=ρS−2α, κ=2t1(1−ρ−αS)+2t2(α+ρS). La matrice symétriqueΨ (référenceθ=η=0) est :
+ Ψyy=2Q/(3T), Ψyu=2QαS/(3T),
+ Ψyz=2ρ(t1²+6t1t2+4t2²)/(3T)−t2ω,
+ ΨyX=−κ−2(rA+2T²B)/(3T),
+ ΨXz=−2ρ(rA+2T²B)/(3T),
+ ΨXu=2αS(lA+T²B)/(3T),
+ ΨXX=2t1(3−2ρ−2αS)+4t2(α+ρS)−2(A²+T²B²)/(3T),
+ Ψzz=4ρr−2ρ²(r²+4T²)/(3T),
+ Ψzu=2ραS(rl+2T²)/(3T),
+ Ψuu=2lαS−2αS²(l²+T²)/(3T).
+Second membre b′=(−2s/3, 2a(1−f)+(b+s)(1−g), 2b(1−g), (a−s)(1−f)).
+Poser h(ξ)=Xy−X²+zu=ξᵀHξ, detH=1/16. Ψθ=Ψ−2t1θH. La stationnarité surx=w est Ψθξ=b′, avec θ∈J, h(ξ)=0. Il reste la rangée w pour reconstruireη et vérifier ses masses : le système4×4 seul n'est pas équivalent à toute la stationnarité.
+La réductionPλ(X,U)=(X−λU,X,λX,U) donneK=PλᵀΨθPλ=PλᵀΨPλ et
+ K11=2Q(λ−αS)²/(3T)+2(a−s)(1−αS)>0.
+D=detK≥0 à un vrai couplage ; siD=0, un traitement propre est requis.
+
+CONVEXITÉ DÉJÀ VÉRIFIÉE, CONDITIONNELLE : sur tout intervalle oùΨθ est définie positive, ξθ=Ψθ⁻¹b′, F=b′ᵀΨθ⁻¹b′, φ=h(ξθ) donnent F′=2t1φ et F″=8t1²(Hξθ)ᵀΨθ⁻¹(Hξθ)>0. Au plus une racine deφ sur un tel intervalle, mais aucune existence gratuite. Il faudrait prouver les signes aux bornes deJ ou une impossibilité d'admissibilité. IMPORTANT : singularitéΨθ4×4 n'équivaut PAS àD=0. Exemple abstraitΨ=diag(1,1,1,0) : D=λ²(1+λ²)>0. Ne réutilise pas cette inférence erronée.
+
+IDENTITÉS SANS PROJECTIONS VÉRIFIÉES :
+ 2r(1−ρ)(1−2z)+t2ω(y/ρ−z)+t1θu/ρ
+ =2t2y+[t1q00+2t2(α+ρS)]X+2TαSu.
+Équivalemment t1θ(u/ρ−X)=2t2y+κX+2TαSu−2r(1−ρ)(1−2z)−t2ω(y/ρ−z).
+Poser Π=2(ry+AX+bz−(a−s)u)/(l+r), Ω=2(l+r)(2y+BX+2ρz−αSu)/9,
+ Γ=2rX−2t2y+rΠ−Ω−r(1−g).
+La rangéew force masses ligne11=ρSΓ/(t1X), ligne01=ρS(1−Γ/(t1X)),η=v1−ρSΓ/(t1X). Admissibilité exige0≤Γ≤t1X,v1≥ρSΓ/(t1X),1−ρS−v1+ρSΓ/(t1X)≥0.
+
+À LIVRER : une tentative nouvelle réellement développée, idéalement exclusion pour tous entiers admissibles ou construction vérifiable d'une selle satisfaisant toutes les masses et bornes. Distinguer assertions prouvées, conditions ajoutées et ce qui demeure ouvert. S'il faut un certificat polynomial, fournir les polynômes/paramétrisation et les signes précis à vérifier, sans inventer une exécution. Une sous-famille analytique utile peut être livrée, mais explique ce qu'elle change par rapport aux données déjà vérifiées.
