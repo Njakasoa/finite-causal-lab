@@ -1,0 +1,38 @@
+{
+  "base_commit": "9e265dadb9f3aaf3c392b92aa7af13f62a9b8fa8",
+  "working_directory": "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab",
+  "shell": "/bin/bash",
+  "python": "standard_library_only",
+  "maximum_seconds_per_checker": 540,
+  "historical_or_tracking_files_modified": false,
+  "orientation_reads": ["README.md", "STATE.md", "RESEARCH_QUESTION.md", "reports/round57_next_steps.md"],
+  "scientific_reads": [
+    "proofs/scalar_attainment_intervals.md",
+    "proofs/symmetry_covariance_criterion.md",
+    "proofs/canonical_variance_face.md",
+    "proofs/variance_attainment_obstruction.md",
+    "proofs/four_round_scalar_optimum.md (previous round, frozen)",
+    "proofs/integer_gap_limit.md (previous round, frozen)",
+    "proofs/population_balancing_global.md (previous round, frozen)",
+    "experiments/round58_central/certificate.json",
+    "experiments/round58_central/build.py",
+    "experiments/round58_central/check.py",
+    "experiments/round58_central/verification.json",
+    "proofs/central_nonscalar_five_round.md",
+    "experiments/round58/root_review.md"
+  ],
+  "preliminary_exact_calculations": [
+    "CI intervals and capacity defect evaluated with Fraction for (T,l,r,f,g)=(5,13,10,7/65,19/25)",
+    "No grid, solver, random search, or external call"
+  ],
+  "reference_run": {
+    "command": "python3 -B experiments/round58_review/check.py",
+    "output": "experiments/round58_review/verification.json",
+    "result": "PASS_INDEPENDENT_NS58_AND_CONDITIONAL_OBSTRUCTION"
+  },
+  "nonmutating_replay": "python3 -B experiments/round58_review/check.py --output /tmp/ns58-independent.json",
+  "root_code_imports": false,
+  "prior_checker_imports": false,
+  "new_agents_started": 0,
+  "novelty_priority_claimed": false
+}

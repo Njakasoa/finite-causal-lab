@@ -1,0 +1,36 @@
+{
+  "base": "9e265dadb9f3aaf3c392b92aa7af13f62a9b8fa8",
+  "discovery": "python3 -B -m experiments.round58_search.scan",
+  "precise_call": {
+    "module": "experiments.round58_search.precise_optimize",
+    "function": "optimize",
+    "parameters": {
+      "l": 13,
+      "r": 10,
+      "q": 81,
+      "T": 5,
+      "iteration_limit": 10000,
+      "time_limit": 120
+    }
+  },
+  "analysis": "python3 -B -m experiments.round58_central.analyze",
+  "constructor": "python3 -B -m experiments.round58_central.build",
+  "root_check": "python3 -B -m experiments.round58_central.check --output /tmp/ns58.json",
+  "claude_session": 79442,
+  "claude_new_calls": 0,
+  "claude_timeout": null,
+  "broad_discovery": "python3 -B -m experiments.round58_search.broad_scan",
+  "refinement_call": {
+    "module": "experiments.round58_search.precise_optimize",
+    "function": "optimize",
+    "parameters": {
+      "l": 17,
+      "r": 16,
+      "q": 467,
+      "T": 4,
+      "iteration_limit": 20000,
+      "time_limit": 90
+    },
+    "process_alarm_seconds": 180
+  }
+}

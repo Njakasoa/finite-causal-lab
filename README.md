@@ -1,5 +1,22 @@
 # finite-causal-lab
 
+## Jalon58 — un optimum central non scalaire, mais rationnel
+
+NS58/FCL-231 certifie le profil m23T5r10q81mod325 :
+E=704326304/218700093 et C_IG=37197232930000/12668659314119091.
+Son potentiel optimal est unique et non proportionnel aux charges. Les
+deux moyennes de couche599/325et811/325 sont centrales, entre1et4.
+La non-scalarité n'implique donc pas une nouvelle irrationalité.
+
+Le certificat rationnel à14orbites contrôle le dual sur108orbites, les
+marges et la stationnarité. Le relèvement couvre3887000cellules étiquetées ;
+la connexité du témoin prouve l'unicité du potentiel. L'écart exact à la
+borne arithmétique vaut134981099/47045597605664.
+
+Preuve analytique et vérifications exactes séparées ; pas de formalisation
+compilée, de degré>6 ou de priorité historique. L'objectif majeur reste
+actif ; voir proofs/central_nonscalar_five_round.md et reports/round58_next_steps.md.
+
 ## Jalon57 — optimum exact à quatre tours et exclusion énergétique EF56
 
 SO57/FCL-229 certifie, pour m9T4r5q6mod40, l'énergie16854/7949 et la

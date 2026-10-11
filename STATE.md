@@ -1,5 +1,22 @@
 # État reprenable — 11 octobre 2026
 
+## Jalon58 — un optimum central non scalaire, mais rationnel
+
+NS58/FCL-231 certifie le profil m23T5r10q81mod325 :
+E=704326304/218700093 et C_IG=37197232930000/12668659314119091.
+Son potentiel optimal est unique et non proportionnel aux charges. Les
+deux moyennes de couche599/325et811/325 sont centrales, entre1et4.
+La non-scalarité n'implique donc pas une nouvelle irrationalité.
+
+Le certificat rationnel à14orbites contrôle le dual sur108orbites, les
+marges et la stationnarité. Le relèvement couvre3887000cellules étiquetées ;
+la connexité du témoin prouve l'unicité du potentiel. L'écart exact à la
+borne arithmétique vaut134981099/47045597605664.
+
+Preuve analytique et vérifications exactes séparées ; pas de formalisation
+compilée, de degré>6 ou de priorité historique. L'objectif majeur reste
+actif ; voir proofs/central_nonscalar_five_round.md et reports/round58_next_steps.md.
+
 ## Jalon57 — optimum exact à quatre tours et exclusion énergétique EF56
 
 SO57/FCL-229 certifie, pour m9T4r5q6mod40, l'énergie16854/7949 et la
@@ -2431,3 +2448,27 @@ gelés ; result.json,stderr.log et futur run.json de round56_claude restent
 évolutifs et exclus de l'inventaire scientifique57. Aucun résultat Claude
 importé à ce checkpoint. La photographie56 « autorisation en attente »
 est historique et volontairement préservée.
+
+## Validation58 finale PASS
+
+Les deux contrôles NS58 indépendants sont exécutés depuis le raccord réel
+du lanceur global en0,600s,0,786s validation comprise. Ils couvrent108orbites,
+3887000cellules par symétrie,230marges et115stationnarités étiquetées ;
+5mutations rejetées. Inventaire2428entrées ;2709fichiers historiques hors
+sixsuivi/lanceur et230anciennes affirmations inchangés ; registre231.
+Les415tests historiques inchangés dujalon45 ne sont pas relancés.
+
+Un conflit d'empreinte documentaire initial est conservé : une note root
+ajoutée pendant le gel a été séparée du fichier lu par Sol ; le manifeste
+Sol est resté intact et la validation finale passe. Aucune preuve modifiée.
+
+NS58 est gelé et contre-relu. Les critères SC/CI restent correctement
+attribués aux tours antérieurs. Le scan complémentaire120profils n'a aucun
+candidat passant son filtre heuristique non linéaire ; ses itérés incomplets
+ne sont pas des exclusions. Un raffinement m33/T4 retombe sur x=u,y=0.
+Les autres profils non convergés restent dans refinement_queue.json.
+
+Claude56 toujours non terminal lors de la dernière observation sur79442,
+PID246334/246336, sans limite de durée ni relance. Aucun résultat importé.
+Objectif majeur actif : pas de nouveau degré>6, de priorité historique ou
+de portée majeure extérieure établie.
