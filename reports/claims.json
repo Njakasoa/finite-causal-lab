@@ -4137,6 +4137,52 @@
         "experiments/round52_candidate_review/arithmetic_review.md"
       ],
       "novelty": "Application élémentaire de congruences classiques ;aucune priorité revendiquée. Ne décide pas la faisabilité énergétique."
+    },
+    {
+      "id": "FCL-220",
+      "statement": "NP53.1–4 : corps collectif contenant Q(E*) et impossibilité quantitative pour un incrément entier fixe d’atteindre le coefficient IG optimal D6 ; séparation ≥kappa N^-270 à dénominateur fixé.",
+      "hypotheses": "Contrat IG/CP uniforme ; m16,T3,r10,q≡7mod45 ; paramètres fixes. Périodicité de construction en q, pas temporelle.",
+      "dependencies": [
+        "D6, IG/CP/PB",
+        "Extension ES/EL aux suites à défaut O(q^-3)",
+        "Algèbre linéaire sur un corps, Hadamard et séparation polynomiale",
+        "Ginsburg–Spanier1966 théorème1.3 pour le seul corollaire Presburger"
+      ],
+      "status": [
+        "Preuve analytique contre-relue root/Sol6.1Max",
+        "Contrôles rationnels et de corps exacts ciblés ; singularités et non-estimabilité incluses"
+      ],
+      "evidence": [
+        "proofs/nonperiodic_sharp_integer_gap.md",
+        "experiments/round53/np53_root_review.md",
+        "experiments/round53_precision/verification.json",
+        "experiments/round53_periodic/verification.json",
+        "literature/round53.md"
+      ],
+      "novelty": "Conséquence spécifique de D6 candidate ; outils classiques attribués. Aucune priorité, indécidabilité, borne de mémoire ou formalisation compilée revendiquée."
+    },
+    {
+      "id": "FCL-221",
+      "statement": "NP53.5–6 : aucune partie infinie du graphe des calendriers exactement optimaux D6 n’est semilinéaire ni définissable en arithmétique additive de Presburger.",
+      "hypotheses": "Contrat IG/CP uniforme ; m16,T3,r10,q≡7mod45 ; paramètres fixes. Périodicité de construction en q, pas temporelle.",
+      "dependencies": [
+        "D6, IG/CP/PB",
+        "Extension ES/EL aux suites à défaut O(q^-3)",
+        "Algèbre linéaire sur un corps, Hadamard et séparation polynomiale",
+        "Ginsburg–Spanier1966 théorème1.3 pour le seul corollaire Presburger"
+      ],
+      "status": [
+        "Preuve analytique contre-relue root/Sol6.1Max",
+        "Contrôles rationnels et de corps exacts ciblés ; singularités et non-estimabilité incluses"
+      ],
+      "evidence": [
+        "proofs/nonperiodic_sharp_integer_gap.md",
+        "experiments/round53/np53_root_review.md",
+        "experiments/round53_precision/verification.json",
+        "experiments/round53_periodic/verification.json",
+        "literature/round53.md"
+      ],
+      "novelty": "Conséquence spécifique de D6 candidate ; outils classiques attribués. Aucune priorité, indécidabilité, borne de mémoire ou formalisation compilée revendiquée."
     }
   ]
 }

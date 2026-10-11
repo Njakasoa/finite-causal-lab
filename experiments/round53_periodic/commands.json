@@ -1,0 +1,38 @@
+{
+  "base": "39f0f1421124df8bd1ad404843628b65a2f1a215",
+  "language": "Python standard library; exact Fraction and frozen rational quotient-field helper",
+  "compute_processes": 1,
+  "max_seconds_per_invocation": 540,
+  "discovery": "No numerical search; analytic consequences of frozen D6 and targeted exact regressions.",
+  "parameters": {
+    "m": 16,
+    "T": 3,
+    "r": 10,
+    "q_residue": 7,
+    "q_period": 45,
+    "singular_reference_denominator": 675
+  },
+  "commands": [
+    {
+      "command": "python3 -B experiments/round53_periodic/check.py",
+      "purpose": "Initial exact field and singular admissible coupling check.",
+      "output": "experiments/round53_periodic/verification.json",
+      "elapsed_seconds": 0.3365144980052719
+    },
+    {
+      "command": "python3 -B experiments/round53_periodic/check.py --output /tmp/fcl_round53_periodic_replay.json",
+      "purpose": "Replay without overwriting the frozen exact report; payload equality checked after removing elapsed_seconds.",
+      "elapsed_seconds": 0.315429463997134
+    },
+    {
+      "command": "python3 -B experiments/round53_periodic/check.py --help",
+      "purpose": "Check CLI --output availability."
+    }
+  ],
+  "rejected_mutations": [
+    "synthetic quotient-field null direction with nonzero charge",
+    "actual P coupling with canonical populations but component charges -1,+1"
+  ],
+  "frozen_rounds_through_52_modified": false,
+  "additional_agents_or_claude_calls": 0
+}

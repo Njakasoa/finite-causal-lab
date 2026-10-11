@@ -1,0 +1,102 @@
+{
+  "schema": "finite-causal/nonperiodic-sharp-gap/v1",
+  "base": "39f0f1421124df8bd1ad404843628b65a2f1a215",
+  "status": "FROZEN_PASS",
+  "scope": "Analytical NP53.1-6; targeted exact coordinate-field and genuine singular coupling regressions. No finite-kernel irrationality, computational undecidability, memory growth or optimal exponent claim.",
+  "owned_files": [
+    {
+      "path": "experiments/round53_periodic/README.md",
+      "sha256": "dbf3c792a2b8caf534efeddf7ed7c29e405e0356cbc41beb7ea5e135798b7fed"
+    },
+    {
+      "path": "experiments/round53_periodic/check.py",
+      "sha256": "b980ea4857f0a2b73f9bf52a96662808fc4cf74865bc43a22b3f78518066e862"
+    },
+    {
+      "path": "experiments/round53_periodic/commands.json",
+      "sha256": "247bb7edadb84af842bffe62cc974345df5bdf3c535d559277480cd41f09b4a8"
+    },
+    {
+      "path": "experiments/round53_periodic/errors.md",
+      "sha256": "9890b7864c90e56ba0e14ec058606c9ff1025b4dc1d6a149dc69662382fac9b1"
+    },
+    {
+      "path": "experiments/round53_periodic/precision_review.md",
+      "sha256": "2d44ac9581ffdf1447bca23e8413dc88317ce77297e9388a7a317efbc6f318d8"
+    },
+    {
+      "path": "experiments/round53_periodic/review.md",
+      "sha256": "0b262eab900247df708e49ce615d93f17aff90c828d2d9c27f902c7e33e0534f"
+    },
+    {
+      "path": "experiments/round53_periodic/verification.json",
+      "sha256": "0c1a5e7d27bd11cbc3d7fcfadb681866b41c5c0ee6e00bbf9f2340e932d43bec"
+    },
+    {
+      "path": "proofs/nonperiodic_sharp_integer_gap.md",
+      "sha256": "b4fa6c55c98cd15187538cb48582128d90cb069535c5ce7f3201d6124e544947"
+    }
+  ],
+  "read_dependencies": [
+    {
+      "path": "proofs/degree_six_integer_gap.md",
+      "sha256": "2ff18c8b8ed8e34de6c644585baf13fcc3dcfb18b01cabce8ae0c6ea7f13dc3a"
+    },
+    {
+      "path": "proofs/integer_gap_limit.md",
+      "sha256": "129905ebefb16db3e833e334585b4e06d02089d831f98726e24cf64387240227"
+    },
+    {
+      "path": "proofs/variance_escape.md",
+      "sha256": "91a9ca9072f1bcecafdec75a0c1ae18e4a6a606d23d8ccb9d184be54bbae2705"
+    },
+    {
+      "path": "proofs/population_balancing_global.md",
+      "sha256": "33057b5796015258636d1882e8167366912bdb8a43571cc7c5f9d04cb284437a"
+    },
+    {
+      "path": "proofs/eventual_integer_structure.md",
+      "sha256": "dccf42f7ffccd7989fcb3f3978140095c8b76b5665980374a85f9b8bf1115be3"
+    },
+    {
+      "path": "proofs/eventual_layer_counterexamples.md",
+      "sha256": "adf2333462304a0123efa4d1efc129bcc7421e7ca98e9cabdd0dbaf196d97276"
+    },
+    {
+      "path": "proofs/eventual_layer_construction.md",
+      "sha256": "abf29b92d32c6bf8bce1a9087f2281982d40fa8857aca4ea581a781aa2ed145e"
+    },
+    {
+      "path": "proofs/integer_gap_variational_construction.md",
+      "sha256": "661b67dc28c873e5e1c2c5a7ba6b490876a5003f5c344ab64877b558e3063974"
+    },
+    {
+      "path": "experiments/round52_candidate_review/algebra.py",
+      "sha256": "c04a1a9c0d1ce4bf62184e1bb0149d36fbb271b348bd4bc4625fc49cc3fb8cc4"
+    },
+    {
+      "path": "experiments/round52_candidate_review/verification.json",
+      "sha256": "08ad2b7ad785f1745c703edf5693029509bba624df14a9bd03bc4c739efceff6"
+    },
+    {
+      "path": "experiments/round53_precision/check.py",
+      "sha256": "582ed19be22a9fe7331ca48335e804b1076ca041b59142fa96f28699d028c949"
+    },
+    {
+      "path": "experiments/round53_precision/verification.json",
+      "sha256": "2dae9a595199fad73785cab686c14402b05a9ea9219d40f86558afe5601648bf"
+    }
+  ],
+  "external_primary_sources": [
+    {
+      "title": "Ginsburg and Spanier, Semigroups, Presburger formulas, and languages (1966)",
+      "url": "https://msp.org/pjm/1966/16-2/pjm-v16-n2-p09-s.pdf",
+      "passages_read": "Section 1, definitions pp. 286-287 and Theorem 1.3 with proof pp. 288-289",
+      "use": "Classical equivalence of semilinear and Presburger-definable sets only; no historical novelty conclusion."
+    }
+  ],
+  "parent_review": "NP53.1-5, corrected tangent projection and NP53.6 independently reread by root; favorable messages preserved in round53 coordination.",
+  "frozen_rounds_through_52_modified": false,
+  "additional_agents_or_claude_calls": 0,
+  "self_hash_note": "This manifest is excluded from owned_files to avoid a self-reference."
+}
