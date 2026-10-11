@@ -1952,3 +1952,52 @@ revendiquée. Prochaine cible : les13 simplexes bas/s− et7 haut/s+ restants
 du support p10/A<B, en recherchant une implication critique–masse nouvelle
 et sans transférer automatiquement le multiplicateur ML47. Les autres
 supports et les collisions complètes conservent leur statut antérieur.
+
+
+## Jalon48 — deux obstructions critiques sans division
+
+MH48/FCL207 ferme p10/A<B haut/s+ : sept cartes critiques complètentMS46.
+P1148/FCL208 fermep11 haut dans les deux ordres et signes, dix cartes.
+La stationnarité imposeCν=0 par adjugée même siD=0 ; le signe strict
+Cν>0 fournit la contradiction. Les721455coefficients sont reconstruits
+indépendamment. Vingt nouveaux cas signés sont exclus :14restent ouverts,
+7aprèscomplément. Rationalité générale et collisions actives complètes
+restent séparées ; aucune nouveauté historique revendiquée.
+
+La contre-revue p11 et l'appelClaude48 uniqueOpus5.5High (plafond1800s)
+sont encore en cours au moment de ce checkpoint. Les nouvelles validations
+et le gel final seront consignés ci-dessous ; objectif majeur actif.
+
+## Consigne utilisateur persistante — durée Claude
+
+Pour les prochains appels Claude CLI, supprimer toute limite de durée :
+aucun `timeout` d'exécution et aucune interruption automatique à30minutes.
+Les délais d'observation des outils restent de simples retours de contrôle,
+sans relance du processus. Cette consigne ne change pas les plafonds des
+expériences Python. L'appel48, lancé avant la consigne avec1800s, a terminé
+normalement en1610,194s ; ses paramètres historiques restent conservés.
+
+
+## Validation48 ciblée PASS — état final
+
+Les cinq nouveaux contrôles sont réellement rejoués depuis le raccord du
+lanceur global en64,193s :721455coefficients,744faces paramétriques,
+49identités Claude et un profil IG critique inadmissible.39mutations
+rejetées ; inventaire123entrées. Les206anciennes affirmations et2190fichiers
+historiques hors les six fichiers de suivi/lanceur sont conservés ; registre208.
+La suite415 inchangée du jalon45 n'a pas été relancée. Tous les calculs
+et revues du tour48 sont terminés.
+
+MH48 etP1148 ferment20cas signés nouveaux :14restent ouverts,7aprèscomplément.
+Les preuves sont relues, les singularités incluses sans division et les
+collisions complètes séparées. Le profilp11 conserve sa racine inadmissible
+et les essais de signes mixtes restent archivés. Tour48 classé progrès
+vérifié substantiel ; aucune rationalité centrale générale ni priorité
+historique établie. Objectif majeur actif ; suite dansreports/round48_next_steps.md.
+
+ClaudeOpus5.5High : un appel terminé en1610,194s,49identités manuelles
+validées, aucune exclusion universelle obtenue par cette voie. UnSol6.1Max
+pourMH48 et la contre-revuep11 ; aucunAstra. Nouvelle consigne utilisateur
+persistante : **aucune limite de durée pour les prochains appelsClaude**,
+sans interrompre ni relancer le processus lors des retours d'observation.
+Les expériencesPython gardent leurs plafonds individuels sous600s.

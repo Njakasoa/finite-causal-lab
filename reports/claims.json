@@ -3837,6 +3837,56 @@
         "experiments/round47/coverage_after.json"
       ],
       "novelty": "Fermeture interne de cette branche seulement. Aucune rationalité centrale générale, priorité historique, formalisation compilée ou percée majeure générale établie. Les diagnostics IG et propositions Claude ne sont pas des dépendances de ML47."
+    },
+    {
+      "id": "FCL-207",
+      "statement": "MH48 : exclusion complète de p10/A<B haut/s+ sous le contrat1000/P10, avec MS46 et complément1110/p01 bas/s−.",
+      "hypotheses": "T3,k1,c,h>0 ; huit populations entières positives ; x=w=X>u>z>0 ; ST ; masses nulles et sous-supports contenus admis ; collisions actives complètes séparées.",
+      "dependencies": [
+        "MH48 couvre les simplexes0..6, MS46 les7..17",
+        "Stationnarité ⇒ Cν=2(NZ Ry−NX Ru)=0 par adjugée sans division, matrices singulières comprises",
+        "ST etλ<ν impliquent1/3<ν<1 ; Cν/(p+q)>0 par293265coefficients critiques et contrôle des faces",
+        "9240coefficients NZ supplémentaires, auxiliaires et non nécessaires à la contradiction"
+      ],
+      "status": [
+        "preuve analytique relue root",
+        "302505coefficients reconstruits indépendamment ;434faces,17identités,22mutations",
+        "quatre cas signés nouveaux exclus"
+      ],
+      "evidence": [
+        "proofs/middle_high_plus_obstruction.md",
+        "experiments/round48_critical/certificate.json",
+        "experiments/round48_critical/verification.json",
+        "experiments/round48/root_review.md",
+        "experiments/round48/contract_verification.json"
+      ],
+      "novelty": "Preuve analytique et vérification rationnelle exacte ; pas de formalisation compilée, rationalité centrale générale ni priorité historique établies."
+    },
+    {
+      "id": "FCL-208",
+      "statement": "P1148 : exclusion du support doux p11 haut, deux signes et deux ordres, pour le motif1000/P10 et son complément.",
+      "hypotheses": "T3,k1,c,h>0 ; huit populations entières positives ; x=w=X>max(z,u)>0 ; y=X−zu/X ; support doux contenu dansp11, masses nulles admises. Collisionz=u couverte seulement à support contenu, pas les colonnes actives supplémentaires.",
+      "dependencies": [
+        "Dix simplexes couvrent les relaxations nécessaires ; géométrie indépendante dans les deux ordres",
+        "Stationnarité ⇒ Cν=0 sans division parD,NX,NZ, y comprisD=0",
+        "Cν/(p+q)>0 pour toutν∈(0,1), sans ordreλ/ν ni borneST",
+        "418950coefficients,281448positifs et137502nuls ;310faces non vides et seules faces nulles hors tailles/rapports physiques"
+      ],
+      "status": [
+        "preuve analytique contre-relue Sol6.1Max",
+        "modèle par comptes indépendant des différences de paires ; Pascal direct, identité inverse et dix évaluations rationnelles",
+        "douze mutations scientifiques/géométriques rejetées",
+        "seize cas signés nouveaux exclus ; combinéMH48 :14restants,7aprèscomplément"
+      ],
+      "evidence": [
+        "proofs/central_p11_obstruction.md",
+        "experiments/round48_p11/critical_full.json",
+        "experiments/round48_p11/verification.json",
+        "experiments/round48_p11/sol_review.md",
+        "experiments/round48/contract_verification.json",
+        "experiments/round48/coverage_after.json"
+      ],
+      "novelty": "Preuve analytique et vérification rationnelle exacte ; pas de formalisation compilée, rationalité centrale générale ni priorité historique établies."
     }
   ]
 }

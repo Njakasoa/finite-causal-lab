@@ -1,5 +1,14 @@
 # finite-causal-lab
 
+**Deux obstructions critiques réduisent le catalogue de 34 à 14 cas ouverts.**
+[MH48](proofs/middle_high_plus_obstruction.md) ferme p10/A<B haut/s+ ;
+[P1148](proofs/central_p11_obstruction.md) exclut p11 dans les deux ordres
+et pour les deux signes. Les identités sans division incluent les matrices
+singulières.721455 coefficients sont reconstruits indépendamment ;20 cas
+signés supplémentaires sont exclus,**7 restent après complément**.
+La rationalité centrale générale et les collisions actives complètes
+restent ouvertes. Voir la [revue48](reports/round48_review.md).
+
 **La branche médiane bas/s+ est entièrement exclue.**
 [ML47](proofs/middle_low_plus_obstruction.md) combine l'équation critique
 avec une contrainte de masse ;124170 coefficients sont reconstruits

@@ -1,0 +1,63 @@
+Mission mathématique48 autonome, autorisée, sans document joint. Claude Opus5.5High, effort high, un appel limité1800s. Français. TU N'AS AUCUN OUTIL D'EXÉCUTION ET AUCUN ACCÈS AUX FICHIERS. Ne prétends ni exécuter du code, ni créer des fichiers, ni observer des sorties. Ta réponse47 avait annoncé des fichiers absents et des calculs corrompus : ces affirmations ont été rejetées. Fournis uniquement les dérivations que tu peux exposer dans la réponse ; étiquette les calculs non vérifiés. Aucun résultat historique revendiqué.
+
+OBJECTIF : résoudre la branche p11 du régime MIXTE central/extérieur du programme exact ci-dessous, ou produire une obstruction concrète à une conjecture d'exclusion. Un autre agent traite p10 haut/s+ : ne travaille pas p10. Root vérifiera toutes tes identités par calcul rationnel indépendant. Cherche un argument structurel exploitant le support doux dense et sa stationnarité, qui traite les DEUX ordres z<u et u<z. Une nouvelle reformulation conditionnelle de dualité sans signe concret n'est pas le résultat recherché.
+
+ACQUIS : la rationalité globale quand LES DEUX moyennes μ1,μ2 sont hors(1,2) est prouvée. Au moins une moyenne centrale reste difficile. Le catalogue p11 ci-dessous impose μ2≥2 par sa dernière masse, donc le seul cas nouveau a1<μ1<2,2≤μ2<3. Ne confonds pas ce régime avec le centre strict oùlesdeuxmoyennessontcentrales. Les supports p11 appartiennent aux branches encore ouvertes ; aucune inversibilité de leur projection n'est acquise. La preuve Dλ>0 obtenue ailleurs était spécifique àp10, ne la transfère pas.
+
+CONTRAT : action avant observation, encodeur/transducteur commun pour toutes préparations et politiques, m états persistants, label seulement initial, horloge externe, pas de grainepersistantegratuite. Les équations concernent un programme limite IG, pas un noyau fini optimal. T3,k1,l=m−r, c=2l−r>0,h=2r−l>0. Entiersl,r,a,b,s±1. Les huit populations(l−a,a,r−b,b,l−a+s,a−s,r−b−s,b+s) sont strictement positives. Poser
+ α=a/l,ρ=b/r,αS=(a−s)/l,ρS=(b+s)/r,
+ f=(a−s/3)/l,g=(b+s/3)/r,
+ μ1=2f+g,μ2=f+2g,t1=c/3,t2=h/3.
+
+POTENTIELS : v=(x,y,z,u,w), huit valeurs brutes(0,x,y,y+z,0,u,0,w).
+Branche dure1000/P10 : x=w=X>max(z,u)>0,
+ λ=z/X,ν=u/X dans(0,1),λ≠ν,y=X(1−λν).
+Deux ordres sont permis. Contraintes nécessaires ST : X,z,u≤1/2,
+ u≥1/2−z−c(X−z)/(3l),
+ X≥1/2−X+h(X−z)/(3r).
+Ne déduis aucune exposition globale des seules rangées de stationnarité.
+
+SUPPORT DUR, masses normalisées par t1 : cubes100,010,001,011 de masses
+ 2−2ρ−2αS+θ, 2ρ−θ, 2αS−θ, θ.
+Lignes10,20,01,11 de masses
+ 1−ρS−η, η, ρS−v0+θ+η, v0−θ−η,
+avec v0=3μ1−3. Toutes≥0,massesnullesadmises. Les paramètres libres sontθ,η.
+
+SUPPORT DOUX p11 (le même pourlesdeuxordres), trianglehautα+ρS≥1.
+Cubes110,101,011 de massesnormalisées
+ 2−2ρS, 2−2α, 2α+2ρS−2.
+Lignes20,11,21 de masses
+ 1−αS,
+ 6−2α−4ρ−2ρS,
+ −6+2α+4ρ+αS+2ρS =3μ2−6.
+Ces sixmasses≥0 sont imposées parlesmarges ; aucune liberté douce supplémentaire. Au niveau des marques, les mots doux ont somme2ou3. Pour le motif1000, leprixdece support estp11=λ(1−λν+λ+ν), compris entremax(p10,p01) et2λ. Les sous-supports à massesnullesrestent inclus. Une collisionλ=ν avec colonnessupplémentaires est distincte.
+
+MODÈLE PHYSIQUE EXACT, sans ambiguïté de normalisation :
+Catégories0..7 et vecteurs
+ e0=e4=e6=(0,0,0,0,0), e1=(1,0,0,0,0), e2=(0,1,0,0,0),
+ e3=(0,1,1,0,0), e5=(0,0,0,1,0), e7=(0,0,0,0,1).
+Pour un triplet(i,j,k),B=Σdes3paires(e_i−e_j)(e_i−e_j)ᵀ, répétitionscomprises.
+Durs :cube100→(1,2,4),010→(0,3,4),001→(0,2,5),011→(0,3,5) ;
+ ligne10→(1,0,6),20→(1,1,6),01→(0,0,7),11→(1,0,7).
+Doux :cube110→(3,1,6),101→(3,0,7),011→(2,1,7) ;
+ ligne20→(3,3,4),11→(3,2,5),21→(3,3,5).
+Poser v0vec=(a,r,b,−(a−s),−(b+s)) (sa composante y est BIEN r),
+ w0vec=(−2α,2,2ρ,−αS,ρS),
+ M(θ,η)=t1Σmassesdures B+t2Σmassesdouces B−2/(l+r)v0vec v0vecᵀ−2(l+r)/9 w0vec w0vecᵀ,
+ b5=(2a(1−f),−2s/3,2b(1−g),(a−s)(1−f),(b+s)(1−g)).
+StationnaritécomplèteM(θ,η)v=b5, toutesmasses≥0, formesdebrancheetST. PSD deM se justifie au vrai couplage ; ne présume pasPD.
+
+OUTILS ALGÉBRIQUES DISPONIBLES :
+Pλ(X,U)=(X,X−λU,λX,U,X), K=PλᵀM0Pλ, d=Pλᵀb5 indépendantsθ,η.
+NX,NU=adjK d,D=detK,N=d0NX+d1NU,Cλ=N′D−ND′.
+Au candidat DX=NX,DU=NU. R=M0Pλ(NX,NU)−b5D.
+Cλ=2(NU Ry−NX Rz) ; t1 NX θ=Ry, t1 NX η=−Ry−Rw.
+Pν(X,Z)=(X,X−νZ,Z,νX,X), mêmesdéfinitionsNX,NZ,D,N,Cν ;
+Cν=2(NZ Ry−NX Ru), pivotsidentiques. D0doitêtretraitésansinversion.
+En unités normaliséesp=1/l,q=1/r,T=p+q,Mhat=9pqT M,bhat=3pq b,τ=3T(2q−p), amplitudesphysiques=3T(NX,NZ)/D ; utiliserτaulieudet1danslespivots. La significationdesθ,ηresteinchangée.
+
+Un résultat récent p10 a combinécritique+masse : H=−Rw−(3μ1−3)τNX≤0 sousNX>0, etCν=0. Le certificatCν+γH>0 avecγ≥0exclut alorsunevraie stationnarité. Leγ=49T³(1−α−ρS)²était SPÉCIFIQUEp10bas/s+ ; aucunevaliditép11présumée. D'autres masses ou les contraintesST pourraientêtreplusappropriéesici.
+
+La dualitéconvexedeφ=sup_v(2b·v−vᵀMv)et lescoupes sontdéjàconnues ; ne répételespas commeprogrès. L>0(sommebrutedescarrés)neprouvepasM>0aprèsrang2. Une formule matricielle vautmoinsqu'une identitéfactoriséeavecunsigneexploitable.
+
+LIVRABLE : viserunecontradictionuniversellep11 surlerégimemixte, ouunchoix rationnel deprofil+paramètresmontrant précisémentpourquoitelcritèreéchoue. ExposerleshypothèsesetlescasD0/massesnulles. Pasd'exécutionalléguée, pasdefichierannoncé, pasdegrandegrilleproposée. Les calculsmanuelsnoncontrôlésdoiventêtreidentifiés. Si lapreuve nefermequ'unsousdomaine, définis-leexplicitement sanschangerl'objectifgénéral.
