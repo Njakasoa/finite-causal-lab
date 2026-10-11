@@ -1,0 +1,961 @@
+{
+  "coefficients": 84840,
+  "generic_polynomials": 16,
+  "mutations": [
+    {
+      "mutation": "missing_block",
+      "reason": "wrong generic block count",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "duplicate_block",
+      "reason": "invalid or repeated generic block",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "side",
+      "reason": "generic polynomial disagrees with independent Cramer/EY reconstruction",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "triangle",
+      "reason": "generic polynomial disagrees with independent Cramer/EY reconstruction",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "index",
+      "reason": "invalid or repeated generic block",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "factor",
+      "reason": "generic polynomial disagrees with independent Cramer/EY reconstruction",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "factor_triangle",
+      "reason": "triangle-coordinate factor is forbidden",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "coefficient",
+      "reason": "generic polynomial disagrees with independent Cramer/EY reconstruction",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "sign",
+      "reason": "generic polynomial disagrees with independent Cramer/EY reconstruction",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "exponent",
+      "reason": "duplicate power exponent",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "term_missing",
+      "reason": "generic polynomial disagrees with independent Cramer/EY reconstruction",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "term_duplicate",
+      "reason": "duplicate power exponent",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "float",
+      "reason": "floating-point certificate value",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "noncanonical_rational",
+      "reason": "noncanonical coefficient",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "metadata_float",
+      "reason": "floating-point certificate value",
+      "status": "REJECTED"
+    },
+    {
+      "mutation": "bernstein_coefficient",
+      "reason": "back expansion disagrees with reconstructed polynomial",
+      "status": "REJECTED"
+    }
+  ],
+  "mutations_rejected": 16,
+  "negative_coefficients": 0,
+  "normalization": "P_signed=24*l*r*(6*l*r)^4*D*EY_signed",
+  "regional_polynomials": 48,
+  "regions": [
+    {
+      "coefficients": 2160,
+      "coefficients_sha256": "18edee84b5d7b99f8721fa604892f228b87e3df78ffd420b72b88d1b774800c5",
+      "degrees": [
+        11,
+        11,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 1002,
+      "region": "center",
+      "side": "min",
+      "triangle": 0,
+      "zero_coefficients": 1006
+    },
+    {
+      "coefficients": 1440,
+      "coefficients_sha256": "0d1d254f31e3a45b92b419e765ba06ba012d7e83f2b184d651b2d5d717c60039",
+      "degrees": [
+        11,
+        7,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 845,
+      "region": "right",
+      "side": "min",
+      "triangle": 0,
+      "zero_coefficients": 8
+    },
+    {
+      "coefficients": 1800,
+      "coefficients_sha256": "c0de60f1d5fc9e4e51588c91d13ea08c7b110d5bb0b4a79e19de7c0ec61bbbed",
+      "degrees": [
+        11,
+        9,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 927,
+      "region": "left",
+      "side": "min",
+      "triangle": 0,
+      "zero_coefficients": 50
+    },
+    {
+      "coefficients": 2160,
+      "coefficients_sha256": "68c59f0e4ce964711b6e76757dbc11554e2d8ceec6208e14fb75dcf523c08c76",
+      "degrees": [
+        11,
+        11,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 1083,
+      "region": "center",
+      "side": "min",
+      "triangle": 0,
+      "zero_coefficients": 992
+    },
+    {
+      "coefficients": 1440,
+      "coefficients_sha256": "516beb64a60d2be62c4600550d3f777b5f224c984d9364d019a16a7cc0d9b2ae",
+      "degrees": [
+        11,
+        7,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 927,
+      "region": "right",
+      "side": "min",
+      "triangle": 0,
+      "zero_coefficients": 8
+    },
+    {
+      "coefficients": 1800,
+      "coefficients_sha256": "53c946c670da4fd15c01b201c6e360ce078361ab65aa36beedd30e7645191549",
+      "degrees": [
+        11,
+        9,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 1020,
+      "region": "left",
+      "side": "min",
+      "triangle": 0,
+      "zero_coefficients": 21
+    },
+    {
+      "coefficients": 2160,
+      "coefficients_sha256": "94ed51718f0755b5fdef39409537d7798ca2128a5a072782b522e0c86e23e175",
+      "degrees": [
+        11,
+        11,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 1013,
+      "region": "center",
+      "side": "min",
+      "triangle": 0,
+      "zero_coefficients": 1011
+    },
+    {
+      "coefficients": 1440,
+      "coefficients_sha256": "28d9e357b8998e336a84897af461c1bac1c23b339f99fb6022c436cb1d760500",
+      "degrees": [
+        11,
+        7,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 857,
+      "region": "right",
+      "side": "min",
+      "triangle": 0,
+      "zero_coefficients": 102
+    },
+    {
+      "coefficients": 1800,
+      "coefficients_sha256": "1e66061878a00520e232e647198e7e949df4ac7458e58eb810588d683eaa4f29",
+      "degrees": [
+        11,
+        9,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 942,
+      "region": "left",
+      "side": "min",
+      "triangle": 0,
+      "zero_coefficients": 50
+    },
+    {
+      "coefficients": 2160,
+      "coefficients_sha256": "b8aa23646c6a4a36a05ec4e5f1a5ebe9ccbb3dd167e121233b83238140aa1025",
+      "degrees": [
+        11,
+        11,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 1083,
+      "region": "center",
+      "side": "min",
+      "triangle": 0,
+      "zero_coefficients": 1086
+    },
+    {
+      "coefficients": 1440,
+      "coefficients_sha256": "b42d7733ef753a2b617cfd4e735b986fe81351d8dfabf1f0750d7a0101263764",
+      "degrees": [
+        11,
+        7,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 929,
+      "region": "right",
+      "side": "min",
+      "triangle": 0,
+      "zero_coefficients": 210
+    },
+    {
+      "coefficients": 1800,
+      "coefficients_sha256": "b20002030c4f3cc199e85cae1f8aa909c1527bd7bb0189f555250e41084ecd25",
+      "degrees": [
+        11,
+        9,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 1019,
+      "region": "left",
+      "side": "min",
+      "triangle": 0,
+      "zero_coefficients": 134
+    },
+    {
+      "coefficients": 1815,
+      "coefficients_sha256": "bc2915af3b436f01a10f10279c619e00455a768a5812cf5e1f8ea0f5fe174f1e",
+      "degrees": [
+        10,
+        10,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 835,
+      "region": "center",
+      "side": "max",
+      "triangle": 0,
+      "zero_coefficients": 840
+    },
+    {
+      "coefficients": 1155,
+      "coefficients_sha256": "7f5b8a05b3e819909e3be7b8a1022358e365ca57119bcc3699e878ed56592afe",
+      "degrees": [
+        10,
+        6,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 682,
+      "region": "right",
+      "side": "max",
+      "triangle": 0,
+      "zero_coefficients": 7
+    },
+    {
+      "coefficients": 1650,
+      "coefficients_sha256": "964aed9dbe192589b5e7eb0aaf7bd8f5846bece9c7821301db877cfb478801b9",
+      "degrees": [
+        10,
+        9,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 796,
+      "region": "left",
+      "side": "max",
+      "triangle": 0,
+      "zero_coefficients": 50
+    },
+    {
+      "coefficients": 2160,
+      "coefficients_sha256": "1c32588282a07bb9a58f51f80c3e174932198e66b76ba8b408fea262af5b3013",
+      "degrees": [
+        11,
+        11,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 1083,
+      "region": "center",
+      "side": "max",
+      "triangle": 0,
+      "zero_coefficients": 992
+    },
+    {
+      "coefficients": 1440,
+      "coefficients_sha256": "397c204a67e07c07db183bf47e80cdea0c6503fb8321793c78c0da547a3abe8f",
+      "degrees": [
+        11,
+        7,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 928,
+      "region": "right",
+      "side": "max",
+      "triangle": 0,
+      "zero_coefficients": 8
+    },
+    {
+      "coefficients": 1800,
+      "coefficients_sha256": "7e009b66788ea383463439d8bb0f1554235fee66e6b2d54429beae834c213216",
+      "degrees": [
+        11,
+        9,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 1018,
+      "region": "left",
+      "side": "max",
+      "triangle": 0,
+      "zero_coefficients": 21
+    },
+    {
+      "coefficients": 2160,
+      "coefficients_sha256": "4a77a7ac4faa9927b52f90e7648e64635f96e768ce8a6ab42596a4eb5149c090",
+      "degrees": [
+        11,
+        11,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 1013,
+      "region": "center",
+      "side": "max",
+      "triangle": 0,
+      "zero_coefficients": 1011
+    },
+    {
+      "coefficients": 1440,
+      "coefficients_sha256": "80ec4bd7adc3b32074409f8b1665b0e866145e9785ee1c67e86f2ecd7f612442",
+      "degrees": [
+        11,
+        7,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 857,
+      "region": "right",
+      "side": "max",
+      "triangle": 0,
+      "zero_coefficients": 102
+    },
+    {
+      "coefficients": 1800,
+      "coefficients_sha256": "351ce6131662498cfcf8b9c91e4b23569f21570bdcfe1c18e9438de222aa2dd9",
+      "degrees": [
+        11,
+        9,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 942,
+      "region": "left",
+      "side": "max",
+      "triangle": 0,
+      "zero_coefficients": 50
+    },
+    {
+      "coefficients": 2160,
+      "coefficients_sha256": "b1721bded9345e65a884da3596f0e5335410cbfa56b157fa171e50b45285b067",
+      "degrees": [
+        11,
+        11,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 1083,
+      "region": "center",
+      "side": "max",
+      "triangle": 0,
+      "zero_coefficients": 1086
+    },
+    {
+      "coefficients": 1440,
+      "coefficients_sha256": "ef1405b97e14af06bb6db02fc7572dbaacc94cde95dcc0ecf34e9526cf6a8c43",
+      "degrees": [
+        11,
+        7,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 927,
+      "region": "right",
+      "side": "max",
+      "triangle": 0,
+      "zero_coefficients": 210
+    },
+    {
+      "coefficients": 1800,
+      "coefficients_sha256": "b72d349ee386ffeb856261d904ef44d8d1485df5f2f6eb6b9419eb859a6de2ce",
+      "degrees": [
+        11,
+        9,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 1025,
+      "region": "left",
+      "side": "max",
+      "triangle": 0,
+      "zero_coefficients": 134
+    },
+    {
+      "coefficients": 1815,
+      "coefficients_sha256": "2e7840e0945ee9e50cd65086711fb69b59c460024ac624da50f9607ee1fb5259",
+      "degrees": [
+        10,
+        10,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 835,
+      "region": "center",
+      "side": "min",
+      "triangle": 1,
+      "zero_coefficients": 840
+    },
+    {
+      "coefficients": 1650,
+      "coefficients_sha256": "f5045bafce3f2801aa9b55db8ddafc4c9035b1d5c7565a8290bfde9ce68e6fda",
+      "degrees": [
+        10,
+        9,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 796,
+      "region": "right",
+      "side": "min",
+      "triangle": 1,
+      "zero_coefficients": 50
+    },
+    {
+      "coefficients": 1155,
+      "coefficients_sha256": "6d7b476c5e912907a2ec7eacde90d70f8e80347c4bdf601a238b37edc93ac730",
+      "degrees": [
+        10,
+        6,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 682,
+      "region": "left",
+      "side": "min",
+      "triangle": 1,
+      "zero_coefficients": 7
+    },
+    {
+      "coefficients": 2160,
+      "coefficients_sha256": "895a45654169b6af238be47d2e3a848c32bb535e33993a036b72f854cc0eaf88",
+      "degrees": [
+        11,
+        11,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 1013,
+      "region": "center",
+      "side": "min",
+      "triangle": 1,
+      "zero_coefficients": 1011
+    },
+    {
+      "coefficients": 1800,
+      "coefficients_sha256": "2fd8404851e00b9965edc6eb13b7c4c1bd6ad38a45c77749a231b0cfd5f65f94",
+      "degrees": [
+        11,
+        9,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 942,
+      "region": "right",
+      "side": "min",
+      "triangle": 1,
+      "zero_coefficients": 50
+    },
+    {
+      "coefficients": 1440,
+      "coefficients_sha256": "9d331f36f2f270becbcc05a3197854d4adb7c18a8d663fb2d852e84cb07cc512",
+      "degrees": [
+        11,
+        7,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 857,
+      "region": "left",
+      "side": "min",
+      "triangle": 1,
+      "zero_coefficients": 102
+    },
+    {
+      "coefficients": 2160,
+      "coefficients_sha256": "16f42d47f91510495359820f4027edc001bfb177ac61ef83d3f73bba0a826851",
+      "degrees": [
+        11,
+        11,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 1083,
+      "region": "center",
+      "side": "min",
+      "triangle": 1,
+      "zero_coefficients": 992
+    },
+    {
+      "coefficients": 1800,
+      "coefficients_sha256": "3ee809aefe1e568f5bdc6d1cd34c3ea46938aadda7e01d4e07f242733a18ab7c",
+      "degrees": [
+        11,
+        9,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 1020,
+      "region": "right",
+      "side": "min",
+      "triangle": 1,
+      "zero_coefficients": 21
+    },
+    {
+      "coefficients": 1440,
+      "coefficients_sha256": "86705924b60643ba16ab53af4986906e299519920758ce0b70dac0b3a4be8b66",
+      "degrees": [
+        11,
+        7,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 928,
+      "region": "left",
+      "side": "min",
+      "triangle": 1,
+      "zero_coefficients": 8
+    },
+    {
+      "coefficients": 2160,
+      "coefficients_sha256": "a5ce67a57e6a2a1f37124fe33878cefba8864d96fce0e8f73515bee37f24bb36",
+      "degrees": [
+        11,
+        11,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 1083,
+      "region": "center",
+      "side": "min",
+      "triangle": 1,
+      "zero_coefficients": 1086
+    },
+    {
+      "coefficients": 1800,
+      "coefficients_sha256": "b9ead6cab334d3a4bfb1b62d292b3ccc876abb0058e8357469bf8c734f04c2cc",
+      "degrees": [
+        11,
+        9,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 1025,
+      "region": "right",
+      "side": "min",
+      "triangle": 1,
+      "zero_coefficients": 134
+    },
+    {
+      "coefficients": 1440,
+      "coefficients_sha256": "9d14b12c5e7ee1601a4aea8a9fd4abdc8a4228da5925998e646edfe299af1cc7",
+      "degrees": [
+        11,
+        7,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 927,
+      "region": "left",
+      "side": "min",
+      "triangle": 1,
+      "zero_coefficients": 210
+    },
+    {
+      "coefficients": 2160,
+      "coefficients_sha256": "6bd42e068fa7955e9125370626413d0f673b931f6d842dd0762a7ba048069250",
+      "degrees": [
+        11,
+        11,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 1002,
+      "region": "center",
+      "side": "max",
+      "triangle": 1,
+      "zero_coefficients": 1006
+    },
+    {
+      "coefficients": 1800,
+      "coefficients_sha256": "8b92b42ae7f81e5c5989b95b7da9edce5e01e81393df4df267b15850f65c5e19",
+      "degrees": [
+        11,
+        9,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 927,
+      "region": "right",
+      "side": "max",
+      "triangle": 1,
+      "zero_coefficients": 50
+    },
+    {
+      "coefficients": 1440,
+      "coefficients_sha256": "4dc122823ac0a8173ebd5a080fc2dffdf89b350f3082a82e716fbaa3b465763f",
+      "degrees": [
+        11,
+        7,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 845,
+      "region": "left",
+      "side": "max",
+      "triangle": 1,
+      "zero_coefficients": 8
+    },
+    {
+      "coefficients": 2160,
+      "coefficients_sha256": "b4367531d020ab50cbca8605541547126900d6450c25bb09bcf0736b137df1ae",
+      "degrees": [
+        11,
+        11,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 1008,
+      "region": "center",
+      "side": "max",
+      "triangle": 1,
+      "zero_coefficients": 1011
+    },
+    {
+      "coefficients": 1800,
+      "coefficients_sha256": "b3498085a28a933bedfa241661a3329caeccf49f535983a4c3e0fc39f276cbb4",
+      "degrees": [
+        11,
+        9,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 937,
+      "region": "right",
+      "side": "max",
+      "triangle": 1,
+      "zero_coefficients": 50
+    },
+    {
+      "coefficients": 1440,
+      "coefficients_sha256": "464cf197ab35980152c70ee9885355cec53993fb8e0c2a4f8beb2e8a707597c3",
+      "degrees": [
+        11,
+        7,
+        4
+      ],
+      "i": 0,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 850,
+      "region": "left",
+      "side": "max",
+      "triangle": 1,
+      "zero_coefficients": 102
+    },
+    {
+      "coefficients": 2160,
+      "coefficients_sha256": "2215c788c325522c73e65647abfde9fcd9d24f2cc83fcc9af8961af14c5e3f0d",
+      "degrees": [
+        11,
+        11,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 1083,
+      "region": "center",
+      "side": "max",
+      "triangle": 1,
+      "zero_coefficients": 992
+    },
+    {
+      "coefficients": 1800,
+      "coefficients_sha256": "0dec93b52d45b0a31c7f1852c5ba979fd420e44c5e070b49976de1d4b8433261",
+      "degrees": [
+        11,
+        9,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 1020,
+      "region": "right",
+      "side": "max",
+      "triangle": 1,
+      "zero_coefficients": 21
+    },
+    {
+      "coefficients": 1440,
+      "coefficients_sha256": "ddc588ecb25030e9bcbf4f71273895825ab5823c937a9032e6504bc83efa440d",
+      "degrees": [
+        11,
+        7,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 0,
+      "minimum": "0",
+      "power_terms": 928,
+      "region": "left",
+      "side": "max",
+      "triangle": 1,
+      "zero_coefficients": 8
+    },
+    {
+      "coefficients": 2160,
+      "coefficients_sha256": "43386c3b2be10e7443785a4c6597b92b816cd5b46d8d737e5e18fb6dfa324fff",
+      "degrees": [
+        11,
+        11,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 1083,
+      "region": "center",
+      "side": "max",
+      "triangle": 1,
+      "zero_coefficients": 1086
+    },
+    {
+      "coefficients": 1800,
+      "coefficients_sha256": "d410204a9a7a8725e8ab5faf379cc4ba0cbae403720e1f062d04733039cc557a",
+      "degrees": [
+        11,
+        9,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 1019,
+      "region": "right",
+      "side": "max",
+      "triangle": 1,
+      "zero_coefficients": 134
+    },
+    {
+      "coefficients": 1440,
+      "coefficients_sha256": "5b56553c65c489ba52e8f4bbb09e023af6f31d30750b4433fdfbd97ed3fa14e9",
+      "degrees": [
+        11,
+        7,
+        4
+      ],
+      "i": 1,
+      "identity": "PASS",
+      "j": 1,
+      "minimum": "0",
+      "power_terms": 929,
+      "region": "left",
+      "side": "max",
+      "triangle": 1,
+      "zero_coefficients": 210
+    }
+  ],
+  "scope": "universal algebraic corner signs; no scan of IG classes",
+  "source_attempt_sha256": "78bfc55b24818b29e4e5ec271a38461006780baf984674b2e3e9c91864a242c9",
+  "source_polynomials_sha256": "077e5ecd32dfe8aa209848a9f157167000eb2cc9d7d50d4fc0efb352d0064727",
+  "status": "PASS",
+  "zero_coefficients": 18378
+}

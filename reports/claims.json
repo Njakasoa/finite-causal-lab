@@ -3328,6 +3328,80 @@
         "experiments/round36/endpoint_verification.json"
       ],
       "novelty": "Nouveauté spécifique et portée majeure non établies ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-188",
+      "statement": "RF37 : toute projection RP36 rare/rare à huit catégories positives satisfait Ry(U1,L2)≤0≤Ry(L1,U2). Une interpolation rationnelle résout la stationnarité complète, y compris les moyennes égales à1 et les rectangles dégénérés.",
+      "hypotheses": "T3,k1,c,h>0, profil PB A2/S1, s±1, populations entières strictement positives ; μ1=2f+g≤1, μ2=f+2g≤1. Domaine continu élargi couvert exactement par deux triangles et trois régions de tailles.",
+      "dependencies": [
+        "RP36",
+        "identité EY=(9m/2)Ry",
+        "Cramer",
+        "Bernstein et couverture analytique"
+      ],
+      "status": [
+        "preuve analytique relue root et Sol6.1Max",
+        "certificat rationnel exact indépendant ; distinct des contrôles finis"
+      ],
+      "evidence": [
+        "proofs/rare_feasibility.md",
+        "experiments/round37_feasibility/certificate.json",
+        "experiments/round37_feasibility/check.py",
+        "experiments/round37_feasibility/verification.json"
+      ],
+      "novelty": "Audit primaire ciblé dans literature/round37.md ; priorité spécifique et portée majeure externe non établies. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-189",
+      "statement": "RC37 : dans le régime rare/rare à huit catégories, une formule rationnelle explicite donne l’énergie globale du profil PB. Un potentiel et un couplage rationnels sont construits. Tous les couplages optimaux, même non invariants, sont sans cooccurrence et constituent un polytope rationnel. Le complément des marques donne le régime dense/dense.",
+      "hypotheses": "Hypothèses RF37 ; pour une classe CP, PB assure le raccord à l’optimum global IG. Énergie limite, non noyau optimal à q fini. Polytope rationnel ne signifie pas que tous ses points sont rationnels.",
+      "dependencies": [
+        "RF37",
+        "RP36",
+        "PB",
+        "dualité complète de transport",
+        "complément des marques"
+      ],
+      "status": [
+        "preuve analytique relue root et Sol6.1Max",
+        "certificat rationnel exact indépendant ; distinct des contrôles finis"
+      ],
+      "evidence": [
+        "proofs/rare_optimal_construction.md",
+        "experiments/round37_feasibility/rc37_review.md",
+        "experiments/round37/optimal_witness.json",
+        "experiments/round37/check_optimal_witness.py",
+        "experiments/round37/optimal_verification.json"
+      ],
+      "novelty": "Audit primaire ciblé dans literature/round37.md ; priorité spécifique et portée majeure externe non établies. Aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-190",
+      "statement": "RB37 : la frontière avec une catégorie singleton absente admet la même construction rationnelle globale que RF37. Avec RC32 pour A≤3, EP pour les modes identiques et le complément des marques, toutes les moyennes extérieures μ1,μ2∈[0,1]∪[2,3] ont une énergie globale IG, une constante C_IG et des témoins rationnels. Le polytope optimal complet du profil canonique fixé est rationnel.",
+      "hypotheses": "T3,k1,c,h>0, cadre canonique PB. La frontière nouvelle A4, s+1 est a=1,l≥3,r≥4,f=2/(3l),4/(3r)≤g≤(1−f)/2 ; miroir pour s−1. Les catégories vides sont omises avant inversion. Aucune localisation V n’est affirmée dans le cas A≤3.",
+      "dependencies": [
+        "RF37",
+        "RC37",
+        "RP36 comme identité de fonctions rationnelles",
+        "Schur réduit M3",
+        "certificat Bernstein frontière",
+        "RC32",
+        "EP",
+        "PB"
+      ],
+      "status": [
+        "preuve analytique relue root et Sol6.1Max",
+        "33630 coefficients rationnels reconstruits indépendamment ; 33 mutations rejetées"
+      ],
+      "evidence": [
+        "proofs/rare_boundary_feasibility.md",
+        "experiments/round37_boundary_review/certificate.json",
+        "experiments/round37_boundary_review/check.py",
+        "experiments/round37_boundary_review/verification.json",
+        "experiments/round37_boundary/optimal_witness.json",
+        "experiments/round37_boundary/optimal_verification.json"
+      ],
+      "novelty": "Une éventuelle irrationalité globale nécessite désormais une moyenne strictement centrale dans ce régime. Rationalité générale, priorité historique et portée majeure externe non établies ; aucune formalisation compilée."
     }
   ]
 }

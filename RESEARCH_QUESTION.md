@@ -1,5 +1,33 @@
 # Question formelle — mémoire finie et préparations quelconques
 
+## Résultat validé37 — rationalité de tous les régimes extérieurs
+
+RF37 et RB37 résolvent universellement la dernière équation de stationnarité
+rare/rare, frontières comprises. Les certificats indépendants couvrent72
+blocs et118470 coefficients rationnels non négatifs, avec66 mutations rejetées.
+RC37 donne une formule explicite d’énergie, un couplage et un potentiel
+rationnels, et décrit tous les optima sans cooccurrence lorsque A4 est présent.
+Le complément traite dense/dense ; EP et RC32 complètent les catégories absentes.
+Ainsi, pour T3,k1,c,h>0 et μ1,μ2∈[0,1]∪[2,3], E_IG et C_IG sont rationnels,
+et le polytope optimal du profil canonique fixé est rationnel. RC32 seul
+n’implique aucune localisation sur V. Registre FCL-188 à190.
+
+Une éventuelle irrationalité globale dans ce régime exige désormais au moins
+une moyenne strictement centrale. La rationalité générale, la classification
+des noyaux à q fini, la priorité historique et la portée majeure externe
+restent ouvertes. Voir proofs/rare_feasibility.md, rare_optimal_construction.md
+et rare_boundary_feasibility.md, et literature/round37.md.
+
+ClaudeOpus5.5High : un appel, plafond1800s, succès1573,223s. Sa réduction
+scalaire est contrôlée par12 identités polynomiales ; il n’avait pas démontré
+le dernier signe. RF/RB sont validés séparément par Sol6.1Max. Le remplacement
+du premier Sol après deux erreurs de flux est documenté ; aucun Claude relancé.
+L’objectif majeur reste actif. Reproduction intégrale PASS :415 tests
+en47,205s ; toutes les reproductions en276,974s. Lot37 :75 empreintes,
+93 mutations rejetées, certificats régénérés aux octets identiques.
+Registre190 entrées,187 antérieures préservées.
+
+
 Date d'audit : 10 octobre 2026. Statut : résultats analytiques et reproductions
 exactes ; nouveauté non établie. La sélection et les antécédents sont dans
 `literature/candidates.md` et `literature/comparison.md`.
@@ -1333,3 +1361,22 @@ code0, 234.009042276s murales. Lot36 :65 empreintes,
 50 mutations rejetées, certificats régénérés aux octets identiques.
 Registre187 entrées,184 antérieures préservées. Tour36 classé progrès ;
 objectif majeur actif, équation globale restante ouverte.
+
+
+## Boucle37 en cours — fermeture rare/rare
+
+Base ff65378 propre ; tour36 classé progrès. Couverture du domaine entier
+par deux triangles décalés et trois régions de tailles relue par Sol.
+La tentative root donne84840 coefficients non négatifs sur48 polynômes ;
+reconstruction indépendante en cours. Cela vise la dernière équation Ry=0,
+pas une nouvelle recherche bornée. ClaudeOpus5.5High dispose de1800s,
+un seul appel autorisé ; objectif majeur toujours actif.
+
+
+Avancement37 : la reconstruction indépendante confirme16 identités
+polynomiales,48 changements de base et84840 coefficients non négatifs.
+L'équation Ry=0 est donc faisable sur le domaine à huit catégories ; la
+preuve de raccord au point-selle et le gel final sont en cours. Une extension
+à la catégorie singleton absente donne24blocs/33630coefficients root,
+encore en revue indépendante. Aucun régime central ni priorité historique
+n'est déclaré résolu.

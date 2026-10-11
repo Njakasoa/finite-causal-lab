@@ -4,6 +4,16 @@ Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
 
+**Rationalité démontrée pour tous les régimes extérieurs à trois tours.**
+Les preuves [RF37](proofs/rare_feasibility.md) et
+[RB37](proofs/rare_boundary_feasibility.md) ferment le régime rare/rare,
+frontières comprises ; complément et résultats antérieurs couvrent les deux
+moyennes hors de l’intervalle ouvert (1,2), dans le cadre T3,k1,c,h>0.
+[RC37](proofs/rare_optimal_construction.md) construit les témoins rationnels
+et décrit les optima. Les118470 coefficients des certificats sont vérifiés
+indépendamment en arithmétique exacte. Les régimes centraux et la nouveauté
+historique restent ouverts.
+
 **Trois tours : témoins optimaux dans un corps de degré au plus six.**
 La [preuve AW](proofs/three_round_algebraic_witnesses.md), relue indépendamment,
 étend la borne de degré à un potentiel et un couplage optimaux dans un même

@@ -1,0 +1,86 @@
+"""Prepare the distinct boundary build/check from the frozen independent RF lot."""
+from pathlib import Path
+base=Path(__file__).resolve().parents[1]/'round37_feasibility'
+folder=Path(__file__).resolve().parent
+meta='''{
+        "schema":"finite-causal/rare-boundary-feasibility/v1",
+        "variables":["l","r","u","v"],
+        "normalization":{
+            "s":1,"H":"6*l*r","D":"RP36 unscaled positive determinant",
+            "EY":"9*(l+r)*Ry/2","signed_polynomial":"sign*24*l*r*H^4*D*EY",
+            "signs":{"min":-1,"max":1},"monomial_restoration":"l^factor[0]*r^factor[1]"},
+        "domain":{
+            "sizes":["l>=3","r>=4","2*l-r>=0","2*r-l>=0"],
+            "fractions":["f=2/(3*l)","4/(3*r)<=g<=(1-f)/2"],
+            "absent_category":"singleton low marked: a-s=0",
+            "simplex":["u>=0","v>=0","u+v<=1"],
+            "segment":[["2/(3*l)","4/(3*r)"],["2/(3*l)","(1-2/(3*l))/2"]],
+            "fraction_map":{"f":"2/(3*l)","g":"(1-u)*4/(3*r)+u*(1-2/(3*l))/2","v":"inactive"},
+            "regions":{
+                "center":{"variables":["A","B","u","v"],"l":"3+2*A+B","r":"4+A+2*B","constraints":["A>=0","B>=0"],"basis":"power(A)*power(B)*simplex_Bernstein(ds)"},
+                "right":{"variables":["N","T","u","v"],"l":"3+2*N+5*T","r":"4+N","constraints":["N>=0","0<=T<=1"],"basis":"power(N)*interval_Bernstein(T)*simplex_Bernstein(ds)"},
+                "left":{"variables":["N","T","u","v"],"l":"3+N","r":"4+2*N+2*T","constraints":["N>=0","0<=T<=1"],"basis":"power(N)*interval_Bernstein(T)*simplex_Bernstein(ds)"}},
+            "simplex_degrees":[3,4]},
+        "counts":{"generic_polynomials":8,"regional_polynomials":24,"coefficients":33630},
+        "row_identity":"EY=(9*m/2)*(M*p-b)[y] on y=0, no cooccurrence",
+        "scope":"continuous universal absent singleton domain; no grid or scan premise"
+    }'''
+s=(base/'build.py').read_text()
+a=s.index('    return {',s.index('def metadata():'));b=s.index('\n\n\n@lru_cache',a)
+s=s[:a]+'    return '+meta+s[b:]
+s=s.replace('((5, 2, 1), (4, 1, 2))','((3, 2, 1), (4, 1, 2))')
+s=s.replace('((5, 2, 3), (4, 1, 0))','((3, 2, 5), (4, 1, 0))')
+s=s.replace('((5, 1, 0), (4, 2, 6))','((3, 1, 0), (4, 2, 2))')
+(folder/'build.py').write_text(s)
+s=(base/'check.py').read_text()
+a=s.index('    return {',s.index('def expected_metadata():'));b=s.index('\n\n\ndef verify_header',a)
+s=s[:a]+'    return '+meta+s[b:]
+a=s.index('def verify_regions_legacy(');b=s.index('\ndef mutation_data(',a)
+s=s[:a]+s[b:]
+a=s.index('        # Barycentric interpolation');b=s.index('        total = ',a)
+s=s[:a]+'''        # Independent one-dimensional boundary interpolation; v is inactive.
+        fn = 4*r
+        gn = (1-u)*(8*l) + u*r*(3*l-2)
+'''+s[b:]
+s=s.replace('for triangle in (0, 1):','for triangle in (0,):')
+s=s.replace('len(rows) == 16','len(rows) == 8')
+s=s.replace('l, r = 5 + 2 * n + t, 4 + n + 2 * t','l, r = 3 + 2 * n + t, 4 + n + 2 * t')
+s=s.replace('l, r = 5 + 2 * n + 3 * t, 4 + n','l, r = 3 + 2 * n + 5 * t, 4 + n')
+s=s.replace('l, r = 5 + n, 4 + 2 * n + 6 * t','l, r = 3 + n, 4 + 2 * n + 2 * t')
+s=s.replace('len(rows) == 48','len(rows) == 24').replace('for tri in (0,1)','for tri in (0,)')
+s=s.replace('and degrees[2] == 4','and degrees[2] in (3,4)')
+s=s.replace('len(attempt["rows"]) == 48','len(attempt["rows"]) == 24')
+s=s.replace('== 84840','== 33630')
+s=s.replace('"generic_polynomials":16,"regional_polynomials":48','"generic_polynomials":8,"regional_polynomials":24')
+s=s.replace('"coefficients":84840','"coefficients":33630')
+s=s.replace('"domain_triangle"','"domain_segment"')
+s=s.replace('value["domain"]["sizes"][0] = "l>=4"','value["domain"]["sizes"][0] = "l>=2"')
+s=s.replace('value["domain"]["triangles"][0][0][0] = "4/(3*l)"','value["domain"]["segment"][0][0] = "1/(3*l)"')
+s=s.replace('"coefficients":84839','"coefficients":33629')
+s=s.replace('universal algebraic identities and nonnegative basis coefficients; no IG scan','universal boundary algebraic identities and nonnegative basis coefficients; no IG scan')
+anchor='        gap_denominator = 4 * determinant\n'
+s=s.replace(anchor,anchor+'''        verify_boundary_projection(l,r,common,fn,gn,determinant,(x,z,singleton_high))
+''')
+anchor='\ndef verify_generic(rows):'
+extra='''
+
+def verify_boundary_projection(l,r,common,fn,gn,determinant,gaps):
+    """Three direct M3*p=b3 polynomial identities, absent u row omitted."""
+    m=l+r
+    population=(6*common,6*r*gn-2*common,3*r*gn+2*common)
+    uu=(3*common,3*r*gn-common,-(3*r*gn+2*common))
+    vv=(-6*r*common,2*l*(3*r*gn-common),l*(3*r*gn+2*common))
+    for i in range(3):
+        lhs=Poly()
+        for j in range(3):
+            entry=-18*l*l*r*r*uu[i]*uu[j]-2*m*m*vv[i]*vv[j]
+            if i==j:
+                entry+=54*m*l*l*r*r*common*population[i]
+            lhs+=entry*gaps[j]
+        source=108*m*l*l*r*r*determinant*population[i]*(common-(fn if i==0 else gn))
+        require(lhs.data==source.data,"three-category projected stationarity identity failed")
+    require((3*l*fn-2*common).data=={},"absent singleton population is not zero")
+'''
+s=s.replace(anchor,extra+anchor)
+s=s.replace('"full_matrix_residual":row_identity,','"full_matrix_residual":row_identity,"three_category_projection_identities":3,')
+(folder/'check.py').write_text(s)
