@@ -1,5 +1,37 @@
 # Question formelle — mémoire finie et préparations quelconques
 
+## Jalon68 — cartes54/55 exclues, deux cartes pures ligne restent ouvertes
+
+PL68/FCL-242 exclut54 et55 pour les deux signes sous IG/CP/PB, T3,
+huit populations entières positives et hard strict1000. Les sept colonnes
+douces sont tendues ; masses nulles et matrices singulières restent admises.
+Les66cellules sont vérifiées par deux constructions exactes indépendantes :
+217800positions de coefficients,174063positifs,268faces physiquement
+exclues, aucune exception arithmétique. Seuls les14signes de masses
+interviennent dans les témoins, après réduction de l'intervalle par CO.
+
+Le lot reconstruit aussi uniformément les deux masses sur22contextes signés
+54/55/114/115 : covecteur d'échelle à charge positive, deux compatibilités,
+308formules de masses et moyennes conditionnelles exactes Shigh/Alow.
+Contre-revue Sol6.1Max favorable ; aucune formalisation compilée.
+
+Restent114/115 pures ligne,42mixtes et158sans circuit. Les nouveaux
+diagnostics ne clôturent pas114/115. H0∪H1 reste ouvert, borne32 et degré
+maximal certifié6 inchangés ; priorité historique et percée majeure non
+établies. Objectif majeur actif. Voir proofs/pure_line_54_55_obstruction.md,
+reports/round68_review.md, reports/round68_next_steps.md et
+reports/round68_validation.json.
+
+Claude Opus5.5High reste préparé avec timeout3600s. L'envoi du seul prompt68
+attend l'accord précis demandé après rejet du contrôle automatique ; aucun
+processus ni résultat Claude68. Aucun Astra. Pas de push ou publication.
+
+Validation68 finale PASS : trois contrôles scientifiques rejoués par le
+raccord global en45,313s. Les3124fichiers historiques hors six fichiers de
+suivi et les241affirmations antérieures sont préservés ; registre242,
+inventaire3173empreintes. Tous les processus de calcul68 sont terminés.
+Les415tests historiques inchangés ne sont pas relancés.
+
 ## Jalon67 — deux cartes exclues par la stationnarité complète
 
 PL67/FCL-241 exclut56 et57 pour les deux signes sous IG/CP/PB, T3,

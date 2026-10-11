@@ -1,0 +1,160 @@
+{
+  "status": "FROZEN_FAVORABLE_EXACT_REVIEW",
+  "date": "2026-10-11",
+  "base": "bbcd97a5af2470184062a4ba95b036a8eebb8989",
+  "scope": "Uniform full two-mass reconstruction for 22 signed contexts of pure-line cards 54/55/114/115; exact CO conditional means; no exclusion or alignment theorem.",
+  "commands": [
+    "python3 -B -m experiments.round68_review.check --output /tmp/round68-review.json"
+  ],
+  "validation": {
+    "status": "PASS_EXACT_RECONSTRUCTION",
+    "cases": 22,
+    "explicit_mass_formulas": 308,
+    "elapsed_seconds": 9.891259511990938,
+    "root_analytic_review": "favorable, confirmed before freeze"
+  },
+  "owned_files": [
+    {
+      "path": "experiments/round68_review/README.md",
+      "sha256": "c07648f98c6b00f2b79f9e9de0cf31e0f27bb712a24c8b9077cd3b733005377b"
+    },
+    {
+      "path": "experiments/round68_review/check.py",
+      "sha256": "0cd9148a997528875a9ffd5e8da2aee0bb5fcb3283fe1fbb2a8fc818929d43fb"
+    },
+    {
+      "path": "experiments/round68_review/co_bounds.md",
+      "sha256": "3bf64c7bdb3370fc0d780d7071e874f1cbe9d2e5d891e94868e02844ec1a5311"
+    },
+    {
+      "path": "experiments/round68_review/conditional_co.py",
+      "sha256": "9db444a67e9d2f4156ee60e01850513599f2c9876909f98816546093002d4161"
+    },
+    {
+      "path": "experiments/round68_review/elimination.md",
+      "sha256": "a3fcd7e61b5d0b33b57a88ac241699ae3e5db4419366ec9fe42718de776dc9bb"
+    },
+    {
+      "path": "experiments/round68_review/errors.md",
+      "sha256": "922672610b340c2f146cfb36a357c663dfd112d0aed50bba7f1a60e88736bd4d"
+    },
+    {
+      "path": "experiments/round68_review/full_stationarity.py",
+      "sha256": "65d85cfb35773162c64d3b1c2ba9f5d8263321f9d448bc604067a847c06c3279"
+    },
+    {
+      "path": "experiments/round68_review/review.md",
+      "sha256": "3dc6f57723a5ebe7dd7a16898e589493279121e956de4e078cdd9631c4bf2b01"
+    },
+    {
+      "path": "experiments/round68_review/verification.json",
+      "sha256": "2ff6cd937eb9d5d3267a9773fe176fc882ca781f8d104e38a83f13a34c6cbd18"
+    }
+  ],
+  "read_dependencies": [
+    {
+      "path": "experiments/__init__.py",
+      "sha256": "559079e19e70d61c5bceefe1e0c07e5c6236a85d4cd29bf57127e27a745a3601"
+    },
+    {
+      "path": "experiments/round51/soft_orders.json",
+      "sha256": "04dfb7dd41ef15bf2ffa2d126d58b50a8fec7d143f859aac22eb4e76ffd0b1c2"
+    },
+    {
+      "path": "experiments/round62_pure_cube/probe_universal.py",
+      "sha256": "9746fe57cbd8f71666a554db5fc337b550492011685f03cca709719376ca3df3"
+    },
+    {
+      "path": "experiments/round62_pure_cube/profile_domain.py",
+      "sha256": "b998d2bf0dbfcd5fe3ed89877dcf2152b70487d932272f5686db0c183f752849"
+    },
+    {
+      "path": "experiments/round62_pure_cube/universal_polynomial.py",
+      "sha256": "df5ff9503a3d119b6a862c9a73aa718c9549c0d72db91c242503b869469638ec"
+    },
+    {
+      "path": "experiments/round63_review/transforms.py",
+      "sha256": "2ad2dba48fc27f5ff99b09b8ec0aba47653f9e3b466dcfe0cb3589f1b7a3014e"
+    },
+    {
+      "path": "experiments/round64_double/model.py",
+      "sha256": "9ee32825c0a3d08cd805e4fb439396e91ffdf95820dd0618c213b354fb961efe"
+    },
+    {
+      "path": "experiments/round64_review/check.py",
+      "sha256": "3d7156b3aebbb544a3605ef99ddaae1f5d63405ec20060eefb989ba628a37d2a"
+    },
+    {
+      "path": "experiments/round64_review/coverage.py",
+      "sha256": "52d50a898ed9ac4afdbc5335cfd7b2d57db6ca167af9698e96b936eaec4e0f92"
+    },
+    {
+      "path": "experiments/round64_review/inventory.py",
+      "sha256": "682ab8437eab388114c852e14c027773c7cd17ac78dd11066f909b12921cb031"
+    },
+    {
+      "path": "experiments/round66_line/model.py",
+      "sha256": "0669a1261819406021d114eaef7c63bfcbfcd3ed446a0d09a416be97c0fa8f2b"
+    },
+    {
+      "path": "experiments/round66_review/exposure_and_co.md",
+      "sha256": "3fd4f9329db00b68faeaa029dd49d50e3236818bccb7f26a8cb1e96899c05503"
+    },
+    {
+      "path": "experiments/round66_review/model.py",
+      "sha256": "0c01bc083a304467eb703bf8cffc0cc2d8b1f961cedc17c363d43b076fbc8cc2"
+    },
+    {
+      "path": "experiments/round67_review/full_stationarity.py",
+      "sha256": "765e7f2dc41c71b7b1e75a40727168e9f8fbde9b3685a887e6482a1e8704b90d"
+    },
+    {
+      "path": "experiments/round68/model.py",
+      "sha256": "bcdcbcc505336475b3bed82960f611a44a8b26182aadd861098b37d9009816ef"
+    },
+    {
+      "path": "experiments/round68/transform.py",
+      "sha256": "2e604c9de0d10f021a7b0066e33c3bac6117444a217c1fad829f54beea154fa0"
+    },
+    {
+      "path": "proofs/canonical_contrast_order.md",
+      "sha256": "3e8ed67805d50885090b2dfc9c609a33dd84fe736ccebba959005039149fd781"
+    },
+    {
+      "path": "proofs/canonical_two_group_rationality.md",
+      "sha256": "e056a2712bbfb95a0a7932ee3e8d2ec452bdfa1cb783f065c530d5c43ef6b1f4"
+    },
+    {
+      "path": "proofs/global_contrast_order.md",
+      "sha256": "5169a435885b72d8aae9b10c13ff79507bae48716478731fc79d39f4d394135f"
+    },
+    {
+      "path": "proofs/hard_face_margin_constraints.md",
+      "sha256": "b02804fe654ffdc0e6d74a19d6b812f539ec8a07629735c4d9e008a6c2523b10"
+    },
+    {
+      "path": "proofs/pure_line_full_mass_obstruction.md",
+      "sha256": "da584e40500c3743834560aa7f62170b3bfe8a97465327132c1a058b37c340df"
+    },
+    {
+      "path": "proofs/pure_line_halfline_obstruction.md",
+      "sha256": "1e8947c20bd043065bc765b5f81dd62e765d1de6ad42bf5106e61f47d3d0a713"
+    },
+    {
+      "path": "proofs/single_pair_soft_catalogue.md",
+      "sha256": "bb5cab6f1f80cafe119ab929bb8eca8ca742bd1a1253c219cc68085483ecc831"
+    },
+    {
+      "path": "proofs/single_pair_support_reduction.md",
+      "sha256": "8a8f07b5c9a98ad603a18824240d899a7d145ed1c3cfbc41f05e879e909157c4"
+    },
+    {
+      "path": "proofs/singleton_stationarity_bounds.md",
+      "sha256": "eb35151ca8c098c80e12a413efc89539b91ddaffee18bcec45df523ecd167755"
+    },
+    {
+      "path": "reports/round67_next_steps.md",
+      "sha256": "d996232d86d3c2f98d57da72a4ad54765b116c32d7d11251d71688361e970f2e"
+    }
+  ]
+}

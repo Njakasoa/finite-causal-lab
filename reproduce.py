@@ -156,6 +156,7 @@ def main():
     round_sixty_five = json.loads(command(["-B", "-m", "experiments.round65.reproduce"], echo_output=False))
     round_sixty_six = json.loads(command(["-B", "-m", "experiments.round66.reproduce"], echo_output=False))
     round_sixty_seven = json.loads(command(["-B", "-m", "experiments.round67.reproduce"], echo_output=False))
+    round_sixty_eight = json.loads(command(["-B", "-m", "experiments.round68.reproduce"], echo_output=False))
     round_fifty_five = json.loads(command(["-B", "-m", "experiments.round55.reproduce"], echo_output=False))
     print("Irrational fixed-profile energy, uniqueness and rational bounds: checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
@@ -278,6 +279,7 @@ def main():
                       "uniform_double_link_exclusion": {k:v for k,v in round_sixty_five.items() if k not in ("sha256", "elapsed_seconds")},
                       "pure_line_halfline_exclusion": {k:v for k,v in round_sixty_six.items() if k not in ("sha256", "elapsed_seconds")},
                       "pure_line_full_mass_exclusion": {k:v for k,v in round_sixty_seven.items() if k not in ("sha256", "elapsed_seconds")},
+                      "pure_line_54_55_exclusion": {k:v for k,v in round_sixty_eight.items() if k not in ("sha256", "elapsed_seconds")},
                       "universal_algebraic_witness_audit": {k:v for k,v in round_fifty_five.items() if k not in ("sha256", "elapsed_seconds")},
                       "universal_algebraic_degree_audit": {k:v for k,v in round_fifty_four.items() if k not in ("sha256", "elapsed_seconds")},
                       "nonperiodic_sharp_integer_gap": {k:v for k,v in round_fifty_three.items() if k not in ("sha256", "elapsed_seconds")},
