@@ -1552,3 +1552,45 @@ ClaudeOpus5.5High : un appel604.150s sur1800s ; un Sol6.1Max.
 80identités nouvelles corrigées vérifiées, aucune fermetureπ0/p00.
 Tour41 classé progrès vérifié ;64cas signés ouverts, objectif majeur actif.
 Aucune irrationalité IG, priorité historique ou formalisation compilée.
+
+
+## Jalon42 — déterminant et racine critique des supports bas
+
+FCL198–200 : D>0 sur[0,1), inversion licite surπ0/p00 ; au plus une
+racine critique, simple, présente exactement lorsqueC(1)<0 et située
+dans(1/2,1). Les42simplexes et69300coefficients du déterminant sont
+vérifiés ;1759590coefficients pour chacune des conversions critique
+pleine et demi-intervalle, avec audit explicite du bordλ1/2.
+96mutations de certificats rejetées ; contrats d’ordre, collision et
+complément inclus. Aucun nouveau support entièrement exclu :64restants.
+
+Deux vraies classes IG donnentC<0 àλ=999999/1000000, maisν>1 ;
+la conjecture forte est réfutée sans optimum irrationnel. ClaudeOpus5.5High :
+un appel793.49033227s, délai1800s ; un Sol6.1Max. L’erreur de
+sérialisation tuple/liste est corrigée et l’échec conservé. Les suggestions
+Claude non vérifiées ne sont pas utilisées comme théorèmes.
+
+Rationalité générale, priorité historique et formalisation compilée
+non établies ; objectif majeur actif. Validation ciblée et conservation
+des lots≤41 consignées dans reports/round42_validation.json.
+
+
+## Validation42 ciblée PASS
+
+415tests en50.235s ; contrôleur indépendant LP42 en215.976s ;
+audit root via le nouvel appel réel du lanceur en45.453s. Chaque calcul
+est borné sous600s.103mutations rejetées :96certificats,3manifestes,
+4géométriques.74empreintes root,30fichiers propres et18dépendances
+au manifeste LP42 (inventaires avec recouvrement).
+
+1859fichiers historiques hors suivi/lanceur inchangés ;197affirmations
+antérieures conservées, registre200entrées. Les lots≤41 ne sont pas
+relancés ; dernière validation intégrale historique39. Le replay LP42
+--all est raccordé statiquement au lanceur ; son contrôleur indépendant
+validé et son manifeste sont vérifiés sans reconversion redondante.
+Journal et détails dans reports/round42_validation.json et.log.
+
+ClaudeOpus5.5High : un appel793.490s sur1800s ; un Sol6.1Max.
+Tour42 classé progrès vérifié,64cas signés toujours ouverts. Objectif
+majeur actif ; aucune irrationalité IG, priorité historique ni
+formalisation compilée établies.

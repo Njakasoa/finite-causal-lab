@@ -1,0 +1,9 @@
+{
+  "command": "python3 experiments/round42_lower/check.py --all",
+  "exit_code": 1,
+  "status": "PRESERVED_SERIALIZATION_FAILURE",
+  "error": "ValueError: independent complete reconstruction, all coefficients and zero faces",
+  "cause": "negative_coefficients used tuple pairs in memory and JSON list pairs after decoding",
+  "repair": "Use list pairs in make_certificate; serialized scientific coefficients and all existing certificate files are unchanged",
+  "scientific_conclusion": "No polynomial discrepancy inferred from this serialization rejection; full independent verification must be rerun"
+}

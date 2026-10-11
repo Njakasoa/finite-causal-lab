@@ -1,0 +1,56 @@
+{
+  "collision_contract": "nu=lambda creates no extra active columns at zero or p00, by strict price gaps for every 0<lambda,nu<1",
+  "complements": 4,
+  "elapsed_seconds": 0.0033198839955730364,
+  "margin_identities": 12,
+  "order_contracts": 4,
+  "price_identities": 4,
+  "rows": [
+    {
+      "complement": "twoA",
+      "contained_phases": [
+        -1,
+        0,
+        1
+      ],
+      "event": "zero",
+      "ordering": "A<B",
+      "rank": 6
+    },
+    {
+      "complement": "twoA",
+      "contained_phases": [
+        -1,
+        0,
+        1
+      ],
+      "event": "zero",
+      "ordering": "A>B",
+      "rank": 6
+    },
+    {
+      "complement": "p11",
+      "contained_phases": [
+        1,
+        2,
+        3
+      ],
+      "event": "p00",
+      "ordering": "A<B",
+      "rank": 6
+    },
+    {
+      "complement": "p11",
+      "contained_phases": [
+        1,
+        2,
+        3
+      ],
+      "event": "p00",
+      "ordering": "A>B",
+      "rank": 6
+    }
+  ],
+  "scope": "Contained supports and zero masses included; no conclusion for arbitrary additional columns or other motifs",
+  "status": "PASS"
+}

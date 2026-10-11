@@ -3608,6 +3608,79 @@
         "experiments/round41/coverage_after.json"
       ],
       "novelty": "Huit cas signés supplémentaires exclus ;64restent ouverts dans le catalogue. Rationalité centrale générale, irrationalité IG, priorité historique, portée majeure externe et formalisation compilée non établies."
+    },
+    {
+      "id": "FCL-198",
+      "statement": "LD42 : le déterminant projeté D est strictement positif surλ∈[0,1) pour les deux supports basπ0/p00. L’inversion du système réduit y est licite ; cela ne prouve ni admissibilité ni positivité de la matrice4×4.",
+      "hypotheses": "T3,k1,c=2l−r>0,h=2r−l>0, s±1, huit populations entières positives ; motif1000/P10, x=w=X>max(z,u)>0, λ=z/X,ν=u/X. Support doux contenu dansπ0 oup00 du triangle bas, masses nulles permises. Deux ordres et collisionν=λ couverts ; complément1110/twoA,p11 par changement de marques.",
+      "dependencies": [
+        "TP39/CL40 modèles et marges",
+        "quatre domaines nécessaires,42simplexes",
+        "D/(p+q), degré7×4, p+q>0",
+        "toutes faces nulles exclues par tailles et rapports stricts"
+      ],
+      "status": [
+        "preuve analytique relue Sol6.1Max",
+        "69300coefficients reconstruits par modèle39 et conversion combinatoire indépendante",
+        "240faces,402chaînes orientées et4mutations géométriques",
+        "12identités de marges,4contrats d’ordre et4compléments"
+      ],
+      "evidence": [
+        "proofs/lower_support_determinant.md",
+        "experiments/round42/determinant_verification.json",
+        "experiments/round42/domain_verification.json",
+        "experiments/round42/contract_verification.json",
+        "experiments/round42_lower/ld42_review.md"
+      ],
+      "novelty": "Aucune nouvelle exclusion entière de support ;64cas signés restent ouverts. Rationalité centrale, priorité historique et formalisation compilée non établies."
+    },
+    {
+      "id": "FCL-199",
+      "statement": "LP42 : à profil fixé, C=Nprime D−NDprime a au plus une racine dans(0,1), existant exactement siC(1)<0 ; elle est simple et appartient à(1/2,1). Toute stationnarité complète sur les supports bas doit utiliser cette racine, dont l’admissibilité reste ouverte.",
+      "hypotheses": "T3,k1,c=2l−r>0,h=2r−l>0, s±1, huit populations entières positives ; motif1000/P10, x=w=X>max(z,u)>0, λ=z/X,ν=u/X. Support doux contenu dansπ0 oup00 du triangle bas, masses nulles permises. Deux ordres et collisionν=λ couverts ; complément1110/twoA,p11 par changement de marques.",
+      "dependencies": [
+        "LD42 déterminant strictement positif",
+        "C/(p+q) en Bernsteinλ degré6 : b0>0,b1..b5≥0,b6 libre",
+        "restriction exacteλ=Z/2 et deux bords",
+        "t=λ/(1−λ), somme strictement décroissante"
+      ],
+      "status": [
+        "preuve analytique relue root",
+        "42cartes et1759590coefficients pour chacune des conversions pleine et demi-intervalle",
+        "deux modèles indépendants39/40, identités inverses de conversion",
+        "bordλ1/2 audité explicitement et indépendamment",
+        "96mutations de certificats rejetées"
+      ],
+      "evidence": [
+        "proofs/lower_support_obstruction.md",
+        "experiments/round42_lower/verification_all.json",
+        "experiments/round42_lower/upper_endpoint_verification.json",
+        "experiments/round42_lower/check.py",
+        "reports/round42_review.md"
+      ],
+      "novelty": "Aucune existence de selle déduite de l’unique racine projetée. Dominance, masses et dualité restent nécessaires. Aucune rationalité générale, nouveauté historique ou formalisation compilée."
+    },
+    {
+      "id": "FCL-200",
+      "statement": "La conjecture forte C>0 sur toutλ∈(0,1) est réfutée sur chacun des deux supports bas par une vraie classe de fractions IG. Les points contrôlés ontν>1 et ne sont pas des selles admissibles.",
+      "hypotheses": "π0 : (l,r,a,b,s)=(28,55,15,2,−1),Q≡1380mod2310. p00 : (330001,462001,113333,151667,−1),Q≡200105441376mod457382376003. Valeursλ=1 et999999/1000000, modèle réduit normaliséCL40.",
+      "dependencies": [
+        "fractions IG directement recalculées à partir du calendrier",
+        "populations positives, masses douces≥0, intervalleθ nonvide",
+        "évaluation rationnelle modèle39 indépendant"
+      ],
+      "status": [
+        "quatre évaluations exactes C<0,D>0,NU>NX>0",
+        "deux classes calendrier vérifiées directement sans reconstructeur CRT",
+        "aucun signe flottant utilisé comme preuve"
+      ],
+      "evidence": [
+        "experiments/round42/check_sign_counterexamples.py",
+        "experiments/round42/sign_counterexample_verification.json",
+        "proofs/lower_support_obstruction.md",
+        "reports/round42_review.md"
+      ],
+      "novelty": "Réfutation de conjecture intermédiaire uniquement. Aucun optimum IG irrationnel, aucune nouvelle énergie globale ni exclusion de support."
     }
   ]
 }

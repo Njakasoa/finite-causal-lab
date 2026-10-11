@@ -1,5 +1,15 @@
 # finite-causal-lab
 
+**Les supports bas admettent au plus un candidat critique.**
+[LD42](proofs/lower_support_determinant.md) rend leur système projeté
+inversible ; [LP42](proofs/lower_support_obstruction.md) impose une unique
+racine éventuelle, simple, avecλ>1/2 etC(1)<0. Deux vraies classes IG
+réfutent la positivité universelle deC, mais leurs points contrôlés sont
+inadmissibles comme optima. Les64cas signés restent ouverts.
+Voir la [revue42](reports/round42_review.md). Rationalité centrale,
+nouveauté historique et portée majeure restent non établies.
+Validation ciblée42 PASS :415tests et103mutations rejetées.
+
 **Le support central p01 est exclu dans l’ordre u≤z.**
 [CL41](proofs/central_p01_events.md) utilise une identité d’adjugée sans
 division et184800coefficients exacts sur112simplexes. Les masses nulles,
