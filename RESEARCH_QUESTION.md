@@ -1713,3 +1713,42 @@ pourMH48 et la contre-revuep11 ; aucunAstra. Nouvelle consigne utilisateur
 persistante : **aucune limite de durée pour les prochains appelsClaude**,
 sans interrompre ni relancer le processus lors des retours d'observation.
 Les expériencesPython gardent leurs plafonds individuels sous600s.
+
+
+## Jalon49 — fermeture du catalogue hors collision
+
+ML49/FCL209, P01L49/FCL210 etP01H49/FCL211 utilisent les contraintes
+quadratiquesQmass=−τNX²mass≤0 avecCν=0, sans division parD ouNX.
+Les2178540coefficients sont reconstruits indépendamment sur47cartes,
+1457faces paramétriques contrôlées ; les géométriesp01 sont auditées.
+EX49/FCL212, proposé parClaude49 puis contre-relu, imposeX≥2/3 sous
+λ≤1/4, contrairement àEG40 etST ;22identités exactes et huitmutations.
+
+La couverture exacte ferme14cas signés nouveaux :ML49:4,P01L49:2,
+P01H49:4,EX49:4. Le catalogue240 horscollision ne contient plus de cas
+ouvert. Cela ne constitue pas encore une rationalité centrale générale :
+collisions complètes, réduction globale des motifs et frontières doivent
+être raccordées. Aucune priorité historique ni formalisation compilée.
+Objectif majeur actif ; suite dansreports/round49_next_steps.md.
+
+UnSol6.1Max réutilisé etunClaudeOpus5.5High ; aucunAstra. L'uniqueappel
+Claude autorisé49 a terminé normalement en408,152s, sans limite de durée.
+Les plafondsPython restent inférieurs à600s. Les échecs de degré, de
+normalisation et de marges ont été rejetés avant certification et conservés.
+Validation ciblée du raccord global en préparation ; aucun lot≤48 modifié.
+
+
+## Validation49 finale PASS
+
+Les sept nouveaux contrôles sont réellement exécutés depuis le raccord du
+lanceur global :329,144s,2178540coefficients,1457faces,124identités et
+81mutations rejetées. Les208affirmations antérieures et2255fichiers
+historiques hors sixsuivi/lanceur restent préservés ;registre212. La suite
+historique415tests dujalon45 n'est pas relancée, ses sources sont inchangées.
+Les deuxcontre-revuesSol et les deuxrevuesroot sont favorables. Tous les
+calculs49 sont terminés, chacun sous600s ;Claude49 a terminé sans timeout.
+
+Le catalogue240horscollision est fermé :14nouveauxcas exclus,0restant.
+Cette clôture régionale ne prouve pas encore la rationalité générale,
+ni une priorité historique. L'objectif majeur reste actif ; le prochain
+raccord porte sur la collision complète et les autres branches globales.

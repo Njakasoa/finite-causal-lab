@@ -3887,6 +3887,104 @@
         "experiments/round48/coverage_after.json"
       ],
       "novelty": "Preuve analytique et vérification rationnelle exacte ; pas de formalisation compilée, rationalité centrale générale ni priorité historique établies."
+    },
+    {
+      "id": "FCL-209",
+      "statement": "ML49 : exclusion complète p10/A<B bas/s− avec MS46, par contrainte quadratique de masse sans division.",
+      "hypotheses": "InterfaceIG/CP inchangée ; T3,k1,c,h>0,huitpopulations entières positives,motifdur1000/P10 oucomplément, x=w=X>u>z>0, supportdoux contenu dans celui du théorème ; masses nulles admises.",
+      "dependencies": [
+        "TP39 etST : ν>1/3 pourλ<ν",
+        "Stationnarité complète impliqueCν=0 par adjugée sans divisionD,NX",
+        "Correcteurs Qmass=−τNX²mass≤0, τ>0 etmass≥0",
+        "Positivité Bernstein sur toutes les faces physiques des domaines nécessaires"
+      ],
+      "status": [
+        "preuve analytique et contrôle rationnel exact",
+        "622440coefficients reconstruits indépendamment",
+        "403faces,18identités,25mutations ;13cartes complètent les17cartesMS46."
+      ],
+      "evidence": [
+        "proofs/middle_low_minus_obstruction.md",
+        "experiments/round49_critical/certificate.json",
+        "experiments/round49_critical/verification.json",
+        "experiments/round49/root_review.md",
+        "experiments/round49/contract_verification.json"
+      ],
+      "novelty": "Exclusion régionale, sans formalisation compilée ni priorité historique. Fermeture du catalogue hors collision distincte de rationalité générale."
+    },
+    {
+      "id": "FCL-210",
+      "statement": "P01L49 : exclusion p01/A<B bas/s− sur les17cartes nécessaires.",
+      "hypotheses": "InterfaceIG/CP inchangée ; T3,k1,c,h>0,huitpopulations entières positives,motifdur1000/P10 oucomplément, x=w=X>u>z>0, supportdoux contenu dans celui du théorème ; masses nulles admises.",
+      "dependencies": [
+        "TP39 etST : ν>1/3 pourλ<ν",
+        "Stationnarité complète impliqueCν=0 par adjugée sans divisionD,NX",
+        "Correcteurs Qmass=−τNX²mass≤0, τ>0 etmass≥0",
+        "Positivité Bernstein sur toutes les faces physiques des domaines nécessaires"
+      ],
+      "status": [
+        "preuve analytique et contrôle rationnel exact",
+        "813960coefficients reconstruits indépendamment",
+        "527faces,24identités,17évaluations,29mutations avec audit géométrique ;lignes20,01,11 explicites."
+      ],
+      "evidence": [
+        "proofs/p01_low_minus_obstruction.md",
+        "experiments/round49_p01_certificate/certificate.json",
+        "experiments/round49_p01_certificate/verification.json",
+        "experiments/round49/root_review.md",
+        "experiments/round49/contract_verification.json"
+      ],
+      "novelty": "Exclusion régionale, sans formalisation compilée ni priorité historique. Fermeture du catalogue hors collision distincte de rationalité générale."
+    },
+    {
+      "id": "FCL-211",
+      "statement": "P01H49 : exclusion p01/A<B haut pour les deux signes, via correcteurs ligne11 etcube001.",
+      "hypotheses": "InterfaceIG/CP inchangée ; T3,k1,c,h>0,huitpopulations entières positives,motifdur1000/P10 oucomplément, x=w=X>u>z>0, supportdoux contenu dans celui du théorème ; masses nulles admises.",
+      "dependencies": [
+        "TP39 etST : ν>1/3 pourλ<ν",
+        "Stationnarité complète impliqueCν=0 par adjugée sans divisionD,NX",
+        "Correcteurs Qmass=−τNX²mass≤0, τ>0 etmass≥0",
+        "Positivité Bernstein sur toutes les faces physiques des domaines nécessaires"
+      ],
+      "status": [
+        "preuve analytique et contrôle rationnel exact",
+        "742140coefficients reconstruits indépendamment",
+        "527faces,36identités de projection et24identités de marges/directions ;17évaluations,14mutations avec géométrie.",
+        "contre-revue analytique Sol6.1Max favorable"
+      ],
+      "evidence": [
+        "proofs/p01_high_obstruction.md",
+        "experiments/round49_p01_high/certificate.json",
+        "experiments/round49_p01_high/verification.json",
+        "experiments/round49/root_review.md",
+        "experiments/round49/contract_verification.json",
+        "experiments/round49_p01_high/sol_review.md"
+      ],
+      "novelty": "Exclusion régionale, sans formalisation compilée ni priorité historique. Fermeture du catalogue hors collision distincte de rationalité générale."
+    },
+    {
+      "id": "FCL-212",
+      "statement": "EX49 : exclusion du support extrême twoA haut, deux signes et tous ordres, par contradiction X≥2/3 etX≤1/2.",
+      "hypotheses": "InterfaceIG/CP inchangée ; T3,k1,c,h>0,huitpopulations entières positives,motifdur1000/P10 oucomplément, x=w=X>max(z,u)>0 ; supportdoux contenu dans cube110,101,011,111 etlignes20,21, masses nulles admises.",
+      "dependencies": [
+        "EG40 : λ<1/4 à une selle, matrices singulières incluses",
+        "ST : X≤1/2",
+        "Identité résidu_z−ρrésidu_y et décomposition signée deΦ ⇒ X≥2/3"
+      ],
+      "status": [
+        "preuve analytique proposée parClaude49 etcontre-relueSol6.1Max",
+        "22identités rationnelles reconstruites indépendamment,8mutations rejetées",
+        "quatre nouveauxcas signés exclus ;avecML49,P01L49,P01H49,aucuncas horscollision restant"
+      ],
+      "evidence": [
+        "proofs/extreme_stationarity_obstruction.md",
+        "experiments/round49_extreme/audit.py",
+        "experiments/round49_extreme/verification.json",
+        "experiments/round49_extreme/sol_review.md",
+        "experiments/round49_claude/provenance.json",
+        "experiments/round49/coverage_after.json"
+      ],
+      "novelty": "Aucun texteprimaire nouveau audité ; aucune priorité historique, rationalité générale ouformalisation compilée revendiquée."
     }
   ]
 }

@@ -1,5 +1,17 @@
 # finite-causal-lab
 
+**Le catalogue de 240 cas hors collision est maintenant entièrement couvert.**
+Les quatre résultats49 ferment les14cas signés restants :
+[ML49](proofs/middle_low_minus_obstruction.md),
+[P01L49](proofs/p01_low_minus_obstruction.md),
+[P01H49](proofs/p01_high_obstruction.md) et
+[EX49](proofs/extreme_stationarity_obstruction.md).
+Les trois certificats totalisent2178540coefficients reconstruits indépendamment.
+EX49 apporte une contradiction analytique :X≥2/3 contreX≤1/2.
+Les collisions actives complètes et le raccord vers la rationalité générale
+restent à traiter. Aucune nouveauté historique revendiquée.
+Voir la [revue49](reports/round49_review.md) et les [étapes suivantes](reports/round49_next_steps.md).
+
 **Deux obstructions critiques réduisent le catalogue de 34 à 14 cas ouverts.**
 [MH48](proofs/middle_high_plus_obstruction.md) ferme p10/A<B haut/s+ ;
 [P1148](proofs/central_p11_obstruction.md) exclut p11 dans les deux ordres
