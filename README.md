@@ -1,5 +1,15 @@
 # finite-causal-lab
 
+**Les deux supports bas sont entièrement exclus sous leur contrat.**
+[LB43](proofs/lower_physical_obstruction.md) combine la racine unique42
+avec un certificat conditionnel : toute racine impose u>x, incompatible
+avec la branche.64260coefficients nouveaux sont vérifiés indépendamment.
+Les masses nulles, les deux ordres et le complément sont inclus ;24cas
+signés supplémentaires sont exclus,40restent ouverts.
+Voir la [revue43](reports/round43_review.md). La rationalité centrale
+générale et la nouveauté historique restent ouvertes.
+Validation ciblée43 PASS :415tests et39mutations rejetées.
+
 **Les supports bas admettent au plus un candidat critique.**
 [LD42](proofs/lower_support_determinant.md) rend leur système projeté
 inversible ; [LP42](proofs/lower_support_obstruction.md) impose une unique

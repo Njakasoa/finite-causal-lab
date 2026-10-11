@@ -132,6 +132,8 @@ def main():
     round_forty_one_central = json.loads(command(["-B", "experiments/round41_central/reproduce.py", "--all"], echo_output=False))
     round_forty_two = json.loads(command(["-B", "-m", "experiments.round42.reproduce"], echo_output=False))
     round_forty_two_lower = json.loads(command(["-B", "experiments/round42_lower/reproduce.py", "--all"], echo_output=False))
+    round_forty_three = json.loads(command(["-B", "-m", "experiments.round43.reproduce"], echo_output=False))
+    round_forty_three_terminal = json.loads(command(["-B", "experiments/round43_lower/reproduce.py", "--all"], echo_output=False))
     print("Irrational fixed-profile energy, uniqueness and rational bounds: checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
                       "first_round_verified_cases": len(result["verified_cases"]),
@@ -235,6 +237,8 @@ def main():
                       "p01_order_obstruction_certificates": round_forty_one_central,
                       "lower_support_audit": {k:v for k,v in round_forty_two.items() if k not in ("sha256", "elapsed_seconds")},
                       "lower_critical_certificates": round_forty_two_lower,
+                      "lower_physical_obstruction_audit": {k:v for k,v in round_forty_three.items() if k not in ("sha256", "elapsed_seconds")},
+                      "lower_terminal_certificates": round_forty_three_terminal,
                       "total_seconds": round(time.perf_counter() - started, 3)}, indent=2))
 
 

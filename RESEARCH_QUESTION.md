@@ -1594,3 +1594,40 @@ ClaudeOpus5.5High : un appel793.490s sur1800s ; un Sol6.1Max.
 Tour42 classé progrès vérifié,64cas signés toujours ouverts. Objectif
 majeur actif ; aucune irrationalité IG, priorité historique ni
 formalisation compilée établies.
+
+
+## Jalon43 — exclusion complète des supports bas sous contrat
+
+FCL201/LB43 : l’unique racine critique possible surπ0/p00 imposeG>0,
+doncU>X ; elle viole la dominance exigée. H=L+G>0sur[1/2,1) et
+C(1)<0⇒G(1)>0 permettent la contradiction par continuité et l’identité
+CS²=D²dsL au lieuG=0. ds>0 est analytique ; aucune division parS.
+
+Les64260coefficients nouveaux sont vérifiés indépendamment ;36mutations
+scientifiques rejetées.24cas signés supplémentaires exclus,40restants,
+20aprèscomplément. Les autres supports et la rationalité générale
+restent ouverts. Aucune nouveauté historique ni formalisation compilée.
+ClaudeOpus5.5High : un appel770.671s sur1800s ; un Sol6.1Max.
+Objectif majeur actif ; validation ciblée dans reports/round43_validation.json.
+
+
+## Validation43 ciblée PASS
+
+415tests en50.030s ; H contrôlé indépendamment en196.802s ; contrôle
+terminal initial8.964s puis nouvel appel réel du lanceur validé. Chaque
+calcul reste sous600s.64260coefficients nouveaux,39mutations distinctes
+rejetées :14H,22terminales,3manifestes.35empreintes root ;13fichiers
+propres et22dépendances dans le manifeste terminal, avec recouvrements.
+
+1938fichiers historiques hors suivi/lanceur inchangés ;200affirmations
+antérieures préservées, registre201. Les lots≤42 ne sont pas relancés ;
+la dernière validation historique intégrale reste39. Le nouveau mode
+root complet est raccordé statiquement ; sa baseline est exécutée et
+le contrôle H déjà effectué n’est pas répété. Le nouvel appel terminal
+--all est réellement exécuté depuis le lanceur. Voir rapports43.
+
+ClaudeOpus5.5High : un appel770.671s sur1800s ; un Sol6.1Max.
+Tour43 classé progrès vérifié :24cas signés nouveaux exclus,40restants.
+Prochaine cible : p10/A<B, avecν>λ, sans transférer gratuitement
+l’unicité LP42 à ces supports. Rationalité générale, priorité historique
+et portée majeure externe restent ouvertes ; objectif majeur actif.
