@@ -4,6 +4,19 @@ Un laboratoire exact sur la simplification des processus finis sous expériences
 adaptatives : erreurs garanties, mémoire persistante et composition.
 
 
+**Deux nouvelles familles de supports centraux sont exclues.**
+[EG40](proofs/extreme_two_pair_bound.md) impose λ<1/4 au support extrême
+π2λ, puis exclut l’ordre u≤z. [CL40](proofs/central_line_events.md)
+exclut le support de ligne p10 dans cet ordre, par une partition exacte
+des intervalles. Les cas singuliers sont traités ; une collision n’est
+couverte que sous l’hypothèse explicite de support contenu. Le catalogue
+conserve72cas signés ouverts, contre100 avant ce tour.
+Voir la [revue40](reports/round40_review.md). La rationalité centrale
+générale, la nouveauté historique et la portée majeure restent ouvertes.
+Validation ciblée40 PASS :415tests,59mutations rejetées et nouveaux
+certificats reproduits ; les anciens résultats scientifiques sont inchangés.
+
+
 **Une famille de supports centraux est exclue sans recherche bornée.**
 La [preuve TP39](proofs/central_two_pair_general.md) classe120 phases et
 exclut le support doux du prixπ=λ ainsi que ses sous-supports :24 phases,

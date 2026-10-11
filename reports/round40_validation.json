@@ -1,0 +1,140 @@
+{
+  "base": "a5f0afcfbc4644eb910048fe5903dc8ebea341c4",
+  "elapsed_seconds": 280.68640277400846,
+  "historical_tracked_files_unchanged": 1700,
+  "max_simultaneous_children": 1,
+  "new_integration_results": {
+    "round_forty": {
+      "claude_calls": 1,
+      "claude_generic_identities": 100,
+      "elapsed_seconds": 34.61616322401096,
+      "extreme_gap_coefficients": 2640,
+      "geometry_domains": 6,
+      "geometry_simplexes": 38,
+      "large_central_certificates": "separate per-domain jobs",
+      "line_gap_coefficients": 47520,
+      "root_mutations_rejected": 8,
+      "status": "PASS"
+    },
+    "round_forty_baseline": {
+      "cases": 16,
+      "elapsed_seconds": 78.81607184300083,
+      "identities": 112,
+      "kind": "baseline",
+      "mutations_rejected": 3,
+      "rational_reconstructions": 144,
+      "status": "PASS"
+    },
+    "round_forty_domains": [
+      {
+        "basis_count": 432150,
+        "charts": 10,
+        "elapsed_seconds": 33.27634903199214,
+        "identities": "complete Bernstein inverse on critical and gap for every simplex, exact positive denominator factors, exhaustive zero-face restrictions",
+        "kind": "domain",
+        "model": "independent frozen round39 outer products; builder uses pair differences40",
+        "mutation_names": [
+          "version",
+          "sign domain",
+          "triangle domain",
+          "lambda interval",
+          "domain fingerprint",
+          "positive factor removal",
+          "missing simplex",
+          "duplicated simplex",
+          "coefficient fingerprint",
+          "positive normalization",
+          "polynomial degree",
+          "unexcluded zero face"
+        ],
+        "mutations_rejected": 12,
+        "s": -1,
+        "status": "PASS",
+        "triangle": "low"
+      },
+      {
+        "basis_count": 691440,
+        "charts": 16,
+        "elapsed_seconds": 49.54197806000593,
+        "identities": "complete Bernstein inverse on critical and gap for every simplex, exact positive denominator factors, exhaustive zero-face restrictions",
+        "kind": "domain",
+        "model": "independent frozen round39 outer products; builder uses pair differences40",
+        "mutation_names": [
+          "version",
+          "sign domain",
+          "triangle domain",
+          "lambda interval",
+          "domain fingerprint",
+          "positive factor removal",
+          "missing simplex",
+          "duplicated simplex",
+          "coefficient fingerprint",
+          "positive normalization",
+          "polynomial degree",
+          "unexcluded zero face"
+        ],
+        "mutations_rejected": 12,
+        "s": -1,
+        "status": "PASS",
+        "triangle": "high"
+      },
+      {
+        "basis_count": 86430,
+        "charts": 2,
+        "elapsed_seconds": 8.003631037994637,
+        "identities": "complete Bernstein inverse on critical and gap for every simplex, exact positive denominator factors, exhaustive zero-face restrictions",
+        "kind": "domain",
+        "model": "independent frozen round39 outer products; builder uses pair differences40",
+        "mutation_names": [
+          "version",
+          "sign domain",
+          "triangle domain",
+          "lambda interval",
+          "domain fingerprint",
+          "positive factor removal",
+          "missing simplex",
+          "duplicated simplex",
+          "coefficient fingerprint",
+          "positive normalization",
+          "polynomial degree",
+          "unexcluded zero face"
+        ],
+        "mutations_rejected": 12,
+        "s": 1,
+        "status": "PASS",
+        "triangle": "low"
+      },
+      {
+        "basis_count": 345720,
+        "charts": 8,
+        "elapsed_seconds": 27.26297705101024,
+        "identities": "complete Bernstein inverse on critical and gap for every simplex, exact positive denominator factors, exhaustive zero-face restrictions",
+        "kind": "domain",
+        "model": "independent frozen round39 outer products; builder uses pair differences40",
+        "mutation_names": [
+          "version",
+          "sign domain",
+          "triangle domain",
+          "lambda interval",
+          "domain fingerprint",
+          "positive factor removal",
+          "missing simplex",
+          "duplicated simplex",
+          "coefficient fingerprint",
+          "positive normalization",
+          "polynomial degree",
+          "unexcluded zero face"
+        ],
+        "mutations_rejected": 12,
+        "s": 1,
+        "status": "PASS",
+        "triangle": "high"
+      }
+    ]
+  },
+  "returncode": 0,
+  "scope": "targeted round40 integration plus entire unit suite; historical scientific files verified unchanged, historical experiments not rerun",
+  "test_seconds": 48.829,
+  "tests": 415,
+  "timeout_per_child_seconds": 600
+}

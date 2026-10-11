@@ -3515,6 +3515,70 @@
         "experiments/round39/root_audit.md"
       ],
       "novelty": "Obstruction de supports seulement. Autres événements doux, une seule paire dure, rationalité centrale générale, priorité historique et portée majeure externe non établis. Aucun optimum IG irrationnel ; aucune formalisation compilée."
+    },
+    {
+      "id": "FCL-195",
+      "statement": "EG40 : sur le support doux haut du prixπ=2λ du motif dur1000/P10, toute selle globale à deux paires doit vérifier λ<1/4. L’ordreν≤λ est donc exclu, collision comprise, ainsi que le support complémentaire1110. Les matrices réduites singulières sont incluses.",
+      "hypotheses": "T3,k1,c=2l−r>0,h=2r−l>0, huit catégories de populations entières positives, s±1, X=x=w>max(z,u)>0, λ=z/X,ν=u/X. Couplage doux contenu dans cube110/101/011/111 et lignes20/21 ; cellules supplémentaires aux autres événements forcées nulles pour appliquer le résultat.",
+      "dependencies": [
+        "TP39",
+        "CL40 reconstruction par différences de paires",
+        "ST et borne X≤1/2",
+        "deux domaines nécessaires à un simplexe chacun",
+        "NU−NX strictement positif surλ∈[1/4,1]",
+        "adjugée pour D=0"
+      ],
+      "status": [
+        "preuve analytique relue root et Sol6.1Max",
+        "14 identités polynomiales contre le modèle gelé",
+        "2640 coefficients Bernstein contrôlés par conversion combinatoire indépendante",
+        "4 mutations de coefficients/échelles rejetées",
+        "domaines reconstruits et couverture géométrique indépendante"
+      ],
+      "evidence": [
+        "proofs/extreme_two_pair_bound.md",
+        "experiments/round40/extreme_gap_verification.json",
+        "experiments/round40/check_extreme_gap.py",
+        "experiments/round40/domain_verification.json",
+        "experiments/round40/extreme_mass_attempt.json",
+        "experiments/round40_central/eg40_review.md"
+      ],
+      "novelty": "L’ordreλ<ν reste ouvert sousλ<1/4. Aucune exclusion générale p11 ni rationalité centrale, irrationalité IG, priorité historique ou formalisation compilée revendiquée."
+    },
+    {
+      "id": "FCL-196",
+      "statement": "CL40.3 : aucun point-selle global du motif dur1000/P10 avec x=w>max(z,u)>0 et u≤z ne peut avoir son couplage doux contenu dans le support p10/A>B, pour les deux triangles et les deux signes. Le complément1110/p01 est également exclu. Les matrices singulières et les collisions sous support contenu sont incluses.",
+      "hypotheses": "T3,k1,c,h>0, huit populations entières positives ; support doux cube100/110/101 en bas ou110/101/011 en haut, lignes10/20/11. Masses nulles autorisées. À u=z les colonnes supplémentaires de la collision doivent être nulles. Aucun résultat sur l’ordre u>z ni sur la collision active complète.",
+      "dependencies": [
+        "TP39",
+        "ST et CO : λ≥(l+r)/(4l+r)>1/3",
+        "CL40.1–2 : reconstruction des masses et équation critique",
+        "quatre relaxations nécessaires couvertes par36simplexes",
+        "Pcrit>0 sur(1/3,1/2)",
+        "NU−NX>0 sur[1/2,1)",
+        "adjugée pour D=0",
+        "complémentation et inclusion des supports"
+      ],
+      "status": [
+        "preuve analytique relue root et Sol6.1Max",
+        "112 identités polynomiales et144 reconstructions rationnelles",
+        "1555740 coefficients reconstruits indépendamment avec identités inverses",
+        "48 mutations rejetées par les quatre contrôleurs",
+        "couverture indépendante des36simplexes et contrôle direct des47520coefficients de gap et de toutes leurs faces nulles"
+      ],
+      "evidence": [
+        "proofs/central_line_events.md",
+        "experiments/round40_central/certificate_tools.py",
+        "experiments/round40_central/check.py",
+        "experiments/round40_central/verification_s-1_low.json",
+        "experiments/round40_central/verification_s-1_high.json",
+        "experiments/round40_central/verification_s1_low.json",
+        "experiments/round40_central/verification_s1_high.json",
+        "experiments/round40/domain_verification.json",
+        "experiments/round40/line_gap_verification.json",
+        "experiments/round40/coverage_after.json"
+      ],
+      "novelty": "20 cas signés supplémentaires exclus après les exclusions affines etTP39, plus8parEG40. Il reste72cas signés dans ce catalogue. Rationalité centrale générale, optimum IG irrationnel, nouveauté historique et formalisation compilée non établis."
     }
   ]
 }

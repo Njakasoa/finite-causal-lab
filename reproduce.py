@@ -121,6 +121,13 @@ def main():
                             "--s", str(sign), "--triangle", triangle], echo_output=False))
         for sign, triangle in ((-1, "low"), (-1, "high"), (1, "low"), (1, "high"))
     ]
+    round_forty = json.loads(command(["-B", "-m", "experiments.round40.reproduce"], echo_output=False))
+    round_forty_baseline = json.loads(command(["-B", "experiments/round40_central/reproduce.py", "--baseline"], echo_output=False))
+    round_forty_domains = [
+        json.loads(command(["-B", "experiments/round40_central/reproduce.py",
+                            "--s", str(sign), "--triangle", triangle], echo_output=False))
+        for sign, triangle in ((-1, "low"), (-1, "high"), (1, "low"), (1, "high"))
+    ]
     print("Irrational fixed-profile energy, uniqueness and rational bounds: checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
                       "first_round_verified_cases": len(result["verified_cases"]),
@@ -217,6 +224,9 @@ def main():
                       "two_pair_soft_phase_audit": {k:v for k,v in round_thirty_nine.items() if k not in ("sha256", "elapsed_seconds")},
                       "two_pair_soft_phase_baseline": round_thirty_nine_baseline,
                       "soft_cube_price_event_exclusion": round_thirty_nine_domains,
+                      "extreme_and_line_support_audit": {k:v for k,v in round_forty.items() if k not in ("sha256", "elapsed_seconds")},
+                      "line_support_model_baseline": round_forty_baseline,
+                      "line_support_exclusion": round_forty_domains,
                       "total_seconds": round(time.perf_counter() - started, 3)}, indent=2))
 
 
