@@ -1,5 +1,26 @@
 # Question formelle — mémoire finie et préparations quelconques
 
+## Jalon63 — les quatre cartes strictes pure cube sont exclues
+
+Les cartes78,79,218,219 sont désormais exclues pour les deux signes comme
+points-selles énergétiques globaux sous IG/CP/PB. La nouvelle borne ST63
+et des polynômes tangentiels strictement positifs ferment les six cas qui
+restaient après79. Pour78−, le seul profil possible avec r=3 est non CP ;
+le domaine r≥4 est traité uniformément. Masses nulles et matrices singulières
+restent incluses.
+
+Le nouveau certificat couvre106simplexes :1033032coefficients rationnels
+non négatifs, avec contrôle strict des3286faces et contre-audit indépendant
+des transformations et de la couverture géométrique. Les preuves analytiques
+sont contre-relues ; aucune formalisation compilée n'est annoncée.
+
+Ce résultat ferme la sous-branche pure cube1000 étudiée, pas toutes les faces
+à une paire dure. H0∪H1 reste ouvert, la borne universelle32 inchangée et
+la portée majeure non établie. Quatre replays scientifiques sont intégrés
+au lanceur global ; registre238,236anciennes affirmations préservées.
+Voir reports/round63_validation.json, reports/round63_review.md et
+experiments/round63_review/card78_obstruction.md.
+
 ## Jalon62 — carte79 exclue uniformément, masses nulles comprises
 
 PC62.79 exclut la carte pure cube79 pour les deux signes. Le signe négatif

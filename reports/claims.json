@@ -4518,6 +4518,55 @@
         "experiments/round62_uniform/reconstruction.md"
       ],
       "novelty": "Obstruction spécifique interne, sans priorité historique établie. Les cartes78,218,219 restent ouvertes ; couverture H0∪H1 et percée majeure non établies."
+    },
+    {
+      "id": "FCL-237",
+      "statement": "PC63.218–219 : aucune des cartes strictes pure cube218 et219 ne peut porter un point-selle énergétique global canonique, pour les deux signes ; masses nulles et matrices singulières incluses.",
+      "hypotheses": "Contrat IG/CP/PB ; T3, groupesA2/S1, huit populations entières positives,2l>r et2r>l ; x=w=X>max(z,u)>0,y=2X−zu/X ; supports explicités dans uniform_obstruction.md.",
+      "dependencies": [
+        "ST63 : b≥(p+q)/(3q), issu de CO.1 avec somme des compagnons de largeurX",
+        "Stationnarité tangentielle Ga=0 sans inversion de matrice",
+        "Quatre polytopes de profils couvrant83simplexes ;664664coefficients Bernstein non négatifs et2573faces strictes"
+      ],
+      "status": [
+        "Preuve analytique uniforme conditionnée aux supports",
+        "Reconstruction catégorielle et contrôles géométriques exacts indépendants",
+        "Contre-audit root des substitutions ST, affines et de la conversion inverse favorable",
+        "Pas de formalisation compilée"
+      ],
+      "evidence": [
+        "experiments/round63_margins/uniform_obstruction.md",
+        "experiments/round63_margins/singleton_bound.md",
+        "experiments/round63_margins/verification.json",
+        "experiments/round63_review/transforms_report.json"
+      ],
+      "novelty": "Obstruction interne précisément délimitée ; aucune priorité historique ni percée majeure établie. Pas de nouvel audit bibliographique."
+    },
+    {
+      "id": "FCL-238",
+      "statement": "PC63.78 exclut la carte stricte pure cube78 pour les deux signes dans les classes CP. Avec PC62.79 et PC63.218–219, les quatre cartes pure cube1000 étudiées sont exclues uniformément ; cela ne constitue pas une couverture de toutes les faces à une paire dure.",
+      "hypotheses": "Contrat IG/CP/PB ; T3, groupesA2/S1, huit populations entières positives,2l>r et2r>l ; x=w=X>max(z,u)>0,y=−zu/X ; supports de card78_obstruction.md. Masses nulles et matrices singulières admises. Réalisation CP explicitement nécessaire au rejet arithmétique r=3.",
+      "dependencies": [
+        "Marges exactes et AR52 :78−,r3 force(3,3,1,2,−1), impossible car6Q≡10(mod9)",
+        "ST63 et identités Ga=Gb=0 sans déterminant",
+        "Ga−(b/2)Gb>0 pour78+ sur6simplexes",
+        "Ga−(3b/5)Gb>0 pour78−,r≥4 sur17simplexes"
+      ],
+      "status": [
+        "Preuve analytique uniforme et368368coefficients Bernstein rationnels pour78±",
+        "Couvertures géométriques et transformations indépendamment vérifiées ;713faces strictes ou physiquement exclues",
+        "Contre-revue Sol6.1Max favorable ; replays ciblés via le lanceur global",
+        "Pas de formalisation compilée ; alignement universel ouvert"
+      ],
+      "evidence": [
+        "experiments/round63_review/card78_obstruction.md",
+        "experiments/round63_margins/integer78_notes.md",
+        "experiments/round63_review/check_negative78.py",
+        "experiments/round63_review/negative78_report.json",
+        "experiments/round63_review/transforms_report.json",
+        "reports/round63_validation.json"
+      ],
+      "novelty": "Fermeture interne du sous-problème pure cube ; aucune priorité historique ou portée majeure établie. H0∪H1 reste ouvert et la borne universelle32 inchangée."
     }
   ]
 }
