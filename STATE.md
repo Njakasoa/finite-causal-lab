@@ -1,5 +1,47 @@
 # État reprenable — 12 octobre 2026
 
+## Jalon 73 — complément d’audit public OpenAI math
+
+Deux agents Luna Max ont examiné la mémoire finie (famille 140), le transport
+Monge/Coulomb 373, Brenier 374 et des certificats 087, au commit public
+fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb. Ce complément préserve l’audit
+antérieur. Sources primaires et passages de preuve ciblés lus ; aucun
+théorème externe global certifié ni compilation Lean.
+
+FCL-247 conserve trois contre-exemples rationnels classiques : marginales
+identiques sans lois signal-message identiques ; succès uniforme après
+moyenne sur les graines sans graine fixe universelle ; impossibilité de partage
+par carte déterministe malgré un noyau stochastique réalisable. La borne
+sur l’état terminal de la famille 140 ne borne pas notre transcript complet. Un test
+de capacité de branches demanderait un support local certifié ; les coupes
+ordinaires sont déjà des conséquences de nos marges.
+
+Claude Opus 5.5 High a terminé une contrelecture favorable des deux
+lemmes publics sous leurs hypothèses. La revue souligne l’indépendance
+conjointe, les lois de paires et le prior conditionnel ; fixer une graine
+préserve un succès moyen, sans fournir une graine universelle pour chaque
+signal. Aucun théorème gaussien global n’est certifié par cette revue.
+Le seul prompt envoyé à Claude contient des extraits publics ; outils
+désactivés, timeout de 3 600 s. L’échec initial par plafond de sortie est archivé et
+une unique relance du même payload a augmenté le plafond de sortie.
+Aucun envoi du prompt interne 68. Aucun code tiers exécuté ni installation.
+Pour les prochaines tâches approfondies, préférence utilisateur : Claude
+Opus 5.5 High avec timeout de 3 600 s ; agents Codex de recherche Sol 6.1
+Max. Luna Max reste réservé ici à l’audit documentaire demandé.
+
+Les résultats72 restent inchangés : 30 mixtes ouvertes, 26 hors H0∪H1,
+158 sans circuit, populations absentes et raccord global ouverts ; borne 32
+et degré maximal certifié 6 inchangés. Aucune priorité historique nouvelle
+ou percée majeure établie. Objectif majeur actif. Voir
+reports/round73_openai_math_audit.md et experiments/round73/session.md.
+
+Validation73 finale PASS : trois contre-exemples rejoués depuis le
+raccord global en 1.937 s ; 10 410 empreintes publiques vérifiées,
+3 535 fichiers historiques hors suivi et 246 affirmations préservés.
+Registre247, inventaire3577. Le comptage ne vaut pas audit exhaustif des
+sources. Voir reports/round73_validation.json et
+experiments/round73/session_terminal.md. Tous les agents73 ont terminé.
+
 ## Jalon 72 — douze cartes mixtes exclues uniformément
 
 CO72/FCL-246 exclut les cartes 50, 52, 53, 74, 75, 76, 77, 107, 108,

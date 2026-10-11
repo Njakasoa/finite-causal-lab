@@ -1,0 +1,41 @@
+{
+  "status": "COMPLETED_SCOPED_REVIEW_NO_GLOBAL_THEOREM_CERTIFIED",
+  "terminal": true,
+  "first_attempt_failed_without_review": true,
+  "scientific_result_imported_as_proof": false,
+  "private_lab_content_transmitted": false,
+  "actual_model": "claude-opus-5-5",
+  "effort": "high",
+  "timeout_seconds": 3600,
+  "tools_enabled": false,
+  "prompt_sha256": "c942c33d30b7794629d1360d66e035c86e7ec63200b36a0c00c430c3dc54e8fb",
+  "first_attempt": {
+    "returncode": 1,
+    "elapsed_seconds": 642.9033224829764,
+    "timed_out": false,
+    "max_output_tokens": 16000,
+    "failure": "max_output_tokens reached during reasoning; no scientific review",
+    "result_sha256": "76400917a6920b33d9f9f8353fc7357c84797045dc72cbb2dfa79cf3049824ee"
+  },
+  "sole_retry": {
+    "returncode": 0,
+    "elapsed_seconds": 322.77085691600223,
+    "timed_out": false,
+    "max_output_tokens": 128000,
+    "terminal_reason": "completed",
+    "result_sha256": "18388c403405aa1d1c8c71e14c0212c045a9fb1b79eda3479d5f4dc3d8f2777d"
+  },
+  "retained_scope": [
+    "Replica information identity and inequality under explicit matching-pair and joint independence hypotheses",
+    "Average-prior seed fixing and finite padding count",
+    "Conditional-prior and full-block bookkeeping cautions"
+  ],
+  "not_certified": [
+    "Global Gaussian regression lower bound",
+    "Quantitative replica correlation estimates and conditional block application",
+    "Borel replacement lemma",
+    "Final binary-channel proposal or its SDPI comparison",
+    "Any new exclusion or breakthrough in the lab"
+  ],
+  "outcome_fr": "Claude Opus 5.5 High a terminé une contrelecture favorable des deux\nlemmes publics sous leurs hypothèses. La revue souligne l’indépendance\nconjointe, les lois de paires et le prior conditionnel ; fixer une graine\npréserve un succès moyen, sans fournir une graine universelle pour chaque\nsignal. Aucun théorème gaussien global n’est certifié par cette revue."
+}

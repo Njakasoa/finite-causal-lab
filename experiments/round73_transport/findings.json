@@ -1,0 +1,138 @@
+{
+  "audit_date": "2026-10-12",
+  "repository": {
+    "name": "openai/math",
+    "commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+    "snapshot_only": true,
+    "scope": ["preprint 373", "preprint 374", "preprint 087 certificate substructure", "associated Lean comparator artifacts"]
+  },
+  "project_context": {
+    "milestone": 72,
+    "mixed_labels_excluded": 12,
+    "mixed_labels_remaining": 30,
+    "remaining_outside_H0_union_H1": 26,
+    "H0_union_H1_status": "open",
+    "bound": 32,
+    "certified_degree": 6,
+    "note": "Context read from mutable lab files and CO72 proof notes; no claim or result in this audit changes them."
+  },
+  "findings": [
+    {
+      "id": "373-capacity-obstruction",
+      "title": "Non-attainment of deterministic Monge maps by branch-capacity contradiction",
+      "source": "A Counterexample to the Monge Ansatz for the Three-Marginal Coulomb Cost",
+      "source_files": [
+        "preprints/A-counterexample-to-the-Monge-ansatz-for-the-three-marginal-Coulomb-cost-September-25-2026/build/sections/introduction.tex",
+        "preprints/A-counterexample-to-the-Monge-ansatz-for-the-three-marginal-Coulomb-cost-September-25-2026/build/sections/splitting.tex",
+        "preprints/A-counterexample-to-the-Monge-ansatz-for-the-three-marginal-Coulomb-cost-September-25-2026/build/sections/local.tex",
+        "preprints/A-counterexample-to-the-Monge-ansatz-for-the-three-marginal-Coulomb-cost-September-25-2026/build/sections/proof.tex",
+        "preprints/A-counterexample-to-the-Monge-ansatz-for-the-three-marginal-Coulomb-cost-September-25-2026/build/sections/infima.tex",
+        "preprints/A-counterexample-to-the-Monge-ansatz-for-the-three-marginal-Coulomb-cost-September-25-2026/build/sections/certificate.tex"
+      ],
+      "claims_read": [
+        "For a particular smooth compactly supported density on R^3, with smooth compactly supported square root, the three Coulomb marginals are identical; the Kantorovich minimum is attained but no pair of measure-preserving Borel maps T2,T3 makes (Id,T2,T3)#mu optimal.",
+        "The Monge and Kantorovich infima are equal; measure-preserving pairs approximate the infimum by cellwise constructions.",
+        "The contradiction uses forced deterministic branch selection and a mass-capacity mismatch: source mass nu(S_j)/3 versus available target branch mass nu(S_j)/6."
+      ],
+      "transferable_lemma": "If T pushes mu to nu and T(S) is contained in B up to null sets, then mu(S) <= nu(B). For any Markov kernel K with first marginal mu and second marginal nu, integral over S of K(B|x) dmu(x) <= nu(B); in particular, if K(B|x)=1 for mu-almost every x in S, then mu(S) <= nu(B).",
+      "lab_illustration": "experiments/round73/transfer_guards.json gives a separate rational guard: a deterministic map cannot split one unit atom over two half-mass targets, while a fresh Markov kernel (1/2,1/2) can. This illustrates the deterministic-versus-stochastic distinction; it does not reproduce the Coulomb construction.",
+      "hypotheses_and_gap": [
+        "The published contradiction is for deterministic measure-preserving maps supported on a special continuous Coulomb equality set.",
+        "A stochastic finite kernel may split mass among branches and avoid the deterministic selection contradiction unless additional support/causal constraints force a sufficient amount of branch mass.",
+        "The approximation of Monge infima uses nonatomic absolutely continuous source measures, separated continuous components, and cell geometry absent from the current finite causal model."
+      ],
+      "relevance": "limited/actionable only as an exact branch-capacity feasibility test after a candidate finite support has been certified; no direct implication for the remaining 30 mixed labels or H0 union H1",
+      "confidence": "high for the theorem statement and inspected mechanism; no independent certification of the full construction",
+      "next_action": "On an already certified finite candidate support only, identify source/target branch sets and check the rational mass budget; do not infer support restrictions from the Coulomb paper."
+    },
+    {
+      "id": "374-brenier-one-third-stability",
+      "title": "Sharp 1/3 stability for quadratic Brenier maps",
+      "source": "Sharp One-Third Stability of Brenier Maps",
+      "source_files": [
+        "preprints/Sharp-One-Third-Stability-of-Brenier-Maps-September-25-2026/build/source/sections/introduction.tex",
+        "preprints/Sharp-One-Third-Stability-of-Brenier-Maps-September-25-2026/build/source/sections/cells.tex",
+        "preprints/Sharp-One-Third-Stability-of-Brenier-Maps-September-25-2026/build/source/sections/finite_stability.tex",
+        "preprints/Sharp-One-Third-Stability-of-Brenier-Maps-September-25-2026/build/source/sections/moments.tex",
+        "preprints/Sharp-One-Third-Stability-of-Brenier-Maps-September-25-2026/build/source/sections/gradient.tex",
+        "preprints/Sharp-One-Third-Stability-of-Brenier-Maps-September-25-2026/build/source/sections/sharpness.tex"
+      ],
+      "claims_read": [
+        "Uniform source on a full-dimensional compact convex set in R^d, d >= 2; quadratic cost; targets supported in a fixed compact set.",
+        "The L2 distance of the unique optimal maps is bounded by C W2(targets)^(1/3), with sharp exponent, including a three-atom sharpness example.",
+        "The proof uses semi-discrete Laguerre cells, face integrals, a weighted adjacency-graph Laplacian, cell moment estimates and convex interpolation."
+      ],
+      "hypotheses_and_gap": [
+        "The source is continuous uniform measure on a convex body and the cost is Euclidean quadratic.",
+        "The finite causal lab has action/observation order, stochastic kernels, finite alphabets and persistent memory; it has no Brenier map or W2 perturbation metric in the audited CO72 statement."
+      ],
+      "relevance": "methodological analogy only; no bound or algorithm transfers to CO72 as stated",
+      "confidence": "high for the theorem statement and inspected proof architecture",
+      "next_action": "Revisit only if the lab later defines a geometric convex-cost family and a metric perturbation problem matching the paper's hypotheses."
+    },
+    {
+      "id": "087-rational-certificate-engineering",
+      "title": "Exact rational interval and interpolation architecture in a subproof of the general Mahler work",
+      "source": "The Mahler Conjecture for General Convex Bodies",
+      "source_files": [
+        "preprints/The-Mahler-Conjecture-for-General-Convex-Bodies-September-22-2026/build/sections/07-scalar.tex",
+        "preprints/The-Mahler-Conjecture-for-General-Convex-Bodies-September-22-2026/build/sections/08-segments.tex",
+        "preprints/The-Mahler-Conjecture-for-General-Convex-Bodies-September-22-2026/verification/README.md",
+        "preprints/The-Mahler-Conjecture-for-General-Convex-Bodies-September-22-2026/verification/programs/segment-middle-polynomials.py",
+        "preprints/The-Mahler-Conjecture-for-General-Convex-Bodies-September-22-2026/verification/programs/segment-middle-r-certificate.py",
+        "preprints/The-Mahler-Conjecture-for-General-Convex-Bodies-September-22-2026/verification/programs/scalar_intervals.py",
+        "preprints/The-Mahler-Conjecture-for-General-Convex-Bodies-September-22-2026/verification/reproduce.py",
+        "preprints/The-Mahler-Conjecture-for-General-Convex-Bodies-September-22-2026/verification/requirements.txt"
+      ],
+      "claims_read": [
+        "The inspected scalar certificate separates exact rational node computations, an analytic interpolation argument between nodes, and tail bounds.",
+        "The inspected scripts use exact integer/Fraction interval arithmetic and rational polynomial identities; SymPy is declared for polynomial synthesis.",
+        "Bernstein/polynomial certificate technique is already covered by the 2026-10-11 lab audit and is not counted as a new finding here."
+      ],
+      "hypotheses_and_gap": [
+        "The scalar proof depends on analytic estimates between nodes and for tails; a finite table alone is not the proof.",
+        "The Mahler theorem is not audited or claimed verified in this task; only selected certificate sections and scripts were read statically.",
+        "The lab's preferred certificate runtime is Python standard library with rational arithmetic; the polynomial synthesis script declares SymPy."
+      ],
+      "relevance": "incremental certificate-engineering reference if a future lab inequality contains non-polynomial terms; no new transport theorem",
+      "confidence": "high for static description of the inspected files; execution and independent numerical reproduction not performed",
+      "reproducer_status": "not run; parent reports a read-only Git tree lookup over 133955 paths at the pinned commit found no SOURCE-MANIFEST.json, so absence is in the pinned upstream tree rather than only the materialized copy",
+      "next_action": "If needed, adapt only the Fraction-based outward interval pattern and retain separate analytic interpolation/tail lemmas; avoid adding a dependency unless justified."
+    },
+    {
+      "id": "lean-comparator-status",
+      "title": "Comparator stubs do not establish compiled or inspected implementation proofs",
+      "source_files": [
+        "lean/docs/373.md",
+        "lean/docs/374.md",
+        "lean/docs/087.md",
+        "lean/ComparatorChallenges/CoulombCounterexample.lean",
+        "lean/ComparatorChallenges/CoulombCounterexample.json",
+        "lean/ComparatorChallenges/Brenier.lean",
+        "lean/ComparatorChallenges/Brenier.json",
+        "lean/ComparatorChallenges/GeneralMahler.lean",
+        "lean/ComparatorChallenges/GeneralMahler.json"
+      ],
+      "observed": [
+        "The docs describe formalization scope and the JSON files map challenge names to target modules.",
+        "The inspected comparator target declarations end in sorry.",
+        "The referenced implementation modules were unavailable in the inspected clone, so their proof bodies and imported axiom chains were not inspected.",
+        "No Lean compilation was performed."
+      ],
+      "status_labels": {
+        "statement_or_comparator_target": "inspected",
+        "implementation_theorem_body": "not inspected; source unavailable in this snapshot",
+        "imported_theorem_or_axiom_chain": "not inspected",
+        "compiled_formalization": "not performed"
+      },
+      "relevance": "prevents overclaiming formal verification; supplies no result for the finite causal lab",
+      "confidence": "high about the inspected comparator files and the limits of this audit"
+    }
+  ],
+  "prior_audit_boundary": "The 2026-10-11 reports/openai_math_audit.md and experiments/openai_math_audit/ already cover LDL/LaughlinFock, Hellinger/Bernstein, matching faces and Comparator material. This report is a complement and does not re-present those as novel. A separate agent covers item 140.",
+  "actions_taken": [
+    "Read only the specified primary TeX sections, selected docs/comparator artifacts, and selected certificate scripts.",
+    "Created only the four files in experiments/round73_transport/.",
+    "Did not run code, install packages, compile Lean, fetch data, or modify the source clone."
+  ]
+}

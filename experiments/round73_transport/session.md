@@ -1,0 +1,15 @@
+# Journal de session — complément transport, jalon 73
+
+- **Date / rôle :** 12 octobre 2026, audit ciblé « Luna Max ».
+- **Dépôt étudié :** clone public local `experiments/round73_sources/openai-math`, commit vérifié `fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb`.
+- **Périmètre :** préprints 373 (non-attainment Monge/Coulomb), 374 (stabilité de Brenier), sous-structure de certificats du 087, pages Lean et cibles ComparatorChallenge associées. Le rapport antérieur du 11 octobre a été consulté pour éviter de dupliquer Bernstein/Hellinger, LDL/LaughlinFock, appariements et Comparator; le sujet 140 est traité par un autre agent.
+- **Contexte labo lu :** `AGENTS.md`, `README.md`, `STATE.md`, `RESEARCH_QUESTION.md`, `proofs/mixed_co_obstructions.md`, `proofs/mixed_full_stationarity_reconstruction.md`. Les quatre premiers fichiers évoluent avec l’intégration du jalon 72; ils sont cités comme contexte seulement et n’ont pas été figés par hash. Les notes de preuve sont également du contexte et restent inchangées.
+- **Sources primaires lues :** plages exactes inscrites dans `source_hashes.json`. Les fichiers sélectionnés ont été lus statiquement; aucune compilation TeX ou Lean.
+- **Vérifications locales :** lecture de la révision HEAD et de l’état Git; HEAD correspond au commit ci-dessus. Aucune commande de calcul, aucun script tiers, aucun téléchargement, aucune installation, aucun test ou build n’a été lancé. L’absence de `verification/SOURCE-MANIFEST.json` a été constatée dans la copie matérialisée; le reproducteur du 087 n’a donc pas été invoqué.
+- **Contrelecture root avant gel :** précision de l’énoncé 373 en termes de paire `T₂,T₃` et du plan `(Id,T₂,T₃)#μ`; correction du lemme de capacité pour tout noyau à marges `μ,ν`, avec implication renforcée lorsque `K(B|x)=1` sur `S`; qualification du niveau de vérification de 373. Le parent a aussi contrôlé l’arbre Git épinglé par lecture seule (`git ls-tree`, 133 955 chemins) et rapporte qu’aucun `SOURCE-MANIFEST.json` n’y figure.
+- **Lean :** seules les pages scope, fichiers ComparatorChallenge et JSON de mapping ont été lus. Les cibles comparator terminent par `sorry`; les modules d’implémentation référencés n’étaient pas dans le snapshot inspecté. Aucun énoncé de complétude de preuve ni de compilation n’est fait.
+- **Sortie :** `audit.md`, `findings.json`, `session.md`, `source_hashes.json` dans ce répertoire uniquement. Aucun suivi historique, source publique ou preuve du laboratoire n’a été modifié par cette session.
+
+## Reproductibilité et limites
+
+Le commit et les empreintes enregistrées ancrent les extraits sources consultés; les 33 empreintes ont été vérifiées avant cette contrelecture, et les sources n’ont pas changé depuis. Les empreintes portent sur le contenu complet des fichiers, tandis que les plages indiquent les lignes effectivement lues. Elles n’attestent ni l’exécution ni l’exactitude globale des preuves publiées. L’absence du manifeste dans l’arbre Git épinglé empêche de reproduire la séquence automatisée du sous-résultat 087 à partir de cet instantané. L’audit porte sur un commit donné et n’établit pas l’état ultérieur du dépôt distant.

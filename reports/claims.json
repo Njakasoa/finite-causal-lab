@@ -4833,6 +4833,32 @@
         "reports/round72_validation.json"
       ],
       "novelty": "Progrès interne uniforme sous contrat. Aucun nouvel audit primaire externe72 ; priorité historique et percée majeure non établies. Aucun résultat Claude72 importé ; accord précis prompt68 en attente."
+    },
+    {
+      "id": "FCL-247",
+      "statement": "Trois contre-exemples finis rationnels réfutent des transpositions affaiblies : seules marginales dans le lemme des répliques, fixation uniforme de graine depuis une garantie moyennée, et exclusion des noyaux stochastiques depuis la non-réalisabilité par cartes déterministes.",
+      "hypotheses": "Exemples finis explicitement définis, probabilités rationnelles exactes ; entropies dyadiques en bits. Aucun des lemmes publics correctement énoncés n’est réfuté. Aucun théorème gaussien, Coulomb ou de stabilité global importé.",
+      "dependencies": [
+        "Identités élémentaires d’entropie finie",
+        "Comparaison explicite des quantificateurs et des classes carte/noyau",
+        "Lectures primaires ciblées openai/math au commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb"
+      ],
+      "status": [
+        "Trois contre-exemples exacts calculés par Python standard et Fraction",
+        "Deux audits documentaires distincts Luna Max ; sources et plages lues empreintées",
+        "Revue Claude Opus5.5High publique ciblée : COMPLETED_SCOPED_REVIEW_NO_GLOBAL_THEOREM_CERTIFIED",
+        "Aucune compilation Lean, exécution de code tiers ou validation indépendante des théorèmes externes globaux",
+        "Aucune carte mixte supplémentaire exclue ; classification générale, priorité historique et percée majeure ouvertes"
+      ],
+      "evidence": [
+        "experiments/round73/transfer_guards.json",
+        "experiments/round73_memory/audit.md",
+        "experiments/round73_transport/audit.md",
+        "experiments/round73_claude/final_review.json",
+        "reports/round73_openai_math_audit.md",
+        "reports/round73_validation.json"
+      ],
+      "novelty": "Contre-exemples classiques et contrôle de transposition ; aucune nouveauté mathématique revendiquée, aucun changement aux résultats72."
     }
   ],
   "external_source_audits": [
@@ -4843,6 +4869,15 @@
     "status": "audit documentaire ciblé ; aucune compilation ni certificat externe rejoué",
     "report": "reports/openai_math_audit.md",
     "effect_on_scientific_claims": "Aucun nouveau théorème IG importé ; nouveauté historique et percée majeure non établies."
-  }
-]
+  },
+    {
+      "source": "https://github.com/openai/math.git",
+      "commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+      "date": "2026-10-12",
+      "status": "Complément ciblé Luna Max mémoire/transport et revue Claude publique ; trois contre-exemples locaux exacts ; aucun théorème externe global ni build Lean certifié",
+      "report": "reports/round73_openai_math_audit.md",
+      "claude_outcome": "COMPLETED_SCOPED_REVIEW_NO_GLOBAL_THEOREM_CERTIFIED",
+      "effect_on_scientific_claims": "Garde-fous de transposition ; aucune exclusion mixte, borne, priorité historique ou percée majeure nouvelle."
+    }
+  ]
 }

@@ -1,0 +1,64 @@
+{
+  "status": "PASS_EXACT_FINITE_TRANSFER_GUARDS",
+  "public_lemma_full_proof_checked_by_this_script": false,
+  "source": "Public Posterior replicas manuscript, replica information lemma and fixed-seed padding argument",
+  "common_marginals_do_not_replace_matching_pair_laws": {
+    "K_bits": "0",
+    "H_W_bits": "1",
+    "I_S1_W_bits": "1",
+    "matching_pair_laws": false,
+    "matching_signal_marginals": true,
+    "constant_projection_gap_RHS_minus_LHS_bits": "-1"
+  },
+  "valid_equal_pair_saturation_example": {
+    "K_bits": "1",
+    "H_W_bits": "1",
+    "I_S1_W_bits": "1",
+    "matching_pair_laws": true,
+    "matching_signal_marginals": true,
+    "constant_projection_gap_RHS_minus_LHS_bits": "0"
+  },
+  "fixed_seed_does_not_preserve_uniform_success": {
+    "success_matrix_signal_by_seed": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "randomized_success_for_every_signal": [
+      "2/3",
+      "2/3",
+      "2/3"
+    ],
+    "average_prior_success_for_every_fixed_seed": [
+      "2/3",
+      "2/3",
+      "2/3"
+    ],
+    "every_seed_fails_some_signal": true
+  },
+  "deterministic_nonattainment_does_not_exclude_randomized_kernel": {
+    "source_mass": "1",
+    "target_masses": [
+      "1/2",
+      "1/2"
+    ],
+    "stochastic_kernel_exactly_feasible": true,
+    "all_two_deterministic_maps_infeasible": true
+  },
+  "interpretation": "B and projection constant in the dyadic examples. These exact counterexamples restrict transposition, not the valid public lemmas or any lab theorem.",
+  "sha256": {
+    "check_transfer_guards.py": "cd2e3ecd07b15b60577f242eb69352eb4438ca238fed3ba8b80f93cd08ff2edf"
+  }
+}

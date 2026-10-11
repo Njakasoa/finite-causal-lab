@@ -1,0 +1,173 @@
+{
+  "audit_id": "round73-memory-family140",
+  "language": "fr",
+  "public_snapshot": {
+    "repository": "https://github.com/openai/math",
+    "local_path": "experiments/round73_sources/openai-math",
+    "commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+    "clone_modified": false
+  },
+  "local_context_commit": "bde6914caae6dc7b88d709ecbed919f12adcf691",
+  "local_context_hash_note": "Les empreintes locales correspondent à la lecture au commit J72; elles ne dépendent pas du préfixe J73 ensuite ajouté aux suivis mutables.",
+  "scope": {
+    "primary_family": 140,
+    "question": "Pertinence pour transducteurs finis, apprentissage à mémoire finie, politiques adaptatives, graines partagées et asymptotique IG locale.",
+    "other_families": {
+      "deeply_audited": [],
+      "catalogue_neighbors": [
+        {
+          "name": "Posterior replicas and conditional information in Gaussian regression",
+          "status": "catalogue examined; primary proof audit delegated separately"
+        },
+        {
+          "name": "Localization costs and information growth for exact Gaussian observations",
+          "status": "catalogue summary only"
+        },
+        {
+          "name": "Projection moments, positive cap domination, and Riesz estimates on the sphere",
+          "status": "catalogue summary only"
+        },
+        {
+          "name": "Replacing Gaussian observations in memory-constrained inference",
+          "status": "catalogue summary only"
+        },
+        {
+          "name": "Subsphere methods for memory-sample lower bounds in noiseless Gaussian regression",
+          "status": "catalogue summary only"
+        }
+      ],
+      "claim": "Aucune famille supplémentaire n'est retenue ici comme antériorité transducteur fini/IG après audit primaire; cela ne signifie pas que tout le corpus a été exhaustivement audité."
+    }
+  },
+  "catalogue_summary": {
+    "source": "experiments/round73_sources/openai-math/CONTENTS.md:3350-3405",
+    "description": "Le catalogue annonce une borne Omega_A(d log(1/epsilon)) pour l'estimation sphérique sous observations gaussiennes exactes et mémoire persistante Ad^2, et recense plusieurs approches compagnons.",
+    "evidence_level": "catalogue summary, not proof verification"
+  },
+  "primary_claim_read": {
+    "source": "experiments/round73_sources/openai-math/preprints/Memory-and-precision-in-noiseless-Gaussian-regression-September-27-2026/build/sections/introduction.tex:10-54,59-90",
+    "model": {
+      "signal": "S uniform on S^(d-1)",
+      "observations": "independent x_t ~ N(0,I_d), y_t=<x_t,S>; one pass and rows are not selected or revisited",
+      "persistent_state_cardinality": "at most 2^M at each sample index",
+      "shared_seed": "data-independent seed may select rules; jointly independent with initial state from signal and rows, but may be correlated with initial state",
+      "transition_randomness": "current pair plus fresh randomness; only next finite state is retained",
+      "stopping": "before first sample or by deterministic finite T",
+      "output": "terminal state, stopping index, and fresh randomness only",
+      "success_quantifier": "average over uniform spherical prior and learner randomness"
+    },
+    "theorem_as_stated": {
+      "memory_regime": "fixed finite A>0 and M<=A d^2",
+      "accuracy": "0<epsilon<=1/10",
+      "success": "at least 2/3",
+      "conclusion": "T>=c_A d log(1/epsilon) for sufficiently large d",
+      "constant": "may depend on fixed A; no uniform claim for A growing with d",
+      "subquadratic_corollary": "M(d)=o(d^2) gives an absolute positive constant after a dimension threshold depending on the memory sequence"
+    },
+    "epistemic_status": "primary theorem statement read; not independently proved or certified"
+  },
+  "proof_inspection": [
+    {
+      "source": "experiments/round73_sources/openai-math/preprints/Memory-and-precision-in-noiseless-Gaussian-regression-September-27-2026/build/sections/streaming.tex:37-95",
+      "result_read": "A block of length m has at most (m+2)2^M tagged destinations, represented by routing functions for stopping/terminal states or continuation states.",
+      "potential_use": "bookkeeping of finite-state block exits and stopping offsets",
+      "limitation": "does not count or compress the full transcript retained by the external observer"
+    },
+    {
+      "source": "experiments/round73_sources/openai-math/preprints/Memory-and-precision-in-noiseless-Gaussian-regression-September-27-2026/build/sections/streaming.tex:135-195,271-325",
+      "result_read": "The text gives a prior-preserving Borel-version reduction under a dominated Gaussian-pair law, then propagates block success estimates.",
+      "epistemic_status": "passages inspected; all geometric estimates and global proof dependencies not independently checked"
+    },
+    {
+      "source": "experiments/round73_sources/openai-math/preprints/Memory-and-precision-in-noiseless-Gaussian-regression-September-27-2026/build/sections/endpoint.tex:9-63",
+      "result_read": "Reflection across the Gaussian row span preserves (A,AS); isotropy and Markov control short-horizon success under the uniform-sphere prior.",
+      "limitation": "local alphabets do not supply this row-span symmetry automatically"
+    }
+  ],
+  "local_model_comparison": {
+    "transcript_vs_terminal_message": {
+      "public_source": "Learner output depends only on terminal state, stopping index, fresh randomness.",
+      "local_source": "RESEARCH_QUESTION.md:600-616 defines Delta_T using the full transcript H_T, which the experimenter/policy can retain without memory limit.",
+      "obstacle": "H(state)<=log(m) does not imply an information bound on the complete transcript; visible outputs can accumulate information."
+    },
+    "adaptive_control": {
+      "public_source": "Rows are iid Gaussian and fixed by their law; learner does not choose or revisit rows.",
+      "local_source": "At round t, the experimenter first chooses u_t from H_(t-1), optionally using independent private randomness; then K_t emits y_t and the next state jointly. H_t appends (u_t,y_t), RESEARCH_QUESTION.md:600-609.",
+      "obstacle": "Block destination counting alone does not bound total variation for all adaptive policies."
+    },
+    "persistent_seed": {
+      "public_source": "A shared seed may choose all learner rules outside the 2^M state count.",
+      "single_preparation_subproblem": "One-state Q has fixed initialization; correlated randomness across steps must be represented in counted state, RESEARCH_QUESTION.md:618-633.",
+      "general_preparation_contract": "One encoder E(s|i) initializes one m-state simulator Q for all preparations, with initial law E#p; this does not impose a constant initialization, RESEARCH_QUESTION.md:794-803.",
+      "obstacle": "Conditioning on a seed is a proof decomposition, not authorization to add an external persistent variable to Q; do not conflate the one-preparation fixed-initialization subproblem with the general encoder contract."
+    },
+    "asymptotic_and_objective": {
+      "public_source": "d tends to infinity; T is lower-bounded as a function of angular accuracy epsilon for a continuous spherical signal.",
+      "local_source": "fixed m,T,r and n=mq+r, with q tending to infinity by residue classes for q^3(M_q-lambda_q), RESEARCH_QUESTION.md:1190-1202.",
+      "obstacle": "No implication for local IG coefficient C_s, H0 union H1 closure, or algebraic-degree bounds."
+    }
+  },
+  "transfer_candidates": [
+    {
+      "id": "block_destination_tags",
+      "idea": "At a fixed external history, organize a finite block by stop offset and hidden continuation state.",
+      "exact_source_hypotheses": "finite deterministic horizon; state sets of size at most 2^M; fixed seed; Borel kernels; future rows and fresh randomness independent of the past.",
+      "candidate_local_use": "derive a block recursion for a fixed policy while carrying the transcript likelihood separately.",
+      "counter_obstacle": "The bound (m+2)2^M counts learner destinations only; it does not bound the number, entropy, or TV contribution of transcripts."
+    },
+    {
+      "id": "seed_quantifier_audit",
+      "idea": "Write explicitly whether a bound is uniform per fixed seed before averaging.",
+      "exact_source_hypotheses": "seed independent of signal and rows; initial state jointly independent of signal and rows; seed may be correlated with initial state; source proof conditions on almost every seed.",
+      "candidate_local_use": "use as a checklist for separating fresh stochastic kernels from common randomness persistent across time.",
+      "counter_obstacle": "Local Q excludes a free persistent seed; any cross-time correlation needs counted memory. A seed-conditioned family cannot be imported without a transcript-law argument and corrected quantifiers."
+    },
+    {
+      "id": "observational_involution",
+      "idea": "Pair hidden inputs by an involution that preserves the full observation law and output kernel.",
+      "exact_source_hypotheses": "uniform spherical prior, independent Gaussian row matrix, and reflection across its row span preserving (A,AS).",
+      "candidate_local_use": "look for an exact finite-alphabet symmetry preserving all histories under the same policy before attempting a pairwise lower bound.",
+      "counter_obstacle": "The Gaussian row-span geometry and continuous prior are absent; no local symmetry has been established."
+    }
+  ],
+  "formalization_status": {
+    "catalogue_claim": "The family fiche describes linked Lean formalization scope.",
+    "files_inspected": [
+      "ComparatorChallenges/NoiselessRegression.lean",
+      "ComparatorChallenges/NoiselessRegression.json",
+      "ComparatorChallenges/MemoryPrecision.lean",
+      "ComparatorChallenges/MemoryPrecision.json"
+    ],
+    "observations": [
+      "Comparator challenge types include arbitrary shared seed space Omega.",
+      "NoiselessRegression challenge theorem terminates with sorry.",
+      "JSON maps to OAI.Probability.GaussianRegression.Main; solution Lean files were not materialized/inspected."
+    ],
+    "interpretation": "A sorry in the comparator is not evidence of a gap in the claimed OAI solution. No Lean compilation or proof-chain verification was performed."
+  },
+  "local_checkpoint_effect": {
+    "source": "RESEARCH_QUESTION.md:3-29, proofs/mixed_co_obstructions.md, proofs/mixed_full_stationarity_reconstruction.md",
+    "status": "unchanged",
+    "mixed_labels_excluded": 12,
+    "mixed_labels_remaining": 30,
+    "remaining_outside_H0_union_H1": 26,
+    "H0_union_H1": "open",
+    "universal_degree_bound": 32,
+    "maximum_certified_degree": 6,
+    "claims_registry_or_STATE_modified": false
+  },
+  "independent_validation": {
+    "performed": [
+      "confirmed public clone HEAD equals the specified commit",
+      "computed SHA-256 hashes for files listed in source_hashes.json"
+    ],
+    "not_performed": [
+      "no third-party code execution",
+      "no installation or compilation",
+      "no independent reproof of the global theorem",
+      "no rational certificate calculation",
+      "no exhaustive corpus-wide priority audit"
+    ],
+    "conclusion": "No breakthrough or priority claim is made."
+  }
+}
