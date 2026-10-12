@@ -1,5 +1,14 @@
 # finite-causal-lab
 
+## Premier manuscrit local — 12 octobre 2026
+
+La priorité choisie est désormais le [manuscrit de degré six](manuscripts/degree_six/README.md), version 0.1 : résultat D6, certificat explicite, limite IG/CP/PB et conséquences arithmétiques NP53. L’[audit primaire](manuscripts/degree_six/prior_art_audit.md) compare quinze textes sur des passages ciblés; huit dossiers partiels ou non vérifiés restent signalés. Priorité historique non établie. Les replays exacts D6 et NP53 passent. Le PDF ne peut pas encore être compilé dans l’environnement actuel; le source LaTeX est conservé.
+
+Prochain jalon : développer et relire les estimations de stabilité et de courbure, aujourd’hui condensées dans le manuscrit, puis approfondir les lacunes d’antériorité. Les pistes164/165 et les136supports ouverts restent conservées; elles ne conditionnent pas D6. Tout reste local, sans publication.
+
+
+## Historique de reprise avant le choix du manuscrit
+
 Reprise du 12 octobre : round79 validé et contrôlé de nouveau. Prochain
 objectif proposé et critères : [suite80](reports/round80_next_steps.md).
 

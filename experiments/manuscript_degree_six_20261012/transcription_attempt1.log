@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/manuscript_degree_six_20261012/verify_manuscript.py", line 190, in <module>
+    main()
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/manuscript_degree_six_20261012/verify_manuscript.py", line 77, in main
+    theta_poly = polynomial(theta_block)
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/manuscript_degree_six_20261012/verify_manuscript.py", line 35, in polynomial
+    assert ''.join(terms) == text, ('unparsed polynomial', text, terms)
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('unparsed polynomial', '10530000000X^6-331003800000X^5+183178800000X^4+14100771603000X^3-9071355500975X^2-158980023885500X+4221657305331.', ['10530000000X^6', '-331003800000X^5', '+183178800000X^4', '+14100771603000X^3', '-9071355500975X^2', '-158980023885500X', '+4221657305331'])

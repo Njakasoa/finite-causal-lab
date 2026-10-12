@@ -1,0 +1,269 @@
+{
+  "audit_id": "MS-D6-20261012",
+  "date": "2026-10-12",
+  "status": "TARGETED_PRIMARY_AUDIT_PRIORITY_NOT_ESTABLISHED",
+  "manuscript": "manuscripts/degree_six/main.tex",
+  "verified_primary_sources": [
+    {
+      "id": "lu",
+      "title": "Lu–Man, Connected Hypergraphs with Small Spectral Radius",
+      "url": "https://arxiv.org/pdf/1402.5402v3",
+      "version": "arXiv:1402.5402v3, 7 mars 2014; la date automatique du corps ne remplace pas celle de version",
+      "passage": "Lemmes 3–4 et leurs preuves, pages PDF 4–6.",
+      "overlap": "Les pondérations normales relient produits de poids d’incidence et rayon spectral; leur inégalité AM–GM couvre la méthode du calendrier fixé.",
+      "difference": "Notre calendrier est triparti, autorise les arêtes parallèles et utilise ν=ρ/2! à trois tours. Ces ajustements sont redémontrés. Minimiser sur les calendriers entiers et identifier leur écart asymptotique est une autre étape.",
+      "consequence": "Méthode spectrale couverte; aucune nouveauté de ce principe revendiquée.",
+      "status": "PRIMARY_PASSAGES_READ",
+      "access_date": "2026-10-12"
+    },
+    {
+      "id": "bsh",
+      "title": "Ben-Shimon–Eisner–Hoory, A New Lower Bound on the Spectral Radius of Graphs with Prescribed Average Degree",
+      "url": "https://arxiv.org/pdf/2607.17895v1",
+      "version": "arXiv:2607.17895v1, dépôt 20 juillet 2026; page de titre 21 juillet",
+      "passage": "§1.3, théorèmes 1.4–1.6, pages PDF 3–4; preuve du théorème 1.5 et théorème 5.1 avec preuve, page PDF 12.",
+      "overlap": "Minimisation du rayon de matrices symétriques non négatives à sommes de lignes entières; deux degrés consécutifs, réalisation graphique et développement à grand degré.",
+      "difference": "Le raccord matriciel T=2 est déjà reconnu dans literature/round13.md. Le théorème 5.1 compare la relaxation à la moyenne, à l’ordre inverse du degré. Notre cible est un tenseur à trois modes, norme ℓ3, entrées entières avec multiplicité, puis l’écart supplémentaire Mq−λq à l’ordre q^-3.",
+      "consequence": "Antécédent couvrant matriciel réexaminé, pas nouvelle découverte bibliographique. Ces passages ne donnent pas le certificat D6.",
+      "status": "PRIMARY_PASSAGES_READ",
+      "access_date": "2026-10-12"
+    },
+    {
+      "id": "cao",
+      "title": "Cao–He–Li–Wang, Extreme ratio between spectral and Frobenius norms of nonnegative tensors",
+      "url": "https://arxiv.org/pdf/2206.07879v1",
+      "version": "arXiv:2206.07879v1, 16 juin 2022; page de titre 17 juin",
+      "passage": "Introduction, équations (1)–(2), pages PDF 1–2.",
+      "overlap": "Optimisation de normes sur des tenseurs non négatifs.",
+      "difference": "Les vecteurs de la norme spectrale y sont normalisés en norme euclidienne; l’objectif est un rapport à Frobenius. Ici chaque mode utilise ℓ3, le format reste 16³ et la masse entière varie. Aucune équivalence de ces objectifs n’est supposée.",
+      "consequence": "Voisin de vocabulaire, écart de modèle vérifié sur les définitions; résultats ultérieurs non audités intégralement.",
+      "status": "PRIMARY_PASSAGES_READ",
+      "access_date": "2026-10-12"
+    },
+    {
+      "id": "sagnol",
+      "title": "Sagnol, Computing optimal designs of multiresponse experiments reduces to second-order cone programming",
+      "url": "https://arxiv.org/pdf/0912.5467v3",
+      "version": "arXiv:0912.5467v3, 25 novembre 2010; publication JSPI 141(5), 2011, 1684–1708, DOI 10.1016/j.jspi.2010.11.031 confirmé sur la page éditeur",
+      "passage": "§4.2, théorème 4.3 et preuve, pages PDF 15–16.",
+      "overlap": "c-optimalité avec contraintes linéaires sur les poids, critère cᵀM†c et cas singuliers estimables.",
+      "difference": "Avec R une base rationnelle de U, M(B)=RᵀL_BR et c=Rᵀδ, notre énergie à profil fixé est exactement de cette forme. Les égalités de marges se codent par deux inégalités. Ce programme ne sélectionne pas à lui seul le profil entier canonique et ne prouve pas le passage asymptotique depuis les tenseurs entiers.",
+      "consequence": "Programme continu couvert; contribution candidate limitée au raccord arithmétique et au certificat de l’instance.",
+      "status": "PRIMARY_PASSAGES_READ",
+      "access_date": "2026-10-12"
+    },
+    {
+      "id": "gpw",
+      "title": "Giovagnoli–Pukelsheim–Wynn, Group invariant orderings and experimental designs",
+      "url": "https://d-nb.info/1275986579/34",
+      "version": "Copie institutionnelle complète, article 1987, JSPI 17, 159–171; DOI 10.1016/0378-3758(87)90109-1 déjà identifié dans literature/round29.md",
+      "passage": "§§4–5, comparaison des matrices réduites et théorème 5, pages imprimées 166–169 (PDF 8–11); définition de majorisation §2.",
+      "overlap": "Comparaison par groupes, convexité, symétrisation et amélioration de matrices d’information de plans de blocs.",
+      "difference": "PB conserve deux marges de couche par sommet et des charges entières décalées. Le mélange de populations peut être rationnel; la dilation puis le retour exact aux populations initiales exigent une preuve propre. La symétrisation seule ne démontre pas cette étape.",
+      "consequence": "Outils de comparaison classiques. Comparaison du théorème PB avec l’ensemble de la littérature historique encore incomplète.",
+      "status": "PRIMARY_PASSAGES_READ",
+      "access_date": "2026-10-12"
+    },
+    {
+      "id": "nrs",
+      "title": "Nie–Ranestad–Sturmfels, The Algebraic Degree of Semidefinite Programming",
+      "url": "https://arxiv.org/pdf/math/0611562v3",
+      "version": "arXiv:math/0611562v3, 8 septembre 2008",
+      "passage": "Introduction, exemple 1, pages PDF 2–3; rappel du degré dual dans la discussion du théorème 13, page PDF 17.",
+      "overlap": "Section plane du cône PSD 3×3; degré six et coordonnées optimales algébriques pour données rationnelles.",
+      "difference": "Il s’agit déjà d’une réalisation de degré six en optimisation convexe. Le cadre ne fournit pas directement nos populations CP et marges de deux couches. Il faut certifier la valeur E*, pas seulement un paramètre ou un degré générique.",
+      "consequence": "Aucune revendication de première apparition du degré six ou de l’irrationalité en optimisation.",
+      "status": "PRIMARY_PASSAGES_READ",
+      "access_date": "2026-10-12"
+    },
+    {
+      "id": "nr",
+      "title": "Nie–Ranestad, Algebraic Degree of Polynomial Optimization",
+      "url": "https://arxiv.org/pdf/0802.1233v1",
+      "version": "arXiv:0802.1233v1, 9 février 2008",
+      "passage": "§3.3, équation (3.3), hypothèses de généricité et exemple 3.3, pages PDF 10–11.",
+      "overlap": "Bornes de degré de programmes SOCP et exemple atteignant un degré 48.",
+      "difference": "Un décompte générique de points critiques ne garantit ni l’irréductibilité d’une spécialisation arithmétique, ni la réalité et positivité d’un témoin, ni le degré de sa valeur. D6 vérifie ces obligations séparément.",
+      "consequence": "Théorie générique classique; réalisation dans la famille particulière à apprécier séparément.",
+      "status": "PRIMARY_PASSAGES_READ",
+      "access_date": "2026-10-12"
+    },
+    {
+      "id": "ed",
+      "title": "Draisma–Horobeţ–Ottaviani–Sturmfels–Thomas, The Euclidean Distance Degree of an Algebraic Variety",
+      "url": "https://arxiv.org/pdf/1309.0049v3",
+      "version": "arXiv:1309.0049v3, 27 novembre 2014",
+      "passage": "Exemple 2.3, page PDF 5; exemple 7.2, page PDF 32; exemple 7.4, page PDF 33.",
+      "overlap": "Le déterminant 2×2 en coordonnées générales définit une quadrique de degré ED six; la métrique de Frobenius distingue un cas spécial.",
+      "difference": "La relation zu=xw du certificat appartient à cette géométrie. Le degré ED compte des points critiques complexes génériques, tandis que D6 doit prouver un optimum réel, des marges rationnelles réalisables et le degré exact de E*. Les passages ne certifient pas ces données spécifiques.",
+      "consequence": "Mécanisme géométrique du degré six classique; ne pas le présenter comme une nouvelle géométrie.",
+      "status": "PRIMARY_PASSAGES_READ",
+      "access_date": "2026-10-12"
+    },
+    {
+      "id": "oss",
+      "title": "Ottaviani–Spaenlehauer–Sturmfels, Exact Solutions in Structured Low-Rank Approximation",
+      "url": "https://members.loria.fr/PJSpaenlehauer/data/papers/OttSpaStu14.pdf",
+      "version": "Copie auteur de l’article SIAM J. Matrix Anal. Appl. 35 (2014), 1521–1542",
+      "passage": "§2, définition des équations critiques et table 1, pages imprimées 1524–1526 (PDF 4–6).",
+      "overlap": "Pour n=2 et s=0, le degré vaut 2 sous poids unitaires et 6 sous poids génériques.",
+      "difference": "Cette distinction empêche de ramener automatiquement le faisceau physique D6 à la SVD usuelle par la seule relation déterminantale. Le tableau compte les solutions complexes; le certificat de notre énergie garde les obligations de réalité, marges, optimalité et irréductibilité.",
+      "consequence": "Antécédent géométrique proche confirmé; données de notre instance non fournies par le tableau.",
+      "status": "PRIMARY_PASSAGES_READ",
+      "access_date": "2026-10-12"
+    },
+    {
+      "id": "zheng",
+      "title": "Zheng, Universally optimal designs for two interference models",
+      "url": "https://arxiv.org/pdf/1405.6257v2",
+      "version": "arXiv:1405.6257v2, 3 avril 2015; réimpression électronique Ann. Statist. 43(2), 501–518, DOI 10.1214/14-AOS1287",
+      "passage": "§5, discussion suivant le corollaire 1, page 16 de la réimpression (PDF 16).",
+      "overlap": "Le passage relie explicitement proportions optimales irrationnelles et absence de plan exact universellement optimal; il attribue des cas à Kunert–Martin 2000 et Kunert–Mersmann 2011.",
+      "difference": "Notre obstruction rationnelle au problème limite n’est pas un principe nouveau. La séparation en dénominateur et l’absence de rayon optimal dans le graphe entier sont des applications spécifiques de D6. Les textes originaux cités par Zheng n’ont pas été intégralement vérifiés ici.",
+      "consequence": "Antécédent conceptuel à citer expressément; aucune revendication de première obstruction par irrationalité.",
+      "status": "PRIMARY_PASSAGES_READ",
+      "access_date": "2026-10-12"
+    },
+    {
+      "id": "rounding",
+      "title": "Pukelsheim–Rieder, Efficient Rounding of Approximate Designs",
+      "url": "https://www.math.uni-augsburg.de/htdocs/emeriti/pukelsheim/1992c.pdf",
+      "version": "Copie auteur de Biometrika 79(4), 1992, 763–770",
+      "passage": "Introduction et §§2–3, pages imprimées 763–765 (PDF 2–4).",
+      "overlap": "Pertes d’efficacité d’arrondi d’ordres inverse et quadratique sous hypothèse de différentiabilité, avec exemples.",
+      "difference": "Un arrondi dont les proportions varient avec la taille reste possible chez nous. L’obstruction porte sur un incrément entier fixe atteignant la constante optimale de l’écart Mq−λq. Les critères et leur normalisation diffèrent; aucun taux du texte n’est transféré gratuitement.",
+      "consequence": "Approximation rationnelle et analyse quadratique déjà connues; ne pas prétendre interdire tout arrondi.",
+      "status": "PRIMARY_PASSAGES_READ",
+      "access_date": "2026-10-12"
+    },
+    {
+      "id": "harman",
+      "title": "Harman–Filová–Rosa, The polytope of optimal approximate designs: extending the selection of informative experiments",
+      "url": "https://link.springer.com/article/10.1007/s11222-024-10527-0",
+      "version": "Texte intégral éditeur HTML; publication 1 novembre 2024, Statistics and Computing 34, article 211",
+      "passage": "§2.5; théorème 3 et contexte des représentations du polytope optimal.",
+      "overlap": "Une description rationnelle du polytope optimal donne des sommets rationnels et des plans exacts; le théorème 3 est une représentation convexe par sommets.",
+      "difference": "La rationalité de la description optimale est une hypothèse supplémentaire, non une conséquence des seules données rationnelles du programme initial. Le cadre D/A ne s’identifie pas automatiquement à notre c-optimalité contrainte. D6 n’est donc pas une contradiction à ces énoncés.",
+      "consequence": "Correction de portée essentielle: ne pas citer le théorème 3 comme théorème de rationalité sans §2.5.",
+      "status": "PRIMARY_PASSAGES_READ",
+      "access_date": "2026-10-12"
+    },
+    {
+      "id": "ginsburg",
+      "title": "Ginsburg–Spanier, Semigroups, Presburger formulas, and languages",
+      "url": "https://msp.org/pjm/1966/16-2/pjm-v16-n2-p09-s.pdf",
+      "version": "Texte éditeur, Pacific J. Math. 16(2), 1966, 285–296",
+      "passage": "§1, définitions des ensembles linéaires et semilinéaires, théorème 1.3 et début de preuve, page PDF 5.",
+      "overlap": "Équivalence effective entre ensembles semilinéaires et ensembles de Presburger dans N^d.",
+      "difference": "La caractérisation logique est entièrement classique. Notre preuve exclut d’abord les rayons du graphe d’optima par D6, puis applique cette équivalence. Elle ne démontre ni indécidabilité ni impossibilité de toute description algorithmique.",
+      "consequence": "Théorème classique attribué; seule l’application au graphe précis est candidate.",
+      "status": "PRIMARY_PASSAGES_READ",
+      "access_date": "2026-10-12"
+    },
+    {
+      "id": "gale",
+      "title": "Gale, A theorem on flows in networks",
+      "url": "https://msp.org/pjm/1957/7-2/pjm-v7-n2-p04-p.pdf",
+      "version": "Texte éditeur, Pacific J. Math. 7(2), 1957, 1073–1082",
+      "passage": "Remarque d’intégralité p.1078; §3, critère p.1080, algorithme glouton et preuve pp.1081–1082 (PDF 7–11).",
+      "overlap": "Construction entière de matrices binaires à sommes de lignes et colonnes prescrites.",
+      "difference": "Le critère CP utilise le cas où toutes les colonnes ont le même poids j, puis affecte les sommets aux occurrences de leur type. Ce glouton est classique et ne suppose pas l’intégralité d’un polytope de transport multidimensionnel.",
+      "consequence": "Réalisation d’une couche par outil classique; raccord aux charges IG redémontré.",
+      "status": "PRIMARY_PASSAGES_READ",
+      "access_date": "2026-10-12"
+    },
+    {
+      "id": "courtois",
+      "title": "Courtois–Denuit, S-convex extremal distributions with arbitrary discrete support",
+      "url": "https://files.ele-math.com/articles/jmi-02-18.pdf",
+      "version": "Texte éditeur, J. Math. Inequal. 2(2), 2008, 197–214",
+      "passage": "Proposition 3.1 et preuve pour s=2, pp.202–203; proposition 4.2, formule (6) et preuve, p.205 (PDF 6–7 et 9).",
+      "overlap": "À moyenne fixée sur une grille, le minimum pour l’ordre convexe porte sur les deux points consécutifs entourant la moyenne.",
+      "difference": "Appliquer ce principe à j↦t^j donne les masses des deux couches relaxées. Les marges par sommet et le certificat entier asymptotique ne découlent pas du principe seul.",
+      "consequence": "Concentration sur couches adjacentes classique; aucun nouveau principe extrémal revendiqué.",
+      "status": "PRIMARY_PASSAGES_READ",
+      "access_date": "2026-10-12"
+    }
+  ],
+  "unverified_or_partial_sources": [
+    {
+      "id": "kunert_martin_2000",
+      "title": "Kunert–Martin, On the determination of optimal designs for an interference model (2000)",
+      "status": "FULL_TEXT_UNVERIFIED",
+      "attempts": [
+        "https://www.econstor.eu/bitstream/10419/77265/2/2000-17.pdf",
+        "https://projecteuclid.org/journals/annals-of-statistics/volume-28/issue-6/On-the-determination-of-optimal-designs-for-an-interference-model/10.1214/aos/1015957478.pdf"
+      ],
+      "reason": "EconStor renvoie une page anti-bot; Project Euclid renvoie une erreur interne. Le résultat original est seulement signalé par Zheng; aucun contenu du corps n’est supposé."
+    },
+    {
+      "id": "kunert_mersmann_2011",
+      "title": "Kunert–Mersmann, Optimal designs for an interference model (2011)",
+      "status": "PRIMARY_PREVIEW_ONLY",
+      "attempts": [
+        "https://www.sciencedirect.com/science/article/abs/pii/S0378375810005203"
+      ],
+      "reason": "Notice et aperçu éditeur accessibles, corps intégral non lu. L’aperçu tronque des formules; elles ne sont pas utilisées. Attribution d’irrationalité seulement telle que rapportée par Zheng."
+    },
+    {
+      "id": "li_zheng_ai_2017",
+      "title": "Li–Zheng–Ai, Identification of universally optimal circular designs for the interference model (2017)",
+      "status": "FULL_TEXT_UNVERIFIED",
+      "attempts": [
+        "https://projecteuclid.org/journals/annals-of-statistics/volume-45/issue-4/Identification-of-universally-optimal-circular-designs-for-the-interference-model/10.1214/16-AOS1496.pdf"
+      ],
+      "reason": "Ouverture renvoyant une page HTML sans corps exploitable; piste de recherche, aucun théorème supposé."
+    },
+    {
+      "id": "kiefer_V",
+      "title": "Kiefer, Optimum Experimental Designs V",
+      "status": "HISTORICAL_ACCESS_GAP_NOT_RECHECKED",
+      "record": "literature/round29.md",
+      "reason": "Texte intégral non vérifié dans les audits historiques. Année bibliographique à réconcilier: 1960 dans Pukelsheim–Rieder, 1961 dans des notes du labo. Aucun contenu supposé."
+    },
+    {
+      "id": "kiefer_1971",
+      "title": "Kiefer, The Role of Symmetry and Approximation in Exact Design Optimality (1971)",
+      "status": "HISTORICAL_ACCESS_GAP_NOT_RECHECKED",
+      "record": "literature/round29.md",
+      "reason": "Résumé éditeur historique seulement; aucune preuve du corps vérifiée."
+    },
+    {
+      "id": "giovagnoli_wynn_1980",
+      "title": "Giovagnoli–Wynn, A majorization theorem for the C-matrices of binary designs (1980)",
+      "status": "HISTORICAL_ACCESS_GAP_NOT_RECHECKED",
+      "record": "literature/round29.md",
+      "reason": "Échec d’accès intégral historique; GPW1987 directement lu ne remplace pas cette vérification."
+    },
+    {
+      "id": "giovagnoli_wynn_1981",
+      "title": "Giovagnoli–Wynn, Optimum continuous block designs (1981)",
+      "status": "HISTORICAL_ACCESS_GAP_NOT_RECHECKED",
+      "record": "literature/round29.md",
+      "reason": "Résumé et extraits historiques seulement; ne pas inférer la portée du théorème 7 depuis GPW1987."
+    },
+    {
+      "id": "kiefer_patchwork",
+      "title": "Kiefer, constructions par patchwork (piste 1975)",
+      "status": "HISTORICAL_ACCESS_GAP_NOT_RECHECKED",
+      "record": "literature/round29.md",
+      "reason": "Corps non audité; piste historique prioritaire pour les constructions exactes par phases."
+    }
+  ],
+  "recorded_queries": [
+    "Kunert Martin 2000 On the determination optimal designs interference model irrational",
+    "Kunert Mersmann 2011 optimal designs interference irrational optimal proportions",
+    "\"On the determination of optimal designs for an interference model\" \"pdf\" -econstor -econpapers",
+    "\"The Algebraic Degree of Semidefinite Programming\" \"379\" \"405\"",
+    "\"Computing optimal designs of multiresponse experiments\" \"1684\" \"1708\"",
+    "\"The Euclidean Distance Degree of an Algebraic Variety\" \"99\" \"149\""
+  ],
+  "search_limits": [
+    "Passages ciblés, pas lecture intégrale de chaque article ni recherche exhaustive.",
+    "Les recherches antérieures demeurent dans literature/round6.md, round13.md, round16.md, round29.md, round33.md, round52.md et round53.md.",
+    "Versions finales et corrigenda non contrôlés exhaustivement.",
+    "Aucune absence de résultat de recherche n’est une preuve d’absence d’antécédent."
+  ],
+  "novelty_assessment": "La réalisation exacte D6 et ses conséquences sont candidates dans ce périmètre; leur priorité historique n’est pas établie.",
+  "new_mathematical_claims": 0
+}

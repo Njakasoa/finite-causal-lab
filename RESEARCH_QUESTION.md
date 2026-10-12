@@ -1,5 +1,14 @@
 # Question formelle — mémoire finie et préparations quelconques
 
+## Périmètre du premier manuscrit — 12 octobre 2026
+
+La rédaction prioritaire porte sur m=16,T=3,r=10,q≡7mod45: constante de q³(Mq−λq) de degré exactement six, certificat global et conséquences sur les constructions entières. Voir [le manuscrit local](manuscripts/degree_six/README.md) et [son audit primaire ciblé](manuscripts/degree_six/prior_art_audit.md). La priorité historique reste non établie; aucun degré six universel ni impossibilité générale d’algorithme ou de mémoire n’est revendiqué.
+
+Prochaine étape: compléter et relire les estimations analytiques condensées, puis approfondir les sources historiques non vérifiées. Les questions générales et les pistes164/165 conservées ci-dessous dépassent ce premier article et ne sont pas des prérequis de D6. Aucun dépôt public pour l’instant.
+
+
+## Historique de reprise avant le choix du manuscrit
+
 Reprise du 12 octobre : round79 validé et contrôlé de nouveau. Prochain
 objectif proposé et critères : [suite80](reports/round80_next_steps.md).
 

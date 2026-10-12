@@ -1,5 +1,18 @@
 # État reprenable — 12 octobre 2026
 
+## Manuscrit D6 version 0.1 — nouvelle priorité du 12 octobre 2026
+
+À la demande explicite de l’utilisateur, le premier manuscrit est rédigé dans manuscripts/degree_six/main.tex, avec certificat exact, chaîne IG/CP/PB et conséquences sur corps, incréments fixes, hauteur et graphe des optima. Il réexpose FCL-218 à FCL-221; les262affirmations et les huit audits historiques du registre sont conservés. Une entrée éditoriale manuscrite est ajoutée séparément, sans nouveau théorème.
+
+L’audit manuscripts/degree_six/prior_art_audit.md consigne quinze textes primaires avec passages directement lus et huit dossiers partiels ou non vérifiés. Degré six générique et géométrie ED, c-optimalité, symétrisation, poids irrationnels et Presburger sont attribués. La priorité historique de la réalisation précise reste non établie. Le voisin matriciel BSH2026 était déjà connu du labo, confirmé ici.
+
+Replays D6 et NP53 PASS, sept contrôles scientifiques au total, sans nouvel appel Claude ni modification des artefacts gelés. Le premier prend16,242s et le second0,961s. La compilation PDF est indisponible: le compilateur intégré demande de terminer la configuration du bac à sable Windows. Aucun PDF ni aucune formalisation logique compilée annoncés.
+
+Prochain jalon actif de rédaction: intégrer les estimations détaillées de stabilité et de courbure, puis relire la chaîne analytique de manière autonome; fermer les lacunes Kunert–Martin/Kiefer et vérifier versions finales/corrigenda. La version0.1 indique explicitement ses preuves condensées. La note80 sur164/165 est conservée comme piste scientifique ultérieure;136supports restent ouverts. Aucun goal applicatif automatique créé, aucune publication, aucun push ou contact. Voir experiments/manuscript_degree_six_20261012/session.md.
+
+
+Les entrées suivantes conservent les priorités et résultats antérieurs au choix du premier manuscrit.
+
 ## Reprise du 12 octobre 2026 — round79 validé, suite identifiée
 
 La session interrompue « Construire le labo causal fini » s'arrêtait après
