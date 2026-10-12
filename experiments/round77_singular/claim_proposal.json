@@ -1,0 +1,52 @@
+{
+  "status": "FROZEN_REVIEWED_SG77_IC76_GLOBAL_REPLAYS_PENDING",
+  "claims": [
+    {
+      "local_id": "SG77",
+      "proposed_registry_id": "FCL-257",
+      "type": "Analytical uniform transport-connectivity theorem with independent exact finite certificates",
+      "statement": "Sous IG/CP/PB,T3,k1,profil canonique A2/S1 s=±1,huit populations entières positives et c,h>0, tout transport catégoriel invariant à marges séparées des deux couches a un graphe8 connecté et une matrice physique5 définie positive, sur toutes ses faces y compris masses nulles, extrémités et intervalles singleton. La seule déconnexion abstraite impose l=r=L,2a=L+s,2b=L−s ; la première congruence CP impose L|s, impossible. Le raccord IC76 de degré≤6 ne demande donc plus une hypothèse PD séparée pour les transports effectifs de la strate indépendante.",
+      "assumptions": [
+        "IG/CP/PB limit contract; one encoder and transducer for all preparations and adaptive policies",
+        "T=3,k=1,A2/S1 invariant category model",
+        "integer l,r,a,b; s in{-1,+1}; all8populations positive",
+        "c=2l-r>0 and h=2r-l>0",
+        "nonnegative category transport with every separate layer margin fixed",
+        "first CP congruence is necessary, never asserted sufficient",
+        "IC76 scalar dual price belongs to the declared fully exposed soft support, never only its positive-mass subset"
+      ],
+      "proofs": [
+        "classification.md",
+        "independent_bridge.md"
+      ],
+      "checkers": [
+        "check_classification.py",
+        "check_reduction_bridge.py"
+      ],
+      "counterexamples": [
+        "two-layer nonCP singular transport with B perpendicular kernel and full affine stationarity family",
+        "abstract singular transport with B not perpendicular kernel",
+        "CP-compatible transport whose hard layer alone is disconnected"
+      ],
+      "not_claimed": [
+        "feasibility of154independent support labels",
+        "new support exclusion",
+        "rationality of interior hard parameter",
+        "global causal optimum",
+        "global degree32 reduced to6",
+        "PD of raw8 matrix or unsymmetrized labeled transport",
+        "empty categories or absent layers covered",
+        "LO76 admissible despite x-z<0",
+        "historical novelty",
+        "compiled formalisation"
+      ]
+    }
+  ],
+  "finite_bridge": {
+    "records": 153,
+    "source_labels": 113,
+    "boundary_PD_checks": 306,
+    "critical_value_checks": 1071,
+    "scope": "Archived bounded76 data only; no new CP search or bounded absence converted to exclusion"
+  }
+}

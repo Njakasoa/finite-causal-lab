@@ -1,0 +1,20 @@
+{
+  "status": "INTERRUPTED_FOR_DOCUMENTATION_CORRECTION",
+  "reason": "Replace impossible injective projection R8->R5 with injective parametrization P:R5->H5 subset R8; frozen SG proof already has the correct statement.",
+  "processes": [
+    {
+      "pid": 330609,
+      "command": "/usr/bin/python3 -B -m experiments.round77_review.check --certificate /home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round77_construct/certificate_g109.json --output /tmp/finite-causal-round77-group-6vozndfl/review"
+    },
+    {
+      "pid": 330546,
+      "command": "/usr/bin/python3 -B -m experiments.round77.reproduce_group --group g109"
+    },
+    {
+      "pid": 330511,
+      "command": "python3 -B -m experiments.round77.validate"
+    }
+  ],
+  "time_unix": 1791771272.9555826,
+  "scientific_leaves_modified": false
+}

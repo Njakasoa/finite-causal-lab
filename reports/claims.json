@@ -5060,6 +5060,79 @@
         "experiments/round76_independent/classical_review.md"
       ],
       "novelty": "Garde-fous classiques ; aucune nouveauté, exclusion causale ou percée majeure déduite."
+    },
+    {
+      "id": "FCL-256",
+      "statement": "MM77 exclut les huit dernières cartes mixtes hors H0∪H1 :48,49,51,109,110,111,112,162 ; treize obligations signées nouvellement certifiées. Il reste quatre étiquettes mixtes compatibles et sept obligations signées, aucune hors H0∪H1 dans ce catalogue.",
+      "hypotheses": "IG/CP/PB, T=3, huit populations entières positives, c,h>0, hard1000 strict, exactement une paire dure utilisable et sept colonnes douces tendues pour le même dual et le même couplage effectif. Deux angles indépendants, masses nulles et singularités admises. Les colonnes diagonales supplémentaires sont raccordées à DL65 sur les unions59/116/117/167.",
+      "dependencies": [
+        "MX72 pour la reconstruction complète de masses et gradients",
+        "MM74–MM76 pour les exclusions antérieures",
+        "Audit du dual et DL65 pour les diagonales"
+      ],
+      "status": [
+        "Preuve analytique par contradiction de masses ou gradients nécessaires",
+        "190 simplexes ; 1173150 positions Bernstein ; 955785 coefficients positifs ; 342 faces nulles non physiques",
+        "Listes rationnelles intégrales et reconstructions catégorielles indépendantes comparées",
+        "75 corruptions ciblées rejetées ; contre-revue favorable",
+        "Aucune existence ou optimalité annoncée pour113/161/164/165 ; aucune fermeture globale"
+      ],
+      "evidence": [
+        "proofs/mixed_mass_obstructions_77.md",
+        "experiments/round77_review/audit.md",
+        "experiments/round77/remaining_after.json",
+        "reports/round77_validation.json"
+      ],
+      "novelty": "Réduction locale certifiée ; priorité historique et portée majeure externe non établies."
+    },
+    {
+      "id": "FCL-257",
+      "statement": "SG77 : tout transport catégoriel invariant à deux couches satisfaisant les marges CP avec huit populations positives a un graphe agrégé connecté. Sa matrice énergétique projetée de dimension5 est définie positive, y compris lorsque certaines masses de transport sont nulles.",
+      "hypotheses": "T=3,k=1,profil canonique A2/S1 ; populations (l−a,a,r−b,b,l−a+s,a−s,r−b−s,b+s)>0, s=±1, c=2l−r>0,h=2r−l>0 ; deux transports effectifs non négatifs avec leurs marges de couches, et congruence CP nécessaire conservée. Potentiels invariants sous échange des deux modes A, projection physique à trois contraintes. Pas de conclusion automatique sur le Laplacien complet de tous les états/modes.",
+      "dependencies": [
+        "Bilans de composantes dans les deux couches et comptage des modes hauts",
+        "Congruence CP nécessaire : le seul découpage exceptionnel impose L|s avec L≥3",
+        "Énergie de graphe à poids positifs et paramétrisation injective P:R5→H5⊂R8",
+        "IC76 pour la réduction locale en faisceau de rang4"
+      ],
+      "status": [
+        "Preuve analytique uniforme ; énumération exacte des4140partitions, huit candidates déconnectées rejetées par identités",
+        "Reconstruction indépendante des127coupures et contre-exemples aux suppressions de CP ou de la seconde couche",
+        "Raccord au bloc physique de dimension5 contre-relu, stationnarité5⇔8 par les directions propres pondérées ; conditions de noyau conservées dans les exemples hors contrat",
+        "La condition PD de IC76 est automatique sur tout point de transport réellement admissible sous ce contrat ; les154supports indépendants restent non fermés",
+        "Populations absentes et raccord causal global non couverts ; borne globale32 inchangée"
+      ],
+      "evidence": [
+        "proofs/cp_transport_connectivity.md",
+        "experiments/round77_singular/classification_verification.json",
+        "experiments/round77_singular/reduction_bridge_verification.json",
+        "experiments/round77_review/final_auxiliary/connectivity/connectivity_verification.json",
+        "reports/round77_review.md"
+      ],
+      "novelty": "Raccord arithmétique local candidat ; outil laplacien classique lu séparément, audit de priorité globale non réalisé."
+    },
+    {
+      "id": "FCL-258",
+      "statement": "Outils auxiliaires77 : quotient rationnel positif d’un faisceau PSD sur un intervalle non dégénéré, borne de degré2rangD−2 des points critiques isolés ; une unique quadrique rationnelle avec contraintes linéaires rationnelles mixtes possède un témoin dans un corps réel commun de degré≤2 dès qu’elle possède un témoin réel, même pour une Hessienne indéfinie.",
+      "hypotheses": "Faisceau symétrique rationnel positif sur[a,b],a<b et second membre orthogonal au noyau commun ; branche non plate et rangD≥2 pour un degré critique. Pour la quadrique : nombre fini de contraintes affines rationnelles larges/strictes, gradient restreint à la strate active, une seule équation quadratique.",
+      "dependencies": [
+        "Élimination rationnelle, dérivée d’inverse, Schur et convexité matricielle",
+        "Densité rationnelle dans une strate affine et constance sur le lieu critique",
+        "Lectures primaires ciblées Boyd–Vandenberghe et Chung ; aucune attribution supplémentaire de mémoire"
+      ],
+      "status": [
+        "Preuves analytiques et dix groupes illustratifs d’identités exactes distincts",
+        "Deux consultations publiques Claude Opus5.5High terminées normalement en287,789s et249,896s avec timeout3600s, sans outils ni contexte privé",
+        "Facteur2 faux dans le Taylor de Claude corrigé exactement ; argument de signe conservé",
+        "Aucune formalisation compilée, complexité polynomiale, résolution de plusieurs quadriques ou application causale automatique"
+      ],
+      "evidence": [
+        "proofs/rational_pencils_and_quadrics.md",
+        "experiments/round77_classical/verification.json",
+        "experiments/round77/public_source_audit.json",
+        "experiments/round77/public_review_verification.json"
+      ],
+      "novelty": "Outils auxiliaires reconstruits ; aucune priorité historique nouvelle ou percée majeure revendiquée."
     }
   ],
   "external_source_audits": [
@@ -5093,6 +5166,20 @@
       "status": "Lecture ciblée du primaire NRS : section2, théorèmes3 et7 avec preuve, corollaire8 et énoncé du théorème10 ; exemples locaux et revue publique Claude audités séparément.",
       "report": "experiments/round76/public_source_audit.json",
       "effect_on_scientific_claims": "FCL-255 explicite des garde-fous de généricité ; aucun degré générique importé pour les données structurées du labo."
+    },
+    {
+      "source": "https://fanchung.ucsd.edu/research/cb/ch1old.pdf",
+      "date": "2026-10-12",
+      "status": "Lecture ciblée du texte primaire : 1.2, equation1.1, printedpp3-4, Lemma1.7(iv) with proof, printedpp6-7, 1.4 weighted graphs, equation1.13, printedpp12-13",
+      "report": "experiments/round77/public_source_audit.json",
+      "effect_on_scientific_claims": "Classical weighted Dirichlet energy and Laplacian kernel by connected components. No lab-specific arithmetic connectivity statement is attributed to this text."
+    },
+    {
+      "source": "https://www-leland.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+      "date": "2026-10-12",
+      "status": "Lecture ciblée du texte primaire : Example3.4, printedp76, PDFpage90, A.5.4, printedp649, PDFpage663, A.5.5, printedpp650-651, PDFpages664-665",
+      "report": "experiments/round77/public_source_audit.json",
+      "effect_on_scientific_claims": "Matrix fractional convexity, pseudoinverse/range condition, invertible and generalized singular Schur complements. No pencil degree bound, quadratic-field witness lemma or causal theorem is attributed to these passages."
     }
   ]
 }

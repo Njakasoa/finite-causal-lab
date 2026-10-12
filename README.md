@@ -1,5 +1,51 @@
 # finite-causal-lab
 
+## Jalon77 — toutes les cartes mixtes restantes sont compatibles avec H0∪H1
+
+MM77/FCL-256 exclut48,49,51,109,110,111,112,162 : treize obligations signées,
+190 simplexes, 1173150 positions Bernstein,
+955785 coefficients positifs, 342 faces nulles non physiques.
+Le contrat conserve IG/CP/PB,T=3,huit populations positives,c,h>0,hard1000
+strict,une paire dure et sept colonnes douces tendues pour le même dual.
+Masses nulles, singularités et deux angles restent admis ; les diagonales
+supplémentaires sont raccordées à DL65 sur59/116/117/167.
+Restent113,161,164,165 et sept obligations signées ; aucune hors H0∪H1
+dans ce catalogue. Leur réalisation et leur optimalité restent ouvertes.
+
+SG77/FCL-257 prouve la connexion du graphe catégoriel des deux couches sous
+CP et huit populations positives. Les4140partitions sont classées ; les
+huit découpages possibles sont éliminés analytiquement. Le bloc énergétique
+invariant projeté5 est défini positif même aux masses nulles. Le raccord
+indépendant par127coupures et les contre-exemples hors contrat sont conservés.
+La condition PD de IC76 est automatique sur un transport réellement admissible
+sous ce contrat ; les154supports indépendants restent non fermés.
+
+FCL-258 conserve des outils rationnels de faisceaux et de quadriques, avec
+preuves analytiques et dix groupes exacts illustratifs. Deux revues publiques
+Claude Opus5.5High terminées en287,789s et249,896s, chacune avec timeout3600s.
+Un facteur2 erroné de Taylor est corrigé ; aucune donnée interne74 transmise.
+Trois agents Sol6.1Max pour construction, noyaux et contre-revue. Les sources
+primaires Chung et Boyd–Vandenberghe sont lues de façon ciblée, sans audit
+global de priorité. Les outils génériques ne sont pas des théorèmes causaux.
+
+Populations absentes et raccord global restent ouverts. Borne universelle32
+et degré maximal certifié6 inchangés. Aucune formalisation compilée, priorité
+historique ou percée majeure externe établie ; objectif majeur actif.
+Voir reports/round77_review.md et reports/round77_validation.json.
+
+
+Validation77 finale PASS : quatorze contrôles réellement rejoués depuis les
+quatre nouvelles affectations du lanceur global en 259.427s ;
+parties de 19.303, 131.125, 66.450, 42.550s, chacune sous540s. Les4010fichiers historiques
+hors six suivis et255affirmations antérieures sont conservés ; registre258,
+inventaire4198empreintes. Les75corruptions de certificats sont rejetées.
+Le premier gel et son rejeu partiel, interrompu pour corriger le sens de la
+paramétrisation P:R5→H5⊂R8 dans le rapport, sont archivés ; la preuve SG gelée
+était correcte. Correction relue favorablement, puis14contrôles réexécutés.
+Deux consultations Claude publiques terminées, timeout3600s ; aucun processus77
+actif. Borne universelle32 inchangée ; objectif majeur actif, non atteint.
+
+
 ## Jalon 76 — dix cartes mixtes exclues et réduction des supports indépendants
 
 MM76/FCL-253 ferme 188–193 et 206–209 sous IG/CP/PB, T=3, huit populations

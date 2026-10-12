@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "base_commit": "5c80a903916bd8bd38d4e7d2902e0990c3d454dd",
+  "historical_files_preserved_outside_six": 4010,
+  "historical_claims_preserved": 255,
+  "historical_claim_bytes_preserved": true,
+  "claims": 258,
+  "previous_external_audits_preserved": 4,
+  "changed_historical_files": [
+    "README.md",
+    "RESEARCH_QUESTION.md",
+    "STATE.md",
+    "experiments/round4/entropy_provenance.json",
+    "reports/claims.json",
+    "reproduce.py"
+  ],
+  "actual_global_launcher_assignments": [
+    "round_seventy_seven_g48",
+    "round_seventy_seven_g109",
+    "round_seventy_seven_g162",
+    "round_seventy_seven_auxiliary"
+  ],
+  "actual_new_checks_replayed": 14,
+  "fully_excluded_labels": [
+    48,
+    49,
+    51,
+    109,
+    110,
+    111,
+    112,
+    162
+  ],
+  "newly_excluded_signed_obligations": 13,
+  "cells": 190,
+  "coefficient_slots": 1173150,
+  "positive_coefficients": 955785,
+  "excluded_zero_faces": 342,
+  "remaining_mixed_labels": 4,
+  "remaining_outside_alignment_labels": 0,
+  "remaining_signed_obligations": 7,
+  "remaining_outside_alignment_signed_obligations": 0,
+  "auxiliary_checks": [
+    {
+      "module": "experiments.round77_review.exposure",
+      "status": "PASS_INDEPENDENT_DUAL_CONTENT_RECONSTRUCTION"
+    },
+    {
+      "module": "experiments.round77_review.mutations",
+      "status": "PASS_REJECTED_CERTIFICATE_CORRUPTIONS"
+    },
+    {
+      "module": "experiments.round77_review.connectivity",
+      "status": "PASS_INDEPENDENT_UNIVERSAL_CONNECTIVITY_REVIEW"
+    },
+    {
+      "module": "experiments.round77_singular.check_classification",
+      "status": "PASS"
+    },
+    {
+      "module": "experiments.round77_singular.check_reduction_bridge",
+      "status": "PASS"
+    },
+    {
+      "module": "experiments.round77_construct.check_continuous_roots",
+      "status": "PASS_EXACT_LOCAL_REJECTION_OF_CONTINUOUS_ROOTS"
+    },
+    {
+      "module": "experiments.round77_classical.check",
+      "status": "PASS_EXACT_CLASSICAL_EXAMPLES"
+    },
+    {
+      "module": "experiments.round77.check_public_review",
+      "status": "PASS_SCOPED_PUBLIC_REVIEW_AUDIT"
+    }
+  ],
+  "reviewed_leaf_summary": {
+    "cells": 190,
+    "coefficient_slots": 1173150,
+    "positive_coefficients": 955785,
+    "excluded_zero_faces": 342,
+    "rejected_mutations": 75,
+    "SG77_symbolic_identities": 102,
+    "SG77_independent_cuts": 127,
+    "IC76_pencil_bridge": 153,
+    "IC76_endpoint_checks": 306,
+    "IC76_critical_value_checks": 1071,
+    "classical_exact_groups": 10,
+    "public_claude_calls": 2,
+    "bounded_profiles_are_not_universal_proof": true
+  },
+  "claude77_status": "TWO_PUBLIC_CALLS_TERMINAL_SCOPED_AUDITS_PASS",
+  "claude77_timeout_seconds": 3600,
+  "private_claude74_transmitted": false,
+  "inventory_entries": 4198,
+  "per_part_global_replay_seconds": [
+    19.302912748011295,
+    131.12454943099874,
+    66.44973234899226,
+    42.549959116004175
+  ],
+  "global_replay_seconds": 259.42715364400647,
+  "major_breakthrough_established": false,
+  "elapsed_seconds": 260.0213052420004
+}

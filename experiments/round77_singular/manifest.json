@@ -1,0 +1,58 @@
+{
+  "status": "FROZEN_REVIEWED_SG77_IC76_GLOBAL_REPLAYS_PENDING",
+  "scope": "SG77 uniform connection and physical5 PD for effective canonical CP transports; IC76 boundary bridge; no support exclusion",
+  "base_commit": "5c80a903916bd8bd38d4e7d2902e0990c3d454dd",
+  "write_scope": "experiments/round77_singular/*",
+  "freeze_authorized": true,
+  "canonical_checks": [
+    {
+      "module": "experiments.round77_singular.check_classification",
+      "output": "classification_verification.json",
+      "status": "PASS",
+      "elapsed_seconds": 0.07646192199899815
+    },
+    {
+      "module": "experiments.round77_singular.check_reduction_bridge",
+      "output": "reduction_bridge_verification.json",
+      "status": "PASS",
+      "elapsed_seconds": 3.144741369993426
+    }
+  ],
+  "interfaces": "python3 -B -m MODULE --output FILE_OR_DIRECTORY; all writes follow output; alarm540",
+  "source_sha256": {
+    "proofs/integer_gap_limit.md": "129905ebefb16db3e833e334585b4e06d02089d831f98726e24cf64387240227",
+    "proofs/canonical_profile_congruences.md": "2820ed1d9d1c1b7773591e34da255e3b3a7ca877ded20718701dd7c82e393463",
+    "experiments/round76_independent/reduction.md": "fe8b4315b63d5de0ad42fc1f8458687f94f2bfb47d6093fd5324f7871e7e294d",
+    "experiments/round51/soft_orders.json": "04dfb7dd41ef15bf2ffa2d126d58b50a8fec7d143f859aac22eb4e76ffd0b1c2",
+    "experiments/round76_independent/cp_search.json": "71a051b7e85ff91c30468df6c15c46d667f6b464f9a68e2b4019662be02bb9df"
+  },
+  "files_sha256": {
+    "check_classification.py": "09e7452085e596f05e5ac8b24cacbb3ab5ba628f727945fd3e27e0038eb52409",
+    "check_reduction_bridge.py": "c158a38a75537b7cdbb72b01bfa79f2c2ab16c28170a2ec04547b8cd99f4094c",
+    "claim_proposal.json": "949dda9642234ecb6968408c323cf2108e6e24a08066b34e4fa7c82c315ea980",
+    "classification.md": "bd50a8b1d731f9518a27f7acbcc5d3f44bc001017d3f25b5519134dfacaec3ac",
+    "classification_initial.json": "2a9c4296bbc89474d47f9bcfba1137a1aabfa92cc2fdd207c68767cd0f481077",
+    "classification_universal_initial.json": "9b4e56b89f5681ddee8690a69019e93e298bf208b5c9697f6ca5d47c6444ae1d",
+    "classification_verification.json": "9406ae3ab8382dc82073fa37c5fdea91a91232ef1dfc78b7bf335a60a5260ef6",
+    "cli.py": "d501d5f60dd8564b839d4ddd1c3a44874dddc8cb35043c0fd7a921d60e8f6395",
+    "exact.py": "29401f8d40e34cb7c4774fa64274795fe47fc226c79aa2f9a0a9f1e8c81d2953",
+    "graph.py": "2e33d0d90bae5c45348d32b2554e04ab273230332ee2df5ada2752d3c329a10d",
+    "independent_bridge.md": "34569ede2004e49266dc012035686744a8d5d365287babadf1f2d8d5f2629f5e",
+    "reduction_bridge_initial.json": "164f3745b848241e1b5206e3b74b7e1802a79c4f97e0defece35fc38593beb92",
+    "reduction_bridge_verification.json": "ac538b507cb4f9df909c8bfed1649c977ae96bc863b66e0e22707c1a3d9e490a",
+    "session.md": "27c918f07af4ceba88bb72bfb99b6473a04d5d12e8ffedce2bd9ac767a96c311"
+  },
+  "not_claimed": [
+    "historical priority",
+    "compiled formalisation",
+    "new global causal optimum",
+    "feasibility or exclusion of154independent labels",
+    "raw8 PD",
+    "empty categories or absent layers covered"
+  ],
+  "review": {
+    "root": "Analytical review favorable and freeze explicitly authorized",
+    "independent": "Terminal SG77/bridge review favorable; no remaining scientific defect identified"
+  },
+  "scientific_files_immutable": true
+}

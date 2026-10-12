@@ -1,0 +1,382 @@
+{
+  "status": "BOUNDED_EXACT_W_LT_X_SEPARATOR_DISCOVERY",
+  "index": 112,
+  "sign": -1,
+  "bound": "10000",
+  "domain": {
+    "inequalities": [
+      [
+        "-1",
+        "1",
+        "1",
+        "0",
+        "-1"
+      ],
+      [
+        "-1",
+        "1",
+        "4/3",
+        "1/3",
+        "0"
+      ],
+      [
+        "-1",
+        "2",
+        "1",
+        "2/3",
+        "-1/3"
+      ],
+      [
+        "-1",
+        "4",
+        "1",
+        "0",
+        "-1"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "-1",
+        "2"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "1",
+        "-1/2"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "0",
+        "-2"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "0",
+        "-1"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "0",
+        "-1",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "0",
+        "1",
+        "0"
+      ],
+      [
+        "1",
+        "-2",
+        "0",
+        "-2/3",
+        "0"
+      ],
+      [
+        "1",
+        "-4/3",
+        "-2/3",
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "-1",
+        "0",
+        "-2",
+        "0"
+      ],
+      [
+        "1",
+        "-1",
+        "0",
+        "-1",
+        "0"
+      ],
+      [
+        "1",
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "-2/3",
+        "-1",
+        "-1/3",
+        "1/3"
+      ],
+      [
+        "1",
+        "0",
+        "-1",
+        "0",
+        "-1"
+      ],
+      [
+        "1",
+        "0",
+        "-1",
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "-1",
+        "0",
+        "1"
+      ]
+    ],
+    "vertices": [
+      [
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "5/14",
+        "11/14",
+        "1/14",
+        "1/7"
+      ],
+      [
+        "3/8",
+        "3/4",
+        "0",
+        "0"
+      ],
+      [
+        "2/5",
+        "7/10",
+        "1/5",
+        "1/10"
+      ],
+      [
+        "1/2",
+        "1/2",
+        "0",
+        "0"
+      ]
+    ],
+    "dimension": 4,
+    "facets": [
+      [
+        0,
+        1,
+        3,
+        4
+      ],
+      [
+        0,
+        2,
+        3,
+        4
+      ],
+      [
+        0,
+        1,
+        2,
+        4
+      ],
+      [
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "simplices": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    ]
+  },
+  "profile_degree": 7,
+  "angular_degrees": [
+    3,
+    4
+  ],
+  "angle_map": "a=uv,b=v",
+  "dual_audit_reference": {
+    "path": "experiments/round76_review/final_auxiliary/exposure_other/exposure_verification.json",
+    "sha256": "be67f852f475199f4461141f66f7f7db90b164a7962eb880ca5eb3d396aa4a3b",
+    "physical_angle_order": "a<=b"
+  },
+  "rows": [
+    {
+      "number": 0,
+      "simplex": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "chosen": {
+        "source": "1_cube_001",
+        "c": "94723189193/349681307760",
+        "d": "135276288667/256432959024",
+        "zero_faces": [
+          {
+            "face": [
+              0
+            ],
+            "zero_constraints": [
+              "p",
+              "q",
+              "c",
+              "h"
+            ]
+          },
+          {
+            "face": [
+              2
+            ],
+            "zero_constraints": [
+              "p",
+              "q",
+              "c",
+              "h"
+            ]
+          },
+          {
+            "face": [
+              0,
+              2
+            ],
+            "zero_constraints": [
+              "p",
+              "q",
+              "c",
+              "h"
+            ]
+          },
+          {
+            "face": [
+              4
+            ],
+            "zero_constraints": [
+              "p",
+              "q",
+              "c",
+              "h"
+            ]
+          },
+          {
+            "face": [
+              0,
+              4
+            ],
+            "zero_constraints": [
+              "p",
+              "q",
+              "c",
+              "h"
+            ]
+          },
+          {
+            "face": [
+              2,
+              4
+            ],
+            "zero_constraints": [
+              "p",
+              "q",
+              "c",
+              "h"
+            ]
+          },
+          {
+            "face": [
+              0,
+              2,
+              4
+            ],
+            "zero_constraints": [
+              "p",
+              "q",
+              "c",
+              "h"
+            ]
+          }
+        ],
+        "bad_faces": [],
+        "method": "two_gradients"
+      },
+      "attempts": [
+        {
+          "source": "2_line_10",
+          "failed_row": [
+            "0",
+            "-27/21875",
+            "0"
+          ]
+        },
+        {
+          "source": "2_cube_011",
+          "failed_row": [
+            "0",
+            "-27/21875",
+            "0"
+          ]
+        },
+        {
+          "source": "2_cube_110",
+          "failed_row": [
+            "-3/43750",
+            "-33/43750",
+            "33/87500"
+          ]
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 3.167680298007326,
+  "complete": true,
+  "passed": 1,
+  "scope": "Exact finite Bernstein separator ansatz, continuous marginal relaxation and independently audited physical angles. Unchosen cells are unresolved, never physical counterexamples."
+}

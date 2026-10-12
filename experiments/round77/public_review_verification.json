@@ -1,0 +1,41 @@
+{
+  "status": "PASS_SCOPED_PUBLIC_REVIEW_AUDIT",
+  "runs": [
+    {
+      "task": "pencil",
+      "status": "TERMINAL_SUCCESS",
+      "prompt_sha256": "676e60bc6f14c60a26b1867bb732db64ede6bbe5dc116c20df0c1aae4244d847",
+      "result_sha256": "23082a6dd1529466c72385286245b122a374c52b1f5ba381b87c70dad510c78d",
+      "timeout_seconds": 3600,
+      "claude_elapsed_seconds": 287.788922303007
+    },
+    {
+      "task": "quadric",
+      "status": "TERMINAL_SUCCESS",
+      "prompt_sha256": "2261b54e7ecdf35d76e46ad57e870e96c5b9d08c8d42a81ac521cd27d9cfdf4c",
+      "result_sha256": "357b0c57a32cd9d144e12e36624aee4b987c4a40344e9f373d0c29774f225519",
+      "timeout_seconds": 3600,
+      "claude_elapsed_seconds": 249.89631514099892
+    }
+  ],
+  "retained": [
+    "Common interior kernel and rational positive quotient",
+    "Flatness criterion, strict convexity otherwise, degree<=2rankD-2",
+    "Finite endpoint energy versus possibly different limiting vector",
+    "A single rational quadric with rational mixed linear constraints admits a common real field of degree<=2; any symmetric Hessian"
+  ],
+  "corrected_error": "quadric: with w=gradient f, first Taylor term is +-eps*||w||^2, not +-2eps*||w||^2; sign proof survives",
+  "not_imported": [
+    "Unneeded pencil singleton regularity lemma",
+    "External references not read by Claude",
+    "Algorithmic complexity or generic optimality assertions",
+    "Automatic application to lab constraints or multiple quadrics"
+  ],
+  "exact_example_checks": "experiments/round77_classical/verification.json",
+  "general_theorems_status": "ANALYTIC_PROOF_SEPARATE",
+  "private_prompt74_transmitted": false,
+  "novelty_established": false,
+  "compiled_formalization": false,
+  "major_breakthrough_established": false,
+  "elapsed_seconds": 0.000807055999757722
+}

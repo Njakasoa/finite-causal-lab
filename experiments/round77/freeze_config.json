@@ -1,0 +1,75 @@
+{
+  "leaf_manifest_sha256": {
+    "experiments/round77_construct/provenance.json": "a81cc0173e7bce8522598867c66b74cfa7b78ee15afa9735935a88870b0ddb6b",
+    "experiments/round77_review/manifest.json": "4b572dd8f559f26c4b1df3f21e39f1461ce12023a816bbbe4e51b7980680077f",
+    "experiments/round77_singular/manifest.json": "10d9e5a47e832bcefbbeb134f8fdd3ca4e7468f0b15bb8486dc9aeb5e03d8397"
+  },
+  "leaf_counts": {
+    "experiments/round77_construct/provenance.json": {
+      "owned_files": 73,
+      "verified_entries": 131
+    },
+    "experiments/round77_review/manifest.json": {
+      "owned_files": 48,
+      "verified_entries": 85
+    },
+    "experiments/round77_singular/manifest.json": {
+      "owned_files": 14,
+      "verified_entries": 19
+    }
+  },
+  "additional_auxiliary_checks": [
+    {
+      "module": "experiments.round77_singular.check_classification",
+      "expected": "experiments/round77_singular/classification_verification.json"
+    },
+    {
+      "module": "experiments.round77_singular.check_reduction_bridge",
+      "expected": "experiments/round77_singular/reduction_bridge_verification.json"
+    },
+    {
+      "module": "experiments.round77_construct.check_continuous_roots",
+      "expected": "experiments/round77_construct/continuous_roots_verification.json"
+    },
+    {
+      "module": "experiments.round77_classical.check",
+      "expected": "experiments/round77_classical/verification.json"
+    },
+    {
+      "module": "experiments.round77.check_public_review",
+      "expected": "experiments/round77/public_review_verification.json"
+    }
+  ],
+  "actual_new_checks_expected": 14,
+  "scientific_summary": {
+    "cells": 190,
+    "coefficient_slots": 1173150,
+    "positive_coefficients": 955785,
+    "excluded_zero_faces": 342,
+    "rejected_mutations": 75,
+    "SG77_symbolic_identities": 102,
+    "SG77_independent_cuts": 127,
+    "IC76_pencil_bridge": 153,
+    "IC76_endpoint_checks": 306,
+    "IC76_critical_value_checks": 1071,
+    "classical_exact_groups": 10,
+    "public_claude_calls": 2,
+    "bounded_profiles_are_not_universal_proof": true
+  },
+  "fully_excluded_labels": [
+    48,
+    49,
+    51,
+    109,
+    110,
+    111,
+    112,
+    162
+  ],
+  "remaining_mixed_labels": 4,
+  "remaining_outside_alignment_labels": 0,
+  "independent_supports_not_closed": 154,
+  "SG77_partition_count": 4140,
+  "claude77_timeout_seconds": 3600,
+  "global_replay_status": "PENDING_AT_FREEZE"
+}

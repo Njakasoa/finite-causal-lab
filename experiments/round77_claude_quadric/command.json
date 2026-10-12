@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/home/njakasoa/.local/bin/claude",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "high",
+    "--safe-mode",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--no-session-persistence",
+    "--permission-mode",
+    "dontAsk",
+    "--output-format",
+    "json"
+  ],
+  "timeout_seconds": 3600,
+  "max_output_tokens": 128000,
+  "prompt_sha256": "2261b54e7ecdf35d76e46ad57e870e96c5b9d08c8d42a81ac521cd27d9cfdf4c",
+  "transmitted_documents": [
+    "experiments/round77_claude_quadric/prompt_prepared.md"
+  ],
+  "cwd": "/tmp",
+  "tools_enabled": false,
+  "authorization_requirement": "The user explicitly requested Claude Opus 5.5 High for deep mathematics, with a one-hour timeout. This sole standalone public prompt contains only generic classical linear algebra or rational quadratic geometry, no application-specific lab equations, documents or data. Repository access and tools are disabled. The blocked private prompt74 is not read or transmitted."
+}
