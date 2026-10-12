@@ -1,0 +1,7 @@
+{
+  "command": "python3 -B -m experiments.round75_pb.check_swap_decomposition --index 48 --output experiments/round75_pb/pilot48.json",
+  "status": "FAILED_BEFORE_ANY_PB_IDENTITY",
+  "exception": "AttributeError: 'Fraction' object has no attribute 'terms'",
+  "reason": "The independent Gaussian solver returns Fraction values for a constant rational kernel. The mass anchor incorrectly treated that kernel entry as a sparse polynomial.",
+  "repair": "Convert the kernel entry with Fraction directly. Original source preserved in check_swap_decomposition_initial_fraction_failed.py."
+}

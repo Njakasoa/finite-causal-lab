@@ -163,6 +163,9 @@ def main():
     round_seventy_two = json.loads(command(["-B", "-m", "experiments.round72.reproduce"], echo_output=False))
     round_seventy_three = json.loads(command(["-B", "-m", "experiments.round73.reproduce"], echo_output=False))
     round_seventy_four = json.loads(command(["-B", "-m", "experiments.round74.reproduce"], echo_output=False))
+    round_seventy_five_mass = json.loads(command(["-B", "-m", "experiments.round75.reproduce_mass"], echo_output=False))
+    round_seventy_five_pb_first = json.loads(command(["-B", "-m", "experiments.round75.reproduce_aux", "--part", "first"], echo_output=False))
+    round_seventy_five_pb_second = json.loads(command(["-B", "-m", "experiments.round75.reproduce_aux", "--part", "second"], echo_output=False))
     round_fifty_five = json.loads(command(["-B", "-m", "experiments.round55.reproduce"], echo_output=False))
     print("Irrational fixed-profile energy, uniqueness and rational bounds: checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
@@ -292,6 +295,9 @@ def main():
                       "mixed_co_obstructions": {k:v for k,v in round_seventy_two.items() if k not in ("sha256", "elapsed_seconds")},
                       "public_openai_math_transfer_audit": {k:v for k,v in round_seventy_three.items() if k not in ("sha256", "elapsed_seconds")},
                       "mixed_mass_obstructions": {k:v for k,v in round_seventy_four.items() if k not in ("sha256", "elapsed_seconds")},
+                      "mixed_mass_obstructions_75": {k:v for k,v in round_seventy_five_mass.items() if k not in ("sha256", "elapsed_seconds")},
+                      "pb_swap_first": {k:v for k,v in round_seventy_five_pb_first.items() if k not in ("sha256", "elapsed_seconds", "records")},
+                      "pb_swap_second_and_public_method": {k:v for k,v in round_seventy_five_pb_second.items() if k not in ("sha256", "elapsed_seconds", "records")},
                       "universal_algebraic_witness_audit": {k:v for k,v in round_fifty_five.items() if k not in ("sha256", "elapsed_seconds")},
                       "universal_algebraic_degree_audit": {k:v for k,v in round_fifty_four.items() if k not in ("sha256", "elapsed_seconds")},
                       "nonperiodic_sharp_integer_gap": {k:v for k,v in round_fifty_three.items() if k not in ("sha256", "elapsed_seconds")},

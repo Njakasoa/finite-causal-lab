@@ -1,5 +1,50 @@
 # finite-causal-lab
 
+## Jalon 75 — six cartes exclues et identité structurelle PB
+
+MM75/FCL-250 exclut126,127,128,129,216,217 pour les deux signes sous
+IG/CP/PB, T=3, huit populations entières positives, c,h>0, hard1000 strict,
+une paire dure utilisable et sept colonnes douces tendues pour un même dual.
+Les masses nulles, singularités et deux contrastes indépendants sont conservés.
+Deux reconstructions exactes concordent sur228simplexes et1059960positions
+Bernstein, dont935023positives ;371faces nulles sont non physiques.
+Les diagonales126..129 utilisent DL65 sur les unions116/117 ; aucune masse
+supplémentaire n'est retirée sans ce raccord.196coûts réduits sont audités,
+36corruptions rejetées. Voir proofs/mixed_mass_obstructions_75.md.
+
+FCL-251 décompose PB en sommes non négatives, avec défaut de stationnarité
+explicite et borne coercive. Sous stationnarité complète, masses admissibles
+et tous les coûts réduits valides, PB est déjà une conséquence des autres
+conditions.47contextes et1316représentations de prix sont vérifiés exactement ;
+aucune exclusion supplémentaire n'en est déduite.
+
+FCL-252 documente une limite classique des certificats Bernstein, source
+primaire Sloth2017 lue et inférences locales distinguées. Claude Opus5.5High
+a terminé normalement la revue publique en482,392s avec timeout3600s.
+Les identités retenues sont vérifiées exactement ; aucun contenu interne74
+transmis. Son prompt privé reste en attente de l'accord précis déjà demandé
+après rejet automatique. Trois agents Sol6.1Max pour la recherche locale.
+
+Restent22étiquettes mixtes,18horsH0∪H1 et35obligations signées,28horsH0∪H1.
+Les quatre compatibles113,161,164,165 n'ont pas de réalisation ou optimalité
+démontrée.158supports sans circuit, populations absentes et raccord global
+restent ouverts. Borne32 et degré maximal certifié6 inchangés ; aucune
+formalisation compilée, priorité historique ou percée majeure établie.
+Objectif majeur actif. Rejeu borné en trois parties et conservation historique
+consignés dans reports/round75_validation.json ; bilan scientifique dans
+reports/round75_review.md.
+
+
+Validation75 finale PASS : onze contrôles réellement rejoués depuis les
+trois nouvelles affectations du lanceur global, en 612.827s
+agrégées ; parties de167,311s,235,109s et210,407s, chacune sous540s.
+Les tranchesPB24/23 couvrent exactement les47contextes canoniques.
+Les3683fichiers historiques hors sixsuivis et249affirmations antérieures
+sont préservés ; registre252, inventaire3806empreintes. Tous les calculs75
+et revues sont terminés. Les415tests historiques inchangés ne sont pas
+relancés. Voir reports/round75_validation.json et
+experiments/round75/session_terminal.md. Objectif majeur actif.
+
 ## Jalon 74 — deux cartes mixtes supplémentaires exclues
 
 MM74 ferme les cartes 144 et 145 pour les deux signes, sous IG/CP/PB, T=3,

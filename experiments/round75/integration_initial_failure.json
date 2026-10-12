@@ -1,0 +1,8 @@
+{
+  "status": "PRESERVED_INITIAL_INTEGRATION_FAILURE",
+  "command": "python3 -B -m experiments.round75.integrate",
+  "exception": "AssertionError at historical-claims byte prefix",
+  "cause": "Full JSON reserialization changed historical byte formatting; protected assertion prevented registry write.",
+  "historical_registry_written": false,
+  "repair": "Append new entries to original raw text and check structural equality; preserve old bytes exactly."
+}

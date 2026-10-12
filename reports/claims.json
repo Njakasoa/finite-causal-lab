@@ -4910,6 +4910,79 @@
         "reports/round74_review.md",
         "reports/round74_validation.json"
       ]
+    },
+    {
+      "id": "FCL-250",
+      "statement": "Les cartes mixtes126,127,128,129,216,217 sont exclues pour les deux signes. Restent22étiquettes mixtes,18horsH0∪H1 et35obligations signées,28horsH0∪H1.",
+      "hypotheses": "IG/CP/PB, T=3, huit populations entières strictement positives, c,h>0, hard1000 strict, exactement une paire dure utilisable et sept colonnes douces tendues pour un même dual. Angles indépendants ; masses nulles et matrices singulières admises. Couplage effectif et raccord diagonal DL65 explicites ; aucun transfert automatique aux sous-supports.",
+      "dependencies": [
+        "MX72 pour masses, gradients et contenu du support",
+        "DL65 pour unions116/117 sur la diagonale126..129",
+        "FCL-249 pour le catalogue antérieur"
+      ],
+      "status": [
+        "Preuve analytique par contradiction de numérateur de masse avec deux gradients nécessaires",
+        "228simplexes,1059960positions Bernstein,935023positives,371faces nulles non physiques",
+        "Reconstruction indépendante catégorielle, listes rationnelles intégrales et conversions inverses exactes",
+        "28domaines duaux,196colonnes vérifiées, quatre colonnes diagonales traitées séparément",
+        "36corruptions ciblées rejetées ; trois agents Sol6.1Max ; aucune formalisation compilée"
+      ],
+      "evidence": [
+        "proofs/mixed_mass_obstructions_75.md",
+        "experiments/round75_construct/certificate_216_217.json",
+        "experiments/round75_construct/certificate_126_129.json",
+        "experiments/round75_review/audit.md",
+        "experiments/round75/remaining_after.json",
+        "reports/round75_validation.json"
+      ],
+      "novelty": "Exclusions locales certifiées ; aucune priorité externe nouvelle ou percée majeure établie."
+    },
+    {
+      "id": "FCL-251",
+      "statement": "À charges catégorielles fixes, stationnarité complète, masses non négatives et tous les coûts réduits physiques valides, PB découle dune identité de permutation en sommes non négatives. Une borne coercive la rend stricte pour huit populations positives et b<1.",
+      "hypotheses": "Même couplage stationnaire et même dual inférieur physique, toutes les marges et égalités de complémentarité ; échange de modes conservant charges et types. La reconstruction locale conserve singularités et masses nulles ; aucun signe PB ne vient de seuls contrastes numériques.",
+      "dependencies": [
+        "PB.3 dans proofs/population_balancing_global.md",
+        "Reconstruction MX72 et jauges physiques explicites"
+      ],
+      "status": [
+        "Preuve analytique contre-relue par la racine avec défaut de stationnarité explicite",
+        "47contextes signés vérifiés symboliquement en six variables indépendantes",
+        "1316représentations de prix orbitaux en huit prix catégoriels vérifiées",
+        "Aucune exclusion nouvelle, rationalité des158supports ou formalisation compilée déduite"
+      ],
+      "evidence": [
+        "experiments/round75_pb/pb_swap_decomposition.md",
+        "experiments/round75_pb/pb_swap_verification.json",
+        "experiments/round75_pb/primary_subgradient_verification.json",
+        "reports/round75_validation.json"
+      ],
+      "novelty": "Conséquence structurelle du problème variationnel local ; priorité historique non auditée et non revendiquée."
+    },
+    {
+      "id": "FCL-252",
+      "statement": "Le polynôme classique de Sloth conserve un coefficient Bernstein négatif à chaque degré sur une cellule de tout recouvrement triangulaire fini fermé contenu dans le domaine. Une factorisation avec résidu strictement positif sur le fermé donne, elle, une condition suffisante de terminaison.",
+      "hypotheses": "Polynôme public explicite ; triangles non dégénérés, degrés finis arbitraires. La condition suffisante exige un résidu strict sur le fermé, pas seulement positif à lintérieur. Critère de faces appliqué à un certificat existant à coefficients non négatifs.",
+      "dependencies": [
+        "Sloth2017, arXiv:1710.05735, théorème1, section3, appendiceA lus",
+        "Calcul local du coefficient -24*u*h²/[n(n-1)(n-2)]",
+        "Compacité et convergence uniforme des coefficients après élévation du degré"
+      ],
+      "status": [
+        "Source primaire et inférences locales distinguées",
+        "Identités Gram, coefficient symbolique et décalages de facteurs vérifiés rationnellement",
+        "Revue publique Claude Opus5.5High terminée, timeout3600s, audit sélectionné favorable",
+        "Aucune donnée interne74 transmise, référence secondaire non lue non importée",
+        "Aucune exclusion de carte ni formalisation compilée"
+      ],
+      "evidence": [
+        "proofs/bernstein_boundary_limits.md",
+        "experiments/round75/bernstein_boundary_verification.json",
+        "experiments/round75/public_source_audit.json",
+        "experiments/round75_claude/audit.md",
+        "experiments/round75/public_review_verification.json"
+      ],
+      "novelty": "Obstruction classique ; extensions locales sans revendication de priorité ni percée majeure."
     }
   ],
   "external_source_audits": [
@@ -4929,6 +5002,13 @@
       "report": "reports/round73_openai_math_audit.md",
       "claude_outcome": "COMPLETED_SCOPED_REVIEW_NO_GLOBAL_THEOREM_CERTIFIED",
       "effect_on_scientific_claims": "Garde-fous de transposition ; aucune exclusion mixte, borne, priorité historique ou percée majeure nouvelle."
+    },
+    {
+      "source": "https://arxiv.org/html/1710.05735",
+      "date": "2026-10-12",
+      "status": "Source primaire Sloth2017 lue : théorème1, section3, appendiceA ; vérification rationnelle locale et revue publique Claude sélectionnée.",
+      "report": "experiments/round75/public_source_audit.json",
+      "effect_on_scientific_claims": "FCL-252 borne la méthode Bernstein ; aucune exclusion de carte, nouveauté historique ou percée majeure."
     }
   ]
 }
