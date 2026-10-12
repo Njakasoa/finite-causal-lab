@@ -1,5 +1,9 @@
 # Question formelle — mémoire finie et préparations quelconques
 
+## PDF local disponible — 12 octobre 2026
+
+Le manuscrit0.2 est maintenant disponible en PDF: manuscripts/degree_six/main.pdf,20pages, généré sous WSL2. Les corrections de présentation ne changent aucune formule ni conclusion. Le périmètre D6, la priorité historique non établie et le prochain travail de relecture indépendante/audit bibliographique restent inchangés. Tout reste local.
+
 ## Manuscrit D6 version 0.2 — chaîne analytique intégrée
 
 Le périmètre reste m=16,T=3,r=10,q≡7mod45. Les estimations de stabilité et de courbure sont maintenant démontrées dans manuscripts/degree_six/main.tex, y compris le majorant entier préalable, l’absence de condition de connexion pour les concurrents proches et le traitement séparé des limites singulières. La caractérisation variationnelle est reliée aux minima entiers sans renvoi nécessaire aux notes locales. Aucun nouveau résultat, aucune borne universelle de degré, aucune priorité historique ajoutés.

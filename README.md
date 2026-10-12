@@ -1,5 +1,9 @@
 # finite-causal-lab
 
+## PDF du manuscrit généré sous WSL — 12 octobre 2026
+
+Le [PDF local du manuscrit D6](manuscripts/degree_six/main.pdf), version0.2, est disponible: **20 pages**, compilées avec Tectonic0.17.0 sous WSL2. Les seules corrections du source sont typographiques; références résolues, aucun caractère manquant. Journaux, paramètres et empreintes: [compilation WSL](experiments/manuscript_pdf_wsl_20261012/). Le prochain jalon reste la relecture indépendante et l’approfondissement bibliographique. Aucune publication ni formalisation logique ajoutée.
+
 ## Manuscrit D6 version 0.2 — preuves détaillées, 12 octobre 2026
 
 Le [manuscrit local](manuscripts/degree_six/README.md) intègre maintenant les preuves de stabilité et de courbure: asymptotique scalaire, estimation globale jusqu’au bord des simplexes, construction entière donnant le majorant en q⁻³, structure de tous les tenseurs proches et identification variationnelle, avec traitement des faces singulières. La [revue de chaîne analytique](manuscripts/degree_six/proof_review.md) précise chaque obligation et ses limites. Ces preuves se lisent dans le manuscrit sans consulter les notes locales.

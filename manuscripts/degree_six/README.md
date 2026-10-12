@@ -16,7 +16,7 @@ L’[audit d’antériorité](prior_art_audit.md), aussi en [JSON](prior_art_aud
 
 Le [contrôle de stabilité](../../experiments/manuscript_stability_20261012/stability_verification.json) passe en arithmétique exacte: constantes, 96 marges du couplage de référence, graphe connecté et 45 directions tangentes; réalisation de l’arrondi sur les **2 700 résidus** d’une période et identité exacte de translation. Les sept contrôles D6/NP53 passent aussi. Ces calculs finis ne remplacent pas les preuves analytiques des inégalités et quantificateurs universels. Le [contrôle de transcription](../../experiments/manuscript_stability_20261012/verification.json) compare également les données algébriques au certificat gelé et vérifie la conservation des travaux préexistants.
 
-La compilation PDF reste indisponible: le compilateur intégré demande la configuration du bac à sable Windows. Aucun PDF et aucune formalisation logique compilée ne sont annoncés. Le source est conservé et peut être ouvert dans l’éditeur LaTeX de Codex.
+Le [PDF local](main.pdf) est généré sous **WSL2**, avec Tectonic0.17.0: **20 pages**, références résolues et aucun caractère manquant. Les corrections du source sont purement typographiques. Les journaux, essais et empreintes figurent dans [le dossier de compilation](../../experiments/manuscript_pdf_wsl_20261012/). La compilation TeX réussie ne constitue pas une formalisation logique des preuves.
 
 Prochain jalon proposé: relecture scientifique indépendante du manuscrit complet, approfondissement des lacunes Kunert–Martin/Kiefer et vérification des versions finales et corrigenda. Auteurs, affiliations et modalités de disponibilité des artefacts restent à renseigner avant toute soumission. Les 136 supports ouverts et les questions164/165 ne conditionnent pas D6. La révision réexpose FCL-218 à FCL-221 sans ajouter de nouveau théorème au registre.
 
@@ -30,3 +30,12 @@ python3 -B experiments/manuscript_stability_20261012/verify_manuscript.py > expe
 ```
 
 Python standard et Fraction, calculs limités à540secondes chacun, aucun nouvel appel Claude. Les artefacts initiaux restent gelés dans `experiments/manuscript_degree_six_20261012/`; les sorties courantes sont séparées. Tout reste local, sans push, publication, contact, paiement ou licence nouvelle.
+
+Pour recompiler sous WSL avec le compilateur portable et le cache de cette session:
+
+```bash
+XDG_CACHE_HOME=/tmp/finite-causal-tex-cache XDG_CONFIG_HOME=/tmp/finite-causal-tex-config TECTONIC_CACHE_DIR=/tmp/finite-causal-tex-cache/tectonic /tmp/finite-causal-tex-wsl/tectonic --only-cached --untrusted --keep-logs --outdir experiments/manuscript_pdf_wsl_20261012/attempt3 manuscripts/degree_six/main.tex
+cp experiments/manuscript_pdf_wsl_20261012/attempt3/main.pdf manuscripts/degree_six/main.pdf
+```
+
+Le compilateur et les ressources sont temporaires dans `/tmp`; leur version, URL et empreintes sont conservées dans `toolchain.json`. Aucun paquet système ni aucune licence du dépôt n’a été modifié.

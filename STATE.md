@@ -1,5 +1,11 @@
 # État reprenable — 12 octobre 2026
 
+## PDF D6 produit sous WSL — 12 octobre 2026
+
+À la demande de l’utilisateur, la compilation locale passe par WSL2 avec Tectonic0.17.0 portable dans /tmp. Le PDF manuscripts/degree_six/main.pdf contient20pages. Premier lancement255,094s, puis deux compilations hors ligne d’environ1s avec les ressources en cache. Corrections limitées aux espacements de la matrice, césures, tableau de provenance et accent Horobeţ; un contrôle par inversion exacte des corrections retrouve intégralement le source0.2 initial. Aucun changement mathématique.
+
+Références résolues, aucun caractère manquant ni texte hors des pages. Inspection visuelle du titre, du certificat et de la bibliographie. Les avertissements restants de composition sont conservés: une ligne dépasse de moins de4points sa largeur de composition, sans sortir de la page, et trois lignes bibliographiques sont peu remplies. Les journaux et les essais initiaux restent dans experiments/manuscript_pdf_wsl_20261012/. Le registre reçoit une sortie PDF distincte; ses affirmations et entrées éditoriales historiques restent intactes. Compilation TeX réussie, sans formalisation des preuves. Aucun nouvel appel Claude, push ou publication. Prochain jalon scientifique inchangé: relecture indépendante et approfondissement de l’antériorité.
+
 ## Manuscrit D6 version 0.2 — stabilité et courbure autonomes
 
 Demande poursuivie: intégrer les preuves de stabilité et de courbure, en local. Base du jalon: 0214b188dd7c0f6cdb244789600405df61f2b6a1. Le source manuscripts/degree_six/main.tex développe désormais l’asymptotique de t_q, les dérivées de la moyenne géométrique, la courbure globale jusqu’au bord, la construction entière uniforme et chacune des cinq étapes de stabilité. L’identification variationnelle inclut le calcul hessien, la localisation en q⁻², la réalisation sur toute une classe, la régularisation sans continuité supposée du pseudoinverse et le passage des sous-suites aux minima globaux. La réalisation canonique découle aussi de CP dans le texte; les graines restent un contrôle complémentaire.

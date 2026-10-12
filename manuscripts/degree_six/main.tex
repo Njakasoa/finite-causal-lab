@@ -7,6 +7,7 @@
 \usepackage{booktabs,longtable,array}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
+\setlength{\emergencystretch}{1em}
 \newtheorem{theorem}{Théorème}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemme}
@@ -464,15 +465,18 @@ du polynôme
        &-158980023885500X+4221657305331.
 \end{align}
 Dans l'ordre $v=(x,z,u,w)$, poser
+\begingroup
+\setlength{\arraycolsep}{2pt}
 \begin{equation}\label{eq:pencil}
  P(X)=\begin{pmatrix}
  527/72&121/360&-47/108&17/12+2X/3\\
  121/360&6719/1800&263/540-2X/3&97/900\\
  -47/108&263/540-2X/3&503/162&-71/270\\
  17/12+2X/3&97/900&-71/270&1511/450
- \end{pmatrix},\quad
+ \end{pmatrix},\;
  b=\begin{pmatrix}10/3\\26/15\\10/9\\26/15\end{pmatrix}.
 \end{equation}
+\endgroup
 Définir $v=P(\theta)^{-1}b$ et $E=b\tr v$. Les vérifications rationnelles dans $\Q[X]/(f)$, complétées par isolation réelle, donnent
 \begin{equation}\label{eq:orders}
  zu=xw,\qquad0<z,u,w<x<1/2,\qquad\det P(\theta)>0.
@@ -626,7 +630,7 @@ Il s'agit d'une limitation de la description additive du graphe des optima. Aucu
 L'audit joint fixe les passages lus, les versions et les limites d'accès. Nous en retenons les comparaisons suivantes, sans conclure à une absence universelle d'antécédent.
 
 \paragraph{Réduction spectrale.}
-Les pondérations normales d'hypergraphes de Lu--Man~\cite{lu}, lemmes~3--4, couvrent la méthode du calendrier fixé. Les arêtes parallèles et le facteur de normalisation sont traités explicitement en proposition~\ref{prop:normal}. Ben-Shimon--Eisner--Hoory~\cite{bsh}, théorèmes~1.4--1.6 et~5.1, étudient une relaxation à sommes de lignes entières pour des matrices symétriques non négatives et sa réalisation par des graphes. Ce texte était déjà identifié dans l'audit du laboratoire sur la relaxation matricielle; sa relecture confirme qu'il faut attribuer le voisin matriciel. Ses objets, son nombre de modes et sa référence asymptotique diffèrent de l'écart $M_q-\lambda_q$ étudié ici. Cao--He--Li--Wang~\cite{cao}, équations~(1)--(2), emploient une norme spectrale euclidienne rapportée à la norme de Frobenius, alors que~\eqref{eq:norm} impose $\ell_3$ et une masse entière.
+Les pondérations normales d'hypergraphes de Lu--Man~\cite{lu}, lemmes 3--4, couvrent la méthode du calendrier fixé. Les arêtes parallèles et le facteur de normalisation sont traités explicitement en proposition~\ref{prop:normal}. Ben-Shimon--Eisner--Hoory~\cite{bsh}, théorèmes~1.4--1.6 et~5.1, étudient une relaxation à sommes de lignes entières pour des matrices symétriques non négatives et sa réalisation par des graphes. Ce texte était déjà identifié dans l'audit du laboratoire sur la relaxation matricielle; sa relecture confirme qu'il faut attribuer le voisin matriciel. Ses objets, son nombre de modes et sa référence asymptotique diffèrent de l'écart $M_q-\lambda_q$ étudié ici. Cao--He--Li--Wang~\cite{cao}, équations~(1)--(2), emploient une norme spectrale euclidienne rapportée à la norme de Frobenius, alors que~\eqref{eq:norm} impose $\ell_3$ et une masse entière.
 
 \paragraph{Programme continu et symétrie.}
 Le théorème~4.3 de Sagnol~\cite{sagnol} couvre la $c$-optimalité sous contraintes linéaires, avec matrices singulières estimables. En posant $A_e\tr A_e=R\tr L_eR$ et $c=R\tr\dd$, notre minimum à profil fixé est une instance de ce cadre. Giovagnoli--Pukelsheim--Wynn~\cite{gpw}, théorèmes~4--5 et section~5, fournissent des antécédents de comparaison et symétrisation par groupes. Notre preuve d'équilibrage doit donc être évaluée sur ses contraintes propres, notamment le retour entier après dilation.
@@ -645,7 +649,7 @@ La découverte a utilisé des recherches numériques; les égalités retenues on
 
 Le contrôle indépendant reconstruit le levage à partir des populations et des potentiels physiques, sans importer le modèle du premier constructeur. Il vérifie $96$ marges, $48$ stationnarités, $14$ égalités duales, $14$ écarts stricts, la connexion du support, l'irréductibilité modulo $53$ et le degré de l'énergie. Des mutations sur la fréquence, la masse, la normalisation, la charge, la congruence et le polynôme d'énergie sont rejetées. Pour les conséquences, les exemples singuliers et non estimables sont contrôlés séparément. Ces calculs finis ne démontrent pas les quantificateurs universels des propositions~\ref{prop:IG}, \ref{prop:PB} et du lemme~\ref{lem:near}; ceux-ci reposent sur les preuves analytiques du présent texte. Les sections~\ref{sec:scalar}--\ref{sec:stability} développent le paramètre scalaire, la courbure sur tous les simplexes, une construction entière uniforme et la stabilité sans hypothèse de connexion. La preuve de la proposition~\ref{prop:IG} justifie séparément la localisation, la régularisation et les deux bornes de la limite.
 
-Le premier candidat numérique, aux populations de paramètres $(l,r,a,b,s)=(4,7,2,1,+1)$, échouait aux congruences de réalisation par parité. Son échec est conservé. De même, un contre-exemple à l'égalité asymptotique sur une limite déconnectée reste conservé et explique le sens unique de~\eqref{eq:liminf}.
+Le premier candidat numérique, aux populations de paramètres $(l,r,a,b,s)=\allowbreak(4,7,2,1,+1)$, échouait aux congruences de réalisation par parité. Son échec est conservé. De même, un contre-exemple à l'égalité asymptotique sur une limite déconnectée reste conservé et explique le sens unique de~\eqref{eq:liminf}.
 
 La version 0.2 intègre les estimations de stabilité et de courbure; les pièces locales de l'annexe servent à leur provenance et à leur contrôle, sans renvoi nécessaire pour ces preuves. Un contrôle rationnel supplémentaire vérifie les identités du développement, les constantes du majorant, les résidus d'arrondi et leur réalisation. Il reste distinct d'une preuve des inégalités universelles.
 
@@ -681,7 +685,7 @@ Les numérateurs des quatre coordonnées de $v$ et de $\tau$, les identités de 
 
 \section{Carte des preuves et des artefacts locaux}\label{app:dependencies}
 Les noms ci-dessous identifient la provenance et les pièces de contrôle du dépôt joint; aucune inclusion de fichier n'est nécessaire pour compiler le présent document. En particulier, les preuves de stabilité, de courbure et d'identification variationnelle sont développées dans le texte. Cette carte ne donne pas aux notes locales le statut de sources publiées.
-\begin{longtable}{p{.27\textwidth}p{.66\textwidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.66\textwidth}}
 \toprule
 Passage du manuscrit&Développement analytique ou certificat du laboratoire\\
 \midrule\endhead
@@ -710,7 +714,7 @@ Les identifiants du registre correspondants sont FCL-218 pour le résultat princ
 \bibitem{gpw} A. Giovagnoli, F. Pukelsheim et H. P. Wynn, \emph{Group invariant orderings and experimental designs}, J. Statist. Plann. Inference 17 (1987), 159--171. \url{https://d-nb.info/1275986579/34}.
 \bibitem{nrs} J. Nie, K. Ranestad et B. Sturmfels, \emph{The Algebraic Degree of Semidefinite Programming}, Mathematical Programming 122 (2010), 379--405; copie consultée arXiv:math/0611562v3. \url{https://arxiv.org/pdf/math/0611562v3}.
 \bibitem{nr} J. Nie et K. Ranestad, \emph{Algebraic Degree of Polynomial Optimization}, SIAM J. Optim. 20 (2009), 485--502; copie consultée arXiv:0802.1233v1. \url{https://arxiv.org/pdf/0802.1233v1}.
-\bibitem{ed} J. Draisma, E. Horobeţ, G. Ottaviani, B. Sturmfels et R. R. Thomas, \emph{The Euclidean Distance Degree of an Algebraic Variety}, Foundations of Computational Mathematics 16 (2016), 99--149; copie consultée arXiv:1309.0049v3. \url{https://arxiv.org/pdf/1309.0049v3}.
+\bibitem{ed} J. Draisma, E. Horobe\c{t}, G. Ottaviani, B. Sturmfels et R. R. Thomas, \emph{The Euclidean Distance Degree of an Algebraic Variety}, Foundations of Computational Mathematics 16 (2016), 99--149; copie consultée arXiv:1309.0049v3. \url{https://arxiv.org/pdf/1309.0049v3}.
 \bibitem{oss} G. Ottaviani, P.-J. Spaenlehauer et B. Sturmfels, \emph{Exact Solutions in Structured Low-Rank Approximation}, SIAM J. Matrix Anal. Appl. 35 (2014), 1521--1542. \url{https://members.loria.fr/PJSpaenlehauer/data/papers/OttSpaStu14.pdf}.
 \bibitem{zheng} W. Zheng, \emph{Universally optimal designs for two interference models}, Ann. Statist. 43 (2015), 501--518; copie consultée arXiv:1405.6257v2. \url{https://arxiv.org/pdf/1405.6257v2}.
 \bibitem{rounding} F. Pukelsheim et S. Rieder, \emph{Efficient Rounding of Approximate Designs}, Biometrika 79 (1992), 763--770. \url{https://www.math.uni-augsburg.de/htdocs/emeriti/pukelsheim/1992c.pdf}.
