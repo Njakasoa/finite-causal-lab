@@ -1,5 +1,51 @@
 # Question formelle — mémoire finie et préparations quelconques
 
+## Jalon 76 — dix cartes mixtes exclues et réduction des supports indépendants
+
+MM76/FCL-253 ferme 188–193 et 206–209 sous IG/CP/PB, T=3, huit populations
+entières positives, c,h>0, hard1000 strict, une paire dure et sept colonnes
+douces tendues pour le même dual. Quinze nouvelles obligations signées sont
+vérifiées ; cinq signes négatifs utilisent MM74. Deux reconstructions exactes
+concordent sur 232 simplexes et 1104510 positions Bernstein,
+dont 915195 positives ; 366 faces nulles sont non physiques.
+Les deux angles, masses nulles et singularités sont conservés. Les huit
+colonnes diagonales supplémentaires sont raccordées par DL65 aux unions196/197.
+Audit : 44 domaines, 308 coûts manquants, 49 corruptions rejetées.
+
+FCL-254 reconstruit les 158 supports sans circuit : 55 de rang5, 103 de rang6.
+Quatre incompatibilités de marges imposent une population nulle ; 154 supports
+restent non fermés. À profil rationnel fixé, la branche définie positive se
+réduit à une unique éventuelle racine de degré au plus6. Le prix dual libre
+de rang5 est conservé ; l'inventaire ne garantit pas la positivité définie.
+Les cas singuliers et intervalles dégénérés restent ouverts.
+
+FCL-255 conserve des exemples SDP classiques exacts : irrationalité malgré
+Slater et unicité ; défaut de complémentarité stricte et droite KKT complexe
+malgré un unique optimum réel PSD. Le primaire NRS est lu de façon ciblée ;
+aucun degré générique n'est transféré au labo. Claude Opus 5.5 High a terminé
+normalement en389,519s avec timeout3600s ; un facteur2 erroné est corrigé et
+vérifié. Trois agents Sol 6.1 Max pour la recherche locale. Le seul prompt
+Claude76 est public ; aucune donnée interne74 transmise.
+
+Restent 12 étiquettes mixtes, 8 hors H0∪H1 et 20 obligations signées, 13 hors
+H0∪H1. Les quatre compatibles113,161,164,165 n'ont toujours pas de réalisation
+ou optimalité démontrée. Populations absentes et raccord global restent ouverts.
+Borne universelle32 et degré maximal certifié6 inchangés ; aucune formalisation
+compilée, priorité historique ou percée majeure établie. Objectif majeur actif.
+Voir reports/round76_review.md et le rejeu borné reports/round76_validation.json.
+
+
+Validation76 finale PASS : quinze contrôles réellement rejoués depuis les
+quatre nouvelles affectations du lanceur global en 269.014s ;
+parties de 13.999, 52.997, 155.015, 47.004s, chacune sous540s. Les3813fichiers historiques
+hors sixsuivis et252affirmations antérieures sont conservés ; registre255,
+inventaire4002empreintes. Le premier échec d'interface de statut est archivé ;
+le diagnostic borné conserve son statut et tous ses champs scientifiques.
+La correction reçoit une revue indépendante favorable. Tous les processus76
+sont terminés. Les415tests historiques inchangés et Claude ne sont pas
+relancés. Voir reports/round76_validation.json et
+experiments/round76/session_terminal.md. Objectif majeur actif.
+
 ## Jalon 75 — six cartes exclues et identité structurelle PB
 
 MM75/FCL-250 exclut126,127,128,129,216,217 pour les deux signes sous

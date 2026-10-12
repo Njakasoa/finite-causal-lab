@@ -4983,6 +4983,83 @@
         "experiments/round75/public_review_verification.json"
       ],
       "novelty": "Obstruction classique ; extensions locales sans revendication de priorité ni percée majeure."
+    },
+    {
+      "id": "FCL-253",
+      "statement": "Les dix cartes mixtes 188–193 et 206–209 sont exclues pour les deux signes ; quinze obligations encore ouvertes sont certifiées et cinq signes négatifs utilisent MM74. Restent douze étiquettes mixtes, huit hors H0∪H1, et vingt obligations signées, treize hors H0∪H1.",
+      "hypotheses": "IG/CP/PB, T=3, huit populations entières strictement positives, c,h>0, hard1000 strict, exactement une paire dure utilisable et sept colonnes douces tendues pour un même dual. Couplage effectif conservé ; deux angles indépendants, masses nulles et matrices singulières admises. Les diagonales à colonne supplémentaire sont raccordées aux unions196/197 par DL65.",
+      "dependencies": [
+        "MX72 et MM74 pour masses, gradients et cinq exclusions marginales antérieures",
+        "DL65 pour les huit raccords diagonaux",
+        "FCL-250 pour le catalogue précédent"
+      ],
+      "status": [
+        "Preuve analytique par contradiction de masses, échelle ou gradients nécessaires",
+        "232 simplexes, 1104510 positions Bernstein, 915195 coefficients positifs, 366 faces nulles non physiques",
+        "Reconstruction catégorielle indépendante, listes rationnelles intégrales et inverses exacts",
+        "44 domaines duaux, 308 colonnes manquantes et 49 corruptions rejetées",
+        "Trois agents Sol 6.1 Max ; aucune formalisation compilée"
+      ],
+      "evidence": [
+        "proofs/mixed_mass_obstructions_76.md",
+        "experiments/round76_review/audit.md",
+        "experiments/round76/aggregation_audit.json",
+        "experiments/round76/remaining_after.json",
+        "reports/round76_validation.json"
+      ],
+      "novelty": "Exclusions locales certifiées ; priorité externe et percée majeure non établies."
+    },
+    {
+      "id": "FCL-254",
+      "statement": "Les 158 supports doux indépendants se reconstruisent en 55 de rang5 et 103 de rang6 ; quatre compatibilités imposent une population nulle. Pour un profil rationnel fixé et une branche de matrice énergétique définie positive, la stationnarité restante se réduit à au plus une racine admissible d’un polynôme de degré au plus6.",
+      "hypotheses": "Branche A2/S1 à T=3, hard1000 strict, une paire dure, même couplage et deux duals inférieurs complets. En rang5, compatibilité de profil et prix dual libre conservés. La conclusion de degré exige Mhat(theta) définie positive ; l’inventaire ne garantit pas cette propriété. Extrémités singulières, intervalles dégénérés et populations absentes restent séparés.",
+      "dependencies": [
+        "Catalogue SC51 reconstruit depuis les cellules",
+        "Variation dure admissible aux marges, de rang4",
+        "Projection physique par sommes catégorielles de différences",
+        "Identités élémentaires de Cramer et dérivées d’inverse"
+      ],
+      "status": [
+        "Preuve analytique contre-relue : intervalle scalaire du dual et inégalités linéaires, sans fixation arbitraire du prix rang5",
+        "Quatre incompatibilités de marges 0,14,15,29 ; 154 supports non fermés",
+        "2528 diagnostics rationnels du dual, 4740 contrôles de projection, six variations dures et huit identités polynomiales",
+        "Témoin local support19 : CP4mod45 avec graine49, masses douces rationnelles, stationnarité irrationnelle prouvée modulo19, rejet exact x−z<0 ; aucun optimum IG",
+        "Ces diagnostics finis ne sont pas une preuve par grille de faisabilité générale",
+        "Borne globale32 inchangée ; aucune rationalité forcée, fermeture singulière ou formalisation compilée"
+      ],
+      "evidence": [
+        "experiments/round76_independent/reduction.md",
+        "experiments/round76_independent/inventory_verification.json",
+        "experiments/round76_independent/reduction_verification.json",
+        "experiments/round76_independent/local_obstruction_verification.json",
+        "reports/round76_review.md"
+      ],
+      "novelty": "Réduction locale candidate d’application ; outils classiques, priorité historique non auditée et non revendiquée."
+    },
+    {
+      "id": "FCL-255",
+      "statement": "Deux exemples SDP rationnels élémentaires montrent que Slater et l’unicité des deux optimiseurs ne forcent ni la rationalité des optimums, ni la complémentarité stricte, ni une variété KKT complexe de dimension zéro.",
+      "hypotheses": "SDP publics explicites de tailles2 et3 ; preuve analytique d’unicité et vérification exacte des identités, mineurs et droites KKT. Aucun transfert automatique à IG/CP/PB ou aux degrés génériques.",
+      "dependencies": [
+        "Exemples élémentaires reconstruits indépendamment de la réponse Claude",
+        "Audit ciblé du texte primaire Nie–Ranestad–Sturmfels, théorème7 avec preuve et corollaire8",
+        "Contre-revue Sol du témoin SDP3"
+      ],
+      "status": [
+        "Neuf groupes d’identités exactes en rationnels et Q(sqrt(2))",
+        "Claude Opus 5.5 High terminé normalement en389,519s, timeout3600s ; un seul prompt public, outils désactivés",
+        "Exemple3 supplémentaire de Claude audité ; facteur2 manquant dans une identité KKT corrigé et vérifié",
+        "Sources non lues par Claude et références de mémoire non importées ; aucune formalisation compilée"
+      ],
+      "evidence": [
+        "proofs/sdp_genericity_guards.md",
+        "experiments/round76_classical/verification.json",
+        "experiments/round76/public_source_audit.json",
+        "experiments/round76/public_review_verification.json",
+        "experiments/round76_claude/audit.md",
+        "experiments/round76_independent/classical_review.md"
+      ],
+      "novelty": "Garde-fous classiques ; aucune nouveauté, exclusion causale ou percée majeure déduite."
     }
   ],
   "external_source_audits": [
@@ -5009,6 +5086,13 @@
       "status": "Source primaire Sloth2017 lue : théorème1, section3, appendiceA ; vérification rationnelle locale et revue publique Claude sélectionnée.",
       "report": "experiments/round75/public_source_audit.json",
       "effect_on_scientific_claims": "FCL-252 borne la méthode Bernstein ; aucune exclusion de carte, nouveauté historique ou percée majeure."
+    },
+    {
+      "source": "https://arxiv.org/abs/math/0611562",
+      "date": "2026-10-12",
+      "status": "Lecture ciblée du primaire NRS : section2, théorèmes3 et7 avec preuve, corollaire8 et énoncé du théorème10 ; exemples locaux et revue publique Claude audités séparément.",
+      "report": "experiments/round76/public_source_audit.json",
+      "effect_on_scientific_claims": "FCL-255 explicite des garde-fous de généricité ; aucun degré générique importé pour les données structurées du labo."
     }
   ]
 }

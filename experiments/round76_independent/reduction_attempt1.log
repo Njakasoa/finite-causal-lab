@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round76_independent/check_reduction.py", line 160, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round76_independent/check_reduction.py", line 152, in main
+    result=verify();result['elapsed_seconds']=time.monotonic()-started
+           ^^^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round76_independent/check_reduction.py", line 125, in verify
+    raise AssertionError(('no algebraic identity profile',row['source_index']))
+AssertionError: ('no algebraic identity profile', 72)

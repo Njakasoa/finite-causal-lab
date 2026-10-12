@@ -1,0 +1,32 @@
+RUN -B -m experiments.round76.reproduce_group --group g188
+{"assignment": "round_seventy_six_g188", "status": "PASS", "elapsed_seconds": 14.096322711993707}
+RUN -B -m experiments.round76.reproduce_group --group g190
+{"assignment": "round_seventy_six_g190", "status": "PASS", "elapsed_seconds": 53.21024555299664}
+RUN -B -m experiments.round76.reproduce_group --group g206
+{"assignment": "round_seventy_six_g206", "status": "PASS", "elapsed_seconds": 155.39905567202368}
+RUN -B -m experiments.round76.reproduce_aux
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round76/validate.py", line 103, in <module>
+    main()
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round76/validate.py", line 55, in main
+    exec(compile(ast.Module(body=nodes, type_ignores=[]), str(ROOT / 'reproduce.py'), 'exec'), namespace)
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/reproduce.py", line 172, in <module>
+    round_seventy_six_auxiliary = json.loads(command(["-B", "-m", "experiments.round76.reproduce_aux"], echo_output=False))
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/reproduce.py", line 25, in command
+    raise RuntimeError(f"command failed with exit status {result.returncode}")
+RuntimeError: command failed with exit status 1
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round76/reproduce_aux.py", line 72, in <module>
+    main()
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round76/reproduce_aux.py", line 44, in main
+    checks.append(replay(module, folder / (module.rsplit('.', 1)[-1] + '.json'), expected))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round76/replay_common.py", line 37, in replay
+    assert document['status'].startswith('PASS'), module
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: experiments.round76_independent.search_cp

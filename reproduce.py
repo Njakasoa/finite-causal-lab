@@ -166,6 +166,10 @@ def main():
     round_seventy_five_mass = json.loads(command(["-B", "-m", "experiments.round75.reproduce_mass"], echo_output=False))
     round_seventy_five_pb_first = json.loads(command(["-B", "-m", "experiments.round75.reproduce_aux", "--part", "first"], echo_output=False))
     round_seventy_five_pb_second = json.loads(command(["-B", "-m", "experiments.round75.reproduce_aux", "--part", "second"], echo_output=False))
+    round_seventy_six_g188 = json.loads(command(["-B", "-m", "experiments.round76.reproduce_group", "--group", "g188"], echo_output=False))
+    round_seventy_six_g190 = json.loads(command(["-B", "-m", "experiments.round76.reproduce_group", "--group", "g190"], echo_output=False))
+    round_seventy_six_g206 = json.loads(command(["-B", "-m", "experiments.round76.reproduce_group", "--group", "g206"], echo_output=False))
+    round_seventy_six_auxiliary = json.loads(command(["-B", "-m", "experiments.round76.reproduce_aux"], echo_output=False))
     round_fifty_five = json.loads(command(["-B", "-m", "experiments.round55.reproduce"], echo_output=False))
     print("Irrational fixed-profile energy, uniqueness and rational bounds: checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
@@ -298,6 +302,10 @@ def main():
                       "mixed_mass_obstructions_75": {k:v for k,v in round_seventy_five_mass.items() if k not in ("sha256", "elapsed_seconds")},
                       "pb_swap_first": {k:v for k,v in round_seventy_five_pb_first.items() if k not in ("sha256", "elapsed_seconds", "records")},
                       "pb_swap_second_and_public_method": {k:v for k,v in round_seventy_five_pb_second.items() if k not in ("sha256", "elapsed_seconds", "records")},
+                      "mixed_mass_76_g188": {k:v for k,v in round_seventy_six_g188.items() if k not in ("sha256", "elapsed_seconds")},
+                      "mixed_mass_76_g190": {k:v for k,v in round_seventy_six_g190.items() if k not in ("sha256", "elapsed_seconds")},
+                      "mixed_mass_76_g206": {k:v for k,v in round_seventy_six_g206.items() if k not in ("sha256", "elapsed_seconds")},
+                      "independent_supports_and_public_method_76": {k:v for k,v in round_seventy_six_auxiliary.items() if k not in ("sha256", "elapsed_seconds")},
                       "universal_algebraic_witness_audit": {k:v for k,v in round_fifty_five.items() if k not in ("sha256", "elapsed_seconds")},
                       "universal_algebraic_degree_audit": {k:v for k,v in round_fifty_four.items() if k not in ("sha256", "elapsed_seconds")},
                       "nonperiodic_sharp_integer_gap": {k:v for k,v in round_fifty_three.items() if k not in ("sha256", "elapsed_seconds")},

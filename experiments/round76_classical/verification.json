@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "checks": [
+    "quadratic_field_identity",
+    "irrational_pair_KKT",
+    "irrational_pair_objectives",
+    "irrational_pair_Slater",
+    "non_strict_complementarity_Slater",
+    "non_strict_complementarity_KKT",
+    "optimal_ranks_one_plus_one",
+    "complex_KKT_affine_line",
+    "PSD_intersection_singleton_minor"
+  ],
+  "check_count": 9,
+  "arithmetic": "fractions.Fraction and exact Q(sqrt(2)) pairs",
+  "two_by_two": {
+    "optimal_value": "sqrt(2)",
+    "optimizer_field_degree": 2,
+    "both_Slater": true,
+    "both_optimizers_unique_analytic": true
+  },
+  "three_by_three": {
+    "optimal_value": "0",
+    "primal_rank": 1,
+    "dual_rank": 1,
+    "both_Slater": true,
+    "strict_complementarity": false,
+    "both_optimizers_unique_analytic": true,
+    "complex_KKT_line": "diag(0,1,0)+t*(E23+E32)",
+    "principal_minor_polynomial_ascending": [
+      "0",
+      "0",
+      "-1"
+    ]
+  },
+  "scope": "Finite exact identities support an analytic proof. No causal theorem, generic algebraic degree, novelty or global lab exclusion follows.",
+  "compiled_formalization": false,
+  "elapsed_seconds": 0.000451631989562884,
+  "checker_sha256": "68bff17160556106fffaf26e3810d7befa96866cc7374a55275d178f4a8fdc37"
+}

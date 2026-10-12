@@ -1,0 +1,25 @@
+{
+  "status": "REVIEW_READY_NOT_FROZEN",
+  "claims": [
+    {
+      "local_id": "IC76",
+      "type": "Analytical conditional reduction with independent exact finite checks",
+      "statement": "The158 independent soft-support labels split into55 rank5 and103 rank6; four labels0,14,15,29 contradict eight positive populations. For each remaining fixed rational profile, complete soft dual feasibility reduces to one scalar price interval with linear bounds in raw five-potentials. The hard circuit has exact rank4. On a PD hard-mass interval, complete stationarity has at most one interior root, governed by a critical polynomial degree at most6; rank5 free dual prices and singular endpoints remain explicit.",
+      "proof": "reduction.md",
+      "checkers": ["check_inventory.py", "check_reduction.py"],
+      "not_claimed": ["feasibility of154labels", "PD for every inventory label", "rational potentials", "new global degree bound", "global causal optimum", "historical novelty", "compiled formalisation"]
+    },
+    {
+      "local_id": "LO76",
+      "type": "Exact local counterexample to a rationality shortcut",
+      "statement": "Support19, rational positive CP profile(5,6,2,3,+), positive rational soft masses and a positive hard-mass interval yield an isolated irrational theta and irrational completely stationary potential on the hard quadric. The point has x<z and fails the required hard branch and transport dual. Therefore rational independent soft masses alone do not establish rational stationary potentials.",
+      "proof": "local_obstruction.md",
+      "checker": "check_local_obstruction.py",
+      "not_claimed": ["admissible independent-support causal saddle", "irrational IG optimum", "irreducibility of sextic", "global degree reduction", "uniform exclusion of154labels", "historical novelty"]
+    }
+  ],
+  "bounded_diagnostic": {
+    "file": "cp_search.json",
+    "scope": "Only listed profiles with m<=18, first marginalCP profile per support,153 tested pencils; no global exclusion follows from absence."
+  }
+}
