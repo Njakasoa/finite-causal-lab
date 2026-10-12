@@ -1,5 +1,11 @@
 # finite-causal-lab
 
+## Manuscrit D6 version 0.2 — preuves détaillées, 12 octobre 2026
+
+Le [manuscrit local](manuscripts/degree_six/README.md) intègre maintenant les preuves de stabilité et de courbure: asymptotique scalaire, estimation globale jusqu’au bord des simplexes, construction entière donnant le majorant en q⁻³, structure de tous les tenseurs proches et identification variationnelle, avec traitement des faces singulières. La [revue de chaîne analytique](manuscripts/degree_six/proof_review.md) précise chaque obligation et ses limites. Ces preuves se lisent dans le manuscrit sans consulter les notes locales.
+
+Les constantes et la construction entière sont contrôlées exactement sur les 2 700 résidus d’une période. Les données D6 et les artefacts historiques restent conservés; aucune nouvelle affirmation mathématique n’est ajoutée. L’audit ciblé de quinze textes, ses huit lacunes et la priorité historique non établie restent inchangés. Prochain jalon: relecture scientifique indépendante de l’ensemble et approfondissement bibliographique. Compilation PDF toujours indisponible dans cet environnement. Tout reste local.
+
 ## Premier manuscrit local — 12 octobre 2026
 
 La priorité choisie est désormais le [manuscrit de degré six](manuscripts/degree_six/README.md), version 0.1 : résultat D6, certificat explicite, limite IG/CP/PB et conséquences arithmétiques NP53. L’[audit primaire](manuscripts/degree_six/prior_art_audit.md) compare quinze textes sur des passages ciblés; huit dossiers partiels ou non vérifiés restent signalés. Priorité historique non établie. Les replays exacts D6 et NP53 passent. Le PDF ne peut pas encore être compilé dans l’environnement actuel; le source LaTeX est conservé.

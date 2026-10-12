@@ -1,5 +1,13 @@
 # État reprenable — 12 octobre 2026
 
+## Manuscrit D6 version 0.2 — stabilité et courbure autonomes
+
+Demande poursuivie: intégrer les preuves de stabilité et de courbure, en local. Base du jalon: 0214b188dd7c0f6cdb244789600405df61f2b6a1. Le source manuscripts/degree_six/main.tex développe désormais l’asymptotique de t_q, les dérivées de la moyenne géométrique, la courbure globale jusqu’au bord, la construction entière uniforme et chacune des cinq étapes de stabilité. L’identification variationnelle inclut le calcul hessien, la localisation en q⁻², la réalisation sur toute une classe, la régularisation sans continuité supposée du pseudoinverse et le passage des sous-suites aux minima globaux. La réalisation canonique découle aussi de CP dans le texte; les graines restent un contrôle complémentaire.
+
+Ces estimations ne dépendent plus de preuves laissées dans les notes du dépôt. Voir manuscripts/degree_six/proof_review.md. Contrôle rationnel de toute la période d’arrondi (2 700 résidus), constantes et graphe: PASS. Les sept contrôles exacts D6/NP53 passent de nouveau. Les 262 affirmations, les huit audits historiques, l’entrée manuscrite0.1, ses artefacts et les quinze sources ciblées sont conservés. Une deuxième entrée éditoriale séparée consigne0.2, sans nouveau théorème ni conclusion de priorité.
+
+Compilateur intégré toujours indisponible: configuration du bac à sable Windows requise. Aucun PDF, aucune formalisation logique compilée. Prochain jalon proposé: relecture scientifique indépendante de tout le manuscrit et fermeture des lacunes bibliographiques; auteurs et affiliations à renseigner avant soumission. Aucun push, dépôt public, contact ou appel Claude. Le goal applicatif de cette continuation porte uniquement sur les preuves intégrées; l’objectif scientifique majeur historique reste distinct et non atteint. Détails: experiments/manuscript_stability_20261012/session.md.
+
 ## Manuscrit D6 version 0.1 — nouvelle priorité du 12 octobre 2026
 
 À la demande explicite de l’utilisateur, le premier manuscrit est rédigé dans manuscripts/degree_six/main.tex, avec certificat exact, chaîne IG/CP/PB et conséquences sur corps, incréments fixes, hauteur et graphe des optima. Il réexpose FCL-218 à FCL-221; les262affirmations et les huit audits historiques du registre sont conservés. Une entrée éditoriale manuscrite est ajoutée séparément, sans nouveau théorème.

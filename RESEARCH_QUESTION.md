@@ -1,5 +1,11 @@
 # Question formelle — mémoire finie et préparations quelconques
 
+## Manuscrit D6 version 0.2 — chaîne analytique intégrée
+
+Le périmètre reste m=16,T=3,r=10,q≡7mod45. Les estimations de stabilité et de courbure sont maintenant démontrées dans manuscripts/degree_six/main.tex, y compris le majorant entier préalable, l’absence de condition de connexion pour les concurrents proches et le traitement séparé des limites singulières. La caractérisation variationnelle est reliée aux minima entiers sans renvoi nécessaire aux notes locales. Aucun nouveau résultat, aucune borne universelle de degré, aucune priorité historique ajoutés.
+
+Prochaine étape proposée: relecture scientifique indépendante du manuscrit complet et approfondissement de l’audit d’antériorité, dont les lacunes restent explicites. La compilation PDF reste indisponible. Les questions générales et pistes164/165 sont conservées. Tout reste local.
+
 ## Périmètre du premier manuscrit — 12 octobre 2026
 
 La rédaction prioritaire porte sur m=16,T=3,r=10,q≡7mod45: constante de q³(Mq−λq) de degré exactement six, certificat global et conséquences sur les constructions entières. Voir [le manuscrit local](manuscripts/degree_six/README.md) et [son audit primaire ciblé](manuscripts/degree_six/prior_art_audit.md). La priorité historique reste non établie; aucun degré six universel ni impossibilité générale d’algorithme ou de mémoire n’est revendiqué.

@@ -1,23 +1,32 @@
 # Premier manuscrit : constante de degré six
 
-Version locale 0.1 du 12 octobre 2026. Le [source LaTeX autonome](main.tex) contient le premier texte rédigé : problème et contrat opérationnel, résultat principal, passage asymptotique, profil global, certificat explicite, degré de la valeur, corps nécessaires, incréments fixes, séparation quantitative et conséquence Presburger. Les annexes donnent les polynômes exacts et la carte des dépendances.
+Version locale **0.2**, 12 octobre 2026. Le [source LaTeX](main.tex) contient le résultat D6, son certificat, le contrat opérationnel et ses conséquences arithmétiques. Il développe désormais les preuves de stabilité et de courbure et le passage au problème d’énergie, sans renvoi nécessaire aux notes locales pour ces arguments.
 
-L’[audit d’antériorité](prior_art_audit.md), également disponible en [JSON](prior_art_audit.json), compare les passages directement lus de quinze textes primaires. Huit dossiers partiels ou non vérifiés restent signalés. Le degré six en optimisation, l’énergie de c-optimalité et l’irrationalité comme obstacle aux plans exacts ont des antécédents. La contribution candidate est la réalisation certifiée dans la famille entière précise et ses conséquences. **La priorité historique reste non établie.**
+Les ajouts établissent, dans cet ordre:
 
-Les replays exacts D6 et NP53 passent. Le contrôle de transcription compare les polynômes, le faisceau, les masses et le profil du manuscrit aux données gelées. Il vérifie aussi les références et la conservation des travaux préexistants. Il ne remplace pas les preuves analytiques.
+1. L’unicité du paramètre relaxé, q(t_q−1)→45/128 et λ_q=q+5/8+O(q⁻¹).
+2. Une courbure globale sur le produit des simplexes, y compris son bord, à partir du défaut AM–GM et du graphe des couches complètes.
+3. Une construction entière explicite avec un majorant C₀q⁻³, avant toute hypothèse de structure des minimiseurs.
+4. La stabilité de tous les tenseurs proches: offsets bornés, lissage fini, exclusion des couches extérieures, marges individuelles équilibrées et profils bornés, sans connexion supposée.
+5. Le calcul hessien, la localisation des maximiseurs, la réalisation entière sur toute une classe, la régularisation des faces singulières et la minimisation globale.
 
-La compilation PDF n’a pas pu être effectuée : le compilateur intégré demande la configuration du bac à sable Windows, et aucun compilateur TeX n’est installé dans cet environnement. Le source est conservé; la demande d’ouverture dans Codex est enregistrée comme mise en file. Aucun PDF ni aucune formalisation logique compilée ne sont annoncés.
+La [relecture locale](proof_review.md) précise les obligations et les limites. Elle ne constitue pas une nouvelle contre-revue indépendante. Les notes et certificats historiques sont conservés comme provenance et contrôles complémentaires.
 
-Prochain jalon du manuscrit : intégrer les estimations détaillées de stabilité et de courbure, puis relire toute la chaîne IG/CP/PB de manière autonome. La preuve de stabilité de la version 0.1 est explicitement condensée et renvoie aux pièces analytiques du dépôt. En parallèle, fermer les lacunes bibliographiques Kunert–Martin/Kiefer, vérifier les versions finales et les corrigenda, puis reprendre la comparaison historique. Auteurs et affiliations restent à renseigner avant toute soumission.
+L’[audit d’antériorité](prior_art_audit.md), aussi en [JSON](prior_art_audit.json), conserve quinze textes primaires avec passages lus et huit dossiers partiels ou non vérifiés. Le degré six générique, la c-optimalité et l’irrationalité des plans optimaux ont des antécédents. **La priorité historique de la réalisation précise reste non établie.** Aucun nouvel audit externe n’est annoncé pour cette révision analytique.
 
-Les 136 supports ouverts et les questions sur 164/165 restent des pistes distinctes du labo; ils ne sont pas des hypothèses du résultat D6. Cette version réexpose FCL-218 à FCL-221 et n’ajoute pas de nouvelle affirmation mathématique.
+Le [contrôle de stabilité](../../experiments/manuscript_stability_20261012/stability_verification.json) passe en arithmétique exacte: constantes, 96 marges du couplage de référence, graphe connecté et 45 directions tangentes; réalisation de l’arrondi sur les **2 700 résidus** d’une période et identité exacte de translation. Les sept contrôles D6/NP53 passent aussi. Ces calculs finis ne remplacent pas les preuves analytiques des inégalités et quantificateurs universels. Le [contrôle de transcription](../../experiments/manuscript_stability_20261012/verification.json) compare également les données algébriques au certificat gelé et vérifie la conservation des travaux préexistants.
 
-Reproduction depuis la racine du dépôt, commandes séquentielles :
+La compilation PDF reste indisponible: le compilateur intégré demande la configuration du bac à sable Windows. Aucun PDF et aucune formalisation logique compilée ne sont annoncés. Le source est conservé et peut être ouvert dans l’éditeur LaTeX de Codex.
+
+Prochain jalon proposé: relecture scientifique indépendante du manuscrit complet, approfondissement des lacunes Kunert–Martin/Kiefer et vérification des versions finales et corrigenda. Auteurs, affiliations et modalités de disponibilité des artefacts restent à renseigner avant toute soumission. Les 136 supports ouverts et les questions164/165 ne conditionnent pas D6. La révision réexpose FCL-218 à FCL-221 sans ajouter de nouveau théorème au registre.
+
+Reproduction depuis la racine, commandes séquentielles:
 
 ```bash
-python3 -B experiments/round52/reproduce.py --report experiments/manuscript_degree_six_20261012/round52_replay.json > experiments/manuscript_degree_six_20261012/round52_replay.log 2>&1
-python3 -B experiments/round53/reproduce.py --report experiments/manuscript_degree_six_20261012/round53_replay.json > experiments/manuscript_degree_six_20261012/round53_replay.log 2>&1
-python3 -B experiments/manuscript_degree_six_20261012/verify_manuscript.py
+python3 -B experiments/manuscript_stability_20261012/check_stability.py > experiments/manuscript_stability_20261012/stability_check.log 2>&1
+python3 -B experiments/round52/reproduce.py --report experiments/manuscript_stability_20261012/round52_replay.json > experiments/manuscript_stability_20261012/round52_replay.log 2>&1
+python3 -B experiments/round53/reproduce.py --report experiments/manuscript_stability_20261012/round53_replay.json > experiments/manuscript_stability_20261012/round53_replay.log 2>&1
+python3 -B experiments/manuscript_stability_20261012/verify_manuscript.py > experiments/manuscript_stability_20261012/transcription.log 2>&1
 ```
 
-Ces commandes utilisent Python standard et des sorties séparées des artefacts historiques. Le lot D6 relit les consultations anciennes uniquement hors ligne; il ne transmet rien et n’effectue aucun nouvel appel Claude. Les expériences sont bornées à moins de dix minutes chacune et exécutées séquentiellement. Tout le manuscrit et ses artefacts restent locaux, sans push, dépôt public ou licence nouvelle.
+Python standard et Fraction, calculs limités à540secondes chacun, aucun nouvel appel Claude. Les artefacts initiaux restent gelés dans `experiments/manuscript_degree_six_20261012/`; les sorties courantes sont séparées. Tout reste local, sans push, publication, contact, paiement ou licence nouvelle.
