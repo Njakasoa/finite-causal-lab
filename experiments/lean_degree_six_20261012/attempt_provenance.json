@@ -1,0 +1,20 @@
+{
+  "compile_008": {
+    "issue": "Deux compilations indépendantes ont partagé ce numéro avant correction du lanceur. Le snapshot .lean est celui de Witnesses, le JSON final celui de FiniteCertificates. Ces fichiers bruts sont conservés; ils ne fondent pas la validation finale.",
+    "finite_snapshot_reconstructed": true,
+    "finite_expected_sha256": "cc916bea0fdc94720660675c0dbd154900f29ca6ee3a4c3b7ee2ea6d6bfd9194",
+    "witnesses_snapshot_sha256": "49fb03e7bceef07bf5f1fd0a4327a4fcef4ae3a0b487e5eee4094ead7a713143",
+    "witnesses_observed_returncode": 0,
+    "witnesses_observed_elapsed_seconds": 6.280464007984847
+  },
+  "compile_012": {
+    "issue": "Essai arrêté volontairement à 486,129s pour remplacer le calcul trop coûteux. Le premier lanceur hachait le fichier à la fin; celui-ci avait été régénéré. Le snapshot initial est intact et fait foi. Le lanceur utilise désormais le hash du snapshot.",
+    "actual_snapshot_sha256": "3438a6feec27bcdc49e3d8370f61e27d9bbd4ffa1c3c7110b67f604c977f576e",
+    "reported_end_source_sha256": "323110eb0509ed728fae44248c9eda16426ec57264aa4bc449111d5447ca9eab"
+  },
+  "other_diagnostics": [
+    "Le premier import Python du vérificateur historique a échoué faute de chemin independent; corrigé par sys.path explicite, sans modification historique.",
+    "Le premier exec sans shell explicite a échoué avant création du processus. Tous les exec scientifiques suivants utilisent bash/WSL.",
+    "La récupération Git globale des tags a terminé avant la tentative de son arrêt; Mathlib reste au commit annoncé."
+  ]
+}

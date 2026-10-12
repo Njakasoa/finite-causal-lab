@@ -1,5 +1,10 @@
 # Premier manuscrit : constante de degré six
 
+## Compagnon Lean algébrique — 12 octobre 2026
+
+Le [projet Lean local](../../formal/degree_six/README.md) compile maintenant le certificat algébrique : racine réelle unique dans l’intervalle rationnel imprimé, irréductibilité des deux polynômes sur ℚ, raccord à l’énergie bᵀP(θ)⁻¹b et degrés six de θ, E et C. Les 63 déclarations auditées n’utilisent que les trois fondements usuels de Lean/Mathlib; aucun `sorry` ni axiome ajouté. Le [rejeu complet](../../experiments/lean_degree_six_20261012/validation_001/verification.json) passe en 130,837 s. Les preuves d’optimalité et le raccord IG/CP/PB ne sont pas encore formalisés. Le source LaTeX et le PDF restent ceux de la version 0.2; cette formalisation est un compagnon distinct, entièrement local.
+
+
 Version locale **0.2**, 12 octobre 2026. Le [source LaTeX](main.tex) contient le résultat D6, son certificat, le contrat opérationnel et ses conséquences arithmétiques. Il développe désormais les preuves de stabilité et de courbure et le passage au problème d’énergie, sans renvoi nécessaire aux notes locales pour ces arguments.
 
 Les ajouts établissent, dans cet ordre:

@@ -1,0 +1,103 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Algebra.lean:44:59: error: unsolved goals
+r : ℤ
+hr : C r ∣ thetaZ
+⊢ IsCoprime 4221657305331 (-158980023885500)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Algebra.lean:51:61: error: unsolved goals
+r : ℤ
+hr : C r ∣ energyZ
+⊢ IsCoprime 73821674313221642562491608268800
+    (-(471818937572760788107900984344576 * X.coeff 4) + 24231561261935204053996864502853)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Algebra.lean:56:75: error: unsolved goals
+⊢ 4221657305331 + -(158980023885500 * X) + -(9071355500975 * X ^ 2) + 14100771603000 * X ^ 3 + 183178800000 * X ^ 4 +
+        -(331003800000 * X ^ 5) +
+      10530000000 * X ^ 6 =
+    18 + 40 * X + 11 * X ^ 2 + 12 * X ^ 3 + 31 * X ^ 4 + X ^ 5 + 15 * X ^ 6
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Algebra.lean:59:78: error: unsolved goals
+⊢ 73821674313221642562491608268800 + -(471818937572760788107900984344576 * X) +
+              418574427939738130337171260945920 * X ^ 2 +
+            -(147840623414847073728108325193408 * X ^ 3) +
+          24231561261935204053996864502853 * X ^ 4 +
+        -(1774771675370671945918090770162 * X ^ 5) +
+      47397302270585949821003906173 * X ^ 6 =
+    5 + 44 * X + 2 * X ^ 2 + 28 * X ^ 3 + 23 * X ^ 4 + 25 * X ^ 5 + 29 * X ^ 6
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Algebra.lean:75:12: error(lean.unknownIdentifier): Unknown constant `DegreeSix.thetaZ_primitive.Int.irreducible_iff_irreducible_map_cast.mp`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Algebra.lean:74:57: error: unsolved goals
+⊢ Irreducible thetaPoly
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Algebra.lean:79:12: error(lean.unknownIdentifier): Unknown constant `DegreeSix.energyZ_primitive.Int.irreducible_iff_irreducible_map_cast.mp`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Algebra.lean:78:59: error: unsolved goals
+⊢ Irreducible energyPoly
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Algebra.lean:100:52: error: Unexpected term `denPoly_degree`; expected single reference to variable
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Algebra.lean:114:51: warning: This simp argument is unused:
+  map_natCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, map_mul, map_pow, map_ofNat, map_intCast, map_neg, hθ, zero_mul] at hid
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Algebra.lean:114:64: warning: This simp argument is unused:
+  map_intCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, map_mul, map_pow, map_ofNat, map_natCast, map_neg, hθ, zero_mul] at hid
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Algebra.lean:117:73: warning: This simp argument is unused:
+  map_natCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [energyPoly, energy, map_add, map_mul, map_pow, map_ofNat, map_intCast, map_neg, aeval_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Algebra.lean:118:6: warning: This simp argument is unused:
+  map_intCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [energyPoly, energy, map_add, map_mul, map_pow, map_ofNat, map_natCast, map_neg, aeval_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Algebra.lean:134:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Algebra.lean:135:13: error: Invalid field notation: Function `MulEquiv.irreducible_iff` does not have a usable parameter of type `MulEquiv ...` for which to substitute
+  (algEquivCMulXAddC a 0).toRingEquiv.toMulEquiv
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Algebra.lean:132:63: error: unsolved goals
+a : ℚ := 524288 / 2025
+this : Invertible a := invertibleOfNonzero ⋯
+⊢ Irreducible constantPoly
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Algebra.lean:139:60: error: unsolved goals
+case coeff_ne_zero
+⊢ ¬418574427939738130337171260945920 * ((C (524288 / 2025) * X) ^ 2).coeff 6 +
+              -(147840623414847073728108325193408 * ((C (524288 / 2025) * X) ^ 3).coeff 6) +
+            24231561261935204053996864502853 * ((C (524288 / 2025) * X) ^ 4).coeff 6 +
+          -(1774771675370671945918090770162 * ((C (524288 / 2025) * X) ^ 5).coeff 6) +
+        47397302270585949821003906173 * ((C (524288 / 2025) * X) ^ 6).coeff 6 =
+      0
+
+case deg_eq_deg
+⊢ (73821674313221642562491608268800 + -(471818937572760788107900984344576 * (C (524288 / 2025) * X)) +
+                418574427939738130337171260945920 * (C (524288 / 2025) * X) ^ 2 +
+              -(147840623414847073728108325193408 * (C (524288 / 2025) * X) ^ 3) +
+            24231561261935204053996864502853 * (C (524288 / 2025) * X) ^ 4 +
+          -(1774771675370671945918090770162 * (C (524288 / 2025) * X) ^ 5) +
+        47397302270585949821003906173 * (C (524288 / 2025) * X) ^ 6).natDegree =
+    6
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Algebra.lean:148:80: error: unsolved goals
+K : Type u_1
+inst✝¹ : Field K
+inst✝ : Algebra ℚ K
+θ : K
+hθ : (aeval θ) thetaPoly = 0
+⊢ 2025⁻¹ * 524288⁻¹ * energy θ * 1061683200 = energy θ

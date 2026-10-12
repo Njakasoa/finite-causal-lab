@@ -1,5 +1,10 @@
 # finite-causal-lab
 
+## Certificat algébrique D6 formalisé dans Lean — 12 octobre 2026
+
+Le [projet Lean local](formal/degree_six/README.md) vérifie désormais l’existence et l’unicité de la racine réelle isolée, l’irréductibilité sur ℚ des polynômes de θ et de E, le raccord exact à E=bᵀP(θ)⁻¹b et les degrés six de θ, E et C=2025E/524288. Les hypothèses et la frontière de la formalisation sont explicites. Lean 4.34.1 et Mathlib sont figés; le [rejeu intégral](experiments/lean_degree_six_20261012/validation_001/verification.json) passe en 130,837 s, neuf modules, 63 déclarations auditées, sans `sorry` ni axiome ajouté. Optimalité du couplage et raccord asymptotique IG/CP/PB restent à formaliser. Priorité historique non établie. Tout reste local.
+
+
 ## PDF du manuscrit généré sous WSL — 12 octobre 2026
 
 Le [PDF local du manuscrit D6](manuscripts/degree_six/main.pdf), version0.2, est disponible: **20 pages**, compilées avec Tectonic0.17.0 sous WSL2. Les seules corrections du source sont typographiques; références résolues, aucun caractère manquant. Journaux, paramètres et empreintes: [compilation WSL](experiments/manuscript_pdf_wsl_20261012/). Le prochain jalon reste la relecture indépendante et l’approfondissement bibliographique. Aucune publication ni formalisation logique ajoutée.

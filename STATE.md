@@ -1,5 +1,16 @@
 # État reprenable — 12 octobre 2026
 
+## Jalon Lean D6 algébrique — 12 octobre 2026
+
+Demande explicite de l’utilisateur : commencer la formalisation Lean du certificat de degré six, avec toutes les hypothèses explicites, en local. Base 25dd6a2218e4ef89e6c17523c4004618d823774e. Le projet formal/degree_six/ utilise Lean 4.34.1 portable sous WSL2, Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612 et neuf dépendances figées. Aucun changement des sources mathématiques ou du PDF historiques.
+
+Le théorème général quantifie sur tout corps K muni d’une structure d’algèbre sur ℚ et toute racine θ de thetaPoly; aucune hypothèse d’irréductibilité ni de dénominateur non nul n’est importée. Les deux polynômes sont prouvés irréductibles modulo 53 puis sur ℚ; l’identité d’élimination de degré 24 et le changement de variable rationnel donnent les degrés six de θ, E et C. Le déterminant 4×4, les numérateurs et E=bᵀP(θ)⁻¹b sont vérifiés. Un théorème réel prouve l’existence et l’unicité de θ dans l’intervalle ouvert 2651617505/10¹¹..2651617507/10¹¹; le certificat réel final est donc non conditionnel à l’existence d’une racine.
+
+Rejeu final PASS_LEAN_ALGEBRAIC_D6 en 130,837 s : neuf modules recompilés séquentiellement depuis les sources, transcription comparée aux artefacts gelés,63déclarations auditées. Seuls propext, Classical.choice et Quot.sound apparaissent; aucun `sorry`, `admit`, nouvel axiome ou native_decide. Chaque commande scientifique est bornée à 540 s; un essai trop coûteux a été arrêté à 486,129 s, puis remplacé par des certificats factorisés. Échecs, paramètres, journaux et rectifications de provenance sont conservés dans experiments/lean_degree_six_20261012/.
+
+La formalisation couvre uniquement le certificat algébrique. Masses positives, marges, stationnarité, optimalité globale, IG/CP/PB, stabilité/courbure et identification de C à la limite q³(Mq−λq) ne sont pas formalisées. Prochaine étape formelle proposée: faisabilité et optimalité du couplage. La relecture indépendante et l’audit d’antériorité demeurent les priorités éditoriales; la priorité historique n’est pas établie. Registre : nouvelle entrée séparée formal_verifications, sans modification des 262 affirmations historiques. Aucun push, publication, contact ou appel Claude.
+
+
 ## PDF D6 produit sous WSL — 12 octobre 2026
 
 À la demande de l’utilisateur, la compilation locale passe par WSL2 avec Tectonic0.17.0 portable dans /tmp. Le PDF manuscripts/degree_six/main.pdf contient20pages. Premier lancement255,094s, puis deux compilations hors ligne d’environ1s avec les ressources en cache. Corrections limitées aux espacements de la matrice, césures, tableau de provenance et accent Horobeţ; un contrôle par inversion exacte des corrections retrouve intégralement le source0.2 initial. Aucun changement mathématique.

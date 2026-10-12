@@ -1,5 +1,10 @@
 # Question formelle — mémoire finie et préparations quelconques
 
+## Certificat D6 algébrique vérifié dans Lean — 12 octobre 2026
+
+Une première formalisation compilée est désormais disponible dans formal/degree_six/. Elle prouve les degrés six de θ, de l’énergie matricielle E et de son multiple C, ainsi que l’existence et l’unicité de la racine réelle isolée, avec quantificateurs et hypothèses explicites. Le rejeu local complet passe; 63 déclarations sont auditées sans nouvel axiome ni `sorry`. Ce résultat formel ne raccorde pas encore C à la limite causale q³(Mq−λq): faisabilité/optimalité, IG/CP/PB et estimations analytiques restent à formaliser. Le contrat causal et les questions générales ne changent pas; aucune priorité historique ni publication ajoutées.
+
+
 ## PDF local disponible — 12 octobre 2026
 
 Le manuscrit0.2 est maintenant disponible en PDF: manuscripts/degree_six/main.pdf,20pages, généré sous WSL2. Les corrections de présentation ne changent aucune formule ni conclusion. Le périmètre D6, la priorité historique non établie et le prochain travail de relecture indépendante/audit bibliographique restent inchangés. Tout reste local.

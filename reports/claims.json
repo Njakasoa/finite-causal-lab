@@ -5371,5 +5371,59 @@
       "formal_proof_compilation": false,
       "external_publication": false
     }
+  ],
+  "formal_verifications": [
+    {
+      "id": "LEAN-D6-ALG-20261012",
+      "date": "2026-10-12",
+      "status": "PASS_LEAN_ALGEBRAIC_D6",
+      "existing_claims": [
+        "FCL-218"
+      ],
+      "scope": "Certificat algébrique de D6: existence et unicité de la racine réelle isolée, irréductibilité sur Q des polynômes de theta et E, raccord à b^T P(theta)^(-1) b et degré exactement six de theta, E et C=2025E/524288.",
+      "formal_theorems": [
+        "DegreeSix.algebraic_degree_six",
+        "DegreeSix.energy_minpoly_eq",
+        "DegreeSix.physical_root_exists_unique",
+        "DegreeSix.pencil_energy_eq",
+        "DegreeSix.physical_pencil_certificate"
+      ],
+      "hypotheses": "Pour le théorème algébrique: tout corps K muni d’une structure d’algèbre sur Q, theta dans K et thetaPoly.aeval theta=0. Le dénominateur non nul est démontré. Existence réelle et unicité dans l’intervalle rationnel ouvert sont démontrées, sans hypothèse mathématique supplémentaire.",
+      "lean_version": "4.34.1",
+      "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+      "audited_declarations": 63,
+      "logical_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "new_axioms": false,
+      "sorry": false,
+      "native_decide": false,
+      "optimization_formalized": false,
+      "asymptotic_bridge_formalized": false,
+      "novelty_established": false,
+      "external_publication": false,
+      "verification": "experiments/lean_degree_six_20261012/validation_001/verification.json",
+      "verification_sha256": "d3ebba5c32274db2c862f486bb2f6829c54f1f179aea3973c71bfc018bced891",
+      "source_manifest": {
+        "generate_certificates.py": "a805907a9b8ba088556996bb79def058e4550de6c3783537b1c0988255430072",
+        "verify.py": "71bcf9c373a5f0fb071f2bbfaf08da1ffd8185b42a73a1dc46402f3043af6761",
+        "check_module.py": "25a755d0d9e95273dc0404ccf8fb8966ecd6ba2082fe71019ab7e3a68bb972af",
+        "lakefile.toml": "384e3099c40eec181c51906d0ba60a163782a874b01cc3542dbd17fcba95296b",
+        "lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+        "lake-manifest.json": "48c95f7009d352cec4d6f4600df21c643940fc317734fcc595f8631267a940a7",
+        "DegreeSix.lean": "7710a679222929c350451963d12945ba74e72e5bc7b8ec8b815a591174efe349",
+        "DegreeSix/Main.lean": "c46613e8a9ed27ae2b664fa1dbdc6c68cc71e1ca7ce6c382b81b129774a37570",
+        "DegreeSix/FiniteCertificates.lean": "475888b732c94f0e1130344ef54bdc42c3de92facc8512c4589b649814167a6b",
+        "DegreeSix/RealRoot.lean": "d034c4574b5258f81f0ad2a3d7828575e3f631c86d047ee0ecd38df8f84799d8",
+        "DegreeSix/Criteria.lean": "1770a1b89b79ebd96b84f3cd5b506fb59b14c24bbad3a54233192b563f61c11a",
+        "DegreeSix/Audit.lean": "fe33070be359d35829a503d2eca22a9eeea52ab555c1da887db23c06a26753d1",
+        "DegreeSix/Algebra.lean": "4111c4570b1ea2ae684e088def1a6bdecc7b6d37aaa780844938b06435c642e9",
+        "DegreeSix/Pencil.lean": "08a556edbfe949edf0ab80b0612204472af2eb6fd4654e90e38ae2a6a51d0fa2",
+        "DegreeSix/Witnesses.lean": "61c4239d18252da0960cfec32693dfeb0f73015ae3afc76edc43c5fccdad4dfd"
+      },
+      "elapsed_seconds": 130.83691412600456
+    }
   ]
 }

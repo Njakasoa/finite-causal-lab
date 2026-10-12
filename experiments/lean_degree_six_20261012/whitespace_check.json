@@ -1,0 +1,16 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check",
+    "--",
+    ".",
+    ":(exclude)experiments/lean_degree_six_20261012/*.log"
+  ],
+  "returncode": 0,
+  "unrestricted_check_returncode": 2,
+  "unrestricted_diagnostics": "Trailing spaces only in retained raw compiler logs: compile_006.log, compile_014.log, compile_021.log, compile_022.log, compile_026.log.",
+  "raw_logs_modified": false,
+  "reason_for_exclusion": "Preserve exact historical compiler output and its recorded hashes; all sources and documentation pass."
+}

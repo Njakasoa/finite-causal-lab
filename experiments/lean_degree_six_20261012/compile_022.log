@@ -1,0 +1,84 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Pencil.lean:2:0: warning: 
+'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Pencil.lean:35:75: error: unsolved goals
+t : ℝ
+⊢ 6722939 / 24300 + t * (591821 / 36450) +
+                                                      t *
+                                                          ![17 / 12 + t * (2 / 3), 97 / 900, -71 / 270, 1511 / 450]
+                                                            (Fin.succAbove 1 2) *
+                                                        (5687 / 58320) +
+                                                    t *
+                                                        ![-47 / 108, 263 / 540 + t * (-2 / 3), 503 / 162, -71 / 270]
+                                                          (Fin.succAbove 1 2) *
+                                                      (30371 / 145800) +
+                                                  t *
+                                                      ![121 / 360, 6719 / 1800, 263 / 540 + t * (-2 / 3), 97 / 900]
+                                                        (Fin.succAbove 1 2) *
+                                                    (60863 / 87480) +
+                                                t *
+                                                    ![17 / 12 + t * (2 / 3), 97 / 900, -71 / 270, 1511 / 450]
+                                                      (Fin.succAbove 2 2) *
+                                                  (5687 / 58320) +
+                                              t *
+                                                  ![-47 / 108, 263 / 540 + t * (-2 / 3), 503 / 162, -71 / 270]
+                                                    (Fin.succAbove 2 2) *
+                                                (-315793 / 291600) +
+                                            t *
+                                                ![121 / 360, 6719 / 1800, 263 / 540 + t * (-2 / 3), 97 / 900]
+                                                  (Fin.succAbove 2 2) *
+                                              (-11797 / 43740) +
+                                          t *
+                                              ![17 / 12 + t * (2 / 3), 97 / 900, -71 / 270, 1511 / 450]
+                                                (Fin.succAbove 3 2) *
+                                            (-28339 / 32400) +
+                                        t *
+                                            ![-47 / 108, 263 / 540 + t * (-2 / 3), 503 / 162, -71 / 270]
+                                              (Fin.succAbove 3 2) *
+                                          (-3414953 / 486000) +
+                                      t *
+                                          ![121 / 360, 6719 / 1800, 263 / 540 + t * (-2 / 3), 97 / 900]
+                                            (Fin.succAbove 3 2) *
+                                        (-28193 / 72900) +
+                                    t ^ 2 * (-796297 / 72900) +
+                                  t ^ 2 *
+                                      ![-47 / 108, 263 / 540 + t * (-2 / 3), 503 / 162, -71 / 270] (Fin.succAbove 1 2) *
+                                    (121 / 810) +
+                                t ^ 2 *
+                                    ![121 / 360, 6719 / 1800, 263 / 540 + t * (-2 / 3), 97 / 900] (Fin.succAbove 2 2) *
+                                  (-47 / 243) +
+                              t ^ 2 * ![17 / 12 + t * (2 / 3), 97 / 900, -71 / 270, 1511 / 450] (Fin.succAbove 3 2) *
+                                (121 / 810) +
+                            t ^ 2 * ![-47 / 108, 263 / 540 + t * (-2 / 3), 503 / 162, -71 / 270] (Fin.succAbove 3 2) *
+                              (-6719 / 4050) +
+                          t ^ 2 * ![121 / 360, 6719 / 1800, 263 / 540 + t * (-2 / 3), 97 / 900] (Fin.succAbove 3 2) *
+                            (-1267 / 1215) +
+                        t ^ 3 * ![121 / 360, 6719 / 1800, 263 / 540 + t * (-2 / 3), 97 / 900] (Fin.succAbove 3 2) *
+                          (-8 / 27) +
+                      ![17 / 12 + t * (2 / 3), 97 / 900, -71 / 270, 1511 / 450] (Fin.succAbove 1 2) * (-13673 / 32400) +
+                    ![-47 / 108, 263 / 540 + t * (-2 / 3), 503 / 162, -71 / 270] (Fin.succAbove 1 2) *
+                      (-1144297 / 4374000) +
+                  ![121 / 360, 6719 / 1800, 263 / 540 + t * (-2 / 3), 97 / 900] (Fin.succAbove 1 2) *
+                    (236192 / 164025) +
+                ![17 / 12 + t * (2 / 3), 97 / 900, -71 / 270, 1511 / 450] (Fin.succAbove 2 2) * (-56729 / 72900) +
+              ![-47 / 108, 263 / 540 + t * (-2 / 3), 503 / 162, -71 / 270] (Fin.succAbove 2 2) * (-9996947 / 4374000) +
+            ![121 / 360, 6719 / 1800, 263 / 540 + t * (-2 / 3), 97 / 900] (Fin.succAbove 2 2) * (420791 / 1312200) +
+          ![17 / 12 + t * (2 / 3), 97 / 900, -71 / 270, 1511 / 450] (Fin.succAbove 3 2) * (-20519 / 8100) +
+        ![-47 / 108, 263 / 540 + t * (-2 / 3), 503 / 162, -71 / 270] (Fin.succAbove 3 2) * (-3615917 / 486000) +
+      ![121 / 360, 6719 / 1800, 263 / 540 + t * (-2 / 3), 97 / 900] (Fin.succAbove 3 2) * (152201 / 145800) =
+    1031582362 / 4100625 + t * (-174008 / 32805) + t ^ 2 * (-897968 / 54675) + t ^ 3 * (2008 / 3645) + t ^ 4 * (16 / 81)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Pencil.lean:66:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`

@@ -1,0 +1,54 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/RealRoot.lean:20:50: error: unsolved goals
+⊢ 0 <
+    (aeval (530323501 / 20000000000)) 4221657305331 +
+                -((aeval (530323501 / 20000000000)) 158980023885500 * (530323501 / 20000000000)) +
+              -((aeval (530323501 / 20000000000)) 9071355500975 * (281243015712897001 / 400000000000000000000)) +
+            (aeval (530323501 / 20000000000)) 14100771603000 *
+              (149149780724661548422720501 / 8000000000000000000000000000000) +
+          (aeval (530323501 / 20000000000)) 183178800000 *
+            (79097633887284829399618164034794001 / 160000000000000000000000000000000000000000) +
+        -((aeval (530323501 / 20000000000)) 331003800000 *
+            (41947334123921130111393232814124240424117501 / 3200000000000000000000000000000000000000000000000000)) +
+      (aeval (530323501 / 20000000000)) 10530000000 *
+        (22245657090214621568550579213694449430683717965691001 /
+          64000000000000000000000000000000000000000000000000000000000000)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/RealRoot.lean:23:50: error: unsolved goals
+⊢ (aeval (2651617507 / 100000000000)) 4221657305331 +
+                -((aeval (2651617507 / 100000000000)) 158980023885500 * (2651617507 / 100000000000)) +
+              -((aeval (2651617507 / 100000000000)) 9071355500975 * (7031075403428895049 / 10000000000000000000000)) +
+            (aeval (2651617507 / 100000000000)) 14100771603000 *
+              (18643722632769145941594022843 / 1000000000000000000000000000000000) +
+          (aeval (2651617507 / 100000000000)) 183178800000 *
+            (49436021328702799268168710457056712401 / 100000000000000000000000000000000000000000000) +
+        -((aeval (2651617507 / 100000000000)) 331003800000 *
+            (131085419631613744139382940477545550294355604307 /
+              10000000000000000000000000000000000000000000000000000000)) +
+      (aeval (2651617507 / 100000000000)) 10530000000 *
+        (347588393607628494621806453147398721550462323664005802649 /
+          1000000000000000000000000000000000000000000000000000000000000000000) <
+    0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/RealRoot.lean:35:46: error: unsolved goals
+x : ℝ
+hx : x ∈ Icc 0 1
+h2 : x ^ 2 ≤ 1
+h3 : x ^ 3 ≤ 1
+h5 : x ^ 5 ≤ 1
+h4 : 0 ≤ x ^ 4
+⊢ -(aeval x) 158980023885500 - (aeval x) 9071355500975 * x * 2 + x ^ 2 * (aeval x) 14100771603000 * 3 +
+          x ^ 3 * (aeval x) 183178800000 * 4 -
+        x ^ 4 * (aeval x) 331003800000 * 5 +
+      x ^ 5 * (aeval x) 10530000000 * 6 =
+    -158980023885500 - x * 18142711001950 + x ^ 2 * 42302314809000 + x ^ 3 * 732715200000 - x ^ 4 * 1655019000000 +
+      x ^ 5 * 63180000000
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/RealRoot.lean:42:61: error(lean.invalidField): Invalid field `continuousOn_aeval`: The environment does not contain `Polynomial.continuousOn_aeval`, so it is not possible to project the field `continuousOn_aeval` from an expression
+  thetaPoly
+of type `ℚ[X]`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/RealRoot.lean:53:14: error(lean.invalidField): Invalid field `continuousOn_aeval`: The environment does not contain `Polynomial.continuousOn_aeval`, so it is not possible to project the field `continuousOn_aeval` from an expression
+  thetaPoly
+of type `ℚ[X]`

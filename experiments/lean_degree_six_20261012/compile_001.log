@@ -1,0 +1,56 @@
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Criteria.lean:18:43: error: unsolved goals
+⊢ Nat.Prime 53
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Criteria.lean:21:33: error: unsolved goals
+⊢ 53 = 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Criteria.lean:22:2: error: Type mismatch: After simplification, term
+  congrArg (⇑C) h
+ has type
+  (53 : ZMod 53) = 0
+but is expected to have type
+  (53 : (ZMod 53)[X]) = 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Criteria.lean:28:67: error(lean.invalidField): Invalid field `trans'`: The environment does not contain `Exists.trans'`, so it is not possible to project the field `trans'` from an expression
+  dvd_mul_right (X ^ a - r) (X ^ b)
+of type
+  ∃ c, (X ^ a - r) * X ^ b = (X ^ a - r) * c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Criteria.lean:29:35: error(lean.invalidField): Invalid field `trans'`: The environment does not contain `Exists.trans'`, so it is not possible to project the field `trans'` from an expression
+  dvd_mul_left r (X ^ b - s)
+of type `∃ c, (X ^ b - s) * r = r * c`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Criteria.lean:27:50: error: unsolved goals
+R : Type u_1
+inst✝ : CommRing R
+f r s t : R[X]
+a b : ℕ
+ha : f ∣ X ^ a - r
+hb : f ∣ X ^ b - s
+hc : f ∣ r * s - t
+⊢ f ∣ X ^ (a + b) - t
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Criteria.lean:44:25: error(lean.unknownIdentifier): Unknown identifier `exists_irreducible_factor`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Criteria.lean:44:9: error: Tactic `rcases` failed: `x✝ : ?m.108` is not an inductive datatype
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Criteria.lean:78:14: error: Function expected at
+  natDegree_map_le
+but this term has type
+  (map ?m.196 a).natDegree ≤ a.natDegree
+
+Note: Expected a function because this term is being applied to the argument
+  φ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Criteria.lean:65:52: error: unsolved goals
+R : Type u_1
+S : Type u_2
+inst✝³ : CommRing R
+inst✝² : IsDomain R
+inst✝¹ : CommRing S
+inst✝ : IsDomain S
+φ : R →+* S
+f : R[X]
+hp : f.IsPrimitive
+hd : (map φ f).natDegree = f.natDegree
+hi : Irreducible (map φ f)
+a b : R[X]
+hab : f = a * b
+ha0 : a ≠ 0
+hb0 : b ≠ 0
+hma0 : map φ a ≠ 0
+hmb0 : map φ b ≠ 0
+hsum : (map φ a).natDegree + (map φ b).natDegree = a.natDegree + b.natDegree
+⊢ IsUnit a ∨ IsUnit b
