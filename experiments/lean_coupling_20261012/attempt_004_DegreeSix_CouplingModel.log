@@ -1,0 +1,9 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingModel.lean:192:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  total ?f - total ?g
+in the target expression
+  (total fun l i j k => B l i j k * slack a p l i j k) = cost B p - priceCost a B
+
+B : Weights
+a : Fin 2 → Potential
+p : Potential
+⊢ (total fun l i j k => B l i j k * slack a p l i j k) = cost B p - priceCost a B

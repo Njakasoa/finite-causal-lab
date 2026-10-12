@@ -1,0 +1,44 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingSigns.lean:186:34: error: linarith failed to find a contradiction
+case «0»
+t : ℝ
+ht : t ∈ Ioo lower upper
+h : 0 < (aeval t) denPoly / 2 - clearedNumeratorVector t 0
+a✝ : 1 / 2 * (aeval t) denPoly ≤ clearedNumeratorVector t ((fun i => i) ⟨0, ⋯⟩)
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingSigns.lean:187:34: error: linarith failed to find a contradiction
+case «1»
+t : ℝ
+ht : t ∈ Ioo lower upper
+h : 0 < (aeval t) denPoly / 2 - clearedNumeratorVector t 1
+a✝ : 1 / 2 * (aeval t) denPoly ≤ clearedNumeratorVector t ((fun i => i) ⟨1, ⋯⟩)
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingSigns.lean:188:34: error: linarith failed to find a contradiction
+case «2»
+t : ℝ
+ht : t ∈ Ioo lower upper
+h : 0 < (aeval t) denPoly / 2 - clearedNumeratorVector t 2
+a✝ : 1 / 2 * (aeval t) denPoly ≤ clearedNumeratorVector t ((fun i => i) ⟨2, ⋯⟩)
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingSigns.lean:189:34: error: linarith failed to find a contradiction
+case «3»
+t : ℝ
+ht : t ∈ Ioo lower upper
+h : 0 < (aeval t) denPoly / 2 - clearedNumeratorVector t 3
+a✝ : 1 / 2 * (aeval t) denPoly ≤ clearedNumeratorVector t ((fun i => i) ⟨3, ⋯⟩)
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingSigns.lean:210:2: error: linarith failed to find a contradiction
+case h1
+t : ℝ
+ht : t ∈ Ioo lower upper
+hf : (aeval t) thetaPoly = 0
+hid :
+  clearedNumeratorVector t 1 * clearedNumeratorVector t 2 - clearedNumeratorVector t 0 * clearedNumeratorVector t 3 = 0
+a✝ :
+  clearedNumeratorVector t 1 * clearedNumeratorVector t 2 / (aeval t) denPoly ^ 2 <
+    clearedNumeratorVector t 0 * clearedNumeratorVector t 3 / (aeval t) denPoly ^ 2
+⊢ False
+failed

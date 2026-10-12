@@ -1,5 +1,9 @@
 # Question formelle — mémoire finie et préparations quelconques
 
+## Couplage D6 vérifié dans Lean à profil fixé — 12 octobre 2026
+
+La faisabilité étiquetée et l’optimalité complète du candidat D6 sont désormais compilées : toutes les marges de couche, stationnarité, minimum atteint dans EReal, concurrents quelconques du profil canonique y compris non invariants et singuliers, et degré six de la valeur. Le [projet](formal/degree_six/README.md) explicite toutes les hypothèses. Rejeu intégral : 17 modules, 130 déclarations auditées, aucun sorry ni axiome ajouté. La comparaison PB entre profils et le raccord causal/asymptotique via CP et IG restent à formaliser. Le contrat causal et les questions générales restent inchangés. Aucune priorité historique ni publication ajoutées; tout est local.
+
 ## Certificat D6 algébrique vérifié dans Lean — 12 octobre 2026
 
 Une première formalisation compilée est désormais disponible dans formal/degree_six/. Elle prouve les degrés six de θ, de l’énergie matricielle E et de son multiple C, ainsi que l’existence et l’unicité de la racine réelle isolée, avec quantificateurs et hypothèses explicites. Le rejeu local complet passe; 63 déclarations sont auditées sans nouvel axiome ni `sorry`. Ce résultat formel ne raccorde pas encore C à la limite causale q³(Mq−λq): faisabilité/optimalité, IG/CP/PB et estimations analytiques restent à formaliser. Le contrat causal et les questions générales ne changent pas; aucune priorité historique ni publication ajoutées.

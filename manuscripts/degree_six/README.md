@@ -1,5 +1,9 @@
 # Premier manuscrit : constante de degré six
 
+## Compagnon Lean : faisabilité et optimalité du couplage — 12 octobre 2026
+
+Le [compagnon Lean 0.2](../../formal/degree_six/README.md) prouve maintenant la faisabilité du couplage étiqueté, la stationnarité et le minimum atteint **à profil D6 fixé**, contre tous les couplages admissibles, y compris non invariants et singuliers. Les hypothèses sont explicites; signes, marges et dual sont démontrés. La valeur minimale matricielle et C ont degré exactement six. Le [rejeu complet](../../experiments/lean_coupling_20261012/validation_001/verification.json) passe en 269,699 s : 17 modules et 130 déclarations auditées, sans avertissement, sorry ni axiome ajouté. PB entre profils, CP/IG et raccord asymptotique restent à formaliser. Le manuscrit LaTeX et son PDF restent ceux de la version 0.2, inchangés. Tout reste local.
+
 ## Compagnon Lean algébrique — 12 octobre 2026
 
 Le [projet Lean local](../../formal/degree_six/README.md) compile maintenant le certificat algébrique : racine réelle unique dans l’intervalle rationnel imprimé, irréductibilité des deux polynômes sur ℚ, raccord à l’énergie bᵀP(θ)⁻¹b et degrés six de θ, E et C. Les 63 déclarations auditées n’utilisent que les trois fondements usuels de Lean/Mathlib; aucun `sorry` ni axiome ajouté. Le [rejeu complet](../../experiments/lean_degree_six_20261012/validation_001/verification.json) passe en 130,837 s. Les preuves d’optimalité et le raccord IG/CP/PB ne sont pas encore formalisés. Le source LaTeX et le PDF restent ceux de la version 0.2; cette formalisation est un compagnon distinct, entièrement local.

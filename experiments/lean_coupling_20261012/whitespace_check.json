@@ -1,0 +1,27 @@
+{
+  "unrestricted_command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "unrestricted_returncode": 2,
+  "unrestricted_output": "experiments/lean_coupling_20261012/generate_signs.py:14: trailing whitespace.\n+ return ' + '.join(f'({rat(x)})'+('' if k==0 else f'*{v}'+('' if k==1 else f'^{k}')) for k,x in enumerate(p) if x) or '0' \nexperiments/lean_coupling_20261012/validation_001/sources/experiments/lean_coupling_20261012/generate_signs.py:14: trailing whitespace.\n+ return ' + '.join(f'({rat(x)})'+('' if k==0 else f'*{v}'+('' if k==1 else f'^{k}')) for k,x in enumerate(p) if x) or '0' \n",
+  "diagnostic_paths": [
+    "experiments/lean_coupling_20261012/generate_signs.py",
+    "experiments/lean_coupling_20261012/validation_001/sources/experiments/lean_coupling_20261012/generate_signs.py"
+  ],
+  "filtered_command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check",
+    "--",
+    ".",
+    ":(exclude)experiments/lean_coupling_20261012/generate_signs.py",
+    ":(exclude)experiments/lean_coupling_20261012/validation_001/sources/experiments/lean_coupling_20261012/generate_signs.py"
+  ],
+  "filtered_returncode": 0,
+  "reason_for_preserving_bytes": "One trailing space on line 14 of the validated witness generator and its immutable replay snapshot are retained exactly, matching final replay fingerprints. All Lean sources and documentation pass the whitespace check.",
+  "initial_diagnostic_classification": "The initial classification assertion omitted the archived copy of the same generator; corrected without modifying any scientific input."
+}

@@ -1,5 +1,9 @@
 # finite-causal-lab
 
+## Couplage D6 : faisabilité et optimalité formalisées — 12 octobre 2026
+
+Le [compagnon Lean](formal/degree_six/README.md) prouve maintenant la positivité des quatorze masses, les 96 marges étiquetées, le centrage du potentiel, la stationnarité et le minimum atteint de l’énergie, de degré six, **à profil D6 fixé**. La comparaison quantifie sur tous les couplages admissibles, sans symétrie ni inversibilité supposée, avec valeurs étendues pour les faces singulières. Hypothèses et frontière sont explicites. Le [rejeu intégral](experiments/lean_coupling_20261012/validation_001/verification.json) passe en 269,699 s : 17 modules recompilés, 130 déclarations auditées, sans avertissement, `sorry` ni axiome ajouté. PB entre profils, CP, IG et raccord asymptotique restent à formaliser. Sources Lean algébriques, manuscrit et PDF historiques préservés. Tout reste local; priorité historique non établie.
+
 ## Certificat algébrique D6 formalisé dans Lean — 12 octobre 2026
 
 Le [projet Lean local](formal/degree_six/README.md) vérifie désormais l’existence et l’unicité de la racine réelle isolée, l’irréductibilité sur ℚ des polynômes de θ et de E, le raccord exact à E=bᵀP(θ)⁻¹b et les degrés six de θ, E et C=2025E/524288. Les hypothèses et la frontière de la formalisation sont explicites. Lean 4.34.1 et Mathlib sont figés; le [rejeu intégral](experiments/lean_degree_six_20261012/validation_001/verification.json) passe en 130,837 s, neuf modules, 63 déclarations auditées, sans `sorry` ni axiome ajouté. Optimalité du couplage et raccord asymptotique IG/CP/PB restent à formaliser. Priorité historique non établie. Tout reste local.

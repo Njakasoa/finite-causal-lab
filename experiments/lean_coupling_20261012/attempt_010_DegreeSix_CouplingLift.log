@@ -1,0 +1,89 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingLift.lean:27:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, ?g (category ?t i)
+in the target expression
+  ∑ i, ∑ j, g (category s i) (category t j) = ∑ c, ↑(population s c) * ∑ d, ↑(population t d) * g c d
+
+s t : Fin 3
+g : Fin 4 → Fin 4 → ℝ
+⊢ ∑ i, ∑ j, g (category s i) (category t j) = ∑ c, ↑(population s c) * ∑ d, ↑(population t d) * g c d
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingLift.lean:44:28: error: typeclass instance problem is stuck
+  Fintype ?m.367
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Fintype` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingLift.lean:44:18: error: 'change' tactic failed, pattern
+  ∑ j, ∑ k, ?m.382 j k = ?m.384
+is not definitionally equal to target
+  margin (liftWeights d) l ((fun i => i) ⟨1, ⋯⟩) i =
+    categoryMargin d l ((fun i => i) ⟨1, ⋯⟩) (category ((fun i => i) ⟨1, ⋯⟩) i)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingLift.lean:44:18: error: 'change' tactic failed, pattern
+  ∑ j, ∑ k, ?m.382 j k = ?m.384
+is not definitionally equal to target
+  margin (liftWeights d) l ((fun i => i) ⟨2, ⋯⟩) i =
+    categoryMargin d l ((fun i => i) ⟨2, ⋯⟩) (category ((fun i => i) ⟨2, ⋯⟩) i)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingLift.lean:52:28: error: typeclass instance problem is stuck
+  Fintype ?m.381
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Fintype` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingLift.lean:52:18: error: 'change' tactic failed, pattern
+  ∑ j, ∑ k, ?m.396 j k = ?m.398
+is not definitionally equal to target
+  ![∑ j, ∑ k, liftWeights d l i j k * (2 * liftPotential p 0 i - liftPotential p 1 j - liftPotential p 2 k),
+        ∑ j, ∑ k, liftWeights d l j i k * (2 * liftPotential p 1 i - liftPotential p 0 j - liftPotential p 2 k),
+        ∑ j, ∑ k, liftWeights d l j k i * (2 * liftPotential p 2 i - liftPotential p 0 j - liftPotential p 1 k)]
+      ((fun i => i) ⟨1, ⋯⟩) =
+    ![∑ j,
+          ↑(population 1 j) *
+            ∑ k,
+              ↑(population 2 k) * d l (category ((fun i => i) ⟨1, ⋯⟩) i) j k *
+                (2 * p 0 (category ((fun i => i) ⟨1, ⋯⟩) i) - p 1 j - p 2 k),
+        ∑ j,
+          ↑(population 0 j) *
+            ∑ k,
+              ↑(population 2 k) * d l j (category ((fun i => i) ⟨1, ⋯⟩) i) k *
+                (2 * p 1 (category ((fun i => i) ⟨1, ⋯⟩) i) - p 0 j - p 2 k),
+        ∑ j,
+          ↑(population 0 j) *
+            ∑ k,
+              ↑(population 1 k) * d l j k (category ((fun i => i) ⟨1, ⋯⟩) i) *
+                (2 * p 2 (category ((fun i => i) ⟨1, ⋯⟩) i) - p 0 j - p 1 k)]
+      ((fun i => i) ⟨1, ⋯⟩)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingLift.lean:52:18: error: 'change' tactic failed, pattern
+  ∑ j, ∑ k, ?m.396 j k = ?m.398
+is not definitionally equal to target
+  ![∑ j, ∑ k, liftWeights d l i j k * (2 * liftPotential p 0 i - liftPotential p 1 j - liftPotential p 2 k),
+        ∑ j, ∑ k, liftWeights d l j i k * (2 * liftPotential p 1 i - liftPotential p 0 j - liftPotential p 2 k),
+        ∑ j, ∑ k, liftWeights d l j k i * (2 * liftPotential p 2 i - liftPotential p 0 j - liftPotential p 1 k)]
+      ((fun i => i) ⟨2, ⋯⟩) =
+    ![∑ j,
+          ↑(population 1 j) *
+            ∑ k,
+              ↑(population 2 k) * d l (category ((fun i => i) ⟨2, ⋯⟩) i) j k *
+                (2 * p 0 (category ((fun i => i) ⟨2, ⋯⟩) i) - p 1 j - p 2 k),
+        ∑ j,
+          ↑(population 0 j) *
+            ∑ k,
+              ↑(population 2 k) * d l j (category ((fun i => i) ⟨2, ⋯⟩) i) k *
+                (2 * p 1 (category ((fun i => i) ⟨2, ⋯⟩) i) - p 0 j - p 2 k),
+        ∑ j,
+          ↑(population 0 j) *
+            ∑ k,
+              ↑(population 1 k) * d l j k (category ((fun i => i) ⟨2, ⋯⟩) i) *
+                (2 * p 2 (category ((fun i => i) ⟨2, ⋯⟩) i) - p 0 j - p 1 k)]
+      ((fun i => i) ⟨2, ⋯⟩)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingLift.lean:115:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, ?g (category ?t i)
+in the target expression
+  ∑ i, categoryCharge (category 0 i) * categoryPotential v 0 (category 0 i) +
+        ∑ i, categoryCharge (category 1 i) * categoryPotential v 1 (category 1 i) +
+      ∑ i, categoryCharge (category 2 i) * categoryPotential v 2 (category 2 i) =
+    chargeVector ⬝ᵥ v
+
+v : Fin 4 → ℝ
+⊢ ∑ i, categoryCharge (category 0 i) * categoryPotential v 0 (category 0 i) +
+        ∑ i, categoryCharge (category 1 i) * categoryPotential v 1 (category 1 i) +
+      ∑ i, categoryCharge (category 2 i) * categoryPotential v 2 (category 2 i) =
+    chargeVector ⬝ᵥ v

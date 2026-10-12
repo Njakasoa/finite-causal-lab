@@ -1,0 +1,97 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingModel.lean:56:93: error: unsolved goals
+a : ℝ
+f : Weights
+⊢ ∑ x, ∑ x_1, ∑ x_2, a * f 0 x x_1 x_2 + ∑ x, ∑ x_1, ∑ x_2, a * f 1 x x_1 x_2 =
+    a * (∑ i, ∑ j, ∑ k, f 0 i j k + ∑ i, ∑ j, ∑ k, f 1 i j k)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingModel.lean:57:15: warning: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [total]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingModel.lean:71:79: error: unsolved goals
+B : Weights
+g : Fin 2 → Labels → ℝ
+l : Fin 2
+a✝¹ : l ∈ Finset.univ
+k : Labels
+a✝ : k ∈ Finset.univ
+⊢ ∑ y, ∑ x, B l x k y * g l y =
+    Matrix.vecHead (Matrix.vecTail ![∑ j, ∑ k_1, B l j k k_1, ∑ j, ∑ k_1, B l j k_1 k]) * g l k
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingModel.lean:72:49: warning: This simp argument is unused:
+  Finset.sum_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [total, margin, Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingModel.lean:80:99: error: unsolved goals
+case e_a
+B : Weights
+p q : Potential
+h :
+  bilinear B p q =
+    ((total fun l i j k => B l i j k * (2 * p 0 i - p 1 j - p 2 k) * q 0 i) +
+        total fun l i j k => B l i j k * (2 * p 1 j - p 0 i - p 2 k) * q 1 j) +
+      total fun l i j k => B l i j k * (2 * p 2 k - p 0 i - p 1 j) * q 2 k
+⊢ ∑ y, ∑ x, margin (fun l i j k => B l i j k * (2 * p 0 i - p 1 j - p 2 k)) x 0 y * q 0 y +
+      ∑ l, ∑ j, margin (fun l i j k => B l i j k * (2 * p 1 j - p 0 i - p 2 k)) l 1 j * q 1 j =
+    ∑ x, ∑ i, ∑ x_1, ∑ i_1, B i x x_1 i_1 * (2 * p 0 x - p 1 x_1 - p 2 i_1) * q 0 x +
+      ∑ x, ∑ i, ∑ x_1, ∑ i_1, B i x_1 x i_1 * (2 * p 1 x - p 0 x_1 - p 2 i_1) * q 1 x
+
+case e_a
+B : Weights
+p q : Potential
+h :
+  bilinear B p q =
+    ((total fun l i j k => B l i j k * (2 * p 0 i - p 1 j - p 2 k) * q 0 i) +
+        total fun l i j k => B l i j k * (2 * p 1 j - p 0 i - p 2 k) * q 1 j) +
+      total fun l i j k => B l i j k * (2 * p 2 k - p 0 i - p 1 j) * q 2 k
+⊢ ∑ y, ∑ x, margin (fun l i j k => B l i j k * (2 * p 2 k - p 0 i - p 1 j)) x 2 y * q 2 y =
+    ∑ i,
+      ∑ i_1,
+        Matrix.vecHead
+            (Matrix.vecTail
+              ![∑ j, ∑ k, B i_1 j i k * (2 * p 1 i - p 0 j - p 2 k),
+                ∑ j, ∑ k, B i_1 j k i * (2 * p 2 i - p 0 j - p 1 k)]) *
+          q 2 i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingModel.lean:99:2: error: Tactic `apply` failed: could not unify the conclusion of `mul_nonneg (hB ?m.23 ?m.24 ?m.25 ?m.26)`
+  0 ≤ B ?m.23 ?m.24 ?m.25 ?m.26 * ?m.20
+with the goal
+  0 ≤
+    ∑ l,
+      ∑ i,
+        ∑ j,
+          ∑ k,
+            (fun l i j k =>
+                B l i j k *
+                  ((p 0 i - p 1 j) * (p 0 i - p 1 j) + (p 0 i - p 2 k) * (p 0 i - p 2 k) +
+                    (p 1 j - p 2 k) * (p 1 j - p 2 k)))
+              l i j k
+
+Note: The full type of `mul_nonneg (hB ?m.23 ?m.24 ?m.25 ?m.26)` is
+  0 ≤ ?m.20 → 0 ≤ B ?m.23 ?m.24 ?m.25 ?m.26 * ?m.20
+
+B : Weights
+hB : ∀ (l : Fin 2) (i j k : Labels), 0 ≤ B l i j k
+p : Potential
+⊢ 0 ≤
+    ∑ l,
+      ∑ i,
+        ∑ j,
+          ∑ k,
+            (fun l i j k =>
+                B l i j k *
+                  ((p 0 i - p 1 j) * (p 0 i - p 1 j) + (p 0 i - p 2 k) * (p 0 i - p 2 k) +
+                    (p 1 j - p 2 k) * (p 1 j - p 2 k)))
+              l i j k
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingModel.lean:104:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * total ?f
+in the target expression
+  quadratic B (q - p) = quadratic B q - 2 * bilinear B p q + quadratic B p
+
+B : Weights
+p q : Potential
+⊢ quadratic B (q - p) = quadratic B q - 2 * bilinear B p q + quadratic B p
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingModel.lean:130:10: error(lean.unknownIdentifier): Unknown constant `EReal.coe_le_coe.mpr`

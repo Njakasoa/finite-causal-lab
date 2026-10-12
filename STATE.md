@@ -1,5 +1,17 @@
 # État reprenable — 12 octobre 2026
 
+## Jalon Lean D6 : couplage à profil fixé — 12 octobre 2026
+
+Demande explicite : poursuivre la formalisation de la faisabilité et de l’optimalité du couplage, avec hypothèses explicites, en local. Base b8c9c67. Huit modules ajoutés dans formal/degree_six/DegreeSix/, sans modification des sources Lean algébriques préexistantes. Lean 4.34.1, Mathlib et les neuf dépendances restent figés; aucun téléchargement ni accès réseau pour ce jalon.
+
+Le candidat est un tableau réel étiqueté sur deux couches disjointes de trois modes à seize étiquettes. Les populations, catégories hautes/basses et marquées, charges et toutes les marges de couche sont encodées explicitement dans Feasible. Quinze identités polynomiales positives prouvent l’ordre des amplitudes, les dénominateurs, les bornes de tau et la positivité des quatorze masses. Le levage vérifie universellement les 96 marges; le système matriciel et l’équation de tau donnent les 48 équations de stationnarité. Les prix complets incluent centrage et correction de type.
+
+physical_optimal_certificate prouve l’existence d’un candidat admissible et stationnaire à la racine isolée, sa valeur finie E=bᵀP(theta)⁻¹b, les degrés six de E et C, et son optimalité contre tout concurrent étiqueté admissible du profil fixé. fixed_profile_minimum exprime le minimum atteint par IsLeast. Aucune symétrie, connexité ou inversibilité du concurrent n’est supposée. La valeur est définie par un supremum dans EReal, couvrant aussi les faces singulières et les valeurs infinies.
+
+Rejeu complet PASS_LEAN_D6_COUPLING_FEASIBILITY_AND_FIXED_PROFILE_OPTIMALITY en 269,699 s : 17 modules recompilés séquentiellement, 63 déclarations algébriques et 67 nouveaux théorèmes audités; seuls propext, Classical.choice et Quot.sound apparaissent. Aucun avertissement, sorry, admit, nouvel axiome ou native_decide. Six essais de développement ont échoué sur des détails de sommes, d’API ou de conversion d’indices; snapshots, commandes, sorties et empreintes conservés. Chaque commande scientifique est plafonnée à 540 s; au plus deux processus Lean pendant le développement, un pendant le rejeu final.
+
+La portée reste le profil canonique D6. PB entre profils, réalisation entière CP, réduction IG, stabilité/courbure et identification avec la limite q³(Mq−lambda_q) restent à formaliser. Prochaine étape formelle proposée : comparaison PB des profils, puis CP et raccord asymptotique. Les priorités éditoriales restent la relecture indépendante et l’audit d’antériorité; aucune priorité historique établie. Le registre reçoit une deuxième entrée formal_verifications, sans modification des 262 affirmations ni des entrées antérieures. Manuscrit, PDF, certificats et sources algébriques préexistants conservés. Aucun push, publication, contact, appel Claude, paiement ou nouvelle licence. Détails : experiments/lean_coupling_20261012/session.md.
+
 ## Jalon Lean D6 algébrique — 12 octobre 2026
 
 Demande explicite de l’utilisateur : commencer la formalisation Lean du certificat de degré six, avec toutes les hypothèses explicites, en local. Base 25dd6a2218e4ef89e6c17523c4004618d823774e. Le projet formal/degree_six/ utilise Lean 4.34.1 portable sous WSL2, Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612 et neuf dépendances figées. Aucun changement des sources mathématiques ou du PDF historiques.
