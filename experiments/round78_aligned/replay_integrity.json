@@ -1,0 +1,12 @@
+{
+  "status": "PASS_ISOLATED_REPLAY_CANONICALS_UNCHANGED",
+  "canonical_sha256": {
+    "verification.json": "8ff782108d717172efb70494881aaeda2ceacfc31826a5938a1509a7deaa7b74",
+    "history_verification.json": "2240f3f42737428a17810a9f1370a91f50e4c4252cdfdcaec42736d47909922a"
+  },
+  "semantic_comparison_excludes": [
+    "elapsed_seconds"
+  ],
+  "output_directory_argument": "verify_bridge --output replay/",
+  "output_file_and_input_arguments": "audit_history --input replay/verification.json --output replay/history_verification.json"
+}

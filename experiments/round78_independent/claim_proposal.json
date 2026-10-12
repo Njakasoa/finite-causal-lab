@@ -1,0 +1,78 @@
+{
+  "candidate_key": "IC78",
+  "status": "FROZEN_REVIEWED_INDEPENDENT_OBSTRUCTIONS",
+  "title_fr": "Dix-huit supports doux indépendants exclus par marges, plafond entier prouvé et stationnarité complète",
+  "contract": {
+    "family": "IG/CP/PB, T=3, k=1, canonical A2/S1",
+    "interface": "One common encoder and transducer for all preparations and adaptive policies; action before observation; label only initially",
+    "memory": "m persistent internal states; external clock; no free persistent random seed",
+    "populations": "Eight strictly positive integer category populations; c=2l-r>0; h=2r-l>0; s in {-1,+1}",
+    "coordinates": "v=(x,y,z,u,w), A=(0,x,y,y+z), S=(0,u,0,w), x>max(z,u)>0, w>0",
+    "support_quantifier": "All physical SC51 phases and both signs for each fully excluded label; entire declared soft and hard supports exposed by their respective common duals, even at zero masses",
+    "rank5": "Profile compatibility and free common soft price zeta retained",
+    "rank6": "Unique soft price retained",
+    "boundaries": "Nonnegative masses; all hard interval endpoints and singleton intervals retained; hard circuit at a boundary uses declared full exposure"
+  },
+  "nested_results": {
+    "analytic_soft_margin_exclusions": [16, 17],
+    "margin_and_finite_CP_exclusions": [16, 17, 34, 39, 40, 45, 46, 69, 70],
+    "all_exact_exclusions": [16, 17, 18, 19, 33, 34, 39, 40, 45, 46, 69, 70, 71, 73, 83, 149, 150, 151],
+    "rank_counts_all_exact_exclusions": {"independent_5": 7, "independent_6": 11},
+    "previous_margin_exclusions_distinct": [0, 14, 15, 29],
+    "remaining_of_154": 136
+  },
+  "certificate_counts": {
+    "normalized_phase_sign_obligations": 664,
+    "uniform_direct_Farkas_obstructions": 163,
+    "proven_finite_profile_domains": 51,
+    "finite_domains_without_marginal_CP_profile": 26,
+    "finite_domains_with_exhaustive_CP_profile_lists": 25,
+    "CP_profile_pencils_checked": 159,
+    "endpoint_matrices_exactly_PD": 275,
+    "endpoints_failing_declared_hard_circuit": 275,
+    "singleton_intervals_rejected": 43,
+    "nondegenerate_pencils_without_interior_root": 61,
+    "interior_roots_failing_x_minus_z_strict": 50,
+    "interior_roots_failing_w_strict": 5,
+    "excluded_phase_sign_obligations": 214,
+    "phase_sign_obligations_without_finite_bound_found": 450
+  },
+  "proof_levels": {
+    "analytic": "Soft moment inequalities exclude16/17 directly; nonnegative Farkas identity K(p+q)-1 and p<2q,q<2p force l,r<3K uniformly; SG77 and affine PD give a unique possible nonflat interior critical root",
+    "exact_verification": "Fraction substitution of all nonnegative multipliers; complete finite integer/CP enumeration under each proved ceiling; exact endpoint solves; Cramer polynomial identities; Sturm and rational isolated-root signs",
+    "numerical_discovery": "None; exact simplex is used only to discover rational multipliers",
+    "compiled_formalization": false,
+    "historical_priority_audit": "Not performed; no novelty claim"
+  },
+  "scope_limits": [
+    "No universal H0 union H1 theorem",
+    "No exclusion inferred from NO_CERTIFICATE or NO_FINITE_MARGIN_BOUND",
+    "No arbitrary population bound is used for a uniform exclusion",
+    "No rationality theorem; D6 irrational aligned optimum retained",
+    "No positive-mass-only boundary circuit transfer",
+    "No exclusion by inclusion into an excluded supersupport",
+    "No optimum or realizability inferred from marginal CP profiles"
+  ],
+  "independent_review": {
+    "status": "PASS",
+    "elapsed_seconds": 28.907774999010144,
+    "artifact": "experiments/round78_review/initial_independent/independent_verification.json",
+    "independence": "No imported IC78 models or historical executable; original eight-category energy reconstructed",
+    "coverage": "664 obligations, 51 finite bounds and exhaustive CP enumerations, 159 pencils, 275 endpoints including 43 singletons; 18 exclusions and 136 remaining labels agree"
+  },
+  "autonomous_replay": {
+    "status": "NOT_EXECUTED",
+    "expected_status": "PASS",
+    "planned_executor": "Root global final validation; no new mathematical execution after independent review"
+  },
+  "artifacts": {
+    "derivation": "experiments/round78_independent/derivation.md",
+    "margins": "experiments/round78_independent/margin_certificates.json",
+    "initial_finite_reduction": "experiments/round78_independent/finite_profile_reduction.json",
+    "all_finite_reductions": "experiments/round78_independent/tightened_profile_reduction.json",
+    "full_interval_stationarity": "experiments/round78_independent/finite_stationarity.json",
+    "replay_command": "python3 -B -m experiments.round78_independent.reproduce --output FILE_OR_DIRECTORY",
+    "expected_replay_status": "PASS",
+    "manifest": "experiments/round78_independent/manifest.json"
+  }
+}

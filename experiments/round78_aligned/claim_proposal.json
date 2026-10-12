@@ -1,0 +1,31 @@
+{
+  "schema": "finite-causal/claim-proposal/v1",
+  "status": "REVIEWED_CANDIDATE_FOR_GLOBAL_REGISTRY",
+  "name": "D6_SC51_113_bridge_and_quadratic_saddle_obstruction",
+  "statement_fr": "Le témoin global CP D6/52 (m16,T3,r10,q7mod45) réalise exactement la carte SC51[113] sous hard1000strict, signe+ et contexte[0,1,-1,-1]. Il possède14masses positives,14égalités déclarées et14coûts réduits stricts hors support. Son énergie et le corps commun de la selle construite ont degré6. Aucun potentiel ou transport optimal de cette classe ne peut avoir toutes ses coordonnées dans un même corps réel de degré≤2. La phrase de suivi annonçant113 sans réalisation/optimalité démontrée doit être corrigée.",
+  "hypotheses": "Contrat IG/CP/PB, action avant observation, encodeur/transducteur communs à toutes préparations/politiques, m états persistants, horloge externe, aucune graine persistante gratuite ; paramètres m,T,r fixés avant limite ; huit populations positives ; hard1000strict et unique paire dure, support doux113 entièrement exposé par un même dual.",
+  "proof_status": "Analytical bridge to existing theorem D6 with independent standard-library exact rational arithmetic in a degree-six number field; no compiled formalization.",
+  "distinctions": [
+    "D6 optimality and degree6 were established at round52; round78 identifies the catalogue index and corrects tracking.",
+    "A rational parametrization of the contrast quadric exists; its failure to linearize the complete saddle constraints is distinct.",
+    "The degree≤2 quadric lemma77 remains valid and cannot cover the complete D6 saddle through rational reconstruction.",
+    "The complement is a genuine CP H1 saddle with soft161 and hard1110, not the remaining161/hard1000 context.",
+    "A bounded audit of nine old witnesses is not exhaustive and proves no nonexistence.",
+    "No exclusion of113-,161+/-,164+/-,165+; no global H0/H1 theorem or new universal degree bound.",
+    "No historical priority or external novelty established here; root supervises the primary literature audit."
+  ],
+  "evidence": [
+    "experiments/round78_aligned/proof.md",
+    "experiments/round78_aligned/verify_bridge.py",
+    "experiments/round78_aligned/verification.json",
+    "experiments/round78_aligned/audit_history.py",
+    "experiments/round78_aligned/history_verification.json"
+  ],
+  "secondary_identity": "P0 is rational PD with Sylvester minors527/72,6122/225,11056/135,1031582362/4100625. D6 is the unique closest rank1 2x2 matrix to P0^{-1}b under metricP0; its squared distance is a rational constant minus the degree6 energy. This interpretation is distinct from causal optimality.",
+  "independent_review": {
+    "agent": "/root/mixed75_review",
+    "status": "PASS_INDEPENDENT_D6_113_RECONSTRUCTION",
+    "evidence": "experiments/round78_review/initial_aligned/aligned_verification.json",
+    "sha256": "a04f1d801d1c504d7b8e527b974c0bf5e52383039142c64578e637aaf3c8fc4c"
+  }
+}

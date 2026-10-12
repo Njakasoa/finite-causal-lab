@@ -1,0 +1,55 @@
+{
+  "status": "PASS_SCOPED_PUBLIC_REVIEWS_AND_EXACT_CONTROLS",
+  "runs": [
+    {
+      "task": "geometry",
+      "status": "TERMINAL_SUCCESS",
+      "prompt_sha256": "8ab6a2853180302ecc9986e43058baffccfab3414607b365c7b38abf3fc0a1e3",
+      "result_sha256": "32906a1ec3ffcf40d4d2e855bece772feb788a67872b519e604dd756ffb5ac85",
+      "timeout_seconds": 3600,
+      "claude_elapsed_seconds": 346.3175008300168
+    },
+    {
+      "task": "arithmetic",
+      "status": "TERMINAL_SUCCESS",
+      "prompt_sha256": "7fb967244ccfe7c4afd2733b92a96197def5af9def87cd1ea9653561acf9ecd3",
+      "result_sha256": "a496147d6dcae6d55b0c1866289dfe9852725f101340e1a5b3bbcb2001bfc8a0",
+      "timeout_seconds": 3600,
+      "claude_elapsed_seconds": 261.86429620999843
+    }
+  ],
+  "exact_control_groups": [
+    "rank2_non_split_irrational_coordinates_rational_value",
+    "singular_multiplier_hard_case_without_interior_root",
+    "modular_degree_loss",
+    "rational_congruence_sequence",
+    "constant_value_family",
+    "integer_real_branch_failure"
+  ],
+  "retained": [
+    "degree6 nonsingular secular bound",
+    "rationality on rationally split strata",
+    "local arithmetic persistence under explicit nondegeneracy",
+    "distinction between parameters, values and fields"
+  ],
+  "corrected_or_not_imported": [
+    "interior root existence overclaim",
+    "singular stationary family versus minima",
+    "singular family feasibility algorithm",
+    "unsaturated gcd removal",
+    "generic Frobenius counts at degeneracy",
+    "unneeded global Galois and Fermat extensions",
+    "automatic integer IG family"
+  ],
+  "general_theorems_status": "ANALYTIC_PROOFS_SEPARATE",
+  "source_sha256": {
+    "experiments/round78/check_public_review.py": "407ae5e78dd6fd99d94f7cd83a6cc5ed82ca7157822c8a2a69b190f7090e7c65",
+    "experiments/round78/public_tools.md": "545587b3333f255dfdd764bc1c3c5a5b025956db8cb7f7468b25fb3bda41de19",
+    "experiments/round78/public_source_audit.json": "6ae471d9b1ffcbc1cf3340c7d2f24613faecff05addd283726cfcf3be8117fa0"
+  },
+  "private_prompt74_transmitted": false,
+  "novelty_established": false,
+  "compiled_formalization": false,
+  "major_breakthrough_established": false,
+  "elapsed_seconds": 0.004054750985233113
+}

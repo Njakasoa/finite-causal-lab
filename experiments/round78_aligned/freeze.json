@@ -1,0 +1,26 @@
+{
+  "status": "FROZEN_REVIEWED_D6_113_BRIDGE",
+  "date": "2026-10-12",
+  "scientific_result": "Existing D6 saddle exactly realizes SC51[113]+ under hard1000. Energy and common saddle field degree6. No degree<=2 complete saddle for this CP class.",
+  "scientific_limits": [
+    "D6 optimality and degree are old round52 results; this is a catalogue bridge and tracking correction.",
+    "Complemented soft161 uses hard1110; remaining161/hard1000 not closed.",
+    "No closure of113-,161+/-,164+/-,165+.",
+    "No new global H0/H1 theorem, degree bound, priority or compiled formalization."
+  ],
+  "independent_review": {
+    "agent": "/root/mixed75_review",
+    "status": "PASS_INDEPENDENT_D6_113_RECONSTRUCTION",
+    "evidence": "experiments/round78_review/initial_aligned/aligned_verification.json",
+    "sha256": "a04f1d801d1c504d7b8e527b974c0bf5e52383039142c64578e637aaf3c8fc4c"
+  },
+  "replay_integrity": "replay_integrity.json",
+  "interfaces": {
+    "principal": "python3 -B experiments/round78_aligned/verify_bridge.py --output FILE_OR_DIRECTORY",
+    "history": "python3 -B experiments/round78_aligned/audit_history.py --input PRINCIPAL_JSON --output FILE_OR_DIRECTORY"
+  },
+  "canonical_sha256": {
+    "verification.json": "8ff782108d717172efb70494881aaeda2ceacfc31826a5938a1509a7deaa7b74",
+    "history_verification.json": "2240f3f42737428a17810a9f1370a91f50e4c4252cdfdcaec42736d47909922a"
+  }
+}

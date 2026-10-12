@@ -1,0 +1,27 @@
+RUN -B -m experiments.round78.reproduce
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round78/validate.py", line 61, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round78/validate.py", line 39, in main
+    exec(compile(ast.Module(body=nodes,type_ignores=[]),str(ROOT/'reproduce.py'),'exec'),namespace)
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/reproduce.py", line 177, in <module>
+    round_seventy_eight = json.loads(command(["-B", "-m", "experiments.round78.reproduce"], echo_output=False))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/reproduce.py", line 25, in command
+    raise RuntimeError(f"command failed with exit status {result.returncode}")
+RuntimeError: command failed with exit status 1
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round78/reproduce.py", line 67, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round78/reproduce.py", line 34, in main
+    result=subprocess.run([sys.executable,'-B','-m',item['module'],*extra,'--output',str(target)],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-B', '-m', 'experiments.round78_aligned.audit_history', '--input', '/tmp/fcl78_replay_c0t87hsz/bridge.json', '--output', '/tmp/fcl78_replay_c0t87hsz/history.json']' returned non-zero exit status 1.

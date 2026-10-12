@@ -1,0 +1,518 @@
+{
+  "status": "PASS_EXACT_COMPLEMENT_AND_BOUNDED_HISTORY",
+  "complemented_D6": {
+    "status": "PASS_CP_H1_SOFT161_WITH_HARD1110_ONLY",
+    "profile": [
+      6,
+      10,
+      3,
+      9,
+      -1
+    ],
+    "energy_degree": 6,
+    "soft_index": 161,
+    "hard_motif": "1110",
+    "hard1000_context_satisfied": false,
+    "fully_exposed_hard": [
+      [
+        "cube",
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      [
+        "cube",
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      [
+        "cube",
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      [
+        "cube",
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      [
+        "line",
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        "line",
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        "line",
+        [
+          2,
+          0
+        ]
+      ]
+    ],
+    "fully_exposed_soft": [
+      [
+        "cube",
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      [
+        "cube",
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      [
+        "cube",
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      [
+        "cube",
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      [
+        "line",
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        "line",
+        [
+          2,
+          0
+        ]
+      ],
+      [
+        "line",
+        [
+          2,
+          1
+        ]
+      ]
+    ],
+    "cp": {
+      "residue": 3,
+      "period": 45,
+      "tensors": [
+        {
+          "quotient": 138,
+          "is_increment": false,
+          "integer_cells": 2218
+        },
+        {
+          "quotient": 45,
+          "is_increment": true,
+          "integer_cells": 720
+        }
+      ]
+    },
+    "interpretation": "The complement realizes the soft support161 under hard1110; it does not solve the remaining161/hard1000 obligation."
+  },
+  "historical_inventory": {
+    "status": "BOUNDED_NECESSARY_CONDITION_AUDIT_ONLY",
+    "existing_records": 9,
+    "oriented_records": 18,
+    "entries": [
+      {
+        "source": "experiments/round29_canonical/certificate.json",
+        "source_case": 0,
+        "type_mirror": false,
+        "contrasts": [
+          "10/27",
+          "0",
+          "10/27",
+          "10/27",
+          "10/27"
+        ],
+        "hard_strict": false,
+        "hard1000_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "possible_remaining_indices": []
+      },
+      {
+        "source": "experiments/round29_canonical/certificate.json",
+        "source_case": 0,
+        "type_mirror": true,
+        "contrasts": [
+          "10/27",
+          "0",
+          "10/27",
+          "10/27",
+          "10/27"
+        ],
+        "hard_strict": false,
+        "hard1000_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "possible_remaining_indices": []
+      },
+      {
+        "source": "experiments/round29_canonical/certificate.json",
+        "source_case": 1,
+        "type_mirror": false,
+        "contrasts": [
+          "15663/40246",
+          "0",
+          "8012/20123",
+          "7860/20123",
+          "16081/40246"
+        ],
+        "hard_strict": false,
+        "hard1000_pairs": [],
+        "possible_remaining_indices": []
+      },
+      {
+        "source": "experiments/round29_canonical/certificate.json",
+        "source_case": 1,
+        "type_mirror": true,
+        "contrasts": [
+          "8012/20123",
+          "0",
+          "15663/40246",
+          "16081/40246",
+          "7860/20123"
+        ],
+        "hard_strict": false,
+        "hard1000_pairs": [],
+        "possible_remaining_indices": []
+      },
+      {
+        "source": "experiments/round30_central/certificate.json",
+        "source_case": 0,
+        "type_mirror": false,
+        "contrasts": [
+          "18/49",
+          "0",
+          "18/49",
+          "18/49",
+          "18/49"
+        ],
+        "hard_strict": false,
+        "hard1000_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "possible_remaining_indices": []
+      },
+      {
+        "source": "experiments/round30_central/certificate.json",
+        "source_case": 0,
+        "type_mirror": true,
+        "contrasts": [
+          "18/49",
+          "0",
+          "18/49",
+          "18/49",
+          "18/49"
+        ],
+        "hard_strict": false,
+        "hard1000_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "possible_remaining_indices": []
+      },
+      {
+        "source": "experiments/round30_central/certificate.json",
+        "source_case": 1,
+        "type_mirror": false,
+        "contrasts": [
+          "42/121",
+          "0",
+          "42/121",
+          "42/121",
+          "42/121"
+        ],
+        "hard_strict": false,
+        "hard1000_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "possible_remaining_indices": []
+      },
+      {
+        "source": "experiments/round30_central/certificate.json",
+        "source_case": 1,
+        "type_mirror": true,
+        "contrasts": [
+          "42/121",
+          "0",
+          "42/121",
+          "42/121",
+          "42/121"
+        ],
+        "hard_strict": false,
+        "hard1000_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "possible_remaining_indices": []
+      },
+      {
+        "source": "experiments/round31_contrasts/certificate.json",
+        "source_case": 0,
+        "type_mirror": false,
+        "contrasts": [
+          "1047060/2704603",
+          "0",
+          "2065245/5409206",
+          "1047060/2704603",
+          "2065245/5409206"
+        ],
+        "hard_strict": false,
+        "hard1000_pairs": [
+          [
+            0,
+            1
+          ]
+        ],
+        "possible_remaining_indices": []
+      },
+      {
+        "source": "experiments/round31_contrasts/certificate.json",
+        "source_case": 0,
+        "type_mirror": true,
+        "contrasts": [
+          "2065245/5409206",
+          "0",
+          "1047060/2704603",
+          "2065245/5409206",
+          "1047060/2704603"
+        ],
+        "hard_strict": false,
+        "hard1000_pairs": [
+          [
+            0,
+            1
+          ]
+        ],
+        "possible_remaining_indices": []
+      },
+      {
+        "source": "experiments/round32_interior/certificate.json",
+        "source_case": 0,
+        "type_mirror": false,
+        "contrasts": [
+          "45/128",
+          "0",
+          "45/128",
+          "45/128",
+          "45/128"
+        ],
+        "hard_strict": false,
+        "hard1000_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "possible_remaining_indices": []
+      },
+      {
+        "source": "experiments/round32_interior/certificate.json",
+        "source_case": 0,
+        "type_mirror": true,
+        "contrasts": [
+          "45/128",
+          "0",
+          "45/128",
+          "45/128",
+          "45/128"
+        ],
+        "hard_strict": false,
+        "hard1000_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "possible_remaining_indices": []
+      },
+      {
+        "source": "experiments/round33_order/certificate.json",
+        "source_case": 0,
+        "type_mirror": false,
+        "contrasts": [
+          "351681/901876",
+          "0",
+          "359623/901876",
+          "175527/450938",
+          "89749/225469"
+        ],
+        "hard_strict": false,
+        "hard1000_pairs": [],
+        "possible_remaining_indices": []
+      },
+      {
+        "source": "experiments/round33_order/certificate.json",
+        "source_case": 0,
+        "type_mirror": true,
+        "contrasts": [
+          "359623/901876",
+          "0",
+          "351681/901876",
+          "89749/225469",
+          "175527/450938"
+        ],
+        "hard_strict": true,
+        "hard1000_pairs": [],
+        "possible_remaining_indices": []
+      },
+      {
+        "source": "experiments/round38/central_counterexample.json",
+        "source_case": 0,
+        "type_mirror": false,
+        "contrasts": [
+          "399/1147",
+          "0",
+          "415/1147",
+          "397/1147",
+          "415/1147"
+        ],
+        "hard_strict": false,
+        "hard1000_pairs": [],
+        "possible_remaining_indices": []
+      },
+      {
+        "source": "experiments/round38/central_counterexample.json",
+        "source_case": 0,
+        "type_mirror": true,
+        "contrasts": [
+          "415/1147",
+          "0",
+          "399/1147",
+          "415/1147",
+          "397/1147"
+        ],
+        "hard_strict": false,
+        "hard1000_pairs": [],
+        "possible_remaining_indices": []
+      },
+      {
+        "source": "experiments/round38/strict_central_counterexample.json",
+        "source_case": 0,
+        "type_mirror": false,
+        "contrasts": [
+          "28243642410/81848099501",
+          "0",
+          "30498597684/81848099501",
+          "4005319050/11692585643",
+          "30498597684/81848099501"
+        ],
+        "hard_strict": false,
+        "hard1000_pairs": [],
+        "possible_remaining_indices": []
+      },
+      {
+        "source": "experiments/round38/strict_central_counterexample.json",
+        "source_case": 0,
+        "type_mirror": true,
+        "contrasts": [
+          "30498597684/81848099501",
+          "0",
+          "28243642410/81848099501",
+          "30498597684/81848099501",
+          "4005319050/11692585643"
+        ],
+        "hard_strict": false,
+        "hard1000_pairs": [],
+        "possible_remaining_indices": []
+      }
+    ],
+    "source_sha256": {
+      "experiments/round29_canonical/certificate.json": "fce2c2b7d4500680e3bd8e16aab11dcb8651e7dfb4c256382cb517fe75821001",
+      "experiments/round30_central/certificate.json": "05f282bf5208736446756aad8635b6b44a84104a9f2908f64b35b330421119e6",
+      "experiments/round31_contrasts/certificate.json": "950330e1e5eb9fe01abbf874ebacd2d2db1baa009e1a2c19422faa75aad91cc8",
+      "experiments/round32_interior/certificate.json": "d5817ae5d6fc0c7820e565bdad371a2287c4337805e5a7b6be0b47720b01d9a3",
+      "experiments/round33_order/certificate.json": "b8ee05d59ec6bc93a33827ccd830bc2c0a6961f38627680450c95ddcdc67e9c1",
+      "experiments/round38/central_counterexample.json": "d0caf0c7830ef0ffeff7c46b9fbae5ae175bd61a0364ef9e41f1e82209c60588",
+      "experiments/round38/strict_central_counterexample.json": "86330db3d59fcb8ffcc7105a805aecc009ed286d4a7c91e626aec98691318a61"
+    },
+    "limitation": "Only nine named historical witnesses are checked. No general absence or exhaustive repository census is inferred."
+  },
+  "excluded_out_of_horizon": [
+    "NS58:T5",
+    "O59:T5"
+  ],
+  "elapsed_seconds": 0.07049225101945922
+}

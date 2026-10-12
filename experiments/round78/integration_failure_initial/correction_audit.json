@@ -1,0 +1,9 @@
+{
+  "old_source_sha256": "bdde89f05b39abae6f7e2e9d5008fb7d31e5b3a361ee04bb88a41023e8dc4bc1",
+  "final_source_sha256": "16aab09a96d2ecb63d732866e8a519c5acfbfd100b3ad4caeeec3a1387058890",
+  "only_added_line": "assert len(endpoints) == len(old['endpoints']) == len(old['endpoint_PD_minor_lists'])",
+  "meaning": "Check endpoint/singleton list lengths before zip; strengthens omission detection; no scientific formulas or conclusions changed.",
+  "independent_mutation_exercising_change": "singleton_endpoint_omitted",
+  "historical_frozen_files_changed": false,
+  "live_review_source_changed_by_root": false
+}

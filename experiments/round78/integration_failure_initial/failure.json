@@ -1,0 +1,14 @@
+{
+  "command": "python3 -B -m experiments.round78.verify_leaves --output experiments/round78/leaf_verification.json",
+  "exit_code": 1,
+  "exception": "AssertionError: experiments/round78_review/independent.py",
+  "mismatches": [
+    {
+      "manifest": "experiments/round78_independent/manifest.json",
+      "path": "experiments/round78_review/independent.py",
+      "expected": "bdde89f05b39abae6f7e2e9d5008fb7d31e5b3a361ee04bb88a41023e8dc4bc1",
+      "actual": "16aab09a96d2ecb63d732866e8a519c5acfbfd100b3ad4caeeec3a1387058890"
+    }
+  ],
+  "global_scientific_replay_started": false
+}

@@ -1,0 +1,99 @@
+{
+  "actual_new_checks_expected": 7,
+  "checks": [
+    {
+      "expected": "experiments/round78/leaf_verification.json",
+      "module": "experiments.round78.verify_leaves",
+      "output_name": "leaves.json"
+    },
+    {
+      "expected": "experiments/round78_aligned/verification.json",
+      "module": "experiments.round78_aligned.verify_bridge",
+      "output_name": "bridge.json"
+    },
+    {
+      "expected": "experiments/round78_aligned/history_verification.json",
+      "extra": [
+        "--input",
+        "@bridge.json"
+      ],
+      "module": "experiments.round78_aligned.audit_history",
+      "output_name": "history.json"
+    },
+    {
+      "expected": "experiments/round78_boundary/verification.json",
+      "module": "experiments.round78_boundary.check",
+      "output_name": "boundary.json"
+    },
+    {
+      "kind": "independent_stages",
+      "module": "experiments.round78_independent.reproduce",
+      "output_name": "independent.json"
+    },
+    {
+      "expected": "experiments/round78_review/final/reproduction_verification.json",
+      "module": "experiments.round78_review.reproduce",
+      "output_name": "review.json"
+    },
+    {
+      "expected": "experiments/round78/public_review_verification.json",
+      "module": "experiments.round78.check_public_review",
+      "output_name": "public.json"
+    }
+  ],
+  "claude_timeout_seconds": 3600,
+  "independent_replay_stages": 4,
+  "leaf_manifest_sha256": {
+    "experiments/round78_aligned/manifest.json": "0196a7d607ab6eaa8c8d1c8706cd4f93d8f146455d018f516ff1116ae558de8e",
+    "experiments/round78_boundary/manifest.json": "be4b8fd69999b19c0d2a357a40ce934dc6e885315e0be6be51e7c94ed3651805",
+    "experiments/round78_independent/manifest.json": "81e3c5ee69d50828a9388a037f94367303a2f2fb18b3efb8b27aa0a5f91fefaa",
+    "experiments/round78_review/manifest.json": "54972acfacca05af473f6e1297d055f08d3c26f415bca352dfc3805fd58508e0"
+  },
+  "review_interface_groups": 5,
+  "scientific_summary": {
+    "D6_catalogue_bridge": [
+      113,
+      1
+    ],
+    "D6_is_preexisting": true,
+    "aligned_compatibility_is_not_forced": true,
+    "boundary_cuts": 1840,
+    "boundary_physical_dimension": "N-3",
+    "boundary_presence_patterns": 80,
+    "direct_Farkas": 163,
+    "empty_CP_lists": 26,
+    "finite_CP_lists_checked": 25,
+    "independent_labels_remaining": 136,
+    "interior_necessary_sign_failures": 55,
+    "largest_certified_degree": 6,
+    "new_independent_labels": [
+      16,
+      17,
+      18,
+      19,
+      33,
+      34,
+      39,
+      40,
+      45,
+      46,
+      69,
+      70,
+      71,
+      73,
+      83,
+      149,
+      150,
+      151
+    ],
+    "no_interior_root": 61,
+    "normalized_obligations": 664,
+    "profile_pencils": 159,
+    "proved_finite_domains": 51,
+    "rational_endpoints": 275,
+    "review_mutations_rejected": 18,
+    "singletons": 43,
+    "universal_degree_bound": 32
+  },
+  "status": "ALL_SCIENTIFIC_LEAVES_REVIEWED_AND_TERMINAL"
+}

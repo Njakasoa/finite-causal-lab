@@ -1,0 +1,45 @@
+{
+  "shell": "/bin/bash",
+  "login": false,
+  "sandbox_permissions": "require_escalated",
+  "execution_order": "sequential",
+  "successful_terminal": [
+    {
+      "command": "python3 -B experiments/round78_aligned/verify_bridge.py > experiments/round78_aligned/verify_bridge.log 2>&1",
+      "status": "PASS_EXACT_D6_SC51_113_BRIDGE",
+      "elapsed_seconds": 0.14739447098691016
+    },
+    {
+      "command": "python3 -B experiments/round78_aligned/audit_history.py > experiments/round78_aligned/audit_history.log 2>&1",
+      "status": "PASS_EXACT_COMPLEMENT_AND_BOUNDED_HISTORY",
+      "elapsed_seconds": 0.07049225101945922
+    }
+  ],
+  "archived_failures": [
+    {
+      "command": "python3 -B experiments/round78_aligned/verify_bridge.py",
+      "code": "AssertionError in guessed z>u order",
+      "source": "verify_bridge.py.initial",
+      "log": "verify_bridge.log.initial",
+      "correction": "exact order z<u; context[0,1,-1,-1] retained"
+    },
+    {
+      "command": "python3 -B experiments/round78_aligned/audit_history.py",
+      "code": "NameError product",
+      "source": "audit_history.py.initial",
+      "log": "audit_history.log.initial",
+      "correction": "import itertools.product"
+    }
+  ],
+  "isolated_replay": [
+    {
+      "command": "python3 -B experiments/round78_aligned/verify_bridge.py --output experiments/round78_aligned/replay/",
+      "output": "replay/verification.json"
+    },
+    {
+      "command": "python3 -B experiments/round78_aligned/audit_history.py --input experiments/round78_aligned/replay/verification.json --output experiments/round78_aligned/replay/history_verification.json",
+      "output": "replay/history_verification.json"
+    }
+  ],
+  "isolated_replay_integrity": "replay_integrity.json"
+}

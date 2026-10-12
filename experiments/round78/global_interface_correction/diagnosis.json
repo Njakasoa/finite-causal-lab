@@ -1,0 +1,12 @@
+{
+  "failed_module": "experiments.round78_aligned.audit_history",
+  "cause": "Local file import verify_bridge requires file-path execution rather than -m.",
+  "scientific_leaf_sources_modified": false,
+  "successful_partial_checks": [
+    "experiments.round78.verify_leaves",
+    "experiments.round78_aligned.verify_bridge"
+  ],
+  "partial_outputs": "experiments/round78/replay_failure_1791775160370804241",
+  "correction": "Use the leaf command already documented and reviewed: python3 -B experiments/round78_aligned/audit_history.py --input ... --output ... .",
+  "final_full_replay_required": true
+}

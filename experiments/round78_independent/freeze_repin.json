@@ -1,0 +1,45 @@
+{
+  "status": "METADATA_ONLY_REPIN_AFTER_REVIEW_FINAL_FREEZE",
+  "date": "2026-10-12",
+  "authorization": "Explicit root authorization after initial integration preflight; no global mathematical replay had begun",
+  "initial_manifest": {
+    "path": "experiments/round78_independent/freeze_history/initial_manifest_6c133a447d0d/manifest.json",
+    "sha256": "6c133a447d0da721fba8ec9d93a60d3a5fbece0d82e4f0edca7db576ed3571e4"
+  },
+  "initial_terminal": {
+    "path": "experiments/round78_independent/freeze_history/initial_manifest_6c133a447d0d/terminal.json",
+    "sha256": "1d14fc122c2719a7acfcf7cf5b53464d9b008f5c0578d9e566c4b92623619563"
+  },
+  "initial_root_preflight_failure": "experiments/round78/integration_failure_initial/failure.json",
+  "old_manifest_paths_checked": 37,
+  "sole_initial_mismatch": {
+    "path": "experiments/round78_review/independent.py",
+    "initial_sha256": "bdde89f05b39abae6f7e2e9d5008fb7d31e5b3a361ee04bb88a41023e8dc4bc1",
+    "final_sha256": "16aab09a96d2ecb63d732866e8a519c5acfbfd100b3ad4caeeec3a1387058890"
+  },
+  "review_final_manifest": {
+    "path": "experiments/round78_review/manifest.json",
+    "sha256": "54972acfacca05af473f6e1297d055f08d3c26f415bca352dfc3805fd58508e0"
+  },
+  "review_source_change": {
+    "added_line": "    assert len(endpoints) == len(old['endpoints']) == len(old['endpoint_PD_minor_lists'])",
+    "location": "check_stationarity, immediately after endpoints = sorted({lo, hi}) and before the endpoint zip",
+    "purpose": "Reject an omitted endpoint or singleton explicitly before zip can truncate the comparison",
+    "old_bytes_reconstructed_by_single_line_removal": true,
+    "reconstruction_sha256": "bdde89f05b39abae6f7e2e9d5008fb7d31e5b3a361ee04bb88a41023e8dc4bc1",
+    "reviewer_confirmation": "root/mixed75_review; unchanged masses, polynomials, scope and scientific conclusions; singleton_endpoint_omitted mutation already checked in the final reviewer leaf"
+  },
+  "freeze_order": [
+    "Independent IC78 reconstruction PASS was received",
+    "IC78 first manifest froze the reviewer source before its final endpoint-list length assertion",
+    "The reviewer added the single assertion and froze its final source and manifest",
+    "Root initial integration preflight detected only that stale reviewer-source SHA and stopped before any global mathematical replay",
+    "Root authorized metadata-only reopening; initial IC78 manifest and terminal were archived byte-identically",
+    "Final reviewer source and final reviewer manifest were pinned; metadata and the new IC78 manifest were frozen last"
+  ],
+  "scientific_code_or_canonical_certificate_changed": false,
+  "mathematical_reexecution": false,
+  "autonomous_replay_status": "NOT_EXECUTED",
+  "autonomous_replay_expected_status": "PASS",
+  "autonomous_replay_owner": "Root global final validation"
+}

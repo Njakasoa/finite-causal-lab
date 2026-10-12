@@ -1,0 +1,157 @@
+RUN -B -m experiments.round78.reproduce
+{
+  "status": "PASS",
+  "base_commit": "acd38bb606b58a6e8be179be823313fb96eb2eb5",
+  "historical_files_preserved_outside_six": 4206,
+  "frozen_files_checked_before_and_after_replay": true,
+  "all_historical_files_checked_after_replay": true,
+  "historical_claims_preserved": 258,
+  "historical_claim_bytes_preserved": true,
+  "claims": 261,
+  "previous_external_audits_preserved": 6,
+  "external_source_audits": 8,
+  "changed_historical_files": [
+    "README.md",
+    "RESEARCH_QUESTION.md",
+    "STATE.md",
+    "experiments/round4/entropy_provenance.json",
+    "reports/claims.json",
+    "reproduce.py"
+  ],
+  "actual_global_launcher_assignments": [
+    "round_seventy_eight"
+  ],
+  "actual_new_checks_replayed": 7,
+  "independent_substages_replayed": 4,
+  "scientific_summary": {
+    "D6_catalogue_bridge": [
+      113,
+      1
+    ],
+    "D6_is_preexisting": true,
+    "aligned_compatibility_is_not_forced": true,
+    "boundary_cuts": 1840,
+    "boundary_physical_dimension": "N-3",
+    "boundary_presence_patterns": 80,
+    "direct_Farkas": 163,
+    "empty_CP_lists": 26,
+    "finite_CP_lists_checked": 25,
+    "independent_labels_remaining": 136,
+    "interior_necessary_sign_failures": 55,
+    "largest_certified_degree": 6,
+    "new_independent_labels": [
+      16,
+      17,
+      18,
+      19,
+      33,
+      34,
+      39,
+      40,
+      45,
+      46,
+      69,
+      70,
+      71,
+      73,
+      83,
+      149,
+      150,
+      151
+    ],
+    "no_interior_root": 61,
+    "normalized_obligations": 664,
+    "profile_pencils": 159,
+    "proved_finite_domains": 51,
+    "rational_endpoints": 275,
+    "review_mutations_rejected": 18,
+    "singletons": 43,
+    "universal_degree_bound": 32
+  },
+  "checks": [
+    {
+      "elapsed_seconds": 0.03464629399240948,
+      "module": "experiments.round78.verify_leaves",
+      "status": "PASS_REVIEWED_LEAVES_AND_SCIENTIFIC_TOTALS"
+    },
+    {
+      "elapsed_seconds": 0.1428949400142301,
+      "module": "experiments.round78_aligned.verify_bridge",
+      "status": "PASS_EXACT_D6_SC51_113_BRIDGE"
+    },
+    {
+      "elapsed_seconds": 0.0649479900021106,
+      "module": "experiments.round78_aligned.audit_history",
+      "status": "PASS_EXACT_COMPLEMENT_AND_BOUNDED_HISTORY"
+    },
+    {
+      "elapsed_seconds": 0.025817104993620887,
+      "module": "experiments.round78_boundary.check",
+      "status": "PASS_EXACT_BOUNDARY_CONNECTIVITY_AND_PHYSICAL_CONTROLS"
+    },
+    {
+      "elapsed_seconds": 34.63556566199986,
+      "final_summary": {
+        "fully_excluded_rank_counts": {
+          "5": 7,
+          "6": 11
+        },
+        "fully_excluded_supports": [
+          16,
+          17,
+          18,
+          19,
+          33,
+          34,
+          39,
+          40,
+          45,
+          46,
+          69,
+          70,
+          71,
+          73,
+          83,
+          149,
+          150,
+          151
+        ],
+        "profile_pencils_checked": 159,
+        "profile_status_counts": {
+          "EXCLUDED_INTERIOR_NECESSARY_SIGN": 55,
+          "EXCLUDED_NO_INTERIOR_ROOT": 61,
+          "EXCLUDED_SINGLETON": 43
+        },
+        "record_status_counts": {
+          "EXCLUDED_BY_FINITE_CP_REDUCTION": 26,
+          "EXCLUDED_BY_FINITE_STATIONARITY": 25,
+          "EXCLUDED_BY_MARGIN_FARKAS": 163,
+          "NO_FINITE_MARGIN_BOUND": 450
+        }
+      },
+      "module": "experiments.round78_independent.reproduce",
+      "sequential_exact_stages": 4,
+      "status": "PASS"
+    },
+    {
+      "elapsed_seconds": 29.976699420978548,
+      "module": "experiments.round78_review.reproduce",
+      "status": "PASS_INDEPENDENT_ROUND78_REVIEW_REPRODUCTION"
+    },
+    {
+      "elapsed_seconds": 0.0012958659790456295,
+      "module": "experiments.round78.check_public_review",
+      "status": "PASS_SCOPED_PUBLIC_REVIEWS_AND_EXACT_CONTROLS"
+    }
+  ],
+  "claude78_status": "TWO_PUBLIC_CALLS_TERMINAL_SCOPED_AUDITS_PASS",
+  "claude78_timeout_seconds": 3600,
+  "private_claude74_transmitted_in_round78": false,
+  "private74_followup_authorized_separately_round79": true,
+  "claude_relaunched": false,
+  "historical_tests_relaunched": false,
+  "inventory_entries": 4326,
+  "global_replay_seconds": 66.02960501299822,
+  "major_breakthrough_established": false,
+  "elapsed_seconds": 67.36620751299779
+}

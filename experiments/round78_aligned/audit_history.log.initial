@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round78_aligned/audit_history.py", line 177, in <module>
+    historical_inventory=bounded_existing_witnesses(),
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/round78_aligned/audit_history.py", line 148, in bounded_existing_witnesses
+    hard_circuits = [(eh, lh) for eh, lh in product((0, 1), repeat=2)
+                                            ^^^^^^^
+NameError: name 'product' is not defined

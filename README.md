@@ -1,5 +1,46 @@
 # finite-causal-lab
 
+## Jalon78 — dix-huit supports indépendants exclus et raccord D6→113+
+
+IC78/FCL-261 exclut18supports doux indépendants :
+16,17,18,19,33,34,39,40,45,46,69,70,71,73,83,149,150,151.
+Toutes leurs phases physiques SC51 et les deux signes sont couverts sous
+IG/CP/PB,T3,k1,huit populations positives,c,h>0,hard1000strict et exposition
+des supports entiers, même à masse nulle. Restent136des154supports.
+Les plafonds l,r<3K sont prouvés par des identités Farkas rationnelles ;
+51domaines entiers finis sont donc exhaustifs.159pinceaux et275points de bord
+sont contrôlés exactement,43singletons conservés.16/17 ont aussi une preuve
+analytique par les seules marges douces.214sur664obligations sont exclues.
+
+FCL-259 corrige le suivi récent : D6/52 réalise déjà113+ avec14masses positives,
+14égalités et14écarts stricts. Le degré6 était établi au tour52 ; ce tour
+raccorde son indice et prouve l’obstruction à une selle en corps de degré≤2.
+Son complément a soft161 mais hard1110 : il ne réalise pas161/hard1000.
+Les cartes113,161,164,165 restent non exclues ; parmi leurs7obligations
+signées,113+ est réalisée et optimale,6n’ont pas ce raccord connu.
+Compatibilité avec H0∪H1 ne signifie pas alignement forcé, notamment164/165.
+Les formulations historiques77 plus fortes sont rectifiées ici ; leurs
+artefacts gelés restent conservés.
+
+SG78/FCL-260 prouve la connexion avec des populations nulles sur les seules
+catégories présentes, sansCP sur cette frontière. La dimension physique est
+N−3 ; aucune matrice5 positive n’est annoncée siN<8.80motifs et1840coupures
+sont reconstruits indépendamment. Combiné avecSG77, ce résultat couvre la
+régularité de la branche canoniqueCP non négative pourc,h>0 ; les phases de
+frontière et le raccord causal global demandent encore leurs preuves.
+
+Deux consultations publiques Claude Opus5.5High terminées en346,318s et
+261,864s, timeout3600s chacune. AgentsCodex de recherche Sol6.1Max.
+L’audit corrige des sur-affirmations sur les racines intérieures et les
+familles singulières ; aucun algorithme complet ni famille entièreIG importé.
+Deux textes primaires proches confirment que le mécanisme géométriqueED6
+est classique. La priorité du résultat causal n’est pas établie.
+
+Borne universelle32 et degré maximal certifié6 inchangés. Aucune formalisation
+compilée ou percée majeure externe établie ; objectif majeur actif.
+Voir reports/round78_review.md et reports/round78_validation.json.
+
+
 ## Jalon77 — toutes les cartes mixtes restantes sont compatibles avec H0∪H1
 
 MM77/FCL-256 exclut48,49,51,109,110,111,112,162 : treize obligations signées,
@@ -1919,3 +1960,20 @@ du contrôleur, de l'adaptateur et de l'enregistreur final.
 Le dépôt local est isolé du Git parent et n'a aucun distant. Aucune licence
 de diffusion n'a été ajoutée : décision réservée au propriétaire. Le patch
 du premier commit est généré dans `reports/first-milestone.patch` (hors suivi Git).
+
+
+Validation78 finale PASS : sept nouvelles interfaces réellement exécutées depuis
+le lanceur global en66.030s ; quatre étapesIC et cinq
+groupes de contre-revue,18mutations rejetées. Les4206fichiers historiques hors
+sixsuivis et258affirmations antérieures sont conservés ; registre261,
+inventaire4326empreintes vérifiées avant ET après rejeu. Le premier échec
+d’empreinte et le premier rejeu partiel par interface d’import sont archivés,
+puis les sept contrôles sont réexécutés sous le gel final. Aucune feuille
+mathématique gelée n’est modifiée pour ces corrections.
+
+Deux appels publicsClaude78 terminés, timeout3600s chacun. Après le premier
+gel78, l’accord humain précis pour le seul prompt74 est reçu ; consultation
+séparée79 lancée via WSL,Opus5.5High,timeout3600s,sans autre fichier ni outil.
+Elle est encore en cours et n’est pas une dépendance des preuves78.
+Borne universelle32 et degré maximal certifié6 inchangés ; objectif majeur
+actif, non atteint. Voir reports/round78_validation.json.

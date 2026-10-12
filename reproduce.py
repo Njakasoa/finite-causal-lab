@@ -174,6 +174,7 @@ def main():
     round_seventy_seven_g109 = json.loads(command(["-B", "-m", "experiments.round77.reproduce_group", "--group", "g109"], echo_output=False))
     round_seventy_seven_g162 = json.loads(command(["-B", "-m", "experiments.round77.reproduce_group", "--group", "g162"], echo_output=False))
     round_seventy_seven_auxiliary = json.loads(command(["-B", "-m", "experiments.round77.reproduce_aux"], echo_output=False))
+    round_seventy_eight = json.loads(command(["-B", "-m", "experiments.round78.reproduce"], echo_output=False))
     round_fifty_five = json.loads(command(["-B", "-m", "experiments.round55.reproduce"], echo_output=False))
     print("Irrational fixed-profile energy, uniqueness and rational bounds: checks PASS")
     print(json.dumps({"status": "PASS", "certificate_sha256": result["certificate_sha256"],
@@ -314,6 +315,7 @@ def main():
                       "mixed_mass_77_g109": {k:v for k,v in round_seventy_seven_g109.items() if k not in ("sha256", "elapsed_seconds")},
                       "mixed_mass_77_g162": {k:v for k,v in round_seventy_seven_g162.items() if k not in ("sha256", "elapsed_seconds")},
                       "cp_connectivity_and_public_method_77": {k:v for k,v in round_seventy_seven_auxiliary.items() if k not in ("sha256", "elapsed_seconds")},
+                      "independent_obstructions_and_population_boundary_78": {k:v for k,v in round_seventy_eight.items() if k not in ("sha256", "elapsed_seconds")},
                       "universal_algebraic_witness_audit": {k:v for k,v in round_fifty_five.items() if k not in ("sha256", "elapsed_seconds")},
                       "universal_algebraic_degree_audit": {k:v for k,v in round_fifty_four.items() if k not in ("sha256", "elapsed_seconds")},
                       "nonperiodic_sharp_integer_gap": {k:v for k,v in round_fifty_three.items() if k not in ("sha256", "elapsed_seconds")},
