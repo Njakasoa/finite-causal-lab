@@ -1,5 +1,19 @@
 # État reprenable — 12 octobre 2026
 
+## Jalon Lean profils D6 — CP canonique et raccords partiels, 12 octobre 2026
+
+Demande : poursuivre PB, CP et raccord asymptotique en Lean, en local. Base8fc0698, arbre initial propre. Douze modules ajoutés, sans modifier les dix-sept sources Lean préexistantes. Les versions Lean4.34.1, Mathlib et neuf dépendances restent figées. Aucun téléchargement, accès réseau ou sous-agent.
+
+CP canonique est désormais démontré pour tout q≥97, q%45=7. La graine97 possède74cellules distinctes de masse1562, l’incrément45 en possède66 de masse720. Supports et192marges sont prouvés par le noyau; somme et dilation donnent les réalisations universelles. La liste est reliée à un véritable tenseur étiqueté entier et non négatif. Le profil est exactement celui du certificat D6, avec les mêmes populations et charges.
+
+Les composants PB compilés comprennent convexité conjointe profil/couplage par témoins universels, permutations préservant types et support, comparaison de toute chaîne finie construite, transfert rationnel d’une unité et décroissance des carrés, comptes hauts équilibrés(1,1,2), convexité et dilation de la relaxation de populations, et F≥‖δ‖²/3 contre tous les couplages admissibles même singuliers. ProfileMoves ne prétend pas relier tout profil CP au canonique; l’argument par clones reste une obligation distincte.
+
+Le raccord prouve Γ=(45/128)²/32=2025/524288, le rescaling du polynôme de Taylor, des bornes conditionnelles sur les valeurs d’adhérence, la récupération conditionnelle, l’union des60résidus et leur arithmétique. B₀ est strictement positif sur toutes les cellules autorisées, admissible, et2700B₀ a cellules5/21; la majoration variationnelle de régularisation couvre les faces singulières sans inverse. Sous stationnarité S(q,t)=0 et1≤t≤1+1/q,q≥1, la borne explicite |q(t−1)−45/128|≤7/q donne le raccord scalaire. profile_realization_certificate relie sans hypothèse importée la racine D6, le degré six de C, CP canonique et les régularisations positives.
+
+Rejeu intégral PASS_LEAN_CANONICAL_CP_PB_COMPONENTS_CONDITIONAL_ASYMPTOTIC_BRIDGE :29modules recompilés séquentiellement en328,351s,214déclarations auditées dont84nouvelles(82théorèmes et2constructeurs). Aucun avertissement,sorry,admit,native_decide ou nouvel axiome; seuls propext,Classical.choice,Quot.sound. Vingt-huit essais de développement, dont onze échecs conservés avec sources, commandes, sorties et empreintes. Plafond540s par commande, au plus deux processus Lean pendant le développement et un au rejeu. Le registre reçoit une troisième entrée formal_verifications, sans modification des262affirmations ni des entrées antérieures. Manuscrit et PDF restent inchangés.
+
+Portée encore ouverte : PB global(agrégation/levage, symétrie des modes, réplication, terminaison et retour des clones), CP général pour tout profil, définition des normes tensorielles, majorant entier préalable, stabilité, Taylor/hessienne, récupération et extraction compacte. Les hypothèses de convergence des tests et de domination sont explicites dans le raccord; elles ne sont pas encore prouvées pour les suites du manuscrit. La limite q³(Mq−lambda_q)→C n’est pas encore formalisée. Prochain objectif précis : agrégation/levage de la relaxation de populations et identité de réplication, puis fermeture PB globale. Contrat causal inchangé; aucune nouvelle mémoire, priorité historique ou publication. Détails : experiments/lean_profiles_20261012/session.md.
+
 ## Jalon Lean D6 : couplage à profil fixé — 12 octobre 2026
 
 Demande explicite : poursuivre la formalisation de la faisabilité et de l’optimalité du couplage, avec hypothèses explicites, en local. Base b8c9c67. Huit modules ajoutés dans formal/degree_six/DegreeSix/, sans modification des sources Lean algébriques préexistantes. Lean 4.34.1, Mathlib et les neuf dépendances restent figés; aucun téléchargement ni accès réseau pour ce jalon.

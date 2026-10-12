@@ -1,0 +1,48 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ScalarAsymptotics.lean:21:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ScalarAsymptotics.lean:26:4: warning: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ScalarAsymptotics.lean:64:18: error: linarith failed to find a contradiction
+case left
+q t : ℝ
+hq : 1 ≤ q
+ht : 1 ≤ t
+ht' : t ≤ 1 + 1 / q
+hS : scalarStationarity q t = 0
+hqp : 0 < q
+hqn : q ≠ 0
+h : ℝ := q * (t - 1)
+hh : 0 ≤ h
+hh' : h ≤ 1
+hu : 0 ≤ 1 / q
+hu' : 1 / q ≤ 1
+he : -3100 ≤ scalarError h (1 / q) ∧ scalarError h (1 / q) ≤ 40
+htq : 1 + h / q = t
+hs : 0 = 180 - 512 * h + 1 / q * scalarError h (1 / q)
+hlo : 1 / q * -3100 ≤ 1 / q * scalarError h (1 / q)
+hhi : 1 / q * scalarError h (1 / q) ≤ 1 / q * 40
+a✝ : h < 45 / 128 - 7 / q
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ScalarAsymptotics.lean:64:18: error: linarith failed to find a contradiction
+case right
+q t : ℝ
+hq : 1 ≤ q
+ht : 1 ≤ t
+ht' : t ≤ 1 + 1 / q
+hS : scalarStationarity q t = 0
+hqp : 0 < q
+hqn : q ≠ 0
+h : ℝ := q * (t - 1)
+hh : 0 ≤ h
+hh' : h ≤ 1
+hu : 0 ≤ 1 / q
+hu' : 1 / q ≤ 1
+he : -3100 ≤ scalarError h (1 / q) ∧ scalarError h (1 / q) ≤ 40
+htq : 1 + h / q = t
+hs : 0 = 180 - 512 * h + 1 / q * scalarError h (1 / q)
+hlo : 1 / q * -3100 ≤ 1 / q * scalarError h (1 / q)
+hhi : 1 / q * scalarError h (1 / q) ≤ 1 / q * 40
+a✝ : 45 / 128 + 7 / q < h
+⊢ False
+failed

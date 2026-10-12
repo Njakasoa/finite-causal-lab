@@ -1,0 +1,13 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/AsymptoticBridge.lean:57:2: error: Type mismatch
+  LE.le.trans_eq ((le_div_iff₀ gamma_positive).mp h)
+    (Mathlib.Tactic.Ring.of_eq
+      (Mathlib.Tactic.Ring.Common.atom_pf L rfl
+        (Eq.mpr (id (congrArg (fun _a => L ^ Nat.rawCast 1 * Nat.rawCast 1 = L ^ Nat.rawCast 1 * _a) (Eq.symm rfl)))
+          (Eq.refl (L ^ Nat.rawCast 1 * Nat.rawCast 1))))
+      (Mathlib.Tactic.Ring.Common.atom_pf L rfl
+        (Eq.mpr (id (congrArg (fun _a => L ^ Nat.rawCast 1 * Nat.rawCast 1 = L ^ Nat.rawCast 1 * _a) (Eq.symm rfl)))
+          (Eq.refl (L ^ Nat.rawCast 1 * Nat.rawCast 1)))))
+has type
+  pencilEnergy t * gamma ≤ L
+but is expected to have type
+  gamma * pencilEnergy t ≤ L

@@ -1,0 +1,8 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingRegularization.lean:43:2: error: 'change' tactic failed, pattern
+  0 < if allowed l i j k then if l = 0 then 1 / 540 else 7 / 900 else 0
+is not definitionally equal to target
+  0 < uniformCoupling l i j k
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingRegularization.lean:51:2: error: 'change' tactic failed, pattern
+  (2700 * if allowed l i j k then if l = 0 then 1 / 540 else 7 / 900 else 0) = ?m.52
+is not definitionally equal to target
+  2700 * uniformCoupling l i j k = if l = 0 then 5 else 21

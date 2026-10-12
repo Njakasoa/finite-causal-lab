@@ -1,0 +1,12 @@
+{
+  "status": "PASS_NEW_SOURCE_WHITESPACE",
+  "full_check_returncode": 2,
+  "full_check_output": "experiments/lean_profiles_20261012/validation_001/sources/experiments/lean_coupling_20261012/generate_signs.py:14: trailing whitespace.\n+ return ' + '.join(f'({rat(x)})'+('' if k==0 else f'*{v}'+('' if k==1 else f'^{k}')) for k,x in enumerate(p) if x) or '0' \n",
+  "immutable_historical_snapshot_exception": {
+    "path": "experiments/lean_profiles_20261012/validation_001/sources/experiments/lean_coupling_20261012/generate_signs.py",
+    "line": 14,
+    "matches_original": true,
+    "sha256": "e8ba0e5729fe91eb7751501af0fa8a5e81393f3476a5837d5eb3f0cad483b991"
+  },
+  "filtered_check_returncode": 0
+}

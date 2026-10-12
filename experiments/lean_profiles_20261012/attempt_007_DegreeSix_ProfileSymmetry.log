@@ -1,0 +1,43 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProfileSymmetry.lean:21:2: error: `simp` made no progress
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProfileSymmetry.lean:28:8: error: typeclass instance problem is stuck
+  AddCommMonoid ?m.20
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `AddCommMonoid` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProfileSymmetry.lean:33:6: error: Failed to rewrite using equation theorems for `relabelProfile`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProfileSymmetry.lean:61:62: error: unsolved goals
+case «0»
+σ : LabelPermutations
+B : Weights
+l : Fin 2
+i : Labels
+⊢ ∑ j, ∑ x, B l ((σ 0) i) ((σ 1) j) x = ∑ x, ∑ x_1, B l ((σ 0) i) x x_1
+
+case «1»
+σ : LabelPermutations
+B : Weights
+l : Fin 2
+i : Labels
+⊢ ∑ j, ∑ x, B l ((σ 0) j) ((σ 1) i) x = ∑ x, ∑ x_1, B l x ((σ 1) i) x_1
+
+case «2»
+σ : LabelPermutations
+B : Weights
+l : Fin 2
+i : Labels
+⊢ ∑ j, ∑ k, B l ((σ 0) j) ((σ 1) k) ((σ 2) i) = ∑ x, ∑ x_1, B l x x_1 ((σ 2) i)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProfileSymmetry.lean:63:32: warning: This simp argument is unused:
+  (σ 0).sum_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [margin, relabelWeights, (σ 1).sum_comp, (σ 2).sum_comp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProfileSymmetry.lean:63:47: warning: This simp argument is unused:
+  (σ 1).sum_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [margin, relabelWeights, (σ 0).sum_comp, (σ 2).sum_comp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

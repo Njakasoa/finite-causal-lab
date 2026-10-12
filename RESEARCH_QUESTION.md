@@ -1,5 +1,13 @@
 # Question formelle — mémoire finie et préparations quelconques
 
+## Profils D6 : CP canonique et composants PB/asymptotiques — 12 octobre 2026
+
+Le [compagnon Lean 0.3](formal/degree_six/README.md) relie le certificat de degré six à une réalisation entière du même profil pour **tout q≥97, q≡7mod45**, par graine et incrément exacts. Les comparaisons par mélanges/permutations, la convexité des populations, leur dilation, la borne F≥‖δ‖²/3, la régularisation des faces singulières, la normalisation Γ et le raccord scalaire sont compilés. Le raccord de Taylor et l’union des soixante résidus ont des théorèmes aux hypothèses explicites.
+
+Le [rejeu complet](experiments/lean_profiles_20261012/validation_001/verification.json) passe en328,351s :29modules,214déclarations auditées dont84nouvelles, sans avertissement,sorry ni axiome ajouté.
+
+**Jalon partiel : PB global, CP pour tout profil et la limite des normes spectrales ne sont pas encore formalisés.** Il reste à prouver l’agrégation, la réplication et le retour des clones à seize étiquettes, puis les estimations et extractions analytiques. Les nouvelles preuves n’assument pas ces conclusions sous forme d’axiomes. Voir [portée et suite précise](experiments/lean_profiles_20261012/session.md). Manuscrit et PDF inchangés; tout reste local, priorité historique non établie.
+
 ## Couplage D6 vérifié dans Lean à profil fixé — 12 octobre 2026
 
 La faisabilité étiquetée et l’optimalité complète du candidat D6 sont désormais compilées : toutes les marges de couche, stationnarité, minimum atteint dans EReal, concurrents quelconques du profil canonique y compris non invariants et singuliers, et degré six de la valeur. Le [projet](formal/degree_six/README.md) explicite toutes les hypothèses. Rejeu intégral : 17 modules, 130 déclarations auditées, aucun sorry ni axiome ajouté. La comparaison PB entre profils et le raccord causal/asymptotique via CP et IG restent à formaliser. Le contrat causal et les questions générales restent inchangés. Aucune priorité historique ni publication ajoutées; tout est local.

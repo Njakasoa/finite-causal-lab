@@ -1,0 +1,46 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProfileSymmetry.lean:25:24: error: Application type mismatch: The argument
+  fun i => ∑ j, f i j
+has type
+  Labels → ℝ
+but is expected to have type
+  Finset Labels
+in the application
+  Equiv.Perm.sum_comp σ fun i => ∑ j, f i j
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProfileSymmetry.lean:24:23: error: Application type mismatch: The argument
+  fun j => f (σ i) j
+has type
+  Labels → ℝ
+but is expected to have type
+  Finset Labels
+in the application
+  Equiv.Perm.sum_comp τ fun j => f (σ i) j
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProfileSymmetry.lean:37:28: error: Application type mismatch: The argument
+  fun i => ∑ j, ∑ k, B l i j k
+has type
+  Labels → ℝ
+but is expected to have type
+  Finset Labels
+in the application
+  Equiv.Perm.sum_comp (σ 0) fun i => ∑ j, ∑ k, B l i j k
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProfileSymmetry.lean:44:23: error: Application type mismatch: The argument
+  fun i => p t i * q t i
+has type
+  Labels → ℝ
+but is expected to have type
+  Finset Labels
+in the application
+  Equiv.Perm.sum_comp (σ t) fun i => p t i * q t i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProfileSymmetry.lean:50:21: error: Application type mismatch: The argument
+  fun i => p t i
+has type
+  Labels → ℝ
+but is expected to have type
+  Finset Labels
+in the application
+  Equiv.Perm.sum_comp (σ t) fun i => p t i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProfileSymmetry.lean:47:37: error: unsolved goals
+σ : LabelPermutations
+p : Potential
+hp : centered p
+t : Fin 3
+⊢ ∑ i, p t ((σ t) i) = 0

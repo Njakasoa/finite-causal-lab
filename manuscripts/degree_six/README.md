@@ -1,5 +1,9 @@
 # Premier manuscrit : constante de degré six
 
+## Compagnon Lean 0.3 : réalisation du profil et raccords partiels
+
+Le [compagnon local](../../formal/degree_six/README.md) prouve la réalisation CP canonique pour tout q≥97 dans la classe7mod45. Il ajoute les comparaisons par permutations/mélanges, la convexité et la dilation des populations, la régularisation positive et une borne quantitative du raccord scalaire. Les raccords de valeurs d’adhérence et de récupération conservent toutes leurs hypothèses analytiques. **PB global, CP général et l’identification finale q³(Mq−λq)→C restent à formaliser.** Le LaTeX et le PDF0.2 sont inchangés; aucune révision scientifique ou bibliographique du manuscrit n’est annoncée.
+
 ## Compagnon Lean : faisabilité et optimalité du couplage — 12 octobre 2026
 
 Le [compagnon Lean 0.2](../../formal/degree_six/README.md) prouve maintenant la faisabilité du couplage étiqueté, la stationnarité et le minimum atteint **à profil D6 fixé**, contre tous les couplages admissibles, y compris non invariants et singuliers. Les hypothèses sont explicites; signes, marges et dual sont démontrés. La valeur minimale matricielle et C ont degré exactement six. Le [rejeu complet](../../experiments/lean_coupling_20261012/validation_001/verification.json) passe en 269,699 s : 17 modules et 130 déclarations auditées, sans avertissement, sorry ni axiome ajouté. PB entre profils, CP/IG et raccord asymptotique restent à formaliser. Le manuscrit LaTeX et son PDF restent ceux de la version 0.2, inchangés. Tout reste local.

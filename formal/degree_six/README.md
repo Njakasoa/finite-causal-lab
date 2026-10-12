@@ -1,5 +1,51 @@
 # Certificat D6 dans Lean : algèbre et couplage
 
+Version locale **0.3**, 12 octobre 2026. Les versions de Lean, Mathlib et des neuf dépendances restent celles du jalon0.2. Les dix-sept sources Lean préexistantes sont intactes. Douze modules s’ajoutent à la chaîne.
+
+## Portée du jalon profils
+
+[profile_realization_certificate](DegreeSix/ProfilesMain.lean) donne une racine réelle θ du certificat, le couplage D6 admissible de valeur E, le degré six de C=ΓE, la réalisation entière du **même profil de charges** pour tout q≥97, q%45=7, et des couplages régularisés strictement positifs dont l’énergie est majorée par E/(1−η). Ce théorème d’existence n’a aucune hypothèse analytique importée.
+
+**Ce jalon ne termine ni PB global ni l’asymptotique des normes spectrales.** La réalisation CP prouvée est celle du profil canonique, pas la caractérisation de tous les profils. La relation `ProfileMoves` décrit seulement des chaînes finies de mélanges de profils avec leurs permutations autorisées. Aucun théorème ne prétend que tout profil CP appartient à cette relation vers le profil canonique; le passage par populations et clones demeure indispensable dans la preuve analytique.
+
+| Module ajouté | Conclusion compilée |
+|---|---|
+| `ProfileComparison` | Convexité conjointe par témoins de majoration universels; faisabilité des mélanges; F(B,δ)≥‖δ‖²/3 pour tout δ centré et tout B admissible, même singulier |
+| `ProfileSymmetry` | Réindexation des sommes, marges, centrage et énergie; témoins admissibles pour les mélanges avec permutations respectant types et support |
+| `ProfileBalancing` | Comparaison de toute chaîne finie construite; poids rationnel transférant une unité; décroissance stricte des carrés; identification universelle des marques hautes équilibrées de total4 |
+| `PopulationComparison` | Charges de catégories arbitraires fixées, populations réelles, marges de chaque couche; convexité conjointe et dilation des certificats de majoration |
+| `IntegerPlan` | Plans finis de cellules à multiplicités naturelles; tensorisation non négative et entière, marges exactes et support |
+| `IntegerData` | Graine q97 de74cellules distinctes et incrément45 de66cellules; 192marges et supports contrôlés par le noyau |
+| `IntegerProfiles` | Réalisation canonique à q=97+45k pour tout k naturel, puis pour tout q≥97 de la classe7mod45 |
+| `ProfileRegularization` | B₀ admissible et strictement positif sur toutes les cellules autorisées; 2700B₀ a cellules5/21; majoration variationnelle de la régularisation sans inverse |
+| `AsymptoticBridge` | Γ=c²/32, rescaling exact du polynôme de Taylor, bornes conditionnelles des valeurs d’adhérence, récupération conditionnelle et union finie des60résidus |
+| `ScalarAsymptotics` | Identité exacte de stationnarité; borne |q(t−1)−45/128|≤7/q et limite scalaire sous les hypothèses explicites de stationnarité et d’intervalle |
+| `ProfilesMain`, `ProfilesAudit` | Certificat non conditionnel reliant D6, CP canonique et régularisation; audit des82nouveaux théorèmes et des2constructeurs de comparaison |
+
+`EnergyBound B δ R` signifie **pour tout potentiel centré p**, objective(B,δ,p)≤R. Sa correspondance avec energy(B,δ)≤R est prouvée dans EReal. Les témoins de convexité ne supposent donc ni atteinte d’un infimum, ni échange inf/sup, ni finitude des énergies de tous les concurrents. Les catégories absentes ne sont pas divisées dans `PopulationComparison`; l’équivalence avec le problème étiqueté n’est pas encore démontrée.
+
+`RealizesProfile q δ A` impose support central, degrés naturels de couche1 égaux à d*(q)+δ, et degrés totaux q/q+1 à chaque étiquette. `planTensor_margin`, `planTensor_integral` et `canonical_integer_tensor` relient la liste au véritable tableau étiqueté. Le seuil97 suffit; sa minimalité n’est pas revendiquée. La graine et l’incrément sont retranscrits depuis le constructeur historique, avec comparaison d’empreinte et génération déterministe.
+
+Le raccord scalaire suppose q≥1, 1≤t≤1+1/q et S(q,t)=0. Ces hypothèses donnent une borne quantitative, puis q(t−1)→45/128 lorsque q→∞. L’existence et la caractérisation du maximiseur scalaire du manuscrit restent à raccorder. `compared_cluster_lower_bound` suppose un filtre non trivial, un couplage limite admissible, une chaîne de comparaison construite, et pour chaque potentiel centré la convergence et la domination des tests. `recovery_squeeze` suppose des majorants réalisants à précision arbitraire. Ces hypothèses sont affichées dans les signatures; elles ne sont pas déclarées prouvées pour les suites de tenseurs du manuscrit.
+
+Le contrat causal reste inchangé : un encodeur et un transducteur communs à toutes les préparations et politiques, action avant observation, label initial seulement, seize états persistants, horloge externe, aucun label ou historique recopié ni graine persistante gratuite. Ce contrat et l’égalité avec la valeur spectrale ne sont pas encore encodés. Les plans et populations sont des outils mathématiques, sans ajout de mémoire au simulateur.
+
+## Reproduction du jalon0.3
+
+Depuis la racine, dans WSL, avec le compilateur et les dépendances déjà installés :
+
+```bash
+python3 -B experiments/lean_profiles_20261012/verify.py
+```
+
+Le [rejeu0.3](../../experiments/lean_profiles_20261012/validation_001/verification.json) passe en **328,351s** :29modules et214déclarations, dont84nouvelles, sans avertissement ni axiome ajouté.
+
+Le script recompile séquentiellement29modules, contrôle les générateurs historiques et nouveaux, les versions figées, les empreintes et les axiomes de214déclarations. Chaque commande est plafonnée à540secondes. Les snapshots et sorties sont séparés dans une nouvelle validation; les rapports précédents restent intacts. Les essais de développement et leurs échecs sont conservés. Aucun téléchargement, accès réseau, push ou publication.
+
+Prochaine chaîne à fermer : agrégation/levage et réplication exacte dans PB, terminaison et retour des clones, puis CP général; définition de la norme tensorielle, majorant entier préalable, stabilité, calcul hessien/Taylor, récupération et extraction compacte. La limite q³(Mq−λq)→C demeure une preuve analytique du manuscrit, pas encore une conclusion Lean.
+
+## Jalon antérieur0.2 : couplage à profil fixé
+
 Version locale **0.2**, 12 octobre 2026, sous WSL2. Lean **4.34.1**, Mathlib
 `d13f23b723b8a846827a245b89c10fc7d3f11612`; neuf dépendances figées.
 Les sources du certificat algébrique 0.1 et ses rapports sont conservés sans modification.

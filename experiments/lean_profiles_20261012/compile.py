@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Bounded sequential development compilation; retain immutable source snapshots."""
+import hashlib, json, os, signal, subprocess, sys, time
+from pathlib import Path
+SESSION=Path(__file__).resolve().parent
+ROOT=SESSION.parents[1]/'formal/degree_six'
+module=sys.argv[1]
+source=ROOT/(module.replace('.','/')+'.lean')
+ids=[int(p.name.split('_')[1]) for p in SESSION.glob('attempt_[0-9][0-9][0-9]_*.lean')]
+base=SESSION/f'attempt_{max(ids,default=0)+1:03d}_{module.replace(".","_")}'
+snapshot=base.with_suffix('.lean'); snapshot.write_bytes(source.read_bytes())
+output=ROOT/'.lake/build/lib/lean'/(module.replace('.','/')+'.olean')
+output.parent.mkdir(parents=True,exist_ok=True)
+env=os.environ.copy(); env['PATH']=str(ROOT/'.tools/lean-4.34.1-linux/bin')+':'+env['PATH']; env['LEAN_NUM_THREADS']='2'
+cmd=['lake','env','lean','-j2','-T4000000','-o',str(output),str(source)]
+start=time.monotonic()
+with base.with_suffix('.log').open('w') as log:
+ proc=subprocess.Popen(cmd,cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+ try: code=proc.wait(timeout=540)
+ except subprocess.TimeoutExpired:
+  os.killpg(proc.pid,signal.SIGTERM)
+  try: proc.wait(timeout=5)
+  except subprocess.TimeoutExpired: os.killpg(proc.pid,signal.SIGKILL); proc.wait()
+  code=124
+report={'module':module,'command':cmd,'cwd':str(ROOT),'returncode':code,'elapsed_seconds':time.monotonic()-start,'timeout_seconds':540,'lean_threads':2,'source_sha256':hashlib.sha256(snapshot.read_bytes()).hexdigest(),'log_sha256':hashlib.sha256(base.with_suffix('.log').read_bytes()).hexdigest()}
+base.with_suffix('.json').write_text(json.dumps(report,indent=2)+'\n')
+print(json.dumps(report)); print(base.with_suffix('.log').read_text()); sys.exit(code)

@@ -1,5 +1,13 @@
 # finite-causal-lab
 
+## Profils D6 : CP canonique et composants PB/asymptotiques — 12 octobre 2026
+
+Le [compagnon Lean 0.3](formal/degree_six/README.md) relie le certificat de degré six à une réalisation entière du même profil pour **tout q≥97, q≡7mod45**, par graine et incrément exacts. Les comparaisons par mélanges/permutations, la convexité des populations, leur dilation, la borne F≥‖δ‖²/3, la régularisation des faces singulières, la normalisation Γ et le raccord scalaire sont compilés. Le raccord de Taylor et l’union des soixante résidus ont des théorèmes aux hypothèses explicites.
+
+Le [rejeu complet](experiments/lean_profiles_20261012/validation_001/verification.json) passe en328,351s :29modules,214déclarations auditées dont84nouvelles, sans avertissement,sorry ni axiome ajouté.
+
+**Jalon partiel : PB global, CP pour tout profil et la limite des normes spectrales ne sont pas encore formalisés.** Il reste à prouver l’agrégation, la réplication et le retour des clones à seize étiquettes, puis les estimations et extractions analytiques. Les nouvelles preuves n’assument pas ces conclusions sous forme d’axiomes. Voir [portée et suite précise](experiments/lean_profiles_20261012/session.md). Manuscrit et PDF inchangés; tout reste local, priorité historique non établie.
+
 ## Couplage D6 : faisabilité et optimalité formalisées — 12 octobre 2026
 
 Le [compagnon Lean](formal/degree_six/README.md) prouve maintenant la positivité des quatorze masses, les 96 marges étiquetées, le centrage du potentiel, la stationnarité et le minimum atteint de l’énergie, de degré six, **à profil D6 fixé**. La comparaison quantifie sur tous les couplages admissibles, sans symétrie ni inversibilité supposée, avec valeurs étendues pour les faces singulières. Hypothèses et frontière sont explicites. Le [rejeu intégral](experiments/lean_coupling_20261012/validation_001/verification.json) passe en 269,699 s : 17 modules recompilés, 130 déclarations auditées, sans avertissement, `sorry` ni axiome ajouté. PB entre profils, CP, IG et raccord asymptotique restent à formaliser. Sources Lean algébriques, manuscrit et PDF historiques préservés. Tout reste local; priorité historique non établie.

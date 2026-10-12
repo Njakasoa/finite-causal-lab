@@ -1,0 +1,7 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/IntegerPlan.lean:104:45: error: unsolved goals
+A : IntegerPlan
+l : Fin 2
+i j k : Labels
+⊢ (List.map (fun c => if l = c.layer ∧ i = c.vertex 0 ∧ j = c.vertex 1 ∧ k = c.vertex 2 then ↑c.mass else 0) A).sum =
+    (List.map (Nat.cast ∘ fun c => if l = c.layer ∧ i = c.vertex 0 ∧ j = c.vertex 1 ∧ k = c.vertex 2 then c.mass else 0)
+        A).sum

@@ -1,0 +1,8 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/IntegerProfiles.lean:48:29: error: Application type mismatch: The argument
+  canonicalPlan_first_margin k
+has type
+  ∀ (t : Fin 3) (i : Labels), ↑(integerMargin (canonicalPlan k) 0 t i) = relaxedDegree (97 + 45 * ↑k) t i + charge t i
+but is expected to have type
+  ∀ (t : Fin 3) (i : Labels), ↑(integerMargin (canonicalPlan k) 0 t i) = relaxedDegree (↑(97 + 45 * k)) t i + charge t i
+in the application
+  And.intro (canonicalPlan_first_margin k)

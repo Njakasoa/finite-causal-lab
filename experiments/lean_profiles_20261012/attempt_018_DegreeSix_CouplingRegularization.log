@@ -1,0 +1,221 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingRegularization.lean:12:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (categoryAllowed l i j k)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingRegularization.lean:18:2: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal
+
+Hint: Use `set_option trace.split.failure true` to display additional diagnostic information
+
+l : Fin 2
+i j k : Labels
+⊢ 0 ≤ sorry
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingRegularization.lean:22:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingRegularization.lean:22:2: error: Type mismatch
+  if_neg h
+has type
+  (if allowed l i j k then ?m.10 else ?m.11) = ?m.11
+but is expected to have type
+  uniformCoupling l i j k = 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingRegularization.lean:25:49: error: unsolved goals
+case «0».«0».«0»
+i : Labels
+⊢ 3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+      (3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+        (9 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+          (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))))) =
+    if ↑(category 0 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «0».«0».«1»
+i : Labels
+⊢ 3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+      (3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+        (9 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+          (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))))) =
+    if ↑(category 0 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «0».«0».«2»
+i : Labels
+⊢ 3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+      (3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+        (9 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+          (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))))) =
+    if ↑(category 0 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «0».«0».«3»
+i : Labels
+⊢ 3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+      (3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+        (9 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+          (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))))) =
+    if ↑(category 0 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «0».«1».«0»
+i : Labels
+⊢ 3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+      (3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+        (9 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+          (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))))) =
+    if ↑(category 1 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «0».«1».«1»
+i : Labels
+⊢ 3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+      (3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+        (9 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+          (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))))) =
+    if ↑(category 1 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «0».«1».«2»
+i : Labels
+⊢ 3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+      (3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+        (9 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+          (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))))) =
+    if ↑(category 1 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «0».«1».«3»
+i : Labels
+⊢ 3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+      (3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+        (9 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+          (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))))) =
+    if ↑(category 1 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «0».«2».«0»
+i : Labels
+⊢ 3 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+      (3 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+        (9 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+          (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))))) =
+    if ↑(category 2 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «0».«2».«1»
+i : Labels
+⊢ 3 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+      (3 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+        (9 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+          (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))))) =
+    if ↑(category 2 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «0».«2».«2»
+i : Labels
+⊢ 3 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+      (3 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+        (9 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+          (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))))) =
+    if ↑(category 2 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «0».«2».«3»
+i : Labels
+⊢ 3 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+      (3 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+        (9 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+          (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))))) =
+    if ↑(category 2 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «1».«0».«0»
+i : Labels
+⊢ 3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+      (3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+        (9 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+          (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))))) =
+    1 - if ↑(category 0 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «1».«0».«1»
+i : Labels
+⊢ 3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+      (3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+        (9 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+          (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))))) =
+    1 - if ↑(category 0 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «1».«0».«2»
+i : Labels
+⊢ 3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+      (3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+        (9 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+          (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))))) =
+    1 - if ↑(category 0 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «1».«0».«3»
+i : Labels
+⊢ 3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+      (3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+        (9 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+          (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))))) =
+    1 - if ↑(category 0 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «1».«1».«0»
+i : Labels
+⊢ 3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+      (3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+        (9 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+          (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))))) =
+    1 - if ↑(category 1 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «1».«1».«1»
+i : Labels
+⊢ 3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+      (3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+        (9 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+          (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))))) =
+    1 - if ↑(category 1 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «1».«1».«2»
+i : Labels
+⊢ 3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+      (3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+        (9 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+          (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))))) =
+    1 - if ↑(category 1 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «1».«1».«3»
+i : Labels
+⊢ 3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+      (3 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+        (9 * (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))) +
+          (4 * sorry () + (2 * sorry () + (8 * sorry () + 2 * sorry ()))))) =
+    1 - if ↑(category 1 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «1».«2».«0»
+i : Labels
+⊢ 3 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+      (3 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+        (9 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+          (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))))) =
+    1 - if ↑(category 2 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «1».«2».«1»
+i : Labels
+⊢ 3 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+      (3 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+        (9 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+          (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))))) =
+    1 - if ↑(category 2 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «1».«2».«2»
+i : Labels
+⊢ 3 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+      (3 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+        (9 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+          (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))))) =
+    1 - if ↑(category 2 i) ≤ 1 then 2 / 9 else 1 / 15
+
+case «1».«2».«3»
+i : Labels
+⊢ 3 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+      (3 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+        (9 * (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))) +
+          (3 * sorry () + (3 * sorry () + (9 * sorry () + sorry ()))))) =
+    1 - if ↑(category 2 i) ≤ 1 then 2 / 9 else 1 / 15
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingRegularization.lean:29:29: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingRegularization.lean:37:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (allowed l i j k)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingRegularization.lean:38:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingRegularization.lean:44:15: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (allowed l i j k)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingRegularization.lean:45:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
