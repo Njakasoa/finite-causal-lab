@@ -1,0 +1,54 @@
+{
+  "status": "PASS_RECOVERED_ROUND79",
+  "date": "2026-10-12",
+  "prior_chat": "01a1250a-0503-7780-b30a-a3483c6d7dae",
+  "base_commit": "5c0b720abe657e79f8c431fa506c473876f01a9d",
+  "actual_global_launcher_assignment": "round_seventy_nine",
+  "checks": [
+    {
+      "elapsed_seconds": 0.08486641800845973,
+      "module": "experiments.round79_reduction.verify",
+      "status": "PASS_EXACT_FOUR_SOFT_CIRCUITS_AND_CONDITIONAL_REDUCTION"
+    },
+    {
+      "elapsed_seconds": 0.0007684619922656566,
+      "module": "experiments.round79.check_consultations",
+      "status": "PASS_OFFLINE_CONSULTATION_INTEGRITY"
+    },
+    {
+      "elapsed_seconds": null,
+      "module": "experiments.round79.claude_inventory",
+      "status": "PASS_RECORDED_CONSULTATION_INVENTORY"
+    }
+  ],
+  "actual_checks_replayed": 3,
+  "frozen_inventory_entries": 4379,
+  "all_preexisting_files_preserved_during_replay": 4390,
+  "historical_files_preserved_outside_six": 4331,
+  "historical_claims_preserved": 261,
+  "claims": 262,
+  "external_source_audits_preserved": 8,
+  "original_validation_sha256": "d13b785fc44af10f924ae05bddeb60447bb918b89824590e8037bad06b2244eb",
+  "root_manifest_sha256": "4417c2fb411f4538da33f9ae730ade25ac5df04505897c6d4300482baba9e251",
+  "draft80_sha256": "3bfd3134196100c760669e8b5136bee295269b90ab44475b2a13160298a724d9",
+  "scientific_summary": {
+    "all_allowed_costs_per_layer": 14,
+    "conditional_secular_degree_upper_bound": 6,
+    "flat_compressions": 24,
+    "free_prices_per_layer": 2,
+    "hard_motifs": 6,
+    "marginal_rank_per_layer": 6,
+    "masses_per_layer": 7,
+    "no_new_optimum_claimed": true,
+    "no_population_grid": true,
+    "physical_dimension_after": 4,
+    "physical_dimension_before": 5,
+    "soft_circuits": 4
+  },
+  "new_scientific_claim": false,
+  "claude_relaunched": false,
+  "historical_tests_relaunched": false,
+  "global_replay_seconds": 1.1774198089842685,
+  "elapsed_seconds": 2.432610488991486,
+  "command": "python3 -B -m experiments.session_recovery_20261012.verify"
+}

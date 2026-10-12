@@ -1,5 +1,37 @@
 # Question formelle — mémoire finie et préparations quelconques
 
+Reprise du 12 octobre : round79 validé et contrôlé de nouveau. Prochain
+objectif proposé et critères : [suite80](reports/round80_next_steps.md).
+
+## Jalon79 — degré local≤6 et rattrapage Claude
+
+R79/FCL-262 borne à6 le degré d’un corps réel commun aux contrastes,
+potentiel physique, masses et énergie d’une selle complète à profilCP fixé
+sur les quatre cartes douces113/161/164/165. Les duaux complets peuvent
+être choisis dans ce corps. Le circuit doux réduit la stationnarité de5à4
+dimensions ; sa composante normale reconstruit la masse douce sans division
+par zéro. Le cas plat est exclu sous hard1000strict. Quatre identités, six
+motifs durs et24compressions passent en Fraction ; contre-revue favorable.
+Les bords et singletons sont conservés. Aucune nouvelle selle ni exclusion,
+aucun alignement ajouté à164/165, aucune borne universelle6 annoncés.
+
+L’audit des consultations retrouve seulement deux autorisations manquées,
+68 et74, désormais reçues explicitement.74 a terminé en502.310s ; sa
+contre-revue corrige deux erreurs, sur l’implication PB déjà démontrée75
+et sur les bornes de contraste saturées.68 a terminé en1042.535s sans prouver sa cible ;
+les deux modèles servis sont confirmés et seuls les prompts historiques
+autorisés ont été transmis. Aucun autre accord précis manqué identifié. L’ancien échec56
+portait sur une exposition déjà résolue parEF56 ; aucune relance obsolète.
+ClaudeOpus5.5HighviaWSL,timeout3600s ; agentsSol6.1Max.
+
+Borne universelle32 et degré maximal d’instance certifié6 inchangés ;
+136supports indépendants restent non fermés. Priorité historique,
+formalisation compilée et percée majeure externe non établies. Objectif
+majeur actif. Rejeu79 terminé PASS : trois contrôles hors ligne.
+Reprise du 12 octobre confirmée ; voir experiments/round79/session_terminal.md.
+Voir reports/round79_review.md et reports/round79_claude_recovery.md.
+
+
 ## Jalon78 — dix-huit supports indépendants exclus et raccord D6→113+
 
 IC78/FCL-261 exclut18supports doux indépendants :

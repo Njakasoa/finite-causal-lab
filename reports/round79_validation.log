@@ -1,0 +1,63 @@
+RUN -B -m experiments.round79.reproduce
+{
+  "status": "PASS",
+  "base_commit": "5c0b720abe657e79f8c431fa506c473876f01a9d",
+  "historical_files": 4337,
+  "historical_files_preserved_outside_six": 4331,
+  "historical_claims_preserved": 261,
+  "historical_claim_bytes_preserved": true,
+  "claims": 262,
+  "previous_external_audits_preserved": 8,
+  "external_source_audits": 8,
+  "frozen_files_checked_before_and_after_replay": true,
+  "all_historical_files_checked_after_replay": true,
+  "changed_historical_files": [
+    "README.md",
+    "RESEARCH_QUESTION.md",
+    "STATE.md",
+    "experiments/round4/entropy_provenance.json",
+    "reports/claims.json",
+    "reproduce.py"
+  ],
+  "actual_global_launcher_assignments": [
+    "round_seventy_nine"
+  ],
+  "actual_new_checks_replayed": 3,
+  "checks": [
+    {
+      "elapsed_seconds": 0.08499276300426573,
+      "module": "experiments.round79_reduction.verify",
+      "status": "PASS_EXACT_FOUR_SOFT_CIRCUITS_AND_CONDITIONAL_REDUCTION"
+    },
+    {
+      "elapsed_seconds": 0.0007667229801882058,
+      "module": "experiments.round79.check_consultations",
+      "status": "PASS_OFFLINE_CONSULTATION_INTEGRITY"
+    },
+    {
+      "elapsed_seconds": null,
+      "module": "experiments.round79.claude_inventory",
+      "status": "PASS_RECORDED_CONSULTATION_INVENTORY"
+    }
+  ],
+  "scientific_summary": {
+    "all_allowed_costs_per_layer": 14,
+    "conditional_secular_degree_upper_bound": 6,
+    "flat_compressions": 24,
+    "free_prices_per_layer": 2,
+    "hard_motifs": 6,
+    "marginal_rank_per_layer": 6,
+    "masses_per_layer": 7,
+    "no_new_optimum_claimed": true,
+    "no_population_grid": true,
+    "physical_dimension_after": 4,
+    "physical_dimension_before": 5,
+    "soft_circuits": 4
+  },
+  "inventory_entries": 4379,
+  "global_replay_seconds": 1.7573827430023812,
+  "claude_relaunched": false,
+  "historical_tests_relaunched": false,
+  "major_breakthrough_established": false,
+  "elapsed_seconds": 3.0358233120059595
+}

@@ -1,0 +1,15 @@
+{
+  "shell": "/bin/bash",
+  "login": false,
+  "sandbox_permissions": "require_escalated",
+  "calculation": "python3 -B -m experiments.round79_reduction.verify --output experiments/round79_reduction/verification.json",
+  "standard_output": "experiments/round79_reduction/verification.log",
+  "maximum_seconds": 540,
+  "intended_invocations": 1,
+  "actual_invocations": 1,
+  "exit_code": 0,
+  "exact_check_status": "PASS_EXACT_FOUR_SOFT_CIRCUITS_AND_CONDITIONAL_REDUCTION",
+  "elapsed_seconds": 0.08628071399289183,
+  "errors_or_retries": [],
+  "no_external_access": true
+}
