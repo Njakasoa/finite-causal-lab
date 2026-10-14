@@ -1,0 +1,27 @@
+{
+  "status": "PRESERVED_LOCAL_DOCUMENTARY_PREFLIGHT_FAILURES",
+  "failures": [
+    {
+      "stage": "read Claude final",
+      "error": "response.md already extracted by runner; assert not exists failed before mutation",
+      "resolution": "verified exact response.md = result.result + LF"
+    },
+    {
+      "stage": "correction draft",
+      "error": "multiline editorial phrase did not match; no output written",
+      "resolution": "matched actual line breaks, reran once"
+    },
+    {
+      "stage": "source AST",
+      "error": "half-open literal interval after command misread as optional argument",
+      "resolution": "equivalent 0 <= f_H < 1 notation"
+    },
+    {
+      "stage": "source AST path",
+      "error": "source_check enforces actual target path, not draft path",
+      "resolution": "checked staged target files; original drafts preserved"
+    }
+  ],
+  "new_research_claims": false,
+  "external_publication": false
+}

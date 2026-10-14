@@ -1,0 +1,166 @@
+{
+  "audit_id": "LAB-REVIEW-PRIMARY-SOL-20261014",
+  "date": "2026-10-14",
+  "language": "fr",
+  "status": "TARGETED_PRIMARY_TEXT_READING_PRIORITY_NOT_ESTABLISHED",
+  "read_primary_text_count": 8,
+  "scope": "Comparaison ciblée de la sémantique adaptative, des produits diagonaux et générateurs dynamiques, de la c-optimalité et du degré algébrique ; pas de nouvel énoncé mathématique.",
+  "local_context": [
+    "literature/sources.md",
+    "literature/comparison.md",
+    "literature/round2.md",
+    "literature/round4.md",
+    "literature/round13.md",
+    "literature/round29.md",
+    "literature/round54.md",
+    "manuscripts/degree_six/prior_art_audit.md",
+    "manuscripts/degree_six/prior_art_audit.json",
+    "proofs/universal_degree_thirty_two.md",
+    "proofs/universal_algebraic_witnesses.md",
+    "proofs/full_three_round_degree.md"
+  ],
+  "comparison_contract": {
+    "interface": "Préparation initiale par label ; action du testeur avant chaque observation ; transcriptions action/observation complètes.",
+    "quantifiers": "Une même machine de simulation et un même encodeur précèdent toutes les préparations et politiques adaptatives.",
+    "machine_memory": "Au plus m états persistants ; horloge externe ; aucune graine persistante gratuite de la machine.",
+    "tester_memory": "Politiques comportementales ou graines privées du testeur distinctes des états du simulateur ; mémoire privée mise à jour signalée comme extension ouverte.",
+    "metric": "Variation totale avec facteur 1/2 habituel, horizon fini T."
+  },
+  "sources": [
+    {
+      "id": "M02",
+      "authors": ["Ueli Maurer"],
+      "title": "Indistinguishability of Random Systems",
+      "bibliographic_version": "EUROCRYPT 2002, LNCS 2332, 110–132",
+      "read_url": "https://crypto.ethz.ch/publications/files/Maurer02.pdf",
+      "provider": "page de publications ETH de l'auteur",
+      "access": "PRIMARY_BODY_OPENED_TARGETED",
+      "pdf_pages": 23,
+      "passages_read": ["§3.1, définitions 2–3, pages PDF 5–6", "§4.1, définitions 9–10 et lemme 5, pages PDF 10–11", "§4.3, théorème 2, page PDF 13"],
+      "direct_support": "Système par noyaux conditionnels sortie après entrée et historique ; distingueur randomisé adaptatif ; distance opérationnelle contractante sous contexte.",
+      "comparison": "Antériorité de l'interface et de l'avantage adaptatif ; budget exact d'états du simulateur et optimisation tensorielle absents des passages lus.",
+      "do_not_infer": "Le théorème 2 adaptatif/non adaptatif exige sa condition sur l'événement monotone ; correction ultérieure non auditée ici."
+    },
+    {
+      "id": "V02",
+      "authors": ["Serge Vaudenay"],
+      "title": "Introduction to Decorrelation Theory",
+      "bibliographic_version": "manuel en ligne de l'auteur, mise à jour affichée 15 juillet 2002",
+      "read_url": "https://lasec.epfl.ch/events/memo/dec_manual.shtml",
+      "provider": "page de l'auteur à EPFL",
+      "access": "PRIMARY_BODY_OPENED_TARGETED",
+      "passages_read": ["§6, définition de la norme adaptative", "§7, théorème 2"],
+      "direct_support": "Alternance max sur les requêtes et somme sur les réponses ; égalité avec l'avantage adaptatif dans sa classe de fonctions/permutations.",
+      "comparison": "Antériorité de la structure adaptative, sans budget de mémoire du simulateur ni formule entière du laboratoire.",
+      "related_unverified_this_pass": {
+        "title": "Adaptive-Attack Norm for Decorrelation and Super-Pseudorandomness, rapport LIENS-99-2",
+        "url": "https://www.di.ens.fr/reports/1999/liens-99-2.A4.pdf",
+        "access": "WEB_OPEN_CACHE_MISS",
+        "note": "Lecture antérieure consignée dans literature/sources.md ; aucune formule propre au rapport n'est reprise comme nouvelle prémisse."
+      }
+    },
+    {
+      "id": "KR16",
+      "authors": ["Kaie Kubjas", "Zvi Rosen"],
+      "title": "Matrix Completion for the Independence Model",
+      "bibliographic_version": "arXiv:1407.3254v2, 28 avril 2016 ; corps daté 29 avril 2016",
+      "read_url": "https://arxiv.org/pdf/1407.3254v2",
+      "provider": "arXiv, texte auteur",
+      "access": "PRIMARY_BODY_OPENED_TARGETED",
+      "pdf_pages": 21,
+      "passages_read": ["théorème 2.2", "§4.1, théorème 4.1 et argument, pages PDF 16–17"],
+      "direct_support": "Complétion d'une diagonale par un produit unique d'ordre T exactement lorsque la somme des racines T-ièmes des masses prescrites ne dépasse pas un.",
+      "comparison": "Couvre la région diagonale latente à un composant ; ne couvre pas les mélanges à m composantes ni le générateur dynamique à m états.",
+      "do_not_infer": "La formule TV sous plafonds est une application à optimiser séparément."
+    },
+    {
+      "id": "GSPeC19",
+      "authors": ["Ivan Glasser", "Ryan Sweke", "Nicola Pancotti", "Jens Eisert", "J. Ignacio Cirac"],
+      "title": "Expressive power of tensor-network factorizations for probabilistic modeling, with applications from hidden Markov models to quantum machine learning",
+      "bibliographic_version": "arXiv:1907.03741v2, 29 novembre 2019",
+      "read_url": "https://arxiv.org/pdf/1907.03741v2",
+      "provider": "arXiv, texte auteur",
+      "access": "PRIMARY_BODY_OPENED_TARGETED",
+      "pdf_pages": 28,
+      "passages_read": ["§3.1 et équation (7), pages PDF 4–5", "supplément §1.1, pages PDF 15–16", "proposition 3 et table 3, page PDF 7"],
+      "direct_support": "HMM standard et MPS non négatifs correspondent ; la conversion explicite peut coûter min(dr,r²) états, un autre graphe est signalé à r ; comparaisons de rang exact.",
+      "comparison": "Préciser le noyau joint émission/état suivant avant de compter les états ; le texte ne certifie pas l'optimum TV diagonal ni le minimax causal."
+    },
+    {
+      "id": "S11",
+      "authors": ["Guillaume Sagnol"],
+      "title": "Computing Optimal Designs of multiresponse Experiments reduces to Second-Order Cone Programming",
+      "bibliographic_version": "arXiv:0912.5467v3, 25 novembre 2010 ; JSPI 141(5), 1684–1708, 2011",
+      "read_url": "https://arxiv.org/pdf/0912.5467v3",
+      "provider": "arXiv, texte auteur",
+      "access": "PRIMARY_BODY_OPENED_TARGETED",
+      "pdf_pages": 39,
+      "passages_read": ["§4.2, théorème 4.3 et preuve, pages PDF 14–16"],
+      "direct_support": "c-optimalité avec Rw≤b et singularités estimables réduite à un SOCP ; réserve d'atteinte si polyèdre non borné.",
+      "comparison": "Le programme continu IG à profil fixé est de cette forme ; le profil entier PB, le passage asymptotique et D6 spécifique demandent d'autres arguments."
+    },
+    {
+      "id": "NR08",
+      "authors": ["Jiawang Nie", "Kristian Ranestad"],
+      "title": "Algebraic Degree of Polynomial Optimization",
+      "bibliographic_version": "arXiv:0802.1233v1, 9 février 2008",
+      "read_url": "https://arxiv.org/pdf/0802.1233v1",
+      "provider": "arXiv, texte auteur",
+      "access": "PRIMARY_BODY_OPENED_TARGETED",
+      "pdf_pages": 13,
+      "passages_read": ["§2, théorème 2.2 et corollaire 2.5, pages PDF 6–8", "§3.2, formule (3.1), page PDF 9", "§3.3, pages PDF 10–11"],
+      "direct_support": "Comptage générique des équations critiques ; en QCQP, 2^a binom(k,a) pour a contraintes quadratiques actives, avec clause de dimension zéro en cas non générique.",
+      "comparison": "Pour k≤4, max_a 2^a binom(4,a)=32 ; la perturbation/specialisation des données IG dégénérées est un argument interne distinct, historiquement analytique et non compilé."
+    },
+    {
+      "id": "NRS08",
+      "authors": ["Jiawang Nie", "Kristian Ranestad", "Bernd Sturmfels"],
+      "title": "The Algebraic Degree of Semidefinite Programming",
+      "bibliographic_version": "arXiv:math/0611562v3, 8 septembre 2008",
+      "read_url": "https://arxiv.org/pdf/math/0611562v3",
+      "provider": "arXiv, texte auteur",
+      "access": "PRIMARY_BODY_OPENED_TARGETED",
+      "pdf_pages": 23,
+      "passages_read": ["Introduction, exemple 1, pages PDF 2–3", "discussion du théorème 13, page PDF 17"],
+      "direct_support": "Degré six d'une courbe duale de section plane générique du cône PSD 3×3 et de coordonnées optimales pour données rationnelles génériques.",
+      "comparison": "Le phénomène de degré six est antérieur ; le certificat de valeur, les marges et la limite entière D6 sont propres à vérifier."
+    },
+    {
+      "id": "GPW87",
+      "authors": ["Alessandra Giovagnoli", "Friedrich Pukelsheim", "Henry P. Wynn"],
+      "title": "Group invariant orderings and experimental designs",
+      "bibliographic_version": "Journal of Statistical Planning and Inference 17, 159–171, 1987",
+      "read_url": "https://d-nb.info/1275986579/34",
+      "provider": "copie intégrale DNB",
+      "access": "PRIMARY_BODY_OPENED_TARGETED",
+      "pdf_pages": 13,
+      "passages_read": ["§2, définition de G-majorisation", "§§4–5, théorème 5, pages imprimées 166–169"],
+      "direct_support": "Moyennage par groupe et comparaison des matrices d'information réduites dans les plans en blocs, sous invariance adaptée.",
+      "comparison": "Couvre les outils de symétrisation ; ne réalise pas le retour exact aux marges de deux couches et profils entiers PB."
+    }
+  ],
+  "excluded_unverified": [
+    {
+      "id": "V99_original_in_this_pass",
+      "reason": "Ouverture du PDF original ENS : Cache miss. Le manuel Vaudenay de 2002 a été lu directement."
+    },
+    {
+      "id": "Kiefer_GiovagnoliWynn_KunertMartin",
+      "reason": "Corps historiques proches signalés comme inaccessibles ou partiels dans les audits locaux ; aucune preuve présumée."
+    },
+    {
+      "id": "Hellman_Cover_Witsenhausen_Kuhn",
+      "reason": "Aucune citation nominale dans les sources scientifiques locales ciblées ; textes non audités dans cette passe."
+    }
+  ],
+  "claim_guardrails": [
+    "Antériorité ciblée ne signifie pas priorité historique établie.",
+    "Une formule de degré générique n'est pas une borne automatique sur une strate KKT dégénérée.",
+    "Ne pas confondre degré de la valeur, degré de coordonnées et degré d'un corps joint.",
+    "Rang exact et correspondance HMM/MPS n'impliquent pas un optimum global en TV.",
+    "La borne analytique FD≤6 exige T=3, k=1, h>0, r f_H non entier et PB canonique ; la borne analytique DG54≤32 a un autre domaine.",
+    "Les déclarations Lean compilées G043/G044 et les notes historiques analytiques DG54/UW55/FD ne doivent pas être amalgamées."
+  ],
+  "new_mathematical_claims": 0,
+  "push_or_publication": false
+}

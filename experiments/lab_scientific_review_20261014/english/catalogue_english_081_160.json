@@ -1,0 +1,492 @@
+{
+  "kind": "editorial_english_catalogue",
+  "language": "en",
+  "range": "FCL-081..FCL-160",
+  "source_inventory": "experiments/lab_scientific_review_20261014/scope/inventory_sol.json",
+  "source_inventory_sha256": "b6b90b69dd75d3e901268d8d7b211a649374240d0b5134c7b1fdbbaf0b477e32",
+  "source_registry": "reports/claims.json",
+  "source_registry_sha256": "ef26b550e1212695c62cd77cb421354a50e2257c7fd98e146ec7d18399190320",
+  "reading_rule": "This is an editorial English translation of bounded local claims, not a new scientific assertion. A = analytic proof; X = exact finite check; L = compiled Lean in the stated scope; Lp = partial compilation; CE = counterexample. The original French record retains detailed evidence and historical validation logs.",
+  "claims": [
+    {
+      "id": "FCL-081",
+      "statement_en": "For fixed m=2 and odd T=2k+1>=3 with n=2q+1, set c=T/(T^2-1), theta={k(q-k)/T}, v=T theta(1-theta), and tau={k theta}. In every residue class modulo T with theta>0, q^3(M_q-lambda_q) converges to C=c^2 v/[2(T-4 tau(1-tau)/v)]. If theta=0, GH is attained exactly for q>=k+1, equivalently q≡k (mod T). Together with CG, the binary coefficient is explicit at every fixed T: zero when T≡2 (mod 4) and 1/(8T^2) when T≡0 (mod 4). Relative and absolute success deficits on scales q^4 and q^(T+4) have coefficient T C.",
+      "hypotheses_en": "Fix T before q. The l_T norm is optimized over nonnegative binary integer tensors. One encoder and one transducer serve every preparation and adaptive policy; action before observation; two persistent states, external clock, no free persistent seed. Probabilities are optimized. No general exact finite-q value or uniformity as T grows.",
+      "status_en": "A: analytic proof with same-agent review; no compiled Lean statement of this formula."
+    },
+    {
+      "id": "FCL-082",
+      "statement_en": "For fixed m=2 and odd T=2k+1, every integer minimizer eventually has its high degrees in layer k equal to the floor or ceiling of k(q-k)/T. In an obstructed class, exactly s=T theta modes take the ceiling. Any normalized limit of such optima concentrates the number of marked modes, within each layer after complementing the upper layer, on the two integers adjacent to k theta.",
+      "hypotheses_en": "Eventual result with a threshold depending on T and the class; theta={k(q-k)/T}. The necessary limiting-support conditions are not claimed sufficient. No count of schedules or classification for every q.",
+      "status_en": "A: analytic corollary with same-agent review; no compiled Lean statement."
+    },
+    {
+      "id": "FCL-083",
+      "statement_en": "At T=5 and theta=3/5, exchanging four pairs of weight 1/30 and their complements preserves each layer degree and the law of the marked count J, with variance 4/25. It preserves the Rayleigh quotient 67/15 but breaks the eigenvector equation. The exact inverse energy becomes 3844575/658224704, strictly above 25/4288. Marginals and minimum variance therefore do not imply quadratic optimality.",
+      "hypotheses_en": "Rational limiting tensor with 18 cells and high profile (2/5,2/5,2/5,-3/5,-3/5). The inverse equation is checked exactly. This concerns Phi, not a classification of finite-q spectral optima.",
+      "status_en": "CE/A/X: analytic counterexample checked by an independent rational program. Lp: a compiled Lean core covers the 18 cells, universal minimum variance, Rayleigh quotient, eigenvector defect, and real energy; the before/after exchange comparison is not packaged as a full compiled theorem."
+    },
+    {
+      "id": "FCL-084",
+      "statement_en": "Twenty-four exact witnesses cover every q class modulo T for T=3,5,7,9, with 2560 dominant cells and 328 seed cells. An independent checker verifies layer degrees, profiles, eigenvector directions, constants, and integer increments. The FCL-083 counterexample is checked as well.",
+      "hypotheses_en": "Finite instances using Python standard-library exact fractions. The universal BO proof does not depend on these instances. Combinatorial certificates do not include optimized kernels and do not alone certify an asymptotic limit.",
+      "status_en": "X: exact finite certificates and deterministic regeneration, including targeted and global checks; no compiled Lean theorem for this certificate family."
+    },
+    {
+      "id": "FCL-085",
+      "statement_en": "For every nonzero realizable centered IG profile delta and B in its layer-degree polytope, let N=||delta||^2 and D=sum_j w_j frac((T-j)d*_L+j d*_H)(1-frac((T-j)d*_L+j d*_H)). Then T N>=D and Phi>=c^2 N^2/[2m(T N-D)] when T N>D. If T N=D, Phi is infinite. Finite equality holds exactly when every cell sum occupies the two adjacent integer translates around zero and L_B delta=(T-D/N)delta.",
+      "hypotheses_en": "One encoder and one transducer are shared by all preparations and adaptive policies; the action precedes the observation; all m persistent states are charged; the clock is external and no persistent seed is free. Parameters m,T,r are fixed before q tends to infinity. The profile is realizable and centered, B obeys the degree constraint for each layer, and N>0.",
+      "status_en": "A: analytic proof with internal review; no compiled Lean statement."
+    },
+    {
+      "id": "FCL-086",
+      "statement_en": "For m=3,T=4,r=1,n=3q+1, the limit of q^3(M_q-lambda_q) is 16/2025, 0, 16/2025, or 64/10125 when q modulo 4 is 0,1,2,3, respectively. In class 1, GH is attained exactly. Relative and absolute success deficits on scales q^4 and q^8 have coefficient 4C. No general exact finite-q value or classification of finite optima is asserted.",
+      "hypotheses_en": "One encoder and one transducer are shared by all preparations and adaptive policies; the action precedes the observation; all m persistent states are charged; the clock is external and no persistent seed is free. Parameters m,T,r are fixed before q tends to infinity. Here m=3,T=4,r=1,n=3q+1 and q is restricted to its stated class modulo 4.",
+      "status_en": "A/X: analytic proof with independent review and exact rational witness checks; no compiled Lean statement of these constants."
+    },
+    {
+      "id": "FCL-087",
+      "statement_en": "Four seeds, one period-four increment, three limiting witnesses, and nine regularizations are exactly certified. A checker independent of the generator recomputes 2592 recovery schedules and complete eigenvector equations.",
+      "hypotheses_en": "One encoder and one transducer are shared by all preparations and adaptive policies; the action precedes the observation; all m persistent states are charged; the clock is external and no persistent seed is free. Parameters m,T,r are fixed before q tends to infinity. This is a finite exact certificate for the m=3,T=4,r=1 classes, not an independent proof of the universal IG limit or a general finite-q formula.",
+      "status_en": "X: exact finite certificates and byte-identical regeneration, with targeted and global checks; no compiled Lean theorem for these instance certificates."
+    },
+    {
+      "id": "FCL-088",
+      "statement_en": "For a nonzero realizable rational profile delta, let D* be the minimum scalar variance over P and assume T N>D*. Equality in the lower bound c^2 N^2/[2m(T N-D*)] is equivalent to feasibility, on the minimum-variance face, of an invariant tensor satisfying dim(W^G)-1 covariance equations orthogonal to delta. Here W=U intersect eta-perp, and G preserves types and delta. If dim(W^G)=1, attainment is automatic; that dimension condition is sufficient, not necessary. Infeasibility has a rational Farkas certificate.",
+      "hypotheses_en": "One encoder and one transducer are shared by all preparations and adaptive policies; the action precedes the observation; all m persistent states are charged; the clock is external and no persistent seed is free. Parameters m,T,r are fixed before q tends to infinity. Parameters and profile are fixed; asymptotic use requires IG and integer recovery. The statement gives no general exact finite-q value.",
+      "status_en": "A: analytic proof reviewed and corrected after independent criticism; no compiled Lean statement."
+    },
+    {
+      "id": "FCL-089",
+      "statement_en": "For m=5,T=3,r=2 and q≡4 (mod 9), q^3(M_q-lambda_q) converges to 11502/978125, strictly above the scalar lower bound 324/27875. The minimum profile is unique up to symmetry. Minimum variance is feasible under the degree constraints, but no tensor attaining it for this profile satisfies the eigenvector equation. The optimal energy witness retains that variance. A forced incidence covariance is 34/81 instead of the required 188/405. A dual certificate on all 90 central cells and a 63-cell witness prove the constant; other profiles have strictly higher bounds. A seed and period-nine increment recover the full class. Relative and absolute success deficits on scales q^4 and q^7 have coefficient 3C.",
+      "hypotheses_en": "One encoder and one transducer are shared by all preparations and adaptive policies; the action precedes the observation; all m persistent states are charged; the clock is external and no persistent seed is free. Parameters m,T,r are fixed before q tends to infinity. Here m=5,T=3,r=2 and q≡4 (mod 9); asymptotic scope uses IG and integer recovery. No general exact finite-q value.",
+      "status_en": "A/X: analytic proof with an independently checked rational certificate; no compiled Lean theorem for this instance."
+    },
+    {
+      "id": "FCL-090",
+      "statement_en": "For m=3,T=5,r=1,n=3q+1, the limiting coefficient q^3(M_q-lambda_q) is 0,25/5184,175/41472,175/41472,25/5184 for t=(q-3) mod 5 equal to 0,1,2,3,4. AC is attained at the minimum profile, with L_B delta=(24/5)delta. Strict growth of AC excludes nonminimum profiles. Seeds cover all five classes with an increment of five; class 0 attains GH in the stabilized regime. Success-deficit coefficients are five times these values on scales q^4 and q^9.",
+      "hypotheses_en": "One encoder and one transducer are shared by all preparations and adaptive policies; the action precedes the observation; all m persistent states are charged; the clock is external and no persistent seed is free. Parameters m,T,r are fixed before q tends to infinity. Here m=3,T=5,r=1; asymptotic scope requires IG and integer recovery. No general exact finite-q value.",
+      "status_en": "A/X: analytic proof with exact witnesses and independent checking; no compiled Lean theorem for these values."
+    },
+    {
+      "id": "FCL-091",
+      "statement_en": "Two deterministic certificates regenerate byte for byte. Checks cover 90 dual inequalities, 15 inverse equations, 864 schedules, four ternary witnesses, and five seeds. Independent rechecking of 702 exploratory systems finds 671 feasible, 21 degree obstructions, and 10 eigenvector obstructions.",
+      "hypotheses_en": "One encoder and one transducer are shared by all preparations and adaptive policies; the action precedes the observation; all m persistent states are charged; the clock is external and no persistent seed is free. Parameters m,T,r are fixed before q tends to infinity. Finite exact systems and the preceding instance classes only. Checking exploratory systems does not certify that the generator covers all parameters or orbits; asymptotic claims still require IG and integer recovery.",
+      "status_en": "X: independent exact finite checking and deterministic regeneration, including a deliberately corrupted off-support dual rejected by the tests; no compiled Lean theorem."
+    },
+    {
+      "id": "FCL-092",
+      "statement_en": "For T=3, m=2r+1, even r>=2, and q≡1+3r/2 modulo 3r(r+1)/gcd(r+2,6), a covariance forced at a marked vertex prevents scalar equality at the minimum profile, despite a nonempty minimum-variance face and integer seeds.",
+      "hypotheses_en": "One encoder and one transducer are shared by all preparations and adaptive policies; the action precedes the observation; all m persistent states are charged; the clock is external and no persistent seed is free. Parameters m,T,r are fixed before q tends to infinity. r is even and fixed before q; m=2r+1,T=3, with q in the stated arithmetic class.",
+      "status_en": "A/X: analytic proof with independent finite rational checks; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-093",
+      "statement_en": "For the FCL-092 family with even r>=4, q^3(M_q-lambda_q) converges to C(r)=3r^2(r+1)^2(108r^4+5r^3-160r^2-28r+48)/[16(2r+1)^5(12r^4+13r^3-12r^2-18r-4)], strictly above AC. Nonminimum profiles are eventually excluded.",
+      "hypotheses_en": "Fix even r>=4 and T=3 before q; use the full stated arithmetic class. The r=2 case is treated separately by VO. No general exact finite-q value.",
+      "status_en": "A/X: analytic proof with a universal rational identity-and-sign certificate; no compiled Lean statement."
+    },
+    {
+      "id": "FCL-094",
+      "statement_en": "When 0<=L<=Lambda I, eigenvector defect and excess variance quantitatively bound the gap above the scalar bound. The reciprocal inequality E>=N^2/(Lambda N-V-rho/Lambda) yields the VO bound 5832/498575 by projection onto six classes.",
+      "hypotheses_en": "Nonzero delta, extended inverse energy, and the convention for a zero denominator. Finite equality in the reciprocal bound requires rho=0.",
+      "status_en": "A/X: analytic proof corrected after review, with independent rational calculations; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-095",
+      "statement_en": "The FX certificate checks thirteen central orbits, 29 signs, and all rational identities for r>=4 by a polynomial degree bound <=352 and 353 distinct exact roots. Ten tests include eight deliberately corrupted inputs that are rejected.",
+      "hypotheses_en": "The operational theorem still requires even integer r, FC, and IG. Universal scope of the identities explicitly uses the degree bound; scope of the signs uses translated coefficients.",
+      "status_en": "X: independent deterministic certificate for a bounded algebraic reduction, not a standalone universal IG theorem; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-096",
+      "statement_en": "Central integer profiles are exactly those whose degrees are integral in [0,q+sigma], whose centered sums vanish in each mode, and whose total high centered sum vanishes. A layer-by-layer construction realizes them.",
+      "hypotheses_en": "One encoder and one transducer are shared by all preparations and adaptive policies; the action precedes the observation; all m persistent states are charged; the clock is external and no persistent seed is free. Parameters m,T,r are fixed before q tends to infinity. m,T>=2, 0<r<m, q>=0, and central layer masses a,b>=0.",
+      "status_en": "A: constructive analytic proof with independent integer checks; no compiled Lean statement of this historical formulation."
+    },
+    {
+      "id": "FCL-097",
+      "statement_en": "The IG profile list D_s has an explicit finite description through congruences, zero sums, a norm bound, and persistent constraints when u=0 or 1. P_deg=lcm(den u_L,den u_H) is a sufficient period for the limit q^3(M_q-lambda_q).",
+      "hypotheses_en": "One encoder and one transducer are shared by all preparations and adaptive policies; the action precedes the observation; all m persistent states are charged; the clock is external and no persistent seed is free. Parameters m,T,r are fixed before q tends to infinity. Apply the CP.5 threshold. P_deg need not be minimal; when h=0 the complementary constraints remain in force.",
+      "status_en": "A: analytic proof; no compiled Lean statement of this particular period identification."
+    },
+    {
+      "id": "FCL-098",
+      "statement_en": "For m=3,T=2,r=1, odd q, and fixed profile (a,-a,0),(b,-b,0) with integral a,b, the optimal energy leaves the minimum-variance face strictly if and only if 0<min(|a|,|b|)<max(|a|,|b|)/2.",
+      "hypotheses_en": "The minimization is constrained to the stated fixed profile, which is not a minimum profile. The zero profile retains the global GH optimum. No new global constant is claimed.",
+      "status_en": "A/X: analytic fixed-profile proof with an independent rational certificate; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-099",
+      "statement_en": "For T=2 and delta=(u,v), the extended inverse energy is at least max(||u||^2,||v||^2). If ||v||>=||u||, equality at ||v||^2 is equivalent to Bv=-u.",
+      "hypotheses_en": "B is doubly stochastic; singularities are allowed; any layer constraints present remain imposed.",
+      "status_en": "A: analytic proof; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-100",
+      "statement_en": "A global IG minimum can be attained by a profile whose degrees differ by at most one within each mode/type block. Such a profile is parameterized by T high totals with a prescribed sum.",
+      "hypotheses_en": "Fix m,T,r; use eventual CP profiles and the IG bound. This does not restrict the search to minimum-norm profiles.",
+      "status_en": "A/X: reviewed analytic proof with an independent rational certificate; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-101",
+      "statement_en": "At fixed T, every asymptotic IG constant is a real algebraic number of degree at most D(T), independent of m,r,s; D(T) may be chosen of the form (4T+1)^[O(4^T)].",
+      "hypotheses_en": "IG contract in a class modulo P_deg, with m>=2, 0<r<m, T>=2. The T=2, r=m/2 case has coefficient zero. No general rationality or finite-q value is asserted.",
+      "status_en": "A: reviewed analytic proof; the classical real-elimination step was not executed. No compiled Lean scope is claimed."
+    },
+    {
+      "id": "FCL-102",
+      "statement_en": "A theoretical exact algorithm computes IG constants in time polynomial in the numerical value of m when horizon T is fixed.",
+      "hypotheses_en": "No practical efficiency or polynomial complexity in log(m) is claimed. Quantifier elimination was not implemented; finite tests check only the rational compression.",
+      "status_en": "A: reviewed complexity/existence proof; no implemented general exact solver or compiled Lean theorem."
+    },
+    {
+      "id": "FCL-103",
+      "statement_en": "On a rational face where the circuit quadratics factor into rational linear forms, a finite optimum in the relative interior has rational energy and a rational witness.",
+      "hypotheses_en": "Fix a rational profile; all circuits in a basis factor as stated, and the optimum lies in the relative interior of the face considered. A boundary optimum requires passage to its minimal face.",
+      "status_en": "A: reviewed analytic proof; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-104",
+      "statement_en": "For the archived fixed minimum profile m=24,T=12,r=5,q≡74 (mod 95), min_P E=min_face E=22447514/22539019 although V_min=71336/9025 exceeds D_AC=12816/9025.",
+      "hypotheses_en": "This is the certificate's fixed profile, not the minimum over all profiles. Its profile coefficient is 101294406925/688278891631104; no new global IG constant is computed.",
+      "status_en": "X: independent rational certificate, deterministic reproduction, and corruption rejection. Fixed-profile result, not a global analytic or Lean theorem."
+    },
+    {
+      "id": "FCL-105",
+      "statement_en": "Two equal-norm profiles outside the same orbit are incomparable under the class of all invariant convex functions: each can have the larger value for a suitable function in that class.",
+      "hypotheses_en": "The acting group is the finite group of allowed permutations. The observation does not compare the values of IG energy itself.",
+      "status_en": "A: direct analytic proof after review; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-106",
+      "statement_en": "At two rounds, every eventually realizable rational CP profile has rational optimal energy and a rational coupling B.",
+      "hypotheses_en": "T=2, m>=2, 0<r<m; persistent CP constraints, zero modal sums, and zero total high charge. The minimum is continuous over B at a fixed profile, not a finite-q spectral optimum.",
+      "status_en": "A/X: analytic proof with independent rational certificates; no compiled Lean theorem for this fixed-profile result."
+    },
+    {
+      "id": "FCL-107",
+      "statement_en": "Optimal energy of CP profiles at two rounds is a piecewise rational quadratic form on a rational polyhedral conic subdivision of the centered charges.",
+      "hypotheses_en": "Fix m,r and alpha=|m-2r|/max(r,m-r)<1. The description covers all centered charges; CP selects the eventually integral profiles. No polynomial-time complexity is claimed for the implemented enumeration.",
+      "status_en": "A/X: reviewed analytic proof with eleven strict-positive-multiplier cases; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-108",
+      "statement_en": "Irrational optimal energy requires that, on every optimal support, parallelogram exchanges fail to span the full kernel of the layer-marginal constraints.",
+      "hypotheses_en": "Fixed rational profile and finite energy; use a minimal optimal support in the full compressed polytope. A nonfactorable arbitrary basis is insufficient. This is a necessary condition only.",
+      "status_en": "A: reviewed analytic proof; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-109",
+      "statement_en": "For the archived profile m=8,T=3,r=3,q≡1 (mod 45), optimal energy is 213083/95243, and all optima lie in a proper subface of the minimum-variance face.",
+      "hypotheses_en": "Certificate-specific profile, not the minimum over all profiles in the class. Orbit 18 is forced to zero by a strict dual gap 6006600/221249489.",
+      "status_en": "X: independent rational certificate for a fixed profile; no global IG or compiled Lean theorem."
+    },
+    {
+      "id": "FCL-110",
+      "statement_en": "If stationary circuit quadratics on a support face successively factor into rational subspaces on which they vanish, then every optimum in that face's relative interior has rational energy.",
+      "hypotheses_en": "Rational profile, finite energy, and a complete exact factorization tree; factorization follows restriction at each branch. A single chain suffices if it contains the optimal potential. Failure of one factorization order does not prove that no tree exists.",
+      "status_en": "A/X: reviewed analytic proof with a finite exact factorization tree and structural corruption tests; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-111",
+      "statement_en": "All optima of the compressed boundary-profile problem m=8,T=3,r=3,q≡1 (mod 45) form a two-dimensional rational trapezoid with maximal support 14 and four vertices.",
+      "hypotheses_en": "Fix the AO.3 profile and numbering: x=w9, y=w14, 0<=y<=1/15, 0<=x<=1/9+y. This does not classify nonsymmetrized lifts or finite-q integer schedules.",
+      "status_en": "A/X: reviewed analytic proof with exact primal/dual coordinate bounds and corruption tests; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-112",
+      "statement_en": "The factorization criterion for rationality needs only to span the image of the stationary quadratics; directions that vanish as forms on gauge classes may be quotiented out.",
+      "hypotheses_en": "Rational profile; finite optimum in the relative interior of the chosen support; rational factors and a positive rational reference point. Use complete forms after mode compression.",
+      "status_en": "A: analytic proof of a corrected proposal; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-113",
+      "statement_en": "For m=4,T=3,r=1,q≡2 (mod 3), profiles with zero high charge and the same centered integral low triple in each mode have an explicit rational energy with three branches.",
+      "hypotheses_en": "Let d1<=d2<=d3 and sum d=0. Interior branch: ||d||^2+6d2^2/5; if 11d2<5d1: 27d3^2/16; if 5d3<11d2: 27d1^2/16. Eventually CP-realizable; fixed-profile result, not a new global constant.",
+      "status_en": "A/X: reviewed analytic formula with rational certificates and 540 dual inequalities; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-114",
+      "statement_en": "At an IG saddle point, bipartition exchanges preserving the high counts in both parts force the two potential sums to be countermonotone.",
+      "hypotheses_en": "Positive labelled cells remain in the same layers after crossing. The condition is necessary only. Its three-round forest corollary requires potentials to be injective within each block.",
+      "status_en": "A: direct analytic proof with a related primary antecedent audited; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-115",
+      "statement_en": "There exists a three-round CP profile whose minimum energy is irrational of degree four: m=4,T=3,r=1,q≡2 (mod 3), with low triples (-10,0,10),(-11,0,11),(-14,0,14) and zero high charges.",
+      "hypotheses_en": "q>=44 in the stated class. The continuous minimum is over all 54 central cells at this fixed profile. E is approximately 282.8098347301651; its quartic is given in the IP proof. The zero profile is admissible and the global constant in this class is zero.",
+      "status_en": "A/X: algebraic analytic certificate with independent exact checking of 54 inequalities; fixed-profile irrationality, not global IG irrationality. No compiled Lean theorem."
+    },
+    {
+      "id": "FCL-116",
+      "statement_en": "The optimal coupling for the IP profile is unique, has 18 positive cells, and admits no entirely rational optimal coupling.",
+      "hypotheses_en": "Same fixed profile as FCL-115. The 20 dual-tight cells satisfy a column-rank-20 system of marginal and inverse equations.",
+      "status_en": "A/X: reviewed analytic proof with exact rank and two modular checks; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-117",
+      "statement_en": "The IP profile has a rational-mass witness and a global rational dual that enclose its optimal energy within an exact interval narrower than 2^-100.",
+      "hypotheses_en": "The masses are limiting incidences, not operational kernels. The interval alone does not prove irrationality; that conclusion uses the IP algebraic certificate.",
+      "status_en": "X: independent Fraction certificate with primal, dual, polynomial, root, and bound corruption tests; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-118",
+      "statement_en": "The optimal energy of a rational G-invariant profile is rational if dim(U^G)<=2, or if dim(U^G)=3 and G fixes a mode.",
+      "hypotheses_en": "P is a compact rational polytope with per-layer marginals; G preserves types and modes; delta in U is rational and G-invariant; a B0 positive definite on U exists. Exclude T=2,r=m/2. The conclusion is about the value, not a general rational realizing coupling.",
+      "status_en": "A: reviewed analytic proof; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-119",
+      "statement_en": "At m=2,T=5,r=1,q≡3 (mod 5), the fixed profile with high charges (3,3,3,-2,-7)/5 has optimal Phi equal to 2675/164016.",
+      "hypotheses_en": "Low charges are the opposites. This is a nonminimum fixed profile with complete primal/dual checks on 20 cells and integer seeds q=23,28; it does not replace the global constant.",
+      "status_en": "A/X: exact reconstruction and an independent 40-inequality checker; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-120",
+      "statement_en": "The IP counterexample reduces to low triples (-4,0,4),(-5,0,5),(-6,0,6): optimal energy has degree four, E approximately 52.4033740715007, and the unique coupling has 18 positive cells.",
+      "hypotheses_en": "m=4,T=3,r=1,q≡2 (mod 3); exact feasibility begins at q=20, with seeds q=20,26. The minimal polynomial is 2025E^4-406701E^3+30389427E^2-999141867E+12161336473. The profile is nonminimum and global IG equals zero. No minimality in memory, horizon, or amplitude is asserted.",
+      "status_en": "A/X: reviewed algebraic proof with independent exact bounds narrower than 2^-100, integer seeds, and corruption tests; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-121",
+      "statement_en": "Two global three-round IG energies are determined: (m,r,q class)=(11,4,29 or 39 mod 42) gives C=63438732/5486524417, and (12,5,2 mod 35) gives C=848578325/72370962432.",
+      "hypotheses_en": "All eventual CP profiles are considered, with norm bounds and exhaustive comparison of minimum profiles. These are asymptotic constants, not exact finite-q spectral values.",
+      "status_en": "A/X: reviewed analytic proofs with independent rational checks whose finite scope is explicit; no compiled Lean instance theorem identified."
+    },
+    {
+      "id": "FCL-122",
+      "statement_en": "Fifteen of eighteen formerly open archived profiles are strictly excluded from the global minimum, and the other three are closed rationally; twelve fixed-profile energies remain open.",
+      "hypotheses_en": "Only the named round-23 archive, using fourteen Farkas certificates, one variance obstruction, and exact competitors. No universal extrapolation.",
+      "status_en": "A/X: reviewed analytic finite-case arguments with independent rational checks; no general Lean closure claim."
+    },
+    {
+      "id": "FCL-123",
+      "statement_en": "For T>=3, every globally optimal profile satisfies N<=T E0<=(T-1)N0/(T-2), where E0 is also the exact minimum when B is fixed at B0.",
+      "hypotheses_en": "Fix m,T,r and a CP class; B0 is uniform within each layer. Minimization at fixed B0 does not assert that B0 is optimal over B.",
+      "status_en": "A/X: reviewed analytic proof with independent finite rational checks; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-124",
+      "statement_en": "At fixed T>=3, O_T(m^(T-1)) BR profiles suffice; together with FA, the theoretical exact cost is O_T(m^(T-1) poly(log m)).",
+      "hypotheses_en": "m is measured numerically. No quantifier-elimination engine was run, no general finite-q optimum is obtained, and no general rationality is inferred.",
+      "status_en": "A: reviewed theoretical algorithmic bound with finite rational checks only; no implemented solver or compiled Lean theorem."
+    },
+    {
+      "id": "FCL-125",
+      "statement_en": "The Lambda norm bound is attained if f_L=f_H=f and l f, r f, T f are integers. A noncommensurate infinite family obeys formula SE.4.",
+      "hypotheses_en": "The necessary conditions f_L=f_H and integral T f when h>0 are not by themselves a general sufficiency statement. Two examples have certificates; the universal product proof is separate.",
+      "status_en": "A/X: reviewed analytic proof and independent finite rational checks; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-126",
+      "statement_en": "The integer hull of binary axial 2x2x2 tables with integer marginals is characterized exactly by the two parity cuts PG.4.",
+      "hypotheses_en": "T>=1, marginals in [0,T], including degenerate margins. The proof uses vertices and truncations.",
+      "status_en": "A/X: reviewed analytic proof with independent finite rational checks; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-127",
+      "statement_en": "For the balanced two-group profile, PG.1-2 exactly characterize feasibility of zero charge sums, with a rational decomposition into at most five tables per layer.",
+      "hypotheses_en": "h>0, f_L=f_H=f in (0,1), integral T f, and nonintegral r f. The statement concerns eight compressed counts, not a bound on labelled cells.",
+      "status_en": "A/X: reviewed analytic proof with independent finite rational checks; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-128",
+      "statement_en": "When h>0, the global constant attains the Lambda norm bound if and only if f_L=f_H=f and T f is integral. Then C_s=c_IG^2 f(1-f)/2 with a rational limiting witness.",
+      "hypotheses_en": "Fix m,T,r and a CP class of q under the full IG contract, including all preparations and adaptive policies. The f=0 case is direct. This does not decide rationality in strict classes or their finite-q optima.",
+      "status_en": "A/X: reviewed analytic iff proof and independent rational checks; no compiled Lean statement of this special equality criterion identified."
+    },
+    {
+      "id": "FCL-129",
+      "statement_en": "Three classes have exact global witnesses; two other minimum profiles for m=9,T=3,r=4,q≡4 (mod 10) are infeasible on the zero-charge face. Thus not every minimum profile attains equality.",
+      "hypotheses_en": "The classes are m=9,T=3,r=4,q≡4 (mod 10); m=8,T=4,r=3,q≡9 (mod 15); and m=10,T=15,r=1,q≡8 (mod 27). Evidence includes three primal witnesses, two Farkas certificates, six seeds, and 279 dual orbits.",
+      "status_en": "A/X: reviewed analytic class arguments with independent exact rational checks; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-130",
+      "statement_en": "At T=3, h>0, f_L=f_H=f, and integral 3f, all minimum profiles attaining the Lambda norm bound are exactly those in interval S3.1 after normalizing to f=1/3.",
+      "hypotheses_en": "CP-admissible profiles; complement marked indices when f=2/3; apply the criterion mode by mode.",
+      "status_en": "A/X: reviewed and sharpened analytic proof with exact comparison to three earlier certificates; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-131",
+      "statement_en": "Global equality C_s=Lambda is equivalent to f_L=f_H. This equality implies integral T f and den(f) divides gcd(m/gcd(m,r),T).",
+      "hypotheses_en": "All IG parameters, including h=0. No classification of strict classes follows.",
+      "status_en": "A/X: reviewed analytic proof with exact finite checks; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-132",
+      "statement_en": "For T>=3, N0>0, and T N0>2D, g(N)=N^2/(T N-D) is strictly increasing for N>=N0. Nonminimum profiles have energy at least g(N0+2).",
+      "hypotheses_en": "A strict upper bound below that threshold eventually forces every integer optimum onto the two adjacent roundings. The threshold is existential.",
+      "status_en": "A/X: reviewed analytic proof with finite exact checks; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-133",
+      "statement_en": "For k=0 or k=T-1, global energy equals g(N0), every minimizer has norm N0, and a rational witness exists.",
+      "hypotheses_en": "T>=2 under CP/IG; N0=0 is direct. Eight finite checks are separate from the proof.",
+      "status_en": "A/X: reviewed analytic proof with distinct finite checks; no compiled Lean special-case claim."
+    },
+    {
+      "id": "FCL-134",
+      "statement_en": "The class m=14,T=3,r=5,q≡31 (mod 135) has global energy 71407/18176. In two further classes, with m=15 and m=33, all nonminimum profiles are excluded.",
+      "hypotheses_en": "The energies 288/107 and 1567500/247501 for m=15 and m=33 are optimal only for the same specified fixed profile; the global minima of those classes remain open.",
+      "status_en": "A/X: reviewed analytic and finite exact checks. The m=15 and m=33 values are fixed-profile only; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-135",
+      "statement_en": "A balanced CP profile of norm N0+2 can have a convex permutation orbit hull containing no minimum profile.",
+      "hypotheses_en": "The counterexample is m=11,T=3,r=4,q≡29 (mod 42). It refutes this reduction method, not global sufficiency of N0.",
+      "status_en": "CE/A/X/L: analytic counterexample and exact checks; a compiled Lean counterexample covers the whole eventual CP class and excludes all minimum CP profiles from the full orbitope."
+    },
+    {
+      "id": "FCL-136",
+      "statement_en": "At any horizon, every rational profile identical across modes, with at most two charges per type and zero mean within each type, has rational optimal energy, potential, and coupling.",
+      "hypotheses_en": "B0 is positive on U. This is fixed-profile rationality, not global CP optimality. Computation uses O(T^2) two-dimensional quadratics and O(T^8) rational operations, excluding bit complexity and reconstruction.",
+      "status_en": "A/X: reviewed analytic proof with finite exact checks; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-137",
+      "statement_en": "At T=3, F(delta)>=W/(2+alpha) by projection onto block means. Every block-constant profile with norm greater than N0 is strictly dominated.",
+      "hypotheses_en": "IG layer marginals are retained. The continuous projection is not claimed to preserve CP and gives no additive bound.",
+      "status_en": "A/X: reviewed analytic proof with finite exact checks; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-138",
+      "statement_en": "MB: minimum energy extended to rational charge populations is convex, positively homogeneous, and invariant under mode permutations.",
+      "hypotheses_en": "IG marginals remain separate by layer; fix finite categories. For integer populations the extension is exactly equivalent to the original problem.",
+      "status_en": "A/X: reviewed analytic proof with separate finite rational checks; no compiled Lean scope claimed for this historical statement."
+    },
+    {
+      "id": "FCL-139",
+      "statement_en": "RP: if r f_H is integral, the identical minimum profile is globally optimal and has rational energy and rational witnesses at every horizon.",
+      "hypotheses_en": "CP/IG contract; the case in which B0 already has zero energy is handled separately. Without divisibility, only a rational relaxation bound and values for dilations divisible by den(r f_H) are given.",
+      "status_en": "A/X: reviewed analytic proof with separate finite rational checks; no compiled Lean theorem for the full RP conclusion identified."
+    },
+    {
+      "id": "FCL-140",
+      "statement_en": "PB: the canonical profile of norm N0, with high counts floor(r f_H) or ceil(r f_H), always attains the global minimum over all CP profiles.",
+      "hypotheses_en": "All IG parameters and an eventually admissible nonempty CP class. This is an existence result without general uniqueness; it asserts neither global rationality nor optimality of the AC face.",
+      "status_en": "A/X/L: reviewed analytic proof and separate rational checks; the asymptotic PB.1 statement is compiled in Lean for every admissible nonempty eventual CP class. No classification of small-q optima."
+    },
+    {
+      "id": "FCL-141",
+      "statement_en": "UD represents the global IG constant by a polynomial maximization with at most 24 real variables, O(T^5) quadratic constraints, and at most two linear gauges.",
+      "hypotheses_en": "Use two canonical mode groups; omit empty categories. The maximum is attained. Joint convexity is not asserted.",
+      "status_en": "A/X: reviewed analytic reduction with separate finite rational checks; no compiled Lean theorem for this exact representation identified."
+    },
+    {
+      "id": "FCL-142",
+      "statement_en": "The algebraic degrees of global IG constants are bounded by an absolute constant independent of m,T,r,q. A theoretical exact algorithm is polynomial in numerical T and the bit lengths of the other parameters.",
+      "hypotheses_en": "Consequence of UD and BPR 14.16. Exponents are not optimized; no quantifier-elimination engine was run. The claim is not polynomial in log T and implies no general rationality.",
+      "status_en": "A/X: reviewed analytic and theoretical complexity proof with separate finite checks; no implemented general solver or compiled Lean statement."
+    },
+    {
+      "id": "FCL-143",
+      "statement_en": "AM gives F(delta)>=E_rel^2/(E_rel-b)>=E_rel+b, where b=T(x-y)^2 sum_t(j_t-r f_H)^2/m.",
+      "hypotheses_en": "Minimum profiles and an exchangeable dual with coordinates x,y; E_rel>0 and a positive denominator. Extension to nonbinary profiles is refuted.",
+      "status_en": "A/X: reviewed analytic proof with separate finite rational checks; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-144",
+      "statement_en": "The classes m=15,T=3,r=6,q≡4 (mod 9) and m=33,T=3,r=12,q≡29 (mod 42) have GLOBAL energies 288/107 and 1567500/247501 and a unique orbit of optimal profiles.",
+      "hypotheses_en": "The respective constants are 3888/334375 and 41895000/3623662141. This closes the fixed-profile values of FCL-134; coupling uniqueness is not asserted.",
+      "status_en": "A/X: reviewed analytic global comparisons and separate finite rational checks; no compiled Lean instance theorem identified."
+    },
+    {
+      "id": "FCL-145",
+      "statement_en": "Three interior global witnesses for (m,T,r,q class)=(12,4,4,0),(8,5,3,4),(8,6,3,1) have energies 8/3, 275/184, 21/11 and constants 16/2025, 1546875/398688256, 4725/1362944, respectively.",
+      "hypotheses_en": "Use the archived CP periods. RP/EP establishes asymptotic optimality; these are not exact finite-q spectral optima.",
+      "status_en": "A/X: reviewed analytic proofs with separate rational checks; no compiled Lean instance theorem identified."
+    },
+    {
+      "id": "FCL-146",
+      "statement_en": "CS: z_L=-r and z_H=m-r form a common eigenvector for every L_B, with eigenvalue lambda=T-h(m-h)/(T r l)>0. The global problem reduces to 17 real variables.",
+      "hypotheses_en": "IG/PB contract; the T=2,r=m/2 exception already has zero coefficient. At most five useful potentials and six independent marginals per layer.",
+      "status_en": "A/X: reviewed analytic reduction with separate finite rational checks; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-147",
+      "statement_en": "CS: every global IG coefficient has an optimal limiting coupling supported on at most 16 orbits, independently of m and T.",
+      "hypotheses_en": "Linear stationarity followed by complementarity on tight LP columns. The bound 16 does not apply to labelled cells, simulator memory, or finite schedules; minimality of 16 is not proved.",
+      "status_en": "A/X: reviewed analytic proof with separate finite rational checks; no compiled Lean universal statement."
+    },
+    {
+      "id": "FCL-148",
+      "statement_en": "CS: such an optimal witness can be chosen over a real algebraic field of absolutely bounded degree.",
+      "hypotheses_en": "Apply BPR sampling to the maximizers of a 17-variable problem, then solve a linear system. The theoretical algorithm is polynomial in numerical T and parameter bit lengths; no quantifier-elimination engine was run.",
+      "status_en": "A/X: reviewed analytic existence proof with separate rational checks; no compiled Lean universal degree theorem."
+    },
+    {
+      "id": "FCL-149",
+      "statement_en": "CS: for every epsilon>0, rational couplings with the same marginals approximate optimal energy on the same support of at most 16 orbits.",
+      "hypotheses_en": "Weights are strictly positive on the chosen support, so the PSD kernel is constant and energy is continuous. No general rational optimum follows.",
+      "status_en": "A/X: reviewed analytic approximation proof with separate finite rational checks; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-150",
+      "statement_en": "NX: at T=3,k=1 with canonical mode groups 2+1 and eight positive categories, two sparse-marking inequalities imply rational global optimal value, potential, and coupling.",
+      "hypotheses_en": "The inequalities are rho_A+alpha_S+min(1,2alpha_A)<=1 and alpha_A+rho_S+min(1,2rho_A)<=1. The example m=13,r=6,q≡26 (mod 63) has left sides 37/42 and 20/21; its numerical optimum was not computed.",
+      "status_en": "A/X: reviewed analytic conditional theorem with separate finite rational checks; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-151",
+      "statement_en": "The classes m=9,T=3,r=4,q≡6 and m=14,T=3,r=5,q≡93 (mod 135) have global energies 56/27 and 55473/20123. The second refutes equal optimal contrasts between the mode groups.",
+      "hypotheses_en": "The constants are 2800/177147 and 1010995425/86581058816. The contrast difference is 57/40246 for each type. Connectivity certifies uniqueness of the potential modulo gauges, not of the coupling.",
+      "status_en": "A/X: reviewed analytic global proofs with separate exact rational checks; the second is a counterexample to equal contrasts. No compiled Lean instance theorem identified."
+    },
+    {
+      "id": "FCL-152",
+      "statement_en": "A canonical three-round transport circuit has an irreducible rank-four quadratic form and a feasible exposed edge.",
+      "hypotheses_en": "This obstructs a global fan of linear sectors. It does not imply irrational optimal energy or that the circuit is active at a global maximizer.",
+      "status_en": "A/X: reviewed analytic construction with separate finite rational checks; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-153",
+      "statement_en": "CT-ext: for T=3,k=1, the invariant 2+1 transports restricted within each layer to zero/one marked or two/three marked have rational optimal energy and coupling when the restricted problem is feasible and finite.",
+      "hypotheses_en": "Each restricted layer is a segment or point with a factorized circuit. Global rationality still requires a global optimum to lie in this restriction; that is not automatic.",
+      "status_en": "A/X: reviewed analytic conditional theorem with exact rational identities; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-154",
+      "statement_en": "BX oracle: orbital transport at a rational potential can be optimized exactly in time polynomial in the full binary input length of the parameters and potential.",
+      "hypotheses_en": "Canonical PB with eight integer category counts; separation uses a convex quadratic. The KP/GLS algorithm is theoretical and was not implemented.",
+      "status_en": "A/X: reviewed analytic algorithmic proof with separate finite rational checks; no running general oracle or compiled Lean scope claimed."
+    },
+    {
+      "id": "FCL-155",
+      "statement_en": "BX approximation: the global value can be approximated within epsilon in time polynomial in the input bit length and log(1/epsilon).",
+      "hypotheses_en": "Use the centered hypograph with explicit radii; T>=3 uses UR, whereas T=2 has constant dimension. No generic oracle was executed.",
+      "status_en": "A/X: reviewed theoretical approximation proof with separate finite checks; no implemented general oracle or compiled Lean theorem."
+    },
+    {
+      "id": "FCL-156",
+      "statement_en": "BX height: E_IG/m has absolutely bounded algebraic degree and minimal-polynomial height of binary size O(L), where L is the parameter bit length.",
+      "hypotheses_en": "Apply BPR 14.16 to a constant-dimensional quadratic formula. The quantifier-elimination time dependence on the number of constraints is distinct from the height bound.",
+      "status_en": "A/X: reviewed analytic height proof with separate finite rational checks; no compiled Lean universal theorem."
+    },
+    {
+      "id": "FCL-157",
+      "statement_en": "BX: E_IG and C_IG are exactly computable in time polynomial in the full binary length of m,T,r,q.",
+      "hypotheses_en": "Output is a primitive minimal polynomial and isolating interval for an asymptotic value only. No practical exponent, complete software implementation, finite schedule, or universal rationality is claimed.",
+      "status_en": "A/X: reviewed theoretical analytic algorithm with separate finite checks; no implemented complete solver or compiled Lean algorithm."
+    },
+    {
+      "id": "FCL-158",
+      "statement_en": "LB/SW: tight accessible bases and same-sign contrasts suffice for localization; an exchange whose derivative is 2c(c-Delta)<0 suffices for an exit.",
+      "hypotheses_en": "An existing restricted optimum, L invertible on U, and explicit two-level LB and H+ hypotheses. SW is not necessary. No general localization theorem or actual exit instance follows.",
+      "status_en": "A: reviewed conditional analytic result; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-159",
+      "statement_en": "The two canonical central layers at T=3 have 24 circuits, eight of them irreducible rank four. An irreducible central edge is active in the transport face of an actual global optimum.",
+      "hypotheses_en": "Layer marginals for m=7,r=3,q≡5 (mod 18). A separately exposed curved edge is not the energy-optimal potential; irrationality does not follow.",
+      "status_en": "A/X: reviewed analytic result with rational certificates; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-160",
+      "statement_en": "Two additional global classes are closed: m=7,T=3,r=3,q≡5 (mod 18) has E=88/49 and C=14256/823543; m=11,T=3,r=4,q≡26 (mod 42) has E=320/121 and C=282240/19487171.",
+      "hypotheses_en": "PB, a dual on every orbit, a connected rational coupling, and admissible CP seeds. These are asymptotic values, not exact finite-q spectral optima.",
+      "status_en": "A/X: reviewed analytic global proofs with checked rational certificates; no compiled Lean instance theorem identified."
+    }
+  ]
+}

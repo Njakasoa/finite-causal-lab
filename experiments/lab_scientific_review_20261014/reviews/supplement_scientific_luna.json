@@ -1,0 +1,98 @@
+{
+  "review": "supplement_scientific_luna",
+  "language": "fr",
+  "target": {
+    "tex": "experiments/lab_scientific_review_20261014/drafts/supplement003.tex",
+    "tex_sha256": "5f56200022aee923b186fd86b575875a32a2d1129023606d493b75fc1bd07a54",
+    "catalogue": "experiments/lab_scientific_review_20261014/catalogue.json",
+    "catalogue_sha256": "bb5b9a1e1a39afcbf08007c7f605865641a41854e534e721bcb1da9e688f773b"
+  },
+  "source_hashes": {
+    "manuscripts/degree_six/main_v0_19.tex": "b104d55daf68d7d729c37449596b29770259e8a3df32fe06c388de8da494d73f",
+    "archived_v019_body_section_to_bibliography": "aba26c71ce6fe3a720080630b98cd9ba295f30806d91925bbb5755632ac3e6a4",
+    "reports/claims.json": "ef26b550e1212695c62cd77cb421354a50e2257c7fd98e146ec7d18399190320",
+    "experiments/lab_scientific_review_20261014/scope/inventory_sol.json": "b6b90b69dd75d3e901268d8d7b211a649374240d0b5134c7b1fdbbaf0b477e32"
+  },
+  "assessment": "Index and scope are internally consistent with the audited local sources; no residual scientific-scope contradiction found. Requires publication packaging and minor editorial decisions. Not an independent proof recheck, Lean compilation, PDF review, or novelty clearance.",
+  "checks": {
+    "claim_entries": 262,
+    "unique_claim_ids_in_tex": 262,
+    "families": {
+      "SEM": 10,
+      "DIAG": 20,
+      "ROB": 30,
+      "MAT": 5,
+      "GH": 10,
+      "IG": 38,
+      "PB": 44,
+      "CART": 96,
+      "D6": 5,
+      "DEG": 4
+    },
+    "source_field_mismatches": 0,
+    "evidence_roots_present_locally": 1350,
+    "evidence_roots_total": 1350,
+    "archived_statement_environments": 18,
+    "archived_proof_environments": 17,
+    "unique_labels": 72,
+    "unresolved_references": 0,
+    "unique_v019_lean_identifiers": 219,
+    "source_formal_verifications": 46,
+    "historical_formal_correspondences": 6,
+    "all_formal_correspondences_flagged_historical": true,
+    "counterexample_entries_tagged_as_refuted_conjectures": [
+      "FCL-003",
+      "FCL-007"
+    ],
+    "bibliography_entries": 21,
+    "cited_bibliography_keys": 15,
+    "uncited_bibliography_keys": [
+      "aaronson",
+      "glasser",
+      "kubjas",
+      "maurer",
+      "vaudenay",
+      "zhang"
+    ]
+  },
+  "findings": [
+    {
+      "severity": "pre_submission",
+      "topic": "portability",
+      "detail": "1,350 relative evidence roots resolve in the local repository, but a standalone PDF does not provide a durable external path to those artifacts.",
+      "action": "Bundle and version sources/certificates or replace local paths with a persistent public archive identifier and retain hashes/anchors."
+    },
+    {
+      "severity": "editorial",
+      "topic": "anonymity_and_process_metadata",
+      "detail": "Author field is blank and no absolute filesystem path is present; internal reviewer/tool role labels appear in the text.",
+      "action": "For double-blind review, neutralize or relocate process names and repository details; do not treat the labels themselves as established human identities."
+    },
+    {
+      "severity": "editorial",
+      "topic": "uncited_references",
+      "detail": "Six bibliography entries are not cited in this TeX; all cited keys resolve.",
+      "action": "Cite, remove, or retain only if the bibliography is shared with the companion manuscript."
+    },
+    {
+      "severity": "minor",
+      "topic": "repeated_450_count",
+      "detail": "FCL-235 counts rejected finite cards; FCL-261 counts open signed obligations. They are distinct objects and status, but the numeral repeats.",
+      "action": "Consider a short cross-reference between the entries."
+    }
+  ],
+  "scope_notes": [
+    "FCL-062: G032 divisibility/attainment/gap criterion and G041 neutral-action causal bridge are separated; the historical cyclic construction is not matched to the compiled realization.",
+    "FCL-180: all admissible T=3 parameters are covered analytically by four branches; not Lean-compiled. Degree-32 result is asymptotic for fixed m,T,r along an admissible CP class and does not bound finite-q optimizers.",
+    "FCL-223: the hypothesis fixes m,T,r and sends q to infinity in a CP class; no varying-T limit is claimed.",
+    "FCL-235 and FCL-261 have distinct finite-card versus open-obligation scopes despite both mentioning 450.",
+    "No external novelty or proof-validity conclusion is made by this metadata and provenance audit."
+  ],
+  "not_performed": [
+    "PDF compilation or visual review",
+    "Lean execution",
+    "independent reconstruction of exact certificates",
+    "line-by-line reproof",
+    "independent external prior-art audit"
+  ]
+}

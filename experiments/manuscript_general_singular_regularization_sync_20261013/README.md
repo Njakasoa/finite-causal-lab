@@ -1,0 +1,7 @@
+# Manuscrit 0.15-local : préparation G038
+
+Ce lot prépare la couverture documentaire additive de G038 à partir du manuscrit 0.14-local certifié et immuable. La source de brouillon `draft_main_v0_15.tex` reste explicitement **non certifiée**. Après le certificat global G038 accepté et le signal du responsable, `prepare.py` a installé la source `main_v0_15.tex` et `compile_wsl.py` a produit un PDF de travail dans `attempt001`. Le PDF définitif et le certificat 0.15 attendent les revues visuelles indépendantes.
+
+`prepare.py --draft` contrôle la conservation des 14 énoncés, 13 preuves, 15 références et 124 identifiants Lean antérieurs. Le mode `prepare.py validation_038` contrôle en plus le nouveau certificat et les empreintes G037 gelées, puis installe seulement la source. `compile_wsl.py validation_038` garde le binaire Tectonic 0.17.0 épinglé, le cache local seul, `--untrusted`, un délai de 540 secondes et les artefacts de chaque essai. `verify.py validation_038` exigera les revues, inspectera le PDF et installera le certificat local une seule fois ; il n'a pas été exécuté.
+
+Les quinze identifiants nouveaux sont une sélection documentée de signatures compilées localement, comprenant le retour rationnel à orientation arbitraire et période canonique suffisante. Le certificat global G038 reste nécessaire avant toute attribution définitive au jalon. Le texte 0.15 ne ferme pas le limsup général, la limite entière par classe, le raccord causal ou l'antériorité.

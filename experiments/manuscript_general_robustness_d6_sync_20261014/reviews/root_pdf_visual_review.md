@@ -1,0 +1,11 @@
+# Revue visuelle root du PDF 0.19
+
+J'ai ouvert les images effectivement exportées du candidat attempt002, pages 1 et 36–45. Il s'agit du PDF de 45 pages SHA-256 e2edfa0f3cf816b48f14c8d98798ab9a8023c80a4772aa8d3b9bc62d9995de33, produit dans WSL avec Tectonic 0.17.0, cache seul. Les images et le candidat sont rattachés au précontrôle 12af1c2a691e25b3e78fa4126e98781c0303fc00505fc3b1749c10fb593e927f.
+
+La première page porte le bon numéro de version et présente sans collision le résumé et le statut G044. Les pages 36–37 conservent le pont causal et ses identifiants. Les pages 38–40 rendent correctement les quatre propositions, leurs preuves, la borne jointe α+Tβ, l'intégrale de lois conditionnelles, le cas W=0 et les limites de classe C/3C. Les équations sont lisibles, leurs numéros et leurs marges ne se chevauchent pas. Les ligatures françaises et apostrophes précédemment manquantes sont correctement rendues après substitution TeX.
+
+La page 41 contient les 23 déclarations complémentaires, sans identifiant tronqué, puis la provenance éditoriale. Les pages 42–43 distinguent le contrat FCL-073/075 achevé et les obligations restantes; l'annexe algébrique est lisible et conserve ses grands coefficients. Les pages 44–45 rendent la carte d'artefacts et les quinze références, avec coupures d'URL dans la largeur de page. Les pieds de page sont visibles. Aucun texte coupé, recouvrement ou référence « ?? » n'est observé sur ces pages.
+
+Le tableau G041 a une courte ligne de continuation en tête de la page 38; elle reste clairement rattachée au tableau précédent et ne gêne pas les résultats. Le long index de provenance reste dense : il convient au manuscrit local avec compagnon, sans prétendre être une mise en page de soumission définitive. Aucun constat bloquant.
+
+Le contrôle automatique, sur toutes les 45 pages, confirme les 219 identifiants après NFKC, les pages non vides, l'absence de spans hors page, de glyphes manquants et de références indéfinies. Il ne relève aucun nouveau débordement par rapport au journal 0.18; le léger débordement historique conservé n'est pas présenté comme un avertissement nouvellement introduit. La validation visuelle ne remplace pas la compilation Lean ni une revue scientifique humaine complète.

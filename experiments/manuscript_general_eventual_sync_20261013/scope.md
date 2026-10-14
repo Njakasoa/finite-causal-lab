@@ -1,0 +1,9 @@
+# Synchronisation locale du manuscrit 0.9
+
+La source 0.9 est reproduite depuis `main_v0_8.tex` gelé et le certificat G033 accepté, SHA-256 `91c5dea84840bcb18efb7fe1863b9085ba01b64f454bcc1c2b6c8ac69c10d96b`. Elle conserve littéralement les quatorze énoncés mathématiques, treize preuves et quinze références de 0.8. La compilation est locale sous WSL avec Tectonic épinglé, cache seul, exécution non fiable et limite de 540 secondes ; aucun envoi ni publication n'est prévu.
+
+G033 audite 364 modules et 2 348 déclarations, dont 167 nouvelles ; 19 modules ont été fraîchement recompilés. Il préserve les 345 modules et 576 entrées gelées de G032, contrôle 40 générations et neuf dépendances. Les trois axiomes logiques déclarés sont `Classical.choice`, `Quot.sound` et `propext` sous Lean 4.34.1. Ces nombres sont lus du JSON, non déduits du texte du manuscrit.
+
+La nouvelle carte décrit la portée tensorielle éventuelle à format fixé `m,T≥2`, `0<r<m` : `C,Q` dépendent du format et précèdent la quantification sur `q≥Q`. La branche régulière a une référence GH optimale constante sur chaque couche, un tenseur naturel proche et une majoration du vrai norm de ce tenseur par `λ+C/q³`. Le cas matriciel exceptionnel a un écart de minima nul. Pour tout format, le vrai minimum entier a un écart `O(q⁻³)` et tous ses minimiseurs naturels éventuels ont marges `q/q+1`, support `k/k+1` avec `k=⌊Tr/m⌋`, et les masses de couches indiquées dans G033, sans hypothèse initiale de symétrie, support ou marges équilibrées.
+
+La version ne reproduit pas les constantes historiques EC.1 ni le seuil Q de FCL-071. Elle ne donne ni valeur exacte du minimum entier pour toutes les classes, ni limite exacte de l'écart renormalisé, ni classification interne de chaque profil, ni réalisation causale IG générale. Les lignes de validation antérieures restent comme provenance ; aucun nouvel énoncé mathématique ou revendication d'antériorité n'est ajouté.

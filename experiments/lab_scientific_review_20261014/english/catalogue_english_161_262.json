@@ -1,0 +1,624 @@
+{
+  "kind": "editorial_english_catalogue",
+  "language": "en",
+  "range": "FCL-161..FCL-262",
+  "source_inventory": "experiments/lab_scientific_review_20261014/scope/inventory_sol.json",
+  "source_inventory_sha256": "b6b90b69dd75d3e901268d8d7b211a649374240d0b5134c7b1fdbbaf0b477e32",
+  "source_registry": "reports/claims.json",
+  "source_registry_sha256": "ef26b550e1212695c62cd77cb421354a50e2257c7fd98e146ec7d18399190320",
+  "reading_rule": "This is an editorial English translation of bounded local claims, not a new scientific assertion. A = analytic proof; X = exact finite check; L = compiled Lean in the stated scope; Lp = partial compilation; CE = counterexample. The original French record retains detailed evidence and historical validation logs.",
+  "claims": [
+    {
+      "id": "FCL-161",
+      "statement_en": "CM: under central localization and monotonicity, quadratic variations on the optimal face reduce, after rational restrictions, to one quadratic form of rank at most four.",
+      "hypotheses_en": "T=3,k=1 with mode groups 2+1. Monotonicity holds for a global optimum but must be assumed for a merely restricted problem. Factorized circuits are handled on their zero hyperplanes.",
+      "status_en": "A/X: reviewed conditional analytic proof with exact rational identities; no universal localization or compiled Lean scope."
+    },
+    {
+      "id": "FCL-162",
+      "statement_en": "CM: under the same hypotheses, optimal energy is algebraic of degree at most six.",
+      "hypotheses_en": "The minimax problem is projected onto a rational space and rational interval after quotienting the common kernel; finite singular endpoints are rational. No universal localization, irrationality example, or general implementation is claimed.",
+      "status_en": "A: reviewed conditional analytic proof; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-163",
+      "statement_en": "VF.1-2 give an exact feasibility criterion for V for the canonical T=3,k=1 profile with 2+1 mode groups. Positivity of all A categories is sufficient.",
+      "hypotheses_en": "r f_H is nonintegral and both layers have positive mass. This is feasibility only, not energetic localization.",
+      "status_en": "A/X: reviewed analytic feasibility proof with independently checked facets; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-164",
+      "statement_en": "VF.3 gives an infinite family of globally optimal canonical profiles for which V is empty, refuting universal canonical localization.",
+      "hypotheses_en": "Odd l>=3 with l not congruent to 1 mod 3, r=l+1, and an explicit CRT class. Forced mass outside V is at least 2(l-1)/[3l(l+1)]. VF.4 also supplies m=8,r=5,q≡19 (mod 45), with forced masses 1/15 and 7/9. These obstructions do not calculate optimal energies.",
+      "status_en": "CE/A/X: reviewed analytic infinite counterfamily and finite rational checks; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-165",
+      "statement_en": "CO.2: at the global category-invariant potential, every defined contrast lies in [0,1/(T-1)].",
+      "hypotheses_en": "Both categories are present within the same mode/type; omit zero-slope contrasts. No ordering between mode groups or localization on V follows.",
+      "status_en": "A/X: reviewed analytic proof with an independent rational certificate; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-166",
+      "statement_en": "CO.6: m=22,T=3,r=8,q≡29 (mod 42) has global energy 11419675/2704603 and coefficient 5036076675/435579017753. Its unique invariant coupling refutes separate-by-layer residual domination.",
+      "hypotheses_en": "PB, a full dual on 28 orbits, 15 positive weights, rank 15 for marginals plus stationarity, and connectivity on 66 vertices. Contrasts satisfy x=u and z=w; this does not refute their weak ordering.",
+      "status_en": "A/X/CE: reviewed analytic global proof and independent rational certificate; counterexample only to the stated residual domination. No compiled Lean instance theorem."
+    },
+    {
+      "id": "FCL-167",
+      "statement_en": "CO.5: PB convexity imposes s(D_S-D_A)>=0 for the population subgradient including multipliers from both layers.",
+      "hypotheses_en": "One may not substitute bare contrasts for the full derivatives. Complementing marks need not be realizable by a different IG class with the same parameters.",
+      "status_en": "A/X: reviewed analytic proof with an independent rational certificate; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-168",
+      "statement_en": "SA: if T-1 identical modes are constant within each type, B0 is optimal for the fixed profile. For canonical fractions 1/(T l) and 1-1/(T r), the global value is (2-m/(l r))/(T-1)+(T-1)^2 m/[T^2(T-2)l r+h(m-h)].",
+      "hypotheses_en": "T>=3. The fractions must actually be realizable in an IG class for the global PB conclusion. An explicit infinite family has T=3, odd l>=3 with l not congruent to 2 mod 3, r=l+2, and V empty in both layers. No general finite-q value.",
+      "status_en": "A/X: reviewed analytic proof with separate exact rational checks; no compiled Lean instance theorem identified."
+    },
+    {
+      "id": "FCL-169",
+      "statement_en": "RC.1: rational factorization of differences along edges of the active face guarantees a rational optimal dual potential; all optimal couplings form a rational polytope.",
+      "hypotheses_en": "P is compact and rational; the rational profile is invariant; B0 is positive definite on U. Each active circuit quadratic Q_D is zero or a product of rational linear forms. Density in the active region is essential.",
+      "status_en": "A/X: reviewed analytic proof with separate finite rational checks; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-170",
+      "statement_en": "RC.2-3: T-1 identical modes with at most three occupied categories and one singleton yield rational value, potential, and coupling. The PB application is global at T=3 when one category of the repeated group is absent; support uses at most 13 orbits if the singleton has at most four categories and delta is nonzero.",
+      "hypotheses_en": "T>=3 with each layer's marginals and 0<r<m. For the canonical application, T=3,k=1,0<h<m and nonintegral r f_H. Irrationality in this regime would require all four A categories positive and V feasible; no energetic localization follows.",
+      "status_en": "A/X: reviewed analytic conditional theorem with separate exact rational checks; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-171",
+      "statement_en": "OH: SA fractions 1/(T l) and 1-1/(T r) are impossible at every even horizon; every odd horizon T>=3 has infinitely many memories and IG classes realizing them.",
+      "hypotheses_en": "Use the explicit progression l, r=l+2, compatible congruences, and slope period T l r. SA gives an explicit global value and V empty in both layers. Finite checks do not replace the CRT proof.",
+      "status_en": "A/X: reviewed analytic arithmetic construction with separate finite exact checks; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-172",
+      "statement_en": "ID: for s=4+3n>=4, m=8s,T=3,r=5s,q≡19 (mod 45), global energy is 41s/64 and the coefficient is 83025/16777216. Every canonical-profile optimum lies in V, with unique potential p=(45/128)delta. The direct SA clone, of the same minimum norm, has strictly larger energy s*1021/1065.",
+      "hypotheses_en": "Exact family and layerwise marginals; beta_s=beta_4+(s-4)beta' is positive, a full dual covers 28 orbits, and the seed is q_s=90s+19. No general localization or dilation principle is inferred.",
+      "status_en": "A/X: reviewed analytic infinite-family proof with an independent rational certificate; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-173",
+      "statement_en": "CI: an explicit interval for each layer characterizes Cov(X,M) on the arithmetic minimum-variance face. Their weighted sum must contain (D/N)T l f_L(1-f_L) to attain AC. The condition is necessary for every minimum profile and globally sufficient when r f_H is integral. CI.6 computes the test and a compressed witness in time polynomial in full bit length with a constant number of rational operations.",
+      "hypotheses_en": "T>=3,N>0. Necessity does not depend on modal distribution; sufficiency uses the replicated PB profile. Equality has an explicit rational witness on at most eight orbits. Failure implies E_global>B_AC without giving the strict value.",
+      "status_en": "A/X: reviewed analytic criterion and complexity proof with separate rational checks; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-174",
+      "statement_en": "CI.5: d0=den(r f_H) divides T. The CI test is invariant under dilation (m,r)->(s m,s r); a multiple s of d0 attains AC exactly when the test passes. A negative test excludes AC for every integer dilation.",
+      "hypotheses_en": "Keep T and the q class fixed; fractions and slopes are unchanged, while N,D, and masses scale by s. A positive test is not sufficient when s is not a multiple of d0; the VF.4 obstruction remains.",
+      "status_en": "A/X: reviewed analytic dilation proof with separate rational checks; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-175",
+      "statement_en": "COX refutes global weak order x<=u,z<=w. In the class m=28,T=3,r=10,q≡93 (mod 135), the unique global potential has x-u=z-w=627/901876>0; E=2486187/450938 and C=45310758075/3880404462592.",
+      "hypotheses_en": "Canonical PB profile with eight positive categories and rare-layer masses mu_1=86/135, mu_2=97/135. This does not refute conditional central ordering.",
+      "status_en": "CE/A/X: reviewed analytic global counterexample with independent rational checking; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-176",
+      "statement_en": "OV: at T=3,k=1, if both mean mark counts lie outside (1,2) and ONE global optimum lies on V, then the global value and a globally optimal coupling are rational, without any weak-order assumption.",
+      "hypotheses_en": "Localization is explicitly required. The constructed rational potential is dual for the restricted problem; no global dual validity for that particular potential or localization of every optimum is asserted.",
+      "status_en": "A/X: reviewed conditional analytic proof with independent rational checking; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-177",
+      "statement_en": "FD.1: at T=3,k=1,h>0 with nonintegral r f_H, if a global invariant potential satisfies x,z,u>0 => x<=max(z,u) and z,x,w>0 => z<=max(x,w), then the value, an optimal potential, and an optimal coupling are rational. All optimal couplings form a rational polytope.",
+      "hypotheses_en": "Neither localization on V nor weak ordering is required. This criterion is sufficient but not necessary, as COX shows. Missing A categories are covered by RC; missing S categories by deleting columns.",
+      "status_en": "A/X: fully reviewed analytic proof with exact rational circuit classification; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-178",
+      "statement_en": "FD: at T=3,k=1,h>0 with nonintegral r f_H, global energy E and C_IG have algebraic degree at most six over Q, without localization on V or weak ordering.",
+      "hypotheses_en": "The complete classification has 115 circuits per layer. Rational restrictions contain an optimal potential; the image of variations has dimension at most one and rank at most four. Use the projected problem, not arbitrary inversion of the full Laplacian. Irrationality is not established by this bound.",
+      "status_en": "A/X: fully reviewed analytic proof with exact rational finite classification; no compiled Lean universal degree theorem."
+    },
+    {
+      "id": "FCL-179",
+      "statement_en": "AW: in the FD regime, an optimal global potential and an optimal global coupling exist in one real number field K of degree at most six. All optimal couplings of the fixed canonical profile form a polytope over K, and K-points are dense at fixed optimal support.",
+      "hypotheses_en": "T=3,k=1,h>0, nonintegral r f_H. At rational endpoints or constant energy, K=Q suffices. For a nonconstant interior minimum, K=Q(theta*) and [K:Q(E)]<=2. Rational energy alone does not imply rational witnesses here.",
+      "status_en": "A/X: fully reviewed analytic existence proof with separate exact abstract checks, not new IG instances; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-180",
+      "statement_en": "At three rounds, for every admissible IG parameter choice, the global value and optimal witnesses lie in a common real field of degree at most six. An invariant coupling can be chosen on at most 16 orbits.",
+      "hypotheses_en": "Four exhaustive branches: GM-ext for k=0 or 2, CG for k=1,h=0, RP/EP for k=1,h>0 with integral r f_H, and FD/AW otherwise. IT gives a canonical witness on at most nine types for C=1/81 already proved by CG when m=3r; no new boundary value.",
+      "status_en": "A/X: fully reviewed analytic corollary with seven independently checked rational witnesses; no compiled Lean theorem for this full three-round degree statement."
+    },
+    {
+      "id": "FCL-181",
+      "statement_en": "HM: three strict inequalities for each motif exactly characterize marginals and exposure of a usable hard face in layer 1. Motif 1000 requires 3f_L<2, 2alpha+rho<2, 3f_L+rho>1; motif 1110 requires 3f_L>1, 2alpha+rho>1, 3f_L+rho<3. Mirror tests apply to layer 2. Simultaneous failure suffices for global rationality.",
+      "hypotheses_en": "FD regime with all four A categories and both S categories of cube type present; the other S type may lack a category. This concerns a transport face exposed at a fixed potential, without energetic stationarity or an irrationality claim. Rationality criterion is sufficient only.",
+      "status_en": "A/X: fully reviewed analytic conditional criterion with an independent rational checker; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-182",
+      "statement_en": "ST: every global canonical saddle at T=3,k=1,h>0 obeys w>=1/2-x+h(x-z)/(3r) and u>=1/2-z-(m-h)(x-z)/(3l) for present singleton categories. A strict hard face with two usable pairs forces w=x; motifs P00/P11 at w=0 are energetically impossible. On P10, no mixed soft circuit survives. If u=z at an optimal potential, a common witness field of degree at most four suffices. With one hard pair, mixed soft connections force K!=L_h; their nonzero differences permit only u=z or x=u+z. Each equality, when actually established, gives degree at most four; both together yield rational global witnesses.",
+      "hypotheses_en": "T=3,k=1,0<h<m, canonical PB profile, all four A categories present. Each inequality needs both relevant S categories. The degree-four bound conditional on u=z requires that equality to hold. The face restriction does not exclude an accidental quadratic value. Neither localization on V nor IG irrationality is proved.",
+      "status_en": "A/X: fully reviewed analytic branch result with separately checked exact coefficients; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-183",
+      "statement_en": "CH: on branch 1000/P10 with soft triangle M2/P10, u=z and w=x, global stationarity reduces exactly to a rational critical polynomial of degree at most four and unique reconstruction of three masses. This branch is excluded for l=3n,r=5n,f=1/9,g=14/15, with s=-1 and n>=4 or s=+1 and n>=5, by forty strictly positive Bernstein coefficients.",
+      "hypotheses_en": "Canonical T=3,k=1,h>0 regime with eight present categories. The criterion includes A,B>0, 0<lambda<1, and feasibility of every reconstructed mass. The IG families have q≡19 (mod 45), with n≡1 (mod 3) for s=-1 and n≡2 (mod 3) for s=+1. Other supports are not excluded and no new global energy is computed.",
+      "status_en": "A/X: fully reviewed analytic branch proof with a frozen independent polynomial certificate; bounded support-family exclusion, not a universal degree theorem."
+    },
+    {
+      "id": "FCL-184",
+      "statement_en": "For the IG class m=8,T=3,r=3,q≡20 (mod 45), the global value and optimal witnesses are rational. An EY-type stationarity equation excludes the exposable layer-1 tetrahedron 1000; HM excludes 1110, and the missing S_H1 category makes layer 2 factorable.",
+      "hypotheses_en": "Canonical PB profile: l=5, a_L=a_H=1, s=-1, f=4/15, g=2/9, alpha=1/5, rho=1/3, alpha_S=2/5, rho_S=0. This is a classwise IG limit, not a finite-q result. No explicit energy or witness is calculated here. Bounds involving absent contrasts use a chosen extension, not a physical assertion for every extension.",
+      "status_en": "A/X: corrected and independently reviewed analytic proof with exact constant checks; no compiled Lean instance theorem."
+    },
+    {
+      "id": "FCL-185",
+      "statement_en": "HO: on strict exterior branch 1000/P2, the energy matrix is positive definite at every interior parameter. Stationarity reduces to the possible unique root of R'=2c(xy+zu)/3. Explicit masses and duals give a necessary-and-sufficient saddle criterion on this branch. Finite singular boundary limits are rational; a source outside the image gives an infinite limit.",
+      "hypotheses_en": "T=3,k=1,c,h>0, canonical PB profile, eight positive categories, mu_1<=1, x>max(z,u)>0, w>0, nu>0, and P2 feasibility. The result covers neither amputated tetrahedra, nu=0, motif 1110, nor branches outside P2.",
+      "status_en": "A/X: reviewed analytic branch theorem with an independent exact certificate; no global classification or compiled Lean scope."
+    },
+    {
+      "id": "FCL-186",
+      "statement_en": "RP36: in the rare/rare regime mu_1,mu_2<=1 with eight present categories, stationary projection onto y=0 is unique and rational, and its four contrasts are at least 1/4. A positive-definite Schur complement and a certificate of 2400 positive Bernstein coefficients cover the full continuous domain.",
+      "hypotheses_en": "T=3,k=1,c,h>0, canonical PB profile A2/S1, s=+/-1, l,r>=3. This is only the projection onto y=0; universal feasibility of the final stationarity equation is not proved. No universal global rationality follows.",
+      "status_en": "A/X: analytic argument with independent review and exact Bernstein reconstruction; projection result only, no compiled Lean scope."
+    },
+    {
+      "id": "FCL-187",
+      "statement_en": "OT36: both orientations of strict HO are excluded for m=13,T=3,r=5,q≡39 (mod 60). Boundary matrices are positive definite and the quadratic xy+zu is strictly positive at the left endpoint, so convexity excludes interior stationarity.",
+      "hypotheses_en": "Target fractions f=1/3,g=4/15, counts a=3,b=1,s=+1, and a formal mirror. Only strict 1000/P2 branches are covered. No new global value or global rationality is computed.",
+      "status_en": "A/X: analytic branch exclusion with exact rational checking; no compiled Lean instance theorem."
+    },
+    {
+      "id": "FCL-188",
+      "statement_en": "RF37: every eight-category rare/rare RP36 projection satisfies R_y(U1,L2)<=0<=R_y(L1,U2). Rational interpolation solves full stationarity, including means equal to one and degenerate rectangles.",
+      "hypotheses_en": "T=3,k=1,c,h>0, canonical PB A2/S1 profile, s=+/-1, strictly positive integer populations, mu_1=2f+g<=1 and mu_2=f+2g<=1. The enlarged continuous domain is covered exactly by two triangles and three size regions.",
+      "status_en": "A/X: independently reviewed analytic proof and exact rational certificate; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-189",
+      "statement_en": "RC37: in the eight-category rare/rare regime, an explicit rational formula gives global energy of the PB profile, with rational potential and coupling. Every optimal coupling, including noninvariant ones, has no co-occurrence and belongs to a rational polytope. Complementing marks yields the dense/dense regime.",
+      "hypotheses_en": "Assumptions of RF37. For a CP class, PB links the profile result to the global IG optimum. This is limiting energy, not an optimal finite-q kernel. A rational polytope need not consist only of rational points.",
+      "status_en": "A/X: independently reviewed analytic global-profile proof with an exact rational certificate; no compiled Lean scope identified."
+    },
+    {
+      "id": "FCL-190",
+      "statement_en": "RB37: the boundary with a missing singleton category admits the same global rational construction as RF37. Together with RC32 for at most three A categories, EP for identical modes, and mark complementation, every outer pair of means mu_1,mu_2 in [0,1] union [2,3] has rational global IG energy, constant C_IG, and witnesses. The full optimal polytope of the fixed canonical profile is rational.",
+      "hypotheses_en": "T=3,k=1,c,h>0 in canonical PB. The new A4, s=+1 boundary is a=1,l>=3,r>=4,f=2/(3l), 4/(3r)<=g<=(1-f)/2; mirror for s=-1. Omit empty categories before inversion. No localization on V is asserted for the A<=3 case.",
+      "status_en": "A/X: fully reviewed analytic classification with independent exact coefficient checks and mutation tests; no compiled Lean universal statement."
+    },
+    {
+      "id": "FCL-191",
+      "statement_en": "CC38 refutes both weak order x<=u,z<=w and equality x=u,z=w between mode groups even when both means are strictly central. The CP class m=19,T=3,r=9,q≡91 (mod 135) has a unique optimal potential with x-u=206409060/81848099501>0 and z=w>x. A second witness m=15,T=3,r=7,q≡21 (mod 28) lies on the central boundary.",
+      "hypotheses_en": "IG/CP/PB contract: action before observation, one encoder and transducer for every preparation and policy. These are limiting energies, not finite-q optimal kernels. Eight categories are present. The strict witness has mu_1=136/135 and mu_2=218/135.",
+      "status_en": "CE/A/X: analytically reviewed counterexamples with independent exact rational certificates; no compiled Lean instance theorem."
+    },
+    {
+      "id": "FCL-192",
+      "statement_en": "CU38: no global saddle with eight positive categories lies on CH branch 1000/P10 with x=w>z=u>0, y=x-z^2/x, and soft triangle 110/101/011/P10. Exclusion holds for all admissible integer parameters, not only the family l=3n,r=5n.",
+      "hypotheses_en": "T=3,k=1,c=2l-r>0,h=2r-l>0, with strictly positive integer populations A=(l-a,a,r-b,b), S=(l-a+s,a-s,r-b-s,b+s), l,r,a,b integers and s=+/-1. Preserve the CH support and equalities. The formal domain is broader than CP classes; IG/CP/PB applies only to realized classes.",
+      "status_en": "A/X: fully reviewed analytic support exclusion with independently reconstructed exact Bernstein certificates and bounded-domain checks; no compiled Lean theorem."
+    },
+    {
+      "id": "FCL-193",
+      "statement_en": "TP39.1-6 gives an exhaustive catalogue of 120 soft phases away from u=z for hard motifs 1000/P10 and 1110/P10. Masses are affine with compatibility equations; 72 cases have rank five, 48 have rank six, and eight have a one-dimensional kernel. When K is positive definite, stationary reduction is rational in one variable.",
+      "hypotheses_en": "T=3,k=1,l=m-r,c,h>0, canonical A2/S1 profile with eight positive categories; x=w>max(z,u)>0. Preserve the hard-motif equality and exposed support. This catalogue precedes removal of forced-zero masses. General inversion requires K>0; no general exclusion of an active soft-line collision.",
+      "status_en": "A/X: reviewed analytic finite phase classification with independent exact rational identities and bounded checks; no universal global exclusion or compiled Lean scope."
+    },
+    {
+      "id": "FCL-194",
+      "statement_en": "TP39.7 excludes a saddle whose coupling is contained in the soft support at price pi=lambda=z/x, with hard motif 1000/P10 or 1110/P10 and x=w>max(z,u)>0. It covers all admissible integer parameters with eight positive categories, including u=z and singular K. By support inclusion it also excludes both neighboring intervals, 24 noncollision phases.",
+      "hypotheses_en": "T=3,k=1,c,h>0, strictly positive integer populations A=(l-a,a,r-b,b), S=(l-a+s,a-s,r-b-s,b+s), with s=+/-1. Hard-motif equalities remain; zero masses are allowed. The neighboring intervals are p00<pi<min(p10,p01) for 1000 and max(p10,p01)<pi<p11 for 1110. Boundary events are covered only when all extra columns have zero mass.",
+      "status_en": "A/X: reviewed analytic support exclusion with independently checked exact Bernstein and geometric coverage certificates; no compiled Lean universal statement."
+    },
+    {
+      "id": "FCL-195",
+      "statement_en": "EG40: on the upper soft support at price pi=2lambda for hard motif 1000/P10, every global saddle with two usable pairs must have lambda<1/4. Thus nu<=lambda is excluded, including equality, as is the complementary 1110 support. Singular reduced matrices are included.",
+      "hypotheses_en": "T=3,k=1,c=2l-r>0,h=2r-l>0, eight positive integer population categories, s=+/-1, X=x=w>max(z,u)>0, lambda=z/X, nu=u/X. The soft coupling is contained in cube 110/101/011/111 and lines 20/21. At other events, extra cells must be zero for this result to apply.",
+      "status_en": "A/X: reviewed analytic branch exclusion with independently checked exact polynomial identities and domain coverage; no compiled Lean scope."
+    },
+    {
+      "id": "FCL-196",
+      "statement_en": "CL40.3: no global saddle of hard motif 1000/P10 with x=w>max(z,u)>0 and u<=z can have its soft coupling contained in support p10/A>B, for either triangle or sign. The complementary 1110/p01 support is also excluded. Singular matrices and collisions under contained support are included.",
+      "hypotheses_en": "T=3,k=1,c,h>0 with eight positive integer populations. Soft support: lower cube 100/110/101 or upper cube 110/101/011, with lines 10/20/11. Zero masses are allowed. At u=z, additional collision columns must be zero. No conclusion for u>z or a fully active collision.",
+      "status_en": "A/X: reviewed analytic support exclusion with independently reconstructed exact certificates, inverse identities, and geometric coverage; no compiled Lean statement."
+    },
+    {
+      "id": "FCL-197",
+      "statement_en": "CL41.1: no global saddle of 1000/P10 with x=w>max(z,u)>0 and u<=z is supported on soft support p01/A>B. Its sub-supports and complementary 1110/p10 are excluded, including zero masses and singular K.",
+      "hypotheses_en": "T=3,k=1,c,h>0, eight strictly positive integer populations, s=+/-1; lower cube 100/110/101 or upper cube 110/101/011, with lines 10/01/11. At u=z, extra collision columns must be zero. No result for u>z or a fully active collision.",
+      "status_en": "A/X: reviewed analytic support exclusion with independently reconstructed exact certificates and geometry; no compiled Lean statement."
+    },
+    {
+      "id": "FCL-198",
+      "statement_en": "LD42: the projected determinant D is strictly positive for lambda in [0,1) on both lower supports pi0/p00. Inversion of the reduced y-system is therefore valid; this proves neither admissibility nor positive definiteness of the 4x4 matrix.",
+      "hypotheses_en": "T=3,k=1,c=2l-r>0,h=2r-l>0, s=+/-1, eight positive integer populations; motif 1000/P10, x=w=X>max(z,u)>0, lambda=z/X, nu=u/X. The soft support is contained in pi0 or p00 of the lower triangle, allowing zero masses. Both orders and nu=lambda are covered; complementation gives 1110/twoA,p11.",
+      "status_en": "A/X: reviewed analytic determinant proof with independent exact coefficient and geometric checks; no compiled Lean scope."
+    },
+    {
+      "id": "FCL-199",
+      "statement_en": "LP42: for a fixed profile, C=N' D-N D' has at most one root in (0,1), existing exactly when C(1)<0. It is simple and lies in (1/2,1). Full stationarity on the lower supports must use that root, whose admissibility remains open.",
+      "hypotheses_en": "T=3,k=1,c=2l-r>0,h=2r-l>0, s=+/-1, eight positive integer populations; motif 1000/P10, x=w=X>max(z,u)>0, lambda=z/X, nu=u/X. Soft support contained in lower pi0 or p00 with zero masses allowed. Both orders and nu=lambda are covered; complementation gives 1110/twoA,p11.",
+      "status_en": "A/X: reviewed analytic fixed-profile root analysis with independently checked exact coefficients, endpoint, and coverage; not an existence proof of a saddle or a compiled Lean theorem."
+    },
+    {
+      "id": "FCL-200",
+      "statement_en": "The strong conjecture C>0 throughout lambda in (0,1) is refuted on each lower support by a genuine IG fraction class. The checked points have nu>1 and are not admissible saddles.",
+      "hypotheses_en": "For pi0: (l,r,a,b,s)=(28,55,15,2,-1), Q≡1380 (mod 2310). For p00: (330001,462001,113333,151667,-1), Q≡200105441376 (mod 457382376003). Evaluations use lambda=1 and 999999/1000000 in the normalized CL40 reduced model.",
+      "status_en": "CE/X: exact rational evaluations with directly checked schedule classes. They refute only the strong sign conjecture; no global saddle or energy conclusion follows."
+    },
+    {
+      "id": "FCL-201",
+      "statement_en": "LB43: no complete stationary coupling of motif 1000/P10 with x=w>max(z,u)>0 can be supported on lower soft supports pi0 or p00. Both contrast orders, collision nu=lambda, zero masses, sub-supports, and complementary upper supports 1110/twoA,p11 are included.",
+      "hypotheses_en": "T=3,k=1,c=2l-r>0,h=2r-l>0,s=+/-1, eight positive integer populations. Soft supports are cube 000/100/010/001 with lines 00/01, or cube 100/010/001 with lines 00/10/01. Extra columns at another price, missing categories, and a single hard pair are outside scope.",
+      "status_en": "A/X: independently reviewed analytic support exclusion with exact polynomial and boundary certificates; no compiled Lean universal statement."
+    },
+    {
+      "id": "FCL-202",
+      "statement_en": "MD44: the projected-system determinant on soft support p10/A<B is strictly positive for every lambda in [0,1] on all four required domains (two triangles and s=+/-1).",
+      "hypotheses_en": "T=3,k=1,c=2l-r>0,h=2r-l>0; eight positive integer populations; hard motif 1000/P10, x=w=X>max(z,u)>0 and nu>lambda. Soft support contained in p10/A<B, with zero masses allowed. Normalization is Mhat=9pq(p+q)M and bhat=3pq b.",
+      "status_en": "A/X: reviewed analytic determinant proof with independent exact model and coverage checks; determinant positivity alone does not prove a global exclusion."
+    },
+    {
+      "id": "FCL-203",
+      "statement_en": "MP45 excludes a global saddle of 1000/P10 with lambda<nu, sign s=-1, and the upper soft triangle from p10/A<B and its sub-supports. The complementary 1110 case with s=+1, lower triangle, p01/A<B is also excluded.",
+      "hypotheses_en": "T=3,k=1,c=2l-r>0,h=2r-l>0, eight positive integer populations, x=w=X>max(z,u)>0. Zero masses are allowed. Physical ST bounds and X<=1/2 are necessary. A lambda=nu collision is covered only for contained supports without extra active columns.",
+      "status_en": "A/X: reviewed analytic signed-branch exclusion with independent exact coefficient and coverage checks; no compiled Lean scope."
+    },
+    {
+      "id": "FCL-204",
+      "statement_en": "MS46 excludes the 1000/P10, p10/A<B saddle regionally on 17 lower/s=-1 simplices and 11 upper/s=+1 simplices, with a complementary marked-case transfer.",
+      "hypotheses_en": "T=3,k=1,c,h>0, eight positive integer populations, x=w=X>u>z>0, ST and X<=1/2. Zero masses and contained sub-supports are allowed. Only the explicitly listed regions are covered, not the remaining simplices.",
+      "status_en": "A/X: reviewed regional analytic exclusion with independent exact checks; no new full integer phase exclusion or compiled Lean scope."
+    },
+    {
+      "id": "FCL-205",
+      "statement_en": "MR46 excludes the lower/s=+1 p10/A<B branch of 1000/P10 on simplex 0 of its marginal domain and on the complementary region.",
+      "hypotheses_en": "Same physical contract as MS46, restricted to the simplex with vertices 0,1,2,3,4 in the lower/s=+1 domain; 1/3<nu<1. Simplex 1 and fully active collisions remain separate.",
+      "status_en": "A/X: reviewed regional analytic exclusion with independent exact model and coverage checks; no compiled Lean scope."
+    },
+    {
+      "id": "FCL-206",
+      "statement_en": "ML47 completely excludes the middle 1000/P10, p10/A<B, lower/s=+1 branch and its complementary 1110/p01 upper/s=-1 branch.",
+      "hypotheses_en": "T=3,k=1, eight positive integer populations, c,h>0, x=w=X>u>z>0, ST and X<=1/2. Zero masses and contained sub-supports are allowed. Fully active collisions lie outside strict lambda<nu.",
+      "status_en": "A/X: reviewed analytic branch exclusion with independent exact coefficients and boundary checks; no compiled Lean scope."
+    },
+    {
+      "id": "FCL-207",
+      "statement_en": "MH48 completely excludes p10/A<B in the upper/s=+1 branch of 1000/P10; with MS46 it also excludes complementary 1110/p01 lower/s=-1.",
+      "hypotheses_en": "T=3,k=1,c,h>0, eight positive integer populations, x=w=X>u>z>0, ST. Zero masses and contained sub-supports are allowed; fully active collisions remain separate.",
+      "status_en": "A/X: reviewed analytic support exclusion with independently reconstructed exact certificates; no compiled Lean scope."
+    },
+    {
+      "id": "FCL-208",
+      "statement_en": "P11H48 excludes upper soft support p11 for both signs and both orders under motif 1000/P10 and its complement.",
+      "hypotheses_en": "T=3,k=1,c,h>0, eight positive integer populations, x=w=X>max(z,u)>0, y=X-zu/X. Soft support is contained in p11 and zero masses are allowed. The z=u collision is covered only with contained support, not with extra active columns.",
+      "status_en": "A/X: independently reviewed analytic support exclusion with exact count-model and geometry checks; no compiled Lean scope."
+    },
+    {
+      "id": "FCL-209",
+      "statement_en": "ML49, together with MS46, completely excludes p10/A<B in the lower/s=-1 branch by a quadratic mass constraint without division.",
+      "hypotheses_en": "IG/CP interface unchanged; T=3,k=1,c,h>0, eight positive integer populations, hard motif 1000/P10 or its complement, x=w=X>u>z>0. Soft support contained in the theorem's support; zero masses allowed.",
+      "status_en": "A/X: analytic support exclusion with independent exact rational certificate; no compiled Lean scope."
+    },
+    {
+      "id": "FCL-210",
+      "statement_en": "P01L49 excludes lower p01/A<B on all 17 required maps.",
+      "hypotheses_en": "IG/CP interface unchanged; T=3,k=1,c,h>0, eight positive integer populations, hard motif 1000/P10 or its complement, x=w=X>u>z>0. Soft support contained in the theorem's support; zero masses allowed.",
+      "status_en": "A/X: analytic finite-map exclusion with independently reconstructed exact coefficients and geometry; no compiled Lean scope."
+    },
+    {
+      "id": "FCL-211",
+      "statement_en": "P01H49 excludes upper p01/A<B for both signs, using line-11 and cube-001 correctors.",
+      "hypotheses_en": "IG/CP interface unchanged; T=3,k=1,c,h>0, eight positive integer populations, hard motif 1000/P10 or its complement, x=w=X>u>z>0. Soft support contained in the theorem's support; zero masses allowed.",
+      "status_en": "A/X: independently reviewed analytic support exclusion with exact projection and marginal identities; no compiled Lean scope."
+    },
+    {
+      "id": "FCL-212",
+      "statement_en": "EX49 excludes extreme upper support twoA for both signs and all orders by the contradiction X>=2/3 and X<=1/2.",
+      "hypotheses_en": "IG/CP interface unchanged; T=3,k=1,c,h>0, eight positive integer populations, hard motif 1000/P10 or its complement, x=w=X>max(z,u)>0. Soft support contained in cube 110/101/011/111 and lines 20/21; zero masses allowed.",
+      "status_en": "A/X: reviewed analytic support exclusion with independently reconstructed rational identities. Together with ML49, P01L49, and P01H49, it closes noncollision cases in that catalogue; no compiled Lean scope."
+    },
+    {
+      "id": "FCL-213",
+      "statement_en": "LC50 excludes the full lower collision support u=z, including all four soft lines and their free mass.",
+      "hypotheses_en": "IG/CP interface unchanged; T=3,k=1,c,h>0, eight positive integer populations, TP39 contract: hard motif 1000/P10 or complementary 1110, x=w=X>max(z,u)>0. Zero masses and singular matrices are allowed. Set u=z=lambda X with 0<lambda<1; soft support is cube 100/110/101 plus lines 10/20/01/11, or its complement.",
+      "status_en": "A/X: independently reviewed analytic full-collision exclusion with exact certificates and parametric-face coverage; no compiled Lean scope."
+    },
+    {
+      "id": "FCL-214",
+      "statement_en": "TP50 completely excludes the two-hard-pair branch under TP39, including collisions.",
+      "hypotheses_en": "IG/CP interface unchanged; T=3,k=1,c,h>0, eight positive integer populations, hard motif 1000/P10 or complementary 1110, x=w=X>max(z,u)>0. Zero masses and singular matrices are allowed. Soft support may be any exposed support in the TP39 catalogue.",
+      "status_en": "A/X: analytic synthesis with exact coverage and Farkas checks, independently reviewed. It closes only this two-hard-pair branch, not all possible hard faces; no compiled Lean scope."
+    },
+    {
+      "id": "FCL-215",
+      "statement_en": "SP51 inserts tight line columns and reduces mixed soft connections for a single hard pair. One soft connection determines a unique fiber; two distinct connections force u=z and soft P10.",
+      "hypotheses_en": "Keep IG/CP/PB. T=3,k=1,c,h>0, eight positive populations, a strictly hard layer 1 with x>max(z,u)>0, tetrahedron 1000 or 1110 having four usable columns, and exactly one usable hard pair.",
+      "status_en": "A/X: reviewed analytic single-pair reduction with exact rank, direction, and collision checks; no compiled Lean scope."
+    },
+    {
+      "id": "FCL-216",
+      "statement_en": "SC51 completely enumerates soft supports through two triangles and weak extensions of eight thresholds, without imposing w=x.",
+      "hypotheses_en": "Keep IG/CP/PB with the same positive categories; hard layer 1 has motif 1000, 0<a=z/x<1, b=u/x<1, t=w/x>0, and one hard pair (epsilon_h,L_h) with y/x=epsilon_h+L_h t-ab. General complement gives motif 1110.",
+      "status_en": "A/X: reviewed analytic bounded combinatorial classification with independent exact phase/support checks; it is not a universal energetic exclusion or compiled Lean theorem."
+    },
+    {
+      "id": "FCL-217",
+      "statement_en": "CK51 exactly classifies the freedoms of 64 seven- or eight-column SC51 soft supports and their vanishing after rational restrictions.",
+      "hypotheses_en": "SP51/SC51 contract with z>0. Circuit implications require exposure of the support being studied; one may not transfer a super-support circuit to a sub-support that does not expose it. Two pure-cube supports are excluded from the single-hard-pair branch, leaving 62 super-supports without a feasibility claim.",
+      "status_en": "A/X: independently reviewed exact finite circuit classification (78 minimal circuits and 14 distinct rational forms); no general feasibility or compiled Lean claim."
+    },
+    {
+      "id": "FCL-218",
+      "statement_en": "D6: for m=16,T=3,r=10 and q≡7 (mod 45), the asymptotic IG constant is algebraic of degree exactly six. Thus universal rationality fails and the FD degree-six bound is attained.",
+      "hypotheses_en": "Uniform IG/CP contract with fixed parameters and q tending to infinity in the stated class; preserve each layer's marginals. The conclusion depends on analytic IG, CP, and PB theorems and exact algebraic certificates.",
+      "status_en": "A/X/L within certified scope: analytic proof and two independent exact reconstructions; the D6 core has compiled Lean formalization. Historical priority is unestablished."
+    },
+    {
+      "id": "FCL-219",
+      "statement_en": "AR52 gives an exact generalized-CRT criterion for realization of canonical three-round A2/S1 population counts by a CP class.",
+      "hypotheses_en": "T=3,k=1,c=2l-r>0,h=2r-l>0, eight positive populations, s=+/-1. A numerical candidate failing parity is excluded before any IG claim.",
+      "status_en": "A/X: independently reviewed analytic congruence proof with a bounded exact scan (1376 profiles and 79392 residues); the scan is not the universal proof."
+    },
+    {
+      "id": "FCL-220",
+      "statement_en": "NP53.1-4 describes the collective field containing Q(E*) and a quantitative obstruction to attaining the optimal D6 IG coefficient with any fixed integer increment: separation is at least kappa N^-270 at fixed denominator.",
+      "hypotheses_en": "Uniform IG/CP contract; m=16,T=3,r=10,q≡7 (mod 45), fixed parameters. Periodicity concerns the construction in q, not the time coordinate. Include singularities and non-estimability.",
+      "status_en": "A/X/Lp: reviewed analytic proof and exact targeted field checks. Lean compiles NP53.1 for eventual CP optimal D6 couplings, affine rigidity, and den^-6 separation; complete NP53.2-4 remain open in Lean."
+    },
+    {
+      "id": "FCL-221",
+      "statement_en": "NP53.5-6: no infinite subset of the graph of exactly optimal D6 schedules is semilinear or definable in additive Presburger arithmetic.",
+      "hypotheses_en": "Uniform IG/CP contract; m=16,T=3,r=10,q≡7 (mod 45), with fixed parameters. Periodicity concerns construction in q, not time.",
+      "status_en": "A/X: independently reviewed analytic proof with targeted exact arithmetic and field checks, including singular and non-estimable cases; no complete compiled Lean NP53.5-6 proof claimed."
+    },
+    {
+      "id": "FCL-222",
+      "statement_en": "Q54: the minimum of a coercive finite maximum of rational polynomials of degree at most two on R^k is algebraic of degree at most max_a 2^a binom(k,a), including degeneracies.",
+      "hypotheses_en": "The family is finite with rational coefficients and the maximum is coercive. Individual convexity is unnecessary; k=0 is direct.",
+      "status_en": "A: independently reviewed analytic degree lemma. Provenance and finite arithmetic were audited; no universal computed certificate or compiled Lean theorem."
+    },
+    {
+      "id": "FCL-223",
+      "statement_en": "DG54: every global asymptotic IG constant has algebraic degree at most 32, uniformly in m,T,r and the CP class.",
+      "hypotheses_en": "Uniform IG/CP/PB contract; fix m,T>=2 and 0<r<m before q tends to infinity in a CP class. T does not vary with q in this limit.",
+      "status_en": "A: independently reviewed analytic bound and IG connection; no universal computed certificate or compiled Lean theorem."
+    },
+    {
+      "id": "FCL-224",
+      "statement_en": "JT55: a coercive finite maximum of rational polynomials of degree at most two on R^k has a minimizer whose JOINT field, including its value, has degree at most max_a 2^a binom(k,a).",
+      "hypotheses_en": "Finite family and coercivity of its maximum; no individual convexity required. The assertion concerns one minimizer, not all minimizers.",
+      "status_en": "A: independently reviewed analytic joint-field theorem, including zero and singular cases. No universal mechanical proof or compiled Lean statement."
+    },
+    {
+      "id": "FCL-225",
+      "statement_en": "UW55: at every admissible IG horizon, an optimal potential and coupling lie in one real field K of degree at most 32, with coupling on at most 16 orbits. The polytope of all optima at a FIXED canonical profile is defined over K, has vertices in K, and has dense K-points at fixed support.",
+      "hypotheses_en": "IG/CP/PB contract; m,T>=2 and 0<r<m fixed before q tends to infinity within a class. The polytope concerns one canonical profile, including its noninvariant couplings.",
+      "status_en": "A: independently reviewed analytic joint-witness theorem; no universal mechanical certificate or compiled Lean theorem."
+    },
+    {
+      "id": "FCL-226",
+      "statement_en": "CR55 finds a seven-orbit circuit in the layer-2 four-round 2+2-group setting for which the quadratic variation sum_c d_c c c^T has rank exactly five.",
+      "hypotheses_en": "Abstract categorical transport, with two counts in each group and two high coordinates per cell. The constructed marginals are not claimed to come from IG/CP.",
+      "status_en": "X: bounded exact discovery with an independent integer-determinant check; not an IG saddle, universal proof, or compiled Lean theorem."
+    },
+    {
+      "id": "FCL-227",
+      "statement_en": "CR56: the CR55 circuit has positive CP marginals but cannot itself be the exact tight support of a quadratic minorant: an eighth orbit is forced. Its bilinear compression at exposing potentials has rank three; nontrivial weak saturation may remain possible.",
+      "hypotheses_en": "Unchanged IG/CP/PB contract; two groups of two modes, nonempty L0,L1,H0,H1 categories, layer 2, and the UD.4 lower dual.",
+      "status_en": "A/X: analytic obstruction plus separate exact finite certificates, independently reconstructed. No global energy saddle or compiled Lean theorem is claimed."
+    },
+    {
+      "id": "FCL-228",
+      "statement_en": "EF56 constructs a different seven-orbit circuit of rank-five quadratic variation, with positive CP marginals m=9,T=4,r=5,q≡6 (mod 40), strictly exposed by a lower minorant of cost (c·x)^2. Seven slacks vanish and 27 are strictly positive in Q(t), where 303t^2-168t+5=0.",
+      "hypotheses_en": "Unchanged IG/CP/PB contract; two groups of two modes, nonempty L0,L1,H0,H1 categories, layer 2, and UD.4 lower dual. Exposure does not establish an energy-optimal global saddle.",
+      "status_en": "A/X: analytic construction with independent exact finite certificates; no global optimality or compiled Lean claim."
+    },
+    {
+      "id": "FCL-229",
+      "statement_en": "SO57: the canonical profile m=9,T=4,r=5,q≡6 (mod 40) has exactly E=16854/7949 and C_IG=4494400/558234423, with a rational 16-orbit coupling and a unique optimal potential. Every completion on the closed EF56 face is separated by at least 15730400/63186601 in energy.",
+      "hypotheses_en": "IG/CP/PB with m=9,T=4,r=5 fixed before q tends to infinity in class 6 mod 40. Preserve separate marginals for layers 2 and 3; include noninvariant couplings.",
+      "status_en": "A/X: analytic global proof with independent exact finite checks; EF56's exposed circuit is not a global energy optimum. No compiled Lean instance theorem."
+    },
+    {
+      "id": "FCL-230",
+      "statement_en": "EE57: no energy-optimal potential can have all seven EF56 orbits simultaneously tight, and no optimal coupling can assign strictly positive aggregate mass to all seven.",
+      "hypotheses_en": "IG/CP/PB at T=4 with 2+2 groups, eight nonempty categories, and equal same-type mark marginals by layer. This result alone does not exclude six-orbit endpoints.",
+      "status_en": "A/X: analytic exclusion with independent exact finite checks; no compiled Lean scope."
+    },
+    {
+      "id": "FCL-231",
+      "statement_en": "NS58: the profile m=23,T=5,r=10,q≡81 (mod 325) has a unique nonscalar globally optimal potential, rational energy 704326304/218700093, and IG constant 37197232930000/12668659314119091. Both layer means are strictly central: 1<mu<T-1.",
+      "hypotheses_en": "IG/CP/PB contract; fix m=23,T=5,r=10 before q tends to infinity in class 81 mod 325. Use the canonical 2+3 profile with eight nonempty categories, preserve separate marginals, and include noninvariant couplings.",
+      "status_en": "A/X: analytic proof and distinct finite rational certificate, independently checking marginals, stationarity, and the full dual; no compiled Lean theorem."
+    },
+    {
+      "id": "FCL-232",
+      "statement_en": "O59: the constraint y=(h_AH0-h_AL0)-(h_BH0-h_BL0)=0 does not universally preserve IG optima, even with eight positive categories. Two CP classes have unique optimal potentials with y≠0: m=29,T=5,r=23,q≡287 (mod 345), and the NS58 complement m=23,T=5,r=10,q≡229 (mod 325).",
+      "hypotheses_en": "IG/CP/PB contract; fix m,T,r before q tends to infinity. Preserve separate marginals and canonical profiles; specify group order to determine the sign of y.",
+      "status_en": "A/X: analytic proof and separate finite rational certificates with independent countercheck; no compiled Lean theorem."
+    },
+    {
+      "id": "FCL-233",
+      "statement_en": "Local sufficient criterion: four columns forming a tight rectangle with strictly positive contrast force y=0 or Y=0. For the CT29 projected potential divided by 8, every completion of the exposed face violates AL stationarity by at least 151/640. An optimum in H0∪H1 has degree at most 12; universal coverage is not proved.",
+      "hypotheses_en": "IG/CP/PB contract with separate layer marginals. Rectangles lie in one layer and under one minorant. The fixed CT29 potential has m=9,T=3,r=4,q≡6 (mod 10). The degree-12 bound is conditional on existence of an aligned optimum.",
+      "status_en": "A/X conditional: local analytic criteria and exact finite witness checks; no general coverage or compiled Lean theorem."
+    },
+    {
+      "id": "FCL-234",
+      "statement_en": "R61: no positive rescaling of the CT29 projected potential divided by 8 is an optimal energy potential. AL and AH transport-face contrast responses differ by at least 281/384, preventing simultaneous stationarity.",
+      "hypotheses_en": "IG/CP/PB with m=9,T=3,r=4,q≡6 (mod 10), populations (4,1,1,3;3,2,2,2), groups 2+1, fixed direction v, and every scale s>0. Preserve every layer margin; noninvariant couplings are included by averaging.",
+      "status_en": "A/X: analytic ray-rejection proof and 16 exact certificates without a solver; universal coverage and compiled Lean proof remain open."
+    },
+    {
+      "id": "FCL-235",
+      "statement_en": "Among the 120 archived CP profiles of round 62, the four strict pure-cube cards 78,79,218,219 cannot be stationary: 450 cards have impossible margins, and the remaining 30 are excluded by exact rational polynomial signs. This is finite, not uniform.",
+      "hypotheses_en": "IG/CP/PB, T=3, 2+1 groups, eight positive categories, hard motif 1000, w=x, 0<u<x and 0<z<x. Only profiles in experiments/round62_search/projected.json are quantified.",
+      "status_en": "X bounded finite: independently reconstructed exact rational rejection for the archived scan; no general exclusion or compiled Lean theorem. These 450 rejected cards differ from the 450 OPEN closure obligations of FCL-261."
+    },
+    {
+      "id": "FCL-236",
+      "statement_en": "PC62.79: no canonical global energy saddle under the strict pure-cube 1000 contract can use soft card 79, for either sign, including zero masses and singular matrices.",
+      "hypotheses_en": "IG/CP/PB, T=3, groups A2/S1, eight positive integer populations, 2l>r and 2r>l, x=w>max(z,u)>0, y=-zu/x; hard and soft supports are specified in card79_obstruction.md.",
+      "status_en": "A/X: uniform analytic obstruction for this card, with independent symbolic and matrix reconstructions and targeted exact checks; no compiled Lean theorem."
+    },
+    {
+      "id": "FCL-237",
+      "statement_en": "PC63.218–219: neither strict pure-cube card 218 nor 219 can support a canonical global energy saddle, for either sign; zero masses and singular matrices are covered.",
+      "hypotheses_en": "IG/CP/PB, T=3, groups A2/S1, eight positive integer populations, 2l>r and 2r>l, x=w=X>max(z,u)>0, y=2X-zu/X; supports are specified in uniform_obstruction.md.",
+      "status_en": "A/X: uniform conditional-support analytic proof, independently reconstructed categorically and geometrically; no compiled Lean theorem."
+    },
+    {
+      "id": "FCL-238",
+      "statement_en": "PC63.78 excludes strict pure-cube card 78 for both signs in CP classes. Together with PC62.79 and PC63.218–219, all four studied pure-cube 1000 cards are uniformly excluded; this does not cover every one-usable-hard-pair face.",
+      "hypotheses_en": "IG/CP/PB, T=3, groups A2/S1, eight positive integer populations, 2l>r and 2r>l, x=w=X>max(z,u)>0, y=-zu/X; card78_obstruction.md specifies the supports. Zero masses and singular matrices are allowed; CP realizability is needed for the arithmetic rejection r=3.",
+      "status_en": "A/X: uniform analytic card obstruction plus exact rational Bernstein/geometry checks; universal alignment and compiled Lean proof remain open."
+    },
+    {
+      "id": "FCL-239",
+      "statement_en": "DL65 excludes the seven SC51 double-link cards 58,59,116,117,167,196,197 for both signs as global energy saddles in the strictly hard 1000 branch with one usable hard pair.",
+      "hypotheses_en": "IG/CP/PB, T=3, eight positive integer populations, same encoder/transducer and quantifiers, circuit equalities imposed, x>max(z,u)>0 and w>0. Zero masses and singular matrices are allowed.",
+      "status_en": "A/X: reviewed analytic card exclusions with independent exact rational reconstructions and finite sign-cell coverage; no compiled Lean theorem or universal alignment."
+    },
+    {
+      "id": "FCL-240",
+      "statement_en": "PL66 excludes pure-line SC51 cards 166,194,195 for both signs as global energy saddles in the strictly hard 1000 branch with one usable hard pair. Margin constraints also exclude 57−; at this milestone 57+ and 56± remained open.",
+      "hypotheses_en": "IG/CP/PB, T=3, eight positive integer populations, c=2l-r>0 and h=2r-l>0, common encoder/transducer, preparations and policies, all circuits tight, u=z=aX with 0<a<1 and w>0. Zero masses and singular matrices allowed.",
+      "status_en": "A/X: reviewed analytic card exclusions and exact rational coverage; the historical open-card status was superseded by FCL-241. No compiled Lean theorem or universal H0∪H1 coverage."
+    },
+    {
+      "id": "FCL-241",
+      "statement_en": "PL67 excludes pure-line SC51 cards 56 and 57 for both signs as global energy saddles in the strictly hard 1000 branch with one usable hard pair.",
+      "hypotheses_en": "IG/CP/PB, T=3, eight positive integer populations, c=2l-r>0 and h=2r-l>0, common encoder/transducer, preparations and policies; seven soft columns tight, u=z=aX, hard 00, X>max(z,u)>0. Zero masses and singular matrices allowed.",
+      "status_en": "A/X: reviewed analytic card exclusions with independent exact coverage and transformation checks; no compiled Lean theorem or universal H0∪H1 coverage."
+    },
+    {
+      "id": "FCL-242",
+      "statement_en": "PL68 excludes pure-line SC51 cards 54 and 55 for both signs as global energy saddles in the strictly hard 1000 branch with one usable hard pair.",
+      "hypotheses_en": "IG/CP/PB, T=3, eight positive integer populations, c=2l-r>0 and h=2r-l>0, common encoder/transducer, preparations and policies; seven soft columns tight and u=z=aX. CO excludes hard 00; hard 01 remains with 1/2≤a<1 and 1/2≤t≤1-a+a². Zero masses and singular matrices allowed.",
+      "status_en": "A/X: reviewed analytic card exclusions with independent exact local matrices, coverage, and Bernstein basis checks; 114/115 remained open at this milestone. No compiled Lean theorem."
+    },
+    {
+      "id": "FCL-243",
+      "statement_en": "PL69: any global saddle among pure-line cards 114/115 must lie in 114−, 114+, or 115+, with hard 10, t>1, and l≠r.",
+      "hypotheses_en": "IG/CP/PB, T=3, eight positive integer populations, c=2l-r>0 and h=2r-l>0; strictly hard 1000 with exactly one usable hard pair, seven soft columns tight for the same dual, u=z=aX. Zero masses and singular matrices allowed.",
+      "status_en": "A/X: reviewed analytic necessary reduction with independent exact coverage; it is not a saddle existence claim. Later exclusions FCL-244/245 supersede the historical remaining branches; no compiled Lean theorem."
+    },
+    {
+      "id": "FCL-244",
+      "statement_en": "PL70 uniformly excludes pure-line cards 114+ and 115+ as global energy saddles. Together with PL66–PL69, only 114− with hard 10, t>1, l≠r remained open among the nine pure-line labels at this milestone.",
+      "hypotheses_en": "IG/CP/PB, T=3, eight positive integer populations, c=2l-r>0 and h=2r-l>0; strictly hard 1000, exactly one usable hard pair, seven soft columns tight for the same dual, u=z=aX. Zero masses and singular matrices allowed; no automatic transfer to sub-supports.",
+      "status_en": "A/X: reviewed analytic exclusion with exact finite coverage; the 114− branch was later excluded by FCL-245. No compiled Lean theorem."
+    },
+    {
+      "id": "FCL-245",
+      "statement_en": "PL71 uniformly excludes 114− as a global energy saddle. With PL66–PL70, the nine pure-line labels 54,55,56,57,114,115,166,194,195 are excluded under the seven-tight-soft-column contract.",
+      "hypotheses_en": "IG/CP/PB, T=3, eight STRICTLY positive integer populations, c=2l-r>0 and h=2r-l>0, strictly hard 1000, exactly one usable hard pair, seven soft columns tight for the same dual. Zero coupling masses and singular matrices allowed; no automatic transfer to sub-supports. Common encoder/transducer, every preparation and adaptive policy, action before observation, only initial hidden label, m persistent states, external clock, no free persistent seed; fix m,T,r and CP class before the IG limit.",
+      "status_en": "A/X: reviewed uniform analytic exclusion with independent exact rational Bernstein and physical-domain certificates; no compiled Lean theorem. Other H0∪H1, mixed, and absent-population branches remain separate."
+    },
+    {
+      "id": "FCL-246",
+      "statement_en": "CO72 uniformly excludes the 12 mixed cards 50,52,53,74,75,76,77,107,108,163,172,173 using CO conditional means. MX72 reconstructs all 14 masses with two independent contrasts.",
+      "hypotheses_en": "IG/CP/PB, T=3, eight STRICTLY positive integer populations, c=2l-r>0 and h=2r-l>0, strictly hard 1000, exactly one usable hard pair, seven soft columns tight for the same dual. Zero coupling masses and singular matrices allowed. Common encoder/transducer for every preparation and adaptive policy, action before observation, only initial hidden label, m persistent states, external clock, no free persistent seed; fix m,T,r and CP class before the IG limit. Claims concern limiting couplings, not finite-size kernel optimality.",
+      "status_en": "A/X: reviewed uniform conditional-support analytic obstruction and independent exact rational reconstruction; no compiled Lean theorem or universal mixed-support exclusion."
+    },
+    {
+      "id": "FCL-247",
+      "statement_en": "Three finite rational counterexamples refute weakened transfers: marginal-only rather than joint laws in the replica lemma; fixing one seed uniformly from an averaged guarantee; and excluding stochastic kernels from deterministic-card nonrealizability.",
+      "hypotheses_en": "Explicit finite examples with exact rational probabilities and dyadic entropies measured in bits. No correctly stated public lemma is refuted; no global Gaussian, Coulomb, or stability theorem is imported.",
+      "status_en": "CE/X: three exact Fraction counterexamples and documentary audit; no additional mixed card is excluded, no external global theorem independently validated, and no compiled Lean theorem."
+    },
+    {
+      "id": "FCL-248",
+      "statement_en": "Signed branches 49−,51−,109+,145−,165−,189−,191−,193−,207−,209− are uniformly excluded by ten Farkas margin identities; diagonal branch 109+ separately uses DL65.",
+      "hypotheses_en": "IG/CP/PB, T=3, eight STRICTLY positive integer populations, c=2l-r>0 and h=2r-l>0, strictly hard 1000 with exactly one usable hard pair, seven soft columns tight for a common dual. Zero masses and singular matrices allowed. Independent angles a=z/X and b=u/X; no inclusion-only transfer to sub-supports.",
+      "status_en": "A/X: analytic margin proof with independently verified exact rational column weights and coefficients; opposite signs are not closed by these identities alone, and no compiled Lean theorem."
+    },
+    {
+      "id": "FCL-249",
+      "statement_en": "Mixed cards 144 and 145 are excluded for both signs: 144−/144+/145+ by contradiction of mass at the full stationary point and 145− by FCL-248. At this milestone 28 mixed cards remained, 24 outside H0∪H1.",
+      "hypotheses_en": "IG/CP/PB, T=3, eight STRICTLY positive integer populations, c=2l-r>0 and h=2r-l>0, strictly hard 1000, exactly one usable hard pair, seven soft columns tight for a common dual. Zero masses and singular matrices allowed. Independent angles a=z/X,b=u/X; no inclusion-only transfer to sub-supports.",
+      "status_en": "A/X: analytic mass-contradiction exclusion with exact rational Bernstein coverage and independent reconstruction; no general H0∪H1 coverage, no degree-bound change, and no compiled Lean theorem."
+    },
+    {
+      "id": "FCL-250",
+      "statement_en": "Mixed cards 126,127,128,129,216,217 are excluded for both signs. At this milestone 22 mixed labels remained, 18 outside H0∪H1, with 35 signed obligations, 28 outside H0∪H1.",
+      "hypotheses_en": "IG/CP/PB, T=3, eight STRICTLY positive integer populations, c,h>0, strictly hard 1000, exactly one usable hard pair and seven soft columns tight for a common dual. Angles independent; zero masses and singular matrices allowed. Effective coupling and diagonal DL65 bridge explicit; no automatic transfer to sub-supports.",
+      "status_en": "A/X: analytic mass-numerator contradiction using both necessary gradients, independently checked exact rational Bernstein and categorical certificates; no compiled Lean theorem."
+    },
+    {
+      "id": "FCL-251",
+      "statement_en": "At fixed categorical charges, full stationarity, nonnegative masses, and all valid physical reduced costs imply PB through a permutation identity expressed as a sum of nonnegative terms. A coercive bound makes it strict for eight positive populations and b<1.",
+      "hypotheses_en": "Use the same stationary coupling and the same physical lower dual, all marginals and complementary-slackness equalities; exchange modes while preserving charges and types. Local reconstruction keeps singularities and zero masses. Numerical contrasts alone supply no PB sign.",
+      "status_en": "A/X: reviewed analytic permutation/stationarity proof with explicit defect and exact symbolic checks. It yields no new support exclusion, rationality of 158 supports, or compiled Lean theorem."
+    },
+    {
+      "id": "FCL-252",
+      "statement_en": "The classical Sloth polynomial retains a negative Bernstein coefficient at every degree on one cell of any finite closed triangular cover contained in its domain. In contrast, a factorization with a remainder strictly positive on the closed set is a sufficient termination condition.",
+      "hypotheses_en": "Use the explicit public polynomial, nondegenerate triangles, and arbitrary finite degrees. The sufficient condition requires strict positivity on the CLOSED set, not only in its interior. The face criterion applies to an existing certificate with nonnegative coefficients.",
+      "status_en": "A/X and scoped primary-source review: exact rational Gram identities, symbolic coefficient, and degree shifts checked. This is a certificate-method boundary, not a new card exclusion or compiled Lean theorem."
+    },
+    {
+      "id": "FCL-253",
+      "statement_en": "The ten mixed cards 188–193 and 206–209 are excluded for both signs; 15 previously open obligations are certified and five negative signs use MM74. At this milestone 12 mixed labels remained, eight outside H0∪H1, and 20 signed obligations remained, 13 outside H0∪H1.",
+      "hypotheses_en": "IG/CP/PB, T=3, eight STRICTLY positive integer populations, c,h>0, strictly hard 1000, exactly one usable hard pair and seven soft columns tight for the same dual. Keep the effective coupling and two independent angles; zero masses and singular matrices allowed. Extra diagonal columns connect to unions 196/197 through DL65.",
+      "status_en": "A/X: analytic mass/scale/necessary-gradient contradictions with independently checked exact rational Bernstein and categorical certificates; no compiled Lean theorem."
+    },
+    {
+      "id": "FCL-254",
+      "statement_en": "The 158 independent soft supports split into 55 of rank five and 103 of rank six; four margin compatibilities require a zero population. For a fixed rational profile and a POSITIVE-DEFINITE energy-matrix branch, remaining stationarity reduces to at most one admissible root of a polynomial of degree at most six.",
+      "hypotheses_en": "T=3 A2/S1 branch with strictly hard 1000, one hard pair, same coupling and two complete lower duals. In rank five retain profile compatibility and a free dual price. The degree conclusion requires Mhat(theta) positive definite, which the inventory alone does not guarantee. Singular endpoints, degenerate intervals, and absent populations remain separate.",
+      "status_en": "A/X conditional: analytic scalar-interval and linear-inequality reduction plus finite exact rational diagnostics; a local candidate was rejected exactly and gives no IG optimum. No general feasibility-by-grid theorem, forced rationality, singular closure, or compiled Lean claim."
+    },
+    {
+      "id": "FCL-255",
+      "statement_en": "Two elementary rational semidefinite-program examples show that Slater feasibility and uniqueness of both optimizers force neither rational optimal solutions, strict complementarity, nor a zero-dimensional complex KKT variety.",
+      "hypotheses_en": "Explicit public 2-by-2 and 3-by-3 SDPs; analytic uniqueness proof and exact rational or Q(sqrt(2)) verification of KKT identities, minors, and KKT lines. No automatic transfer to IG/CP/PB or generic degree claims.",
+      "status_en": "CE/A/X: exact illustrative counterexamples and corrected analytic identities; no compiled Lean theorem or causal application is claimed."
+    },
+    {
+      "id": "FCL-256",
+      "statement_en": "MM77 excludes the final eight mixed cards outside H0∪H1: 48,49,51,109,110,111,112,162; 13 signed obligations are newly certified. Four compatible mixed labels and seven signed obligations remain in this catalogue, none outside H0∪H1.",
+      "hypotheses_en": "IG/CP/PB, T=3, eight positive integer populations, c,h>0, strictly hard 1000, exactly one usable hard pair, seven soft columns tight for the same dual AND the same effective coupling. Independent angles; zero masses and singular matrices allowed. Extra diagonal columns connect to DL65 on unions 59/116/117/167.",
+      "status_en": "A/X: reviewed analytic mass/necessary-gradient exclusions with independently reconstructed exact rational certificates; no existence or optimality of 113/161/164/165, general closure, or compiled Lean theorem."
+    },
+    {
+      "id": "FCL-257",
+      "statement_en": "SG77: every invariant two-layer categorical transport with CP margins and eight positive populations has a connected aggregate graph. Its projected five-dimensional physical energy matrix is positive definite, even when some transport masses vanish.",
+      "hypotheses_en": "T=3,k=1 canonical A2/S1 profile; populations (l-a,a,r-b,b,l-a+s,a-s,r-b-s,b+s)>0, s=±1, c=2l-r>0,h=2r-l>0. Two nonnegative effective transports with their respective layer margins, retaining the necessary CP congruence. Potentials invariant under interchange of the two A modes, projected under three physical constraints. No conclusion for the full all-mode/state Laplacian.",
+      "status_en": "A/X: uniform analytic connectivity and positive-definiteness proof with exact bounded partition/cut checks, independently reconstructed; does not close the 154 independent supports, absent-population strata, or the global causal bridge. No compiled Lean theorem."
+    },
+    {
+      "id": "FCL-258",
+      "statement_en": "Auxiliary tools 77: for a positive rational quotient from a PSD pencil on a nondegenerate interval, isolated critical points have degree at most 2 rank D−2; a SINGLE rational quadric with mixed rational linear constraints has a witness in one real field of degree at most two whenever it has a real witness, even with an indefinite Hessian.",
+      "hypotheses_en": "The symmetric rational pencil is PSD on [a,b], a<b, and the right-hand side is orthogonal to its common kernel; require a nonflat branch and rank D>=2 for the critical-degree claim. For the quadric, allow finitely many weak/strict rational affine constraints, restrict the gradient to the active stratum, and use only one quadratic equation.",
+      "status_en": "A/X: analytic auxiliary proofs with separate exact illustrative identities; no compiled Lean theorem, polynomial-time complexity claim, multi-quadric extension, or automatic causal application."
+    },
+    {
+      "id": "FCL-259",
+      "statement_en": "D6→SC51[113]+: the previously established global D6 witness realizes strictly hard 1000 with context [0,1,-1,-1], 14 positive masses, 14 equalities, and 14 strict slacks. The energy and joint field of this constructed saddle have degree six. No optimal saddle in this CP class can have all its potentials or all its masses in a common real field of degree at most two.",
+      "hypotheses_en": "Canonical IG/CP/PB, T=3,k=1,m=16,r=10,q≡7 (mod 45); action before observation, common encoder/transducer, m persistent states, external clock, no free persistent seed. Fix parameters before the IG limit; the full declared support is exposed by the same dual in each layer.",
+      "status_en": "A/X with existing D6 bridge: analytic proof and exact computation distinguished; complement class q≡3 (mod 45) has soft 161 but hard 1110 and does not realize 161/hard 1000. No general alignment, new causal degree-six discovery, or compiled Lean theorem for this bridge."
+    },
+    {
+      "id": "FCL-260",
+      "statement_en": "SG78: when at least one category is absent, the margins of both layers force connectivity of the graph of PRESENT categories throughout the canonical T=3,k=1,c,h>0 branch. No CP congruence is needed on this boundary. The physical block has dimension N−3 and positive-definite energy; physical stationarity is equivalent to full stationarity on present categories.",
+      "hypotheses_en": "IG/CP/PB; transport invariant under exchange of the two A modes; nonnegative canonical populations, s=±1,l,r>0,c,h>0. Remove zero categories before W^{-1}; enforce two modal centerings and weighted orthogonality to the type direction. No five-dimensional PD claim when N<8.",
+      "status_en": "A/X: uniform analytic proof with separate illustrative exact rational checks and independent counterreview. Rational potential only follows from rational transport; no support realization/exclusion, boundary-phase classification, new degree bound, or compiled Lean theorem."
+    },
+    {
+      "id": "FCL-261",
+      "statement_en": "IC78 uniformly excludes 18 independent soft supports under strictly hard 1000: 16,17,18,19,33,34,39,40,45,46,69,70,71,73,83,149,150,151. All their physical SC51 phases and both signs are covered. This leaves 136 of the formerly 154 unclosed independent supports.",
+      "hypotheses_en": "IG/CP/PB, T=3,k=1, eight STRICTLY positive integer populations, c,h>0, one hard pair; integer supports exposed by their common dual even at zero mass. Retain rank-five compatibility and free price zeta; fix parameters before the limit.",
+      "status_en": "A/X: analytic exclusions plus independently reviewed exact finite certificates. Among 664 signed catalogue obligations, 214 are excluded and 450 support-CLOSURE obligations remain OPEN; those 450 are not unbounded algebraic degrees and differ from FCL-235's 450 finite rejected cards. No compiled Lean theorem."
+    },
+    {
+      "id": "FCL-262",
+      "statement_en": "For a FIXED canonical CP profile, every COMPLETE saddle in the strictly hard 1000, one-hard-pair SP51 stratum with declared SC51 soft support 113/161/164/165 has contrasts, physical potential, 14 masses, and energy in a single real field of degree at most six; complete dual prices can be chosen in that field. A singleton marginal projection gives a rational witness.",
+      "hypotheses_en": "IG/CP/PB, T=3,k=1,A2/S1, eight STRICTLY positive integer populations, c,h>0. All 14 declared cells stay tight under the same dual in their layer, including at zero mass. Fix profile and CP class before the limit; normalize Mp=b. All physical reduced costs remain required and two free prices per layer are global gauges.",
+      "status_en": "A/X conditional to these four declared complete-saddle strata: reviewed analytic proof and exact Fraction checks of circuits, hard motifs, and compressions, without a population grid. It asserts no new saddle existence, card exclusion, all-horizons degree-six bound, or compiled Lean theorem."
+    }
+  ]
+}

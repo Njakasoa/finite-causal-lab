@@ -1,0 +1,169 @@
+{
+  "reviewer": "Luna Max — vérification indépendante du bundle",
+  "independent": true,
+  "status": "PASS_REVIEW_BUNDLE_DELIVERY_LUNA",
+  "blocking_findings": [],
+  "nonblocking_observations": [
+    "Deux hashes de l’allowlist sont historiques : le registre documentaire append-only et le fragment anglais final. Les deux transitions sont reliées aux snapshots/delta et certificats scellés.",
+    "Le diff V2 ajoute aussi les deux scripts builder à l’inventaire embarqué; ce sont des pièces de provenance et cela ne modifie pas les certificats ou l’archive déjà vérifiés."
+  ],
+  "external_publication": false,
+  "archive": {
+    "path": "manuscripts/lab_review/review_material_v0_1.zip",
+    "sha256": "8be68b92097ccc930a6f336a759e6f2a3d25096f7f7c9ef049f67c6fb6c8d733",
+    "bytes": 34947471,
+    "zip_test": "PASS_CRC",
+    "member_count": 4683,
+    "manifest_hash_count": 4681,
+    "unlisted_members": [
+      "REVIEW_README.txt",
+      "bundle_manifest.json"
+    ],
+    "manifest_all_hashes_verified": true,
+    "hash_mismatch_count": 0,
+    "allowlist_path": "experiments/lab_scientific_review_20261014/notes/review_bundle_evidence_audit_sol.json",
+    "allowlist_sha256": "b7a482a788184fab4ec1d08efc7c8e81ae041936e7cbe11b17c6ed148a674a32",
+    "allowlist_file_count": 1066,
+    "allowlist_missing_count": 0,
+    "intentional_documentary_hash_transitions": [
+      {
+        "path": "reports/claims.json",
+        "old_sha256": "ef26b550e1212695c62cd77cb421354a50e2257c7fd98e146ec7d18399190320",
+        "final_sha256": "bfe7a3680e813ae1477dd32b78c9002c7c165782fc2753cc1f1a73d1ccf5471d",
+        "old_snapshot": "experiments/lab_scientific_review_20261014/registry_before.json"
+      },
+      {
+        "path": "experiments/lab_scientific_review_20261014/figures/figures_english.tex",
+        "old_sha256": "85206cf9669c5cb7d103a7a05e857156cedbe255985a2355fbe83a063871c3f4",
+        "final_sha256": "5a61e146a781139eed463c88ef44b03c318b9dbf31194c49f502a3d68b07c5c7",
+        "delta": "experiments/lab_scientific_review_20261014/figures/english_layout_delta.json"
+      }
+    ],
+    "unsafe_paths_count": 0,
+    "symlink_count": 0,
+    "cache_or_compiled_object_count": 0,
+    "external_publication": false
+  },
+  "installed_documents": {
+    "main": {
+      "source": "manuscripts/lab_review/main_v0_1.tex",
+      "source_sha256": "fcd3c005a18193620832573316c824b321d0e5d54a11cf0a1a23738f16b12f35",
+      "pdf": "manuscripts/lab_review/main_v0_1.pdf",
+      "pdf_sha256": "102b47b25780e7e1a91a023796b1fdc8069562c6430e771f967110876ca4eb47",
+      "pages": 21
+    },
+    "supplement": {
+      "source": "manuscripts/lab_review/supplement_v0_1.tex",
+      "source_sha256": "a38254905aadedb619d431682da88479e91ea5f502f9ea30e0c8bc9bc3790ef3",
+      "pdf": "manuscripts/lab_review/supplement_v0_1.pdf",
+      "pdf_sha256": "f01a024b80ecb5b3ff159b66a4cc2a3933c974320cdf6be130dd728f2e2032de",
+      "pages": 123
+    }
+  },
+  "required_evidence": {
+    "C1_entropy": {
+      "path": "proofs/entropy_capacity.md",
+      "sha256": "d2e1eae38854e9ee3b5c7b3c2d6530faabd1719bf8297dc23a1f31c9e2317e1b"
+    },
+    "C1_capacity_asymptotics": {
+      "path": "proofs/capacity_asymptotics.md",
+      "sha256": "e0fcb9e14b5b8f5a3834105c371e706be6981d999b57ec7e10321b6a63d73dd3"
+    },
+    "FCL180_integer_type_boundary": {
+      "path": "proofs/three_round_integer_type_boundary.md",
+      "sha256": "dd39abf274f3e1b588c9dab13ffcb414efd6120cd3f6a22d249a7e8a0783adca"
+    },
+    "FCL180_algebraic_witnesses": {
+      "path": "proofs/three_round_algebraic_witnesses.md",
+      "sha256": "5c5c765938507a13689d252010491e2655daf3dd39f57085448278d43b38e327"
+    },
+    "Q54_claude": {
+      "path": "experiments/round54/claude_review.md",
+      "sha256": "66dfc3b1aa7c225242f13f872b3666ac317a7f6c33587ce7d24cf86c4a5a244f"
+    },
+    "Q54_root": {
+      "path": "experiments/round54/root_review.md",
+      "sha256": "7a4337c83efbfff8f5f3a6593d370757fd3890f300159d509751ab396ae63752"
+    },
+    "Q54_review": {
+      "path": "experiments/round54_review/review.md",
+      "sha256": "feaf63d6453d576ecddc7cda6a3f7b0ba907dfb3f451ae33fd57c3e41e5b6d11"
+    },
+    "Q54_literature": {
+      "path": "literature/round54.md",
+      "sha256": "419eadf9299d4f7b3d121330a62f62388bafe638aede2ad685b524cfe3ef57ec"
+    },
+    "JT55_root": {
+      "path": "experiments/round55/root_review.md",
+      "sha256": "7cbf79c7c07a08d1c1a8f7a49581f8e64a666bd4c89e8c0e80c3d25d46bb6e19"
+    },
+    "JT55_rank5_README": {
+      "path": "experiments/round55_rank5/README.md",
+      "sha256": "1e95537c2ecd991bf3c442acb7a3cc58cf26f059db3dee10f4e370a02316d0cd"
+    },
+    "JT55_rank5_candidate": {
+      "path": "experiments/round55_rank5/candidate.json",
+      "sha256": "fe99d3f7dc01f7bd0126a02c846f64d4a8f6522b82ce3de536bc73addaa69faa"
+    },
+    "JT55_rank5_verification": {
+      "path": "experiments/round55_rank5/verification.json",
+      "sha256": "44d9891ee90efd2396d8983feb8021ffb9aa0360c87a4a6feb05ab3f0936578b"
+    },
+    "JT55_review": {
+      "path": "experiments/round55_review/review.md",
+      "sha256": "96db5ff6273a9c8f02ef0889e064bc0814d7033609172cf2fe8c9bbd05bee4a9"
+    },
+    "JT55_literature": {
+      "path": "literature/round55.md",
+      "sha256": "ca1d53b6ebaa9a173b45e96f0bcdeb39f408658e75fca2c45c978c149d1b43da"
+    },
+    "G044": {
+      "path": "experiments/lean_global_20261012/validation_044/verification.json",
+      "sha256": "3443bcc7bd2ea2a109035a1a2c6e7685c88d029624682d29d16293d4ac55644b",
+      "status": "PASS_LEAN_GENERAL_D6_CLASS_CONSTANT_BRIDGE"
+    },
+    "Claude_critique": {
+      "path": "experiments/claude_english_independent_review_20261014/response.md",
+      "sha256": "b247b3a0efbb7af2406dc94323ffbc476e2b7bcae4b9954c30e42a0e73af0026"
+    },
+    "Claude_adjudication": {
+      "path": "experiments/lab_scientific_review_20261014/reviews/claude_english_independent_root.json",
+      "sha256": "b5977465d23dcd25fa967b37d46c12b84e870a08753f63c205de7b93e84f0604"
+    },
+    "independent_source_delta_review": {
+      "path": "experiments/lab_scientific_review_20261014/reviews/independent_review_source_delta_luna.json",
+      "sha256": "d960db6c9a5d86f01320bc8a91141bd111f9981af65840681ef19c32dc90d95a"
+    }
+  },
+  "figure_provenance": {
+    "status": "PASS_ENGLISH_FIGURE_LAYOUT_DELTA",
+    "delta_path": "experiments/lab_scientific_review_20261014/figures/english_layout_delta.json",
+    "delta_sha256": "bb17a795d1397f708d03dc86aff6df338778419ac43c8670d2f70ccae89a6a5d",
+    "certificate_path": "experiments/lab_scientific_review_20261014/figures/checkcertificate.json",
+    "certificate_sha256": "69f8326f0594148a6496782cd338968ffb26a78bffa8700e2ac41395d7c05f3f",
+    "old_fragment_sha256": "85206cf9669c5cb7d103a7a05e857156cedbe255985a2355fbe83a063871c3f4",
+    "old_fragment_local_snapshot_sha256": "85206cf9669c5cb7d103a7a05e857156cedbe255985a2355fbe83a063871c3f4",
+    "final_fragment_sha256": "5a61e146a781139eed463c88ef44b03c318b9dbf31194c49f502a3d68b07c5c7",
+    "final_fragment_manifest_sha256": "5a61e146a781139eed463c88ef44b03c318b9dbf31194c49f502a3d68b07c5c7",
+    "numerical_data_changed": false
+  },
+  "builder_diff": {
+    "frozen_builder": "experiments/lab_scientific_review_20261014/make_review_bundle.py",
+    "frozen_builder_sha256": "c64bd59d3290adb8d10c023c9c6fdad4d561bf2c85f96a74593d3050ec73d7a3",
+    "frozen_builder_sha256_matches_revision_receipt": true,
+    "v2_builder": "experiments/lab_scientific_review_20261014/make_review_bundle_v2.py",
+    "v2_builder_sha256": "42c75e60d42a6dff6a4c1f923895d3c02259938d0bba6fe7cc56cb289dbcc66a",
+    "v2_builder_sha256_matches_revision_receipt": true,
+    "diff_summary": "One branch validates old and final English fragment hashes against the historical snapshot, final_integrity, and english_layout_delta; two path additions include the frozen and V2 builder scripts in the archive."
+  },
+  "review_bundle_receipt": {
+    "path": "experiments/lab_scientific_review_20261014/review_bundle_receipt.json",
+    "sha256": "48f0883d37f250f2323a93aeea5081d7a7e9a31a0f51023f6fabafada1be9872",
+    "declared_status": "PASS_LOCAL_REVIEW_BUNDLE",
+    "declared_sha256": "8be68b92097ccc930a6f336a759e6f2a3d25096f7f7c9ef049f67c6fb6c8d733",
+    "declared_files": 4681,
+    "declared_bytes": 34947471
+  },
+  "review_note": "experiments/lab_scientific_review_20261014/reviews/review_bundle_delivery_luna.md",
+  "review_note_sha256": "fe8409bc1d9152e558ec0267548b917bb1f1150c98dd20d701dc63f6c5842c01"
+}

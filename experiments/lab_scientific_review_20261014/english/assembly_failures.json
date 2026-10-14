@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-14",
+  "errors": [
+    {
+      "command": "create_supplement_english.py",
+      "error": "TypeError: translator object with claims field was incorrectly read as a list",
+      "resolution": "Explicitly read claims from wrapped translation batches; scientific data unchanged"
+    },
+    {
+      "command": "schema inspection",
+      "error": "KeyError: entries instead of claims",
+      "resolution": "Read actual schema keys"
+    }
+  ],
+  "source_data_changed": false
+}

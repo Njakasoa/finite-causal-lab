@@ -1,0 +1,23 @@
+Command: python3 -B experiments/manuscript_general_profiles_sync_20261013/prepare.py validation_034
+Return code: 1
+Traceback (most recent call last):
+  File "experiments/manuscript_general_profiles_sync_20261013/prepare.py", line 306, in <module>
+    main()
+  File "experiments/manuscript_general_profiles_sync_20261013/prepare.py", line 271, in main
+    names = re.findall(r'\path\{(DegreeSix\.[^}]+)\}', source)
+  File "/usr/lib/python3.12/re/__init__.py", line 217, in findall
+    return _compile(pattern, flags).findall(string)
+  File "/usr/lib/python3.12/re/__init__.py", line 307, in _compile
+    p = _compiler.compile(p, flags)
+  File "/usr/lib/python3.12/re/_compiler.py", line 745, in compile
+    p = _parser.parse(p, flags)
+  File "/usr/lib/python3.12/re/_parser.py", line 979, in parse
+    p = _parse_sub(source, state, flags, 0)
+  File "/usr/lib/python3.12/re/_parser.py", line 544, in _parse
+    code = _escape(source, state, flags)
+  File "/usr/lib/python3.12/re/_parser.py", line 443, in _escape
+    raise source.error("bad escape %s" % escape, len(escape))
+re.error: bad escape \p at position 0
+
+The initial regex escaped the literal backslash only once. It was corrected
+before prepare_attempt001 and before any 0.10 source was written.

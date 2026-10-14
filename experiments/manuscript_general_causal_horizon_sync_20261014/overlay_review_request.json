@@ -1,0 +1,61 @@
+{
+  "status": "REQUEST_REVIEW_OF_NFKC_OVERLAY_ONLY",
+  "overlay": "experiments/manuscript_general_causal_horizon_sync_20261014/verify_pdf_nfkc.py",
+  "overlay_sha256": "ec5f04e163ee8034fc59ccfa6a9d6b2de1b2d5362271b9e8509ebaa58844d4e3",
+  "frozen_verify": "experiments/manuscript_general_causal_horizon_sync_20261014/verify.py",
+  "frozen_verify_sha256": "5a753aaa4b48e114e9d998fcdc65e15557f34f029fb3f8e46b235d69b275ca93",
+  "lean_validation_sha256": "e79e85d73199d4cf75e258b8473d1820270d1797d3f5cbfcbbd97c1c11350685",
+  "old_line": "        text = \"\\n\".join(page.get_text() for page in document)",
+  "new_line": "        text = unicodedata.normalize(\"NFKC\", \"\\n\".join(page.get_text() for page in document))",
+  "transformation": {
+    "original_check_pdf_source_sha256": "c55aaf94359778f6c1abb4814d0aa8e4fcc028c5a762a806e77a69a18e707bdc",
+    "transformed_check_pdf_source_sha256": "0732294aee6b21e24e01e1e9d1a01956d5dba9c92cc44a11c8d8923dc1549b78",
+    "exact_text_replacements": 1
+  },
+  "original_main_unchanged": true,
+  "frozen_pipeline_inputs_verified_unchanged": {
+    "experiments/lean_general_causal_horizon_20261014/final_inventory_acceptance.json": "66c13fef197b453bf713b2498590f03c4b4b041a6bb11a59cc5e82591b50a7c6",
+    "experiments/manuscript_general_causal_horizon_sync_20261014/README.md": "295d2d6e5ca1ee335fe55dfdd3d23facaf1ec32f481bdabd0ebb7c3160561b16",
+    "experiments/manuscript_general_causal_horizon_sync_20261014/compile_wsl.py": "841afb956549f2518f83ebbccf836d348736d3dd9610cf1a03dfe175524eabbb",
+    "experiments/manuscript_general_causal_horizon_sync_20261014/create_draft.py": "6cbddcb2a11ec925c06628fdb1d21454498e6812366cb7cdb9e7404927e80b81",
+    "experiments/manuscript_general_causal_horizon_sync_20261014/frozen_baseline.json": "4500e5d211e1a99b424a9cc94a6a8f86285e5bd328e156e313c674e3ce248823",
+    "experiments/manuscript_general_causal_horizon_sync_20261014/pipeline_checks.json": "f2aa68cfa0c1231448e664badf6da00c4d6f3355cb5b240249883369c6bc9d3b",
+    "experiments/manuscript_general_causal_horizon_sync_20261014/prepare.py": "4aadd523d762299b7b1ddc02bae5953c4b80345da4798dd3834afd1f186d797d",
+    "experiments/manuscript_general_causal_horizon_sync_20261014/progress_and_remaining.md": "987b1f4ff04311474e01b6c02f7878e609cca527c84039cd18431ea63c0b17ee",
+    "experiments/manuscript_general_causal_horizon_sync_20261014/review_pages.py": "f8afd6d4c6a03397bb4f2e67786d62d9b1a2499054c86f06320a5358b918e84d",
+    "experiments/manuscript_general_causal_horizon_sync_20261014/scope.md": "410b7ad08a7f156d5ad49f665b80b82f2b068c80d1d230df8883378463111765",
+    "experiments/manuscript_general_causal_horizon_sync_20261014/verify.py": "5a753aaa4b48e114e9d998fcdc65e15557f34f029fb3f8e46b235d69b275ca93"
+  },
+  "draft_unchanged": true,
+  "candidate_pdf_bytes_modified": false,
+  "candidate_main_executed": false,
+  "installation_main_executed": false,
+  "review_complete": false,
+  "proposed_review_path": "experiments/manuscript_general_causal_horizon_sync_20261014/nfkc_overlay_independent_review.json",
+  "required_review_fields": [
+    "status",
+    "independent",
+    "reviewer",
+    "root_accepted",
+    "blocking_findings",
+    "overlay_sha256",
+    "frozen_verify_sha256",
+    "review_note",
+    "review_note_sha256"
+  ],
+  "required_review_status": "PASS_G041_MANUSCRIPT_NFKC_OVERLAY_REVIEW",
+  "authorized_review_pages": [
+    1,
+    18,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "successful_candidate_preflight_preserved_as": "attempt001/pdf_preflight_nfkc_candidate.json"
+}

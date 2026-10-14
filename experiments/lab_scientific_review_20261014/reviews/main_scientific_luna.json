@@ -1,0 +1,91 @@
+{
+  "review": "main_scientific_luna",
+  "reviewer": "Luna Max",
+  "language": "fr",
+  "date": "2026-10-14",
+  "status": "PASS_NO_MATHEMATICAL_OR_SCOPE_BLOCKER_FOR_TEX_BUILD",
+  "target": {
+    "path": "manuscripts/lab_review/main_v0_1.tex",
+    "sha256": "9eed92d4fc96437eb2fa31ec0b7976d622090b52959d1fe39cabb8982abb32e4",
+    "draft_path": "experiments/lab_scientific_review_20261014/drafts/main006.tex",
+    "draft_sha256": "9eed92d4fc96437eb2fa31ec0b7976d622090b52959d1fe39cabb8982abb32e4",
+    "previous_reviewed_draft": "experiments/lab_scientific_review_20261014/drafts/main005.tex",
+    "previous_sha256": "6845b5888d779e5c1c651f5d9ff1bf8203da22eb96b5c5d85c83dd17826ff6d3"
+  },
+  "assessment": "Aucune erreur mathématique ou de portée bloquante identifiée dans le TeX épinglé. La version 006 explicite les coûts de capacité C_dyn et C_stat de façon cohérente avec les preuves sources. Verdict favorable au passage compilation/mise en page; ce rapport ne vaut ni re-preuve intégrale, ni validation de nouveauté, ni acceptation par des pairs.",
+  "checks": {
+    "contracts_and_quantifiers": {
+      "status": "pass",
+      "details": "C1 préparation fixée, C2 minimax commun et C3 limite par classes sont distingués; interface causale, loi marginale, action avant observation, mémoire facturée, horloge externe et graine privée explicités."
+    },
+    "theorem_scope_and_validation": {
+      "status": "pass",
+      "details": "Les domaines général, classes CP admissibles, instance D6, degré32 asymptotique IG/CP et degré6 analytique T=3 sont différenciés; les statuts A/L/X/Lp ne confondent pas preuve analytique, compilation et exemples finis."
+    },
+    "capacity_revision_006": {
+      "status": "pass",
+      "details": "C_dyn est défini comme masse initiale non normalisée minimale couvrant K mots constants avec noyaux normalisés; C_stat correspond à un état latent fixe et sa formule concorde avec les notes sources. Les coûts ne sont pas présentés comme probabilités physiques."
+    },
+    "applications": {
+      "status": "pass",
+      "details": "Les quatre applications et leurs limites sont cohérentes : calendrier n=3,m=2,T=3; GH q4/q5 avec seul écart strict à q5; dimensionnement analytique n=12,T=3; stabilité alpha+3 beta=1/625. Pas de conclusion empirique ajoutée."
+    },
+    "figures": {
+      "status": "pass_source_audit",
+      "details": "Quatre figures vectorielles concordent avec les énoncés; le schéma ne rend pas S_t observable; les légendes séparent valeurs exactes, placement logarithmique et source de l’optimalité."
+    },
+    "references_and_anonymity": {
+      "status": "pass_static",
+      "details": "51 labels, aucun doublon ni référence croisée manquante; 23 occurrences de citation résolues; auteur anonyme; aucun placeholder ou identifiant de suivi interne."
+    },
+    "prior_art": {
+      "status": "limited_by_design",
+      "details": "Le manuscrit ne revendique aucune priorité et décrit une recherche ciblée non exhaustive; cet audit local ne valide pas la nouveauté."
+    }
+  },
+  "findings": [
+    {
+      "id": "PROOF_BUNDLE",
+      "severity": "release_packaging",
+      "status": "pending_external_bundle_check",
+      "detail": "Les preuves analytiques détaillées, en particulier C1, sont renvoyées au dossier technique. Le contrôle racine indique que ce dossier accompagnera le bundle de relecture, mais review_material_v0_1.zip n’était pas présent dans le checkout consulté au moment de cette vérification.",
+      "action": "Inclure le bundle annoncé dans le paquet transmis aux relecteurs ou fournir une archive versionnée et son empreinte; cela ne bloque pas la compilation du TeX."
+    },
+    {
+      "id": "PDF_RENDER",
+      "severity": "not_performed",
+      "status": "pending",
+      "detail": "Aucune compilation ni inspection visuelle du PDF final n’a été effectuée par Luna dans cet audit.",
+      "action": "Terminer compilation et contrôle visuel avant d’étiqueter le PDF prêt à soumettre."
+    }
+  ],
+  "source_hashes_sha256": {
+    "experiments/lab_scientific_review_20261014/drafts/supplement003.tex": "5f56200022aee923b186fd86b575875a32a2d1129023606d493b75fc1bd07a54",
+    "experiments/lab_scientific_review_20261014/catalogue.json": "bb5b9a1e1a39afcbf08007c7f605865641a41854e534e721bcb1da9e688f773b",
+    "experiments/lab_scientific_review_20261014/figures/figures.py": "98d994751b57a3913a14b67e5c763d8cabf5044f4c5439635964240768b8f63a",
+    "experiments/lab_scientific_review_20261014/figures/figures.tex": "d66307cef2f5b268c9a17e0d87e5c81d993e83bbdfd5b1cf1f042beb6da0bdab",
+    "experiments/lab_scientific_review_20261014/figures/checkcertificate.json": "69f8326f0594148a6496782cd338968ffb26a78bffa8700e2ac41395d7c05f3f",
+    "experiments/lab_scientific_review_20261014/examples/check.py": "f043ea28a1c0ea8231c037398575a4cc54bd6143c0345d41b1ff879d8710059d",
+    "experiments/lab_scientific_review_20261014/examples/certificate.json": "7606750ceef8dab11871d3d254654a34594088f5af9f7f4b81c8558e30129133"
+  },
+  "static_checks": {
+    "unique_labels": 51,
+    "duplicate_labels": 0,
+    "unresolved_internal_references": 0,
+    "citation_occurrences": 23,
+    "unresolved_citations": 0,
+    "figure_begin_end_count": [
+      4,
+      4
+    ],
+    "author_field_empty": true,
+    "placeholders_found": [],
+    "figure_generator_check": "PASS, four figures, pinned figures.tex SHA matches"
+  },
+  "limitations": [
+    "No independent reproof of every historical catalogue entry or every analytical proof.",
+    "No Lean compilation or new computation performed.",
+    "No PDF compilation or visual inspection performed in this review.",
+    "No claim of external novelty or priority validation."
+  ]
+}

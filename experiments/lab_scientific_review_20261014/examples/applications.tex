@@ -1,0 +1,180 @@
+% Fragment a inserer dans le corps de l'article; requiert amsmath, amssymb.
+% Les quatre sous-sections ne revendiquent aucun nouveau theoreme.
+\subsection{Trois labels sous deux états : un minimax rationnel explicite}
+\label{subsec:app-three-labels}
+Considérons la réponse idéale $y_t=i+u_t\pmod 3$ à trois tours. Le label
+$i\in\{0,1,2\}$ est préparé avant le jeu; le testeur choisit $u_t$ d'après le
+transcript antérieur $H_{t-1}=((u_1,y_1),\ldots,(u_{t-1},y_{t-1}))$, puis le
+simulateur émet $y_t$ et met à jour son état. L'encodeur lit $i$ une seule fois,
+à l'initialisation. Le simulateur garde exactement deux états; l'heure est
+externe, et aucune graine persistante commune à l'encodeur et au transducteur
+n'est disponible. Le même encodeur et les mêmes noyaux sont choisis avant toute
+préparation et toute politique adaptative.
+
+Associons aux trois labels les mots $110,101,011$. Soit $f_t(i)$ la coordonnée
+$t$ du mot de $i$, et posons $B_{t,s}=\{j:f_t(j)=s\}$ pour $t=1,2,3$ et
+$s=0,1$. L'encodeur déterministe est
+$E(s\mid i)=\mathbf 1_{\{s=f_1(i)\}}$. Au tour $t$, dans l'état $s$, tirer
+$j$ uniformément dans $B_{t,s}$, émettre $j+u_t\pmod3$, puis stocker
+$g_t(j)=f_{t+1}(j)$ pour $t<3$ et $g_3(j)=0$. Les lignes jointes sont
+\begin{equation}\label{eq:app-rational-kernel}
+ Q_t(y,s'\mid s,u)=\sum_{j\in B_{t,s}}\frac{\mathbf1_{\{y=j+u\; (\mathrm{mod}\,3)\}}\,
+ \mathbf1_{\{s'=g_t(j)\}}}{|B_{t,s}|}.
+\end{equation}
+Chaque bloc est non vide, de taille un ou deux. Ainsi chaque ligne de
+\eqref{eq:app-rational-kernel} est une probabilité rationnelle exactement
+normalisée sur les paires observation--état suivant. Pour chaque label $i$,
+l'événement où les trois propositions valent $i$ a probabilité
+$\prod_{t=1}^3 |B_{t,f_t(i)}|^{-1}=1/4$: exactement deux facteurs valent
+$1/2$ et le troisième vaut $1$. Ce calcul suit la vraie exécution causale;
+les actions peuvent changer avec les observations déjà vues.
+
+Le calendrier a pour tenseur d'intersections
+$A_{110}=A_{101}=A_{011}=1$, les cinq autres cellules valant zéro. Il a masse
+$3$, marges $(1,2)$ dans chaque mode et toute sa masse sur la couche de deux
+coordonnées hautes. Dans les notations GH, $m=2,T=3,q=r=1$ donnent
+$k=2$, $a=3$, $b=0$. Le critère d'atteinte entier GH.5 est satisfait puisque
+$Tr=3$ divise $ka=6$ et $T(m-r)=3$ divise $(T-k)a=3$. Les résultats compilés
+G030--G032 identifient le vrai minimum entier au minimum relaxé:
+\begin{equation}\label{eq:app-three-spectral}
+ M_1=\lambda_1=\max_{z>0}\frac{3z^2}{1+z^3}=\sqrt[3]{4},
+ \qquad z^3=2\quad\text{au maximum}.
+\end{equation}
+Le pont causal G041, qui porte sur les vrais extrema de TV et ne postule pas
+la forme calendrier des concurrents, donne succès optimal $M_1^{-3}=1/4$
+et erreur minimax $3/4$. La machine rationnelle ci-dessus atteint ce succès
+pour toutes préparations et politiques. Pour une préparation ponctuelle et
+une politique déterministe,
+la loi idéale du transcript est une masse de Dirac et la TV est exactement
+$1-1/4=3/4$. Pour les préparations mélangées, G041 assure l'erreur au plus
+$3/4$. G042 conserve la valeur si l'on autorise tout budget $k\le2$; G043
+la conserve contre toute table contingente mesurable choisie par une graine
+privée initiale indépendante, après intégration des lois des transcripts.
+L'atteinte \emph{rationnelle} n'est affirmée que pour cette construction.
+
+Le certificat rationnel joint vérifie les $18$ lignes temporelles
+$(t,s,u)$ et l'encodeur, puis reconstruit par programmation dynamique exacte
+les lois jointes $(H_t,s_t)$. Il évalue quatre politiques déterministes
+adaptatives contre les préparations
+$\delta_0,\delta_2,(1/3,1/3,1/3),(1/2,1/3,1/6)$, soit seize TV finies.
+Pour rendre les politiques reproductibles, leurs actions successives,
+réduites modulo $3$, sont
+\begin{align*}
+ P_0:&\ (0,\ y_1,\ y_2+1),&
+ P_1:&\ (1,\ y_1+1,\ y_1+y_2),\\
+ P_2:&\ (2,\ 2y_1,\ y_1+2y_2+1),&
+ P_3:&\ (0,\ y_1+1,\ y_1+y_2+u_2).
+\end{align*}
+Les seize calculs sont des contrôles indépendants de l'énoncé universel;
+celui-ci est fourni par G041--G043.
+
+\subsection{Deux tailles voisines, deux verdicts d'intégralité}
+\label{subsec:app-gh-pair}
+Gardons $m=2$, $T=3$, $r=1$, et écrivons $n=2q+1$. Les cellules d'un
+calendrier sont des entiers non négatifs de masse $n$, avec multiplicités.
+La norme $\nu_T$ maximise sur un vecteur $\ell_T$ indépendant par mode;
+la relaxation $\lambda_q$ autorise les cellules réelles mais maintient des
+marges à un indice entières. Pour
+\[
+ k=\left\lfloor\frac{Tr(q+1)}{n}\right\rfloor,
+ \qquad b=Tr(q+1)-nk,
+ \qquad a=n-b,
+\]
+GH.5 caractérise exactement $M_q=\lambda_q$ par les deux divisibilités
+$Tr\mid ka$ et $T(m-r)\mid(T-k)a$.
+
+À $q=4$, nous avons $(n,k,a,b)=(9,1,3,6)$, avec $3\mid3$ et $3\mid6$.
+Le tenseur explicite porte une unité sur chacune des trois cellules
+$100,010,001$, deux unités sur chacune de $110,101,011$, et zéro aux coins.
+Sa masse est $9$; chaque mode a marges $(4,5)$ et les deux couches actives
+ont masses $3$ et $6$. La caractérisation compilée des minimiseurs GH et
+la réalisation entière donnent
+\begin{equation}\label{eq:app-nine}
+ M_4=\lambda_4=\max_{z>0}\frac{3z+6z^2}{1+z^3}.
+\end{equation}
+À $q=5$, en revanche, $(n,k,a,b)=(11,1,4,7)$, avec
+$3\nmid4$ et $3\nmid8$. Les théorèmes Lean
+\texttt{finite\_gh\_integer\_minimum\_eq\_iff} et
+\texttt{finite\_gh\_integer\_gap\_pos\_iff} concluent $M_5>\lambda_5$
+contre \emph{tous} les tenseurs entiers, sans hypothèse de marges déjà
+équilibrées ni restriction à une grille. Par G041, le succès robuste à neuf
+labels est $\lambda_4^{-3}$, tandis qu'à onze labels
+$M_5^{-3}<\lambda_5^{-3}$. La comparaison ne calcule ni $M_5$ ni la
+taille exacte de son écart. Les marges, masses et restes ci-dessus sont
+vérifiés en entiers exacts dans le certificat; le passage à tous les
+concurrents est le contenu du théorème compilé G032.
+
+\subsection{Dimensionner douze labels à la tolérance $1/2$}
+\label{subsec:app-memory-sizing}
+Voici une application d'un résultat \emph{analytique} ancien du laboratoire,
+FCL-054, dont la spécialisation numérique n'est pas un nouveau théorème
+Lean. Le contrat causal est le même: un seul encodeur et un seul transducteur
+avant toutes les préparations et politiques, action avant observation,
+horloge externe et aucune graine persistante gratuite. Posons $n=12$,
+$T=3$ et erreur TV tolérée $\varepsilon=1/2$. Il faut un succès d'au moins
+$1/2$. Si $n>m$ et $D=T(n-m)<n$, FCL-053--054 donnent
+\begin{equation}\label{eq:app-path}
+ L=\left\lceil\frac{n}{n-D}\right\rceil,
+ \qquad s(n,m,T)=\sigma_L
+ =\frac{1}{4\cos^2(\pi/(L+2))}.
+\end{equation}
+Pour $m=10$, $D=6$ et $L=2$, donc
+$\sigma_2=1/[4\cos^2(\pi/4)]=1/2$; l'erreur est $1/2$.
+Pour $m=9$, $D=9$ et $L=4$, donc
+$\sigma_4=1/[4\cos^2(\pi/6)]=1/3$; l'erreur est $2/3$.
+La suite $\sigma_a$ décroît et $\sigma_3<1/2$, de sorte que le seuil de
+FCL-054 est $K=\max\{a\ge1:\sigma_a\ge1/2\}=2$. Sa formule générale
+donne alors
+\begin{equation}\label{eq:app-memory}
+ m_{\min}=\left\lceil\frac{(T-1)n+\lceil n/K\rceil}{T}\right\rceil
+ =\left\lceil\frac{24+6}{3}\right\rceil=10.
+\end{equation}
+Au même budget $m=10$, la classe à mémoire statique de FCL-033 a
+succès $\lceil12/10\rceil^{-3}=1/8$, donc erreur $7/8$. Le gain dynamique
+compare ainsi deux classes de machines à paramètres et quantificateurs
+identiques; il ne prête pas de mémoire supplémentaire au modèle dynamique.
+Le certificat Python vérifie exactement les plafonds et les fractions
+$1/2$, $1/3$, $1/8$. La minimalité de dix états repose sur la preuve
+analytique FCL-054 et le minimum spectral du chemin qui y est attribué,
+non sur le calcul fini ni sur une spécialisation Lean annoncée ici.
+
+\subsection{Perturber des noyaux joints en préservant leurs zéros}
+\label{subsec:app-joint-rounding}
+La stabilité G042 porte sur les lignes \emph{jointes} observation--état
+suivant. Si la TV de chaque ligne initiale est au plus $\alpha$ et celle
+de chaque ligne jointe au plus $\beta$, les vrais transcripts de longueur
+$T$ de deux machines, pour toute préparation et politique comportementale
+adaptative communes, diffèrent en TV d'au plus $\alpha+T\beta$. Le simple
+contrôle des marginales d'observation ne vérifie pas cette hypothèse.
+
+Construisons deux machines rationnelles à trois labels, deux états,
+actions $a\in\{0,1,2\}$ et $T=3$. Pour tout label, l'encodeur de base
+a ligne $(1/2,1/2)$; l'autre a ligne $(501/1000,499/1000)$, de TV
+$\alpha=1/1000$. Les noyaux n'emploient que les deux sorties jointes
+$d_0=(y=0,s'=0)$ et $d_1=(y=1,s'=1)$. Dans l'état $s=0$, la probabilité
+de base de $d_0$ vaut $1/2,1/4,3/4$ selon $a=0,1,2$; dans la machine
+perturbée elle augmente de $1/5000$, la masse de $d_1$ diminuant d'autant.
+Ainsi la ligne $(s,a)=(0,0)$ passe exactement de
+$(1/2,1/2)$ à $(2501/5000,2499/5000)$. Dans l'état $s=1$, les trois
+probabilités de base de $d_0$ sont $1/3,2/3,1/2$ et restent inchangées.
+Les mêmes tables servent aux trois tours.
+
+Toutes les lignes sur l'espace complet des six couples observation--état
+sont non négatives et exactement normalisées. Les quatre coordonnées hors
+$d_0,d_1$ sont nulles dans \emph{les deux} machines; leurs supports joints
+sont identiques. La distance maximale des
+lignes jointes vaut $\beta=1/5000$. G042 donne donc, pour toutes les
+préparations et politiques admissibles,
+\begin{equation}\label{eq:app-stability}
+ d_{\mathrm{TV}}\!\left(\operatorname{Law}_{E,K}(H_3),
+              \operatorname{Law}_{E',K'}(H_3)\right)
+ \le\frac1{1000}+3\frac1{5000}=\frac1{625}.
+\end{equation}
+G043 permet le même énoncé sur les lois intégrées d'une graine privée
+initiale mesurable et indépendante. Le vérificateur exact contrôle les
+lignes des deux machines et les lois jointes $(H_t,s_t)$ pour les quatre
+politiques et les quatre préparations de la première sous-section. Ses
+seize TV ne démontrent pas à elles seules \eqref{eq:app-stability} pour
+une politique arbitraire; cette généralité est celle de G042. Les deux
+machines de cet exemple ne sont pas supposées minimax, et aucune atteinte
+rationnelle générale n'en est déduite.

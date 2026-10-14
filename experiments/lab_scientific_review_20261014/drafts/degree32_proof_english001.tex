@@ -1,0 +1,223 @@
+% Proposed insert for the English technical supplement.  This is prose and
+% equations only: it adds no theorem or proof environment to the manuscript.
+% Source notes: proofs/universal_degree_thirty_two.md (DG54/Q54) and
+% proofs/universal_algebraic_witnesses.md (JT55/UW55), with CS as cited below.
+
+\section{The uniform degree bound and a joint optimal field}
+\label{sec:degree32-details}
+
+This section supplies the reduction and the degeneracy argument behind the
+degree bound quoted in the article.  We use the IG/CP/PB contract of the
+preceding sections: one encoder and one transducer are shared by all
+preparations and adaptive tester policies, the tester acts before each
+observation, the hidden label is supplied only initially, and only the
+$m$ persistent transducer states are available.  The clock is external;
+there is no free persistent random seed.  Fix $m,T\geq2$, $0<r<m$ and a
+compatible CP residue class before taking $q\to\infty$.  The canonical
+profile, seed and progression-step integrality hypotheses used in the
+IG recovery formula remain in force.  In particular, no assertion here
+concerns an arbitrary unseeded integer family, a horizon growing with $q$, or an
+exactly optimal finite-$q$ kernel.
+
+\paragraph{The physical quotient retains the intergroup offset.}
+For a fixed canonical profile, the PB and UD reductions have at most
+$g\leq2$ mode groups and at most four nonempty categories in each group.
+Write $v\leq4g$ for their total number.  The $g$ modal constants are
+gauge directions.  There is one further, rational, common-type vector
+$z_{\mathrm{type}}$: its entries are $-r$ on low states and $m-r$ on high
+states.  Put $\beta=Tr/m-\lfloor Tr/m\rfloor$ and
+$h_{\mathrm{arith}}=Tr-m\lfloor Tr/m\rfloor=m\beta$.
+The fixed layer margins give
+\[
+ L_Bz_{\mathrm{type}}=\lambda z_{\mathrm{type}},\qquad
+ \lambda=T-\frac{h_{\mathrm{arith}}(m-h_{\mathrm{arith}})}
+                 {Tr(m-r)}>0
+\]
+for every admissible coupling $B$, while the canonical charge satisfies
+$\delta\cdot z_{\mathrm{type}}=0$.  Deleting this common eigendirection
+therefore preserves the dual maximum.  If $W$ is the remaining rational
+space and $P$ lifts a rational basis of $W$ to the labeled vertices, then
+\[
+ d=\dim W=v-g-1\leq5.
+\]
+For two groups with all eight categories present, the five physical
+contrasts can be denoted $(x,z,u,w,\eta)$, where
+\[
+ \eta=(h_{AH0}-h_{AL0})-(h_{BH0}-h_{BL0}).
+\]
+The intergroup offset $\eta$ is invariant under the removed gauges and
+the common-type shift.  It remains a coordinate of $W$; no step below
+sets it to zero.  In particular, the exact nonzero-offset profiles of
+FCL-232 are inside this quotient.
+
+\paragraph{Homogeneous normalization removes one variable.}
+Put $b=P^{\mathsf T}\delta$ and
+$M(B)=P^{\mathsf T}L_BP$, with $P$ understood as a lift to labeled
+vertices, so category multiplicities are included.  The attained UD
+duality gives the energy of this fixed profile as
+\[
+ E=\max_{u\in\mathbb R^d}
+       \bigl(2b^{\mathsf T}u-Q(u)\bigr),\qquad
+ Q(u)=\max_{B\in\mathcal P}u^{\mathsf T}M(B)u.
+\]
+Here $\mathcal P$ is the compact rational polytope of invariant
+couplings with the prescribed separate margins.  Since $M(B)$ is linear
+in $B$, $Q$ is the maximum of finitely many rational quadratic forms,
+one for each vertex of $\mathcal P$.  The reference coupling $B_0$
+from IG/UD is positive definite on the gauge quotient outside the
+already-null exceptional case; hence $Q(u)\geq a\|u\|^2$ for some
+$a>0$.  This is the coercivity needed below, including when other
+admissible couplings are singular.
+
+If $d=0$ or $b=0$, the displayed dual energy is $E=0$; these cases are
+handled at the end.  Otherwise $b$ is nonzero and rational.  Define
+\[
+ \rho=\min_{b^{\mathsf T}z=1}Q(z)>0.
+\]
+Coercivity ensures attainment.  For $s=b^{\mathsf T}u\ne0$, the point
+$z=u/s$ satisfies $b^{\mathsf T}z=1$, and homogeneity gives
+$Q(u)=s^2Q(z)\geq s^2\rho$.  The same upper bound below holds at $s=0$.
+Consequently
+\[
+ 2b^{\mathsf T}u-Q(u)\leq2s-\rho s^2\leq\rho^{-1}.
+\]
+If $z_*$ minimizes $Q$ on the hyperplane, $u_*=z_*/\rho$ attains
+equality, so $E=\rho^{-1}$.  Choose a rational point $z_0$ of
+$b^{\mathsf T}z=1$ and a rational basis matrix $H$ of
+$\ker b^{\mathsf T}$.  Then $z=z_0+Ht$ gives
+\[
+ \rho=\min_{t\in\mathbb R^k}\max_i f_i(t),\qquad
+ k=d-1\leq4,
+\]
+where every $f_i(t)=(z_0+Ht)^{\mathsf T}M(B_i)(z_0+Ht)$ has rational
+coefficients and degree at most two.  This maximum is coercive.  Thus
+the passage from five physical contrasts to four optimization variables
+is the nonzero-charge affine normalization, not the deletion of $\eta$.
+
+\paragraph{Degree of the minimum, including degenerate inputs.}
+We record the argument for a general coercive finite maximum
+$F(t)=\max_{1\leq i\leq s}f_i(t)$ of rational polynomials of degree at
+most two on $\mathbb R^k$.  Individual convexity is unnecessary.  For
+$k=0$ the minimum is a maximum of rational constants.  For $k\geq1$,
+choose rational positive-definite quadratics $g_i$ which are jointly
+generic for every possible active subset.  Such a choice exists: the
+generic conditions for the equality-critical systems are a finite
+intersection of nonempty Zariski-open sets, and this intersection meets
+the nonempty Euclidean-open set of positive-definite Hessians.  Set
+\[
+ f_{i,\varepsilon}=(1-\varepsilon)f_i+\varepsilon g_i,
+ \qquad F_\varepsilon=\max_i f_{i,\varepsilon}.
+\]
+At $\varepsilon=1$ all the generic conditions hold, so only finitely
+many parameters on this rational line are exceptional.  Choose $C$ with
+$g_i(t)\geq-C$ for every $i,t$.  Taking an index that attains $F(t)$
+shows
+\[
+ F_\varepsilon(t)\geq(1-\varepsilon)F(t)-\varepsilon C.
+\]
+For $0<\varepsilon\leq1/2$, a fixed test point bounds the perturbed
+minimum from above; the displayed inequality puts all perturbed
+minimizers in one compact sublevel set of $F$.  Uniform convergence on
+that set and evaluation at an original minimizer yield
+$\min F_\varepsilon\to\min F$.  This compactness argument does not
+assume that the original critical set is finite.
+
+For a generic parameter, let $S=\{i_0,\ldots,i_a\}$ be \emph{all}
+the active indices at a perturbed minimizer.  Genericity excludes
+$a>k$ and makes the gradients of
+$f_{i_j,\varepsilon}-f_{i_0,\varepsilon}$ independent at their common
+zeros.  Inactive functions remain strictly lower nearby.  On the
+equality variety of the active functions, $F_\varepsilon$ therefore
+equals $f_{i_0,\varepsilon}$ locally.  The minimizer is a genuine
+local minimum of that quadratic under $a$ regular quadratic
+equalities, so the equality KKT system applies.  The generic
+Nie--Ranestad critical-point count~\cite{nr}, with $k$ variables,
+quadratic objective and $a$ quadratic equalities, is
+\[
+ N_a=2^a\binom{k}{a}.
+\]
+This is used only for the generic perturbed system.  The critical
+points over $\mathbb Q(\varepsilon)$ form a finite reduced algebra of
+dimension $N_a$.  Multiplication by the quadratic objective on this
+algebra has a monic characteristic polynomial of degree $N_a$ which
+annihilates each critical value; no extra factor of two is incurred.
+After excluding finitely many further bad specializations, this
+identity holds along the rational parameter line.
+
+Take a sequence of nonexceptional positive $\varepsilon\to0$.  Some
+active set $S$ occurs on an infinite subsequence.  Use only its
+characteristic polynomial, clear denominators, and divide out the
+largest common power of $\varepsilon$ in its coefficients.  The
+specialization at zero is then a \emph{nonzero} polynomial over
+$\mathbb Q$ of degree at most $N_a$.  Since the perturbed minimum
+converges, this polynomial vanishes at $\min F$.  Therefore
+\[
+ [\mathbb Q(\min F):\mathbb Q]
+ \leq D_k:=\max_{0\leq a\leq k}2^a\binom{k}{a}.
+\]
+This specialization, rather than the generic count alone or an
+unsupported claim about limits of bounded-degree numbers, covers
+positive-dimensional original critical loci.  For $k=4$, the values
+for $a=0,1,2,3,4$ are $1,8,24,32,16$, so $D_k\leq32$ for every
+$k\leq4$.  Inversion $E=1/\rho$ and the rational IG factor
+$c^2/(2m)$ do not increase the degree of the constant.
+
+\paragraph{One field for a limiting point and the coupling.}
+The preceding argument can be applied to the \emph{same} convergent
+subsequence of perturbed minimizers $t_\varepsilon\to t_*$ and the
+same recurrent active set $S$.  For each fixed
+$c\in\mathbb Q^k$, multiplication by $c\cdot t$ in its finite
+critical algebra has a characteristic polynomial of degree $N_a$.
+The same nonzero-specialization argument gives
+\[
+ [\mathbb Q(c\cdot t_*):\mathbb Q]\leq N_a
+ \quad\text{for every fixed }c\in\mathbb Q^k.
+\]
+The finite exceptional set may depend on $c$; discarding its terms
+does not change the previously fixed limit $t_*$.  Coordinate choices
+first show that $K_0=\mathbb Q(t_{*,1},\ldots,t_{*,k})$ is finite.
+Because it is separable, a rational linear combination of these
+coordinates generates $K_0$ (choose coefficients separating its
+finitely many distinct embeddings).  Apply the displayed inequality
+to that primitive combination to obtain $[K_0:\mathbb Q]\leq N_a\leq32$.
+The value $\rho=F(t_*)$ is also in $K_0$, and the rational affine
+parametrization followed by $h=Pz_*/\rho$ puts an optimal potential,
+the energy, and the IG constant in this \emph{one} real field.
+
+The CS support reduction supplies a primal optimal invariant coupling
+$B'$ on at most $16$ orbits for the same canonical profile.  Any
+primal optimum and the selected dual optimum $h$ form a saddle pair:
+the primal and dual inequalities force equality, hence
+$L_{B'}h=\delta$.  On the support $I$ of $B'$, the orbit masses
+$\beta$ satisfy separate rational margin equations and
+\[
+ \beta\geq0,\qquad A_j\beta_j=b_j,\qquad
+ P^{\mathsf T}L_{B(\beta)}h=P^{\mathsf T}\delta.
+\]
+This is a nonempty bounded polytope over $K_0$.  Any one of its real
+vertices has coordinates in $K_0$: the positive support columns are
+linearly independent and a nonsingular square subsystem solves them
+using field operations.  The remaining stationarity components are
+already fixed by the gauges, the common-type direction and symmetry.
+Thus an optimal coupling on at most $16$ orbits, with its uniform
+cellwise lift, belongs to $K_0$ together with $h$ and the value.
+For the fixed canonical profile, let $\mathcal P_{\mathrm{lab}}$ be the
+polytope of all labeled couplings, without an invariance restriction.
+The invariant $h$ remains dual optimal there because averaging a
+coupling preserves $h^{\mathsf T}L_Bh$.  The saddle argument identifies
+its full optimal-coupling set as
+$\{B\in\mathcal P_{\mathrm{lab}}:L_Bh=\delta\}$; it is a polytope
+over $K_0$, whose vertices lie in $K_0$ and whose $K_0$-points are
+dense on each fixed-support face.  This does not put every optimum
+in $K_0$.
+
+Finally, if $b=0$ or $d=0$, the energy is zero and the zero potential
+is optimal; the saddle relation forces zero canonical charge and a
+rational vertex coupling suffices.  The exceptional case
+$T=2$, $r=m-r$ also has zero canonical charge and the explicit
+rational low--high coupling from IG.  There are only finitely many
+admissible canonical profiles at fixed parameters and CP class, so a
+profile attaining the global constant may be selected and the above
+field bound applied to that profile.  The result is existential for
+one limiting potential and coupling.  It neither bounds the degree
+of all optima nor produces an exactly optimal finite-size schedule.

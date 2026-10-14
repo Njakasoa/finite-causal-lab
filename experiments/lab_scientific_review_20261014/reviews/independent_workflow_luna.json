@@ -1,0 +1,94 @@
+{
+  "reviewer": "Luna Max",
+  "status": "REVIEW_COMPLETE_WITH_NONBLOCKING_FINDINGS",
+  "read_only": true,
+  "scope_note": "A prior broad rg scan accidentally included the second-call directory and may have emitted matching excerpts; root was informed immediately. No second-call output file was opened or hashed, and those excerpts were not used. This report uses only scripts, the four stable input metadata files, and the first-call run receipt.",
+  "first_call_gate_unchanged": true,
+  "first_call_run": {
+    "path": "experiments/claude_lab_review_20261014/run.json",
+    "sha256": "c4e4f0707f5e9b2f59b329ac6aadaf9ebed4f85ed5025da689a836d4224b59eb",
+    "status": "TERMINAL_OK",
+    "elapsed_seconds": 854.1907065769919,
+    "timeout_seconds": 2700,
+    "output_tokens": 86866,
+    "thinking_tokens": 59223,
+    "max_agentic_turns": 1,
+    "tools_enabled": false,
+    "returncode": 0,
+    "prompt_sha256": "6c8635a8ac38237966ba622ee362e771b533f4edba3232bb26d78607e8319bf1"
+  },
+  "metadata_alignment": {
+    "source_documents_match": true,
+    "prompt_hashes_match": true,
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "max_turns": 1,
+    "max_output_tokens": 128000,
+    "strict_timeout_seconds": 2700,
+    "tools_enabled": false,
+    "automatic_relaunch": false,
+    "prepared_command_authorization_equals_explicit_prompt_authorization": false,
+    "prepared_command_authorization_actual": "Conserver le CLI et la limite stricte de 45 minutes",
+    "explicit_prompt_authorization_actual": "Autoriser ce prompt précis"
+  },
+  "checks": {
+    "first_gate_function_identical_to_archive": true,
+    "runner_sha_matches_prepared_command": true,
+    "policy_sha_matches_prepared_command": true,
+    "root_release_validation_precedes_replacement": true,
+    "pinned_baseline_logic_changed": false,
+    "hash_cycle_found": false,
+    "second_call_run_or_result_examined": false,
+    "second_call_run_or_result_directly_examined": false,
+    "broad_rg_scan_may_have_traversed_second_call_directory": true
+  },
+  "reviewed_files": {
+    "experiments/lab_scientific_review_20261014/common.py": "7229c03def8a0a655b46553944746762ca41564154dae88af39424bf583cc7de",
+    "experiments/lab_scientific_review_20261014/prepare_release.py": "c628104c664ba2d2da2d0d8eaf6f08dd2813eefbbc201a3252c80619dd864636",
+    "experiments/lab_scientific_review_20261014/finalization.py": "a367a88956eeef73aba1f77345b9eef7913fe51f243bfb2b43c584cba24de550",
+    "experiments/lab_scientific_review_20261014/history/workflow_before_independent_review/common.py": "3620e9fbeac5ee92c58d67a77238a5355b0d8c828e80f4c0f18764a779f6c4a1",
+    "experiments/lab_scientific_review_20261014/history/workflow_before_independent_review/prepare_release.py": "483fb45233840189876841b61bccf664b9e2f44dab5e90d72b9f81cf111853dd",
+    "experiments/lab_scientific_review_20261014/history/workflow_before_independent_review/finalization.py": "1713ee1ac9dab57da5f57e400cd5640bba1e3025771e8030080dc2291671086e",
+    "experiments/claude_english_independent_review_20261014/payload_scope.json": "6459ed71d9bbf4df2d3ad6431b35a20565ae3cb99ae4bdfc2d9e71821b488e83",
+    "experiments/claude_english_independent_review_20261014/direct_user_request.json": "a595018b2a1601666016420377661ecdd45691cf184595895c85f26be0905758",
+    "experiments/claude_english_independent_review_20261014/explicit_user_authorization.json": "000af62e4938042eb95f4d202c24db8858ee04a96c21faa9bf99567ae1dd2103",
+    "experiments/claude_english_independent_review_20261014/prepared_command.json": "28295697dc0d2e1cdc1e99bf70900bce303e0b5f6b9fa82c033d7809e1fd5fa9",
+    "experiments/claude_cli_policy_20261013/run.py": "cb664bd930c35190729e625a8f299e61acd577864979553b01dee28648dabdf4",
+    "experiments/claude_cli_policy_20261013/policy.json": "97b69d7eca5862d4d3557e39e82d2f7569ed02d8943d8937cb0b5ffbaefbd4e9",
+    "experiments/claude_lab_review_20261014/run.json": "c4e4f0707f5e9b2f59b329ac6aadaf9ebed4f85ed5025da689a836d4224b59eb"
+  },
+  "blocking_findings": [],
+  "findings": [
+    {
+      "id": "WF-01",
+      "severity": "nonblocking_audit_ambiguity",
+      "title": "Le champ authorization de la commande reprend le consentement de politique, pas le consentement exact du prompt",
+      "evidence": {
+        "explicit_user_authorization": "Autoriser ce prompt précis",
+        "explicit_authorization_prompt_sha256": "bf3fb49073729c876f8d269ed432893858c27fc165e7963c9e8464fa79305679",
+        "prepared_command_authorization": "Conserver le CLI et la limite stricte de 45 minutes",
+        "policy_user_choice": "Conserver le CLI et la limite stricte de 45 minutes",
+        "validator_behavior": "check_independent_review valide séparément auth.authorization et compare ensuite run.authorization à prepared.authorization; il ne joint pas ces deux chaînes."
+      },
+      "assessment": "Le consentement exact est bien présent séparément et lié au SHA du prompt. Le champ préparé (et, selon le runner, le futur reçu terminal) est toutefois ambigu : il consigne le choix général de transport/délai. Cela ne montre pas une exécution non autorisée, mais le reçu peut faire croire que le consentement du prompt est celui enregistré dans la commande.",
+      "recommendation": "Renommer ce champ en execution_policy_choice et ajouter un champ prompt_authorization / prompt_authorization_sha256 copié depuis explicit_user_authorization.json, puis valider son égalité et son lien au prompt."
+    },
+    {
+      "id": "WF-02",
+      "severity": "nonblocking_schema_coverage",
+      "title": "La vérification ne compare pas tous les champs de payload_scope et direct_user_request au consentement et à la commande",
+      "evidence": {
+        "current_values": "Les quatre métadonnées concordent actuellement pour les deux SHA de sources, le SHA du prompt, Opus 5.5 High, un tour, 128000 tokens, 2700 secondes, tools_enabled=false et automatic_relaunch=false.",
+        "validator_behavior": "check_independent_review compare les documents de payload_scope à direct_user_request et vérifie plusieurs constantes dans auth/run, mais ne compare pas les champs model/effort/limites/tools/automatic_relaunch de payload_scope à auth et prepared_command. Il ne valide pas non plus authorization_type, scope ou requires_further_consent_if_automatic_review_demands_exact_payload_approval du direct_user_request."
+      },
+      "assessment": "Aucune divergence de valeur n’est présente dans les métadonnées examinées. Une modification ultérieure d’un résumé de portée ou des champs d’autorisation directe pourrait néanmoins passer la vérification sans correspondre aux paramètres du runner.",
+      "recommendation": "Ajouter des assertions de cohérence champ par champ entre payload_scope, direct_user_request, explicit_user_authorization et prepared_command, avec l’ensemble exact des chemins de sources et des champs obligatoires."
+    }
+  ],
+  "external_publication": false,
+  "review_note": "experiments/lab_scientific_review_20261014/reviews/independent_workflow_luna.md",
+  "review_note_sha256": "73b490f407a6e14ce5b20e99092b1d3b8d87d1f44a23ca18a03146b08116dfb0",
+  "second_call_output_directly_opened": false,
+  "second_call_output_hashed": false,
+  "broad_rg_scan_may_have_emitted_output_excerpt": true
+}

@@ -1,0 +1,210 @@
+% English translation of the original self-contained LaTeX picture environments.
+% Original geometry and numerical data are retained; no external image is required.
+% Figure 1: causal diagram (explanatory only; no package or external asset).
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(150,71)
+\put(3,60){\framebox(27,9){\scriptsize input law $\rho$}}
+\put(30,64.5){\rule{8mm}{0.2pt}}
+\put(38,64.5){\makebox(0,0)[l]{$\scriptstyle\rightarrow$}}
+\put(38,60){\framebox(28,9){\scriptsize hidden label $I$}}
+\put(66,64.5){\rule{8mm}{0.2pt}}
+\put(74,64.5){\makebox(0,0)[l]{$\scriptstyle\rightarrow$}}
+\put(74,60){\framebox(23,9){\scriptsize encoder $E$}}
+\put(97,64.5){\rule{8mm}{0.2pt}}
+\put(105,64.5){\makebox(0,0)[l]{$\scriptstyle\rightarrow$}}
+\put(105,60){\framebox(42,9){\scriptsize $S_0\sim E(\cdot\mid I)$}}
+\put(105,54){\makebox(42,5){\scriptsize $m$ charged states}}
+\put(109,42){\framebox(28,8){\scriptsize $S_{t-1}$}}
+\put(123,50){\rule{0.2pt}{10mm}}
+\put(123,50){\makebox(0,0){$\scriptstyle\downarrow$}}
+\put(123,33){\rule{0.2pt}{9mm}}
+\put(123,33){\makebox(0,0){$\scriptstyle\downarrow$}}
+\put(3,42){\framebox(54,8){\scriptsize tester $\pi_t(H_{t-1},U)$}}
+\put(57,46){\rule{8mm}{0.2pt}}
+\put(65,46){\makebox(0,0)[l]{$\scriptstyle\rightarrow$}}
+\put(65,42){\framebox(28,8){\scriptsize action $A_t$}}
+\put(93,46){\rule{4mm}{0.2pt}}
+\put(97,31.5){\rule{0.2pt}{14.5mm}}
+\put(97,31.5){\rule{4mm}{0.2pt}}
+\put(101,31.5){\makebox(0,0)[l]{$\scriptstyle\rightarrow$}}
+\put(101,24){\framebox(46,9){\scriptsize $Q_t(Y_t,S_t\mid S_{t-1},A_t)$}}
+\put(9,24){\framebox(43,9){\scriptsize external clock $t$}}
+\put(52,28.5){\rule{49mm}{0.2pt}}
+\put(101,28.5){\makebox(0,0)[l]{$\scriptstyle\rightarrow$}}
+\put(124,14){\rule{0.2pt}{10mm}}
+\put(124,14){\makebox(0,0){$\scriptstyle\downarrow$}}
+\put(83,5){\framebox(64,9){\scriptsize joint output $(Y_t,S_t)$}}
+\put(54,16){\scriptsize only $Y_t$ to tester}
+\put(4,8){\makebox(73,6)[l]{\scriptsize $H_t=(H_{t-1},A_t,Y_t)$; private $U$}}
+\put(76,9){\rule{7mm}{0.2pt}}
+\put(76,9){\makebox(0,0)[r]{$\scriptstyle\leftarrow$}}
+\put(5,14){\rule{0.2pt}{28mm}}
+\put(5,42){\makebox(0,0){$\scriptstyle\uparrow$}}
+\end{picture}
+\caption{Diagram of the causal interface in Section~\ref{sec:contrats}. The input law $\rho$ selects the hidden label $I$, which the encoder $E$ reads once. At round $t$, the tester chooses $A_t$ from its history $H_{t-1}$ and private seed $U$ before the joint kernel $Q_t$ is applied. Only $Y_t$ returns to the tester; $S_t$ remains private and becomes the input state at the next round (state loop not drawn). Uppercase random variables have realized values $(a_t,o_t)$ in the transcript formulas. The external clock and the tester's memory are separate from the $m$ states charged to the transducer. The diagram is explanatory, not a proof.}
+\label{fig:labreview-causal}
+\end{figure}
+
+% Figure 2: exact fractions, logarithmic display coordinates.
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(150,84)
+\put(5,75){\scriptsize $-\log_2 s$}
+\put(21,17){\rule{120mm}{0.2pt}}
+\put(141,17){\makebox(0,0)[l]{$\scriptstyle\rightarrow$}}
+\put(21,17){\rule{0.2pt}{58mm}}
+\put(21,75){\makebox(0,0){$\scriptstyle\uparrow$}}
+\put(143,14){\scriptsize $T$}
+\put(19,17){\rule{2mm}{0.2pt}}
+\put(9,15){\makebox(9,4)[r]{\scriptsize 0}}
+\put(19,33){\rule{2mm}{0.2pt}}
+\put(9,31){\makebox(9,4)[r]{\scriptsize 4}}
+\put(19,49){\rule{2mm}{0.2pt}}
+\put(9,47){\makebox(9,4)[r]{\scriptsize 8}}
+\put(19,65){\rule{2mm}{0.2pt}}
+\put(9,63){\makebox(9,4)[r]{\scriptsize 12}}
+\put(29,15){\rule{0.2pt}{2mm}}
+\put(27,9){\makebox(4,5){\scriptsize 2}}
+\put(46,15){\rule{0.2pt}{2mm}}
+\put(44,9){\makebox(4,5){\scriptsize 3}}
+\put(63,15){\rule{0.2pt}{2mm}}
+\put(61,9){\makebox(4,5){\scriptsize 4}}
+\put(80,15){\rule{0.2pt}{2mm}}
+\put(78,9){\makebox(4,5){\scriptsize 5}}
+\put(97,15){\rule{0.2pt}{2mm}}
+\put(95,9){\makebox(4,5){\scriptsize 6}}
+\put(114,15){\rule{0.2pt}{2mm}}
+\put(112,9){\makebox(4,5){\scriptsize 7}}
+\put(131,15){\rule{0.2pt}{2mm}}
+\put(129,9){\makebox(4,5){\scriptsize 8}}
+\qbezier(29.00,25.00)(37.50,27.00)(46.00,29.00)
+\qbezier(46.00,29.00)(54.50,31.00)(63.00,33.00)
+\qbezier(63.00,33.00)(71.50,35.00)(80.00,37.00)
+\qbezier(80.00,37.00)(88.50,39.00)(97.00,41.00)
+\qbezier(97.00,41.00)(105.50,43.00)(114.00,45.00)
+\qbezier(114.00,45.00)(122.50,47.00)(131.00,49.00)
+\put(28.20,24.20){\rule{1.6mm}{1.6mm}}
+\put(45.20,28.20){\rule{1.6mm}{1.6mm}}
+\put(62.20,32.20){\rule{1.6mm}{1.6mm}}
+\put(79.20,36.20){\rule{1.6mm}{1.6mm}}
+\put(96.20,40.20){\rule{1.6mm}{1.6mm}}
+\put(113.20,44.20){\rule{1.6mm}{1.6mm}}
+\put(130.20,48.20){\rule{1.6mm}{1.6mm}}
+\qbezier(29.00,29.68)(37.50,32.85)(46.00,36.02)
+\qbezier(46.00,36.02)(54.50,39.19)(63.00,42.36)
+\qbezier(63.00,42.36)(71.50,45.53)(80.00,48.70)
+\qbezier(80.00,48.70)(88.50,51.87)(97.00,55.04)
+\qbezier(97.00,55.04)(105.50,58.21)(114.00,61.38)
+\qbezier(114.00,61.38)(122.50,64.55)(131.00,67.72)
+\put(28.00,28.68){\framebox(2,2){}}
+\put(45.00,35.02){\framebox(2,2){}}
+\put(62.00,41.36){\framebox(2,2){}}
+\put(79.00,47.70){\framebox(2,2){}}
+\put(96.00,54.04){\framebox(2,2){}}
+\put(113.00,60.38){\framebox(2,2){}}
+\put(130.00,66.72){\framebox(2,2){}}
+\put(33.2,75.2){\rule{1.6mm}{1.6mm}}
+\put(38,73){\makebox(44,6)[l]{\scriptsize $q=2$, $(n,m)=(6,3)$}}
+\put(84,75){\framebox(2,2){}}
+\put(89,73){\makebox(52,6)[l]{\scriptsize $q=3$, $(n,m)=(6,2)$}}
+\end{picture}
+\caption{Divisible case $n=mq$ and $r=0$ of Theorem~\ref{thm:identite}. For $T=2,\ldots,8$, the minimax success is the exact fraction $s=q^{-T}$ for $(n,m)=(6,3)$ or $(6,2)$. The identity $M=q$ follows from constant test vectors and the diagonal schedule via H\"older's inequality. The ordinate $-\log_2 s$ is only a display scale; the exact fractions and plotted points are recorded in the figure certificate. The plot adds no theorem.}
+\label{fig:labreview-divisible}
+\end{figure}
+
+% Figure 3: exact three-label witness; no policy P0/P1/P2 notation is used.
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(150,69)
+\put(2,60){\scriptsize $m=2,\ n=3,\ T=3$}
+\put(17,49){\makebox(36,6){\scriptsize $t=1$}}
+\put(57,49){\makebox(36,6){\scriptsize $t=2$}}
+\put(97,49){\makebox(36,6){\scriptsize $t=3$}}
+\put(3,41){\scriptsize $S=1$}
+\put(3,32){\scriptsize $S=0$}
+\put(17,40){\framebox(36,8){\scriptsize $\{0,1\}$}}
+\put(57,40){\framebox(36,8){\scriptsize $\{0,2\}$}}
+\put(97,40){\framebox(36,8){\scriptsize $\{1,2\}$}}
+\put(17,31){\framebox(36,8){\scriptsize $\{2\}$}}
+\put(57,31){\framebox(36,8){\scriptsize $\{1\}$}}
+\put(97,31){\framebox(36,8){\scriptsize $\{0\}$}}
+\put(75,25){\rule{0.2pt}{5mm}}
+\put(75,25){\makebox(0,0){$\scriptstyle\downarrow$}}
+\put(15,23){\scriptsize label}
+\put(45,23){\scriptsize $b_1$}
+\put(67,23){\scriptsize $b_2$}
+\put(89,23){\scriptsize $b_3$}
+\put(113,23){\scriptsize cell}
+\put(15,15){\scriptsize $0$}
+\put(46,15){\scriptsize $1$}
+\put(68,15){\scriptsize $1$}
+\put(90,15){\scriptsize $0$}
+\put(97,17){\rule{13mm}{0.2pt}}
+\put(110,17){\makebox(0,0)[l]{$\scriptstyle\rightarrow$}}
+\put(113,15){\scriptsize $A_{110}=1$}
+\put(15,9){\scriptsize $1$}
+\put(46,9){\scriptsize $1$}
+\put(68,9){\scriptsize $0$}
+\put(90,9){\scriptsize $1$}
+\put(97,11){\rule{13mm}{0.2pt}}
+\put(110,11){\makebox(0,0)[l]{$\scriptstyle\rightarrow$}}
+\put(113,9){\scriptsize $A_{101}=1$}
+\put(15,3){\scriptsize $2$}
+\put(46,3){\scriptsize $0$}
+\put(68,3){\scriptsize $1$}
+\put(90,3){\scriptsize $1$}
+\put(97,5){\rule{13mm}{0.2pt}}
+\put(110,5){\makebox(0,0)[l]{$\scriptstyle\rightarrow$}}
+\put(113,3){\scriptsize $A_{011}=1$}
+\end{picture}
+\caption{Exact three-label witness from Section~\ref{sec:exemples}. The $S=1$ and $S=0$ blocks appear in temporal order: the lower singleton blocks are $\{2\}$, $\{1\}$, $\{0\}$. Labels $0,1,2$ have words $110,101,011$, respectively, so $A_{110}=A_{101}=A_{011}=1$ are the only nonzero cells; every marginal is $(1,2)$. Uniform proposals within blocks give conditional success $1/4$ for each label. Global optimality follows from Theorems~\ref{thm:atteinte} and~\ref{thm:identite}, not from the drawing.}
+\label{fig:labreview-three-label}
+\end{figure}
+
+% Figure 4: exact arithmetic conditional on historical FCL-054/FCL-033.
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(150,73)
+\put(4,64){\scriptsize success $s$}
+\put(24,15){\rule{120mm}{0.2pt}}
+\put(144,15){\makebox(0,0)[l]{$\scriptstyle\rightarrow$}}
+\put(24,15){\rule{0.2pt}{53mm}}
+\put(24,68){\makebox(0,0){$\scriptstyle\uparrow$}}
+\put(22,15){\rule{2mm}{0.2pt}}
+\put(4,13){\makebox(17,4)[r]{\scriptsize $0$}}
+\put(22,27){\rule{2mm}{0.2pt}}
+\put(4,25){\makebox(17,4)[r]{\scriptsize $1/8$}}
+\put(22,47){\rule{2mm}{0.2pt}}
+\put(4,45){\makebox(17,4)[r]{\scriptsize $1/3$}}
+\put(22,63){\rule{2mm}{0.2pt}}
+\put(4,61){\makebox(17,4)[r]{\scriptsize $1/2$}}
+\put(36,15){\framebox(19,32){}}
+\put(40,15){\rule{0.2pt}{32mm}}
+\put(44,15){\rule{0.2pt}{32mm}}
+\put(48,15){\rule{0.2pt}{32mm}}
+\put(52,15){\rule{0.2pt}{32mm}}
+\put(36, 49){\makebox(19,5){\scriptsize $1/3$}}
+\put(30,7){\makebox(31,5){\scriptsize dynamic}}
+\put(30,2){\makebox(31,5){\scriptsize $m=9$}}
+\put(74,15){\framebox(19,48){}}
+\put(78,15){\rule{0.2pt}{48mm}}
+\put(82,15){\rule{0.2pt}{48mm}}
+\put(86,15){\rule{0.2pt}{48mm}}
+\put(90,15){\rule{0.2pt}{48mm}}
+\put(74, 65){\makebox(19,5){\scriptsize $1/2$}}
+\put(68,7){\makebox(31,5){\scriptsize dynamic}}
+\put(68,2){\makebox(31,5){\scriptsize $m=10$}}
+\put(112,15){\framebox(19,12){}}
+\put(112,15){\rule{19mm}{12mm}}
+\put(112, 29){\makebox(19,5){\scriptsize $1/8$}}
+\put(106,7){\makebox(31,5){\scriptsize static}}
+\put(106,2){\makebox(31,5){\scriptsize $m=10$}}
+\end{picture}
+\caption{Exact memory sizing for $n=12$, $T=3$, in Section~\ref{sec:exemples}. Proposition~\ref{prop:static} gives dynamic success $1/3$ at $m=9$ and $1/2$ at $m=10$, compared with static success $1/8$ at $m=10$. The three fractions are checked by exact rational arithmetic. Thus a TV tolerance of $1/2$ requires $m=10$ under the hypotheses of the analytic formula. No new instance-level Lean formalization is claimed.}
+\label{fig:labreview-sizing}
+\end{figure}

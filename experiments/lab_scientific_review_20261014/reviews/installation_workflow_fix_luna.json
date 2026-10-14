@@ -1,0 +1,65 @@
+{
+  "schema": "fcl-installation-workflow-fix-review-luna-001",
+  "reviewer": "Luna Max",
+  "independent": true,
+  "read_only": true,
+  "status": "PASS_INSTALLATION_WORKFLOW_FIX_LUNA",
+  "blocking_findings": [],
+  "review_scope": "Read-only diff audit of verify_pdf.py against history/installation_failure001/verify_pdf.py and path-helper inspection; no install, rendering, registry write, or script modification.",
+  "reviewed_files_sha256": {
+    "verify_pdf_before": "a5df185a52573b11b1790b5092abcc46f2008eac302370cce71becf29ad8f59d",
+    "verify_pdf_after": "083bed8b1c0dc1c76c7e3f8a61b924dd9c3126d0c3c75b81d80d7d3cbeb1d981",
+    "common_py": "7229c03def8a0a655b46553944746762ca41564154dae88af39424bf583cc7de",
+    "failure_metadata": "818329560ae131324ae3b4394dd38c338568d6dd20175dbad1fa53ec48e8404d"
+  },
+  "diff_assessment": {
+    "diff_hunks": 3,
+    "targeted_corrections": 2,
+    "other_checks_byte_identical": true,
+    "edit_1": "Replace basename exclusion of every verification.json with exclusion of only SESSION/verification.json; keep basename-wide render.lock exclusion.",
+    "edit_2": "Precompute evidence closure before any installed PDF copy to avoid unsealed partial copies after preflight failure."
+  },
+  "path_resolution": {
+    "session_is_absolute_resolved_path": true,
+    "file_helper_resolves_repo_evidence_paths": true,
+    "latest_attempt_is_constructed_under_session": true,
+    "exact_self_certificate_path": "SESSION/verification.json",
+    "historical_g044_and_019_verifications_remain_eligible_for_hashing": true
+  },
+  "preserved_guards": [
+    "assert final SESSION/verification.json does not already exist before installation",
+    "assert both installed destinations are absent or already match the archived candidate PDF SHA before copying either",
+    "verify installed PDF and source hashes after copy",
+    "write the final certificate once and refuse overwrite",
+    "continue excluding render.lock from the artifact closure"
+  ],
+  "root_reported_preflight": {
+    "status": "PASS",
+    "artifact_count": 294,
+    "includes": [
+      "G044 verification receipt",
+      "0.19 verification receipt"
+    ],
+    "excludes_self_certificate": true,
+    "independently_rerun_by_luna": false,
+    "note": "Recorded as a result reported by root; this review did not execute preflight or installation."
+  },
+  "findings": [
+    {
+      "id": "WFIX-01",
+      "status": "resolved",
+      "assessment": "The overly broad verification.json basename exclusion was narrowed to the exact new self-certificate path; historical reports can now be included without creating a self-hash cycle."
+    },
+    {
+      "id": "WFIX-02",
+      "status": "strengthened",
+      "assessment": "Artifact closure is now checked before copying PDFs, preserving the no-unsealed-copy behavior on preflight failure."
+    }
+  ],
+  "external_publication": false,
+  "installation_performed": false,
+  "scripts_modified": false,
+  "registry_modified": false,
+  "review_note": "experiments/lab_scientific_review_20261014/reviews/installation_workflow_fix_luna.md",
+  "review_note_sha256": "5bb33188931d2511233b8a567b63ebcd98af17bc5126516b24d775df5b7b4979"
+}

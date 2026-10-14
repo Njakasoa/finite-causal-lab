@@ -1,0 +1,180 @@
+{
+  "review_id": "FCL-LUNA-READINESS-20261014",
+  "reviewer": "Luna Max",
+  "date": "2026-10-14",
+  "language": "fr",
+  "review_scope": "Fidélité de portée et préparation éditoriale; cartographie des affirmations, sans repreuve indépendante de toutes les preuves.",
+  "manuscript": {
+    "version": "0.19-local",
+    "source": "manuscripts/degree_six/main_v0_19.tex",
+    "pdf": "manuscripts/degree_six/main_v0_19.pdf",
+    "pages": 45,
+    "source_sha256": "b104d55daf68d7d729c37449596b29770259e8a3df32fe06c388de8da494d73f",
+    "pdf_sha256": "e2edfa0f3cf816b48f14c8d98798ab9a8023c80a4772aa8d3b9bc62d9995de33",
+    "completion_certificate_sha256": "cfeb55c3a63647999908c41e63337b4ceda792879515e49b23d74e4525a45a52",
+    "render_status": "PASS_WSL_MANUSCRIPT_V0_19_ROBUSTNESS_D6_SYNC",
+    "statements": 18,
+    "proof_blocks": 17,
+    "preserved_v018_statements": 14,
+    "preserved_v018_proofs": 13,
+    "reformulations_of_compiled_results": 4,
+    "lean_identifiers": 219,
+    "preserved_lean_identifiers": 196,
+    "additional_lean_identifiers": 23
+  },
+  "scientific_baseline": {
+    "current_g044_modules": 489,
+    "current_g044_audited_declarations": 3144,
+    "g044_source_inputs": 2150,
+    "claim_registry_entries": 262,
+    "formal_verification_records": 46,
+    "physical_preservation_helper": "common.preservation(False, False)",
+    "physical_preservation_status": "PASS",
+    "physical_preservation_scope": "G044 and pinned historical artifacts; helper called without historical strict checks"
+  },
+  "prior_art": {
+    "audit_status": "TARGETED_PRIMARY_AUDIT_PRIORITY_NOT_ESTABLISHED",
+    "verified_primary_passages": 15,
+    "partial_or_unverified_dossiers": 8,
+    "coverage": "D6-targeted audit; not exhaustive and not a review of all FCL-001–262"
+  },
+  "readiness": {
+    "local_review_artifact": "validated",
+    "complete_laboratory_review": "not_yet_complete",
+    "submission_readiness": "not_ready",
+    "external_publication": false,
+    "full_laboratory_solved": false,
+    "priority_established": false,
+    "main_reason": "0.19 is D6-centered; the requested full review covers 262 heterogeneous claims and needs a coherent synthesis plus per-contribution prior-art and proof-status mapping."
+  },
+  "thematic_claim_ranges": [
+    {
+      "range": "FCL-001–030",
+      "topics": [
+        "causal TV semantics and feedback",
+        "adaptive actions versus fixed words",
+        "one-state versus two-state bit-memory examples",
+        "updated versus static memory",
+        "finite-memory prediction, mixtures and capacity",
+        "counterexamples"
+      ]
+    },
+    {
+      "range": "FCL-031–056",
+      "topics": [
+        "common encoder/transducer and quantifier contract",
+        "partition/calendar/path encoding",
+        "robust capacity and memory thresholds",
+        "FCL-054 analytic sizing formula",
+        "finite matrix/horizon examples",
+        "persistent-seed scope"
+      ]
+    },
+    {
+      "range": "FCL-057–080",
+      "topics": [
+        "integer tensor norms",
+        "marginal relaxation",
+        "GH layers",
+        "exact finite cases",
+        "classwise asymptotic gaps"
+      ]
+    },
+    {
+      "range": "FCL-081–149",
+      "topics": [
+        "IG variational energy",
+        "centered profiles",
+        "singular supports",
+        "rationality and irrationality",
+        "finite reductions"
+      ]
+    },
+    {
+      "range": "FCL-150–180",
+      "topics": [
+        "categorical reductions",
+        "rationality and common witness fields",
+        "three-round global degree bound ≤6 (FCL-180; analytic, not Lean-compiled)",
+        "branch-conditioned algebraic degree results"
+      ]
+    },
+    {
+      "range": "FCL-181–217",
+      "topics": [
+        "hard/soft support catalog",
+        "circuits",
+        "stationarity",
+        "branch-specific exclusions"
+      ]
+    },
+    {
+      "range": "FCL-218–262",
+      "topics": [
+        "compiled D6 actual minimum limit and exact degree six",
+        "NP53 arithmetic extensions with partial Lean scope",
+        "global degree ≤32 / joint-field degree bounds FCL-223–225 (analytic)",
+        "strict-stratum shared field degree ≤6 FCL-259/262 (analytic plus targeted exact checks; not Lean)",
+        "support/circuit exclusions and open catalog"
+      ]
+    }
+  ],
+  "formal_frontier": {
+    "g041": "causal minimax, common attaining machine and operational deficits, within the neutral-action contract",
+    "g042": "state budget k≤m, exact normalized rational approximation, finite private seeds",
+    "g043": "contingent-table factorization and measurable private testers under integrated observable-law semantics",
+    "g044": "Le certificat G044 préserve le noyau D6 et formalise le raccord à la constante générale pour les classes compatibles, sans égalité entre toutes les classes.",
+    "not_implied": "Les 262 claims ne sont pas tous formalisés. La limite et le degré du noyau D6 sont compilés; les signatures NP53 complètes et extensions hauteur/rayon/Presburger restent partielles/ouvertes.",
+    "d6_core": "Le cœur D6 est compilé : DegreeSix.Tensor.d6_actual_minimum_degree_six_limit dans DegreeSix/IntegerMinimumLimit.lean prouve la limite q^3(M_q−lambda_q) sur q≡7 mod45 et le degré algébrique six; les certificats Lean comprennent aussi l’optimalité PB dans sa portée annoncée.",
+    "pb_general": "FCL-140/PB général est compilé dans la portée G028 de profils canoniques éventuellement CP/asymptotiques; ne pas en déduire unicité ni classification à petit q."
+  },
+  "specific_open_or_limited_items": [
+    "Le cœur D6 — limite q^3 du vrai minimum dans q≡7 mod45, degré exact six et optimalité PB dans leur portée — est compilé en Lean; G044 raccorde la constante à la limite générale uniquement pour les classes compatibles.",
+    "Les extensions arithmétiques NP53 restent distinctes : NP53.1, rigidité affine et séparation den(x)^−6 sont compilées sous leurs hypothèses; NP53.2–4 complets (FCL-220), la borne de hauteur donnant N^−270, le liminf strict de rayon et NP53.5–6/Presburger restent ouverts en Lean (FCL-221).",
+    "Les témoins suffisants D/P du théorème IG ne sont pas identifiés aux témoins et listes historiques IG.1/IG.2; cette identité précise reste non vérifiée, sans être une hypothèse du résultat existentiel FCL-075.",
+    "FCL-071 historique conserve des constantes exactes et un seuil distincts de la nouvelle borne inverse-cubique G033, dont constante et seuil dépendent du format.",
+    "FCL-261 retire 18 des 154 supports doux encore ouverts précédemment; 136 restent dans ce sous-catalogue. FCL-262 est conditionnel au support et ne ferme pas la classification.",
+    "Les variantes spectrales T=0/1, les interfaces sans action neutre requise, les mémoires privées mises à jour, la mesure complète Ω×trajectoires, l’atteinte rationnelle générale, la période minimale, les exigences pondérées et l’audit de priorité plus large restent ouvertes ou hors du périmètre prouvé."
+  ],
+  "editorial_actions": [
+    "Decide whether the deliverable is a full-lab monograph/review or a narrower research article; 0.19 currently serves only the D6-centered line.",
+    "Move historical chronology, model-call logs, module counters, Lean identifier tables, command traces and detailed hashes to a reproducibility supplement.",
+    "Keep exact finite cases, analytic universal results, numerical discovery, exact certificates and Lean compilation in separate evidence classes.",
+    "Define all interfaces, action-observation order, preparations, quantifiers, budgets, tester memories/seeds, clocks, rationality and horizon restrictions.",
+    "Extend primary-source audits contribution by contribution; preserve the eight sources as unverified/partial and never infer their contents.",
+    "Do not claim novelty, priority, empirical validation, general impossibility, a universal class limit, or complete Lean formalization."
+  ],
+  "applications_note": "Trois exemples nommés sont détaillés dans applications_scope_luna.md : simulateur causal à mémoire finie (avec cas n=3 et q=4/5, et le dimensionnement n=12,T=3,m_min=10 de statut analytique non-Lean), certification de l’erreur d’arrondi (alpha+3 beta=1/625, G042), et plans/couplage D6 (limite et degré six compilés). Le certificat exact d’instances est experiments/lab_scientific_review_20261014/examples/certificate.json; il vérifie des cas finis seulement, sans remplacer les théorèmes universels. Aucun exemple empirique.",
+  "d6_formal_correction": {
+    "module": "formal/degree_six/DegreeSix/IntegerMinimumLimit.lean",
+    "theorem": "DegreeSix.Tensor.d6_actual_minimum_degree_six_limit",
+    "formal_scope": "Pour q≡7 mod45, convergence de q^3(M_q−lambda_q) vers gamma·pencilEnergy(theta), avec degré algébrique exactement six; preuves sous les axiomes logiques standards consignés dans G044.",
+    "pb_optimality": "DegreeSix.Coupling.physical_optimal_certificate et résultats de PB dans la portée annoncée sont compilés.",
+    "g044_scope": "D6–général raccordé seulement sur les classes satisfaisant la condition de compatibilité.",
+    "g044_preserved_modules": 487,
+    "g044_freshly_recompiled_modules": 2,
+    "full_lab_solved": false,
+    "novelty_established": false
+  },
+  "application_examples_certificate": {
+    "path": "experiments/lab_scientific_review_20261014/examples/certificate.json",
+    "status": "PASS_EXACT_FINITE_CHECKS",
+    "scope": "Contrôles par fractions exactes d’instances finies; les conclusions universelles viennent des théorèmes cités.",
+    "cases": [
+      "machine causale m=2,n=3,T=3, erreur optimale 3/4",
+      "m=2,T=3,r=1, q=4 (n=9) versus q=5 (n=11)",
+      "n=12,T=3, erreur cible 1/2, m_min=10 via FCL-054 analytique non-Lean",
+      "arrondi conjoint alpha=1/1000, beta=1/5000, T=3, alpha+3 beta=1/625"
+    ],
+    "no_empirical_claims": true,
+    "sha256": "7606750ceef8dab11871d3d254654a34594088f5af9f7f4b81c8558e30129133",
+    "verified_command": "python3 -B experiments/lab_scientific_review_20261014/examples/check.py --verify",
+    "independent_review": "See independent_examples_review.md/json: the joint-state DP recurrence, exact finite values, assumptions, theorem scopes, and artifact hashes were audited separately; the finite list is not treated as the universal theorem."
+  },
+  "cross_cutting_degree_scope": {
+    "FCL-180": "Three-round common-field degree ≤6 claim; analytical, no Lean formalization recorded.",
+    "FCL-223_to_225": "Uniform degree ≤32 and joint field/witness results; analytical, with exact targeted checks, no universal Lean compilation recorded.",
+    "FCL-259_to_262": "Degree-six common-field results on named strict D6 strata; analytical plus rational finite checks, not Lean-compiled.",
+    "separation_from_D6_core": "These universal/stratum claims are not consequences of the compiled D6 actual-minimum limit."
+  }
+}

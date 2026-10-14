@@ -1,0 +1,63 @@
+{
+  "review": "main001_scientific_luna_provisional",
+  "language": "fr",
+  "status": "provisional_draft_review_not_final_review_of_main002",
+  "target": {
+    "path": "experiments/lab_scientific_review_20261014/drafts/main001.tex",
+    "sha256": "ae9d4123906560c3829d313d809672bf834cef2a85887a74510654361da35123"
+  },
+  "finding_summary": "Les contrats et applications sont généralement bien circonscrits. Les principales corrections nouvelles concernent les notations IG/T=3 non définies dans le principal, la formalisation insuffisante de l’ensemble admissible de la limite de classe et l’attribution du tag Lean à la borne multiplicative de composition.",
+  "findings": [
+    {
+      "severity": "substantive",
+      "lines": "675-721",
+      "topic": "undefined_IG_T3_profile_notation",
+      "details": "Le théorème T=3 et sa preuve utilisent les paramètres admissibles IG, h, f_H, rf_H et les branches GM-ext/CG/RP/EP/FD/AW sans définition dans le principal.",
+      "action": "Définir le domaine IG et les notations, et expliciter les quatre cas dans le corps principal ou par renvoi précis au supplément."
+    },
+    {
+      "severity": "substantive",
+      "lines": "535-628",
+      "topic": "class_limit_feasible_set_and_reduction",
+      "details": "Le minimum C_s est décrit par des paires (B,δ) réalisables, mais cet ensemble, les pentes et f_L/f_H sont renvoyés au supplément; le résumé de preuve n’explicite pas le lemme reliant le développement à la limite q^3(M_q−lambda_q).",
+      "action": "Ajouter la définition du domaine minimisé et une réduction inférieure/supérieure concise; conserver les preuves détaillées dans le supplément."
+    },
+    {
+      "severity": "substantive_formal_scope",
+      "lines": "194-215",
+      "topic": "multiplicative_composition_bound_not_tagged_separately",
+      "details": "GeneralCausalStability.lean compiles the additive alpha+T beta transcript bound, but no general Lean signature for the multiplicative coupling bound was located. The proposition carries one combined A,L tag.",
+      "action": "Keep A,L on the additive bound; mark the multiplicative bound A only unless its exact compiled declaration is supplied. State the per-round conditional uniformity assumption."
+    },
+    {
+      "severity": "clarification",
+      "lines": "194-201",
+      "topic": "common_state_space",
+      "details": "Rowwise TV comparison of joint observation/next-state kernels presupposes a common or identified state alphabet, not just equal observable interface.",
+      "action": "State that the state alphabets are identified or give an explicit state coupling relation."
+    }
+  ],
+  "validated_lean_signatures": {
+    "DegreeSix.GeneralCausal.transcript_tv_le": {
+      "file": "formal/degree_six/DegreeSix/GeneralCausalStability.lean",
+      "lines": "119-124",
+      "scope": "Point-label transcript laws; uniform encoder-row error alpha and joint observation/state-transition-row error beta; every behavioral policy; bound alpha+T*beta."
+    },
+    "DegreeSix.GeneralCausal.preparation_tv_le": {
+      "file": "formal/degree_six/DegreeSix/GeneralCausalStability.lean",
+      "lines": "130-135",
+      "scope": "Preparation mixture extension of the additive bound."
+    },
+    "multiplicative_coupling_bound": {
+      "status": "no general matching declaration found in searched causal stability files",
+      "near_name": "controlled_calendar_error_is_product_failure is a controlled-calendar success identity, not a general perturbation bound"
+    }
+  },
+  "not_performed": [
+    "TeX compilation",
+    "independent reproof of C1/C2/C3",
+    "certificate reconstruction",
+    "final review of main002 and vector figures",
+    "external novelty audit"
+  ]
+}

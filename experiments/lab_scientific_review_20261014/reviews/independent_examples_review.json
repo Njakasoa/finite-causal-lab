@@ -1,0 +1,258 @@
+{
+  "date": "2026-10-14",
+  "editorial_flags": [
+    "Dirac transcript wording must require a point preparation and a deterministic policy.",
+    "The certificate must be presented as finite exact checking, not as a replacement for cited universal theorems.",
+    "The n=12 memory minimum depends on analytical non-Lean FCL-054; identify that status locally.",
+    "The four worked examples do not themselves add an empirical application; if this is the complete applications section, cross-reference the separately reviewed D6 coupling result."
+  ],
+  "examples": {
+    "gh_divisibility_pair": {
+      "common_parameters": {
+        "T": 3,
+        "m": 2,
+        "r": 1
+      },
+      "proof_status": "Compiled G032 finite_gh_integer_minimum_eq_iff and finite_gh_integer_gap_pos_iff provide universal tensor-domain conclusions.",
+      "q4": {
+        "a": 3,
+        "attains_integer_minimum": true,
+        "b": 6,
+        "divisibility": [
+          "3|3",
+          "3|6"
+        ],
+        "k": 1,
+        "n": 9,
+        "witness": {
+          "cells": {
+            "001": 1,
+            "010": 1,
+            "011": 2,
+            "100": 1,
+            "101": 2,
+            "110": 2
+          },
+          "layer_masses": [
+            0,
+            3,
+            6,
+            0
+          ],
+          "margins_per_mode": [
+            4,
+            5
+          ],
+          "mass": 9
+        }
+      },
+      "q5": {
+        "a": 4,
+        "attains_integer_minimum": false,
+        "b": 7,
+        "conclusion": "strict gap over all admitted integer tensors; magnitude not calculated",
+        "divisibility": [
+          "3∤4",
+          "3∤8"
+        ],
+        "k": 1,
+        "n": 11
+      }
+    },
+    "joint_kernel_rounding": {
+      "encoder_rows_tv": "1/1000",
+      "exact_identity": "1/1000+3/5000=1/625",
+      "finite_checks": {
+        "bound": "8000/5000000",
+        "cases": 16,
+        "maximum_transcript_tv": "1751/5000000",
+        "policies": 4,
+        "preparations": 4
+      },
+      "joint_kernel_max_row_tv": "1/5000",
+      "joint_zero_coordinates_preserved": true,
+      "parameters": {
+        "T": 3,
+        "alpha": "1/1000",
+        "beta": "1/5000",
+        "bound": "1/625"
+      },
+      "proof_status": "Uniform stability bound is compiled in G042 for its full declared quantifiers; the finite calculation covers only four policies and four preparations. G043 is a separate measurable-private-tester extension."
+    },
+    "memory_sizing_fcl054": {
+      "m10": {
+        "D": 6,
+        "L": 2,
+        "error": "1/2",
+        "success": "1/2"
+      },
+      "m9": {
+        "D": 9,
+        "L": 4,
+        "error": "2/3",
+        "success": "1/3"
+      },
+      "minimum_states_formula": "ceil(((T-1)n+ceil(n/K))/T)=ceil((24+6)/3)=10",
+      "parameters": {
+        "K": 2,
+        "T": 3,
+        "error_tolerance": "1/2",
+        "n": 12
+      },
+      "proof_status": "Substitutions checked exactly. Minimality rests on analytical FCL-054; static comparator on analytical FCL-033. Neither is represented as a new Lean instance theorem.",
+      "static_error_at_m10": "7/8",
+      "static_success_at_m10": "1/8"
+    },
+    "three_label_finite_memory": {
+      "finite_checks": {
+        "cases": 16,
+        "policies": 4,
+        "preparations": 4,
+        "tv_by_preparation": {
+          "dirac_0": "3/4",
+          "dirac_2": "3/4",
+          "skew": "13/24",
+          "uniform": "7/12"
+        }
+      },
+      "fixed_label_deterministic_policy_ideal_transcript_mass": "1/4",
+      "joint_rows_normalized": true,
+      "parameters": {
+        "T": 3,
+        "actions": [
+          0,
+          1,
+          2
+        ],
+        "labels": [
+          0,
+          1,
+          2
+        ],
+        "m": 2,
+        "n": 3,
+        "observations": [
+          0,
+          1,
+          2
+        ],
+        "words": [
+          "110",
+          "101",
+          "011"
+        ]
+      },
+      "possible_row_masses": [
+        "0/1",
+        "1/2",
+        "1/1"
+      ],
+      "proof_status": "The universal minimax result is cited to compiled GH/minimax theorems G030/G032/G041; 16 exact cases do not enumerate all policies or preparations.",
+      "qualification": "Dirac-law equality requires fixed point preparation and deterministic policy. A randomized policy can produce a mixed ideal transcript law.",
+      "row_count": 18,
+      "tensor": {
+        "layer_masses": [
+          0,
+          0,
+          3,
+          0
+        ],
+        "margins_per_mode": [
+          1,
+          2
+        ],
+        "mass": 3,
+        "nonzero_cells": [
+          "110",
+          "101",
+          "011"
+        ]
+      },
+      "tv_to_ideal_dirac": "3/4"
+    }
+  },
+  "hashes_sha256": {
+    "claim_and_analytic_sources": {
+      "proofs/sparse_memory_threshold.md": "c11fefe343338d8054cdddc7f50ef6c5b36c713c0c8fdc494a3f74a8f1473f70",
+      "reports/claims.json": "ef26b550e1212695c62cd77cb421354a50e2257c7fd98e146ec7d18399190320"
+    },
+    "lean_source_modules": {
+      "formal/degree_six/DegreeSix/GeneralCausalMeasurableMinimax.lean": "51faa5de42358110c5c24f1ea78ed355503aa3ad6ff8fc3a4cfccd2caf3e53a7",
+      "formal/degree_six/DegreeSix/GeneralCausalOperationalMinimax.lean": "0584723ca91e67f9c0b3ebe259d6b37c0a612073b417a8c4b32a8426a5bfcfe5",
+      "formal/degree_six/DegreeSix/GeneralCausalStability.lean": "2b0b963d3f5afbeccc40a09e8e96970a0e0554c38c8ef639fd0fa7cdd2d52cb5",
+      "formal/degree_six/DegreeSix/GeneralCausalStateBudget.lean": "8e5469c66706624980f4c5c55d083372cb7129ccf0c99c516faa3fa00879b9e3",
+      "formal/degree_six/DegreeSix/GeneralTensorGHIntegerMinimum.lean": "cedb81474d2b024275dd536059da797693f39d5fe3c32acca7a1742c30e43260"
+    },
+    "lean_validation_records": {
+      "experiments/lean_global_20261012/validation_030/verification.json": {
+        "fresh_recompiled_modules": 9,
+        "sha256": "1830a1dad5dc1d89c9936a24eeafc689e58ca2890708385cd0306c51ed24796b",
+        "status": "PASS_LEAN_GENERAL_GH_RELAXED_MINIMUM"
+      },
+      "experiments/lean_global_20261012/validation_032/verification.json": {
+        "fresh_recompiled_modules": 5,
+        "sha256": "8fdc96e4abe0cfba4f24ad331280fa93b836b7e2ca84d981e807cea3a1de1392",
+        "status": "PASS_LEAN_GENERAL_GH_INTEGER_ATTAINMENT"
+      },
+      "experiments/lean_global_20261012/validation_041/verification.json": {
+        "fresh_recompiled_modules": 24,
+        "sha256": "e79e85d73199d4cf75e258b8473d1820270d1797d3f5cbfcbbd97c1c11350685",
+        "status": "PASS_LEAN_GENERAL_CAUSAL_HORIZON_MINIMAX"
+      },
+      "experiments/lean_global_20261012/validation_042/verification.json": {
+        "fresh_recompiled_modules": 8,
+        "sha256": "559898e8ddbf0cb70623566ce58970d1a28dc382118defaa7f4e444d8bcc862f",
+        "status": "PASS_LEAN_GENERAL_CAUSAL_ROBUSTNESS"
+      },
+      "experiments/lean_global_20261012/validation_043/verification.json": {
+        "fresh_recompiled_modules": 9,
+        "sha256": "f5325d9193a055f2aae879ae0ab45268dea98044f88cd6e46c447c21fe6633c9",
+        "status": "PASS_LEAN_GENERAL_PRIVATE_TESTER_REDUCTION"
+      },
+      "experiments/lean_global_20261012/validation_044/verification.json": {
+        "fresh_recompiled_modules": 2,
+        "sha256": "3443bcc7bd2ea2a109035a1a2c6e7685c88d029624682d29d16293d4ac55644b",
+        "status": "PASS_LEAN_GENERAL_D6_CLASS_CONSTANT_BRIDGE"
+      }
+    },
+    "reviewed_artifacts": {
+      "experiments/lab_scientific_review_20261014/examples/applications.md": "094672fb0eb9815a4d15cf3897c5ffd69c25648d05b64b8dda0719d411709790",
+      "experiments/lab_scientific_review_20261014/examples/applications.tex": "90406c38923eb296956cc7cbe131c84739bae788385a91e7699820042044edd0",
+      "experiments/lab_scientific_review_20261014/examples/certificate.json": "7606750ceef8dab11871d3d254654a34594088f5af9f7f4b81c8558e30129133",
+      "experiments/lab_scientific_review_20261014/examples/check.py": "f043ea28a1c0ea8231c037398575a4cc54bd6143c0345d41b1ff879d8710059d"
+    }
+  },
+  "independent_dp_audit": {
+    "action_observation_order": "The action is determined from the past transcript before applying the joint (observation,next-state) row.",
+    "assessment": "The implementation propagates the genuine joint state-transcript law and only then marginalizes terminal state; it does not recombine observation and state marginals.",
+    "recurrence": "mu_(t+1)(h·(a,y),s') = sum_s mu_t(h,s) Q_t(y,s'|s,pi(h))",
+    "terminal_marginal": "P(h)=sum_s mu_T(h,s)",
+    "tv": "(1/2) sum_h |P(h)-Pprime(h)|"
+  },
+  "language": "fr",
+  "review_id": "FCL-LUNA-EXAMPLES-20261014",
+  "reviewer": "Luna Max",
+  "scope": "Contre-vérification des quatre exemples d'application locaux; reconstitution des paramètres, noyaux, loi DP et preuves citées. Pas de repréuve générale ni d'audit de nouveauté.",
+  "verdict": "COHERENT_WITH_SCOPE_LIMITS",
+  "verification": {
+    "command": "python3 -B experiments/lab_scientific_review_20261014/examples/check.py --verify",
+    "limits": [
+      "Only four explicit deterministic policies and four preparations are evaluated.",
+      "Finite exact checks do not prove universal minimax, universal GH, or stability statements.",
+      "FCL-054 sizing is an analytical theorem with exact substitutions, not a Lean-compiled instance.",
+      "No empirical data, deployed-system results, novelty, or priority claims were checked."
+    ],
+    "numeric_method": "Python standard library fractions.Fraction; no floating-point arithmetic or solver",
+    "process_count": 1,
+    "runtime_seconds_approx": 2.2,
+    "status": "PASS_EXACT_FINITE_CHECKS",
+    "stdout_summary": {
+      "q4_attains_GH": true,
+      "q5_attains_GH": false,
+      "rounding_bound": "1/625",
+      "rounding_cases": 16,
+      "sizing_minimum_states_from_FCL054": 10,
+      "three_label_cases": 16
+    }
+  }
+}

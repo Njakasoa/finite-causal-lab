@@ -1,0 +1,9 @@
+{
+  "arguments": [
+    "validation_044",
+    "--install"
+  ],
+  "error": "AssertionError()",
+  "timestamp_monotonic": 93835.912149735,
+  "traceback": "Traceback (most recent call last):\n  File \"/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lab_scientific_review_20261014/verify_pdf.py\", line 415, in <module>\n    main()\n  File \"/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lab_scientific_review_20261014/verify_pdf.py\", line 406, in main\n    result = install(folder, candidate)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lab_scientific_review_20261014/verify_pdf.py\", line 326, in install\n    artifacts = _certificate_artifacts(folder, candidate, reviews)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lab_scientific_review_20261014/verify_pdf.py\", line 296, in _certificate_artifacts\n    assert not any(path.name in (\"render.lock\", \"verification.json\") for path in paths)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

@@ -1,0 +1,69 @@
+{
+  "figures": [
+    {
+      "assessment": "Le contrat est représenté sans confondre les mémoires. La préparation choisit I, E lit I une fois et produit S0; l'action précède Q_t; l'horloge t et la graine privée U ne sont pas facturées comme états du simulateur. La sortie du noyau est jointe, tandis que la flèche vers H_t ne transmet que Y_t. La légende garde S_t privé et l'identifie à l'état du tour suivant.",
+      "figure": 1,
+      "proof_status": "schéma explicatif seulement",
+      "subject": "interface causale"
+    },
+    {
+      "assessment": "Pour n=6, les paires (m,q)=(3,2) et (2,3) donnent exactement s=q^{-T}; aux horizons T=2,...,8, les fractions affichées sont respectivement 1/4,...,1/256 et 1/9,...,1/6561. Les valeurs de -log2(s) et les coordonnées de placement sont des approximations décimales, alors que les fractions restent exactes. La légende précise désormais que M=q dans le cas divisible par Hölder et par le calendrier diagonal; l’identité robuste donne ensuite q^{-T}.",
+      "figure": 2,
+      "proof_status": "spécialisation analytique exacte; le tracé n'est pas une preuve indépendante",
+      "subject": "courbes du cas divisible n=mq, r=0"
+    },
+    {
+      "assessment": "Les mots 110, 101, 011 donnent les partitions affichées, les marges (1,2) dans chaque mode et un succès conditionnel exact 1/4 par label sous les propositions uniformes dans les blocs. Le tenseur a exactement une unité dans chacune des cellules 110, 101, 011. La légende cite maintenant le théorème d’atteinte GH puis l’identité robuste pour l’optimalité globale; le dessin ne sert pas de preuve.",
+      "figure": 3,
+      "proof_status": "témoin exact; optimalité globale fournie par les résultats cités du papier, pas par le dessin",
+      "subject": "calendrier exact 110, 101, 011"
+    },
+    {
+      "assessment": "Les substitutions exactes dans les formules analytiques donnent L=4 et sigma_4=1/3 pour m=9, L=2 et sigma_2=1/2 pour m=10; au seuil epsilon=1/2, K=2 et la formule donne m_min=ceil((24+6)/3)=10. À m=10, la comparaison statique est ceil(12/10)^(-3)=1/8. Les assertions numériques sont exactes, mais la minimalité et les formules citées restent analytiques et ne sont pas une nouvelle instance Lean.",
+      "figure": 4,
+      "proof_status": "substitution exacte conditionnelle aux résultats analytiques FCL-054/FCL-033",
+      "subject": "dimensionnement dynamique/statique n=12,T=3"
+    }
+  ],
+  "findings": [
+    {
+      "finding": "La version épinglée cite conjointement thm:atteinte et thm:identite pour l’optimalité globale, ce qui distingue la valeur GH du lien entre M et le succès.",
+      "id": "FIG3-CITATION",
+      "location": "figures.tex, légende de fig:labreview-three-label",
+      "recommended_change": "Aucun changement requis.",
+      "severity": "resolved"
+    },
+    {
+      "finding": "La légende de la version épinglée explicite M=q par Hölder et le calendrier diagonal avant d’appliquer l’identité robuste.",
+      "id": "FIG2-SOURCE-CLARITY",
+      "location": "figures.py scientific_data.figure_2.source_claim et légende de fig:labreview-divisible",
+      "recommended_change": "Aucun changement requis.",
+      "severity": "resolved"
+    }
+  ],
+  "language": "fr",
+  "limitations": [
+    "Aucun PDF/rendu final n'a été contrôlé visuellement dans cet audit.",
+    "Le script --check vérifie la génération reproductible et les valeurs épinglées; il ne certifie ni le théorème universel ni la preuve analytique.",
+    "Les deux remarques éditoriales n'invalident pas les fractions calculées; elles concernent la traçabilité logique des optimalités annoncées."
+  ],
+  "pinned_sources_sha256": {
+    "experiments/lab_scientific_review_20261014/examples/certificate.json": "7606750ceef8dab11871d3d254654a34594088f5af9f7f4b81c8558e30129133",
+    "experiments/lab_scientific_review_20261014/examples/check.py": "f043ea28a1c0ea8231c037398575a4cc54bd6143c0345d41b1ff879d8710059d",
+    "experiments/lab_scientific_review_20261014/registry_before.json": "ef26b550e1212695c62cd77cb421354a50e2257c7fd98e146ec7d18399190320"
+  },
+  "review": "figures_scientific_luna",
+  "scope": "Audit scientifique des quatre figures générées, des fractions, de leur portée et des sources épinglées. Aucun rendu PDF n'a été inspecté.",
+  "status": "données exactes; deux précisions éditoriales intégrées et vérifiées",
+  "target_hashes_sha256": {
+    "experiments/lab_scientific_review_20261014/figures/checkcertificate.json": "69f8326f0594148a6496782cd338968ffb26a78bffa8700e2ac41395d7c05f3f",
+    "experiments/lab_scientific_review_20261014/figures/figures.py": "98d994751b57a3913a14b67e5c763d8cabf5044f4c5439635964240768b8f63a",
+    "experiments/lab_scientific_review_20261014/figures/figures.tex": "d66307cef2f5b268c9a17e0d87e5c81d993e83bbdfd5b1cf1f042beb6da0bdab"
+  },
+  "verification": {
+    "command": "python3 -B experiments/lab_scientific_review_20261014/figures/figures.py --check",
+    "result": "PASS; quatre figures; le TeX et le certificat correspondent aux sources immuables épinglées",
+    "runtime_limit_seconds": 600,
+    "scope_limit": "Contrôle de cohérence/dérive, pas une preuve des résultats sous-jacents ni un rendu visuel. Les fractions et formules ont aussi été recalculées indépendamment à partir des définitions citées."
+  }
+}

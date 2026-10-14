@@ -1,0 +1,156 @@
+{
+  "schema": "fcl-independent-review-source-delta-luna-001",
+  "reviewer": "Luna Max",
+  "status": "PASS_INDEPENDENT_REVIEW_SOURCE_DELTA_LUNA",
+  "independent_review": true,
+  "checked": true,
+  "review_scope": "Independent source-level fidelity and mathematical-scope review of the English manuscript delta after the Claude report; no new proof, Lean build, experiment, rendering, or release action.",
+  "reviewed_sources_sha256": {
+    "main": "fcd3c005a18193620832573316c824b321d0e5d54a11cf0a1a23738f16b12f35",
+    "supplement": "f6c3a423aa1ef4a0e5881d155228513b28726babc039c4c99dc007a7fecedd1a"
+  },
+  "final_sources_sha256": {
+    "main": "fcd3c005a18193620832573316c824b321d0e5d54a11cf0a1a23738f16b12f35",
+    "supplement": "a38254905aadedb619d431682da88479e91ea5f502f9ea30e0c8bc9bc3790ef3"
+  },
+  "claude_review": {
+    "path": "experiments/claude_english_independent_review_20261014/response.md",
+    "sha256": "b247b3a0efbb7af2406dc94323ffbc476e2b7bcae4b9954c30e42a0e73af0026"
+  },
+  "integrity_counts": {
+    "catalogue_claims": 262,
+    "families": 10,
+    "main_statements": 18,
+    "proofs": 17,
+    "lean_identifiers": 219,
+    "supplement_labels": 72,
+    "main_labels": 51
+  },
+  "findings": [
+    {
+      "id": "C01",
+      "status": "resolved",
+      "disposition": "Closed IG fiber; minimum may be singular or irrational and no direct integer-ray recovery is required."
+    },
+    {
+      "id": "C02",
+      "status": "resolved",
+      "disposition": "Explicit profile radius D, period chosen before residue, seed and period-times-slope integrality; slopes need not be integers."
+    },
+    {
+      "id": "C03",
+      "status": "resolved",
+      "disposition": "Analytic degree-32 result is restricted to the stated IG/CP scope and is not labelled Lean-compiled or universal over arbitrary classes."
+    },
+    {
+      "id": "C04",
+      "status": "resolved",
+      "disposition": "Analytic degree-six result is for T=3 and the declared admissible parameters/profiles only; not all T and not Lean."
+    },
+    {
+      "id": "C05",
+      "status": "resolved",
+      "disposition": "G044 identity uses compatible class intersection and q0+45P n; no 45|P, minimal-period, or incompatible-class claim."
+    },
+    {
+      "id": "C06",
+      "status": "resolved",
+      "disposition": "Neutral action appears in the abstract and relevant result statements."
+    },
+    {
+      "id": "C07",
+      "status": "resolved",
+      "disposition": "Contract comparison distinguishes C1, robust, and shared-seed regimes with their hypotheses."
+    },
+    {
+      "id": "C08",
+      "status": "resolved",
+      "disposition": "Prior-art corpus and partial/overlapping reads are counted transparently; historical priority remains unestablished."
+    },
+    {
+      "id": "C09",
+      "status": "resolved",
+      "disposition": "Uniform bit-threshold statement is scoped to T>=2."
+    },
+    {
+      "id": "C10",
+      "status": "resolved",
+      "disposition": "Four exact rational applications are identified with their respective validation levels."
+    },
+    {
+      "id": "C11",
+      "status": "resolved",
+      "disposition": "Quadratic-form wording is positive semidefinite."
+    },
+    {
+      "id": "C12",
+      "status": "resolved_with_delivery_caveat",
+      "disposition": "C1 capacity definition and analytic-note pointer are explicit; proofs are not claimed as Lean, while the physical review bundle remains pending."
+    },
+    {
+      "id": "C13",
+      "status": "resolved",
+      "disposition": "Application 2 separates the criterion from the FCL-059 classification that supplies the value."
+    },
+    {
+      "id": "C14",
+      "status": "resolved",
+      "disposition": "Final supplement distinguishes historical D6 v0.2; 23 G042-G044 identifiers from seven G044 additions; and historical mapping title."
+    },
+    {
+      "id": "C15",
+      "status": "resolved",
+      "disposition": "FCL-006/FCL-052 resource accounting is kept distinct and explicitly not invoked in the relevant application."
+    },
+    {
+      "id": "C16",
+      "status": "resolved",
+      "disposition": "Boundary conventions b=0, k=0, and k=T-1 are stated explicitly."
+    }
+  ],
+  "figure_provenance": {
+    "status": "PASS_ENGLISH_FIGURE_LAYOUT_DELTA",
+    "path": "experiments/lab_scientific_review_20261014/figures/english_layout_delta.json",
+    "sha256": "bb17a795d1397f708d03dc86aff6df338778419ac43c8670d2f70ccae89a6a5d",
+    "assessment": "Original exact certificate remains attached to generated French fragment. English-final fragment is compared separately with English-before; no numeric data changed; report does not claim the French generator produced the English fragment."
+  },
+  "open_scientific_statuses_explicit_in_source": [
+    "FCL-261 still has 450 support-closure obligations open; distinct from the 450 impossible-margin cards of FCL-235.",
+    "Novelty and historical priority remain unestablished by the bounded prior-art audit."
+  ],
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    {
+      "id": "DELIVERY-01",
+      "status": "pending",
+      "description": "The English source-validation receipt says the physical review bundle is pending; this review does not verify PDF/ZIP existence, contents, or hash."
+    }
+  ],
+  "reviewed_artifacts_sha256": {
+    "main_final": "fcd3c005a18193620832573316c824b321d0e5d54a11cf0a1a23738f16b12f35",
+    "supplement_reviewed_by_claude": "f6c3a423aa1ef4a0e5881d155228513b28726babc039c4c99dc007a7fecedd1a",
+    "supplement_final": "a38254905aadedb619d431682da88479e91ea5f502f9ea30e0c8bc9bc3790ef3",
+    "catalogue_english": "f68b4769cc781d750fc5453b4727427cc54e16268e021f6dd4522473def80560",
+    "source_validation_english": "5f56770dc6cb8bc8da4663f1c8ab8b596903dfc0cc5d1d671153cc900c5cae5a",
+    "supplement_english_integrity": "ed5ea89e5e98d94f0790185b370fa1be9835f601724617e6d9957c069cb6e54c",
+    "figure_layout_delta": "bb17a795d1397f708d03dc86aff6df338778419ac43c8670d2f70ccae89a6a5d",
+    "figure_certificate": "69f8326f0594148a6496782cd338968ffb26a78bffa8700e2ac41395d7c05f3f",
+    "figure_generator": "98d994751b57a3913a14b67e5c763d8cabf5044f4c5439635964240768b8f63a",
+    "figure_french_fragment": "d66307cef2f5b268c9a17e0d87e5c81d993e83bbdfd5b1cf1f042beb6da0bdab",
+    "figure_english_final_fragment": "5a61e146a781139eed463c88ef44b03c318b9dbf31194c49f502a3d68b07c5c7",
+    "proof_degree32": "ad32bdd9f417f6f6a1d01134f48578bc12b41ca5a279775a30a636927d5f88b9",
+    "proof_degree32_witnesses": "a8f6662233e9bab950b5a28dd6c7b3b1cb8a3549ed347603970a8fc26a2dd7fd",
+    "proof_t3_degree": "534ad1444bb627e762be98bc451283bf43a5b4eff76f06fd0367a682eb1facbe",
+    "proof_t3_witnesses": "5c5c765938507a13689d252010491e2655daf3dd39f57085448278d43b38e327",
+    "proof_t3_integer_boundary": "dd39abf274f3e1b588c9dab13ffcb414efd6120cd3f6a22d249a7e8a0783adca",
+    "lean_general_tensor_limit": "92036a96dbe6728c25e10b559c992ed3f9e731372a34e884733f48746ae35cf4",
+    "lean_general_tensor_asymptotics": "20c31bed12444f7c733029d990286940e3f50c842e89e428dae18e9b811b668c",
+    "lean_general_d6_class_constant": "0d8b24c52115621bf39136b47ca98780c200cc0843aeaf1a18d49f5abf29bead"
+  },
+  "external_publication": false,
+  "new_lean_compilation_performed": false,
+  "new_experiment_performed": false,
+  "pdf_or_zip_checked": false,
+  "review_note": "experiments/lab_scientific_review_20261014/reviews/independent_review_source_delta_luna.md",
+  "review_note_sha256": "4ee83b4c31c1e7d7dc0a7bc95c0c62685e1374acd042380f20c9db235abf1eef"
+}

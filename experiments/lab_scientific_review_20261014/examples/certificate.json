@@ -1,0 +1,751 @@
+{
+  "artifact_sha256": {
+    "applications.md": "094672fb0eb9815a4d15cf3897c5ffd69c25648d05b64b8dda0719d411709790",
+    "applications.tex": "90406c38923eb296956cc7cbe131c84739bae788385a91e7699820042044edd0",
+    "check.py": "f043ea28a1c0ea8231c037398575a4cc54bd6143c0345d41b1ff879d8710059d"
+  },
+  "commands": [
+    "python3 -B experiments/lab_scientific_review_20261014/examples/check.py --write",
+    "python3 -B experiments/lab_scientific_review_20261014/examples/check.py --verify"
+  ],
+  "joint_kernel_rounding": {
+    "alpha": "1/1000",
+    "alpha_plus_T_beta": "1/625",
+    "beta": "1/5000",
+    "encoder_rows": [
+      {
+        "base": [
+          "1/2",
+          "1/2"
+        ],
+        "label": 0,
+        "perturbed": [
+          "501/1000",
+          "499/1000"
+        ],
+        "tv": "1/1000"
+      },
+      {
+        "base": [
+          "1/2",
+          "1/2"
+        ],
+        "label": 1,
+        "perturbed": [
+          "501/1000",
+          "499/1000"
+        ],
+        "tv": "1/1000"
+      },
+      {
+        "base": [
+          "1/2",
+          "1/2"
+        ],
+        "label": 2,
+        "perturbed": [
+          "501/1000",
+          "499/1000"
+        ],
+        "tv": "1/1000"
+      }
+    ],
+    "horizon": 3,
+    "max_checked_transcript_tv": "1751/5000000",
+    "policy_preparation_cases": [
+      {
+        "policy": "P0",
+        "preparation": "dirac_0",
+        "transcript_tv": "33764747/112500000000"
+      },
+      {
+        "policy": "P0",
+        "preparation": "dirac_2",
+        "transcript_tv": "33764747/112500000000"
+      },
+      {
+        "policy": "P0",
+        "preparation": "uniform",
+        "transcript_tv": "33764747/112500000000"
+      },
+      {
+        "policy": "P0",
+        "preparation": "skew",
+        "transcript_tv": "33764747/112500000000"
+      },
+      {
+        "policy": "P1",
+        "preparation": "dirac_0",
+        "transcript_tv": "43203648001/125000000000000"
+      },
+      {
+        "policy": "P1",
+        "preparation": "dirac_2",
+        "transcript_tv": "43203648001/125000000000000"
+      },
+      {
+        "policy": "P1",
+        "preparation": "uniform",
+        "transcript_tv": "43203648001/125000000000000"
+      },
+      {
+        "policy": "P1",
+        "preparation": "skew",
+        "transcript_tv": "43203648001/125000000000000"
+      },
+      {
+        "policy": "P2",
+        "preparation": "dirac_0",
+        "transcript_tv": "1751/5000000"
+      },
+      {
+        "policy": "P2",
+        "preparation": "dirac_2",
+        "transcript_tv": "1751/5000000"
+      },
+      {
+        "policy": "P2",
+        "preparation": "uniform",
+        "transcript_tv": "1751/5000000"
+      },
+      {
+        "policy": "P2",
+        "preparation": "skew",
+        "transcript_tv": "1751/5000000"
+      },
+      {
+        "policy": "P3",
+        "preparation": "dirac_0",
+        "transcript_tv": "4003/15000000"
+      },
+      {
+        "policy": "P3",
+        "preparation": "dirac_2",
+        "transcript_tv": "4003/15000000"
+      },
+      {
+        "policy": "P3",
+        "preparation": "uniform",
+        "transcript_tv": "4003/15000000"
+      },
+      {
+        "policy": "P3",
+        "preparation": "skew",
+        "transcript_tv": "4003/15000000"
+      }
+    ],
+    "transition_rows": [
+      {
+        "action": 0,
+        "base_diag": [
+          "1/2",
+          "1/2"
+        ],
+        "joint_row_tv": "1/5000",
+        "perturbed_diag": [
+          "2501/5000",
+          "2499/5000"
+        ],
+        "round": 0,
+        "state": 0
+      },
+      {
+        "action": 1,
+        "base_diag": [
+          "1/4",
+          "3/4"
+        ],
+        "joint_row_tv": "1/5000",
+        "perturbed_diag": [
+          "1251/5000",
+          "3749/5000"
+        ],
+        "round": 0,
+        "state": 0
+      },
+      {
+        "action": 2,
+        "base_diag": [
+          "3/4",
+          "1/4"
+        ],
+        "joint_row_tv": "1/5000",
+        "perturbed_diag": [
+          "3751/5000",
+          "1249/5000"
+        ],
+        "round": 0,
+        "state": 0
+      },
+      {
+        "action": 0,
+        "base_diag": [
+          "1/3",
+          "2/3"
+        ],
+        "joint_row_tv": "0/1",
+        "perturbed_diag": [
+          "1/3",
+          "2/3"
+        ],
+        "round": 0,
+        "state": 1
+      },
+      {
+        "action": 1,
+        "base_diag": [
+          "2/3",
+          "1/3"
+        ],
+        "joint_row_tv": "0/1",
+        "perturbed_diag": [
+          "2/3",
+          "1/3"
+        ],
+        "round": 0,
+        "state": 1
+      },
+      {
+        "action": 2,
+        "base_diag": [
+          "1/2",
+          "1/2"
+        ],
+        "joint_row_tv": "0/1",
+        "perturbed_diag": [
+          "1/2",
+          "1/2"
+        ],
+        "round": 0,
+        "state": 1
+      },
+      {
+        "action": 0,
+        "base_diag": [
+          "1/2",
+          "1/2"
+        ],
+        "joint_row_tv": "1/5000",
+        "perturbed_diag": [
+          "2501/5000",
+          "2499/5000"
+        ],
+        "round": 1,
+        "state": 0
+      },
+      {
+        "action": 1,
+        "base_diag": [
+          "1/4",
+          "3/4"
+        ],
+        "joint_row_tv": "1/5000",
+        "perturbed_diag": [
+          "1251/5000",
+          "3749/5000"
+        ],
+        "round": 1,
+        "state": 0
+      },
+      {
+        "action": 2,
+        "base_diag": [
+          "3/4",
+          "1/4"
+        ],
+        "joint_row_tv": "1/5000",
+        "perturbed_diag": [
+          "3751/5000",
+          "1249/5000"
+        ],
+        "round": 1,
+        "state": 0
+      },
+      {
+        "action": 0,
+        "base_diag": [
+          "1/3",
+          "2/3"
+        ],
+        "joint_row_tv": "0/1",
+        "perturbed_diag": [
+          "1/3",
+          "2/3"
+        ],
+        "round": 1,
+        "state": 1
+      },
+      {
+        "action": 1,
+        "base_diag": [
+          "2/3",
+          "1/3"
+        ],
+        "joint_row_tv": "0/1",
+        "perturbed_diag": [
+          "2/3",
+          "1/3"
+        ],
+        "round": 1,
+        "state": 1
+      },
+      {
+        "action": 2,
+        "base_diag": [
+          "1/2",
+          "1/2"
+        ],
+        "joint_row_tv": "0/1",
+        "perturbed_diag": [
+          "1/2",
+          "1/2"
+        ],
+        "round": 1,
+        "state": 1
+      },
+      {
+        "action": 0,
+        "base_diag": [
+          "1/2",
+          "1/2"
+        ],
+        "joint_row_tv": "1/5000",
+        "perturbed_diag": [
+          "2501/5000",
+          "2499/5000"
+        ],
+        "round": 2,
+        "state": 0
+      },
+      {
+        "action": 1,
+        "base_diag": [
+          "1/4",
+          "3/4"
+        ],
+        "joint_row_tv": "1/5000",
+        "perturbed_diag": [
+          "1251/5000",
+          "3749/5000"
+        ],
+        "round": 2,
+        "state": 0
+      },
+      {
+        "action": 2,
+        "base_diag": [
+          "3/4",
+          "1/4"
+        ],
+        "joint_row_tv": "1/5000",
+        "perturbed_diag": [
+          "3751/5000",
+          "1249/5000"
+        ],
+        "round": 2,
+        "state": 0
+      },
+      {
+        "action": 0,
+        "base_diag": [
+          "1/3",
+          "2/3"
+        ],
+        "joint_row_tv": "0/1",
+        "perturbed_diag": [
+          "1/3",
+          "2/3"
+        ],
+        "round": 2,
+        "state": 1
+      },
+      {
+        "action": 1,
+        "base_diag": [
+          "2/3",
+          "1/3"
+        ],
+        "joint_row_tv": "0/1",
+        "perturbed_diag": [
+          "2/3",
+          "1/3"
+        ],
+        "round": 2,
+        "state": 1
+      },
+      {
+        "action": 2,
+        "base_diag": [
+          "1/2",
+          "1/2"
+        ],
+        "joint_row_tv": "0/1",
+        "perturbed_diag": [
+          "1/2",
+          "1/2"
+        ],
+        "round": 2,
+        "state": 1
+      }
+    ],
+    "zero_joint_coordinates_preserved": true
+  },
+  "nine_vs_eleven_labels": {
+    "conclusion_source": "Lean G032 finite_gh_integer_minimum_eq_iff / finite_gh_integer_gap_pos_iff",
+    "q4": {
+      "GH_integer_attainment": true,
+      "Tlow_divides_complement": true,
+      "Tr_divides_ka": true,
+      "a": 3,
+      "b": 6,
+      "k": 1,
+      "n": 9,
+      "q": 4
+    },
+    "q4_witness": {
+      "entries": {
+        "001": 1,
+        "010": 1,
+        "011": 2,
+        "100": 1,
+        "101": 2,
+        "110": 2
+      },
+      "layer_masses": [
+        0,
+        3,
+        6,
+        0
+      ],
+      "margins": [
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "mass": 9
+    },
+    "q5": {
+      "GH_integer_attainment": false,
+      "Tlow_divides_complement": false,
+      "Tr_divides_ka": false,
+      "a": 4,
+      "b": 7,
+      "k": 1,
+      "n": 11,
+      "q": 5
+    }
+  },
+  "policies": [
+    "P0",
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "preparations": {
+    "dirac_0": [
+      "1/1",
+      "0/1",
+      "0/1"
+    ],
+    "dirac_2": [
+      "0/1",
+      "0/1",
+      "1/1"
+    ],
+    "skew": [
+      "1/2",
+      "1/3",
+      "1/6"
+    ],
+    "uniform": [
+      "1/3",
+      "1/3",
+      "1/3"
+    ]
+  },
+  "scope": "Four application examples; Python Fraction certifies finite instances only",
+  "source_statements": [
+    "FCL-033",
+    "FCL-053",
+    "FCL-054",
+    "G030",
+    "G032",
+    "G041",
+    "G042",
+    "G043"
+  ],
+  "status": "PASS_EXACT_FINITE_CHECKS",
+  "three_label_machine": {
+    "conditional_success": [
+      {
+        "ideal_transcript_mass": "1/4",
+        "label": 0,
+        "policy": "P0",
+        "terminal_joint_atoms": 5
+      },
+      {
+        "ideal_transcript_mass": "1/4",
+        "label": 1,
+        "policy": "P0",
+        "terminal_joint_atoms": 5
+      },
+      {
+        "ideal_transcript_mass": "1/4",
+        "label": 2,
+        "policy": "P0",
+        "terminal_joint_atoms": 3
+      },
+      {
+        "ideal_transcript_mass": "1/4",
+        "label": 0,
+        "policy": "P1",
+        "terminal_joint_atoms": 5
+      },
+      {
+        "ideal_transcript_mass": "1/4",
+        "label": 1,
+        "policy": "P1",
+        "terminal_joint_atoms": 5
+      },
+      {
+        "ideal_transcript_mass": "1/4",
+        "label": 2,
+        "policy": "P1",
+        "terminal_joint_atoms": 3
+      },
+      {
+        "ideal_transcript_mass": "1/4",
+        "label": 0,
+        "policy": "P2",
+        "terminal_joint_atoms": 5
+      },
+      {
+        "ideal_transcript_mass": "1/4",
+        "label": 1,
+        "policy": "P2",
+        "terminal_joint_atoms": 5
+      },
+      {
+        "ideal_transcript_mass": "1/4",
+        "label": 2,
+        "policy": "P2",
+        "terminal_joint_atoms": 3
+      },
+      {
+        "ideal_transcript_mass": "1/4",
+        "label": 0,
+        "policy": "P3",
+        "terminal_joint_atoms": 5
+      },
+      {
+        "ideal_transcript_mass": "1/4",
+        "label": 1,
+        "policy": "P3",
+        "terminal_joint_atoms": 5
+      },
+      {
+        "ideal_transcript_mass": "1/4",
+        "label": 2,
+        "policy": "P3",
+        "terminal_joint_atoms": 3
+      }
+    ],
+    "gh_parameters": {
+      "GH_integer_attainment": true,
+      "Tlow_divides_complement": true,
+      "Tr_divides_ka": true,
+      "a": 3,
+      "b": 0,
+      "k": 2,
+      "n": 3,
+      "q": 1
+    },
+    "labels_to_cells": {
+      "0": "110",
+      "1": "101",
+      "2": "011"
+    },
+    "norm_cubed_from_GH": 4,
+    "normalized_transition_rows_checked": 18,
+    "optimal_error_from_G041": "3/4",
+    "optimal_success_from_GH_G041": "1/4",
+    "policy_preparation_cases": [
+      {
+        "ideal_transcripts": 3,
+        "policy": "P0",
+        "preparation": "dirac_0",
+        "simulated_transcripts": 8,
+        "tv": "3/4"
+      },
+      {
+        "ideal_transcripts": 3,
+        "policy": "P0",
+        "preparation": "dirac_2",
+        "simulated_transcripts": 8,
+        "tv": "3/4"
+      },
+      {
+        "ideal_transcripts": 3,
+        "policy": "P0",
+        "preparation": "uniform",
+        "simulated_transcripts": 8,
+        "tv": "7/12"
+      },
+      {
+        "ideal_transcripts": 3,
+        "policy": "P0",
+        "preparation": "skew",
+        "simulated_transcripts": 8,
+        "tv": "13/24"
+      },
+      {
+        "ideal_transcripts": 3,
+        "policy": "P1",
+        "preparation": "dirac_0",
+        "simulated_transcripts": 8,
+        "tv": "3/4"
+      },
+      {
+        "ideal_transcripts": 3,
+        "policy": "P1",
+        "preparation": "dirac_2",
+        "simulated_transcripts": 8,
+        "tv": "3/4"
+      },
+      {
+        "ideal_transcripts": 3,
+        "policy": "P1",
+        "preparation": "uniform",
+        "simulated_transcripts": 8,
+        "tv": "7/12"
+      },
+      {
+        "ideal_transcripts": 3,
+        "policy": "P1",
+        "preparation": "skew",
+        "simulated_transcripts": 8,
+        "tv": "13/24"
+      },
+      {
+        "ideal_transcripts": 3,
+        "policy": "P2",
+        "preparation": "dirac_0",
+        "simulated_transcripts": 8,
+        "tv": "3/4"
+      },
+      {
+        "ideal_transcripts": 3,
+        "policy": "P2",
+        "preparation": "dirac_2",
+        "simulated_transcripts": 8,
+        "tv": "3/4"
+      },
+      {
+        "ideal_transcripts": 3,
+        "policy": "P2",
+        "preparation": "uniform",
+        "simulated_transcripts": 8,
+        "tv": "7/12"
+      },
+      {
+        "ideal_transcripts": 3,
+        "policy": "P2",
+        "preparation": "skew",
+        "simulated_transcripts": 8,
+        "tv": "13/24"
+      },
+      {
+        "ideal_transcripts": 3,
+        "policy": "P3",
+        "preparation": "dirac_0",
+        "simulated_transcripts": 8,
+        "tv": "3/4"
+      },
+      {
+        "ideal_transcripts": 3,
+        "policy": "P3",
+        "preparation": "dirac_2",
+        "simulated_transcripts": 8,
+        "tv": "3/4"
+      },
+      {
+        "ideal_transcripts": 3,
+        "policy": "P3",
+        "preparation": "uniform",
+        "simulated_transcripts": 8,
+        "tv": "7/12"
+      },
+      {
+        "ideal_transcripts": 3,
+        "policy": "P3",
+        "preparation": "skew",
+        "simulated_transcripts": 8,
+        "tv": "13/24"
+      }
+    ],
+    "tensor": {
+      "entries": {
+        "011": 1,
+        "101": 1,
+        "110": 1
+      },
+      "layer_masses": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "margins": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "mass": 3
+    }
+  },
+  "twelve_label_sizing": {
+    "K_from_FCL054": 2,
+    "T": 3,
+    "cases": [
+      {
+        "D": 6,
+        "L": 2,
+        "error_from_FCL054": "1/2",
+        "states": 10,
+        "success_from_FCL054": "1/2"
+      },
+      {
+        "D": 9,
+        "L": 4,
+        "error_from_FCL054": "2/3",
+        "states": 9,
+        "success_from_FCL054": "1/3"
+      }
+    ],
+    "error_tolerance": "1/2",
+    "minimum_states_from_FCL054": 10,
+    "n": 12,
+    "proof_level": "Exact rational arithmetic conditional on analytic FCL-054 and FCL-033; no new Lean instance theorem",
+    "static_error_at_m10": "7/8",
+    "static_success_at_m10_from_FCL033": "1/8"
+  },
+  "universal_theorems_not_reproved_by_script": true
+}

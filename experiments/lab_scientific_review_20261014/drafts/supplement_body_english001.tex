@@ -1,0 +1,1458 @@
+\section{The integer problem and main result}\label{sec:main}
+For $A\in\R_{\ge0}^{16\times16\times16}$, set
+\begin{equation}\label{eq:norm}
+ \nu(A)=\max_{\substack{x,y,z\ge0\\ \sum_i x_i^3=\sum_i y_i^3=\sum_i z_i^3=1}}
+       \sum_{i,j,k=1}^{16}A_{ijk}x_i y_j z_k.
+\end{equation}
+The three vectors are independent. This convention uses the $\ell_3$ norm in each mode. For an integer $q\ge1$, define
+\[
+ \mathcal I_q=\{A\in\N^{16^3}:\textstyle\sum A_{ijk}=16q+10\},\qquad
+ M_q=\min_{A\in\mathcal I_q}\nu(A).
+\]
+The relaxation $\mathcal D_q$ allows nonnegative real entries but still requires integer one-index margins in each of the three modes. Write $\lambda_q=\min_{A\in\mathcal D_q}\nu(A)$. For $q\ge6$, the two-layer relaxation gives
+\begin{equation}\label{eq:lambda}
+ \lambda_q=\max_{t>0}\frac{(2q-10)t+(14q+20)t^2}{6+10t^3}.
+\end{equation}
+The restriction $q\ge6$ avoids the change of layers at small sizes; the following results are asymptotic. The sets of integer tensors are finite, so their minima exist.
+
+To place the relaxation in context, mixing two slices whose integer margins differ by at least two transfers one degree unit without increasing the norm: doubly stochastic matrices contract $\ell_3$. Repetition yields six margins equal to $q$ and ten equal to $q+1$. Averaging over permutations within these groups and over the modes preserves the margins and cannot increase $\nu$. In probability coordinates, the sum of geometric means is concave; hence the averaged tensor has a maximizing vector with two common levels. The layer masses $N_j$ satisfy $\sum N_j=16q+10$ and $\sum jN_j=30(q+1)$. The secant of the convex function $j\mapsto t^j$ forces the two integers adjacent to the mean, here $1,2$, with masses $a=2q-10$ and $b=14q+20$. This is the classical principle of extreme distributions with a fixed mean~\cite{courtois}. The tensor uniform in these two layers realizes the margins and gives~\eqref{eq:lambda}.
+
+\begin{theorem}[An exact degree-six constant]\label{thm:main}
+As $q\to\infty$ with $q\equiv7\pmod {45}$,
+\begin{equation}\label{eq:limit}
+ q^3(M_q-\lambda_q)\longrightarrow C=\Gamma E_*,\qquad
+ \Gamma=\Gm,\qquad [\Q(E_*):\Q]=[\Q(C):\Q]=6.
+\end{equation}
+The constant $E_*$ is the energy of the explicit certificate in Sections~\ref{sec:certificate} and~\ref{sec:degree}; it satisfies
+\[
+ 3<E_*<4,\qquad E_*\simeq3.008137596435652,\qquad
+ C\simeq0.011618573442043676.
+\]
+The decimal values only locate the result. The isolations and equalities used in the proof are exact.
+\end{theorem}
+
+The opening result concerns this instance and this arithmetic class; Section~\ref{sec:d6-class-constant} connects it to the compatible classes of the constructed general period. It does not assert that six bounds the degree of every instance of the problem. It does not classify optimal tensors at each finite size.
+
+\subsection{Operational interpretation and quantifiers}\label{sec:operational}
+A preparation chooses a label $i\in\mathbb Z/n\mathbb Z$, where $n=16q+10$. At each of the three rounds, an action $u_t$ precedes the observation; the ideal source answers $i+u_t$ modulo $n$. An encoder $E(s\mid i)$ reads $i$ only once, at initialization. Thereafter a transducer receives only the current action, emits an observation, and updates its next state using kernels $Q_t(y,s'\mid s,u)$. The sixteen states account for all persistent memory before and after each emission. Time is supplied by an external clock. Private draws are fresh; no persistent shared seed, copy of the label, or replay of the history is available outside these states.
+
+One encoder and one family of kernels serve every preparation and every adaptive policy. The quantifier order for the error is
+\[
+ \varepsilon_q=\inf_{E,Q}\ \sup_{i,\pi}
+ d_{\rm TV}(\mathsf P^{i,\pi}_{E,Q},\mathsf P^{i,\pi}_{\rm ideal}).
+\]
+The tester may retain the transcript and randomize independently. The encoder and kernels may depend on $q$ but are not selected after $i$ or $\pi$. Section~\ref{sec:measurable-seed} extends the supremum to preparations and hidden measurable private seeds while preserving this order and the total variation of the integrated laws.
+
+\begin{proposition}[Reduction to partition calendars]\label{prop:normal}
+Under this contract, the minimax success is $s_q=M_q^{-3}$ and $\varepsilon_q=1-s_q$. A calendar is a triple of partitions of the $n$ labels into at most sixteen blocks; $A_{ijk}$ counts their intersections with multiplicity.
+\end{proposition}
+\begin{proof}
+Start with null actions. For fixed kernels, each success probability is affine in $E(\cdot\mid i)$: choosing a deterministic initial state that maximizes success for label $i$ cannot decrease that success. Working backwards through the rounds, after emitting the correct label $i$, redirecting the state to one that maximizes future success for $i$ cannot decrease any success. This yields functions $f_0,f_1,f_2$ and emission weights $b_{t,f_{t-1}(i)}(i)$; each $f_t$ defines a partition. Emissions outside their block can be redistributed to labels within the block. The success of $i$ is then the product of its three normalized incidence weights.
+
+For a fixed calendar, consider the tripartite hypergraph whose vertices are blocks and whose edges are labels, including parallel edges. If all weight products are at least $s$, summing the arithmetic--geometric mean inequality over the edges gives $\nu(A)\le s^{-1/3}$. For attainment, take a positive maximizer of the spectral polynomial on each connected component. With the global normalization $\sum_v X_v^3=1$, set $\Lambda=3\sum_e\prod_{v\in e}X_v$ and
+\[
+ b(v,e)=\frac{\prod_{w\in e}X_w}{\Lambda X_v^3}.
+\]
+Stationarity gives $\sum_{e\ni v}b(v,e)=1$ and $\prod_{v\in e}b(v,e)=\Lambda^{-3}$. Positivity of the maximizer follows from connectedness: adding $\eta$ to zero coordinates contributes a term of order $\eta^k$, $k<3$, against a normalization cost of $O(\eta^3)$. In the tripartite case, the norm masses of the three parts at a maximum are each $1/3$, hence $\Lambda=\nu(A)$. For several components, apply the construction to each; the global value is the maximum of the component values. This is the normal-weighting argument of Lu--Man~\cite{lu}, with $\rho=2!\Lambda$ in their convention.
+
+Finally, the null policy gives the necessary bound in the controlled model. To attain it, generate a proposal $z_t$ using the preceding transducer and answer $z_t+u_t$, updating the state from $z_t$. For a fixed deterministic policy and preparation, this transformation of transcripts is a causal bijection. For a randomized policy, conditioning on its randomness preserves the bound. A deterministic target has total-variation error equal to one minus its success probability. Mixtures of preparations are covered by convexity of total variation.
+\end{proof}
+
+\begin{corollary}[Loss of success]\label{cor:success}
+In the same arithmetic class,
+\[
+ q^4\bigl(1-s_q/\lambda_q^{-3}\bigr)\longrightarrow3C,
+ \qquad q^7(\lambda_q^{-3}-s_q)\longrightarrow3C.
+\]
+\end{corollary}
+\begin{proof}
+We have $\lambda_q/q\to1$. Apply the mean value theorem to $x\mapsto x^{-3}$ and use~\eqref{eq:limit}.
+\end{proof}
+
+\section{From the relaxation to the energy problem}\label{sec:reduction}
+Fix six low indices and ten high indices in each mode. A cell in layer $j$ has exactly $j$ high indices. For $q\ge6$, the two relevant layers are $1$ and $2$, with relaxed masses
+\[
+ a(q)=2q-10,\qquad b(q)=14q+20.
+\]
+The relaxed margins of layer $1$ are
+\begin{equation}\label{eq:degrees}
+ d_L^*(q)=\frac{2q-10}{9},\qquad d_H^*(q)=\frac{q-5}{15}.
+\end{equation}
+Their slopes are $u_L=2/9$ and $u_H=1/15$. The layer-$2$ margins are the complements to total degrees $q$ or $q+1$. Call an integer tensor central and balanced if it is supported on these two layers and has total margins $q$ at low indices and $q+1$ at high indices. Its centered profile is
+\[
+ \dd_v=d_v^{(1)}(A)-d_v^*(q).
+\]
+It has sum zero in each mode and total high-index sum zero across all three modes. A profile is called eventually realizable if such tensors realize it for all sufficiently large $q$ in a feasibility class. We retain this integer requirement; fractional equalities alone do not replace it.
+
+Profile feasibility can be formulated here without a solver. A central integer tensor with lower-layer degrees $d_v^*(q)+\dd_v$ exists if and only if
+\begin{equation}\label{eq:CP}
+ d_v^*(q)+\dd_v\in\mathbb Z\cap[0,q+\sigma_v],\quad
+ \sum_{v\text{ in mode }t}\dd_v=0,\quad
+ \sum_{v\text{ high}}\dd_v=0.
+\end{equation}
+For sufficiency, treat each layer $j$ of mass $a_j$ separately. The high-index totals by mode are integers $H_t$ between $0$ and $a_j$, with total $ja_j$. Form $a_j$ binary columns of weight $j$ by decrementing the $j$ largest residuals $H_t$ at each step. With $N$ columns remaining, all residuals lie between $0$ and $N$ and sum to $jN$: at least $j$ are positive and at most $j$ equal $N$. The invariant is preserved. Then assign each vertex occurrence to slots of its type in each mode; the modes can be filled independently. This is a specialization of Gale's classical construction~\cite{gale}. In our instance, the slopes $2/9$ and $1/15$ lie strictly between $0$ and $1$. For a fixed profile, the bounds therefore hold eventually; only the congruences and sums in~\eqref{eq:CP} persist.
+
+The compact rational polytope of the limiting problem is
+\begin{equation}\label{eq:polytope}
+ \PP=\{B\ge0:\operatorname{supp}B\subset E_1\cup E_2,
+  \ d_v^{(1)}(B)=u_v,\ d_v^{(2)}(B)=1-u_v\ \text{for every }v\}.
+\end{equation}
+Every $B$ has mass $16$ and total margins $1$. The margins of each layer must be fixed separately. The tangent space is
+\[
+ U=\{p\in\R^{48}:\sum_{i=1}^{16}p_{t,i}=0\ (t=1,2,3)\},\qquad\dim U=45.
+\]
+For $B\in\PP$, define
+\begin{align}
+ p\tr L_Bp&=\sum_e B_e\sum_{v<w\text{ in }e}(p_v-p_w)^2,
+       \label{eq:laplacian}\\
+ F(B,\dd)&=\sup_{p\in U}\{2\dd\tr p-p\tr L_Bp\}.\label{eq:energy}
+\end{align}
+The Laplacian preserves $U$: total margins equal to $1$ give
+$\sum_i(L_Bp)_{t,i}=2\sum_i p_{t,i}-\sum_{s\ne t}\sum_i p_{s,i}$.
+It satisfies $0\le L_B\le3I$ on this space, by the Dirichlet identity used below. The extended value $F$ is $+\infty$ if $\dd$ is not in the image of the restriction. Otherwise $F=\dd\tr(L_B|_U)^\dagger\dd$. The variational definition is primary and remains valid on singular faces.
+
+\subsection{Reference point and differential estimates}\label{sec:scalar}
+In this and the following sections, constants are independent of $q$ and of competing tensors; the parameters $16,3,10$ are fixed. Set $\mu_q=q+5/8$ and let $t_q$ denote the maximizer of~\eqref{eq:lambda}.
+\begin{lemma}[Scalar parameter]\label{lem:scalar}
+The maximizer $t_q$ is unique, $1<t_q\le1+1/q$, and
+\[
+ q(t_q-1)=c+O(q^{-1}),\qquad c=45/128,\qquad
+ \lambda_q=\mu_q+O(q^{-1}).
+\]
+In each mode, the reference probability point is
+\[
+ p_{q,L}^*=\frac1{6+10t_q^3},\qquad
+ p_{q,H}^*=\frac{t_q^3}{6+10t_q^3}.
+\]
+All its coordinates are at least $1/32$ for $q\ge6$ and tend to $1/16$.
+\end{lemma}
+\begin{proof}
+Write $a=2q-10$, $b=14q+20$. The sign of the derivative of the quotient in~\eqref{eq:lambda} is the sign of
+\begin{equation}\label{eq:scalar_stationarity}
+ S_q(t)=6a+12bt-20at^3-10bt^4.
+\end{equation}
+The function $S_q(t)/t^3=6at^{-3}+12bt^{-2}-20a-10bt$ is strictly decreasing from $+\infty$ to $-\infty$. It therefore has one positive root, which is the global maximum. Since $S_q(1)=180$, this root exceeds $1$. The uniform relaxed tensor $C_q$ has total margins $q$ and $q+1$. The inequality $xyz\le(x^3+y^3+z^3)/3$ gives $\lambda_q\le q+1$. Stationarity at a low index gives
+\[
+ \lambda_q=t_q\{a/9+t_q(q-a/9)\}\ge qt_q,
+\]
+hence $t_q\le1+1/q$. In particular $t_q^3<2$ for $q\ge6$, proving the bound on $p_q^*$.
+
+We have $S'_q(1)=-512q+40$. For bounded $h$, exact polynomial expansion gives, uniformly in $h$,
+\[
+ S_q(1+h/q)=180-512h+O(q^{-1}).
+\]
+The root already lies in $1+[0,1]/q$; substituting $h=q(t_q-1)$ gives $h=c+O(q^{-1})$. The quotient in~\eqref{eq:lambda} equals $\mu_q$ at $1$, its derivative at $1$ equals $45/64$, and its second derivative is $O(q)$ on $[1,1+1/q]$. Taylor's theorem therefore gives $\lambda_q-\mu_q=O(q^{-1})$.
+\end{proof}
+
+For any nonnegative tensor of mass $16q+10$, pass to probabilities $p_{t,i}=(x_{t,i})^3$ and write
+\begin{equation}\label{eq:probability_objective}
+ G_A(p)=\sum_e A_e h_e(p),\qquad
+ h_e(p)=\prod_{v\in e}p_v^{1/3}.
+\end{equation}
+Then $\nu(A)=\max_p G_A(p)$ on the product of the three simplices. Every $h_e$ is concave, continuous up to the boundary, and, in the interior,
+\begin{equation}\label{eq:monomial_derivatives}
+ \partial_v h_e=\frac{h_e}{3p_v},\quad
+ \partial_{vv}h_e=-\frac{2h_e}{9p_v^2},\quad
+ \partial_{vw}h_e=\frac{h_e}{9p_vp_w}\quad(v\ne w\text{ in }e).
+\end{equation}
+Concavity also follows from
+$-D^2h_e(p)[z,z]=(h_e/9)\sum_{v<w\in e}(z_v/p_v-z_w/p_w)^2$.
+On any fixed interior compact set, the second and third derivatives of $G_A$ are $O(q)$ uniformly in $A$: the derivatives of a monomial are bounded and $\sum_e A_e=16q+10$. This bound needs no connectedness assumption on the support.
+
+If $A$ is central and balanced, $G_A(p_q^*)=\lambda_q$. By stationarity, the gradient of the relaxed tensor $C_q$ equals $\lambda_q/3$ in every coordinate. The degree differences in the two layers are $\dd_v$ and $-\dd_v$. Thus the residual gradient is exactly
+\begin{equation}\label{eq:gradient}
+ g_{q,v}:=\partial_vG_A(p_q^*)-\lambda_q/3
+       =\frac{1-t_q}{3}t_q^{1-3\sigma_v}\dd_v,
+ \qquad\sigma_v=\mathbf1_{v\text{ high}}.
+\end{equation}
+The constant term vanishes against every direction in $U$. Moreover,
+\begin{equation}\label{eq:weighted_gradient}
+ \sum_{v\text{ in mode }t}p_{q,v}^*g_{q,v}
+ =\frac{(1-t_q)t_q}{3(6+10t_q^3)}\sum_{v\text{ in mode }t}\dd_v=0.
+\end{equation}
+
+\subsection{Global curvature and an integer upper bound}\label{sec:curvature}
+We first prove an integer upper bound without assumptions about minimizers; thus there is no circular dependence on their stability.
+\begin{lemma}[Curvature on the closed product of simplices]\label{lem:curvature}
+Set $m=16$, $T=3$, and $N=48$. If $A_e\ge\kappa q$ on every cell of $E_1\cup E_2$, with $\kappa>0$, then for every $p$ in the product of simplices, including its boundary,
+\begin{equation}\label{eq:global_curvature}
+ G_A(p)\le G_A(p_q^*)+\nabla G_A(p_q^*)\tr(p-p_q^*)
+       -\gamma(\kappa)q\|p-p_q^*\|^2,
+ \qquad \gamma(\kappa)=\frac{\kappa}{16m^2T^2N(N-1)}.
+\end{equation}
+The tensor $A$ may have other cells; positivity of its maximizer is not assumed.
+\end{lemma}
+\begin{proof}
+For $r_1,r_2,r_3\in[0,32]$, AM--GM applied to square roots and the variance identity give
+\begin{align*}
+ \frac13\sum_i r_i-(r_1r_2r_3)^{1/3}
+ &\ge\frac19\sum_{i<j}(\sqrt{r_i}-\sqrt{r_j})^2\\
+ &\ge\frac1{9\cdot128}\sum_{i<j}(r_i-r_j)^2.
+\end{align*}
+The second inequality uses $(\sqrt{r_i}+\sqrt{r_j})^2\le128$; it remains valid when a variable is zero. Set $\Delta=p-p_q^*$ and $\alpha_v=\Delta_v/p_{q,v}^*$. The ratios $r_v=p_v/p_{q,v}^*=1+\alpha_v$ lie in $[0,32]$. Since $h_e(p_q^*)\ge1/32$, the gap between each monomial and its tangent is at least
+\[
+ \frac1{16m^2T^2}\sum_{v<w\in e}(\alpha_v-\alpha_w)^2.
+\]
+The gaps for the other monomials are nonnegative by concavity. It therefore suffices to bound below
+\[
+ Q(\alpha)=\sum_{e\in E_1\cup E_2}\sum_{v<w\in e}(\alpha_v-\alpha_w)^2.
+\]
+The incidence graph on the $N$ vertices is connected: any pair in distinct modes can be completed by an index of the third mode to lie in $E_1$ or $E_2$. Both types are nonempty. A path of at most $N-1$ edges from a minimum to a maximum gives
+\[
+ (\max\alpha-\min\alpha)^2\le(N-1)Q(\alpha).
+\]
+Now $\sum_v p_{q,v}^*\alpha_v=\sum_v\Delta_v=0$. Thus $\min\alpha\le0\le\max\alpha$, and
+\[
+ Q(\alpha)\ge\frac{\|\alpha\|^2}{N(N-1)}
+             \ge\frac{\|\Delta\|^2}{N(N-1)}.
+\]
+Multiplication by $\kappa q/(16m^2T^2)$ proves~\eqref{eq:global_curvature} globally, including the boundary.
+\end{proof}
+
+\begin{proposition}[Uniform integer construction]\label{prop:upper}
+Set $M_1=1080$, $M_2=1800$, $M=1800$, $R=M_1+M_2=2880$, and $N=48$, and let
+\[
+ C_0=64M\,16^2N^2(N-1)R^2.
+\]
+For every $q\ge7200$, a central balanced integer tensor $\widetilde A_q$ satisfies
+\begin{equation}\label{eq:integer_upper}
+ 0\le M_q-\lambda_q\le\nu(\widetilde A_q)-\lambda_q\le C_0q^{-3}.
+\end{equation}
+The difference between each cell of $\widetilde A_q$ and the relaxed tensor $C_q$ is less than $R$. The constant and threshold are deliberately coarse.
+\end{proposition}
+\begin{proof}
+The full layers contain respectively $3\cdot10\cdot6^2=M_1$ and $3\cdot10^2\cdot6=M_2$ cells. Put $c_1=\lfloor a/M_1\rfloor$ and $c_2=\lfloor b/M_2\rfloor$ in every cell of the corresponding layer; call this integer tensor $J_q$. We have $J_q\le C_q$ cell by cell. Its total-degree deficits relative to $q,q+1$ are therefore nonnegative integers $d_L,d_H$, identical in all three modes and uniform within each type.
+
+Write $R_1=a-c_1M_1$, $R_2=b-c_2M_2$, and $n_0=R_1+R_2<R$. The total-degree conditions imply
+\[
+ R_1+2R_2=30d_H,\qquad n_0-10d_H=6d_L.
+\]
+Form $R_1$ rows with one high mode and $R_2$ rows with two high modes. To choose the modes, traverse positions $0,\ldots,30d_H-1$ modulo $3$, then divide them into $R_1$ segments of length $1$ and $R_2$ segments of length $2$. Continue the counter across the change of layer. Each segment contains distinct modes, and every mode receives exactly $10d_H$ high and $6d_L$ low occurrences. In each mode, assign the former cyclically to the ten high states and the latter to the six low states. The tensor $D_q$ of the resulting rows, with multiplicities, repairs all deficits exactly. If $n_0=0$, take $D_q=0$.
+
+Set $\widetilde A_q=J_q+D_q$. Both $D_q$ and $C_q-J_q$ have mass $n_0$. Their cells and layer degrees lie in $[0,n_0]$; hence $|\widetilde A_{q,e}-C_{q,e}|<R$ and $|\dd_v|<R$. By~\eqref{eq:gradient} and Lemma~\ref{lem:scalar},
+\[
+ |g_{q,v}|\le\frac{2R}{3q},\qquad \|g_q\|^2\le\frac{4NR^2}{9q^2}.
+\]
+Since $a,b\ge q/2$ and $q\ge4M$, we have $c_j\ge q/(4M)$ in both layers. Lemma~\ref{lem:curvature} therefore applies with $\kappa=1/(4M)$ and $\gamma=1/(64M\,16^2\,9N(N-1))$. For any $p$,
+\[
+ G_{\widetilde A_q}(p)\le\lambda_q+g_q\tr\Delta-\gamma q\|\Delta\|^2
+ \le\lambda_q+\frac{\|g_q\|^2}{4\gamma q}
+ \le\lambda_q+C_0q^{-3}.
+\]
+Maximization gives the upper bound, while $\mathcal I_q\subset\mathcal D_q$ gives the lower bound. The construction does not require the relaxed degrees of the individual layers to be integers.
+\end{proof}
+
+\subsection{Stability of all near-optimal tensors}\label{sec:stability}
+We now isolate the lemma connecting the continuous certificate to every nearby integer tensor without restricting its support in advance.
+\begin{lemma}[Structure of near-optimal sequences]\label{lem:near}
+For every $K_0<\infty$, there exist $q_0$ and $R_0<\infty$ such that if $q\ge q_0$ and $A\in\mathcal I_q$ satisfies $\nu(A)-\lambda_q\le K_0q^{-3}$, then after independent permutations of the indices, $A$ is central and balanced and $\|\dd\|\le R_0$. The lemma does not assume that $A$ is optimal and applies to subsequences.
+\end{lemma}
+\begin{proof}
+\emph{Margin offsets.} Fix the other two vectors at their uniform coordinates and optimize the third by $\ell_3/\ell_{3/2}$ duality. For the margins $d_i$ of the remaining mode, this yields
+\[
+ \nu(A)\ge\left(\frac1{16}\sum_{i=1}^{16}d_i^{3/2}\right)^{2/3}.
+\]
+Set $n=16q+10$ and $P=3/2$. On $[0,n]$, $f''(x)\ge P(P-1)n^{P-2}$ for $f(x)=x^P$; integration gives the bound at the boundary. Taylor expansion at $\mu_q=n/16$, followed by $\sum_i(d_i-\mu_q)=0$, gives
+\[
+ \frac1{16}\sum_i d_i^P\ge\mu_q^P+
+ \frac{P(P-1)}{32}n^{P-2}\sum_i(d_i-\mu_q)^2.
+\]
+Lemma~\ref{lem:scalar} and the hypothesis give $\nu(A)\le\mu_q+K_1/q$. The left side is therefore at most $(\mu_q+K_1/q)^P$, whose difference from $\mu_q^P$ is $O(q^{P-2})$. As $n^{P-2}$ has the same order, $\sum_i(d_i-\mu_q)^2$ is uniformly bounded. The integer offsets $d_i-q$ belong to a finite set, even if some margins were initially zero.
+
+\emph{Finite smoothing and group sums.} If $d_i-d_j=D\ge2$, apply to the two slices the doubly stochastic mixing matrix with $\alpha=1/D$. It changes the degrees to $d_i-1,d_j+1$, preserves the other margins, and contracts $\ell_3$. Select pairs by a fixed rule. The sum of squared offsets decreases strictly; its initial level is bounded. The offsets and mixing parameters range over finite sets, and the number of steps is bounded. Thus the final matrices $P_t$, including the orientation of balanced margins, range over a finite set independent of $q$ and $A$.
+
+The real tensor $A'=(P_1\otimes P_2\otimes P_3)A$ is balanced. Set $X_q=(u_q,\ldots,u_q,v_q,\ldots,v_q)$ with $v_q=t_qu_q$ and $6u_q^3+10v_q^3=1$, and let $\Phi_A$ denote the multilinear form in~\eqref{eq:norm}. The discrete secant used for~\eqref{eq:lambda} implies
+\[
+ \lambda_q\le\Phi_{A'}(X_q,X_q,X_q)
+ =\Phi_A(P_1\tr X_q,P_2\tr X_q,P_3\tr X_q)
+ \le\nu(A)\prod_{t=1}^3\|P_t\tr X_q\|_3.
+\]
+All factors are at most $1$. If a column of some $P_t$ mixes low and high levels, its two weights are bounded below within the finite matrix family. The second derivative of $x^3$ is bounded below on a positive compact set containing the coordinates of $X_q$. Jensen's inequality and the variance identity then give
+\[
+ 1-\|P_t\tr X_q\|_3\ge c_1(u_q-v_q)^2\ge c_2/q^2.
+\]
+To pass from the cubic deficit to the norm deficit, use $1-r^3\le3(1-r)$ for $r\in[0,1]$. The constants are uniform over mixing matrices. Hence we would have
+$\lambda_q\le(\lambda_q+K_0q^{-3})(1-c_2/q^2)<\lambda_q$
+for sufficiently large $q$, a contradiction.
+
+No column therefore mixes the levels. Double stochasticity forces exactly six columns toward the low group and ten toward the high group. Orient the original indices accordingly. The sums of their original degrees are then $6q$ and $10(q+1)$ in each mode. This conclusion does not say that $P_t$ is the identity or that the individual margins are already balanced.
+
+\emph{Exclusion of outer layers.} The layer masses $N_j$ of $A$ now satisfy $\sum_jN_j=n$ and $\sum_jjN_j=30(q+1)$. The gap from the secant between $1$ and $2$ is
+\[
+ D_j(t)=t^j-t-(j-1)(t^2-t),\qquad
+ D_0(t)=(t-1)^2,\quad D_3(t)=t(t-1)^2.
+\]
+Thus
+\[
+ \Phi_A(X_q,X_q,X_q)=\lambda_q+
+ \frac{N_0D_0(t_q)+N_3D_3(t_q)}{6+10t_q^3}.
+\]
+An integer cell in an outer layer would give $N_0+N_3\ge1$ and cost at least $c_3/q^2$, since $q(t_q-1)\to c>0$. This contradicts the hypothesis. The support is therefore central before any conclusion about individual margins. Its masses must be $a,b$, hence $G_A(p_q^*)=\lambda_q$.
+
+\emph{Balance of individual margins.} For a vertex of degree $d=d^{(1)}+d^{(2)}$, the derivatives are
+\[
+ 3\partial_vG_A(p_q^*)=
+ \begin{cases}
+ t_q(d^{(1)}+t_qd^{(2)}),&v\text{ low},\\
+ t_q^{-2}(d^{(1)}+t_qd^{(2)}),&v\text{ high}.
+ \end{cases}
+\]
+A low vertex of degree at least $q+1$ gives $3\partial_vG_A\ge q+1$, whereas a high vertex of degree at most $q$ gives $3\partial_vG_A\le q$. In its mode, Euler's identity gives $3\sum_i p_{q,i}^*\partial_iG_A=\lambda_q$. The derivative in direction $h_v=e_v-p_{q,t}^*$, extended by zero to the other modes, is therefore $\partial_vG_A-\lambda_q/3$. Since $\lambda_q=q+5/8+O(q^{-1})$, its absolute value is bounded below by a positive constant in either incorrect case.
+
+Both directions of a fixed-length segment in $h_v$ remain in an interior compact set uniformly in $q$. The Hessian bound from~\eqref{eq:monomial_derivatives} is $Hq$ there. Choosing the favorable sign and then a displacement of constant size times $1/q$ produces a gain of at least $c_4/q$. This contradicts $K_0q^{-3}$. Hence all low vertices have degree at most $q$ and all high vertices have degree at least $q+1$. The established group sums force equality at every vertex.
+
+\emph{Boundedness of the profile.} We may now apply~\eqref{eq:gradient}. First, $|\dd_v|\le q+1$, so $g_{q,v}=O(1)$, without assuming the bound to be proved. By~\eqref{eq:weighted_gradient}, the derivative in $h_v$ is exactly $g_{q,v}$. For sufficiently large $H$, the signed displacement $g_{q,v}/(Hq)$ is admissible in the same compact set; Taylor's theorem gives a gain of at least $g_{q,v}^2/(2Hq)$. By hypothesis this gain is at most $K_0q^{-3}$. Thus $g_{q,v}=O(q^{-1})$, then $\dd_v=O(1)$ because $q(1-t_q)\to-c\ne0$. The $48$ coordinates lie in the lattice $(1/45)\mathbb Z$ by~\eqref{eq:degrees}; only finitely many bounded profiles exist. This proves the lemma for all near-optimal tensors without a connectedness assumption.
+\end{proof}
+
+\begin{proposition}[Variational identification]\label{prop:IG}
+In each residue class $s$ modulo the sufficient period $P_0=2700$, the normalized gap has limit
+\begin{equation}\label{eq:IG}
+ \lim_{\substack{q\to\infty\\q\equiv s\ (2700)}}q^3(M_q-\lambda_q)
+ =\Gamma\min_{\dd\in\mathcal D_s}\min_{B\in\PP}F(B,\dd),
+\end{equation}
+where, with $C_0$ from Proposition~\ref{prop:upper} and $c=45/128$,
+\begin{equation}\label{eq:finite_profiles}
+ \mathcal D_s=\left\{\dd\in(1/90)\mathbb Z^{48}:
+ \begin{array}{l}
+ d_v^*(s)+\dd_v\in\mathbb Z,\quad
+ \sum_{v\text{ in mode }t}\dd_v=0,\quad\sum_{v\text{ high}}\dd_v=0,\\
+ \|\dd\|^2\le96(C_0+1)/c^2
+ \end{array}\right\}.
+\end{equation}
+Every profile in this finite set is eventually realizable by~\eqref{eq:CP}. The denominator $90=\lcm(18,30)$ is convenient; the congruences exclude the extra lattice points. This period is not claimed to be minimal.
+\end{proposition}
+\begin{proof}
+\emph{Local expansion and lower bound.} Consider a central balanced sequence with fixed profile $\dd$ and $A_q/q\to B$. Its layer margins divided by $q$ tend to $u_v,1-u_v$, so $B\in\PP$. The gradient in~\eqref{eq:gradient} gives $qg_q\to-c\dd/3$. Using~\eqref{eq:monomial_derivatives}, $p_q^*\to(1/16)\mathbf1$, and total margins $d_v(B)=1$, we obtain
+\begin{equation}\label{eq:hessian_limit}
+ q^{-1}D^2G_{A_q}(p_q^*)\longrightarrow-\frac{16}{9}L_B.
+\end{equation}
+The limiting diagonal is $-32/9$, the cross-mode coefficients are $(16/9)\sum_{e\ni v,w}B_e$, and the others vanish. These are precisely the coefficients of $-16L_B/9$. Third derivatives are $O(q)$ on a common interior compact set. For fixed $x\in U$, $p_q^*+x/q^2$ is admissible for sufficiently large $q$, and Taylor expansion gives
+\[
+ q^3\{G_{A_q}(p_q^*+x/q^2)-\lambda_q\}
+ \longrightarrow-\frac{45}{384}\dd\tr x-\frac89 x\tr L_Bx.
+\]
+The remainder multiplied by $q^3$ is $O(q^{-2}\|x\|^3)$ uniformly for bounded $x$. The change of variables $x=-(3c/16)p$ transforms the limiting polynomial into $(c^2/32)(2\dd\tr p-p\tr L_Bp)$, and $c^2/32=\Gamma$. Maximizing only after taking the limit gives
+\begin{equation}\label{eq:liminf}
+ \liminf q^3(\nu(A_q)-\lambda_q)\ge\Gamma F(B,\dd),
+\end{equation}
+including when the right side is infinite: for any fixed bound, choose a potential whose energy exceeds it first, then let $q$ tend to infinity. No asymptotic equality is used on a disconnected face.
+
+\emph{Equality for a strictly positive limit.} If $B_e>0$ in both layers, set $\kappa=\frac12\min_e B_e>0$. Then $A_{q,e}\ge\kappa q$ for sufficiently large $q$. For any maximizer $p_q$, Lemma~\ref{lem:curvature} and $G_{A_q}(p_q)\ge G_{A_q}(p_q^*)=\lambda_q$ give
+\[
+ 0\le g_q\tr\Delta_q-\gamma(\kappa)q\|\Delta_q\|^2,
+ \qquad\Delta_q=p_q-p_q^*.
+\]
+Since the profile is fixed, $\|g_q\|=O(q^{-1})$, hence $\|\Delta_q\|\le\|g_q\|/(\gamma(\kappa)q)=O(q^{-2})$. The preceding expansion is therefore uniform over all maximizers. It gives the upper bound by the supremum of the limiting polynomial; with~\eqref{eq:liminf}, this yields
+\begin{equation}\label{eq:positive_limit}
+ q^3(\nu(A_q)-\lambda_q)\longrightarrow\Gamma F(B,\dd).
+\end{equation}
+Here $L_B|_U$ is positive definite: Dirichlet energy vanishes only on constants on the connected graph, and a constant belonging to $U$ is zero.
+
+\emph{Integer realization of a positive rational coupling.} The tensor $B_0$ taking value $2/1080$ on $E_1$ and $14/1800$ on $E_2$ belongs to $\PP$. Its layer-$1$ margins are $2/9,1/15$ and its layer-$2$ margins are their complements to $1$. It is strictly positive, and $H_0=2700B_0$ is integral: its cells equal $5$ and $21$.
+
+Now let $B\in\PP$ be rational and strictly positive on both layers. Fix an integer seed $A_0$ at $q_0$ realizing $\dd$, and a multiple $D$ of $2700$ for which $DB$ is integral. For $q-q_0=jD+t2700$, with $0\le t<D/2700$, set
+\[
+ A_q=A_0+tH_0+jDB.
+\]
+The slopes in~\eqref{eq:degrees} are the layer-$1$ margins of $B$ and $B_0$. Thus the margins of each layer are exact, the total margins are $q,q+1$, $A_q/q\to B$, and the profile remains $\dd$ for every $q\ge q_0$ in the class, since $q_0\equiv s\pmod {2700}$. Equation~\eqref{eq:positive_limit} applies. The seed exists by~\eqref{eq:CP} for every fixed congruent profile; its existence is not a proximity hypothesis.
+
+\emph{Regularization of singular faces.} For any $B$ with finite value, set $B_\eta=(1-\eta)B+\eta B_0$, with $0<\eta<1$. As $L_{B_0}\ge0$, the variational definition gives
+\[
+ F(B_\eta,\dd)\le\frac{F(B,\dd)}{1-\eta}.
+\]
+Lower semicontinuity of $F$ (a supremum of continuous functions of $B$) gives the reverse inequality in the limit, so $F(B_\eta,\dd)\to F(B,\dd)$. For fixed $\eta$, $L_{B_\eta}|_U$ is positive definite. Rational points of the polytope are dense near $B_\eta$: its affine space has rational equations and all its permitted cells are positive there. Continuity of the inverse therefore lets positive rational $B'$ approximate its energy. Apply the preceding construction to each fixed $B'$, then approximate $B_\eta$, and finally let $\eta\to0$, obtaining the desired upper bound. Neither uniform interchange of these limits nor continuity of the pseudoinverse at singularities is needed.
+
+\emph{Global minimization and the finite set.} Proposition~\ref{prop:upper} and Lemma~\ref{lem:near}, applied with $K_0=C_0$, initially give a finite profile set for all sufficiently large minimizers. After extracting a constant profile, the bounded-mass tensors $A_q/q$ have a subsequence converging in $\PP$. Inequality~\eqref{eq:liminf} applies to that subsequence.
+
+To specify the finite set, the identity
+\[
+ p\tr L_Bp=3\|p\|^2-\sum_eB_e\Bigl(\sum_{v\in e}p_v\Bigr)^2\le3\|p\|^2
+\]
+gives $F(B,\dd)\ge\|\dd\|^2/3$ by testing $p=\dd/3$. Every profile extracted from minimizers therefore satisfies $c^2\|\dd\|^2/96\le C_0$. If arbitrarily large minimizers had profiles outside~\eqref{eq:finite_profiles}, the initial finiteness and another extraction would contradict this bound. Thus every eventual minimizer has a profile in $\mathcal D_s$. The same argument shows that this set is nonempty.
+
+For each profile in $\mathcal D_s$, $F(B_0,\dd)$ is finite. Lower semicontinuity and compactness of $\PP$ ensure that the minimum over $B$ is attained. The lower bound for every minimizer subsequence gives the lower bound in~\eqref{eq:IG}. The construction and regularization give the matching upper bound for each profile in $\mathcal D_s$; taking their minimum proves existence and the value of the limit. Finally, every eventually realizable profile outside $\mathcal D_s$ has $\Gamma F\ge c^2\|\dd\|^2/96>C_0+1$, whereas the obtained minimum is at most $C_0$. Thus the finite restriction omits no better profile.
+\end{proof}
+
+\subsection{Why the certified profile is globally optimal}\label{sec:PB}
+In the class $q\equiv7\pmod {45}$, the fractional parts of~\eqref{eq:degrees} are
+\[
+ f_L=4/9,\qquad f_H=2/15,\qquad
+ K=6f_L+10f_H=4,\qquad J=3\cdot10f_H=4.
+\]
+The canonical profile has two modes $A$ and one mode $S$. In the order (unmarked low, marked low, unmarked high, marked high), its populations are
+\begin{equation}\label{eq:populations}
+ n_A=(3,3,9,1),\qquad n_S=(4,2,8,2),
+ \qquad\dd=(-4/9,5/9,-2/15,13/15).
+\end{equation}
+Each category carries the indicated charge, repeated according to its population.
+
+\begin{proposition}[Global balancing of populations]\label{prop:PB}
+The minimum of $F(B,\dd)$ over all eventually realizable profiles of the class and all $B\in\PP$ is attained at profile~\eqref{eq:populations}. The assertion compares every such profile, without a search bound on populations.
+\end{proposition}
+\begin{proof}
+Here is the balancing argument, including the return to the sixteen-state system. For a fixed profile, group vertices by side and charge $\dd_\tau$. Provisionally allow rational populations $n_{t,\tau}$, retaining the numbers of low and high vertices, zero charge sums by mode, and zero global high charge. If $\beta_e$ is a category coupling whose margins in each layer equal $n_{t,\tau}u_{\tau,j}$, its dual is
+\[
+ \Psi(\beta,n,x)=\sum_{t,\tau}n_{t,\tau}(2\dd_\tau x_{t,\tau}-3x_{t,\tau}^2)
+               +\sum_e\beta_e\Bigl(\sum_t x_{t,e_t}\Bigr)^2.
+\]
+The supremum over $x$ is jointly convex in $(\beta,n)$, since $\Psi$ is affine in them. Its partial infimum under linear margin constraints therefore defines a convex function $\widehat F(n)$, homogeneous of degree one and invariant under permutations of modes. For integral $n$, it equals the labeled value exactly: aggregation gives one direction, while uniform disaggregation and averaging potentials within each category give the other. This argument preserves extended values.
+
+Let $H_t$ be the integer sum of high layer-$1$ degrees in mode $t$ of an integer witness; $\sum H_t=a(q)$. If $H_s-H_t\ge2$, mixing the two population rows with weight $1/(H_s-H_t)$ transfers one unit from $H_s$ to $H_t$. Convexity and symmetry cannot increase $\widehat F$. The sum of squared $H_t$ decreases strictly. After finitely many steps, $H'_t$ are the integers adjacent to $a(q)/3$. The resulting populations may be fractional and are not claimed realizable in the original system.
+
+Clear their denominators by an integer factor $s$. In the mathematical problem with $(16s,10s)$, the populations become integral and the energy is multiplied by $s$. Within each block (mode and side), the function $F_m(\dd)=\min_B F(B,\dd)$ is convex in $\dd$ and invariant under label permutations. Thus two degrees differing by at least two can be balanced by mixing with their permutation without increasing the value. The degree bounds and integer sums remain satisfied. After balancing, the numbers of upper degrees in each block are multiples of $s$ because $H'_t$ and $a(q)-H'_t$ are integers. The clone profile is therefore the repetition $J_s\eta$ of a profile in the original system.
+
+The exact replication identity
+\[
+ F_{sm}(J_s\eta)=sF_m(\eta)
+\]
+is proved in one direction by uniform lifting to copies, and in the other by averaging over independent copy permutations and quotienting. It justifies the return to the original system. Hence $F_{16}(\eta)\le F_{16}(\dd)$. Here $\eta$ has one or two marked high vertices per mode and, respectively, three or two marked low vertices. Since their high total is $J=4$, exactly two modes are of the first type and one of the second: these are populations~\eqref{eq:populations}. Integer realization conditions are preserved by balancing and by the return; in our instance, the seed and increment described below also verify them directly. Dilation is a comparison device and adds no memory to the final simulator.
+\end{proof}
+
+The congruences required for the canonical fractions are
+\[
+ 4q\equiv28\pmod {18},\qquad 2q\equiv14\pmod {30},
+\]
+that is, $q\equiv7\pmod {45}$. The charge sums in~\eqref{eq:populations} vanish by mode and over all high vertices; the degrees are integral in this class and the bounds in~\eqref{eq:CP} hold for sufficiently large $q$. The constructive proof of~\eqref{eq:CP} therefore establishes eventual realization without relying on a seed file. In addition, the exact certificate reconstructs a seed at $q=97$ and an integer increment of step $45$, with respective masses $(184,1378)$ and $(90,630)$ in the two layers. The sixty residue classes modulo $2700$ contained in $7\pmod {45}$ have the same fractions and canonical profile. Proposition~\ref{prop:PB} gives them the same limiting value. Since there are finitely many, their identical limits yield the limit over the entire class $7\pmod {45}$.
+
+\section{An explicit certificate for the continuous problem}\label{sec:certificate}
+\subsection{Parameter, potential, and masses}
+Let $\theta$ be the unique root in
+\begin{equation}\label{eq:theta_interval}
+ I=\left(\frac{2651617505}{10^{11}},\frac{2651617507}{10^{11}}\right)
+\end{equation}
+of the polynomial
+\begin{align}\label{eq:theta_polynomial}
+ f(X)={}&10530000000X^6-331003800000X^5+183178800000X^4\notag\\
+       &+14100771603000X^3-9071355500975X^2\notag\\
+       &-158980023885500X+4221657305331.
+\end{align}
+In the order $v=(x,z,u,w)$, set
+\begingroup
+\setlength{\arraycolsep}{2pt}
+\begin{equation}\label{eq:pencil}
+ P(X)=\begin{pmatrix}
+ 527/72&121/360&-47/108&17/12+2X/3\\
+ 121/360&6719/1800&263/540-2X/3&97/900\\
+ -47/108&263/540-2X/3&503/162&-71/270\\
+ 17/12+2X/3&97/900&-71/270&1511/450
+ \end{pmatrix},\;
+ b=\begin{pmatrix}10/3\\26/15\\10/9\\26/15\end{pmatrix}.
+\end{equation}
+\endgroup
+Define $v=P(\theta)^{-1}b$ and $E=b\tr v$. Rational checks in $\Q[X]/(f)$, together with real-root isolation, give
+\begin{equation}\label{eq:orders}
+ zu=xw,\qquad0<z,u,w<x<1/2,\qquad\det P(\theta)>0.
+\end{equation}
+Next set
+\[
+ \tau=\frac{(-371/180-2\theta/3)x+(239/180)z+(71/54)u-(71/90)w+2/3}{(14/3)z}.
+\]
+The raw potential values are $(0,x,0,z)$ in the $A$ modes and $(0,u,0,w)$ in the $S$ mode. Subtract each mode's population-weighted mean, then add $\alpha(H-5/8)$, where $H$ indicates the high type and
+\[
+ \alpha=x/3-z/15+u/9-w/15.
+\]
+This gives the physical potential $p\in U$; the last type term is necessary. The linear term equals $\dd\tr p=E$ exactly.
+
+An orbit consists of all cells obtained by interchanging the two $A$ modes and choosing labels within categories. In layer $1$, $C_1(I,J,K)$ uses a marked low $A$ with indicator $I$, a marked high $A$ with indicator $J$, and a marked low $S$ with indicator $K$. Orbit $D_1(n,L)$ uses two low $A$ vertices, $n$ of them marked, and a marked high $S$ with indicator $L$. In layer $2$, $C_2(I,J,K)$ uses a marked low $A$ with indicator $J$, a marked high $A$ with indicator $I$, and a marked high $S$ with indicator $K$; $D_2(n,L)$ uses two high $A$ vertices, $n$ of them marked, and a marked low $S$ with indicator $L$. Indicators take values $0$ or $1$; $n\in\{0,1,2\}$.
+
+The table lists orbit masses. Distribute each uniformly over its distinct cells, counting every cell once. All remaining cells have mass zero.
+\begin{center}
+\begin{tabular}{ll@{\qquad}ll}
+\toprule
+Layer $1$&Mass divided by $2/3$&Layer $2$&Mass divided by $14/3$\\
+\midrule
+$C_1(1,0,0)$&$17/15+\theta$&$C_2(0,0,0)$&$1/5+\tau$\\
+$C_1(0,1,0)$&$1/5-\theta$&$C_2(0,0,1)$&$2/5$\\
+$C_1(0,0,1)$&$2/3-\theta$&$C_2(0,1,0)$&$1$\\
+$C_1(0,1,1)$&$\theta$&$C_2(1,0,0)$&$2/5-\tau$\\
+$D_1(1,0)$&$4/5$&$D_2(0,0)$&$2/3-\tau$\\
+$D_1(0,1)$&$2/15+\theta$&$D_2(0,1)$&$1/3$\\
+$D_1(1,1)$&$1/15-\theta$&$D_2(1,0)$&$\tau$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All fourteen masses are strictly positive and the layer masses are $2$ and $14$. The coupling so defined, denoted $B_*$, satisfies the $96$ labeled margins and the $48$ equations
+\begin{equation}\label{eq:stationarity}
+ L_{B_*}p=\dd.
+\end{equation}
+Its positive support contains $2136$ of the $2880$ permitted cells and connects the $48$ vertices. Each Laplacian term is a sum of squared differences. Its kernel therefore consists of global constants and its restriction to $U$ is positive definite.
+
+\subsection{Cell-by-cell dual certificate}\label{sec:dual}
+Terms depending only on the margins can be subtracted from the square of the sum of potentials. In layer $1$, the remaining reduced costs are
+\[
+ f_1=xzIJ+xuIK+zuJK,\qquad
+ g_1=x^2\mathbf1_{n=2}+xw nL.
+\]
+An affine lower bound has common price $zu$, indicator prices for $J,K$ equal to $zu$, cube constant $-zu$, and row constants $-zu$ for $L=0$ and $0$ for $L=1$. It is tight on the seven tabulated orbits. The seven off-support slacks are
+\[
+ zu,\ z(x-u),\ u(x-z),\ x(z+u)-zu,\ zu,\ x(x-w),\ x^2.
+\]
+In layer $2$, the costs are
+\[
+ f_2=zxIJ+zwIK+xwJK,\qquad
+ g_2=z^2\mathbf1_{n=2}+zu nL.
+\]
+The zero lower bound is tight on the seven retained orbits. The other slacks are
+\[
+ zx,\ zw,\ xw,\ z(x+w)+xw,\ zu,\ z^2,\ z^2+2zu.
+\]
+All are strictly positive by~\eqref{eq:orders}. The full costs and their prices are independently reconstructed in the labeled check: the reduction does not omit the type term in the potential.
+
+\begin{proposition}[Full optimality of the certificate]\label{prop:saddle}
+For profile~\eqref{eq:populations}, $B_*$ minimizes $F$ over all $\PP$, including noninvariant and singular couplings, and $F(B_*,\dd)=E$.
+\end{proposition}
+\begin{proof}
+The preceding lower bounds hold cell by cell, hence for every coupling with the same layer margins. Moreover,
+\[
+ p\tr L_Bp=3\|p\|^2-\sum_e B_e\Bigl(\sum_{v\in e}p_v\Bigr)^2.
+\]
+They imply $p\tr L_Bp\le p\tr L_{B_*}p$. Testing~\eqref{eq:energy} with the constructed potential and using~\eqref{eq:stationarity} gives
+\[
+ F(B,\dd)\ge2\dd\tr p-p\tr L_Bp\ge\dd\tr p=E=F(B_*,\dd).
+\]
+The last equality follows from stationarity and positivity on $U$. No symmetry assumption is imposed on the competing $B$.
+\end{proof}
+Propositions~\ref{prop:IG}, \ref{prop:PB}, and~\ref{prop:saddle} identify $E_*=E$ in~\eqref{eq:limit}. It remains to establish the degree of this value.
+
+\section{Exact degree of the value and fields of optima}\label{sec:degree}
+Sturm isolation finds exactly one root of $f$ in~\eqref{eq:theta_interval}. Modulo $53$, the leading coefficient does not vanish and
+\[
+ \gcd(\bar f,X^{53^2}-X)=\gcd(\bar f,X^{53^3}-X)=1,
+ \qquad X^{53^6}-X\equiv0\pmod {\bar f}.
+\]
+The finite-field irreducibility criterion gives $[\Q(\theta):\Q]=6$.
+
+It must separately be checked that the energy does not lie in a proper subfield. Write $D(X)=\det P(X)$ and $N(X)=b\tr\operatorname{adj}(P(X))b$. In $\Q[X]/(f)$, $E_*=N/D$. Rational elimination gives rank six for columns $1,E_*,E_*^2,\ldots,E_*^5$. The polynomial $P_E$ in Appendix~\ref{app:algebra} annihilates $E_*$. Its degree six is therefore minimal. Since $\Gamma$ is nonzero and rational, $C$ has the same degree. This completes the proof of Theorem~\ref{thm:main}. Degree six alone implies nothing about the Galois group or expression by radicals.
+
+\paragraph{Formal status of the next consequence.}
+The conditional core of Theorem~\ref{thm:field} is now formalized for every genuinely eventually CP profile and every feasible coupling whose energy explicitly equals $E_*$. Lean proves $\Q(E_*)\subseteq\Q(B_e:e\in[16]^3)$, irrationality of at least one of the $4096$ spatial cells and, if all are algebraic, divisibility of the field degree by six. This universal necessity is formalized under those hypotheses; realization of the minimal degree by a particular witness remains open in that module.
+
+\begin{theorem}[Necessary field of optimal couplings]\label{thm:field}
+Let $\dd$ be an eventually realizable profile attaining the global energy $E_*$. For every optimal coupling $B$, the field $K=\Q(B_e:e\in[16]^3)$ contains $\Q(E_*)$. If all its coordinates are algebraic, $6$ divides $[K:\Q]$. In particular, no globally optimal coupling is entirely rational. The assertion includes singular and noninvariant couplings.
+\end{theorem}
+\begin{proof}
+Take the rational basis of $U$ comprising the $45$ columns $e_{t,i}-e_{t,16}$, and let $R$ be its matrix. Matrix $A=R\tr L_BR$ is over $K$ and $c=R\tr\dd$ is rational. Finite energy means that $Ah=c$ is consistent. Rank, determined by minors, does not change when extending $K$ to $\R$. Gaussian elimination gives a solution over $K$ even if $A$ is singular. Thus $E_*=c\tr h\in K$. The tower law gives the asserted divisibility. The constructed witness attains the minimal degree: its masses lie in $\Q(\theta)=\Q(E_*)$ and the mass of $C_1(0,1,1)$ recovers $\theta$.
+\end{proof}
+The assertion concerns coordinates of a coupling in the limiting problem. It does not purport to rule out rational optimal kernels at a finite size.
+
+\section{Obstruction to fixed increments and quantitative separation}\label{sec:nonperiodic}
+Periodicity here concerns the construction of tensors as $q$ varies. The number of rounds and the simulator's sixteen states remain fixed.
+
+\paragraph{Formal status of the arithmetic obstructions.}
+Theorems~\ref{thm:ray} and~\ref{thm:height} remain analytical in their full signatures. Lean proves the structure of an affine ray under explicit proximity and cellwise-affinity assumptions, as well as separation of $E_*$ from any rational number at the scale of the reduced denominator to power $-6$. The consequence at scale $N^{-270}$ still assumes $\operatorname{den}(x)\le2025(4N)^{45}$; this height bound for actual finite energies is not proved here. The strict liminf and Presburger corollary remain open in Lean.
+
+\begin{theorem}[No fixed integer increment is first-order optimal]\label{thm:ray}
+Let $q_j=q_0+jD$, where $q_0\equiv7\pmod {45}$ and $D\ge1$ is a multiple of $45$. Let $A_j\in\mathcal I_{q_j}$ be such that, beyond some index, $A_{j+1}=A_j+H$ for a fixed integer tensor $H$. Then
+\[
+ \liminf_{j\to\infty}q_j^3\{\nu(A_j)-\lambda_{q_j}\}\ge C+\epsilon_D>C,
+\]
+where $\epsilon_D>0$ is defined in Theorem~\ref{thm:height}.
+\end{theorem}
+\begin{proof}
+Discard the finite prefix and write $A_j=q_jB+K$, with $B=H/D$ rational and $K$ constant and rational. Nonnegativity as $j\to\infty$ requires $H\ge0$; the mass constraints require $\sum H=16D$.
+If the liminf is finite, choose a subsequence on which the normalized gap is bounded. Lemma~\ref{lem:near} applies. Every original vertex margin is affine in $q_j$; membership in $\{q_j,q_j+1\}$ for infinitely many values forces slope $1$ and offset $0$ or $1$. Thus there is a fixed low/high orientation. Every cell outside the two layers is affine and zero for infinitely many values, hence identically zero. Every charge is affine and bounded on the subsequence, hence constant. Taking slopes gives $B\in\PP$; the resulting profile is eventually realizable in the class. Inequality~\eqref{eq:liminf} gives lower bound $\Gamma F(B,\dd)$. Infinite energy is ruled out by the finite liminf. Otherwise the energy is rational by Gaussian elimination, while $F(B,\dd)\ge E_*$ and $E_*$ is irrational. The following theorem gives uniform separation in $D$.
+\end{proof}
+
+\begin{theorem}[Separation at fixed denominator]\label{thm:height}
+Write $P_E(X)=\sum_{i=0}^6 p_iX^i$ as in the appendix and set
+\[
+ M=\sum_{i=1}^6 i|p_i|5^{i-1},\qquad
+ \epsilon_N=\frac{\Gamma}{M\,2025^6(4N)^{270}}.
+\]
+For rational $B\in\PP$ with integral $NB$, and any eventually realizable profile $\dd$ in the class, either $F(B,\dd)=+\infty$ or
+\[
+ F(B,\dd)-E_*\ge\frac{1}{M\,2025^6(4N)^{270}}.
+\]
+\end{theorem}
+\begin{proof}
+In the preceding basis $R$, $A=K/N$ with $K$ an integral positive semidefinite matrix of size $45$, and $c=R\tr\dd\in(1/45)\mathbb Z^{45}$. Indeed, the fractional degrees in this class have denominators $9$ and $15$. The diagonal entries of $L_B$ are $2$ and its entries between distinct vertices of the same mode vanish. Thus the diagonal entries of $A$ are $4$ and those of $K$ are $4N$.
+
+If $d=\rank K$, choose a positive definite principal minor $K_{II}$ of size $d$. Its columns span the image; consistency allows $h$ to vanish outside $I$. With $c_I=d_I/45$,
+\[
+ F=c_I\tr A_{II}^{-1}c_I
+   =\frac{N d_I\tr\operatorname{adj}(K_{II})d_I}{2025\det K_{II}}.
+\]
+By Hadamard's inequality, the reduced denominator $b$ of $F$ satisfies
+\[
+ b\le2025\det K_{II}\le2025(4N)^d\le2025(4N)^{45}.
+\]
+Rank zero uses empty determinant $1$. If $F\le5$, irreducibility of $P_E$ gives $P_E(F)\ne0$; $b^6P_E(F)$ is a nonzero integer. Hence $|P_E(F)|\ge b^{-6}$. On $[0,5]$, $|P_E'|\le M$, and $3<E_*<4$. The mean value theorem gives $F-E_*\ge1/(Mb^6)$. If $F>5$, the conclusion is immediate. For the ray in Theorem~\ref{thm:ray}, take $N=D$.
+\end{proof}
+The exponent $270$ is a coarse height bound; retaining the rank gives $6d$. This does not rule out rational approximants with growing denominators. It gives no precision rate for probabilities of a finite-size kernel. A finite collection of fixed-increment phases still contains a ray of the excluded form. A library of blocks used with varying irrational frequencies is not ruled out by this proof.
+
+\section{Consequence for semilinear descriptions}\label{sec:presburger}
+Identify the $4096$ entries of a tensor with coordinates in $\N^{4096}$. Consider the graph
+\[
+ \mathcal G=\{(q,A)\in\N^{4097}:q\equiv7\ (45),\ A\in\mathcal I_q,\ \nu(A)=M_q\}.
+\]
+A linear set has the form $b+\sum_{h=1}^k\N v_h$; a semilinear set is a finite union of linear sets.
+\paragraph{Formal status.}
+Theorem~\ref{thm:presburger} and its connection to the classical Presburger characterization remain analytical; they are not among the Lean theorems certified below.
+
+\begin{theorem}\label{thm:presburger}
+The graph $\mathcal G$ is infinite but contains no infinite semilinear subset. It therefore has no infinite selection definable in Presburger additive arithmetic.
+\end{theorem}
+\begin{proof}
+Every integer fiber is finite and nonempty, so $\mathcal G$ is infinite. If an infinite semilinear union were contained in $\mathcal G$, one component would contain a nonconstant ray $(q_0,A_0)+j(D,H)$. The mass constraint forces $\sum H=16D$. Direction coordinates are nonnegative; if $D=0$, then $H=0$, a contradiction. Thus $D>0$, and the congruence requires $45\mid D$. This exactly optimal ray contradicts Theorem~\ref{thm:ray} and limit~\eqref{eq:limit}. The classical equivalence of semilinear and Presburger sets is Theorem~1.3 of Ginsburg--Spanier~\cite{ginsburg}.
+\end{proof}
+This limits additive descriptions of the graph of optima. It implies no fixed-size undecidability, growth of simulator memory, or exclusion of general algorithms.
+
+\section{Prior art and scope of the contribution}\label{sec:prior}
+The accompanying audit identifies the passages read, versions, and access limitations. We draw the following bounded comparisons, without concluding that no antecedent exists anywhere.
+
+\paragraph{Spectral reduction.}
+The normal hypergraph weightings of Lu--Man~\cite{lu}, Lemmas~3--4, cover the fixed-calendar method. Parallel edges and the normalization factor are treated explicitly in Proposition~\ref{prop:normal}. Ben-Shimon--Eisner--Hoory~\cite{bsh}, Theorems~1.4--1.6 and~5.1, study a relaxation with integer row sums for nonnegative symmetric matrices and its graph realization. The laboratory's earlier audit of the matrix relaxation had already identified this paper; rereading it confirms that the matrix antecedent must be attributed. Its objects, number of modes, and asymptotic reference differ from the gap $M_q-\lambda_q$ studied here. Cao--He--Li--Wang~\cite{cao}, Eqs.~(1)--(2), use a Euclidean spectral norm relative to the Frobenius norm, whereas~\eqref{eq:norm} uses $\ell_3$ and an integer mass.
+
+\paragraph{Continuous optimization and symmetry.}
+Theorem~4.3 of Sagnol~\cite{sagnol} covers $c$-optimality under linear constraints, including estimable singular matrices. Taking $A_e\tr A_e=R\tr L_eR$ and $c=R\tr\dd$ makes our fixed-profile minimum an instance of that framework. Giovagnoli--Pukelsheim--Wynn~\cite{gpw}, Theorems~4--5 and Section~5, provide earlier comparison and group-symmetrization methods. Our balancing proof must therefore be judged on its specific constraints, notably the integer return after dilation.
+
+\paragraph{Degree six.}
+Example~1 of Nie--Ranestad--Sturmfels~\cite{nrs} already gives degree six in semidefinite programming; Nie--Ranestad~\cite{nr}, Section~3.3, discuss degrees of conic programs. Draisma et al.~\cite{ed}, Example~7.2, give Euclidean-distance degree six for a determinantal quadric in general coordinates. Table~1 of Ottaviani--Spaenlehauer--Sturmfels~\cite{oss} contrasts degrees two and six for $2\times2$ matrices under different metrics. Relation $zu=xw$ and pencil~\eqref{eq:pencil} belong to this known geometry. What must be established here is arithmetic realization, full optimality, and the exact degree of the global energy; counting six generic complex critical points would not suffice.
+
+\paragraph{Irrational weights and exact designs.}
+Zheng~\cite{zheng}, Section~5, PDF p.~16, discusses irrational optimal proportions that prevent a universally optimal exact design and attributes earlier cases to Kunert--Martin and Kunert--Mersmann. The original Kunert--Martin text was inaccessible in this audit; that attribution remains Zheng's, without direct verification of the original result. Irrationality as an obstruction to rational weights is therefore already present in the literature. Pukelsheim--Rieder~\cite{rounding}, Sections~2--3, analyze rounding losses and are compatible with the varying approximants permitted here. Harman--Filová--Rosa~\cite{harman}, Section~2.5, condition rationality of vertices on a rational description of the optimal polytope: rational input data alone do not supply that hypothesis in our program.
+
+\paragraph{A defensible statement at this stage.}
+The manuscript gives a specific certificate for the integer gap of family~\eqref{eq:norm}, then consequences for fields, fixed increments, and the graph of optima. It claims neither the first irrationality in optimization, nor the general discovery of degree six, nor a new characterization of Presburger arithmetic. No text read within the targeted scope was identified as directly covering the combination of~\eqref{eq:limit} and Theorem~\ref{thm:presburger}. This bounded finding leaves historical priority unestablished; access gaps and further searches are recorded in the audit.
+
+\section{Reproduction, provenance, and required review}\label{sec:repro}
+Discovery used numerical searches; the retained equalities were later reconstructed in number fields using exact rational arithmetic. Replays on October 12, 2026 run five checks for the degree-six batch and two for its consequences. They pass without a new call to an external model. Counts of earlier calls in the reports are historical provenance.
+
+The independent check reconstructs the lifting from populations and physical potentials without importing the first builder's model. It verifies $96$ margins, $48$ stationarity equations, $14$ dual equalities, $14$ strict slacks, support connectedness, irreducibility modulo $53$, and the energy degree. Mutations of frequency, mass, normalization, charge, congruence, and energy polynomial are rejected. Singular and nonestimable examples are checked separately for the consequences. These finite computations do not establish the universal quantifiers of Propositions~\ref{prop:IG}, \ref{prop:PB}, and Lemma~\ref{lem:near}; those rely on the analytical proofs here. Sections~\ref{sec:scalar}--\ref{sec:stability} develop the scalar parameter, curvature on all simplices, a uniform integer construction, and stability without connectedness. The proof of Proposition~\ref{prop:IG} separately justifies localization, regularization, and both bounds in the limit.
+
+The first numerical candidate, with population parameters $(l,r,a,b,s)=\allowbreak(4,7,2,1,+1)$, failed the parity congruences required for realization. That failure is retained. Likewise, a counterexample to asymptotic equality on a disconnected limit is retained and explains the one-sided form of~\eqref{eq:liminf}.
+
+Version 0.2 incorporated the analytical stability and curvature estimates; the local appendix artifacts provide their provenance and checks. An additional rational check verifies the expansion identities, upper-bound constants, rounding residuals, and their realization. Versions 0.3-local and 0.4-local added a formal coverage map; 0.5-local extends it under explicitly stated hypotheses, without assigning finite checks the scope of Lean theorems.
+
+\subsection{Accepted Lean companion and coverage map}\label{sec:lean}
+The latest accepted certificate is G044: it covers $489$ modules
+and $3144$ audited declarations, seven of them new since G043. The
+$487$ G043 modules are retained with their objects and logs; two
+modules were freshly recompiled. The audit covers $2150$ source files
+and $51$ generation logs. These counts do not claim that every older
+module was recompiled. Older table rows retain their provenance. Lean 4.34.1
+and its dependencies are pinned; the only admitted logical axioms are
+\texttt{Classical.choice}, \texttt{Quot.sound}, and \texttt{propext}.
+The audit rejects warnings, \texttt{sorry}, \texttt{admit},
+\texttt{native\_decide}, and any new mathematical axiom; the certificate
+records the signature, hash, and axioms of each declaration.
+
+The table identifiers name declarations that were actually audited. Each row states a precise scope; it does not formalize all laboratory claims. Full hypotheses remain in the signatures and their frozen snapshots.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.56\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}@{}}
+\toprule
+Result and scope & Lean theorems & Local validation\\
+\midrule
+\endfirsthead
+\toprule
+Result and scope & Lean theorems & Local validation\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Algebraic certificate and coupling for the fixed D6 profile: isolated root, feasibility, optimality against all admissible couplings, and degree of the value.
+&
+\path{DegreeSix.physical_pencil_certificate}\par
+\path{DegreeSix.Coupling.physical_optimal_certificate}
+&
+ALG001;\par COUPL001.
+\\[1ex]
+D6 PB: comparison of all profiles under explicit CP conditions; the minimum over realized profiles is attained for $q\ge97$, $q\equiv7\pmod{45}$.
+&
+\path{DegreeSix.Balancing.global_profile_minimum}\par
+\path{DegreeSix.Balancing.realized_global_profile_minimum}
+&
+G003.
+\\[1ex]
+Curvature on the closed domain under $A\ge0$, $A_e\ge a\ge0$ on every central cell, and $1\le t\le7/6$; upper bound for the actual minima for every $q\ge7200$.
+&
+\path{DegreeSix.Tensor.global_curvature_closed_domain}\par
+\path{DegreeSix.Tensor.global_curvature_manuscript_constant}\par
+\path{DegreeSix.Tensor.integer_norm_gap_upper}
+&
+G009.
+\\[1ex]
+Actual limit of $q^3(M_q-\lambda_q)$ over the entire class $7\bmod45$, with a constant of exact degree six; no minimizer limit or structure is assumed in the final statement.
+&
+\path{DegreeSix.Tensor.d6_actual_minimum_degree_six_limit}\par
+\path{DegreeSix.Tensor.d6_integer_minimum_gap_global_convergence}
+&
+G017.
+\\[1ex]
+Original causal minimax attained for every $q\in\N$, including $0$; one machine common to preparations and testers; limits of both operational losses on the class.
+&
+\path{DegreeSix.Causal.d6_minimax_spectral_formula}\par
+\path{DegreeSix.Causal.d6_minimax_attained}\par
+\path{DegreeSix.Causal.d6_operational_deficit_full_class_limits}
+&
+G022.
+\\[1ex]
+Actual Fréchet derivatives of orders $1$--$3$ on the positive probability domain; normalized Hessian limit and connection to the Laplacian.
+&
+\path{DegreeSix.Tensor.probability_objective_fderiv}\par
+\path{DegreeSix.Tensor.probability_objective_second_fderiv}\par
+\path{DegreeSix.Tensor.probability_objective_third_fderiv}\par
+\path{DegreeSix.Tensor.reference_hessian_laplace_limit}
+&
+G023.
+\\[1ex]
+Actual residual gradient and Hessian coefficients in the $48$ coordinates; normalized limits, including limits of singular couplings.
+&
+\path{DegreeSix.Tensor.reference_residual_coordinate_limit}\par
+\path{DegreeSix.Tensor.reference_hessian_coordinate_limit}\par
+\path{DegreeSix.Tensor.probability_second_distinct_same_mode}
+&
+G024.
+\\[1ex]
+Taylor expansion on admissible segments, factor $1/6$, and remainder bound; admissible centered tests, $q^3R\to0$, and connection of actual gain to variational energy.
+&
+\path{DegreeSix.Tensor.probability_simplex_taylor_bound}\par
+\path{DegreeSix.Tensor.reference_trial_eventually_admissible}\par
+\path{DegreeSix.Tensor.probability_scaled_taylor_remainder_limit}\par
+\path{DegreeSix.Tensor.reference_trial_energy_limit}
+&
+G025.
+\\[1ex]
+PB foundations for arbitrary finite types: population descent, one-mode mixing, integer block balancing, replication of actual infima, and centered connection under explicit hypotheses. The general connection is completed in G028 below.
+&
+\path{DegreeSix.GeneralPopulation.Balancing.balanced_population_extended_value}\par
+\path{DegreeSix.GeneralPopulation.Labeled.BlockBalancing.exists_balanced_profile_energy}\par
+\path{DegreeSix.GeneralPopulation.Labeled.labeled_partial_energy_clone}\par
+\path{DegreeSix.GeneralPopulation.Labeled.Centering.centered_population_certificate_iff}\par
+\path{DegreeSix.GeneralPopulation.Labeled.population_certificate_realized}
+&
+G026.
+\\[1ex]
+Irrationality of $E_*$ and $C$ and degrees of the fields they generate; degree divisibility for finite containing fields under explicit membership; separation of the actual normalized gap from each fixed rational.
+&
+\path{DegreeSix.Arithmetic.pencil_energy_irrational}\par
+\path{DegreeSix.Arithmetic.pencil_energy_field_degree}\par
+\path{DegreeSix.Arithmetic.pencil_energy_containing_field_degree}\par
+\path{DegreeSix.Tensor.actual_gap_eventually_separated_from_rational}\par
+\path{DegreeSix.Tensor.actual_gap_sequence_no_rational_limit}
+&
+G026.
+\\[1ex]
+General PB: integer return to the same canonical profile in a nonempty admissible CP class, eventual CP realization, historical quadratic sum $N_0$, and minimum of the actual centered infima; a minimizing coupling under explicit IG margins.
+&
+\path{DegreeSix.GeneralPopulation.PBGeneral.canonical_isLeast_eventual_centered_class}\par
+\path{DegreeSix.GeneralPopulation.PBCanonical.ig_balanced_quotient_cp_eventually}\par
+\path{DegreeSix.GeneralPopulation.PBCanonical.canonical_energy_residue}\par
+\path{DegreeSix.GeneralPopulation.Labeled.Centering.exists_centered_minimizing_coupling}
+&
+G028.
+\\[1ex]
+Field of the $4096$ spatial cells of an optimal D6 coupling: inclusion of $\Q(E_*)$, an irrational cell, and degree divisibility if every cell is algebraic; eventual CP and explicit energy equality.
+&
+\path{DegreeSix.Arithmetic.eventual_cp_optimal_spatial_field}
+&
+G029.
+\\[1ex]
+Uniform degree-six separation by reduced denominator; $N^{-270}$ bound under an explicit height assumption. Rigidity of a ray of natural tensors under cellwise affinity; strict liminf not concluded.
+&
+\path{DegreeSix.Arithmetic.pencil_energy_uniform_rational_separation}\par
+\path{DegreeSix.Arithmetic.pencil_energy_height_separation}\par
+\path{DegreeSix.Tensor.near_affine_ray_fixed_structure}
+&
+G029.
+\\[1ex]
+GH norm on independent modes and closed simplices; real witness from natural CP tensors divided by $S=T\ell r$. Spectral equality assumes a positive GH.4 root; FCL-071/072 remained open at G029.
+&
+\path{DegreeSix.GeneralTensor.probability_sup_eq_norm}\par
+\path{DegreeSix.GeneralTensor.exists_gh_reference_norm}
+&
+G029.
+\\[1ex]
+General GH.1 for $m,T\ge2$, $0<r<m$, $q\ge1$: $n=mq+r$, $H=r(q+1)$, $k=\lfloor TH/n\rfloor$, $b=TH\bmod n$, $a=n-b$, including $b=0$. GH.4 root and unique positive scalar maximum, CP witness with $q/q+1$ margins, bound against every nonnegative real tensor with integer margins, actual relaxed minimum and scalar supremum; integer GH.5 remained open at G030.
+&
+\path{DegreeSix.GeneralTensor.finite_gh_cp_reference}\par
+\path{DegreeSix.GeneralTensor.integral_margins_scalar_lower}\par
+\path{DegreeSix.GeneralTensor.gh_root_exists_gt_one}\par
+\path{DegreeSix.GeneralTensor.gh_root_unique_positive}\par
+\path{DegreeSix.GeneralTensor.gh_scalar_maximizer_stationary}\par
+\path{DegreeSix.GeneralTensor.gh_scalar_unique_maximizer}\par
+\path{DegreeSix.GeneralTensor.finite_gh_unique_scalar_maximizer}\par
+\path{DegreeSix.GeneralTensor.finite_gh_relaxed_minimum}\par
+\path{DegreeSix.GeneralTensor.finite_gh_relaxed_minimum_eq_scalar_sup}\par
+\path{DegreeSix.GeneralTensor.relaxed_minimum_attained}\par
+\path{DegreeSix.GeneralTensor.balanced_relaxed_minimum_attained}
+&
+G030.
+\\[1ex]
+FCL-061, GH.1 for $m,T\ge2$, $q\ge1$, $0<r<m$: if-and-only-if classification of all real minimizers with integer margins. Independently chosen high groups by mode, $q/q+1$ margins, $k/k+1$ support, masses $a,b$, and four layer degrees are derived and then suffice; $q<\lambda<q+1$, with positive stationarity in each coordinate. Includes $b=0$, $k=0$, $k=T-1$; integer GH.5 remained open at G031.
+&
+\path{DegreeSix.GeneralTensor.positive_maximizer_weighted_margins}\par
+\path{DegreeSix.GeneralTensor.finite_gh_relaxed_minimum_between_margins}\par
+\path{DegreeSix.GeneralTensor.exists_row_high_groups}\par
+\path{DegreeSix.GeneralTensor.zero_chord_defect_forces_support}\par
+\path{DegreeSix.GeneralTensor.all_relaxed_minimizers_scalar_structure}\par
+\path{DegreeSix.GeneralTensor.finite_gh_minimizer_margin_rigidity}\par
+\path{DegreeSix.GeneralTensor.row_two_layer_degrees_of_stationary}\par
+\path{DegreeSix.GeneralTensor.finite_gh_row_layer_certificate}\par
+\path{DegreeSix.GeneralTensor.finite_gh_all_relaxed_minimizers_iff}
+&
+G031.
+\\[1ex]
+Tensorial GH.5 for $m,T\ge2$, $q\ge1$, $0<r<m$: natural domain without initially imposed margins; attainment of $\lambda$ and equality of actual minima exactly when $Tr\mid ka$ and $T(m-r)\mid(T-k)a$; otherwise a strict gap. Includes $b=0$, $k=0$, $k=T-1$. At G032, causal success FCL-062 was still open; G041 later treats it under the neutral-action contract.
+&
+\path{DegreeSix.GeneralTensor.integer_domain_finite}\par
+\path{DegreeSix.GeneralTensor.integer_minimum_attained}\par
+\path{DegreeSix.GeneralTensor.finite_gh_integer_minimizer_divisibilities}\par
+\path{DegreeSix.GeneralTensor.finite_gh_integer_attainment_necessary}\par
+\path{DegreeSix.GeneralTensor.finite_gh_integer_realization}\par
+\path{DegreeSix.GeneralTensor.finite_gh_integer_attainment_iff}\par
+\path{DegreeSix.GeneralTensor.finite_gh_integer_minimum_eq_iff}\par
+\path{DegreeSix.GeneralTensor.finite_gh_integer_gap_pos_iff}\par
+\path{DegreeSix.GeneralTensor.finite_gh_binary_integer_criterion_iff}
+&
+G032.
+\\[1ex]
+G033, eventual tensorial scope for each fixed format $m,T\ge2$, $0<r<m$: in the regular branch, an optimal GH reference C constant on each layer and the same rounded natural tensor A close to C satisfy $\lambda_q\le\nu(A)\le\lambda_q+C_{m,T,r}/q^3$. In every format, $0\le\lambda_q^{\mathrm{ent}}-\lambda_q\le C_{m,T,r}/q^3$ for $q\ge Q_{m,T,r}$. Every natural minimizer of the full integer domain then has $q/q+1$ margins, support in layers $k=\lfloor Tr/m\rfloor$ and $k+1$, and masses $mq+r-b,b$ with $b=Tr(q+1)-k(mq+r)$. The exceptional matrix case separately proves equality of minima; historical EC.1 constants of FCL-071 are not reproduced.
+&
+\path{DegreeSix.GeneralTensor.finite_gh_quantitative_root}\par
+\path{DegreeSix.GeneralTensor.finite_gh_constant_integer_reference}\par
+\path{DegreeSix.GeneralTensor.finite_gh_index_stabilizes}\par
+\path{DegreeSix.GeneralTensor.finite_gh_weighted_hgraph}\par
+\path{DegreeSix.GeneralTensor.finite_gh_eventual_constant_upper_regular}\par
+\path{DegreeSix.GeneralTensor.finite_gh_matrix_integer_minimum_eq}\par
+\path{DegreeSix.GeneralTensor.finite_gh_eventual_integer_upper}\par
+\path{DegreeSix.GeneralTensor.finite_gh_eventual_near_minimizers}\par
+\path{DegreeSix.GeneralTensor.finite_gh_eventual_integer_minimizers}
+&
+G033.
+\\[1ex]
+G034, fixed format $m,T\ge2$, $0<r<m$: for every $C\ge0$, constants $D,Q$ bound GH degree deviations for every integer tensor with gap $\le C/q^3$ once $q\ge Q$. Thus all eventual actual minimizers have centered degree profiles in a finite family independent of $q$; neither the tensors nor their absolute degrees are bounded thereby. For constructed GH roots, $q(z_q-1)\to g/V$ with $V>0$ and, in D6, $V=2$, $g=45/64$. Tensorial inverse-power deficits are $O(q^{-4})$ and $O(q^{-(T+4)})$. A seed and two natural increments meeting Lean's premises give a conditional integer return beyond the seed; at G034 alone, the general IG limit remained open.
+&
+\path{DegreeSix.GeneralTensor.tangent_residual_bound_from_inverse_cube}\par
+\path{DegreeSix.GeneralTensor.finite_gh_eventual_near_minimizer_layer_degree_bound}\par
+\path{DegreeSix.GeneralTensor.finite_gh_eventual_integer_minimizer_layer_profiles}\par
+\path{DegreeSix.GeneralTensor.centered_layer_deviation_eq_div}\par
+\path{DegreeSix.GeneralTensor.centered_layer_profile_family_finite}\par
+\path{DegreeSix.GeneralTensor.scalar_variance_pos}\par
+\path{DegreeSix.GeneralTensor.scalar_parameters_d6}\par
+\path{DegreeSix.GeneralTensor.finite_gh_positive_root_slope_limit}\par
+\path{DegreeSix.GeneralTensor.finite_gh_eventual_tensor_inverse_power_deficits}\par
+\path{DegreeSix.GeneralTensor.ig_recovery_full_residue_class}
+&
+G034.
+\\[1ex]
+G035, fixed format $m,T\ge2$, $0<r<m$: for the actual relaxed GH value $\lambda_q$, a constructed positive root and a uniform quotient bound give $\lambda_q=q+r/m+g^2/(2Vq)+O(q^{-2})$. The actual integer minimum $M_q$ over all natural tensors has the same second-order coefficient using the tensorial gap $O(q^{-3})$. An explicit natural IG increment with a sufficient period uses one common high group in all modes; a central seed is still needed for each recovered ray. If $h=0$, the seed's upper layer has finite mass despite its zero contribution to the canonical increment. At G035 alone, general IG energy limits, singular faces, and the causal bridge remained open.
+&
+\path{DegreeSix.GeneralTensor.finite_gh_positive_root_scaled_error_bound}\par
+\path{DegreeSix.GeneralTensor.finite_gh_centered_quotient_error}\par
+\path{DegreeSix.GeneralTensor.finite_gh_relaxed_second_order_bound}\par
+\path{DegreeSix.GeneralTensor.finite_gh_relaxed_second_order_scaled_limit}\par
+\path{DegreeSix.GeneralTensor.finite_gh_integer_second_order_scaled_limit}\par
+\path{DegreeSix.GeneralTensor.ig_canonical_increment_data}\par
+\path{DegreeSix.GeneralTensor.ig_canonical_increment_zero_upper}\par
+\path{DegreeSix.GeneralTensor.ig_recovery_from_rational_reference}\par
+\path{DegreeSix.GeneralTensor.ig_canonical_seed_ray}
+&
+G035.
+\\[1ex]
+G036, fixed format $m,T\ge2$, $0<r<m$: a centered amplitude test is made admissible by an actual $T$th root in each mode. For normalizer $N_q$, limit $q^4(N_q-1)$ gives its quadratic correction; a cubic finite-product remainder gives raw gain and then the limit of the genuinely normalized test. Physical IG objective $\Phi(B,\delta)$ is an extended supremum over centered directions, exactly related to physical coordinates. For a GH sequence with $q\to\infty$, a fixed high orientation along the filter chosen independently in each mode, eventual central structure, cellwise $A_q/q\to B$, and centered degree deviations $\to\delta$, every finite cluster $L$ of $q^3(\nu(A_q)-\lambda_q)$ satisfies $\Phi(B,\delta)\le L$; if $\Phi(B,\delta)=+\infty$, the scaled gap diverges. The GH reference value and residual are exact; unit margins of $B$ are derived. No connectedness, strict cell positivity, global extraction, limsup bound, or full class limit is asserted.
+&
+\path{DegreeSix.GeneralTensor.amplitude_raw_scaled_limit}\par
+\path{DegreeSix.GeneralTensor.normalized_amplitude_test_mem}\par
+\path{DegreeSix.GeneralTensor.amplitude_test_normalizer_scaled_limit}\par
+\path{DegreeSix.GeneralTensor.amplitude_normalized_scaled_limit}\par
+\path{DegreeSix.GeneralTensor.ig_profile_energy_eq_amplitude_energy}\par
+\path{DegreeSix.GeneralTensor.singular_ig_finite_cluster_bound}\par
+\path{DegreeSix.GeneralTensor.gh_amplitude_evaluate_exact}\par
+\path{DegreeSix.GeneralTensor.gh_amplitude_residual_limit}\par
+\path{DegreeSix.GeneralTensor.gh_singular_ig_finite_cluster_bound}\par
+\path{DegreeSix.GeneralTensor.gh_singular_ig_infinite_energy_diverges}
+&
+G036.
+\\[1ex]
+G037, fixed-format extraction: eventual actual minimizers yield, after a strictly increasing subsequence, a fixed high orientation independently chosen by mode, an exactly constant profile in a finite family, a feasible limiting tensor, and a real cluster of the actual scaled gap. The variant retains a uniform radius $D$ and obtains a class seed from the extracted minimizer.
+&
+\path{DegreeSix.GeneralTensor.gh_integer_minimizer_joint_cluster}\par
+\path{DegreeSix.GeneralTensor.gh_integer_minimizer_joint_cluster_of_family}\par
+\path{DegreeSix.GeneralTensor.gh_integer_minimizer_ig_cluster_of_family}\par
+\path{DegreeSix.GeneralTensor.gh_integer_minimizer_class_seed_cluster}
+&
+G037.
+\\[1ex]
+G037, class variational problem: an actual sequence of minima on each ray gives a finite-energy candidate. The IG fiber is compact, extended energy is lower semicontinuous, and the minimum over effectively seeded pairs is finite and attained. It bounds below the liminf of the actual gap for every divergent sequence eventually in the class; no limsup follows.
+&
+\path{DegreeSix.GeneralTensor.gh_class_seed_feasible_energy_bounded_on_ray}\par
+\path{DegreeSix.GeneralTensor.gh_ig_limit_feasible_compact}\par
+\path{DegreeSix.GeneralTensor.ig_profile_energy_joint_lowerSemicontinuous}\par
+\path{DegreeSix.GeneralTensor.gh_class_variational_finite_minimum_attained}\par
+\path{DegreeSix.GeneralTensor.gh_class_variational_le_liminf}\par
+\path{DegreeSix.GeneralTensor.gh_global_class_variational_lower}
+&
+G037.
+\\[1ex]
+G038, regularization within one IG fiber: for $0\le\eta<1$, mixture feasibility is preserved and its extended energy converges to $\Phi(B,\delta)$ as $\eta\to0$, even if this value is $+\infty$. Connectedness is not required.
+&
+\path{DegreeSix.GeneralTensor.amplitude_graph_mix}\par
+\path{DegreeSix.GeneralTensor.ig_energy_mix_bound}\par
+\path{DegreeSix.GeneralTensor.gh_ig_limit_feasible_mix}\par
+\path{DegreeSix.GeneralTensor.ig_energy_mix_tendsto}\par
+\path{DegreeSix.GeneralTensor.gh_ig_feasible_regularization}
+&
+G038.
+\\[1ex]
+G038, orientations and conditional integer return: independent permutations align high groups by mode. A sufficient canonical period precedes all natural GH seeds and rational IG targets; a return within their class preserves the profile and bounds cellwise offsets.
+&
+\path{DegreeSix.GeneralTensor.gh_ig_limit_feasible_permute_iff}\par
+\path{DegreeSix.GeneralTensor.ig_profile_energy_permute}\par
+\path{DegreeSix.GeneralTensor.exists_canonical_orientation}\par
+\path{DegreeSix.GeneralTensor.ig_oriented_canonical_increment_exists}\par
+\path{DegreeSix.GeneralTensor.ig_uniform_oriented_rational_recovery}
+&
+G038.
+\\[1ex]
+G038, singular case $T=2,m=4,r=2$: a structured natural GH seed has a test centered profile, with no minimality claim. The canonical reference is uniform on eight crossed cells; its actual kernel differs from the uniform contrast. A feasible singular coupling has infinite energy.
+&
+\path{DegreeSix.GeneralTensor.ExceptionalKernel.exceptional_finiteness_counterexample}\par
+\path{DegreeSix.GeneralTensor.ExceptionalKernel.canonical_reference_cell}\par
+\path{DegreeSix.GeneralTensor.ExceptionalKernel.canonical_component_kernel_zero}\par
+\path{DegreeSix.GeneralTensor.ExceptionalKernel.canonical_uniform_contrast_energy}\par
+\path{DegreeSix.GeneralTensor.ExceptionalKernel.canonical_exceptional_kernel_witness}
+&
+G038.
+\\[1ex]
+G039, exact affine IG density: every feasible real target admits rational approximants preserving each equation and each zero, with EReal energy convergence, including $+\infty$. A finite-energy target also has rational targets positive on dominant support with energy arbitrarily close.
+&
+\path{DegreeSix.RationalAffine.nonnegative_affine_fiber_sequence}\par
+\path{DegreeSix.GeneralTensor.gh_ig_rational_density_sequence}\par
+\path{DegreeSix.GeneralTensor.gh_ig_rational_density_relative_approx}\par
+\path{DegreeSix.GeneralTensor.gh_ig_rational_energy_density_sequence}\par
+\path{DegreeSix.GeneralTensor.gh_ig_positive_rational_energy_approx}
+&
+G039.
+\\[1ex]
+G039, regular formats and the actual norm including boundaries: actual maximizers are localized with $q^4$ control of their quadratic displacement in probability coordinates; their exact normalized representation and bounded inverse coordinates give the IG upper bound on the norm. No maximizer cluster is assumed as a premise.
+&
+\path{DegreeSix.GeneralTensor.gh_row_maximizer_q4_of_positive_limit}\par
+\path{DegreeSix.GeneralTensor.admissible_normalized_amplitude_representation}\par
+\path{DegreeSix.GeneralTensor.inverse_amplitude_bound_of_scaled_ratio}\par
+\path{DegreeSix.GeneralTensor.singular_ig_true_norm_eventual_upper}\par
+\path{DegreeSix.GeneralTensor.gh_norm_eventual_upper_from_positive_limit}
+&
+G039.
+\\[1ex]
+G039, integer limit by class: one uniform profile family and a positive period are chosen before the residue. The effectively seeded energy minimum is finite and attained, and actual $q^3(M_q-\lambda_q)$ converges to it along every divergent sequence of the class. The $T=2$ zero-remainder case has value exactly zero.
+&
+\path{DegreeSix.GeneralTensor.gh_uniform_class_seed_rational_recovery}\par
+\path{DegreeSix.GeneralTensor.gh_uniform_class_integer_upper_of_positive_rational_targets}\par
+\path{DegreeSix.GeneralTensor.gh_exceptional_class_variational_zero}\par
+\path{DegreeSix.GeneralTensor.gh_global_class_variational_limit_regular}\par
+\path{DegreeSix.GeneralTensor.gh_global_class_variational_limit}
+&
+G039.
+\\[1ex]
+G040: full centered-kernel criterion for the actual tensor, a constructed normal equation, including singular or disconnected supports.
+&
+\path{DegreeSix.GeneralTensor.ig_incidence_zero_iff_support_equalities}\par
+\path{DegreeSix.GeneralTensor.ig_profile_energy_ne_top_iff_full_kernel}\par
+\path{DegreeSix.GeneralTensor.ig_normal_solution_exists}
+&
+G040.
+\\[1ex]
+G040: linear pseudoinverse of the centered Laplacian, constructed projection, four Penrose equations, and finite/infinite physical-energy dichotomy.
+&
+\path{DegreeSix.QuadraticEnergy.normal_pseudo_inverse_projection_products}\par
+\path{DegreeSix.QuadraticEnergy.normal_pseudo_inverse_adjoint_products}\par
+\path{DegreeSix.GeneralTensor.ig_pseudo_inverse_penrose}\par
+\path{DegreeSix.GeneralTensor.ig_profile_energy_pseudo_inverse_dichotomy}\par
+\path{DegreeSix.GeneralTensor.ig_profile_pseudo_inverse_maximizers}
+&
+G040.
+\\[1ex]
+G040: classification of zero and strictly positive constants by an actual seed and the integer criterion; recovery of eventual exact equality. One period serves these conclusions and the three limits.
+&
+\path{DegreeSix.GeneralTensor.ig_profile_energy_eq_zero_iff}\par
+\path{DegreeSix.GeneralTensor.gh_class_variational_eq_zero_iff_zero_seed}\par
+\path{DegreeSix.GeneralTensor.gh_class_variational_eq_zero_iff_integer_minimum_eq}\par
+\path{DegreeSix.GeneralTensor.gh_class_variational_pos_iff_no_integer_minimum_eq}\par
+\path{DegreeSix.GeneralTensor.gh_class_zero_iff_eventual_minimum_eq}\par
+\path{DegreeSix.GeneralTensor.gh_global_class_asymptotics}
+&
+G040.
+\\[1ex]
+G040: the actual ratios $\lambda_q/q$ and $M_q/q$ are derived from G035. Both inverse-power deficits have limit $TC_s$, including $C_s=0$.
+&
+\path{DegreeSix.GeneralTensor.finite_gh_minima_positive}\par
+\path{DegreeSix.GeneralTensor.finite_gh_minima_ratio_limits}\par
+\path{DegreeSix.GeneralTensor.finite_gh_minimum_inverse_power_limits}\par
+\path{DegreeSix.GeneralTensor.gh_global_class_variational_inverse_power_limits}
+&
+G040.
+\\[1ex]
+FCL-083: minimum integer variance for every finite law of mean $6/5$, but the actual variational supremum for the $18$-cell coupling strictly exceeds the Rayleigh test.
+&
+\path{DegreeSix.HistoricalVarianceCounterexample.integer_variance_lower}\par
+\path{DegreeSix.HistoricalVarianceCounterexample.energy_exact}
+&
+G029.
+\\[1ex]
+FCL-135: eventually balanced CP witness for $q\equiv29\pmod{42}$ with norm $N_0+2$; no CP profile of norm $N_0$ in that class belongs to its full orbitope.
+&
+\path{DegreeSix.HistoricalOrbitalCounterexample.profile_eventually_feasible_mod_42}\par
+\path{DegreeSix.HistoricalOrbitalCounterexample.no_cp_minimal_profile_in_orbitope_mod_42}
+&
+G029.
+\end{longtable}
+}
+
+FCL-061 characterizes every minimizer of relaxation GH.1 with nonnegative real cells and natural margins. Starting from an arbitrary minimizer, high groups are selected independently in each mode; equality in the scalar bound forces their sums and support $k/k+1$. The strict bounds $q<\lambda<q+1$ and integrality of the margins force individual $q/q+1$ margins. Varying the true norm in each coordinate of a positive maximizer, followed by double counting, gives the four degrees. The converse certificate proves genuine global minimality, including $b=0$ and $k=0$. This equivalence settles neither integer realization GH.5 nor general causal success.
+
+The GH.5 integer domain contains natural tensors of mass $n=mq+r$ with no prior restriction on margins or support. Its real embedding belongs to the relaxed domain; the integer minimum exists by finiteness. The arithmetic criterion follows from the classification of all relaxed minimizers and divisibility of the four layer degrees. An integer construction realizes divisible cases; otherwise finiteness gives a strict gap. For $m=2$ and $r=1$, the same criterion reduces to $T\mid nk(k+1)$ with the finite parameters above. This is a tensorial conclusion: it constructs neither a causal transducer nor general robust success.
+
+In G033, for every fixed format $m,T\ge2$ and $0<r<m$, writing $\lambda_q^{\mathrm{ent}}$ for its actual integer minimum, the construction gives a threshold and a format-dependent coefficient such that the actual integer minimum exceeds the relaxed minimum by at most $C/q^3$ for every $q$ beyond that threshold. In regular formats, the same real reference is constant on each GH layer and the same rounded integer tensor is cellwise close to it; activity, weighted-graph control, and the residual are derived. In the case $T=2$, $m=2r$, the minima are exactly equal. The structural result then applies to every natural minimizer of the full integer domain, without assuming symmetry, balanced margins, or central support at the outset: its margins are $q/q+1$, its support lies in layers $k=\lfloor Tr/m\rfloor,k+1$, and its layer masses are $mq+r-b,b$, with $b=Tr(q+1)-k(mq+r)$. The global structural threshold includes an existential witness; the historical EC.1 constants and FCL-071 threshold are not identified with these coarse constants. This gives neither an exact limit of $q^3(\lambda_q^{\mathrm{ent}}-\lambda_q)$ nor an internal classification of tensors with this structure.
+
+In G034, the profile-bound quantifiers place $m,T,r,C$ before $D,Q$, then $q$ and every tensor of the full integer domain in the band $C/q^3$. High orientations are selected independently by mode; exact margins, central support, and layer masses come from G033. The uniform bound concerns each lower and upper GH degree. The integer numerator of the lower deviations has fixed scale $Tr(m-r)$, yielding a finite family of centered profiles common to all sufficiently large minimizers. This result does not classify tensors within each profile. The identities $V>0$ and D6 are algebraic; the limit $q(z_q-1)\to g/V$ concerns the GH stationary roots chosen by Lean for the actual relaxed value. The two inverse-power estimates concern tensorial $\lambda_q$ and $M_q$, without identifying them with general causal minimax success. The IG integer return formalizes an implication: a genuine seed, two genuine natural increments, their masses, margins, supports, slopes, and scaling identities are supplied; then the entire class from the seed is recovered with constant centered profile and a cellwise limit. It constructs neither a canonical period, nor a seed for every class, nor a class optimum.
+
+G035 distinguishes two results. First, Lean constructs the positive GH root attaining $\lambda_q$, then bounds its displacement and the centered quotient remainder. For $q\ge2mT$, $\lambda_q=q+r/m+g^2/(2Vq)+O(q^{-2})$ at fixed format, with an explicit constant. The actual natural minimum $M_q$, taken over the full domain of natural tensors of mass $mq+r$, has the same coefficient because $0\le M_q-\lambda_q=O(q^{-3})$ beyond a threshold. These are tensor values; no general causal success follows. Second, the same \texttt{high} set is used in every mode of the IG construction. The supplied canonical period is sufficient, without a minimality assertion. For any central natural seed satisfying the initial margins, it gives an exact ray and its cellwise limit toward the layer-constant reference. An admissible rational reference can also be converted into a natural increment after clearing denominators. A seed is not constructed for every class; when $h=0$, its upper layer may have constant mass $r(T-k)>0$ and is not removed by the increment whose upper mass proportional to $q$ is zero. At the G035 stage alone, the IG energy limit for actual class minima, singular supports, regularization, and the general causal bridge remained open.
+
+G036 isolates an asymptotic lower-bound core even on singular supports. The finite product has a cubic remainder uniformly bounded over the cells of the fixed format; the displacement $q^{-2}$ is centered in every mode before normalization. Each positive modal mass is returned exactly to one by its actual root, including when the reference point has zero coordinates. The limit of $q^4$ times the normalizer minus one follows from a geometric identity, and normalized gain combines this term with the raw limit. The GH connection uses stationarity only for the constructed scalar root, never for the integer tensor. Its natural margins and two-layer structure identify the reference evaluator exactly with $\lambda_q$ and the residual with the centered profile. The condition $q\to\infty$ and the limits $A_q/q\to B$ and $\delta_q\to\delta$ are explicit hypotheses of the sequence theorem; unit margins of $B$ and limiting lower degrees follow from finite identities. In physical coordinates, $\Phi(B,\delta)$ is the extended supremum, over $\sum_i x_{ti}=0$ for each mode, of $-(c/T)\sum_{t,i}\delta_{ti}x_{ti}-m\operatorname{Graph}_B(x)/(2T^2)$, with $p=r/m$, $\beta=Tr/m-\lfloor Tr/m\rfloor$, $g=Tp(1-p)$, $V=T^2p(1-p)-\beta(1-\beta)>0$, and $c=g/V$, the GH slope coefficient; moreover, $\operatorname{Graph}_B(x)=\sum_e B_e\sum_{s<t}(x_{s,e_s}-x_{t,e_t})^2$ is summed over unordered pairs of modes. The energy $\Phi$ may be $+\infty$ without connectedness: every finite cluster dominates $\Phi$, and infinite energy forces divergence. At the G036 stage alone, simultaneous extraction of minimizers and orientations, class seeds, and variational attainment remained to be established. At the G036 stage alone, the limsup bound, complete regularization, the FCL-075 integer limit, and the FCL-073 general causal bridge remained open.
+
+\paragraph{Global extraction and class lower bound (G037).}
+Fix $m,T\ge2$ and $0<r<m$. For every sequence $q_n\to\infty$, actual integer minimizers exist and are chosen at each $q_n$; no convergence of their cells, orientation, profile, or gap is required. The G034 uniform estimate gives a common $D\ge0$ and a finite family of centered profiles chosen once for $(m,T,r)$. A first extraction fixes the $r$ high labels independently in each mode and fixes exactly the profile $\delta$ on a strictly increasing subsequence. A second extraction yields $B$ as the cellwise limit of $A_n/q_n$ and a real cluster $L$ of the actual gap $q_n^3(M_{q_n}-\lambda_{q_n})$. IG feasibility of $B$, centering of $\delta$, and $\Phi(B,\delta)\le L$ then follow, without strict cell positivity or connectedness.
+
+For $P>0$ and $0\le s<P$, let $\mathcal S_{P,s,D}$ be the finite set of pairs $(h,\delta)$ where $\delta$ belongs to this family and an actual natural tensor $A_0$ of size $q_0\ge2mT$, $q_0\bmod P=s$ satisfies the GH margins, support, and profile corresponding to $h,\delta$. The seed need not be minimizing. Set, in the extended reals,
+\[
+\mathcal C_{P,s,D}=
+\inf_{(h,\delta)\in\mathcal S_{P,s,D}}\ 
+\inf_{B\in\mathcal F_h}\Phi(B,\delta),
+\]
+where $\mathcal F_h$ imposes $B\ge0$, mass $m$, unit margins, central support, and limiting layer degrees. An empty fiber contributes $+\infty$; it is assigned no fictional minimizer. Each fiber is closed in the compact box $[0,m]$ cellwise. The energy $\Phi$ is an extended-real supremum of continuous tests and hence lower semicontinuous, even at $+\infty$. A sequence of actual minimizers on $q_n=s+Pn$ supplies a pair in $\mathcal S_{P,s,D}$, a feasible coupling, and energy bounded above by a real number. Thus $\mathcal C_{P,s,D}$ is nonnegative, finite, and attained by an effectively seeded pair and a feasible $B$.
+
+The same $D$ precedes every choice of $P,s$. For every sequence $q_n\to\infty$ eventually congruent to $s\pmod P$, Lean proves, in the extended reals,
+\[
+\mathcal C_{P,s,D}\le\liminf_{n\to\infty}
+q_n^3(M_{q_n}-\lambda_{q_n}).
+\]
+The passage from control of every real cluster to this liminf uses the eventual bound $0\le q^3(M_q-\lambda_q)\le C$; it assumes no cluster in the final statement. This family is restricted to profiles with a genuine seed in the class, rather than the entire finite grid. The G037 result alone transported no seed to all sizes and derived neither a limsup, nor a full class limit, nor a minimal period, nor strict cell positivity for a singular limit, nor a new causal result. The G039 connection below uses only effectively seeded pairs in this family.
+
+\paragraph{Singular regularization and orientations (G038).}
+Let $\mathcal F_h$ be a closed IG fiber and $B,B_0\in\mathcal F_h$, with $B_0\ge0$. For $B_\eta=(1-\eta)B+\eta B_0$ and $0\le\eta<1$, mass, margin, support, and degree constraints remain exact. The quadratic form is linear in $B$; $\operatorname{Graph}_{B_\eta}(x)\ge(1-\eta)\operatorname{Graph}_B(x)$ for every centered test. If $\Phi(B,\delta)\le L<+\infty$, the energy bound gives $\Phi(B_\eta,\delta)\le L/(1-\eta)$. Combining this bound with G037 lower semicontinuity, Lean proves, for every sequence or filter $\eta\to0$ eventually remaining in $[0,1)$, $\Phi(B_\eta,\delta)\to\Phi(B,\delta)$ in the extended reals, including when energy is $+\infty$. The proof assumes neither an inverse of the form, nor strict cell positivity, nor support connectedness.
+
+Relabelings act independently in every mode. A family of permutations transports the integer domain, IG constraints, profiles, and energy without changing the variational question; bijections of the high and low fibers then align any choice of $r$ high labels per mode to one canonical set. Transporting the canonical reference and increment yields a natural increment of period $P>0$ depending only on the canonical set, with exact margins, support, and layer degrees. It chooses no minimizer or seed. In the witness $T=2,m=4,r=2$, an actual natural seed at $q=16$ satisfies GH margins, support, and profile, without any minimality claim. The canonical reference takes value $1/2$ on the eight crossed cells and zero elsewhere. The component direction $x_K$ there satisfies $\operatorname{Graph}_{B_0}(x_K)=0$ and $\delta\cdot x_K=0$, whereas the uniform high contrast has quadratic energy $4$. Another feasible, singular coupling carries a direction $x$ of zero cost with $\delta\cdot x=-2$; its physical energy is therefore $+\infty$ at the actual GH slope $c=1/2$. This refutes automatic energy finiteness throughout every fiber and does not claim that $B_0$ is connected.
+
+Finally, for each fixed format $m,T,r$, Lean constructs a sufficient canonical period $P>0$ before choosing $q_0$, independently chosen high groups by mode, an actual natural GH-structured seed $A_0$ at $q_0\ge2mT$, and a rational IG-feasible target $B$ on the same fiber. It then constructs a natural tensor at every $q\ge q_0$ with $q\equiv q_0\pmod P$, the same centered profile as $A_0$, normalized cells converging to $B$, and offsets $|A_e-qB_e|$ bounded by one finite constant. The seed is not produced by this theorem and need not be minimizing. This G038 recovery of a rational target alone did not prove the tensor norm limsup for all profiles or the integer class limit; those bounds are connected in G039 below.
+
+\paragraph{Exact density and positive approximation (G039).}
+For every target $B\in\mathcal F_h$, Lean constructs a rational sequence in the same affine fiber, preserving exactly the zero cells of $B$ and positivity of its other cells. The rational system coefficients are built from the actual IG constraints; a rational kernel basis is not assumed. Cells and energies converge to those of $B$, with energy in the extended reals, including $+\infty$. A relative version gives $|B'_e-B_e|\le\varepsilon B_e$ and hence
+$\operatorname{Graph}_{B'}\ge(1-\varepsilon)\operatorname{Graph}_B$.
+If $\Phi(B,\delta)\le L<+\infty$, the same control gives
+$\Phi(B',\delta)\le L/(1-\varepsilon)$ for $0<\varepsilon<1$.
+
+The canonical reference and constructed permutations give a feasible target $B_0$ uniformly positive on the dominant support: layer $k$ alone when the remainder vanishes, and both layers $k,k+1$ otherwise. Mixing $B$ with $B_0$, then rationalizing within the exact fiber, gives for every $\tau>0$ a rational coupling positive on that support and of energy at most $L+\tau$. No finite energy of $B_0$, support connectedness, or seed minimality is assumed.
+
+\paragraph{Upper bound for the actual norm and class limit (G039).}
+The norm domain retains $T$ independent nonnegative vectors of unit $\ell_T$ norm, including boundary points. In regular formats, the strictly positive dominant limiting cells and bounded integer offsets localize every actual maximizer: $q^4$ times its quadratic displacement in probability coordinates from the scalar reference is bounded. Every admissible competitor has an exact normalized representation, and the inverse coordinates of the maximizers are then bounded. Compactness of these coordinates and the amplitude expansion connect the upper bound to the IG supremum. The maximizers and their clusters are constructed in the proof; neither convergence of a maximizer nor an upper bound on the norm being sought is assumed.
+
+Fix $m,T\ge2$ and $0<r<m$. Here $M_q$ minimizes the actual norm over all natural tensors of mass $mq+r$, while $\lambda_q$ permits nonnegative real cells and retains natural margins. Lean chooses one $D\ge0$, a finite family of centered profiles, and a sufficient period $P>0$ before any residue $s<P$. Over pairs having an actual natural GH seed in that class, the minimum $\mathcal C_{P,s,D}$ defined above is finite, attained by an actual feasible coupling and an effectively seeded profile, and satisfies
+\[
+ \forall(q_n)\subset\N,\quad q_n\longrightarrow\infty,\quad
+ q_n\equiv s\pmod P\ \text{eventually}
+ \quad\Longrightarrow\quad
+ q_n^3(M_{q_n}-\lambda_{q_n})\longrightarrow\mathcal C_{P,s,D}.
+\]
+The variational minimizer itself may be singular and irrational; positivity and rationality are constructed for approximating targets used in the upper bound. The period also precedes the seeds and rational targets used for that bound. Recoveries preserve margins, support, and centered profile with bounded offsets; neither their tensors nor their seeds are assumed minimizing. The G037 liminf and this upper bound yield the limit equality for every divergent sequence in the class, without selecting a cluster in the terminal statement. In the $T=2$ zero-remainder case, the actual integer minimum equals the relaxed minimum at every positive size, and $\mathcal C_{P,s,D}=0$; this branch uses no support coercivity. The period is not claimed to be minimal, and the theorem does not classify finite-size minimizers or PB optima for small $q$.
+
+\paragraph{Full kernel and pseudoinverse (G040).}
+For $m,T>0$, the actual Euclidean space of potentials is
+\[
+ U_{m,T}=\{x\in\R^{T\times m}:\ \sum_i x_{ti}=0\ \text{for each }t\}.
+\]
+For every real tensor $B\ge0$, the new modules construct
+\[
+ (R_Bx)_{e,s,t}=\sqrt{B_e/2}\,(x_{s,e_s}-x_{t,e_t}).
+\]
+The sum uses all ordered pairs of modes; factor $1/2$ gives exactly $\|R_Bx\|^2=\operatorname{Graph}_B(x)$ in the G036 physical convention. The Laplacian is $L_B=R_B^*R_B$ on $U_{m,T}$: its adjoint therefore includes the centering projection. Its kernel is that of $R_B$. It contains exactly the centered potentials whose incident values agree at every cell of strictly positive weight. No coarse reference kernel replaces that of the actual $B$.
+
+For $\delta\in U_{m,T}$ and a real slope $c\ne0$, finiteness is equivalent to the full condition
+\[
+ \Phi(B,\delta)<+\infty
+ \quad\Longleftrightarrow\quad
+ \langle\delta,x\rangle=0\quad\text{for every }x\in\ker R_B.
+\]
+This condition constructs a solution to the normal equation $L_Bv=\delta$. The linear pseudoinverse $L_B^\dagger$ is constructed for every vector: first project the vector onto $(\ker R_B)^\perp$, then solve uniquely in that orthogonal complement. The products $L_BL_B^\dagger$ and $L_B^\dagger L_B$ are the same orthogonal projection. The four identities
+\begin{align*}
+ L_BL_B^\dagger L_B&=L_B,&
+ L_B^\dagger L_BL_B^\dagger&=L_B^\dagger,\\
+ (L_BL_B^\dagger)^*&=L_BL_B^\dagger,&
+ (L_B^\dagger L_B)^*&=L_B^\dagger L_B.
+\end{align*}
+are proved for this map, with no external inverse assumed. The exact physical normalization gives
+\[
+ \Phi(B,\delta)=
+ \begin{cases}
+ \displaystyle\frac{c^2}{2m}\langle\delta,L_B^\dagger\delta\rangle,
+       &\delta\perp\ker R_B,\\[1ex]
+ +\infty,&\text{otherwise},
+ \end{cases}\qquad(c\ne0).
+\]
+In the finite case, all maximizers are $-(cT/m)L_B^\dagger\delta+\ker R_B$. Neither connectedness, nor a positive cell floor, nor rationality of $B$ is required. The formula without the kernel condition is not claimed.
+
+\paragraph{Common period, zero classes, and strict positivity.}
+For a centered profile and $c>0$, the new lemmas show $\Phi(B,\delta)=0$ if and only if $\delta=0$, even when $B$ is singular. G037 attainment and a transported canonical fiber allow passage to the class: the variational constant vanishes exactly when an actual zero-profile GH seed belongs to its effectively seeded domain. Centering is derived from the natural seed, not from membership in a profile grid alone.
+
+The compiled terminal \texttt{gh\_global\_class\_asymptotics} chooses one bound $D\ge0$, a finite family, and a sufficient period $P>0$ before all residues $s<P$. This common period refines that of G039 by a uniform G038 recovery period; it is not claimed minimal. Each constant $C_s=\mathcal C_{P,s,D}$ is finite, nonnegative, and attained by an actual feasible IG coupling and a seeded profile. Let $k_q$ and $a_q$ be the actual GH layer parameters, namely values of \texttt{finiteGHK} and \texttt{finiteGHA} at arguments $(m,T,r,q)$. The integer arithmetic criterion is
+\[
+ \mathsf{IC}(q):\quad Tr\mid k_qa_q
+ \quad\text{and}\quad T(m-r)\mid(T-k_q)a_q.
+\]
+With the same $D,P$ and $C_s$, the terminal gives
+\begin{align*}
+ C_s=0
+ &\ \Longleftrightarrow\
+   \exists q\ge2mT,\ q\equiv s\pmod P,\ \mathsf{IC}(q),\\
+ C_s>0
+ &\ \Longleftrightarrow\
+   \nexists q\ge2mT,\ q\equiv s\pmod P,\ \mathsf{IC}(q),\\
+ C_s=0
+ &\ \Longleftrightarrow\
+   \exists q_0\ge2mT,\ \forall q\ge q_0,\
+   q\equiv s\pmod P\ \Longrightarrow\ M_q=\lambda_q.
+\end{align*}
+Eventual exact equality is constructed by recovering actual natural zero-profile tensors toward the transported rational canonical target. The finite GH certificate identifies their norm with $\lambda_q$, and the integer minimum is then bracketed between the relaxation and this competitor. The seed is not assumed minimizing. The converse uses an actual size in the class and the previously compiled integer criterion.
+
+\paragraph{Tensorial inverse-power constants.}
+For every divergent sequence eventually in a class of this same period, the ratios $\lambda_q/q\to1$ and $M_q/q\to1$ are derived from the actual G035 expansions; they are not premises of the global terminal. At each $q\ge1$, the actual minima satisfy $0<\lambda_q\le M_q$. The exact factorization
+\[
+ q^4\bigl(1-(\lambda_q/M_q)^T\bigr)
+ =q^3(M_q-\lambda_q)\,\frac q{M_q}
+   \sum_{j=0}^{T-1}(\lambda_q/M_q)^j
+\]
+gives coefficient $T$, and identity
+\[
+ q^{T+4}(\lambda_q^{-T}-M_q^{-T})
+ =\left(\frac q{\lambda_q}\right)^T
+    q^4\bigl(1-(\lambda_q/M_q)^T\bigr)
+\]
+gives the same limit. The single terminal concludes simultaneously
+\begin{align*}
+ q_n^3(M_{q_n}-\lambda_{q_n})&\longrightarrow C_s,\\
+ q_n^4\bigl(1-(\lambda_{q_n}/M_{q_n})^T\bigr)&\longrightarrow TC_s,\\
+ q_n^{T+4}(\lambda_{q_n}^{-T}-M_{q_n}^{-T})&\longrightarrow TC_s.
+\end{align*}
+No division by $C_s$ or $M_q-\lambda_q$ is used; $C_s=0$ and the exceptional matrix format are included. Exponent $-T$ denotes the natural power $T$ of the real inverse, namely $\lambda_q^{-T}=1/(\lambda_q^T)$. Constants may differ by class. These tensorially established G040 limits are connected to actual robust success $M_q^{-T}$ by G041 below, under the neutral-action contract.
+
+Key ALG001 refers to
+\path{experiments/lean_degree_six_20261012/validation_001/verification.json},
+COUPL001 to
+\path{experiments/lean_coupling_20261012/validation_001/verification.json}.
+Keys G003, G009, G017, G022, G023, G024, G025, G026, G028, G029, G030, G031, G032, G033, G034, and G035 refer respectively to directories \path{validation_003}, \path{validation_009}, \path{validation_017}, \path{validation_022}, \path{validation_023}, \path{validation_024}, \path{validation_025}, \path{validation_026}, \path{validation_028}, \path{validation_029}, \path{validation_030}, \path{validation_031}, \path{validation_032}, \path{validation_033}, \path{validation_034}, and \path{validation_035} under
+\path{experiments/lean_global_20261012/}; in each, \path{verification.json} contains status, commands, hashes, dependencies, and declaration audit. Sources are under \path{formal/degree_six/DegreeSix/}. Batches G036 and G037 refer respectively to \path{validation_036} and \path{validation_037}; accepted G038 refers to \path{validation_038}; accepted G039 to \path{validation_039}; accepted G040 to \path{validation_040}; accepted G041, G042, G043, and G044 to \path{validation_041}, \path{validation_042}, \path{validation_043}, and \path{validation_044}. Historical keys retain their own scope.
+
+The probability boundary is included in curvature by AM--GM, without differentiation at zero coordinates. G023--G024 differential identities hold on the positive open set. For Taylor, endpoints lie in simplices with coordinates at least $a>0$ and $A\ge0$; the bound is $5\,\mathrm{mass}(A)\|d\|^3/(3a^3)$. The norm of this remainder is that of the Lean type \texttt{Potential}, namely the maximum of the absolute coordinate values. The curvature term instead uses the explicit sum of the $48$ squared probability displacements. No implicit change of norm or normalization is made. To localize actual maximizers in a common interior, the signatures impose a lower bound $\kappa q$ on every central cell, $\kappa>0$, and a bound on margin errors; this hypothesis is not added to fixed centered-direction tests alone or singular Hessian limits.
+
+The operational reduction preserves action-before-observation order, the single initial label read, sixteen states for all persistent memory, external time, and one machine selected before preparations and adaptive policies. G043 covers independent private seeds with measurable contingent decisions by integrating the actual conditional laws, with one policy before all machines and preparations. The observable is total variation of the integrated laws; the full seed--trajectory measure and updated private memories remain outside the scope. $\lambda_q^{-3}$ remains a tensor reference; no distinct relaxed causal simulator is introduced.
+
+\subsection{Finite-horizon causal bridge (G041)}\label{sec:causal-general}
+The new signatures below are compiled and audited in the accepted G041 certificate. This extension concerns a horizon $T\ge2$, a state count $m>0$, and a size $n=mq+r>0$, with $m,T,q,r\in\N$. The nonempty finite label type $L$ has exactly $n$ elements; the finite action type $\mathcal A$ is fixed. The ideal response is an arbitrary map $R:L\times\mathcal A\to L$ with a neutral action $a_0$ such that $R(i,a_0)=i$ for every $i$. Other actions have no injectivity or group-law hypothesis.
+
+\paragraph{Interface and quantifier order.}
+A machine is an encoder $E:L\to\PP(\operatorname{Fin}m)$ and kernels $Q_t:\operatorname{Fin}m\times\mathcal A\to
+\PP(L\times\operatorname{Fin}m)$, for $t\in\operatorname{Fin}T$. The label is read only by the initial encoder. At each round, the policy chooses an action from the transcript already observed, then the kernel jointly draws the observation and next state. The state in $\operatorname{Fin}m$ is all persistent machine memory; the clock is external. Conditional draws are fresh. No persistent shared seed, label copy, or transcript copy is added to the machine. The policy may retain the transcript and make its own behavioral draws.
+
+A preparation is a distribution $\rho\in\PP(L)$, and a randomized adaptive policy is a family $\pi_t:\mathcal H_t\to\PP(\mathcal A)$, where $\mathcal H_t=(\mathcal A\times L)^t$. For the full law of the $T$ action--observation pairs, define the actual operational problem
+\[
+ \varepsilon_{m,T,n}(R)=
+ \inf_M\ \sup_{\rho,\pi}
+ d_{\rm TV}(\mathsf P_M^{\rho,\pi},
+            \mathsf P_{\rm ideal}^{\rho,\pi}).
+\]
+One and the same machine $M$ is fixed before all preparations and policies. Lean defines both real suprema, one over point labels and policies, the other over every law $\rho$ and policies. The mixture bound and inclusion of point masses prove their equality for each machine, then equality of infima over all machines. The formula and attainment for mixed preparations thus have their own compiled signatures. The tensor norm does not appear in the definition of this real minimax.
+
+\paragraph{Spectral identification and attainment.}
+With $T$ independent nonnegative vectors of unit $\ell_T$ norm, set
+\[
+ \nu_T(B)=\max_x\sum_{e\in(\operatorname{Fin}m)^T}
+        B_e\prod_{t=0}^{T-1}x_{t,e_t},
+ \qquad \sum_{j=0}^{m-1}x_{t,j}^{\,T}=1,
+\]
+and
+\[
+ M_{m,T,q,r}=\min\left\{\nu_T(B):
+ B\in\N^{(\operatorname{Fin}m)^T},\ \sum_e B_e=mq+r\right\}.
+\]
+This minimum ranges over all natural tensors of the prescribed mass, before any GH balance or support conclusion. It is strictly positive for $n>0$. The local proofs establish
+\begin{equation}\label{eq:general-causal-minimax}
+ \varepsilon_{m,T,n}(R)=1-M_{m,T,q,r}^{-T}.
+\end{equation}
+The infimum is attained. More precisely, one machine satisfies bound $d_{\rm TV}\le1-M_{m,T,q,r}^{-T}$ simultaneously for every law $\rho$ and every policy $\pi$ above, and has this exact worst-case error. This finite identification has neither a $0<r<m$ hypothesis nor an asymptotic threshold.
+
+For the lower bound, the neutral action gives a constant ideal transcript. Purification and redirection produce a schedule whose success is the product of incidence weights. AM--GM in $T$ modes bounds every common success by $\nu_T(B)^{-T}$; some label minimizes that success since $L$ is finite. For the upper bound, every natural tensor of mass $n$ is realized exactly by a schedule on the same $n$ labels, preserving all multiplicities. A schedule's spectral bound is attained: a positive perturbation of the tensor yields actual strictly positive maximizers for $T\ge2$; their stationarity constructs subprobabilities in the blocks. Completion within these blocks and a common compact subsequence of emissions let the perturbation tend to zero. Zero cells, disconnected supports, repeated schedules, and empty states are thus admitted. The controlled construction then dominates the full ideal law, transcript by transcript, for every randomized adaptive policy. Total variation and common mixing in $\rho$ transfer the same bound to all preparations.
+
+\paragraph{Modular interface, classes, and D6 connection.}
+For $L=\operatorname{Fin}n$ and $R(i,a)=i+a\pmod n$, action $0$ is neutral; the same machine therefore attains the actual modular minimax. When $r>0$, write $s_q$ for the real supremum, over common machines, of the least constant-word success for the neutral action. The local terminals give, for every $q\in\N$,
+\[
+ s_q=M_{m,T,q,r}^{-T},\qquad
+ \varepsilon_{m,T,mq+r}=1-s_q.
+\]
+The domination above simultaneously gives the operational guarantee $1-\varepsilon_{m,T,mq+r}=s_q$ under all policies, including randomized ones; constant-word success does not replace the transcript total-variation error definition.
+
+For fixed format $m,T\ge2$ and $0<r<m$, the connection retains the same $D$, sufficient period $P>0$, and attained constants $C_s$ from G040, chosen before all classes $s<P$. With $\lambda_q$ the actual relaxed minimum and $M_q=M_{m,T,q,r}$, every sequence $q_k\to\infty$ eventually in class $s\pmod P$ satisfies
+\begin{align*}
+ q_k^3(M_{q_k}-\lambda_{q_k})&\longrightarrow C_s,\\
+ q_k^4\left(1-\frac{s_{q_k}}{\lambda_{q_k}^{-T}}\right)
+      &\longrightarrow TC_s,\\
+ q_k^{T+4}(\lambda_{q_k}^{-T}-s_{q_k})&\longrightarrow TC_s.
+\end{align*}
+The zero/positive classification of $C_s$ and eventual exact integer--relaxed equality are those of the same G040 terminal, reused without changing family or period. Another local consequence gives, for all sufficiently large sizes without class restriction, nonnegative bounds $O(q^{-4})$ and $O(q^{-(T+4)})$ for these two deficits before multiplication by powers of $q$. Their coefficients and thresholds depend on the format. The period is not claimed minimal; no equality among distinct class constants or general limit without class restriction is asserted.
+
+Finally, the general $T=3$ machines and historical three-round machines are in explicit bijection, with the same transcript laws, preparations, and operational infima. Changing the cell representation $(\operatorname{Fin}16)^3$ to historical triples identifies the actual domains, norms, and integer and relaxed minima for every $q\in\N$. The connection to the historical scalar reference keeps its explicit threshold $q\ge6$. These model and minimum equalities do not turn an open historical arithmetic branch into a theorem.
+
+{\small
+\begin{longtable}{@{}p{0.91\textwidth}@{}}
+\toprule
+Selection of newly compiled signatures\\
+\midrule
+\endhead
+\path{DegreeSix.GeneralCausal.exists_calendar_normal_form}\par
+\path{DegreeSix.GeneralCausal.tensor_mass_n_iff_calendar}\par
+\path{DegreeSix.GeneralCausal.calendar_spectral_bound}\par
+\path{DegreeSix.GeneralCausal.positive_tensor_maximizer_positive}\par
+\path{DegreeSix.GeneralCausal.calendar_spectral_attainment}\par
+\path{DegreeSix.GeneralCausal.integer_minimum_calendar_attainment}\par
+\path{DegreeSix.GeneralCausal.controlled_transcript_domination}\par
+\path{DegreeSix.GeneralCausal.controlled_calendar_error_le}\par
+\path{DegreeSix.GeneralCausal.preparation_error_le_worst}\par
+\path{DegreeSix.GeneralCausal.exists_machine_spectral_worst}\par
+\path{DegreeSix.GeneralCausal.minimax_spectral_formula}\par
+\path{DegreeSix.GeneralCausal.minimax_attained}\par
+\path{DegreeSix.GeneralCausal.preparation_worst_case_eq_point}\par
+\path{DegreeSix.GeneralCausal.preparation_minimax_spectral_formula}\par
+\path{DegreeSix.GeneralCausal.preparation_minimax_attained}\par
+\path{DegreeSix.GeneralCausal.modular_minimax_spectral_formula}\par
+\path{DegreeSix.GeneralCausal.modular_success_spectral_formula}\par
+\path{DegreeSix.GeneralCausal.modular_minimax_uniform_attainment}\par
+\path{DegreeSix.GeneralCausal.gh_modular_global_class_asymptotics}\par
+\path{DegreeSix.GeneralCausal.modular_eventual_inverse_power_deficit_bounds}\par
+\path{DegreeSix.GeneralCausal.d6_minimax_identification}\par
+\path{DegreeSix.GeneralTensor.d6_integer_minimum_identification}\par
+\path{DegreeSix.GeneralTensor.d6_relaxed_minimum_identification}\par
+\path{DegreeSix.GeneralTensor.d6_relaxed_minimum_eq_scalar_reference}\\[1ex]
+G041 accepted.\\
+\bottomrule
+\end{longtable}
+}
+
+\subsection{Budget robustness and rational approximations}\label{sec:budget-rational}
+We retain the finite contract of Section~\ref{sec:causal-general}: action precedes observation, simulator state contains all its persistent memory, and one machine is chosen before preparations and policies. For the spectral identities below, $m>0$, $T\ge2$, $L$ is nonempty of cardinality $mq+r$, observations lie in $L$, and the ideal response has a neutral action $a_0$. The transport equalities and stability estimates themselves hold for any natural horizon and any finite observation alphabet.
+
+\begin{proposition}[State budget and rationality]\label{prop:robust-budget}
+The actual error infimum over the union of machines with $k\le m$ states equals that over machines with exactly $m$ states, namely $1-M_{m,T,q,r}^{-T}$. The real infimum is attained by a machine common to every preparation and behavioral policy. At exact budget $m$, if all encoder and joint-kernel weights are required to be rational, the optimal values of error and constant-word success remain those of the real domain. For each $\varepsilon>0$, an exactly normalized rational machine with $m$ states is simultaneously $\varepsilon$-optimal for all preparations and policies. General rational attainment is not asserted.
+\end{proposition}
+\begin{proof}
+An injection of the smaller state space into $\operatorname{Fin}m$, together with a retraction, transports encoder and transitions. Induction on time identifies joint prefix--state laws; other states are not reached. One transported machine works before every policy and preparation. Conversely, the attaining machine with $m$ states belongs to the union of budgets. For nonempty labels, a normalized encoder on zero states does not exist.
+
+For rationality, approximate each finite row while preserving its zeros and a sum exactly equal to one. If encoder rows change by at most $\alpha$ in total variation and the \emph{joint} observation--state rows by at most $\beta$, contraction under a common kernel and the triangle inequality give by induction
+\begin{equation}\label{eq:causal-stability}
+ d_{\rm TV}(\mathsf P_M^{\rho,\pi},\mathsf P_N^{\rho,\pi})
+ \le\alpha+T\beta
+ \quad\text{for all }\rho,\pi.
+\end{equation}
+The rows are chosen before all these laws and policies. Taking $\alpha+T\beta<\varepsilon$ transfers the bounds to error and constant-word success. Inclusion of rational machines among real machines and these approximants give both value equalities. The comparison uses the error of the joint law and does not infer this bound from separate approximations of its two marginals.
+\end{proof}
+
+\subsection{Contingent tables and measurable private seeds}\label{sec:measurable-seed}
+Perfect recall of the tester means that $\mathcal H_t=(\mathcal A\times\mathcal O)^t$ contains all past actions and observations. A deterministic table is a family $d_t:\mathcal H_t\to\mathcal A$. The set $\mathcal D_T$ of tables is finite. A seed is private to the tester and independent of the preparation and simulator draws; it appears in neither the encoder nor transition kernels.
+
+\begin{proposition}[Equivalence of tester laws]\label{prop:private-tables}
+For any $T\in\N$, finite alphabets $\mathcal A,\mathcal O$, and action $a_0\in\mathcal A$, every probability law on $\mathcal D_T$ produces one behavioral policy before the choice of any machine, label, or preparation. The joint prefix--state laws and transcript and preparation laws coincide. Conversely, every behavioral policy is realized by a law on $\mathcal D_T$.
+
+More generally, let $(\Omega,\mathcal F,\mu)$ be a probability space and $\omega\mapsto d(\omega)$ a family whose every contingent decision is measurable. If singletons of the finite action alphabet are measurable, there is one policy $\pi_\mu$, independent of the machine and preparation, such that
+\begin{equation}\label{eq:integrated-seed-law}
+ \overline{\mathsf P}_{M}^{\rho,d}
+ :=\int_\Omega\mathsf P_M^{\rho,d(\omega)}\,d\mu(\omega)
+ =\mathsf P_M^{\rho,\pi_\mu}.
+\end{equation}
+The integral is taken weight by weight over the actual finite conditional causal laws; the same identity holds at each prefix with the current state retained.
+\end{proposition}
+\begin{proof}
+For a history $h$, write $W(h)$ for the mass of tables compatible with its past actions, and $V(h,a)$ for that of compatible tables prescribing action $a$ at the current node. Set
+\[
+ \pi_\mu(a\mid h)=
+ \begin{cases}V(h,a)/W(h),&W(h)>0,\\
+ \mathbf1_{a=a_0},&W(h)=0.
+ \end{cases}
+\]
+We have $\sum_aV(h,a)=W(h)$. If $W(h)=0$, nonnegativity forces $V(h,a)=0$ for each $a$; thus $W(h)\pi_\mu(a\mid h)=V(h,a)$ in both branches. The actual prefix law factors into a tester-decision weight and an interventional environment weight. This identity and induction identify all claimed laws, without conditioning on a null event. Weights $W,V$ involve neither machine, label, nor preparation. Conversely, draw the decision independently at each contingent node according to the given policy. Nodes visited along one history have different times; their cylinder probability is exactly the product of behavioral probabilities.
+
+For a measurable seed, take the image of $\mu$ in the finite table set. Measurability of coordinates implies that of the fibers. Weights of the actual conditional laws are measurable and lie between zero and one; integrability, nonnegativity, and normalization of their integral follow. The integral is the mixture under this finite law, to which the first part applies. Conversely, the finite table law is itself a genuine probability measure on $\mathcal D_T$.
+\end{proof}
+
+The construction allows an empty observation alphabet; it requires no sigma-algebra on that alphabet, which only indexes histories. Variable $\omega$ is integrated out in the observable. The error considered is
+\[
+ d_{\rm TV}\bigl(\overline{\mathsf P}_{M}^{\rho,d},
+                 \overline{\mathsf P}_{\rm ideal}^{\rho,d}\bigr).
+\]
+The expectation of conditional errors is a different quantity. The proved identities concern observable and prefix--state laws after integration; construction of a full measure on $\Omega\times\mathrm{paths}$ and representation of every private memory updated by arbitrary kernels remain separate. These perfect-recall table reductions and the hybrid stability argument are classical methods; no novelty is claimed. A revealed seed, one shared with the machine, or one correlated with the label exceeds this contract.
+
+\begin{proposition}[Joint minimax]\label{prop:joint-robust-minimax}
+In the spectral domain of Proposition~\ref{prop:robust-budget}, the actual error infimum over the union of rational machine budgets $k\le m$, followed by the supremum over all preparations and all measurable-private-seed testers of Proposition~\ref{prop:private-tables}, equals
+\begin{equation}\label{eq:joint-robust-minimax}
+ \inf_{\substack{k\le m\\M\text{ rational over }\operatorname{Fin}k}}
+ \ \sup_{\rho,(\Omega,\mathcal F,\mu),d}
+ d_{\rm TV}\bigl(\overline{\mathsf P}_{M}^{\rho,d},
+                 \overline{\mathsf P}_{\rm ideal}^{\rho,d}\bigr)
+ =1-M_{m,T,q,r}^{-T}.
+\end{equation}
+One rational $\varepsilon$-optimal approximant is chosen before all those testers and preparations. The supremum ranges over all seed types in a fixed universe, their sigma-algebras, and probability measures; it does not fix one particular space. In the real domain, the measurable minimax is attained. The rational equality above concerns the value of the infimum.
+\end{proposition}
+\begin{proof}
+For each fixed machine, Proposition~\ref{prop:private-tables} identifies the sets of laws generated by measurable seeds and behavioral policies. The finite product law realizes the converse simultaneously for simulator and ideal source. The sets of error values and their actual suprema coincide. The lower bound for every budget follows from transport to $m$ states and the spectral bound; the upper bound uses the same rational approximant of Proposition~\ref{prop:robust-budget}, before any seed and preparation. Taking the infimum gives equality without providing a rational optimizer.
+\end{proof}
+
+\subsection{Connecting general constants to the D6 value}\label{sec:d6-class-constant}
+Take $m=16,T=3,r=10$ and physical parameter $\theta$ from the algebraic certificate: $\theta$ lies in its open isolating interval and annihilates its exact polynomial. Set $C=\Gamma E_*$, with $\Gamma=\Gm$; this is the same energy and constant as in Theorem~\ref{thm:main}. Domain, norm, and actual D6/general-minimum identifications are those of the preceding G041 table.
+
+\begin{proposition}[Compatible classes and degree six]\label{prop:d6-compatible}
+One bound $D\ge0$, a uniform finite family of centered profiles, and a sufficient period $P>0$ are constructed by the general IG terminal. For every class $s<P$ having a natural witness
+\begin{equation}\label{eq:compatible-class}
+ \exists q_0\in\N,\qquad q_0\equiv s\pmod P,
+ \qquad q_0\equiv7\pmod {45},
+\end{equation}
+the actual class IG variational minimum is finite, attained by a seeded profile and feasible coupling, and has value $C_s=C=\Gamma E_*$. That value has algebraic degree exactly six. With the same data, every sequence $q_n\to\infty$ eventually in class $s$ modulo $P$ satisfies
+\begin{align*}
+ q_n^3(M_{q_n}-\lambda_{q_n})&\longrightarrow C,\\
+ q_n^4(1-s_{q_n}/\lambda_{q_n}^{-3})&\longrightarrow3C,\\
+ q_n^7(\lambda_{q_n}^{-3}-s_{q_n})&\longrightarrow3C.
+\end{align*}
+Here $s_q=M_q^{-3}$ is the actual optimized robust success.
+\end{proposition}
+\begin{proof}
+The actual general integer and relaxed minima at these parameters agree term by term and at the same $q$ with the historical D6 minima. Progression $q_0+45P n$ tends to infinity and stays in both classes. The general terminal gives limit $C_s$ on this progression; Theorem~\ref{thm:main} gives $\Gamma E_*$. Uniqueness of the real limit identifies them. The general terminal constructed $D,P$, the seed, IG coupling, and its attained energy before this identification. Its two operational limits are $TC_s$, hence $3C$ here. The algebraic certificate gives degree six of the same real number.
+\end{proof}
+
+No identity is asserted for an incompatible class, or among all classes. The sufficient witnesses $D,P$ and the compiled family are not identified with the particular IG.1 period and IG.2 list in the historical notes. The conclusion concerns every sequence of class $s$ modulo $P$, including possible terms outside class $7$ modulo $45$. A refined period does not automatically descend to a coarser period; no period minimality is asserted.
+
+\subsection{Index of compiled G042--G044 additions}\label{sec:lean-robust-map}
+The $23$ identifiers below supplement the $196$ earlier identifiers, for a total of $219$. Each declaration belongs to the G044 audit and to its source milestone. Full signatures and their hashes remain in the frozen certificate snapshots.
+{\footnotesize
+\begin{longtable}{@{}p{.96\linewidth}@{}}
+\toprule
+Declarations and scope\\
+\midrule
+\endfirsthead
+\toprule
+Declarations and scope (continued)\\
+\midrule
+\endhead
+\path{DegreeSix.GeneralCausal.exists_pad_machine_all_laws}
+Exact transport of prefix, transcript, and preparation laws from any finite state space of cardinality $\le$ m to Fin m; no neutral-response hypothesis for padding.\\[1ex]
+\path{DegreeSix.GeneralCausal.budget_preparation_minimax_eq_exact}
+Equality of the infimum over the union of budgets k$\le$m and exact budget Fin m; finiteness hypotheses on underlying types.\\[1ex]
+\path{DegreeSix.GeneralCausal.preparation_tv_le}
+Initial state at TV $\le$ $\alpha$ and each joint observation/next-state kernel at TV $\le$ $\beta$; finite horizons and identical machine/policy.\\[1ex]
+\path{DegreeSix.GeneralCausal.exists_rational_machine_uniform_approx}
+Real machine on finite types; $\varepsilon$>0. Every encoder/transition row is a genuine probability vector.\\[1ex]
+\path{DegreeSix.GeneralCausal.rational_minimax_eq_real}
+m>0, T$\ge$2, |L|=mq+r, response with neutral action; exact Fin m domain and normalized real/rational kernels.\\[1ex]
+\path{DegreeSix.GeneralCausal.finite_seed_minimax_attained}
+Independent finite private seed integrated in the tester; m>0, T$\ge$2, card L=mq+r, neutral-action response.\\[1ex]
+\path{DegreeSix.GeneralCausal.prefixLaw_factorization}
+Finite state, action, and observation types; causal prefix law already defined by the joint recursion, action before observation.\\[1ex]
+\path{DegreeSix.GeneralCausal.compatibleWeight_mul_policyFromTables}
+Normalized distribution over finite deterministic tables, fallback action a0, and public decision history.\\[1ex]
+\path{DegreeSix.GeneralCausal.prefixLaw_policyFromTables}
+Finite-state machine; finite mixture of contingent tables and fallback action a0.\\[1ex]
+\path{DegreeSix.GeneralCausal.preparationLaw_policyFromTables}
+Finite types; arbitrary preparation law and finite mixture of contingent tables.\\[1ex]
+\path{DegreeSix.GeneralCausal.prefixLaw_eq_tableProductMixture}
+Behavioral policy over all finite histories; independent product at decision nodes.\\[1ex]
+\path{DegreeSix.CausalMeasure.integrated_finite_law_bounds}
+Probability measure, measurable map to a finite type, and normalized conditional kernel.\\[1ex]
+\path{DegreeSix.GeneralCausal.measurable_seed_prefix_eq_behavioral}
+Any probability space $\Omega$ with measurable contingent decisions; actually integrated conditional causal law and fallback action a0.\\[1ex]
+\path{DegreeSix.GeneralCausal.exists_measurable_seed_common_policy}
+Probability measure and measurable tester independent of M/i/$\rho$; arbitrary finite horizon.\\[1ex]
+\path{DegreeSix.GeneralCausal.measurable_seed_case_error_eq_behavioral}
+Case with Seed:Type u, sigma-algebra, probability, measurable decisions, and independent preparation.\\[1ex]
+\path{DegreeSix.GeneralCausal.measurable_seed_minimax_spectral_formula}
+m>0, T$\ge$2, nonempty L, |L|=mq+r and neutral action; genuine sSup over all Seed:Type u admitted by the measurable case.\\[1ex]
+\path{DegreeSix.GeneralCausal.robust_rational_budget_minimax_spectral_formula}
+m>0, T$\ge$2, nonempty finite L of size mq+r, measurable finite actions, neutral action; real union of budgets k$\le$m and normalized rational machines.\\[1ex]
+\path{DegreeSix.GeneralCausal.exists_rational_machine_near_robust_optimum}
+Same neutral contract, $\varepsilon$>0, nonempty L and |L|=mq+r.\\[1ex]
+\path{DegreeSix.GeneralTensor.d6_general_minimum_gap_sequence_limit}
+$\theta$ in the physical isolating interval with thetaPoly($\theta$)=0; q\_n$\to$$\infty$ and q\_n$\equiv$7 mod 45 eventually.\\[1ex]
+\path{DegreeSix.GeneralTensor.d6_class_constant_eq_of_limit}
+P>0, physical root $\theta$, class s with witness q0 mod P=s and q0 mod45=7, sequential limits of both actual problems.\\[1ex]
+\path{DegreeSix.GeneralTensor.d6_general_class_variational_and_operational_constants}
+$\theta$ in the isolating interval and root of thetaPoly; no minimizing D, P, profile, feasibility, or limit is a premise.\\[1ex]
+\path{DegreeSix.GeneralCausal.rational_optimal_constant_success_eq_real}
+Exact budget $m$: equality of rational and real suprema of constant-word success, without rational attainment.\\[1ex]
+\path{DegreeSix.GeneralTensor.d6_general_scaled_gap_identification}
+Identity of the actual general and D6 gaps at the same $q$, without changing norm, parameter, or scale.\\[1ex]
+\bottomrule
+\end{longtable}
+}
+
+\paragraph{Scope and provenance.}
+The preceding four propositions restate results already compiled in G042--G044; they add no axiom or research result. Signatures and hashes of the Lean companion fix their scope. The October 14 Claude Opus 5.5 High consultation contributed to quantifier order, distinctions between values and attainment, integrated laws, and the connection via compatible classes. It was editorial advice on the explicitly authorized summary: none of its conclusions is a premise of the Lean proofs. PDF rendering has its own checks, separate from proof compilation.
+
+\subsection{Formalization frontier and prior art}\label{sec:formal-frontier}
+The original FCL-073/075 contract is established and audited for fixed format $m,T\ge2$, $0<r<m$: a uniform bound on degrees of all eventual integer minimizers, a finite family of centered profiles, a scalar expansion, integer recovery, and the class IG limit modulo a constructed sufficient period. Singular supports and irrational targets are included. Class constants are finite, positive or zero, attained, and zero exactly in classes with a GH witness. G041 provides the actual causal minimax, attainment by a common machine, and its two deficits under the neutral action; G042--G043 add budgets, rationalization, and measurable private seeds. G044 identifies the D6 constant on compatible classes within the scope of Proposition~\ref{prop:d6-compatible}. Closing this contract does not resolve the entire laboratory.
+
+The conditional core of Theorem~\ref{thm:field} is compiled: for every eventually CP D6 profile in the class and every feasible coupling whose energy is exactly $E_*$, the field of the $4096$ cells contains $\Q(E_*)$; one cell is irrational, and algebraicity of all cells entails a dimension divisible by six. Feasibility and energy equality remain explicit hypotheses. Separation $\kappa/\operatorname{den}(x)^6$ is formalized with an existential positive constant. Scale $N^{-270}$ still assumes $\operatorname{den}(x)\le2025(4N)^{45}$: compilation of this bound for the actual energies and of the explicit constant in Theorem~\ref{thm:height} remains open. Compiled affine rigidity does not yet cover the strict liminf in Theorem~\ref{thm:ray} or the whole semilinear conclusion of Theorem~\ref{thm:presburger}. These companion limits do not retract the analytical proofs in the body. The minimum degree of a coupling witness remains a separate question.
+
+GH.1 and GH.5 are compiled, including classification of all real minimizers with integer margins and the divisibility criterion for integer attainment of the relaxation, with edge cases and strict gap outside the criterion. The causal gap formerly associated with FCL-062 is closed by G041 under its neutral contract. Its separate historical cyclic-construction clause is not identified here with the compiled realization. G033 supplies an inverse-cubic bound with format-dependent coefficient and threshold; the exact EC.1 constants and historical FCL-071 threshold remain separate. Obligations NP53.3--6 and weighted requirements remain open. The sufficient witnesses of the IG terminal are not identified with the particular IG.1 period and IG.2 list of earlier notes: that exact identity remains unverified, without being a hypothesis of the original existential FCL-075 statement.
+
+General PB FCL-140 remains closed in the eventual CP and asymptotic scope of G028. Its hypotheses are $m,T\ge2$, $0<r<m$, $P>0$ with integral period--slope products, $0\le s<P$, and an actual CP seed at $q_0\ge2mT$, $q_0\equiv s\pmod P$. With charges centered by mode, unit total margins, and horizon $T$, the centered and free infima coincide. For $\ell=m-r$ and fractional parts of relaxed degrees $f_L,f_H$ constant within the class, the canonical profile has quadratic sum $N_0=T[\ell f_L(1-f_L)+rf_H(1-f_H)]$, is eventually CP, and minimizes over all eventually CP competitors of the class; a minimizing coupling is constructed. Uniqueness and classification for small $q$ remain open. Cloning is a mathematical comparison tool and adds no persistent memory to the simulator.
+
+The G034--G040 milestones discussed above retain their chronology. G036 gives the conditional liminf and singular divergence; G037 constructs class seeds and attainment; G038 regularizes and recovers; G039 closes both bounds of the limit; G040 combines zero/positive classification and three limits under one common period. These tensorial milestones alone did not supply the causal bridge; it was obtained separately in G041. Universal energy finiteness throughout every fiber is not inferred. Counterexamples FCL-083 and FCL-135 remain formalized within their coupling and CP-profile signatures.
+
+Outside these results remain spectral variants $T=0,1$, interfaces lacking the required neutral action, a budget above $m$, the minimal period, and a common constant without class restriction. For seeds, the scope is that of the integrated laws in Section~\ref{sec:measurable-seed}; the full measure $\Omega\times\mathrm{paths}$ and updated private memories are not constructed. General rational attainment is not asserted.
+
+The prior-art audit is retained without expansion: fifteen primary texts were read in targeted passages, and eight files remain partial or unverified. These figures mean neither complete reading nor exhaustive search. Known tools remain attributed and historical priority remains unestablished. Lean compilation proves propositions in their signatures; it does not prove their novelty. Before submission remain independent scientific review of the whole, gaps in bibliographic access, final versions and corrigenda, then authors, affiliations, and artifact availability arrangements. The laboratory's open classifications are not hypotheses of Theorem~\ref{thm:main}.
+
+\appendix
+\section{Exact algebraic data}\label{app:algebra}
+The coefficients of $D$ and $N$, in ascending degree order, are
+\begin{align*}
+ D(X)={}&\frac{1031582362}{4100625}-\frac{174008}{32805}X
+         -\frac{897968}{54675}X^2+\frac{2008}{3645}X^3+\frac{16}{81}X^4,\\
+ N(X)={}&\frac{3103180786}{4100625}-\frac{13675472}{820125}X
+         -\frac{1961504}{54675}X^2+\frac{1664}{729}X^3.
+\end{align*}
+The primitive minimal polynomial of $E_*$ is
+\begingroup\small
+\begin{align*}
+ P_E(Y)={}&73821674313221642562491608268800\\
+ &-471818937572760788107900984344576Y\\
+ &+418574427939738130337171260945920Y^2\\
+ &-147840623414847073728108325193408Y^3\\
+ &+24231561261935204053996864502853Y^4\\
+ &-1774771675370671945918090770162Y^5\\
+ &+47397302270585949821003906173Y^6.
+\end{align*}
+\endgroup
+The independent check isolates exactly
+\[
+ \frac{3008137596435651957}{10^{18}}<E_*<
+ \frac{1504068798217825979}{5\cdot10^{17}}.
+\]
+Numerators of the four coordinates of $v$ and $\tau$, field identities, a spanning tree, and seed hashes are retained in the attached exact data. Definitions~\eqref{eq:pencil} and that of $\tau$ suffice to reconstruct them without rounding.
+
+\section{Proof and local artifact map}\label{app:dependencies}
+The names below identify provenance and check material in the attached repository; no file inclusion is needed to compile this document. In particular, the stability, curvature, and variational-identification proofs are developed in the text. This map does not confer published-source status on local notes.
+\begin{longtable}{>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.66\textwidth}}
+\toprule
+Manuscript passage&Analytical development or laboratory certificate\\
+\midrule\endhead
+Schedules, quantifiers&\path{proofs/preparation_robust_encoding.md}; \path{proofs/partition_hypergraph_bridge.md}.\\
+Scalar relaxation&\path{proofs/general_horizon_integer_margins.md}.\\
+Stability and integer upper bound&\path{proofs/eventual_integer_structure.md}; \path{proofs/eventual_layer_construction.md}; \path{proofs/eventual_layer_independent_notes.md}.\\
+Limit identification&\path{proofs/integer_gap_limit.md}, Sections 5--8; singular counterexample in \path{proofs/integer_gap_variational_construction.md}.\\
+Profile realization&\path{proofs/variance_escape.md}, Sections CP.1--CP.5; \path{proofs/canonical_profile_congruences.md}.\\
+Global balancing&\path{proofs/population_balancing_global.md}; \path{proofs/block_profile_reduction.md}; \path{proofs/replication_global_rationality.md}.\\
+Degree-six certificate&\path{proofs/degree_six_integer_gap.md}; \path{experiments/round52_candidate/algebra.json}; \path{experiments/round52_candidate/check_exact.py}.\\
+Independent reconstruction&\path{experiments/round52_candidate_review/check.py}; \path{experiments/round52_arithmetic/check.py}.\\
+Arithmetic consequences&\path{proofs/nonperiodic_sharp_integer_gap.md}; \path{experiments/round53_precision/check.py}; \path{experiments/round53_periodic/check.py}.\\
+Audit and initial replays&\path{manuscripts/degree_six/prior_art_audit.md}; \path{experiments/manuscript_degree_six_20261012/}.\\
+Stability and curvature, version 0.2&\path{experiments/manuscript_stability_20261012/}.\\
+\bottomrule
+\end{longtable}
+Corresponding registry identifiers are FCL-218 for the main result, FCL-219 for congruences, FCL-220 for the field and increments, and FCL-221 for the semilinear consequence. This manuscript restates those results; it adds no new theorem to the registry.
+

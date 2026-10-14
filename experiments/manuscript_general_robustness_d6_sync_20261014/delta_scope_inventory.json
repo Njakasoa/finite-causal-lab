@@ -1,0 +1,2953 @@
+{
+  "review_type": "MANUSCRIPT_DELTA_SCOPE_REVIEW",
+  "reviewer": "Luna Max",
+  "independent": true,
+  "status": "DELTA_SCOPE_REVIEW_COMPLETE",
+  "baseline_path": "experiments/manuscript_general_robustness_d6_sync_20261014/baseline.json",
+  "baseline_sha256": "3557e197f321d5c56868d0e48957307effb67e4651ca04709d6743a6d6c38447",
+  "target_version": "0.19-local",
+  "new_mathematical_claims_authorized": false,
+  "external_publication": false,
+  "documents_read_sha256": {
+    "README.md": "11644ae20c17bdff4bd82f7ad91b2e771d8237166d9fb5490ad741fe59e51cea",
+    "STATE.md": "65220cf077deb68890aec9ec9b4377767d30d049472ad4f6fcb2b5193490f25b",
+    "RESEARCH_QUESTION.md": "a147d6db8c17d37291c412a52bac35b5f9fbfca838e4990e25b69ecbf01337fa",
+    "proofs/eventual_integer_structure.md": "dccf42f7ffccd7989fcb3f3978140095c8b76b5665980374a85f9b8bf1115be3",
+    "proofs/integer_gap_limit.md": "129905ebefb16db3e833e334585b4e06d02089d831f98726e24cf64387240227",
+    "reports/claims.json": "3f7a762a8ab29aeceeb68b99a03abf08d6f3c4cfa0dbb93c81f4466fa16ebfc0"
+  },
+  "goal_checkpoint_path": "experiments/lean_general_d6_class_bridge_20261014/goal_checkpoint.json",
+  "goal_checkpoint_sha256": "57e684ea01b81336a75ad9bee7285df4fe6fda59a49d02c239523f0fc0779ddd",
+  "goal_objective": "Achever FCL-073 : borner uniformément les degrés de couche de tous les minimiseurs entiers et construire la famille finie de profils centrés, avec développement scalaire et hypothèses explicites ; poursuivre FCL-075, limite IG générale par classe arithmétique, y compris supports singuliers, récupération entière et correspondances D6/général et opérationnelles nécessaires. Préserver l’objectif général du labo encore ouvert, toutes les validations antérieures et le manuscrit ; orchestrer Claude Opus 5.5 High via WSL (45 minutes, plafond de sortie 128000 tokens) pour les difficultés majeures, Sol Max pour les implémentations et Luna Max pour les vérifications. Toute avancée retenue doit avoir une formalisation Lean compilée, un audit précis de portée et une mise à jour du registre, de STATE et des notes. Tout reste local, sans publication ni push.",
+  "archived_v0_18": {
+    "tex_path": "manuscripts/degree_six/main_v0_18.tex",
+    "tex_sha256": "eab4398c4aa66826c74e4e406b06db6a4c7dc6911b2b214e75dac2363988f735",
+    "pdf_path": "manuscripts/degree_six/main_v0_18.pdf",
+    "pdf_sha256": "4824cc3071d1c275ce5dc1ef3d84dd80e8561223b871646a151df862e903ded4",
+    "prior_verification": "experiments/manuscript_general_causal_horizon_sync_20261014/verification.json",
+    "prior_verification_sha256": "04af8b2a60be8c4b5a323c6c74521b9912d9cef436b54b8d84770c4332af406f",
+    "prior_verification_status": "PASS_WSL_MANUSCRIPT_V0_18_GENERAL_CAUSAL_HORIZON_SYNC",
+    "pages": 43,
+    "v0_18_lean_identifier_count": 196,
+    "v0_18_lean_identifiers_unique": true,
+    "v0_18_lean_identifiers_sha256_newline_join": "c12d5de95feb6e1bb0da39ae33cf4baac9dd2f763674fb095194d7cdbbe07735",
+    "v0_18_lean_identifiers": [
+      "DegreeSix.physical_pencil_certificate",
+      "DegreeSix.Coupling.physical_optimal_certificate",
+      "DegreeSix.Balancing.global_profile_minimum",
+      "DegreeSix.Balancing.realized_global_profile_minimum",
+      "DegreeSix.Tensor.global_curvature_closed_domain",
+      "DegreeSix.Tensor.global_curvature_manuscript_constant",
+      "DegreeSix.Tensor.integer_norm_gap_upper",
+      "DegreeSix.Tensor.d6_actual_minimum_degree_six_limit",
+      "DegreeSix.Tensor.d6_integer_minimum_gap_global_convergence",
+      "DegreeSix.Causal.d6_minimax_spectral_formula",
+      "DegreeSix.Causal.d6_minimax_attained",
+      "DegreeSix.Causal.d6_operational_deficit_full_class_limits",
+      "DegreeSix.Tensor.probability_objective_fderiv",
+      "DegreeSix.Tensor.probability_objective_second_fderiv",
+      "DegreeSix.Tensor.probability_objective_third_fderiv",
+      "DegreeSix.Tensor.reference_hessian_laplace_limit",
+      "DegreeSix.Tensor.reference_residual_coordinate_limit",
+      "DegreeSix.Tensor.reference_hessian_coordinate_limit",
+      "DegreeSix.Tensor.probability_second_distinct_same_mode",
+      "DegreeSix.Tensor.probability_simplex_taylor_bound",
+      "DegreeSix.Tensor.reference_trial_eventually_admissible",
+      "DegreeSix.Tensor.probability_scaled_taylor_remainder_limit",
+      "DegreeSix.Tensor.reference_trial_energy_limit",
+      "DegreeSix.GeneralPopulation.Balancing.balanced_population_extended_value",
+      "DegreeSix.GeneralPopulation.Labeled.BlockBalancing.exists_balanced_profile_energy",
+      "DegreeSix.GeneralPopulation.Labeled.labeled_partial_energy_clone",
+      "DegreeSix.GeneralPopulation.Labeled.Centering.centered_population_certificate_iff",
+      "DegreeSix.GeneralPopulation.Labeled.population_certificate_realized",
+      "DegreeSix.Arithmetic.pencil_energy_irrational",
+      "DegreeSix.Arithmetic.pencil_energy_field_degree",
+      "DegreeSix.Arithmetic.pencil_energy_containing_field_degree",
+      "DegreeSix.Tensor.actual_gap_eventually_separated_from_rational",
+      "DegreeSix.Tensor.actual_gap_sequence_no_rational_limit",
+      "DegreeSix.GeneralPopulation.PBGeneral.canonical_isLeast_eventual_centered_class",
+      "DegreeSix.GeneralPopulation.PBCanonical.ig_balanced_quotient_cp_eventually",
+      "DegreeSix.GeneralPopulation.PBCanonical.canonical_energy_residue",
+      "DegreeSix.GeneralPopulation.Labeled.Centering.exists_centered_minimizing_coupling",
+      "DegreeSix.Arithmetic.eventual_cp_optimal_spatial_field",
+      "DegreeSix.Arithmetic.pencil_energy_uniform_rational_separation",
+      "DegreeSix.Arithmetic.pencil_energy_height_separation",
+      "DegreeSix.Tensor.near_affine_ray_fixed_structure",
+      "DegreeSix.GeneralTensor.probability_sup_eq_norm",
+      "DegreeSix.GeneralTensor.exists_gh_reference_norm",
+      "DegreeSix.GeneralTensor.finite_gh_cp_reference",
+      "DegreeSix.GeneralTensor.integral_margins_scalar_lower",
+      "DegreeSix.GeneralTensor.gh_root_exists_gt_one",
+      "DegreeSix.GeneralTensor.gh_root_unique_positive",
+      "DegreeSix.GeneralTensor.gh_scalar_maximizer_stationary",
+      "DegreeSix.GeneralTensor.gh_scalar_unique_maximizer",
+      "DegreeSix.GeneralTensor.finite_gh_unique_scalar_maximizer",
+      "DegreeSix.GeneralTensor.finite_gh_relaxed_minimum",
+      "DegreeSix.GeneralTensor.finite_gh_relaxed_minimum_eq_scalar_sup",
+      "DegreeSix.GeneralTensor.relaxed_minimum_attained",
+      "DegreeSix.GeneralTensor.balanced_relaxed_minimum_attained",
+      "DegreeSix.GeneralTensor.positive_maximizer_weighted_margins",
+      "DegreeSix.GeneralTensor.finite_gh_relaxed_minimum_between_margins",
+      "DegreeSix.GeneralTensor.exists_row_high_groups",
+      "DegreeSix.GeneralTensor.zero_chord_defect_forces_support",
+      "DegreeSix.GeneralTensor.all_relaxed_minimizers_scalar_structure",
+      "DegreeSix.GeneralTensor.finite_gh_minimizer_margin_rigidity",
+      "DegreeSix.GeneralTensor.row_two_layer_degrees_of_stationary",
+      "DegreeSix.GeneralTensor.finite_gh_row_layer_certificate",
+      "DegreeSix.GeneralTensor.finite_gh_all_relaxed_minimizers_iff",
+      "DegreeSix.GeneralTensor.integer_domain_finite",
+      "DegreeSix.GeneralTensor.integer_minimum_attained",
+      "DegreeSix.GeneralTensor.finite_gh_integer_minimizer_divisibilities",
+      "DegreeSix.GeneralTensor.finite_gh_integer_attainment_necessary",
+      "DegreeSix.GeneralTensor.finite_gh_integer_realization",
+      "DegreeSix.GeneralTensor.finite_gh_integer_attainment_iff",
+      "DegreeSix.GeneralTensor.finite_gh_integer_minimum_eq_iff",
+      "DegreeSix.GeneralTensor.finite_gh_integer_gap_pos_iff",
+      "DegreeSix.GeneralTensor.finite_gh_binary_integer_criterion_iff",
+      "DegreeSix.GeneralTensor.finite_gh_quantitative_root",
+      "DegreeSix.GeneralTensor.finite_gh_constant_integer_reference",
+      "DegreeSix.GeneralTensor.finite_gh_index_stabilizes",
+      "DegreeSix.GeneralTensor.finite_gh_weighted_hgraph",
+      "DegreeSix.GeneralTensor.finite_gh_eventual_constant_upper_regular",
+      "DegreeSix.GeneralTensor.finite_gh_matrix_integer_minimum_eq",
+      "DegreeSix.GeneralTensor.finite_gh_eventual_integer_upper",
+      "DegreeSix.GeneralTensor.finite_gh_eventual_near_minimizers",
+      "DegreeSix.GeneralTensor.finite_gh_eventual_integer_minimizers",
+      "DegreeSix.GeneralTensor.tangent_residual_bound_from_inverse_cube",
+      "DegreeSix.GeneralTensor.finite_gh_eventual_near_minimizer_layer_degree_bound",
+      "DegreeSix.GeneralTensor.finite_gh_eventual_integer_minimizer_layer_profiles",
+      "DegreeSix.GeneralTensor.centered_layer_deviation_eq_div",
+      "DegreeSix.GeneralTensor.centered_layer_profile_family_finite",
+      "DegreeSix.GeneralTensor.scalar_variance_pos",
+      "DegreeSix.GeneralTensor.scalar_parameters_d6",
+      "DegreeSix.GeneralTensor.finite_gh_positive_root_slope_limit",
+      "DegreeSix.GeneralTensor.finite_gh_eventual_tensor_inverse_power_deficits",
+      "DegreeSix.GeneralTensor.ig_recovery_full_residue_class",
+      "DegreeSix.GeneralTensor.finite_gh_positive_root_scaled_error_bound",
+      "DegreeSix.GeneralTensor.finite_gh_centered_quotient_error",
+      "DegreeSix.GeneralTensor.finite_gh_relaxed_second_order_bound",
+      "DegreeSix.GeneralTensor.finite_gh_relaxed_second_order_scaled_limit",
+      "DegreeSix.GeneralTensor.finite_gh_integer_second_order_scaled_limit",
+      "DegreeSix.GeneralTensor.ig_canonical_increment_data",
+      "DegreeSix.GeneralTensor.ig_canonical_increment_zero_upper",
+      "DegreeSix.GeneralTensor.ig_recovery_from_rational_reference",
+      "DegreeSix.GeneralTensor.ig_canonical_seed_ray",
+      "DegreeSix.GeneralTensor.amplitude_raw_scaled_limit",
+      "DegreeSix.GeneralTensor.normalized_amplitude_test_mem",
+      "DegreeSix.GeneralTensor.amplitude_test_normalizer_scaled_limit",
+      "DegreeSix.GeneralTensor.amplitude_normalized_scaled_limit",
+      "DegreeSix.GeneralTensor.ig_profile_energy_eq_amplitude_energy",
+      "DegreeSix.GeneralTensor.singular_ig_finite_cluster_bound",
+      "DegreeSix.GeneralTensor.gh_amplitude_evaluate_exact",
+      "DegreeSix.GeneralTensor.gh_amplitude_residual_limit",
+      "DegreeSix.GeneralTensor.gh_singular_ig_finite_cluster_bound",
+      "DegreeSix.GeneralTensor.gh_singular_ig_infinite_energy_diverges",
+      "DegreeSix.GeneralTensor.gh_integer_minimizer_joint_cluster",
+      "DegreeSix.GeneralTensor.gh_integer_minimizer_joint_cluster_of_family",
+      "DegreeSix.GeneralTensor.gh_integer_minimizer_ig_cluster_of_family",
+      "DegreeSix.GeneralTensor.gh_integer_minimizer_class_seed_cluster",
+      "DegreeSix.GeneralTensor.gh_class_seed_feasible_energy_bounded_on_ray",
+      "DegreeSix.GeneralTensor.gh_ig_limit_feasible_compact",
+      "DegreeSix.GeneralTensor.ig_profile_energy_joint_lowerSemicontinuous",
+      "DegreeSix.GeneralTensor.gh_class_variational_finite_minimum_attained",
+      "DegreeSix.GeneralTensor.gh_class_variational_le_liminf",
+      "DegreeSix.GeneralTensor.gh_global_class_variational_lower",
+      "DegreeSix.GeneralTensor.amplitude_graph_mix",
+      "DegreeSix.GeneralTensor.ig_energy_mix_bound",
+      "DegreeSix.GeneralTensor.gh_ig_limit_feasible_mix",
+      "DegreeSix.GeneralTensor.ig_energy_mix_tendsto",
+      "DegreeSix.GeneralTensor.gh_ig_feasible_regularization",
+      "DegreeSix.GeneralTensor.gh_ig_limit_feasible_permute_iff",
+      "DegreeSix.GeneralTensor.ig_profile_energy_permute",
+      "DegreeSix.GeneralTensor.exists_canonical_orientation",
+      "DegreeSix.GeneralTensor.ig_oriented_canonical_increment_exists",
+      "DegreeSix.GeneralTensor.ig_uniform_oriented_rational_recovery",
+      "DegreeSix.GeneralTensor.ExceptionalKernel.exceptional_finiteness_counterexample",
+      "DegreeSix.GeneralTensor.ExceptionalKernel.canonical_reference_cell",
+      "DegreeSix.GeneralTensor.ExceptionalKernel.canonical_component_kernel_zero",
+      "DegreeSix.GeneralTensor.ExceptionalKernel.canonical_uniform_contrast_energy",
+      "DegreeSix.GeneralTensor.ExceptionalKernel.canonical_exceptional_kernel_witness",
+      "DegreeSix.RationalAffine.nonnegative_affine_fiber_sequence",
+      "DegreeSix.GeneralTensor.gh_ig_rational_density_sequence",
+      "DegreeSix.GeneralTensor.gh_ig_rational_density_relative_approx",
+      "DegreeSix.GeneralTensor.gh_ig_rational_energy_density_sequence",
+      "DegreeSix.GeneralTensor.gh_ig_positive_rational_energy_approx",
+      "DegreeSix.GeneralTensor.gh_row_maximizer_q4_of_positive_limit",
+      "DegreeSix.GeneralTensor.admissible_normalized_amplitude_representation",
+      "DegreeSix.GeneralTensor.inverse_amplitude_bound_of_scaled_ratio",
+      "DegreeSix.GeneralTensor.singular_ig_true_norm_eventual_upper",
+      "DegreeSix.GeneralTensor.gh_norm_eventual_upper_from_positive_limit",
+      "DegreeSix.GeneralTensor.gh_uniform_class_seed_rational_recovery",
+      "DegreeSix.GeneralTensor.gh_uniform_class_integer_upper_of_positive_rational_targets",
+      "DegreeSix.GeneralTensor.gh_exceptional_class_variational_zero",
+      "DegreeSix.GeneralTensor.gh_global_class_variational_limit_regular",
+      "DegreeSix.GeneralTensor.gh_global_class_variational_limit",
+      "DegreeSix.GeneralTensor.ig_incidence_zero_iff_support_equalities",
+      "DegreeSix.GeneralTensor.ig_profile_energy_ne_top_iff_full_kernel",
+      "DegreeSix.GeneralTensor.ig_normal_solution_exists",
+      "DegreeSix.QuadraticEnergy.normal_pseudo_inverse_projection_products",
+      "DegreeSix.QuadraticEnergy.normal_pseudo_inverse_adjoint_products",
+      "DegreeSix.GeneralTensor.ig_pseudo_inverse_penrose",
+      "DegreeSix.GeneralTensor.ig_profile_energy_pseudo_inverse_dichotomy",
+      "DegreeSix.GeneralTensor.ig_profile_pseudo_inverse_maximizers",
+      "DegreeSix.GeneralTensor.ig_profile_energy_eq_zero_iff",
+      "DegreeSix.GeneralTensor.gh_class_variational_eq_zero_iff_zero_seed",
+      "DegreeSix.GeneralTensor.gh_class_variational_eq_zero_iff_integer_minimum_eq",
+      "DegreeSix.GeneralTensor.gh_class_variational_pos_iff_no_integer_minimum_eq",
+      "DegreeSix.GeneralTensor.gh_class_zero_iff_eventual_minimum_eq",
+      "DegreeSix.GeneralTensor.gh_global_class_asymptotics",
+      "DegreeSix.GeneralTensor.finite_gh_minima_positive",
+      "DegreeSix.GeneralTensor.finite_gh_minima_ratio_limits",
+      "DegreeSix.GeneralTensor.finite_gh_minimum_inverse_power_limits",
+      "DegreeSix.GeneralTensor.gh_global_class_variational_inverse_power_limits",
+      "DegreeSix.HistoricalVarianceCounterexample.integer_variance_lower",
+      "DegreeSix.HistoricalVarianceCounterexample.energy_exact",
+      "DegreeSix.HistoricalOrbitalCounterexample.profile_eventually_feasible_mod_42",
+      "DegreeSix.HistoricalOrbitalCounterexample.no_cp_minimal_profile_in_orbitope_mod_42",
+      "DegreeSix.GeneralCausal.exists_calendar_normal_form",
+      "DegreeSix.GeneralCausal.tensor_mass_n_iff_calendar",
+      "DegreeSix.GeneralCausal.calendar_spectral_bound",
+      "DegreeSix.GeneralCausal.positive_tensor_maximizer_positive",
+      "DegreeSix.GeneralCausal.calendar_spectral_attainment",
+      "DegreeSix.GeneralCausal.integer_minimum_calendar_attainment",
+      "DegreeSix.GeneralCausal.controlled_transcript_domination",
+      "DegreeSix.GeneralCausal.controlled_calendar_error_le",
+      "DegreeSix.GeneralCausal.preparation_error_le_worst",
+      "DegreeSix.GeneralCausal.exists_machine_spectral_worst",
+      "DegreeSix.GeneralCausal.minimax_spectral_formula",
+      "DegreeSix.GeneralCausal.minimax_attained",
+      "DegreeSix.GeneralCausal.preparation_worst_case_eq_point",
+      "DegreeSix.GeneralCausal.preparation_minimax_spectral_formula",
+      "DegreeSix.GeneralCausal.preparation_minimax_attained",
+      "DegreeSix.GeneralCausal.modular_minimax_spectral_formula",
+      "DegreeSix.GeneralCausal.modular_success_spectral_formula",
+      "DegreeSix.GeneralCausal.modular_minimax_uniform_attainment",
+      "DegreeSix.GeneralCausal.gh_modular_global_class_asymptotics",
+      "DegreeSix.GeneralCausal.modular_eventual_inverse_power_deficit_bounds",
+      "DegreeSix.GeneralCausal.d6_minimax_identification",
+      "DegreeSix.GeneralTensor.d6_integer_minimum_identification",
+      "DegreeSix.GeneralTensor.d6_relaxed_minimum_identification",
+      "DegreeSix.GeneralTensor.d6_relaxed_minimum_eq_scalar_reference"
+    ],
+    "statements_preserved": 14,
+    "proofs_preserved": 13,
+    "bibliographic_entries_preserved": 15,
+    "no_old_file_modified_by_this_review": true
+  },
+  "certificates": {
+    "G041": {
+      "path": "experiments/lean_global_20261012/validation_041/verification.json",
+      "sha256": "e79e85d73199d4cf75e258b8473d1820270d1797d3f5cbfcbbd97c1c11350685",
+      "status": "PASS_LEAN_GENERAL_CAUSAL_HORIZON_MINIMAX",
+      "modules": 470,
+      "audited_declarations": 2996,
+      "new_audited_declarations": 166,
+      "source_inputs": 1881,
+      "generation": {
+        "degree_six_generate_certificates": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/generate_certificates.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06497530899650883,
+          "timeout_seconds": 540,
+          "log_sha256": "e37cbe7c31e502ba2e5354a6580e66e81abe654b258d6b84cad6a9951c7ba456"
+        },
+        "lean_coupling_20261012_generate_data": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_data.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03275217300688382,
+          "timeout_seconds": 540,
+          "log_sha256": "bbd2df08095acb5bf92b951f4e1a6bf0504661021d7a1d73db42fc23aa15bbda"
+        },
+        "lean_coupling_20261012_generate_signs": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_signs.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032809413998620585,
+          "timeout_seconds": 540,
+          "log_sha256": "cb199fe164b47e11c53025274d5b8e969e3bf2dd4f7766ffcc50ce39a1d76fd5"
+        },
+        "lean_coupling_20261012_generate_stationarity": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_stationarity.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06466563499998301,
+          "timeout_seconds": 540,
+          "log_sha256": "4ea2d3eb1ff7878290bc5f89e064570e692bd3182f69893310141b1716dc74f2"
+        },
+        "lean_coupling_20261012_generate_dual": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_dual.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03290013399964664,
+          "timeout_seconds": 540,
+          "log_sha256": "85a94efd184c828fa83874b171a11959aa66a8eae530d57fe76ed38b9c2799c2"
+        },
+        "lean_coupling_20261012_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03280767900287174,
+          "timeout_seconds": 540,
+          "log_sha256": "be1a6c9111c6bd3466d66b8165ca0e993456aacdb3c3b5c45316b9ba0999b402"
+        },
+        "lean_profiles_20261012_generate_integer": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_profiles_20261012/generate_integer.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06487608500174247,
+          "timeout_seconds": 540,
+          "log_sha256": "2816955b7506ef0e777267fa8799eba8313815f494f468c5b581ad8d0de1cbe0"
+        },
+        "lean_profiles_20261012_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_profiles_20261012/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.0327963199961232,
+          "timeout_seconds": 540,
+          "log_sha256": "03eefb25307b03b5824ece1a198ceac0200e2f3ad3aab0659dee2193f991e08d"
+        },
+        "lean_global_20261012_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03284843800065573,
+          "timeout_seconds": 540,
+          "log_sha256": "42ba849d50331602acbc615c97291fd89bacadc504c8c20e64bd0e68e48c3e9f"
+        },
+        "lean_global_20261012_generate_balancing_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_balancing_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03275599099288229,
+          "timeout_seconds": 540,
+          "log_sha256": "c18626e89004606a3691037cde6eca2ca04f20fcb282d3a6b6bf55f331ffc47a"
+        },
+        "lean_global_20261012_generate_global_pb_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_global_pb_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03283494799688924,
+          "timeout_seconds": 540,
+          "log_sha256": "b8a2bb6a801e489ebaa2d2e0f6bc6e87cb6a0cfe31bd0653900a4fdd87297491"
+        },
+        "lean_global_20261012_generate_tensor_objects_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_tensor_objects_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03284897000412457,
+          "timeout_seconds": 540,
+          "log_sha256": "157d3630a400ce7e73a17bb49ac07800135c0deaa86f23c261acdfea23831612"
+        },
+        "lean_global_20261012_generate_tensor_balancing_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_tensor_balancing_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03289915301138535,
+          "timeout_seconds": 540,
+          "log_sha256": "506f75f8e07d974cc52c8d30a732e083c0157809887b42292a1e107abca0a592"
+        },
+        "lean_global_20261012_generate_tensor_scalar_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_tensor_scalar_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03275798000686336,
+          "timeout_seconds": 540,
+          "log_sha256": "ce83fbc63524472eebaeb5eb524c67eb0042a6e5ce41c13479072a82656b665d"
+        },
+        "lean_global_20261012_generate_cp_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_cp_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03289801599748898,
+          "timeout_seconds": 540,
+          "log_sha256": "ca79991f588fc2403c510e608ab1e3a2a8a9690831f154b809ea6463e2685b43"
+        },
+        "lean_global_20261012_generate_rounding_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_rounding_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03289450399461202,
+          "timeout_seconds": 540,
+          "log_sha256": "ef1bb5e557162ecb3f4ff63e315497015f1c0155e57affb16057a30a31b763c7"
+        },
+        "lean_global_20261012_generate_curvature_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_curvature_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03280017200449947,
+          "timeout_seconds": 540,
+          "log_sha256": "e50b20151ac77b7488345b773ee6af244d82e259d5b052f6fbe22e0d4e62604c"
+        },
+        "lean_global_20261012_generate_stability_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_stability_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032748981000622734,
+          "timeout_seconds": 540,
+          "log_sha256": "3c1f2fabea000f8c2a70740d549221d1a45ac445770327ac8900a8c0c20e31cb"
+        },
+        "lean_global_20261012_generate_smoothing_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_smoothing_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03275490298983641,
+          "timeout_seconds": 540,
+          "log_sha256": "6c7d7173b1ab4021cb0df4460e29cc1c780e412b953d0426dfea6208784e185d"
+        },
+        "lean_global_20261012_generate_centrality_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_centrality_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03288912800780963,
+          "timeout_seconds": 540,
+          "log_sha256": "fb820c4b6ddb1ec711eeefe61c35e118506c5b3e0c183f2a7ef00bdd41e944fb"
+        },
+        "lean_global_20261012_generate_individual_balance_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_individual_balance_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032964537997031584,
+          "timeout_seconds": 540,
+          "log_sha256": "bfd9d024382e5cc82822944012ce0f95c7c1657b79d7a137a291f5036f7a06c3"
+        },
+        "lean_global_20261012_generate_amplitude_tests_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_amplitude_tests_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03292982600396499,
+          "timeout_seconds": 540,
+          "log_sha256": "4e5445529fef534ac75b84644481a3339a3f50a78f7850023b5f6a7f90d2cb64"
+        },
+        "lean_global_20261012_generate_minimizer_extraction_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_minimizer_extraction_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03282900799240451,
+          "timeout_seconds": 540,
+          "log_sha256": "b9c8574de17268f4d1513149f606f325cea7eafcbc7be1433a6ceb3215983f27"
+        },
+        "lean_global_20261012_generate_positive_limit_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_positive_limit_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03287312500469852,
+          "timeout_seconds": 540,
+          "log_sha256": "6d2993662256035a33223a7961da35d9d7b4bc050baa1b29a50cd0b112c311e9"
+        },
+        "lean_global_20261012_generate_integer_minimum_limit_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_integer_minimum_limit_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.0329523170075845,
+          "timeout_seconds": 540,
+          "log_sha256": "5c1796f0bbc320e09028191c85ec44fb6aabc652e48cb131b6a2efd93923fb6a"
+        },
+        "lean_global_20261012_generate_inverse_cube_causal_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_inverse_cube_causal_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032791644989629276,
+          "timeout_seconds": 540,
+          "log_sha256": "99cb4c65966c5e3f8cbb06bbf11e3ea04c6975fe02f1a993178c77747f7dee91"
+        },
+        "lean_global_20261012_generate_policy_mixture_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_policy_mixture_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032793517006211914,
+          "timeout_seconds": 540,
+          "log_sha256": "b0dd22123e3b7427fd5e5af822e7b16d376a3388f62faacfa5fd65c271f8c1e6"
+        },
+        "lean_global_20261012_generate_causal_normal_form_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_causal_normal_form_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03280690799874719,
+          "timeout_seconds": 540,
+          "log_sha256": "639578c2d01809fb4409cffc45db68b193cc3f58f25991d14cf83a876b839bee"
+        },
+        "lean_global_20261012_generate_causal_spectral_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_causal_spectral_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03274085800512694,
+          "timeout_seconds": 540,
+          "log_sha256": "e629bf050195330164dec9d307c9de9794613a0bc43f78c557d9214ede66d80f"
+        },
+        "lean_global_20261012_generate_causal_transport_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_causal_transport_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032753516992670484,
+          "timeout_seconds": 540,
+          "log_sha256": "f69e68aaf2f1b3f158e17461ab1f9056d2fbe3b6becc1f12e4b47fa8fb29afb4"
+        },
+        "lean_global_20261012_generate_hessian_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_hessian_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03287355598877184,
+          "timeout_seconds": 540,
+          "log_sha256": "b96564f21aa38bfbb5bf7a6bda40c8eb40715bd684e8fbac2a291da1ae3f7264"
+        },
+        "lean_global_20261012_generate_coordinate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_coordinate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03267427800165024,
+          "timeout_seconds": 540,
+          "log_sha256": "303b4f9f93c36af565fd73c06b21df1c56ef9969b6411bc4133fb019cbadb4a9"
+        },
+        "lean_global_20261012_generate_taylor_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_taylor_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03280225700291339,
+          "timeout_seconds": 540,
+          "log_sha256": "130c4baa9a372e24948fefd0a96a3db0b5fee5d851b04ff57bc09304e669e84a"
+        },
+        "lean_global_20261012_generate_general_pb_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_general_pb_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06512761600606609,
+          "timeout_seconds": 540,
+          "log_sha256": "43df75a8e21d62219037eeb41d82018e54be24ef8709392572dbfb557f8453a8"
+        },
+        "lean_global_20261012_generate_general_pb_return_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/validation_028/sources/experiments/lean_global_20261012/generate_general_pb_return_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.0654422740044538,
+          "timeout_seconds": 540,
+          "log_sha256": "aacc31d1c055a3e41b26eeb0d050dd4451941a8be64b7f4cd28df51e546b64ab"
+        },
+        "general_followthrough_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_followthrough_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032862150997971185,
+          "timeout_seconds": 540,
+          "log_sha256": "200e709917142970707155e1acc91ae8377b179122a39d58b4cda92ad37a616a"
+        },
+        "general_gh_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_gh_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032794390004710294,
+          "timeout_seconds": 540,
+          "log_sha256": "8a3107b300116862be4ee8dba2fb5a8cf433d994f0f5cb02668255f6cbe83503"
+        },
+        "general_gh_minimizers_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_gh_minimizers_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032849415991222486,
+          "timeout_seconds": 540,
+          "log_sha256": "96379cd085e591da84fe8dd30356f1c8effb8e73a71be978a73c009d0f5a9873"
+        },
+        "general_gh_integer_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_gh_integer_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032708370010368526,
+          "timeout_seconds": 540,
+          "log_sha256": "481a59bdb08e44656411e4c923adbabf413ffe6dbd8b086f995526bd5f3f7ec5"
+        },
+        "general_eventual_gh_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_eventual_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032882240004255436,
+          "timeout_seconds": 540,
+          "log_sha256": "f656709778f2df909a31945110f3c8500f4693896415ba6f56a7533fa21b851e"
+        },
+        "general_centered_profiles_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_profiles_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032790395998745225,
+          "timeout_seconds": 540,
+          "log_sha256": "c3b1b26ae59d7be5de03ad46d15b9d71dbc21b298d94b78bd2fe90a267e278e1"
+        },
+        "general_scalar_second_order_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_scalar_second_order_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03276895699673332,
+          "timeout_seconds": 540,
+          "log_sha256": "7d6b2837e77b4806a9eb269ab155f15bc58ea918919c3f92e75668f373e401fc"
+        },
+        "general_singular_ig_liminf_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_singular_liminf_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03279041200585198,
+          "timeout_seconds": 540,
+          "log_sha256": "cae6c3d79c72cae9a4299c1916b51c6221414467fd0325081170fb3d53a3bb7e"
+        },
+        "general_minimizer_extraction_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_minimizer_extraction_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03291055899171624,
+          "timeout_seconds": 540,
+          "log_sha256": "1bc4290fbcdbce476dfc7920270591ddabe0ead224dfc354cd999dc32d570a73"
+        },
+        "general_singular_regularization_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_singular_regularization_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06481341600010637,
+          "timeout_seconds": 540,
+          "log_sha256": "c961bb7e442026a04c376b2cec7c53fb0368c8c382694c5012388fa8fced1599"
+        },
+        "general_rational_density_class_limit_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_rational_density_20261014/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.11509817499609198,
+          "timeout_seconds": 540,
+          "log_sha256": "91f959a32ae45ae402f9ab4ed8806b3d9608f4b319269af515863ede1a47c79f"
+        },
+        "general_class_positivity_inverse_power_kernel_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_class_positivity_20261014/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06520969500706997,
+          "timeout_seconds": 540,
+          "log_sha256": "182a8511dc885ffa9957eab30afc5827e930d44240355f5e64995ca496bfe163"
+        },
+        "general_causal_horizon_minimax_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_causal_horizon_20261014/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.11512313599814661,
+          "timeout_seconds": 540,
+          "log_sha256": "a3923afde1acb92ecfd8ae5780a6ae741f5ee6b8b7434afc19a7525b68fcdf70"
+        }
+      },
+      "freshly_recompiled_modules": 24,
+      "generation_checks": 48,
+      "goal_complete": false
+    },
+    "G042": {
+      "path": "experiments/lean_global_20261012/validation_042/verification.json",
+      "sha256": "559898e8ddbf0cb70623566ce58970d1a28dc382118defaa7f4e444d8bcc862f",
+      "status": "PASS_LEAN_GENERAL_CAUSAL_ROBUSTNESS",
+      "modules": 478,
+      "audited_declarations": 3066,
+      "new_audited_declarations": 70,
+      "source_inputs": 1986,
+      "generation": {
+        "degree_six_generate_certificates": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/generate_certificates.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.0649577609874541,
+          "timeout_seconds": 540,
+          "log_sha256": "e37cbe7c31e502ba2e5354a6580e66e81abe654b258d6b84cad6a9951c7ba456"
+        },
+        "lean_coupling_20261012_generate_data": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_data.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03285192399926018,
+          "timeout_seconds": 540,
+          "log_sha256": "bbd2df08095acb5bf92b951f4e1a6bf0504661021d7a1d73db42fc23aa15bbda"
+        },
+        "lean_coupling_20261012_generate_signs": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_signs.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032817585990414955,
+          "timeout_seconds": 540,
+          "log_sha256": "cb199fe164b47e11c53025274d5b8e969e3bf2dd4f7766ffcc50ce39a1d76fd5"
+        },
+        "lean_coupling_20261012_generate_stationarity": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_stationarity.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06492885699844919,
+          "timeout_seconds": 540,
+          "log_sha256": "4ea2d3eb1ff7878290bc5f89e064570e692bd3182f69893310141b1716dc74f2"
+        },
+        "lean_coupling_20261012_generate_dual": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_dual.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032877534002182074,
+          "timeout_seconds": 540,
+          "log_sha256": "85a94efd184c828fa83874b171a11959aa66a8eae530d57fe76ed38b9c2799c2"
+        },
+        "lean_coupling_20261012_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032906303997151554,
+          "timeout_seconds": 540,
+          "log_sha256": "be1a6c9111c6bd3466d66b8165ca0e993456aacdb3c3b5c45316b9ba0999b402"
+        },
+        "lean_profiles_20261012_generate_integer": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_profiles_20261012/generate_integer.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.064800745996763,
+          "timeout_seconds": 540,
+          "log_sha256": "2816955b7506ef0e777267fa8799eba8313815f494f468c5b581ad8d0de1cbe0"
+        },
+        "lean_profiles_20261012_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_profiles_20261012/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032921695994446054,
+          "timeout_seconds": 540,
+          "log_sha256": "03eefb25307b03b5824ece1a198ceac0200e2f3ad3aab0659dee2193f991e08d"
+        },
+        "lean_global_20261012_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.0329440049972618,
+          "timeout_seconds": 540,
+          "log_sha256": "42ba849d50331602acbc615c97291fd89bacadc504c8c20e64bd0e68e48c3e9f"
+        },
+        "lean_global_20261012_generate_balancing_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_balancing_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03285302700533066,
+          "timeout_seconds": 540,
+          "log_sha256": "c18626e89004606a3691037cde6eca2ca04f20fcb282d3a6b6bf55f331ffc47a"
+        },
+        "lean_global_20261012_generate_global_pb_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_global_pb_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03291661600815132,
+          "timeout_seconds": 540,
+          "log_sha256": "b8a2bb6a801e489ebaa2d2e0f6bc6e87cb6a0cfe31bd0653900a4fdd87297491"
+        },
+        "lean_global_20261012_generate_tensor_objects_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_tensor_objects_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032898567005759105,
+          "timeout_seconds": 540,
+          "log_sha256": "157d3630a400ce7e73a17bb49ac07800135c0deaa86f23c261acdfea23831612"
+        },
+        "lean_global_20261012_generate_tensor_balancing_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_tensor_balancing_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032679843992809765,
+          "timeout_seconds": 540,
+          "log_sha256": "506f75f8e07d974cc52c8d30a732e083c0157809887b42292a1e107abca0a592"
+        },
+        "lean_global_20261012_generate_tensor_scalar_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_tensor_scalar_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03296057700936217,
+          "timeout_seconds": 540,
+          "log_sha256": "ce83fbc63524472eebaeb5eb524c67eb0042a6e5ce41c13479072a82656b665d"
+        },
+        "lean_global_20261012_generate_cp_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_cp_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.0330544460011879,
+          "timeout_seconds": 540,
+          "log_sha256": "ca79991f588fc2403c510e608ab1e3a2a8a9690831f154b809ea6463e2685b43"
+        },
+        "lean_global_20261012_generate_rounding_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_rounding_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032949349013506435,
+          "timeout_seconds": 540,
+          "log_sha256": "ef1bb5e557162ecb3f4ff63e315497015f1c0155e57affb16057a30a31b763c7"
+        },
+        "lean_global_20261012_generate_curvature_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_curvature_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.033051998005248606,
+          "timeout_seconds": 540,
+          "log_sha256": "e50b20151ac77b7488345b773ee6af244d82e259d5b052f6fbe22e0d4e62604c"
+        },
+        "lean_global_20261012_generate_stability_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_stability_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032779121000203304,
+          "timeout_seconds": 540,
+          "log_sha256": "3c1f2fabea000f8c2a70740d549221d1a45ac445770327ac8900a8c0c20e31cb"
+        },
+        "lean_global_20261012_generate_smoothing_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_smoothing_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03285673400387168,
+          "timeout_seconds": 540,
+          "log_sha256": "6c7d7173b1ab4021cb0df4460e29cc1c780e412b953d0426dfea6208784e185d"
+        },
+        "lean_global_20261012_generate_centrality_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_centrality_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032743117000791244,
+          "timeout_seconds": 540,
+          "log_sha256": "fb820c4b6ddb1ec711eeefe61c35e118506c5b3e0c183f2a7ef00bdd41e944fb"
+        },
+        "lean_global_20261012_generate_individual_balance_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_individual_balance_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03279527599806897,
+          "timeout_seconds": 540,
+          "log_sha256": "bfd9d024382e5cc82822944012ce0f95c7c1657b79d7a137a291f5036f7a06c3"
+        },
+        "lean_global_20261012_generate_amplitude_tests_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_amplitude_tests_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03263962100027129,
+          "timeout_seconds": 540,
+          "log_sha256": "4e5445529fef534ac75b84644481a3339a3f50a78f7850023b5f6a7f90d2cb64"
+        },
+        "lean_global_20261012_generate_minimizer_extraction_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_minimizer_extraction_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03282522699737456,
+          "timeout_seconds": 540,
+          "log_sha256": "b9c8574de17268f4d1513149f606f325cea7eafcbc7be1433a6ceb3215983f27"
+        },
+        "lean_global_20261012_generate_positive_limit_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_positive_limit_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032762873990577646,
+          "timeout_seconds": 540,
+          "log_sha256": "6d2993662256035a33223a7961da35d9d7b4bc050baa1b29a50cd0b112c311e9"
+        },
+        "lean_global_20261012_generate_integer_minimum_limit_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_integer_minimum_limit_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032808865988045,
+          "timeout_seconds": 540,
+          "log_sha256": "5c1796f0bbc320e09028191c85ec44fb6aabc652e48cb131b6a2efd93923fb6a"
+        },
+        "lean_global_20261012_generate_inverse_cube_causal_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_inverse_cube_causal_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032864667009562254,
+          "timeout_seconds": 540,
+          "log_sha256": "99cb4c65966c5e3f8cbb06bbf11e3ea04c6975fe02f1a993178c77747f7dee91"
+        },
+        "lean_global_20261012_generate_policy_mixture_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_policy_mixture_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.033080159992096014,
+          "timeout_seconds": 540,
+          "log_sha256": "b0dd22123e3b7427fd5e5af822e7b16d376a3388f62faacfa5fd65c271f8c1e6"
+        },
+        "lean_global_20261012_generate_causal_normal_form_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_causal_normal_form_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03269766899757087,
+          "timeout_seconds": 540,
+          "log_sha256": "639578c2d01809fb4409cffc45db68b193cc3f58f25991d14cf83a876b839bee"
+        },
+        "lean_global_20261012_generate_causal_spectral_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_causal_spectral_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03304931300226599,
+          "timeout_seconds": 540,
+          "log_sha256": "e629bf050195330164dec9d307c9de9794613a0bc43f78c557d9214ede66d80f"
+        },
+        "lean_global_20261012_generate_causal_transport_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_causal_transport_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03302437700040173,
+          "timeout_seconds": 540,
+          "log_sha256": "f69e68aaf2f1b3f158e17461ab1f9056d2fbe3b6becc1f12e4b47fa8fb29afb4"
+        },
+        "lean_global_20261012_generate_hessian_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_hessian_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03282262400898617,
+          "timeout_seconds": 540,
+          "log_sha256": "b96564f21aa38bfbb5bf7a6bda40c8eb40715bd684e8fbac2a291da1ae3f7264"
+        },
+        "lean_global_20261012_generate_coordinate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_coordinate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.033134629993583076,
+          "timeout_seconds": 540,
+          "log_sha256": "303b4f9f93c36af565fd73c06b21df1c56ef9969b6411bc4133fb019cbadb4a9"
+        },
+        "lean_global_20261012_generate_taylor_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_taylor_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03304897299676668,
+          "timeout_seconds": 540,
+          "log_sha256": "130c4baa9a372e24948fefd0a96a3db0b5fee5d851b04ff57bc09304e669e84a"
+        },
+        "lean_global_20261012_generate_general_pb_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_general_pb_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06513876499957405,
+          "timeout_seconds": 540,
+          "log_sha256": "43df75a8e21d62219037eeb41d82018e54be24ef8709392572dbfb557f8453a8"
+        },
+        "lean_global_20261012_generate_general_pb_return_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/validation_028/sources/experiments/lean_global_20261012/generate_general_pb_return_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06519818000379018,
+          "timeout_seconds": 540,
+          "log_sha256": "aacc31d1c055a3e41b26eeb0d050dd4451941a8be64b7f4cd28df51e546b64ab"
+        },
+        "general_followthrough_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_followthrough_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03317230900574941,
+          "timeout_seconds": 540,
+          "log_sha256": "200e709917142970707155e1acc91ae8377b179122a39d58b4cda92ad37a616a"
+        },
+        "general_gh_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_gh_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03332115100056399,
+          "timeout_seconds": 540,
+          "log_sha256": "8a3107b300116862be4ee8dba2fb5a8cf433d994f0f5cb02668255f6cbe83503"
+        },
+        "general_gh_minimizers_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_gh_minimizers_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03288626400171779,
+          "timeout_seconds": 540,
+          "log_sha256": "96379cd085e591da84fe8dd30356f1c8effb8e73a71be978a73c009d0f5a9873"
+        },
+        "general_gh_integer_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_gh_integer_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03283277699665632,
+          "timeout_seconds": 540,
+          "log_sha256": "481a59bdb08e44656411e4c923adbabf413ffe6dbd8b086f995526bd5f3f7ec5"
+        },
+        "general_eventual_gh_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_eventual_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06484226400789339,
+          "timeout_seconds": 540,
+          "log_sha256": "f656709778f2df909a31945110f3c8500f4693896415ba6f56a7533fa21b851e"
+        },
+        "general_centered_profiles_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_profiles_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03295552599593066,
+          "timeout_seconds": 540,
+          "log_sha256": "c3b1b26ae59d7be5de03ad46d15b9d71dbc21b298d94b78bd2fe90a267e278e1"
+        },
+        "general_scalar_second_order_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_scalar_second_order_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032885641005123034,
+          "timeout_seconds": 540,
+          "log_sha256": "7d6b2837e77b4806a9eb269ab155f15bc58ea918919c3f92e75668f373e401fc"
+        },
+        "general_singular_ig_liminf_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_singular_liminf_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.0328060560132144,
+          "timeout_seconds": 540,
+          "log_sha256": "cae6c3d79c72cae9a4299c1916b51c6221414467fd0325081170fb3d53a3bb7e"
+        },
+        "general_minimizer_extraction_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_minimizer_extraction_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032823804998770356,
+          "timeout_seconds": 540,
+          "log_sha256": "1bc4290fbcdbce476dfc7920270591ddabe0ead224dfc354cd999dc32d570a73"
+        },
+        "general_singular_regularization_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_singular_regularization_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06498728100268636,
+          "timeout_seconds": 540,
+          "log_sha256": "c961bb7e442026a04c376b2cec7c53fb0368c8c382694c5012388fa8fced1599"
+        },
+        "general_rational_density_class_limit_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_rational_density_20261014/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06490361598844174,
+          "timeout_seconds": 540,
+          "log_sha256": "91f959a32ae45ae402f9ab4ed8806b3d9608f4b319269af515863ede1a47c79f"
+        },
+        "general_class_positivity_inverse_power_kernel_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_class_positivity_20261014/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06504803300776985,
+          "timeout_seconds": 540,
+          "log_sha256": "182a8511dc885ffa9957eab30afc5827e930d44240355f5e64995ca496bfe163"
+        },
+        "general_causal_horizon_minimax_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_causal_horizon_20261014/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.11501873198722024,
+          "timeout_seconds": 540,
+          "log_sha256": "a3923afde1acb92ecfd8ae5780a6ae741f5ee6b8b7434afc19a7525b68fcdf70"
+        },
+        "general_causal_robustness_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_causal_robustness_20261014/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06501771199691575,
+          "timeout_seconds": 540,
+          "log_sha256": "c1e417744fb926476d7f9c5f29d082903ad59f713cb8a3104d834f1ff8deb142"
+        }
+      },
+      "new_source_sha256": {
+        "formal/degree_six/DegreeSix/GeneralCausalStateEmbedding.lean": "466a0a6d50e6352a3f7daa73a90d4c8545180d782cfec02bc955e5d248793415",
+        "formal/degree_six/DegreeSix/GeneralCausalStateBudget.lean": "8e5469c66706624980f4c5c55d083372cb7129ccf0c99c516faa3fa00879b9e3",
+        "formal/degree_six/DegreeSix/GeneralCausalStability.lean": "2b0b963d3f5afbeccc40a09e8e96970a0e0554c38c8ef639fd0fa7cdd2d52cb5",
+        "formal/degree_six/DegreeSix/GeneralCausalRationalApproximation.lean": "838e6c4c294506629d1cad2bd8ea8ab2e95af31cfbadc46768ce9c4f047b62e7",
+        "formal/degree_six/DegreeSix/GeneralCausalRationalMinimax.lean": "007f943227a6d31f3ed721fd41098228879581e26275251742c8168f50780866",
+        "formal/degree_six/DegreeSix/GeneralCausalFiniteSeed.lean": "7109759b0f42317918b3876fdf5c769ee2f5d0e45a5dd8a62f34b08cdfbd619e",
+        "formal/degree_six/DegreeSix/GeneralCausalFiniteSeedMinimax.lean": "60c5edccc6f9e045796b98cee65cf1ed4e7a565f17ad262af143457c25c6bb6a"
+      },
+      "reviewed_inventory_sha256": "cf76a74f3260f9d6b5a1379b78f0d22809da5e76f150c947426e8bf3abf13688",
+      "freshly_recompiled_modules": 8,
+      "generation_checks": 49,
+      "goal_complete": false
+    },
+    "G043": {
+      "path": "experiments/lean_global_20261012/validation_043/verification.json",
+      "sha256": "f5325d9193a055f2aae879ae0ab45268dea98044f88cd6e46c447c21fe6633c9",
+      "status": "PASS_LEAN_GENERAL_PRIVATE_TESTER_REDUCTION",
+      "modules": 487,
+      "audited_declarations": 3137,
+      "new_audited_declarations": 71,
+      "source_inputs": 2117,
+      "generation": {
+        "degree_six_generate_certificates": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/generate_certificates.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03331582300597802,
+          "timeout_seconds": 540,
+          "log_sha256": "e37cbe7c31e502ba2e5354a6580e66e81abe654b258d6b84cad6a9951c7ba456"
+        },
+        "lean_coupling_20261012_generate_data": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_data.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03290784299315419,
+          "timeout_seconds": 540,
+          "log_sha256": "bbd2df08095acb5bf92b951f4e1a6bf0504661021d7a1d73db42fc23aa15bbda"
+        },
+        "lean_coupling_20261012_generate_signs": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_signs.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.0328524709912017,
+          "timeout_seconds": 540,
+          "log_sha256": "cb199fe164b47e11c53025274d5b8e969e3bf2dd4f7766ffcc50ce39a1d76fd5"
+        },
+        "lean_coupling_20261012_generate_stationarity": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_stationarity.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06486777099780738,
+          "timeout_seconds": 540,
+          "log_sha256": "4ea2d3eb1ff7878290bc5f89e064570e692bd3182f69893310141b1716dc74f2"
+        },
+        "lean_coupling_20261012_generate_dual": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_dual.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03267267599585466,
+          "timeout_seconds": 540,
+          "log_sha256": "85a94efd184c828fa83874b171a11959aa66a8eae530d57fe76ed38b9c2799c2"
+        },
+        "lean_coupling_20261012_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03289117899839766,
+          "timeout_seconds": 540,
+          "log_sha256": "be1a6c9111c6bd3466d66b8165ca0e993456aacdb3c3b5c45316b9ba0999b402"
+        },
+        "lean_profiles_20261012_generate_integer": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_profiles_20261012/generate_integer.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06496180499379989,
+          "timeout_seconds": 540,
+          "log_sha256": "2816955b7506ef0e777267fa8799eba8313815f494f468c5b581ad8d0de1cbe0"
+        },
+        "lean_profiles_20261012_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_profiles_20261012/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03288407900254242,
+          "timeout_seconds": 540,
+          "log_sha256": "03eefb25307b03b5824ece1a198ceac0200e2f3ad3aab0659dee2193f991e08d"
+        },
+        "lean_global_20261012_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032708619997720234,
+          "timeout_seconds": 540,
+          "log_sha256": "42ba849d50331602acbc615c97291fd89bacadc504c8c20e64bd0e68e48c3e9f"
+        },
+        "lean_global_20261012_generate_balancing_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_balancing_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032845827998244204,
+          "timeout_seconds": 540,
+          "log_sha256": "c18626e89004606a3691037cde6eca2ca04f20fcb282d3a6b6bf55f331ffc47a"
+        },
+        "lean_global_20261012_generate_global_pb_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_global_pb_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03280215999984648,
+          "timeout_seconds": 540,
+          "log_sha256": "b8a2bb6a801e489ebaa2d2e0f6bc6e87cb6a0cfe31bd0653900a4fdd87297491"
+        },
+        "lean_global_20261012_generate_tensor_objects_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_tensor_objects_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03294513199944049,
+          "timeout_seconds": 540,
+          "log_sha256": "157d3630a400ce7e73a17bb49ac07800135c0deaa86f23c261acdfea23831612"
+        },
+        "lean_global_20261012_generate_tensor_balancing_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_tensor_balancing_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03290672700677533,
+          "timeout_seconds": 540,
+          "log_sha256": "506f75f8e07d974cc52c8d30a732e083c0157809887b42292a1e107abca0a592"
+        },
+        "lean_global_20261012_generate_tensor_scalar_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_tensor_scalar_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.0327766749978764,
+          "timeout_seconds": 540,
+          "log_sha256": "ce83fbc63524472eebaeb5eb524c67eb0042a6e5ce41c13479072a82656b665d"
+        },
+        "lean_global_20261012_generate_cp_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_cp_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032677370007149875,
+          "timeout_seconds": 540,
+          "log_sha256": "ca79991f588fc2403c510e608ab1e3a2a8a9690831f154b809ea6463e2685b43"
+        },
+        "lean_global_20261012_generate_rounding_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_rounding_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03296988499641884,
+          "timeout_seconds": 540,
+          "log_sha256": "ef1bb5e557162ecb3f4ff63e315497015f1c0155e57affb16057a30a31b763c7"
+        },
+        "lean_global_20261012_generate_curvature_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_curvature_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032743411997216754,
+          "timeout_seconds": 540,
+          "log_sha256": "e50b20151ac77b7488345b773ee6af244d82e259d5b052f6fbe22e0d4e62604c"
+        },
+        "lean_global_20261012_generate_stability_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_stability_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032831918011652306,
+          "timeout_seconds": 540,
+          "log_sha256": "3c1f2fabea000f8c2a70740d549221d1a45ac445770327ac8900a8c0c20e31cb"
+        },
+        "lean_global_20261012_generate_smoothing_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_smoothing_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032879915001103655,
+          "timeout_seconds": 540,
+          "log_sha256": "6c7d7173b1ab4021cb0df4460e29cc1c780e412b953d0426dfea6208784e185d"
+        },
+        "lean_global_20261012_generate_centrality_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_centrality_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03264735599805135,
+          "timeout_seconds": 540,
+          "log_sha256": "fb820c4b6ddb1ec711eeefe61c35e118506c5b3e0c183f2a7ef00bdd41e944fb"
+        },
+        "lean_global_20261012_generate_individual_balance_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_individual_balance_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.0327721359935822,
+          "timeout_seconds": 540,
+          "log_sha256": "bfd9d024382e5cc82822944012ce0f95c7c1657b79d7a137a291f5036f7a06c3"
+        },
+        "lean_global_20261012_generate_amplitude_tests_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_amplitude_tests_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03288004299975,
+          "timeout_seconds": 540,
+          "log_sha256": "4e5445529fef534ac75b84644481a3339a3f50a78f7850023b5f6a7f90d2cb64"
+        },
+        "lean_global_20261012_generate_minimizer_extraction_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_minimizer_extraction_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03288207399600651,
+          "timeout_seconds": 540,
+          "log_sha256": "b9c8574de17268f4d1513149f606f325cea7eafcbc7be1433a6ceb3215983f27"
+        },
+        "lean_global_20261012_generate_positive_limit_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_positive_limit_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032726849007303827,
+          "timeout_seconds": 540,
+          "log_sha256": "6d2993662256035a33223a7961da35d9d7b4bc050baa1b29a50cd0b112c311e9"
+        },
+        "lean_global_20261012_generate_integer_minimum_limit_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_integer_minimum_limit_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032762766000814736,
+          "timeout_seconds": 540,
+          "log_sha256": "5c1796f0bbc320e09028191c85ec44fb6aabc652e48cb131b6a2efd93923fb6a"
+        },
+        "lean_global_20261012_generate_inverse_cube_causal_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_inverse_cube_causal_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032723427008022554,
+          "timeout_seconds": 540,
+          "log_sha256": "99cb4c65966c5e3f8cbb06bbf11e3ea04c6975fe02f1a993178c77747f7dee91"
+        },
+        "lean_global_20261012_generate_policy_mixture_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_policy_mixture_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03294448299857322,
+          "timeout_seconds": 540,
+          "log_sha256": "b0dd22123e3b7427fd5e5af822e7b16d376a3388f62faacfa5fd65c271f8c1e6"
+        },
+        "lean_global_20261012_generate_causal_normal_form_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_causal_normal_form_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03266342500864994,
+          "timeout_seconds": 540,
+          "log_sha256": "639578c2d01809fb4409cffc45db68b193cc3f58f25991d14cf83a876b839bee"
+        },
+        "lean_global_20261012_generate_causal_spectral_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_causal_spectral_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032740153998020105,
+          "timeout_seconds": 540,
+          "log_sha256": "e629bf050195330164dec9d307c9de9794613a0bc43f78c557d9214ede66d80f"
+        },
+        "lean_global_20261012_generate_causal_transport_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_causal_transport_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03310210599738639,
+          "timeout_seconds": 540,
+          "log_sha256": "f69e68aaf2f1b3f158e17461ab1f9056d2fbe3b6becc1f12e4b47fa8fb29afb4"
+        },
+        "lean_global_20261012_generate_hessian_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_hessian_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03298640299180988,
+          "timeout_seconds": 540,
+          "log_sha256": "b96564f21aa38bfbb5bf7a6bda40c8eb40715bd684e8fbac2a291da1ae3f7264"
+        },
+        "lean_global_20261012_generate_coordinate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_coordinate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032743283998570405,
+          "timeout_seconds": 540,
+          "log_sha256": "303b4f9f93c36af565fd73c06b21df1c56ef9969b6411bc4133fb019cbadb4a9"
+        },
+        "lean_global_20261012_generate_taylor_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_taylor_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032804567003040574,
+          "timeout_seconds": 540,
+          "log_sha256": "130c4baa9a372e24948fefd0a96a3db0b5fee5d851b04ff57bc09304e669e84a"
+        },
+        "lean_global_20261012_generate_general_pb_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_general_pb_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03300488799868617,
+          "timeout_seconds": 540,
+          "log_sha256": "43df75a8e21d62219037eeb41d82018e54be24ef8709392572dbfb557f8453a8"
+        },
+        "lean_global_20261012_generate_general_pb_return_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/validation_028/sources/experiments/lean_global_20261012/generate_general_pb_return_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06475611300265882,
+          "timeout_seconds": 540,
+          "log_sha256": "aacc31d1c055a3e41b26eeb0d050dd4451941a8be64b7f4cd28df51e546b64ab"
+        },
+        "general_followthrough_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_followthrough_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03293980700254906,
+          "timeout_seconds": 540,
+          "log_sha256": "200e709917142970707155e1acc91ae8377b179122a39d58b4cda92ad37a616a"
+        },
+        "general_gh_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_gh_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.0328060669999104,
+          "timeout_seconds": 540,
+          "log_sha256": "8a3107b300116862be4ee8dba2fb5a8cf433d994f0f5cb02668255f6cbe83503"
+        },
+        "general_gh_minimizers_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_gh_minimizers_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03291662300762255,
+          "timeout_seconds": 540,
+          "log_sha256": "96379cd085e591da84fe8dd30356f1c8effb8e73a71be978a73c009d0f5a9873"
+        },
+        "general_gh_integer_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_gh_integer_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03266892800456844,
+          "timeout_seconds": 540,
+          "log_sha256": "481a59bdb08e44656411e4c923adbabf413ffe6dbd8b086f995526bd5f3f7ec5"
+        },
+        "general_eventual_gh_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_eventual_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.0650266019947594,
+          "timeout_seconds": 540,
+          "log_sha256": "f656709778f2df909a31945110f3c8500f4693896415ba6f56a7533fa21b851e"
+        },
+        "general_centered_profiles_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_profiles_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.033016339992173016,
+          "timeout_seconds": 540,
+          "log_sha256": "c3b1b26ae59d7be5de03ad46d15b9d71dbc21b298d94b78bd2fe90a267e278e1"
+        },
+        "general_scalar_second_order_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_scalar_second_order_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03281078499276191,
+          "timeout_seconds": 540,
+          "log_sha256": "7d6b2837e77b4806a9eb269ab155f15bc58ea918919c3f92e75668f373e401fc"
+        },
+        "general_singular_ig_liminf_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_singular_liminf_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.0328012999962084,
+          "timeout_seconds": 540,
+          "log_sha256": "cae6c3d79c72cae9a4299c1916b51c6221414467fd0325081170fb3d53a3bb7e"
+        },
+        "general_minimizer_extraction_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_minimizer_extraction_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.0328942819905933,
+          "timeout_seconds": 540,
+          "log_sha256": "1bc4290fbcdbce476dfc7920270591ddabe0ead224dfc354cd999dc32d570a73"
+        },
+        "general_singular_regularization_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_singular_regularization_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06501575899892487,
+          "timeout_seconds": 540,
+          "log_sha256": "c961bb7e442026a04c376b2cec7c53fb0368c8c382694c5012388fa8fced1599"
+        },
+        "general_rational_density_class_limit_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_rational_density_20261014/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06493312699603848,
+          "timeout_seconds": 540,
+          "log_sha256": "91f959a32ae45ae402f9ab4ed8806b3d9608f4b319269af515863ede1a47c79f"
+        },
+        "general_class_positivity_inverse_power_kernel_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_class_positivity_20261014/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06490125399432145,
+          "timeout_seconds": 540,
+          "log_sha256": "182a8511dc885ffa9957eab30afc5827e930d44240355f5e64995ca496bfe163"
+        },
+        "general_causal_horizon_minimax_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_causal_horizon_20261014/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.11516440099512693,
+          "timeout_seconds": 540,
+          "log_sha256": "a3923afde1acb92ecfd8ae5780a6ae741f5ee6b8b7434afc19a7525b68fcdf70"
+        },
+        "general_causal_robustness_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_causal_robustness_20261014/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06493187299929559,
+          "timeout_seconds": 540,
+          "log_sha256": "c1e417744fb926476d7f9c5f29d082903ad59f713cb8a3104d834f1ff8deb142"
+        },
+        "general_private_tester_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_private_tester_20261014/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06507105700438842,
+          "timeout_seconds": 540,
+          "log_sha256": "c4d24da60630439a620cabb180662113c94c26d9fb5dbee406bbb98f10e96f5d"
+        }
+      },
+      "new_source_sha256": {
+        "formal/degree_six/DegreeSix/GeneralCausalPolicyFactorization.lean": "f4cf395e935d02b7845f7c02bf3fd5c01f504bd015291ddd849e77f9876d6294",
+        "formal/degree_six/DegreeSix/GeneralCausalTableRealization.lean": "5a165f10a70a6733a254245cc3cee5e20b2c949a9d2c14aa984bd34d169d5f62",
+        "formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean": "6d91d28eb43c6973b8899ac265b1a705fdde02494264ff14e83d474e227d47b9",
+        "formal/degree_six/DegreeSix/FiniteMeasureDistribution.lean": "232417a40c025dcb8f143179ee8d3b0abd5864f9330761c989623aeb6138a396",
+        "formal/degree_six/DegreeSix/FiniteDistributionMeasure.lean": "7707faec6a97cd44976f69ee6aae0970f06e03a8aaad42984339f3dfa360badf",
+        "formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean": "3b5466c1302cbce934e212ae4313672c908b719643f46ecb53359e769b2e3805",
+        "formal/degree_six/DegreeSix/GeneralCausalMeasurableMinimax.lean": "51faa5de42358110c5c24f1ea78ed355503aa3ad6ff8fc3a4cfccd2caf3e53a7",
+        "formal/degree_six/DegreeSix/GeneralCausalRobustTerminal.lean": "a837f4a9a820dfea0387eb1e272f1f576bc3043e68441b3c8e685b9d7e9511d5"
+      },
+      "reviewed_inventory_sha256": "6c91711f2d1fbd3f0a131c39965b34f974523a0d6cd5f3324c5eabd39ec36c47",
+      "freshly_recompiled_modules": 9,
+      "generation_checks": 50,
+      "goal_complete": false
+    },
+    "G044": {
+      "path": "experiments/lean_global_20261012/validation_044/verification.json",
+      "sha256": "3443bcc7bd2ea2a109035a1a2c6e7685c88d029624682d29d16293d4ac55644b",
+      "status": "PASS_LEAN_GENERAL_D6_CLASS_CONSTANT_BRIDGE",
+      "modules": 489,
+      "audited_declarations": 3144,
+      "new_audited_declarations": 7,
+      "source_inputs": 2150,
+      "generation": {
+        "degree_six_generate_certificates": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/generate_certificates.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06492310100293253,
+          "timeout_seconds": 540,
+          "log_sha256": "e37cbe7c31e502ba2e5354a6580e66e81abe654b258d6b84cad6a9951c7ba456"
+        },
+        "lean_coupling_20261012_generate_data": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_data.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03302299400093034,
+          "timeout_seconds": 540,
+          "log_sha256": "bbd2df08095acb5bf92b951f4e1a6bf0504661021d7a1d73db42fc23aa15bbda"
+        },
+        "lean_coupling_20261012_generate_signs": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_signs.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03308674400614109,
+          "timeout_seconds": 540,
+          "log_sha256": "cb199fe164b47e11c53025274d5b8e969e3bf2dd4f7766ffcc50ce39a1d76fd5"
+        },
+        "lean_coupling_20261012_generate_stationarity": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_stationarity.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06504117700387724,
+          "timeout_seconds": 540,
+          "log_sha256": "4ea2d3eb1ff7878290bc5f89e064570e692bd3182f69893310141b1716dc74f2"
+        },
+        "lean_coupling_20261012_generate_dual": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_dual.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03315159698831849,
+          "timeout_seconds": 540,
+          "log_sha256": "85a94efd184c828fa83874b171a11959aa66a8eae530d57fe76ed38b9c2799c2"
+        },
+        "lean_coupling_20261012_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03275847400072962,
+          "timeout_seconds": 540,
+          "log_sha256": "be1a6c9111c6bd3466d66b8165ca0e993456aacdb3c3b5c45316b9ba0999b402"
+        },
+        "lean_profiles_20261012_generate_integer": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_profiles_20261012/generate_integer.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06488789699506015,
+          "timeout_seconds": 540,
+          "log_sha256": "2816955b7506ef0e777267fa8799eba8313815f494f468c5b581ad8d0de1cbe0"
+        },
+        "lean_profiles_20261012_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_profiles_20261012/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03301609499612823,
+          "timeout_seconds": 540,
+          "log_sha256": "03eefb25307b03b5824ece1a198ceac0200e2f3ad3aab0659dee2193f991e08d"
+        },
+        "lean_global_20261012_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03276935299800243,
+          "timeout_seconds": 540,
+          "log_sha256": "42ba849d50331602acbc615c97291fd89bacadc504c8c20e64bd0e68e48c3e9f"
+        },
+        "lean_global_20261012_generate_balancing_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_balancing_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03283043100964278,
+          "timeout_seconds": 540,
+          "log_sha256": "c18626e89004606a3691037cde6eca2ca04f20fcb282d3a6b6bf55f331ffc47a"
+        },
+        "lean_global_20261012_generate_global_pb_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_global_pb_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03296428199973889,
+          "timeout_seconds": 540,
+          "log_sha256": "b8a2bb6a801e489ebaa2d2e0f6bc6e87cb6a0cfe31bd0653900a4fdd87297491"
+        },
+        "lean_global_20261012_generate_tensor_objects_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_tensor_objects_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.033037731001968496,
+          "timeout_seconds": 540,
+          "log_sha256": "157d3630a400ce7e73a17bb49ac07800135c0deaa86f23c261acdfea23831612"
+        },
+        "lean_global_20261012_generate_tensor_balancing_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_tensor_balancing_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03261208499316126,
+          "timeout_seconds": 540,
+          "log_sha256": "506f75f8e07d974cc52c8d30a732e083c0157809887b42292a1e107abca0a592"
+        },
+        "lean_global_20261012_generate_tensor_scalar_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_tensor_scalar_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032827935996465385,
+          "timeout_seconds": 540,
+          "log_sha256": "ce83fbc63524472eebaeb5eb524c67eb0042a6e5ce41c13479072a82656b665d"
+        },
+        "lean_global_20261012_generate_cp_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_cp_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03297797999402974,
+          "timeout_seconds": 540,
+          "log_sha256": "ca79991f588fc2403c510e608ab1e3a2a8a9690831f154b809ea6463e2685b43"
+        },
+        "lean_global_20261012_generate_rounding_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_rounding_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03296120199956931,
+          "timeout_seconds": 540,
+          "log_sha256": "ef1bb5e557162ecb3f4ff63e315497015f1c0155e57affb16057a30a31b763c7"
+        },
+        "lean_global_20261012_generate_curvature_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_curvature_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03292391198920086,
+          "timeout_seconds": 540,
+          "log_sha256": "e50b20151ac77b7488345b773ee6af244d82e259d5b052f6fbe22e0d4e62604c"
+        },
+        "lean_global_20261012_generate_stability_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_stability_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03297260899853427,
+          "timeout_seconds": 540,
+          "log_sha256": "3c1f2fabea000f8c2a70740d549221d1a45ac445770327ac8900a8c0c20e31cb"
+        },
+        "lean_global_20261012_generate_smoothing_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_smoothing_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.033050992991775274,
+          "timeout_seconds": 540,
+          "log_sha256": "6c7d7173b1ab4021cb0df4460e29cc1c780e412b953d0426dfea6208784e185d"
+        },
+        "lean_global_20261012_generate_centrality_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_centrality_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032583847001660615,
+          "timeout_seconds": 540,
+          "log_sha256": "fb820c4b6ddb1ec711eeefe61c35e118506c5b3e0c183f2a7ef00bdd41e944fb"
+        },
+        "lean_global_20261012_generate_individual_balance_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_individual_balance_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032808831994771026,
+          "timeout_seconds": 540,
+          "log_sha256": "bfd9d024382e5cc82822944012ce0f95c7c1657b79d7a137a291f5036f7a06c3"
+        },
+        "lean_global_20261012_generate_amplitude_tests_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_amplitude_tests_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03305049199843779,
+          "timeout_seconds": 540,
+          "log_sha256": "4e5445529fef534ac75b84644481a3339a3f50a78f7850023b5f6a7f90d2cb64"
+        },
+        "lean_global_20261012_generate_minimizer_extraction_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_minimizer_extraction_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03286153498629574,
+          "timeout_seconds": 540,
+          "log_sha256": "b9c8574de17268f4d1513149f606f325cea7eafcbc7be1433a6ceb3215983f27"
+        },
+        "lean_global_20261012_generate_positive_limit_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_positive_limit_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.032588129994110204,
+          "timeout_seconds": 540,
+          "log_sha256": "6d2993662256035a33223a7961da35d9d7b4bc050baa1b29a50cd0b112c311e9"
+        },
+        "lean_global_20261012_generate_integer_minimum_limit_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_integer_minimum_limit_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.0328449630032992,
+          "timeout_seconds": 540,
+          "log_sha256": "5c1796f0bbc320e09028191c85ec44fb6aabc652e48cb131b6a2efd93923fb6a"
+        },
+        "lean_global_20261012_generate_inverse_cube_causal_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_inverse_cube_causal_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03292933800548781,
+          "timeout_seconds": 540,
+          "log_sha256": "99cb4c65966c5e3f8cbb06bbf11e3ea04c6975fe02f1a993178c77747f7dee91"
+        },
+        "lean_global_20261012_generate_policy_mixture_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_policy_mixture_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03286999299598392,
+          "timeout_seconds": 540,
+          "log_sha256": "b0dd22123e3b7427fd5e5af822e7b16d376a3388f62faacfa5fd65c271f8c1e6"
+        },
+        "lean_global_20261012_generate_causal_normal_form_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_causal_normal_form_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03297981500509195,
+          "timeout_seconds": 540,
+          "log_sha256": "639578c2d01809fb4409cffc45db68b193cc3f58f25991d14cf83a876b839bee"
+        },
+        "lean_global_20261012_generate_causal_spectral_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_causal_spectral_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03283170198847074,
+          "timeout_seconds": 540,
+          "log_sha256": "e629bf050195330164dec9d307c9de9794613a0bc43f78c557d9214ede66d80f"
+        },
+        "lean_global_20261012_generate_causal_transport_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_causal_transport_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03277881199028343,
+          "timeout_seconds": 540,
+          "log_sha256": "f69e68aaf2f1b3f158e17461ab1f9056d2fbe3b6becc1f12e4b47fa8fb29afb4"
+        },
+        "lean_global_20261012_generate_hessian_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_hessian_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03280886900029145,
+          "timeout_seconds": 540,
+          "log_sha256": "b96564f21aa38bfbb5bf7a6bda40c8eb40715bd684e8fbac2a291da1ae3f7264"
+        },
+        "lean_global_20261012_generate_coordinate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_coordinate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03276527200068813,
+          "timeout_seconds": 540,
+          "log_sha256": "303b4f9f93c36af565fd73c06b21df1c56ef9969b6411bc4133fb019cbadb4a9"
+        },
+        "lean_global_20261012_generate_taylor_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_taylor_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03303458300069906,
+          "timeout_seconds": 540,
+          "log_sha256": "130c4baa9a372e24948fefd0a96a3db0b5fee5d851b04ff57bc09304e669e84a"
+        },
+        "lean_global_20261012_generate_general_pb_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_general_pb_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06499995900958311,
+          "timeout_seconds": 540,
+          "log_sha256": "43df75a8e21d62219037eeb41d82018e54be24ef8709392572dbfb557f8453a8"
+        },
+        "lean_global_20261012_generate_general_pb_return_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/validation_028/sources/experiments/lean_global_20261012/generate_general_pb_return_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.0648919680097606,
+          "timeout_seconds": 540,
+          "log_sha256": "aacc31d1c055a3e41b26eeb0d050dd4451941a8be64b7f4cd28df51e546b64ab"
+        },
+        "general_followthrough_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_followthrough_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03288728900952265,
+          "timeout_seconds": 540,
+          "log_sha256": "200e709917142970707155e1acc91ae8377b179122a39d58b4cda92ad37a616a"
+        },
+        "general_gh_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_gh_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03299842801061459,
+          "timeout_seconds": 540,
+          "log_sha256": "8a3107b300116862be4ee8dba2fb5a8cf433d994f0f5cb02668255f6cbe83503"
+        },
+        "general_gh_minimizers_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_gh_minimizers_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03280129200720694,
+          "timeout_seconds": 540,
+          "log_sha256": "96379cd085e591da84fe8dd30356f1c8effb8e73a71be978a73c009d0f5a9873"
+        },
+        "general_gh_integer_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_gh_integer_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03284215299936477,
+          "timeout_seconds": 540,
+          "log_sha256": "481a59bdb08e44656411e4c923adbabf413ffe6dbd8b086f995526bd5f3f7ec5"
+        },
+        "general_eventual_gh_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_eventual_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06490975599444937,
+          "timeout_seconds": 540,
+          "log_sha256": "f656709778f2df909a31945110f3c8500f4693896415ba6f56a7533fa21b851e"
+        },
+        "general_centered_profiles_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_profiles_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03286659900913946,
+          "timeout_seconds": 540,
+          "log_sha256": "c3b1b26ae59d7be5de03ad46d15b9d71dbc21b298d94b78bd2fe90a267e278e1"
+        },
+        "general_scalar_second_order_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_scalar_second_order_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03292207598860841,
+          "timeout_seconds": 540,
+          "log_sha256": "7d6b2837e77b4806a9eb269ab155f15bc58ea918919c3f92e75668f373e401fc"
+        },
+        "general_singular_ig_liminf_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_singular_liminf_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03289971699996386,
+          "timeout_seconds": 540,
+          "log_sha256": "cae6c3d79c72cae9a4299c1916b51c6221414467fd0325081170fb3d53a3bb7e"
+        },
+        "general_minimizer_extraction_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_minimizer_extraction_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.03292861400404945,
+          "timeout_seconds": 540,
+          "log_sha256": "1bc4290fbcdbce476dfc7920270591ddabe0ead224dfc354cd999dc32d570a73"
+        },
+        "general_singular_regularization_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_singular_regularization_20261013/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06466333800926805,
+          "timeout_seconds": 540,
+          "log_sha256": "c961bb7e442026a04c376b2cec7c53fb0368c8c382694c5012388fa8fced1599"
+        },
+        "general_rational_density_class_limit_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_rational_density_20261014/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06499060599890072,
+          "timeout_seconds": 540,
+          "log_sha256": "91f959a32ae45ae402f9ab4ed8806b3d9608f4b319269af515863ede1a47c79f"
+        },
+        "general_class_positivity_inverse_power_kernel_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_class_positivity_20261014/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06483012999524362,
+          "timeout_seconds": 540,
+          "log_sha256": "182a8511dc885ffa9957eab30afc5827e930d44240355f5e64995ca496bfe163"
+        },
+        "general_causal_horizon_minimax_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_causal_horizon_20261014/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.11514937900938094,
+          "timeout_seconds": 540,
+          "log_sha256": "a3923afde1acb92ecfd8ae5780a6ae741f5ee6b8b7434afc19a7525b68fcdf70"
+        },
+        "general_causal_robustness_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_causal_robustness_20261014/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.0652771620079875,
+          "timeout_seconds": 540,
+          "log_sha256": "c1e417744fb926476d7f9c5f29d082903ad59f713cb8a3104d834f1ff8deb142"
+        },
+        "general_private_tester_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_private_tester_20261014/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06517948900000192,
+          "timeout_seconds": 540,
+          "log_sha256": "c4d24da60630439a620cabb180662113c94c26d9fb5dbee406bbb98f10e96f5d"
+        },
+        "general_d6_class_constant_generate_audit": {
+          "command": [
+            "python3",
+            "-B",
+            "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_general_d6_class_bridge_20261014/generate_audit.py",
+            "--check"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.06503289499960374,
+          "timeout_seconds": 540,
+          "log_sha256": "c26247d847a7b45af39564dbec290b0cf292ac7c87e6177200ca803169f8aac1"
+        }
+      },
+      "new_source_sha256": {
+        "formal/degree_six/DegreeSix/GeneralD6ClassConstant.lean": "0d8b24c52115621bf39136b47ca98780c200cc0843aeaf1a18d49f5abf29bead"
+      },
+      "reviewed_inventory_sha256": "be25023688ee61442c68bbe28660e67cd641d2e168d5972c72ed0814e0d60be1",
+      "freshly_recompiled_modules": 2,
+      "generation_checks": 51,
+      "goal_complete": false,
+      "full_lab_solved": false
+    }
+  },
+  "stale_excerpts_and_replacement_guidance": [
+    {
+      "location": "main_v0_18.tex:36–37",
+      "classification": "statut de version historique, périmé s’il est recopié dans v0.19",
+      "excerpt": "« synchronisée avec le certificat Lean G041 accepté »; le paragraphe ne couvre pas G042–G044.",
+      "replacement_guidance": "Dans v0.19, remplacer le paragraphe de statut, ne pas modifier l’archive v0.18. Décrire les contributions G042–G044 avec certificats vérifiés; déclarer séparément la validation éditoriale/PDF propre à v0.19 comme en attente jusqu’à sa vraie vérification. Conserver les 196 identifiants Lean de v0.18, les 14 énoncés, 13 preuves et 15 références déjà préservés."
+    },
+    {
+      "location": "main_v0_18.tex:827–839",
+      "classification": "instantané historique G032 à préserver, mais à dater explicitement",
+      "excerpt": "« FCL-062 reste partiel pour le succès causal général. »",
+      "replacement_guidance": "Conserver comme statut au gel G032. Dans le statut courant, indiquer que G041 formalise désormais le succès robuste et une réalisation causale commune sous l’interface originale à action neutre. Ne pas déclarer FCL-062 entier clos sans auditer séparément la clause historique de construction cyclique."
+    },
+    {
+      "location": "main_v0_18.tex:1248–1250",
+      "classification": "statut causal courant devenu faux",
+      "excerpt": "« identifier M_q^{-T} à un succès robuste général reste l’obligation causale FCL-073 »",
+      "replacement_guidance": "Remplacer par le raccord G041 : pour le contrat neutre, s_q=M_q^{-T} et le minimax TV vaut 1−M_q^{-T}; les limites causales sont les déficits du vrai succès. Préciser les hypothèses m>0, T≥2 et cardinalité |L|=mq+r. G043 étend le quantificateur aux testeurs à graines mesurables."
+    },
+    {
+      "location": "main_v0_18.tex:1256–1257",
+      "classification": "provenance incomplète",
+      "excerpt": "La liste de validations s’arrête à G040.",
+      "replacement_guidance": "Ajouter les chemins des certificats G041, G042, G043 et G044, leurs inventaires de déclarations sélectionnées et leurs empreintes; maintenir les anciennes clés et leur portée historique."
+    },
+    {
+      "location": "main_v0_18.tex:1261",
+      "classification": "résumé incomplet depuis G043",
+      "excerpt": "« Les variantes formelles couvrent aussi les graines privées indépendantes de testeurs avec fibres de tables mesurables. »",
+      "replacement_guidance": "Décrire le pushforward mesurable vers les tables finies, l’intégration des vraies lois conditionnelles préfixe/état/transcript/préparation, l’intégrabilité et la bornitude dérivées, et la même politique avant M/i/ρ. Définir l’erreur comme TV des lois intégrées, jamais comme E[TV]. Dire explicitement que Ω×paths n’est pas construit et que la mémoire privée arbitrairement mise à jour reste hors portée."
+    },
+    {
+      "location": "main_v0_18.tex:1264–1429",
+      "classification": "section complète seulement jusqu’à G041",
+      "excerpt": "Le titre et le tableau identifient le pont causal à G041 et n’indexent que les signatures G041.",
+      "replacement_guidance": "Garder la preuve et le contrat G041, mais refondre le titre/tableau pour couvrir G041–G044 en sous-portées claires : budget≤m/padding et stabilité/rationalisation G042; tables et graines mesurables G043; identification de la constante de classe D6 G044. Inclure les hypothèses, limites de portée et certificats par bloc, au lieu de poser un simple appendice détaché."
+    },
+    {
+      "location": "main_v0_18.tex:1431–1445",
+      "classification": "frontière courante devenue fausse et sous-décrite",
+      "excerpt": "« le seul raccord causal nouveau ... est celui de cette section »; « les claims intégraux FCL-073 et FCL-075 ... exigent leurs propres contrôles ».",
+      "replacement_guidance": "Remplacer tout le paragraphe par l’état audité G044 : FCL-073/075 sont formalisés dans leur contrat original fixé m,T≥2, 0<r<m, avec toutes les obligations mathématiques originales vérifiées; préciser machine commune, action avant observation, m états persistants, période suffisante et portée par classe. Distinguer les extensions toujours ouvertes et l’IG.1/IG.2 historique non identifié. Garder les réserves de nouveauté et d’antériorité."
+    },
+    {
+      "location": "main_v0_18.tex:1447–1450",
+      "classification": "résumé courant mélangé à une chronique et devenu contradictoire",
+      "excerpt": "« FCL-062 reste partiel : son succès robuste et sa réalisation causale générale ne sont pas formalisés »; « FCL-073 reste partiel »; « FCL-075 reste partiel »; « FCL-073 et FCL-075 intégraux restent ouverts ».",
+      "replacement_guidance": "Remplacer le bloc de frontière courante. G041 ferme la lacune de succès robuste/réalisation commune pour le contrat; laisser la construction cyclique distincte de FCL-062 sans statut clos non justifié. G042–G043 ferment la rationalisation normalisée et les graines mesurables dans leur portée. G044 identifie C_s=γE seulement pour s<P possédant un témoin q0 mod P=s et q0 mod45=7, avec γ=2025/524288; les déficits valent 3γE puisque T=3. Ne jamais affirmer période minimale, égalité des classes incompatibles ou constantes communes à toutes les classes."
+    },
+    {
+      "location": "main_v0_18.tex:1450",
+      "classification": "statut actuel périmé; chronologie G036–G040 correcte",
+      "excerpt": "La chronologie G036–G040 est suivie de « FCL-073 et FCL-075 intégraux restent ouverts ».",
+      "replacement_guidance": "Conserver la chronologie en la marquant comme historique au gel G040, puis remplacer la phrase finale par le statut original fermé après G044 et les extensions de labo qui restent ouvertes."
+    },
+    {
+      "location": "main_v0_18.tex:1454",
+      "classification": "phrase historique G028 à dater, une partie du statut ayant changé",
+      "excerpt": "« les résultats opérationnels généraux hors D6 restent ouverts »",
+      "replacement_guidance": "Conserver les limitations PB à petit q et autres résultats qui demeurent ouverts, mais qualifier explicitement la phrase comme état de G028; mettre à jour l’état courant, car G041 formalise le minimax opérationnel général du contrat original."
+    },
+    {
+      "location": "main_v0_18.tex:1456",
+      "classification": "chronologie exacte mais conclusion actuelle incomplète",
+      "excerpt": "« G039 établit les deux bornes ... aucune ... conclusion causale générale n’en découle. »",
+      "replacement_guidance": "Garder la portée exacte de G038/G039 et éviter de leur attribuer un résultat causal; préciser dans le statut courant que ce pont séparé est arrivé avec G041. La finitude universelle de toutes les énergies IG ne doit toujours pas être affirmée."
+    }
+  ],
+  "selected_new_lean_identifiers": {
+    "DegreeSix.GeneralCausal.exists_pad_machine_all_laws": {
+      "module": "formal/degree_six/DegreeSix/GeneralCausalStateEmbedding.lean",
+      "certificate": "experiments/lean_global_20261012/validation_042/verification.json",
+      "certificate_sha256": "559898e8ddbf0cb70623566ce58970d1a28dc382118defaa7f4e444d8bcc862f",
+      "source_sha256": "466a0a6d50e6352a3f7daa73a90d4c8545180d782cfec02bc955e5d248793415",
+      "hypotheses_and_scope": "Transport exact des préfixes, transcripts et lois de préparation depuis tout espace d’états fini de cardinal ≤ m vers Fin m; pas d’hypothèse de réponse neutre pour le padding.",
+      "relevance_to_manuscript": "La machine paddée conserve les lois pour chaque préparation et politique avant leur quantification."
+    },
+    "DegreeSix.GeneralCausal.budget_preparation_minimax_eq_exact": {
+      "module": "formal/degree_six/DegreeSix/GeneralCausalStateBudget.lean",
+      "certificate": "experiments/lean_global_20261012/validation_042/verification.json",
+      "certificate_sha256": "559898e8ddbf0cb70623566ce58970d1a28dc382118defaa7f4e444d8bcc862f",
+      "source_sha256": "8e5469c66706624980f4c5c55d083372cb7129ccf0c99c516faa3fa00879b9e3",
+      "hypotheses_and_scope": "Égalité entre l’infimum sur l’union des budgets k≤m et le budget exact Fin m; hypothèses de finitude des types sous-jacentes.",
+      "relevance_to_manuscript": "La loi des états et le budget d’au plus m sont réellement le domaine, non une paraphrase du budget exact."
+    },
+    "DegreeSix.GeneralCausal.preparation_tv_le": {
+      "module": "formal/degree_six/DegreeSix/GeneralCausalStability.lean",
+      "certificate": "experiments/lean_global_20261012/validation_042/verification.json",
+      "certificate_sha256": "559898e8ddbf0cb70623566ce58970d1a28dc382118defaa7f4e444d8bcc862f",
+      "source_sha256": "2b0b963d3f5afbeccc40a09e8e96970a0e0554c38c8ef639fd0fa7cdd2d52cb5",
+      "hypotheses_and_scope": "État initial à TV ≤ α et chaque noyau conjoint observation/état suivant à TV ≤ β; horizons finis et machine/politique identiques.",
+      "relevance_to_manuscript": "La borne de variation des lois de préparation/transcripts est α+Tβ, uniforme en préparation et politique comportementale."
+    },
+    "DegreeSix.GeneralCausal.exists_rational_machine_uniform_approx": {
+      "module": "formal/degree_six/DegreeSix/GeneralCausalRationalApproximation.lean",
+      "certificate": "experiments/lean_global_20261012/validation_042/verification.json",
+      "certificate_sha256": "559898e8ddbf0cb70623566ce58970d1a28dc382118defaa7f4e444d8bcc862f",
+      "source_sha256": "838e6c4c294506629d1cad2bd8ea8ab2e95af31cfbadc46768ce9c4f047b62e7",
+      "hypotheses_and_scope": "Machine réelle sur types finis; ε>0. Chaque ligne encodage/transition est un vrai vecteur de probabilité.",
+      "relevance_to_manuscript": "Construit une machine rationnelle normalisée, conserve exactement les zéros de support et approxime uniformément toutes préparations et politiques."
+    },
+    "DegreeSix.GeneralCausal.rational_minimax_eq_real": {
+      "module": "formal/degree_six/DegreeSix/GeneralCausalRationalMinimax.lean",
+      "certificate": "experiments/lean_global_20261012/validation_042/verification.json",
+      "certificate_sha256": "559898e8ddbf0cb70623566ce58970d1a28dc382118defaa7f4e444d8bcc862f",
+      "source_sha256": "007f943227a6d31f3ed721fd41098228879581e26275251742c8168f50780866",
+      "hypotheses_and_scope": "m>0, T≥2, |L|=mq+r, réponse avec action neutre; domaine exact Fin m et noyaux réels/rationnels normalisés.",
+      "relevance_to_manuscript": "Égalité des vrais infimums rationnel et réel; aucune atteinte rationnelle générale n’en découle."
+    },
+    "DegreeSix.GeneralCausal.finite_seed_minimax_attained": {
+      "module": "formal/degree_six/DegreeSix/GeneralCausalFiniteSeedMinimax.lean",
+      "certificate": "experiments/lean_global_20261012/validation_042/verification.json",
+      "certificate_sha256": "559898e8ddbf0cb70623566ce58970d1a28dc382118defaa7f4e444d8bcc862f",
+      "source_sha256": "60c5edccc6f9e045796b98cee65cf1ed4e7a565f17ad262af143457c25c6bb6a",
+      "hypotheses_and_scope": "Graine privée finie indépendante intégrée dans le testeur; m>0, T≥2, card L=mq+r, réponse à action neutre.",
+      "relevance_to_manuscript": "Historique G042 sur graines finies; G043 le généralise aux espaces de probabilité mesurables."
+    },
+    "DegreeSix.GeneralCausal.prefixLaw_factorization": {
+      "module": "formal/degree_six/DegreeSix/GeneralCausalPolicyFactorization.lean",
+      "certificate": "experiments/lean_global_20261012/validation_043/verification.json",
+      "certificate_sha256": "f5325d9193a055f2aae879ae0ab45268dea98044f88cd6e46c447c21fe6633c9",
+      "source_sha256": "f4cf395e935d02b7845f7c02bf3fd5c01f504bd015291ddd849e77f9876d6294",
+      "hypotheses_and_scope": "État, actions et observations de types finis; loi de préfixe causale déjà définie par la récursion jointe, action avant observation.",
+      "relevance_to_manuscript": "La vraie loi préfixe/état se factorise en poids de réalisation du testeur et poids interventional de l’environnement."
+    },
+    "DegreeSix.GeneralCausal.compatibleWeight_mul_policyFromTables": {
+      "module": "formal/degree_six/DegreeSix/GeneralCausalTableRealization.lean",
+      "certificate": "experiments/lean_global_20261012/validation_043/verification.json",
+      "certificate_sha256": "f5325d9193a055f2aae879ae0ab45268dea98044f88cd6e46c447c21fe6633c9",
+      "source_sha256": "5a165f10a70a6733a254245cc3cee5e20b2c949a9d2c14aa984bd34d169d5f62",
+      "hypotheses_and_scope": "Distribution normalisée sur tables déterministes finies, action de repli a0 et histoire publique de décisions.",
+      "relevance_to_manuscript": "Identité W·π=V; la construction traite aussi W=0 et n’ajoute pas [Nonempty O]."
+    },
+    "DegreeSix.GeneralCausal.prefixLaw_policyFromTables": {
+      "module": "formal/degree_six/DegreeSix/GeneralCausalTableRealization.lean",
+      "certificate": "experiments/lean_global_20261012/validation_043/verification.json",
+      "certificate_sha256": "f5325d9193a055f2aae879ae0ab45268dea98044f88cd6e46c447c21fe6633c9",
+      "source_sha256": "5a165f10a70a6733a254245cc3cee5e20b2c949a9d2c14aa984bd34d169d5f62",
+      "hypotheses_and_scope": "Machine à état fini; mélange fini de tables contingentes et action de repli a0.",
+      "relevance_to_manuscript": "Une seule politique comportementale reproduit chaque loi préfixe/état du mélange de tables."
+    },
+    "DegreeSix.GeneralCausal.preparationLaw_policyFromTables": {
+      "module": "formal/degree_six/DegreeSix/GeneralCausalTableRealization.lean",
+      "certificate": "experiments/lean_global_20261012/validation_043/verification.json",
+      "certificate_sha256": "f5325d9193a055f2aae879ae0ab45268dea98044f88cd6e46c447c21fe6633c9",
+      "source_sha256": "5a165f10a70a6733a254245cc3cee5e20b2c949a9d2c14aa984bd34d169d5f62",
+      "hypotheses_and_scope": "Types finis; loi quelconque de préparation et mélange fini de tables contingentes.",
+      "relevance_to_manuscript": "Même politique pour toutes les préparations; les noyaux de la machine restent indépendants de la table latente."
+    },
+    "DegreeSix.GeneralCausal.prefixLaw_eq_tableProductMixture": {
+      "module": "formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean",
+      "certificate": "experiments/lean_global_20261012/validation_043/verification.json",
+      "certificate_sha256": "f5325d9193a055f2aae879ae0ab45268dea98044f88cd6e46c447c21fe6633c9",
+      "source_sha256": "6d91d28eb43c6973b8899ac265b1a705fdde02494264ff14e83d474e227d47b9",
+      "hypotheses_and_scope": "Politique comportementale sur toutes les histoires finies; produit indépendant aux nœuds de décision.",
+      "relevance_to_manuscript": "Sens inverse : la loi jointe des préfixes est celle du produit indépendant des décisions contingentes."
+    },
+    "DegreeSix.CausalMeasure.integrated_finite_law_bounds": {
+      "module": "formal/degree_six/DegreeSix/FiniteMeasureDistribution.lean",
+      "certificate": "experiments/lean_global_20261012/validation_043/verification.json",
+      "certificate_sha256": "f5325d9193a055f2aae879ae0ab45268dea98044f88cd6e46c447c21fe6633c9",
+      "source_sha256": "232417a40c025dcb8f143179ee8d3b0abd5864f9330761c989623aeb6138a396",
+      "hypotheses_and_scope": "Mesure de probabilité, application mesurable vers un type fini, noyau conditionnel normalisé.",
+      "relevance_to_manuscript": "Intégrabilité, non-négativité et borne ≤1 sont dérivées des probabilités; le mélange est une identité pour les intégrales des vraies lois."
+    },
+    "DegreeSix.GeneralCausal.measurable_seed_prefix_eq_behavioral": {
+      "module": "formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean",
+      "certificate": "experiments/lean_global_20261012/validation_043/verification.json",
+      "certificate_sha256": "f5325d9193a055f2aae879ae0ab45268dea98044f88cd6e46c447c21fe6633c9",
+      "source_sha256": "3b5466c1302cbce934e212ae4313672c908b719643f46ecb53359e769b2e3805",
+      "hypotheses_and_scope": "Tout espace probabilisé Ω avec décisions contingentes mesurables; loi causale conditionnelle réellement intégrée, action de repli a0.",
+      "relevance_to_manuscript": "Égalité des lois préfixe/état intégrées avec une politique comportementale construite."
+    },
+    "DegreeSix.GeneralCausal.exists_measurable_seed_common_policy": {
+      "module": "formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean",
+      "certificate": "experiments/lean_global_20261012/validation_043/verification.json",
+      "certificate_sha256": "f5325d9193a055f2aae879ae0ab45268dea98044f88cd6e46c447c21fe6633c9",
+      "source_sha256": "3b5466c1302cbce934e212ae4313672c908b719643f46ecb53359e769b2e3805",
+      "hypotheses_and_scope": "Mesure probabiliste et testeur mesurable indépendant des M/i/ρ; horizon arbitraire fini.",
+      "relevance_to_manuscript": "Construit une seule politique avant toutes machines, labels et préparations."
+    },
+    "DegreeSix.GeneralCausal.measurable_seed_case_error_eq_behavioral": {
+      "module": "formal/degree_six/DegreeSix/GeneralCausalMeasurableMinimax.lean",
+      "certificate": "experiments/lean_global_20261012/validation_043/verification.json",
+      "certificate_sha256": "f5325d9193a055f2aae879ae0ab45268dea98044f88cd6e46c447c21fe6633c9",
+      "source_sha256": "51faa5de42358110c5c24f1ea78ed355503aa3ad6ff8fc3a4cfccd2caf3e53a7",
+      "hypotheses_and_scope": "Cas avec Seed:Type u, tribu, probabilité, décisions mesurables et préparation indépendante.",
+      "relevance_to_manuscript": "L’erreur est la TV entre les lois intégrées; ce n’est pas une définition par E[TV], ni une construction de mesure Ω×paths."
+    },
+    "DegreeSix.GeneralCausal.measurable_seed_minimax_spectral_formula": {
+      "module": "formal/degree_six/DegreeSix/GeneralCausalMeasurableMinimax.lean",
+      "certificate": "experiments/lean_global_20261012/validation_043/verification.json",
+      "certificate_sha256": "f5325d9193a055f2aae879ae0ab45268dea98044f88cd6e46c447c21fe6633c9",
+      "source_sha256": "51faa5de42358110c5c24f1ea78ed355503aa3ad6ff8fc3a4cfccd2caf3e53a7",
+      "hypotheses_and_scope": "m>0, T≥2, L non vide, |L|=mq+r et action neutre; sSup véritable sur tous les Seed:Type u admis par le cas mesurable.",
+      "relevance_to_manuscript": "Le minimax mesurable réel a la formule 1−M^(−T) et l’atteinte est prouvée; pas de mémoire privée mise à jour générale."
+    },
+    "DegreeSix.GeneralCausal.robust_rational_budget_minimax_spectral_formula": {
+      "module": "formal/degree_six/DegreeSix/GeneralCausalRobustTerminal.lean",
+      "certificate": "experiments/lean_global_20261012/validation_043/verification.json",
+      "certificate_sha256": "f5325d9193a055f2aae879ae0ab45268dea98044f88cd6e46c447c21fe6633c9",
+      "source_sha256": "a837f4a9a820dfea0387eb1e272f1f576bc3043e68441b3c8e685b9d7e9511d5",
+      "hypotheses_and_scope": "m>0, T≥2, L fini non vide de taille mq+r, actions finies mesurables, action neutre; union réelle de budgets k≤m et machines rationnelles normalisées.",
+      "relevance_to_manuscript": "Le vrai sInf rationnel sur budgets ≤m prend le vrai supremum mesurable et vaut 1−M^(−T)."
+    },
+    "DegreeSix.GeneralCausal.exists_rational_machine_near_robust_optimum": {
+      "module": "formal/degree_six/DegreeSix/GeneralCausalRobustTerminal.lean",
+      "certificate": "experiments/lean_global_20261012/validation_043/verification.json",
+      "certificate_sha256": "f5325d9193a055f2aae879ae0ab45268dea98044f88cd6e46c447c21fe6633c9",
+      "source_sha256": "a837f4a9a820dfea0387eb1e272f1f576bc3043e68441b3c8e685b9d7e9511d5",
+      "hypotheses_and_scope": "Même contrat neutre, ε>0, L non vide et |L|=mq+r.",
+      "relevance_to_manuscript": "Construit un seul approximant rationnel ε-optimal commun avant toutes graines et préparations; aucune atteinte rationnelle générale."
+    },
+    "DegreeSix.GeneralTensor.d6_general_minimum_gap_sequence_limit": {
+      "module": "formal/degree_six/DegreeSix/GeneralD6ClassConstant.lean",
+      "certificate": "experiments/lean_global_20261012/validation_044/verification.json",
+      "certificate_sha256": "3443bcc7bd2ea2a109035a1a2c6e7685c88d029624682d29d16293d4ac55644b",
+      "source_sha256": "0d8b24c52115621bf39136b47ca98780c200cc0843aeaf1a18d49f5abf29bead",
+      "hypotheses_and_scope": "θ dans l’intervalle isolant physique avec thetaPoly(θ)=0; q_n→∞ et q_n≡7 mod 45 finalement.",
+      "relevance_to_manuscript": "Limite du vrai gap D6, identifié exactement au vrai gap entier-relaxé pour m=16,T=3,r=10."
+    },
+    "DegreeSix.GeneralTensor.d6_class_constant_eq_of_limit": {
+      "module": "formal/degree_six/DegreeSix/GeneralD6ClassConstant.lean",
+      "certificate": "experiments/lean_global_20261012/validation_044/verification.json",
+      "certificate_sha256": "3443bcc7bd2ea2a109035a1a2c6e7685c88d029624682d29d16293d4ac55644b",
+      "source_sha256": "0d8b24c52115621bf39136b47ca98780c200cc0843aeaf1a18d49f5abf29bead",
+      "hypotheses_and_scope": "P>0, racine physique θ, classe s avec témoin q0 mod P=s et q0 mod45=7, limites séquentielles des deux vrais problèmes.",
+      "relevance_to_manuscript": "Unicité de limite sur q0+45P·n identifie la vraie constante de classe, sans affirmer l’égalité des autres classes."
+    },
+    "DegreeSix.GeneralTensor.d6_general_class_variational_and_operational_constants": {
+      "module": "formal/degree_six/DegreeSix/GeneralD6ClassConstant.lean",
+      "certificate": "experiments/lean_global_20261012/validation_044/verification.json",
+      "certificate_sha256": "3443bcc7bd2ea2a109035a1a2c6e7685c88d029624682d29d16293d4ac55644b",
+      "source_sha256": "0d8b24c52115621bf39136b47ca98780c200cc0843aeaf1a18d49f5abf29bead",
+      "hypotheses_and_scope": "θ dans l’intervalle isolant et racine de thetaPoly; aucun D, P, profil minimisant, faisabilité ou limite n’est une prémisse.",
+      "relevance_to_manuscript": "Construit D, famille finie, P, vraie graine et couplage IG faisable; classes compatibles seulement, C_s=γE, gap γE, déficits réels 3γE, degré 6."
+    }
+  },
+  "scope_limits_not_to_claim": [
+    "Aucune atteinte rationnelle générale des machines n’est établie.",
+    "Aucune égalité de constante n’est affirmée pour une classe s sans témoin d’intersection q0 mod P=s et q0 mod45=7; aucune constante commune à toutes les classes ni période minimale.",
+    "L’identité exacte des témoins historiques IG.1/IG.2 reste UNVERIFIED, tout en étant hors de l’exigence existentielle FCL-075.",
+    "La mesure complète Ω×paths n’est pas construite; ne remplacer pas TV des lois intégrées par E[TV].",
+    "La représentation d’une mémoire privée mise à jour par des noyaux généraux n’est pas dans la structure mesurable G043.",
+    "Aucune résolution complète du laboratoire, nouveauté ou priorité scientifique n’est établie.",
+    "Les variantes T=0/1 spectrales, interfaces différentes, absence d’action neutre, FCL-071/NP53, hauteur, Presburger, corps minimal et exigences pondérées restent hors du contrat original audité.",
+    "La construction cyclique particulière associée historiquement à FCL-062 ne doit pas être réputée vérifiée par le seul théorème de minimax commun G041."
+  ],
+  "primary_texts_reaudited": [],
+  "primary_text_audit_scope": "Aucun nouvel audit externe; les quinze références et huit dossiers partiels/non vérifiés mentionnés dans v0.18 ne sont pas réévalués.",
+  "files_written_by_this_review": [
+    "experiments/manuscript_general_robustness_d6_sync_20261014/reviews/delta_scope_review.md",
+    "experiments/manuscript_general_robustness_d6_sync_20261014/delta_scope_inventory.json"
+  ],
+  "manuscript_draft_or_pdf_reviewed": false,
+  "compilation_or_old_check_run": false
+}

@@ -1,0 +1,116 @@
+{
+  "kind": "local_scientific_scope_adjudication",
+  "status": "ANALYTIC_GLOBAL_EXISTENCE_AND_LOCAL_SUPPORT_RESULTS_COMPATIBLE",
+  "date": "2026-10-14",
+  "question": "Does FCL-180 already give a universal three-round degree-six value and joint witness despite later FCL-233/254/261/262 support-catalogue work?",
+  "answer": "Yes within the primary local analytic proof chain FD/AW/IT. The later claims have different fixed-profile, conditional-branch, support-closure, or all-saddles quantifiers. No independent compiled Lean theorem for FCL-178..180 was identified.",
+  "source_sha256": {
+    "proofs/full_three_round_degree.md": "534ad1444bb627e762be98bc451283bf43a5b4eff76f06fd0367a682eb1facbe",
+    "proofs/three_round_algebraic_witnesses.md": "5c5c765938507a13689d252010491e2655daf3dd39f57085448278d43b38e327",
+    "proofs/three_round_integer_type_boundary.md": "dd39abf274f3e1b588c9dab13ffcb414efd6120cd3f6a22d249a7e8a0783adca",
+    "proofs/repeated_three_category_rationality.md": "36c134b08f5b6ed6535c8a3de95aa5dac21146e787bac762e8a19f767c2509f2",
+    "proofs/global_minimal_profile_question.md": "5100465950a758ec8e99627d27df528223d02539872062f38de65e89127f794b",
+    "proofs/commensurate_integer_gap_review.md": "67c54b0a65e66e82528237b6e25539a023f70af51e329a6a02e3a0f7038f1ddf",
+    "proofs/replication_global_rationality.md": "a2921e258cfc6c951afee9edcf4d6d6be4848e1083dfea7011194f8821f79f34",
+    "proofs/exchangeable_profile_rationality.md": "c9f71424f78a423d015c8fc7d8960280268b28602adb1989aa120b129688288f",
+    "experiments/round33/full_circuits.json": "cdaa7704bf97c84c552791d5127428832afb48d635495937a49f33907a4ee4fd",
+    "experiments/round33_full_review/check.py": "e7b832ae5620fd28637ea60e0d32167df6253d0ed9901c2b3a8941b01d053477",
+    "experiments/round33_full_review/verification.json": "c1cdefe5b78b4c3a751ef559ac1b0ea06c51bbdbfc252d8cb50f37210b8f9af5",
+    "experiments/round34_hard/review_aw_it.md": "2ff3625c68dd2843d2bb310f4b953a1bae2da48caee08ca8e1565049202cc154",
+    "experiments/round34/witness_controls.json": "b9b9d2ae6efaad13e7284ac07f30e5a57d6f0599724f9ddb0005cfddec4c9d09",
+    "experiments/round34/boundary_certificate.json": "999bf099a2bdd2d1ceb5f88202055f7f9e20d57a9e1921075eac0eb0f65aa7f4",
+    "experiments/round60_review/conditional_degree.md": "521c5952ac7999f2920458beb0b651b0234fb4de043ce9d7f5aeea4730cef64d",
+    "experiments/round76_independent/reduction.md": "fe8b4315b63d5de0ad42fc1f8458687f94f2bfb47d6093fd5324f7871e7e294d",
+    "proofs/independent_profile_obstructions_78.md": "01da61ba766f96e8bfc2d5be184ef290f797591bed8f6ed613df737eca7dee83",
+    "proofs/four_soft_circuit_degree_bound.md": "691b87ee1fecbc12fd0994070d91eada3d597680dc4164c52aae0a4c1f8a7495",
+    "experiments/claude_english_independent_review_20261014/response.md": "b247b3a0efbb7af2406dc94323ffbc476e2b7bcae4b9954c30e42a0e73af0026",
+    "manuscripts/lab_review/main_v0_1.tex": "ace010e06ad9241e545c5116c31c91ad593b6b9eb9b62664a708eefe0e1eecd8",
+    "reports/claims.json": "ef26b550e1212695c62cd77cb421354a50e2257c7fd98e146ec7d18399190320"
+  },
+  "claims": [
+    {
+      "id": "FCL-178",
+      "type": "global_value_analytic",
+      "domain": "T=3,k=1,h=3r-m>0, r*f_H nonintegral, fixed m,r and CP residue class; PB canonical global profile",
+      "quantifiers": "For the GLOBAL class energy and coefficient; no localization or weak contrast order.",
+      "conclusion": "Algebraic degree at most six.",
+      "mechanism": "All 115 minimal circuits in each of two 14-column rank-six transport layers; on the full active face, rational restrictions leave at most one projected matrix variation of rank at most four; endpoint/constant branches rational, interior stationary polynomial degree at most six.",
+      "not_claimed": "No witness field from FD alone; no finite-q optimal machine; no compiled Lean theorem."
+    },
+    {
+      "id": "FCL-179",
+      "type": "joint_witness_analytic",
+      "domain": "The FCL-178 branch",
+      "quantifiers": "There EXISTS one common real field K and one globally optimal potential and coupling in K.",
+      "conclusion": "[K:Q] at most six; rational K at constant or rational endpoint, K=Q(theta) at nonconstant interior. The optimum-coupling polytope of the fixed canonical profile is defined over K and K-points are dense.",
+      "not_claimed": "Not every real optimal coupling has coordinates in K; no universal height or finite-q claim."
+    },
+    {
+      "id": "FCL-180",
+      "type": "global_three_round_corollary_analytic",
+      "domain": "m>=2, T=3, 0<r<m, fixed parameters, admissible CP class",
+      "quantifiers": "For each such class, the global limit value and at least ONE optimal limiting potential-coupling pair.",
+      "conclusion": "One common real field of degree at most six; an invariant coupling with at most 16 orbits can be chosen.",
+      "dependencies": "GM-ext at k=0 or 2; CG with IT witness at k=1,h=0; RP/EP at k=1,h>0 and integral r*f_H; FD/AW otherwise.",
+      "not_claimed": "No bound for every saddle, each fixed-profile energy, finite-size schedule/kernel, all horizons, or Lean compilation."
+    },
+    {
+      "id": "FCL-233",
+      "type": "fixed_profile_conditional_value",
+      "domain": "One fixed canonical profile and an aligned optimal dual in H0 union H1",
+      "quantifiers": "IF one aligned optimum exists, THEN that fixed-profile value has degree <=12.",
+      "relation_to_FCL_180": "A weaker conditional fixed-profile statement, not a theorem on fields of all complete saddles and not a contradiction to the global minimum bound."
+    },
+    {
+      "id": "FCL-254",
+      "type": "conditional_local_stationarity",
+      "domain": "One fixed rational profile; strict hard1000 one-hard-pair branch; energy pencil positive definite",
+      "quantifiers": "Only on a branch satisfying positive definiteness; at most one admissible root of a degree <=6 polynomial.",
+      "relation_to_FCL_180": "Local reconstruction/diagnosis of individual stationary supports; no general existence or exhaustive support closure."
+    },
+    {
+      "id": "FCL-261",
+      "type": "partial_support_exclusion",
+      "domain": "Strict hard1000, one usable hard pair, eight positive populations, declared independent SC51 soft supports",
+      "quantifiers": "Uniformly excludes 18 supports; 450 of 664 signed SUPPORT-CLOSURE obligations remain open.",
+      "relation_to_FCL_180": "Open exclusions of support labels are not unbounded-degree values and are unnecessary for the circuit-based existential theorem."
+    },
+    {
+      "id": "FCL-262",
+      "type": "four_strata_all_complete_saddles_conditional",
+      "domain": "Fixed canonical CP profile, strict hard1000 SP51, one usable hard pair, full declared tight support SC51[113/161/164/165], eight positive populations",
+      "quantifiers": "For EVERY complete saddle in those four strata, provided it exists, each has a degree <=6 joint field.",
+      "relation_to_FCL_180": "Stronger universal statement for particular strata; does not establish saddle existence, all-support classification, or a new global bound."
+    }
+  ],
+  "claude_constat_4": {
+    "correct": "FD/AW full notes were not in Claude's supplied texts; its request for an explicit dependency is justified. FCL-180 is an existence statement for the global value and one joint witness.",
+    "incorrect": "The suggested sentence groups FCL-233 and FCL-254 with FCL-262 as fields of all complete saddles. FCL-233 concerns a fixed-profile value conditional on alignment; FCL-254 is a local PD stationary-root reduction."
+  },
+  "finite_checks": [
+    {
+      "command": "timeout 540s python3 -B experiments/round33_full_review/check.py experiments/round33/full_circuits.json /tmp/fcl-round33-fd-recheck.json",
+      "result": "PASS, 115 circuits per layer, byte-identical to frozen verification.json; 16 mutations rejected; elapsed 2.04s inside checker",
+      "scope": "Exact finite classification and exposure identities, not the universal analytic theorem."
+    },
+    {
+      "command": "timeout 500s python3 -B experiments/round34/check_witness_controls.py",
+      "result": "PASS, four abstract pencils, zero IG instances",
+      "scope": "Illustrative algebra/endpoint controls only."
+    },
+    {
+      "command": "timeout 500s python3 -B experiments/round34/check_boundary.py",
+      "result": "PASS, seven exact boundary instances",
+      "scope": "Examples only; the unbounded r argument remains analytic."
+    }
+  ],
+  "recommended_english_main_proof": "The three-round statement concerns the global CP-class minimum and is existential. In the only potentially nonrational branch, the complete circuit analysis of the active two-layer transport face reduces its projected matrix variations to one rational parameter of rank at most four (FD). Rational-pencil elimination bounds the value's degree by six, and the separate critical-space and endpoint argument supplies one optimal potential and coupling over the same real field (AW). The remaining arithmetic branches admit rational witnesses (GM-ext, CG/IT, RP/EP). The full analytic arguments are in the archived technical notes; closing the later SC51 support catalogue is not a premise.",
+  "recommended_english_frontier": "The later support investigations address different quantifiers: fixed-profile energies under alignment, conditional positive-definite stationary branches, and all complete saddles in four declared support strata. Their unresolved strict-support exclusions do not assert unbounded degree and do not alter the existential global three-round bound. Neither the finite-size optimum nor every optimal coupling is thereby placed in a degree-six field.",
+  "manuscript_localization_correction": "Current main_v0_1.tex says boundary conditions are verified in the supplement. Full FD/AW/IT proofs are in archived proofs/ technical notes selected for the review ZIP; the supplement indexes them in the catalogue, not reproduces their full proofs.",
+  "limits": [
+    "No full independent reconstruction of every PB/GM/CG/RP/EP analytic dependency in this targeted adjudication.",
+    "No new Lean compilation or theorem.",
+    "No novelty or priority conclusion.",
+    "The finite exact controls cannot establish global quantifiers by themselves."
+  ]
+}

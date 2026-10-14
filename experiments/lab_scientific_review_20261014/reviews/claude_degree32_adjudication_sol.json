@@ -1,0 +1,74 @@
+{
+  "status": "DIMENSION_OBJECTION_RESOLVED_PDF_PROOF_ABSENT",
+  "date": "2026-10-14",
+  "reviewer": "Sol Max",
+  "scope": "Claude independent review finding 3, Q54/DG54/JT55/UW55 and FCL-232 only",
+  "response": "experiments/claude_english_independent_review_20261014/response.md",
+  "response_sha256": "b247b3a0efbb7af2406dc94323ffbc476e2b7bcae4b9954c30e42a0e73af0026",
+  "source_text_sha256": {
+    "proofs/constant_support_global_optimizer.md": "f210d40f950033ed080213a2f6a9c82b171a11e787c7302342aac5de8b1d4c11",
+    "proofs/universal_degree_thirty_two.md": "ad32bdd9f417f6f6a1d01134f48578bc12b41ca5a279775a30a636927d5f88b9",
+    "proofs/universal_algebraic_witnesses.md": "a8f6662233e9bab950b5a28dd6c7b3b1cb8a3549ed347603970a8fc26a2dd7fd",
+    "proofs/nonzero_intergroup_offset.md": "3ea852d2089559b4b8cf82826361ce2b7483b1bcc217f55eb573c47a35264228",
+    "experiments/round59_offset/verification.json": "c07f7d831c564b997e3a4090478eee0b1bbdb7e04c1a878c8a7b56d5600d85ec",
+    "experiments/round59_review/verification.json": "d20649bfdf11477fc8ed68590db848fe27075428f76776598c59e30d5e09e8f3"
+  },
+  "reviewed_english_sources_sha256": {
+    "main": "ace010e06ad9241e545c5116c31c91ad593b6b9eb9b62664a708eefe0e1eecd8",
+    "supplement": "89a0ab347aea76d4c10cefe236f2ea15a0fcf0abf4fa34fb8ccf3059db55a86e"
+  },
+  "findings": [
+    {
+      "finding": "Five physical contrasts including the intergroup offset seem to force 80 rather than 32",
+      "verdict": "REJECTED_BY_ARCHIVED_REDUCTION",
+      "evidence": [
+        "proofs/constant_support_global_optimizer.md:26-49",
+        "proofs/universal_degree_thirty_two.md:28-64",
+        "proofs/nonzero_intergroup_offset.md:13-27"
+      ],
+      "reason": "The offset remains in W of dimension at most five. Homogeneous normalization on the rational affine hyperplane b^T z=1 reduces the minimax to k=d-1<=4 without setting the offset to zero."
+    },
+    {
+      "finding": "FCL-232 nonzero offset could contradict the degree-32 reduction",
+      "verdict": "NO_CONTRADICTION_EXACT_INSTANCE_CHECK",
+      "evidence": [
+        "proofs/nonzero_intergroup_offset.md:65-79",
+        "experiments/round59_review/verification.json"
+      ],
+      "exact_normalized_offsets": {
+        "direct_O59": "-6125/261749346",
+        "complemented_NS58": "-17515/2112978912"
+      },
+      "reason": "Both exact nonzero offsets survive normalization; both energies are rational and do not test algebraic degree above 32."
+    },
+    {
+      "finding": "The degree bound and joint witness proofs are not supplied in the English PDFs",
+      "verdict": "CONFIRMED_BLOCKING_FOR_STANDALONE_PDF",
+      "evidence": [
+        "manuscripts/lab_review/main_v0_1.tex:912-931",
+        "manuscripts/lab_review/supplement_v0_1.tex:4191-4228",
+        "proofs/universal_degree_thirty_two.md:28-179",
+        "proofs/universal_algebraic_witnesses.md:25-105"
+      ],
+      "reason": "The main text gives a short assertion and incorrectly says the supplement specifies the reduction; the supplement has catalogue summaries and evidence paths, not the proof."
+    },
+    {
+      "finding": "Degenerate critical sets and a joint witness may be unsupported by generic point counts alone",
+      "verdict": "ADDRESSED_IN_ARCHIVED_ANALYTIC_NOTES_NOT_IN_PDF",
+      "evidence": [
+        "proofs/universal_degree_thirty_two.md:76-171",
+        "proofs/universal_algebraic_witnesses.md:25-105",
+        "experiments/round54_review/review.md",
+        "experiments/round55_review/review.md"
+      ],
+      "reason": "Rational perturbation, uniform coercivity, recurrent active set and nonzero specialization handle degeneracies; the same limiting tuple plus primitive element yields the joint field. No Lean compilation is claimed."
+    }
+  ],
+  "scientific_claim_refuted": false,
+  "standalone_pdf_revision_required": true,
+  "proposed_appendix": "experiments/lab_scientific_review_20261014/drafts/degree32_proof_english001.tex",
+  "new_mathematical_claims": false,
+  "new_formalization_performed": false,
+  "priority_established": false,
+  "external_publication": false
+}

@@ -1,0 +1,151 @@
+{
+  "kind": "luna_translation_fidelity_review",
+  "language": "fr",
+  "reviewer": "Luna Max",
+  "decision": "PASS_WITH_SCOPE_LIMIT",
+  "review_date": "2026-10-14",
+  "scope": {
+    "catalogue_reviewed_ids": "FCL-001 through FCL-160, against registry_before.json and current catalogue statuses",
+    "main_reviewed": "drafts/main_english001.tex against manuscripts/lab_review/main_v0_1.tex, with formula-level checks of the main contracts, C3 scope, degree statements, applications, captions and prior-art wording",
+    "not_reviewed": "FCL-161 through FCL-262; final English supplement; compiled/rendered PDF and visual page inspection; no independent reproving of analytic arguments or Lean builds"
+  },
+  "metadata": {
+    "registry_claims": 262,
+    "catalogue_claims": 262,
+    "catalogue_families": 10,
+    "historically_refuted_ids": [
+      "FCL-003",
+      "FCL-007"
+    ],
+    "archived_v019_statement_environments": 18,
+    "archived_v019_proof_environments": 17,
+    "formal_verifications": 46,
+    "compiled_lean_identifiers_in_supplement": 219,
+    "g044_modules": 489,
+    "g044_public_declarations_audited": 3144
+  },
+  "source_sha256": {
+    "registry_before.json": "ef26b550e1212695c62cd77cb421354a50e2257c7fd98e146ec7d18399190320",
+    "catalogue.json": "bb5b9a1e1a39afcbf08007c7f605865641a41854e534e721bcb1da9e688f773b",
+    "main_fr": "9eed92d4fc96437eb2fa31ec0b7976d622090b52959d1fe39cabb8982abb32e4",
+    "main_en": "ace010e06ad9241e545c5116c31c91ad593b6b9eb9b62664a708eefe0e1eecd8",
+    "catalogue_001_020": "cedcf81f46d7eabbb2c6c8676099a97d0ba776f4e94e8332ce9d04c8b2db5516",
+    "catalogue_021_040": "a1ef5d08ed54ad26b9abf213cc637a275814ae3ca11434d3301570298d30059d",
+    "catalogue_041_060": "eeab95367ca63fc192567e05e9f8e38f0b96ce004fea2b5543cc9020c032efdd",
+    "catalogue_061_080": "81483cd66a7353f835943c7d5b3c05d698dd5568e8cda6daccac407c852e7ffe",
+    "catalogue_081_160": "547b201a53226472d20d92e2594612e9207259d5655d35ec66ff7038602d9df6"
+  },
+  "english_catalogue_batches": [
+    {
+      "name": "catalogue_english_001_020.json",
+      "sha256": "cedcf81f46d7eabbb2c6c8676099a97d0ba776f4e94e8332ce9d04c8b2db5516",
+      "count": 20,
+      "first_id": "FCL-001",
+      "last_id": "FCL-020"
+    },
+    {
+      "name": "catalogue_english_021_040.json",
+      "sha256": "a1ef5d08ed54ad26b9abf213cc637a275814ae3ca11434d3301570298d30059d",
+      "count": 20,
+      "first_id": "FCL-021",
+      "last_id": "FCL-040"
+    },
+    {
+      "name": "catalogue_english_041_060.json",
+      "sha256": "eeab95367ca63fc192567e05e9f8e38f0b96ce004fea2b5543cc9020c032efdd",
+      "count": 20,
+      "first_id": "FCL-041",
+      "last_id": "FCL-060"
+    },
+    {
+      "name": "catalogue_english_061_080.json",
+      "sha256": "81483cd66a7353f835943c7d5b3c05d698dd5568e8cda6daccac407c852e7ffe",
+      "count": 20,
+      "first_id": "FCL-061",
+      "last_id": "FCL-080"
+    },
+    {
+      "name": "catalogue_english_081_160.json",
+      "sha256": "547b201a53226472d20d92e2594612e9207259d5655d35ec66ff7038602d9df6",
+      "count": 80,
+      "first_id": "FCL-081",
+      "last_id": "FCL-160"
+    }
+  ],
+  "id_coverage": {
+    "count": 160,
+    "contiguous": true,
+    "duplicates": 0
+  },
+  "main_structure": {
+    "french": {
+      "sections": 12,
+      "theorems": 10,
+      "propositions": 6,
+      "proofs": 16,
+      "figures": 4,
+      "labels": 51,
+      "missing_refs": [],
+      "citation_keys": 21,
+      "missing_citations": [],
+      "author_empty": true
+    },
+    "english": {
+      "sections": 12,
+      "theorems": 10,
+      "propositions": 6,
+      "proofs": 16,
+      "figures": 4,
+      "labels": 51,
+      "missing_refs": [],
+      "citation_keys": 21,
+      "missing_citations": [],
+      "author_empty": true
+    },
+    "same_defined_labels": true,
+    "same_citation_keys": true
+  },
+  "findings": [
+    {
+      "severity": "none",
+      "topic": "FCL-062 and FCL-071",
+      "result": "faithful",
+      "detail": "FCL-062 distinguishes the compiled G032 integer criterion from the G041 operational bridge, and does not identify the historical cyclic construction with the Lean construction. FCL-071 keeps historical EC.1 constants separate from the different compiled G033 constants."
+    },
+    {
+      "severity": "none",
+      "topic": "FCL-073/FCL-075",
+      "result": "faithful",
+      "detail": "The current G034–G044 contract closure is stated while precise historical IG.1/IG.2 witnesses, periods, and profile lists remain explicitly unidentified; D6 constants are confined to a compatible-class witness."
+    },
+    {
+      "severity": "none",
+      "topic": "formal and finite status labels",
+      "result": "faithful",
+      "detail": "FCL-076–080 remain analytic or finite-certificate claims without claiming those explicit constants or archives are compiled. In the extended range, the partial Lean core for FCL-083 and the specific compiled scopes of FCL-135 and FCL-140 are qualified rather than generalized."
+    },
+    {
+      "severity": "none",
+      "topic": "refuted conjectures and finite scope",
+      "result": "faithful",
+      "detail": "FCL-003 and FCL-007 remain marked refuted; the finite certificates and instance families are not promoted to universal classifications."
+    },
+    {
+      "severity": "none",
+      "topic": "main manuscript",
+      "result": "faithful",
+      "detail": "The English text preserves the causal interface and quantifiers, the C1/C2/C3 separation, the complete integer-attainment criterion, fixed-parameter/classwise asymptotics, the distinction between the fixed-T=3 degree-six result and open all-horizon degree bounds, and the stated memory-capacity/application domains. Figures captions preserve public Y_t/private S_t and the exact claims stated for each example."
+    },
+    {
+      "severity": "none",
+      "topic": "structure/anonymity",
+      "result": "consistent",
+      "detail": "Both principal sources have 12 sections, 10 theorem environments, 6 propositions, 16 proof environments, four figures and the same 51 defined labels and 21 citation keys; all internal references and citations resolve. The author field is empty in both."
+    }
+  ],
+  "limitations_and_release_gates": [
+    "This is an audit of English-to-French fidelity and scope labels, not an independent proof review, Lean compilation, or check that every archived mathematical claim is true.",
+    "Coverage stops at FCL-160; the remaining FCL-161–262 translation needs the same audit before the catalogue is described as fully reviewed.",
+    "The reviewed principal is still draft main_english001.tex. Do not treat this source-level review as approval of the later final English manuscript or its PDF; verify the final source hash and perform visual PDF review after compilation."
+  ]
+}

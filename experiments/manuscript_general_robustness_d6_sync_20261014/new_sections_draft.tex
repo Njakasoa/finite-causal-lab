@@ -1,0 +1,210 @@
+\subsection{Robustesse du budget et approximations rationnelles}\label{sec:budget-rational}
+On conserve le contrat fini de la section~\ref{sec:causal-general}: l'action
+précède l'observation, l'état du simulateur contient toute sa mémoire
+persistante et une même machine est choisie avant les préparations et les
+politiques. Pour les identités spectrales ci-dessous, $m>0$, $T\ge2$,
+$L$ est non vide de cardinal $mq+r$, les observations sont dans $L$ et
+la réponse idéale possède une action neutre $a_0$. Les égalités de
+transport et les estimations de stabilité, elles, valent pour tout horizon
+naturel et tout alphabet fini d'observations.
+
+\begin{proposition}[Budget d'états et rationalité]\label{prop:robust-budget}
+Le véritable infimum d'erreur sur l'union des machines à $k\le m$ états
+égale celui sur les machines à exactement $m$ états, soit
+$1-M_{m,T,q,r}^{-T}$. L'infimum réel est atteint par une machine commune
+à toutes les préparations et politiques comportementales.
+Au budget exact $m$, si tous les poids des encodeurs et des noyaux conjoints
+sont imposés rationnels, les valeurs optimales de l'erreur et du succès constant
+restent celles du domaine réel. Pour chaque $\varepsilon>0$, une machine
+rationnelle exactement normalisée à $m$ états est $\varepsilon$-optimale
+simultanément pour toutes les préparations et politiques. Une atteinte
+rationnelle générale n'est pas affirmée.
+\end{proposition}
+\begin{proof}
+Une injection du petit espace d'états dans $\operatorname{Fin}m$,
+accompagnée d'une rétraction, transporte l'encodeur et les transitions.
+L'induction sur le temps identifie les lois conjointes de préfixe et
+d'état; les autres états ne sont pas atteints. Une même machine transportée
+convient avant toute politique et préparation. La machine atteignante à
+$m$ états appartient réciproquement à l'union des budgets. Pour des labels
+non vides, un encodeur normalisé sur zéro état n'existe pas.
+
+Pour la rationalité, approcher chaque ligne finie en conservant ses zéros
+et sa somme exactement égale à un. Si les lignes d'encodeur changent d'au
+plus $\alpha$ en variation totale et les lignes \emph{jointes}
+observation--état d'au plus $\beta$, la contraction sous noyau commun et
+l'inégalité triangulaire donnent par induction
+\begin{equation}\label{eq:causal-stability}
+ d_{\rm TV}(\mathsf P_M^{\rho,\pi},\mathsf P_N^{\rho,\pi})
+ \le\alpha+T\beta
+ \quad\text{pour toutes }\rho,\pi.
+\end{equation}
+Le choix des lignes précède toutes ces lois et politiques. Prendre
+$\alpha+T\beta<\varepsilon$ transfère les bornes sur l'erreur et le
+succès constant. L'inclusion des machines rationnelles dans les machines
+réelles et ces approximants donnent les deux égalités de valeurs. La
+comparaison utilise l'erreur de la loi jointe, et n'infère pas cette borne
+de deux approximations marginales séparées.
+\end{proof}
+
+\subsection{Tables contingentes et graines privées mesurables}\label{sec:measurable-seed}
+Le rappel parfait du testeur signifie que
+$\mathcal H_t=(\mathcal A\times\mathcal O)^t$ contient toutes les actions
+et observations passées. Une table déterministe est une famille
+$d_t:\mathcal H_t\to\mathcal A$. L'ensemble $\mathcal D_T$ des tables est
+fini. Une graine est privée au testeur, indépendante de la préparation et
+des tirages du simulateur; elle n'apparaît ni dans l'encodeur ni dans les
+noyaux de transition.
+
+\begin{proposition}[Équivalence des lois du testeur]\label{prop:private-tables}
+Pour tout $T\in\N$, tous alphabets finis $\mathcal A,\mathcal O$ et une
+action $a_0\in\mathcal A$, toute loi de probabilité sur $\mathcal D_T$
+produit une même politique comportementale avant le choix de toute
+machine, de tout label et de toute préparation. Les lois conjointes
+préfixe--état et les lois de transcript et de préparation coïncident.
+Réciproquement, toute politique comportementale est réalisée par une loi
+sur $\mathcal D_T$.
+
+Plus généralement, soit $(\Omega,\mathcal F,\mu)$ un espace de probabilité
+et $\omega\mapsto d(\omega)$ une famille dont chaque décision contingente
+est mesurable. Si les singletons de l'alphabet fini des actions sont
+mesurables, il existe une même politique $\pi_\mu$, indépendante de la
+machine et de la préparation, telle que
+\begin{equation}\label{eq:integrated-seed-law}
+ \overline{\mathsf P}_{M}^{\rho,d}
+ :=\int_\Omega\mathsf P_M^{\rho,d(\omega)}\,d\mu(\omega)
+ =\mathsf P_M^{\rho,\pi_\mu}.
+\end{equation}
+L'intégrale est prise poids par poids sur les véritables lois causales
+finies conditionnelles; la même identité vaut à chaque préfixe avec
+l'état courant conservé.
+\end{proposition}
+\begin{proof}
+Pour une histoire $h$, noter $W(h)$ la masse des tables compatibles avec
+ses actions passées, et $V(h,a)$ celle des tables compatibles prescrivant
+l'action $a$ au n\oe{}ud courant. Poser
+\[
+ \pi_\mu(a\mid h)=
+ \begin{cases}V(h,a)/W(h),&W(h)>0,\\
+ \mathbf1_{a=a_0},&W(h)=0.
+ \end{cases}
+\]
+On a $\sum_aV(h,a)=W(h)$. Si $W(h)=0$, la non-négativité impose
+$V(h,a)=0$ pour chaque $a$; ainsi $W(h)\pi_\mu(a\mid h)=V(h,a)$
+dans les deux branches. La vraie loi de préfixe se factorise en un poids
+de décisions du testeur et un poids interventionnel de l'environnement.
+Cette identité et l'induction identifient toutes les lois annoncées,
+sans conditionnement sur un événement nul. Les poids $W,V$ ne font
+intervenir ni la machine, ni le label, ni la préparation.
+Dans le sens inverse, tirer indépendamment la décision à chaque n\oe{}ud
+contingent suivant la politique donnée. Les n\oe{}uds visités le long d'une
+histoire sont distincts par leur temps; leur probabilité de cylindre est
+exactement le produit des probabilités comportementales.
+
+Pour une graine mesurable, prendre l'image de $\mu$ sur l'ensemble fini
+des tables. La mesurabilité des coordonnées donne celle des fibres. Les
+poids des véritables lois conditionnelles sont mesurables et compris
+entre zéro et un; leur intégrabilité, la non-négativité et la normalisation
+de leur intégrale en découlent. L'intégrale est le mélange suivant cette
+loi finie, auquel s'applique la première partie. Réciproquement, la loi
+finie de tables est elle-même une véritable mesure de probabilité sur
+$\mathcal D_T$.
+\end{proof}
+
+La construction autorise un alphabet d'observations vide; elle ne demande
+pas de tribu sur cet alphabet, qui sert à indexer les historiques. La
+variable $\omega$ est intégrée dans l'observable. L'erreur considérée est
+\[
+ d_{\rm TV}\bigl(\overline{\mathsf P}_{M}^{\rho,d},
+                 \overline{\mathsf P}_{\rm ideal}^{\rho,d}\bigr).
+\]
+L'espérance des erreurs conditionnelles est une autre quantité. Les
+identités prouvées portent sur les lois observables et préfixe--état
+après intégration; la construction d'une mesure complète sur
+$\Omega\times\mathrm{chemins}$ et la représentation de toute mémoire
+privée mise à jour par des noyaux arbitraires restent séparées. Ces réductions de tables à rappel parfait et l'argument hybride de
+stabilité sont des méthodes classiques; aucune nouveauté n'est revendiquée.
+Une graine
+révélée, partagée avec la machine ou corrélée au label dépasse ce contrat.
+
+\begin{proposition}[Minimax conjoint]\label{prop:joint-robust-minimax}
+Dans le domaine spectral de la proposition~\ref{prop:robust-budget},
+le véritable infimum sur l'union des budgets $k\le m$ de machines
+rationnelles, suivi du supremum sur toutes les préparations et tous les
+testeurs à graine privée mesurable de la proposition~\ref{prop:private-tables},
+vaut
+\begin{equation}\label{eq:joint-robust-minimax}
+ \inf_{\substack{k\le m\\M\text{ rationnelle sur }\operatorname{Fin}k}}
+ \ \sup_{\rho,(\Omega,\mathcal F,\mu),d}
+ d_{\rm TV}\bigl(\overline{\mathsf P}_{M}^{\rho,d},
+                 \overline{\mathsf P}_{\rm ideal}^{\rho,d}\bigr)
+ =1-M_{m,T,q,r}^{-T}.
+\end{equation}
+Un même approximant rationnel $\varepsilon$-optimal est choisi avant tous
+ces testeurs et préparations. Le supremum porte sur tous les
+types de graines d'un univers fixé, leurs tribus et mesures de probabilité;
+il ne fixe pas un espace particulier. Dans le domaine réel, le minimax
+mesurable est atteint. L'égalité rationnelle ci-dessus concerne la valeur
+de l'infimum.
+\end{proposition}
+\begin{proof}
+Pour chaque machine fixée, la proposition~\ref{prop:private-tables}
+identifie les ensembles de lois obtenus par les graines mesurables et par
+les politiques comportementales. La loi produit finie réalise le sens
+réciproque, y compris pour le simulateur et la source idéale simultanément.
+Les ensembles de valeurs d'erreur et leurs vrais supremums coïncident.
+La minoration sur tout budget découle du transport à $m$ états et de la
+borne spectrale; la majoration utilise le même approximant rationnel de
+la proposition~\ref{prop:robust-budget}, avant toute graine et préparation.
+Le passage à l'infimum donne l'égalité, sans fournir un optimiseur
+rationnel.
+\end{proof}
+
+\subsection{Raccord des constantes générales à la valeur D6}\label{sec:d6-class-constant}
+Reprendre $m=16,T=3,r=10$ et le paramètre physique $\theta$ du
+certificat algébrique: $\theta$ appartient à son intervalle isolant ouvert
+et annule son polynôme exact. Poser $C=\Gamma E_*$, avec $\Gamma=\Gm$;
+il s'agit de la même énergie et de la même constante que dans le
+théorème~\ref{thm:main}. Les identifications de domaines, de norme et des
+vrais minima D6/généraux sont celles du tableau G041 précédent.
+
+\begin{proposition}[Classes compatibles et degré six]\label{prop:d6-compatible}
+Une même borne $D\ge0$, une famille uniforme finie de profils centrés et
+une période suffisante $P>0$ sont construites par le terminal IG général.
+Pour toute classe $s<P$ qui possède un témoin naturel
+\begin{equation}\label{eq:compatible-class}
+ \exists q_0\in\N,\qquad q_0\equiv s\pmod P,
+ \qquad q_0\equiv7\pmod {45},
+\end{equation}
+le vrai minimum variationnel IG de la classe est fini, atteint par un
+profil ensemencé et un couplage faisable, et sa valeur est $C_s=C=\Gamma E_*$.
+Cette valeur a degré algébrique exactement six. Avec les mêmes données,
+pour toute suite $q_n\to\infty$ finalement dans la classe $s$ modulo $P$,
+\begin{align*}
+ q_n^3(M_{q_n}-\lambda_{q_n})&\longrightarrow C,\\
+ q_n^4(1-s_{q_n}/\lambda_{q_n}^{-3})&\longrightarrow3C,\\
+ q_n^7(\lambda_{q_n}^{-3}-s_{q_n})&\longrightarrow3C.
+\end{align*}
+Ici $s_q=M_q^{-3}$ est le véritable succès robuste optimisé.
+\end{proposition}
+\begin{proof}
+Les vrais minima entier et relaxé généraux à ces paramètres sont égaux,
+terme à terme et au même $q$, aux minima historiques D6. La progression
+$q_0+45P n$ tend vers l'infini et reste dans les deux classes.
+Le terminal général donne sur cette progression la limite $C_s$;
+le théorème~\ref{thm:main} donne $\Gamma E_*$. L'unicité de la limite réelle
+les identifie. Le terminal général a construit $D,P$, la graine, le
+couplage IG et son énergie atteinte avant cette identification. Ses deux
+limites opérationnelles valent $TC_s$, d'où $3C$ ici. Le certificat
+algébrique donne le degré six du même réel.
+\end{proof}
+
+Aucune identité n'est annoncée pour une classe incompatible, ni entre
+toutes les classes. Les témoins suffisants
+$D,P$ et la famille compilée ne sont pas identifiés à la période
+particulière IG.1 et à la liste particulière IG.2 des notes historiques.
+La conclusion porte sur toute suite de la classe $s$ modulo $P$, y compris
+d'éventuels termes hors de la classe $7$ modulo $45$.
+Une période raffinée ne descend pas automatiquement à une période plus
+grossière; aucune minimalité de période n'est affirmée.
+

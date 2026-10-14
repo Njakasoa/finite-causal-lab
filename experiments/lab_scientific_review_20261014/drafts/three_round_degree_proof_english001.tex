@@ -1,0 +1,312 @@
+\section{The universal three-round degree bound: analytic proof route}
+\label{sec:three-round-degree-analytic-route}
+
+This section expands the archived analytic argument of
+\path{proofs/full_three_round_degree.md} (FD),
+\path{proofs/three_round_algebraic_witnesses.md} (AW), and
+\path{proofs/three_round_integer_type_boundary.md} (IT).  It is a proof
+exposition for the previously registered result FCL-180, not a new result.
+The dependencies PB, MC, RC, CM, GM-ext, CG, RP, and EP retain the scope
+stated in their own technical notes.  In particular, the conclusion below
+is analytic; the exact finite certificates mentioned later do not turn it
+into a compiled Lean theorem.
+
+\paragraph{Contract, limit, and quantifiers.}
+Fix $m\geq2$, $T=3$, and $0<r<m$, and fix an admissible CP arithmetic
+class before allowing its size parameter $q$ to tend to infinity.  The
+integer--continuous gap problem (IG) uses one encoder and one controlled
+transducer for every preparation and adaptive tester policy.  The encoder
+reads the hidden label once at initialization; at each round the action
+precedes the observation; the $m$ states account for all persistent machine
+memory; the clock is external and gives no additional persistent random
+seed.  CP refers here to the historical canonical-profile construction
+for such a class, with its actual feasible seed and integral degree slopes.
+The assertion concerns the limiting global minimum in that class.  It
+does not construct an optimal finite-$q$ machine, bound every optimal
+saddle, or extend the degree bound to other horizons.
+
+Write $k=\lfloor3r/m\rfloor\in\{0,1,2\}$ and $h=3r-km$.
+For the canonical global charge profile $\delta$ supplied by PB, denote
+its optimal energy by $E$ and the corresponding gap coefficient by
+\[
+              C_{\mathrm{IG}}=\frac{c_{\mathrm{IG}}^2}{2m}E,
+              \qquad c_{\mathrm{IG}}\in\mathbb Q.
+\]
+The fraction $f_H\in[0,1)$ is the fractional part of the relaxed
+high-state degree $d_H^*$ in this fixed CP class.  The four arithmetic
+branches of IT.3 are exhaustive:
+\begin{center}
+\begin{tabular}{p{.29\linewidth}p{.59\linewidth}}
+\hline
+Branch & Analytic source and field conclusion \\
+\hline
+$k=0$ or $k=2$ & GM-ext gives a rational global value and a rational optimal pair. \\
+$k=1$, $h=0$ & CG gives the commensurable value; IT gives a rational canonical witness. \\
+$k=1$, $h>0$, $rf_H\in\mathbb Z$ & RP establishes global optimality of the profile and EP supplies a rational pair. \\
+$k=1$, $h>0$, $rf_H\notin\mathbb Z$ & FD bounds the value's degree; AW supplies one optimal potential and coupling over the same real field of degree at most six. \\
+\hline
+\end{tabular}
+\end{center}
+Thus the difficult branch is defined by all four conditions in the last
+row; merely fixing $T=3$ or a two-layer support is insufficient.
+
+\paragraph{The integral-type boundary.}
+For $k=1$ and $h=0$, write $m=3r$.  Both relaxed degrees have fractional
+part $2/3$; the canonical squared charge norm obeys $N\geq N_0=2r$.
+Since $L_B\leq3I$, the energy satisfies $E\geq N/3\geq2r/3$.
+IT chooses $a_1,a_2,a_3\in\{\lfloor2r/3\rfloor,
+\lceil2r/3\rceil\}$ with $\sum_ta_t=2r$ and uses the four category
+populations $(a_t,2r-a_t,r-a_t,a_t)$ in mode $t$.  Its symmetric
+three-by-three transport has
+\[
+ W_{ii}=r-a_i,\qquad
+ W_{ij}=\frac{a_i+a_j-a_k}{2}=r-a_k
+ \quad(\{i,j,k\}=\{1,2,3\},\ i\ne j).
+\]
+Every row and column sums to $r$, and all entries are nonnegative.  A
+cell $(i,j)$ puts its only high vertex in mode $i$ and its only unmarked
+vertex in mode $j$; its charge sum is zero.  Uniform distribution within
+the specified categories gives the separate mode marginals, not merely
+their total.  The rational pair $p=\delta/3$, $W$ attains $E=2r/3$ and
+$C_{\mathrm{IG}}=1/81$, the value already obtained by CG.  This is an
+asymptotic CP witness for each admissible class, with at most nine cell
+types; it asserts no fixed number of finite-$q$ labels or machine states.
+For the other $h=0$ boundary, $k=2$ and $r=2m/3$: the relaxed degrees are
+integral, the zero profile is feasible, and the limiting energy is zero.
+
+\paragraph{The complete active two-layer transport.}
+Now assume $k=1$, $h=3r-m>0$, and $rf_H\notin\mathbb Z$.  PB first
+selects a \emph{global} canonical A2/S1 profile; a rationality assertion
+for an arbitrary fixed profile would not suffice.  Let $p^*$ be an
+invariant optimal potential.  Rational moment coordinates for the active
+transport can be written
+\[
+       A=(0,x,y,y+z),\qquad S=(0,u,0,w),
+       \qquad x,z,u,w\geq0.
+\]
+The common type contrast and mode constants are radical directions of
+the transport variations.  These coordinates do not discard the true
+energy space $U$ or its linear charge term $\delta\cdot p$.
+
+Each of the two transport layers has fourteen columns and a marginal
+matrix of rank six.  Eight cube columns $(I,J,K)\in\{0,1\}^3$ have a low
+$S$ vertex.  Six line columns $(n,L)\in\{0,1,2\}\times\{0,1\}$ have a
+high $S$ vertex.  With marginal-affine terms removed, their costs are
+\begin{align*}
+ f(I,J,K)&=xz\,IJ+xu\,IK+zu\,JK,\\
+ g(n,L)&=x^2\mathbf1_{\{n=2\}}-xy\,n+xw\,nL.
+\end{align*}
+For reduced costs $\rho\geq0$ of a lower transport dual, equality holds
+on every usable column of the active face $F$.  Two identities control
+that equality:
+\begin{align*}
+ \rho(1,J,K)-\rho(0,J,K)&=xzJ+xuK-\pi,\\
+ \rho(0,L)+\rho(2,L)-2\rho(1,L)&=x^2.
+\end{align*}
+In particular, a tight cube column with $I=1$ lies below the threshold
+$\pi$, while one with $I=0$ lies above it; a full fibre has equality.
+When $x>0$, two tight points on the same line must be consecutive.
+
+\paragraph{Why the circuit list is complete.}
+A circuit is a minimally supported linear dependence among the marginal
+columns.  Rank six limits its support to at most seven columns.  FD
+classifies every such dependence, in either layer, as follows:
+\begin{center}
+\begin{tabular}{lr}
+\hline
+Circuit family & Number per layer \\
+\hline
+Cube, four coplanar points & 12 \\
+Cube, five points & 8 \\
+Two lines & 11 \\
+Mixed, full cube fibre and a line pair & 24 \\
+Mixed, cube tetrahedron and a line pair & 60 \\
+\hline
+Total & 115 \\
+\hline
+\end{tabular}
+\end{center}
+The twelve cube planes are six faces and six diagonal planes; the eight
+five-point circuits append one opposite-parity vertex to a parity
+tetrahedron.  The line circuits are two triples and nine two-line pairs.
+For a mixed dependence, projection of its cube part must cancel its total,
+$J$, and $K$ moments while retaining a nonzero $I$ moment.  Minimality
+leaves either a full fibre or one point in each of the four $(J,K)$
+fibres with checkerboard coefficients; no three distinct points of the
+square support such a dependence.  Cancellation of the total and $L$
+moments on the line side, with nonzero $n$ moment, needs a pair at fixed
+$L$.  Larger mixed supports already contain a smaller circuit.  This
+argument proves completeness for the entire fourteen-column face,
+independently of a catalogue of selected strict supports.
+
+For the sixty tetrahedron--line circuits, let $I_{jk}\in\{0,1\}$ be the
+selected cube vertex in fibre $(j,k)$ and put
+\[
+ D=I_{00}-I_{10}-I_{01}+I_{11},\qquad
+ a=I_{11}-I_{10},\qquad b=I_{11}-I_{01},\qquad
+ \beta=\frac{zu+a\,xz+b\,xu}{D}.
+\]
+Exactly ten of the sixteen patterns have $D\ne0$, including both
+parity patterns with $D=\pm2$.  Each combines with two choices of $L$
+and three line pairs $n_0<n_1$, giving $10\cdot2\cdot3=60$ circuits.
+Their normalized form, up to a nonzero rational factor, is
+\[
+ \Phi=\beta+x(y-wL-\varepsilon x),\qquad
+ \varepsilon=\frac{\mathbf1_{\{n_1=2\}}-
+                       \mathbf1_{\{n_0=2\}}}{n_1-n_0}
+             \in\left\{0,\frac12,1\right\}.
+\]
+An earlier 103-circuit list missed the twelve mixed parity cases.  FD's
+analytic classification includes them before applying exposability.
+
+\paragraph{Exposability and one surviving quadratic variation.}
+If $x,z,u>0$, the cube threshold $xzJ+xuK$ is strictly increasing in
+both $J$ and $K$.  Among the ten tetrahedron patterns with $D\ne0$, only
+$1000$ and $1110$ can be tight.  Hence the parity cases are \emph{excluded
+by the reduced-cost inequalities}, rather than omitted from the list.
+For these two patterns the circuit equation requires, respectively,
+\[
+ 1000:\quad\beta=zu\leq\min(xz,xu),\qquad
+ 1110:\quad\beta=xz+xu-zu\geq\max(xz,xu),
+\]
+and therefore $x\geq\max(z,u)$.  At $x=z$ or $x=u$, the relevant form
+factors on a rational hyperplane.  Zero contrasts likewise yield rational
+factors; the five-point cube circuits are exposed only when their
+contrasts vanish.  Exchanging the two type roles gives the corresponding
+condition $z\geq\max(x,w)$ in layer two.  Strictly irreducible exposure
+in both layers would require simultaneously
+$x>\max(z,u)$ and $z>\max(x,w)$, which is impossible.
+
+In the possibly hard first layer, strict exposure fixes the cube support
+to one of the two tetrahedra.  Each line has at most one consecutive tight
+pair.  One pair yields one form $\Phi$; two tight pairs force
+$w=(\varepsilon_0-\varepsilon_1)x$, hence $w=0$ or $w=x$, and their
+forms coincide after that rational restriction.  Repeatedly imposing
+the rational hyperplanes true at $p^*$ and refactoring the remaining
+circuit forms terminates because a nontrivial restriction lowers
+dimension.  It produces a rational affine space $W$ containing $p^*$ on
+which all projected differences of matrices in $F$ span at most one
+direction $Q$, with $\operatorname{rank}Q\leq4$.  At a relative-interior
+point of $F$, exactly its usable columns have positive mass, so their
+circuits span its full variation kernel.  Thus the reduction covers the
+\emph{whole active face}; it is not inferred from a finite list of four
+later support cards.
+
+\paragraph{The rational pencil and its degree.}
+The transport vertices outside $F$ have strictly positive reduced-cost
+gaps near $p^*$.  The local dual on $W$ is therefore the minimum of the
+quadratics of $F$.  Their projected matrices are $A+\theta Q$ with
+$A,Q$ rational, $\operatorname{rank}Q\leq4$, and $\theta$ in a compact
+rational interval $[\alpha,\beta]$.  The global saddle gives the exact
+identity
+\[
+ E=\min_{\theta\in[\alpha,\beta]}\;
+   \sup_{p\in W}\bigl\{2\delta\cdot p-p^{\mathsf T}
+                                   (A+\theta Q)p\bigr\}.
+\]
+Every $B\in F$ has value $E$ at $p^*$, so every displayed supremum is at
+least $E$; a global primal optimizer in $F$ satisfies the full
+stationarity equation at $p^*$, making its supremum exactly $E$.  This
+establishes the identity without an unproved interchange of limits.
+
+Quotient by the common rational kernel.  An interior matrix becomes
+positive definite; a finite optimum at a singular rational endpoint is
+rational by rational linear algebra.  On the interior, a rational
+congruence splits off $\ker Q$ and a block of size
+$s=\operatorname{rank}Q\leq4$.  The Schur complement gives
+\[
+ R(\theta)=\gamma+\frac{N(\theta)}{D(\theta)},\qquad
+ N,D\in\mathbb Q[\theta],\quad
+ \deg D\leq s,\quad\deg N\leq s-1.
+\]
+At a nonconstant interior minimum,
+$N'D-ND'$ is a nonzero rational polynomial of degree at most
+$2s-2\leq6$.  Its root $\theta_*$ generates a real field
+$K=\mathbb Q(\theta_*)$ of degree at most six; $E=R(\theta_*)\in K$.
+If $R$ is constant, it is rational.  Multiplication by the rational
+factor $c_{\mathrm{IG}}^2/(2m)$ preserves the degree bound for
+$C_{\mathrm{IG}}$.  This part of FD bounds the \emph{value}; a separate
+argument is needed for a primal--dual witness in the same field.
+
+\paragraph{One joint witness, including a critical space.}
+Keep the common rational kernel instead of permanently discarding it.
+Near $p^*$, strict separation of transport vertices outside $F$ makes
+the complete dual agree with
+\[
+ g(p)=\min_{\theta\in[\alpha,\beta]}
+       \{2b^{\mathsf T}p-p^{\mathsf T}(A+\theta Q)p\},
+\]
+where $b$ is the rational projection of $\delta$.  At an interior
+minimizer $\theta_*$, the stationary solutions form the affine space
+$q(\theta_*)+H$, where $H$ is the common rational kernel and $QH=0$.
+Solving the quotient system puts $q(\theta_*)$ in $K$; points of
+$q(\theta_*)+H$ with $K$-coordinates are dense in that space.
+Stationarity of the pencil gives
+$R'(\theta_*)=-q(\theta_*)^{\mathsf T}Qq(\theta_*)=0$.
+Consequently all these critical points have the same vanishing quadratic
+variation and energy $E$.  Taking one close enough to $p^*$ preserves
+the strict inequalities outside $F$, hence supplies a \emph{global}
+optimal dual potential over $K$.  If $R$ is constant, choose an interior
+rational $\theta$ close to $\theta_*$ and the same argument gives a
+rational potential.
+
+At a left endpoint $\alpha$, including a singular one, set
+$M=A+\alpha Q$ and $S=\{p\in W:Mp=b\}$.  Both are rational, $M$ is
+positive semidefinite, and every point of $S$ has the same rational
+critical value.  To keep $\alpha$ minimizing the pencil one needs
+$p^{\mathsf T}Qp\leq0$.  On $\ker M$, $Q$ is positive semidefinite because
+$M+tQ$ is positive semidefinite for small $t>0$.  Thus the restriction of
+$p\mapsto p^{\mathsf T}Qp$ to $S$ is a rational convex quadratic.  If it
+takes a negative value, rational points in $S$ with negative value
+approach $p^*$.  If it is nonnegative on $S$, its zero minimizers form a
+rational affine stationary subspace and again have dense rational points.
+Choose a close rational point in the appropriate sublevel to retain the
+off-face inequalities.  The right endpoint follows with $Q$ replaced
+by $-Q$.  This treats singular endpoints directly; it does not assume
+continuity of a pseudoinverse there.
+
+For the resulting global potential $p_0\in K$, the optimal couplings of
+the \emph{fixed canonical profile} are exactly the nonempty polytope
+\[
+ \mathrm{Opt}=\{B\in\mathcal P:
+       \operatorname{proj}_{U}(L_Bp_0-\delta)=0\}.
+\]
+Its margin inequalities are rational and its stationarity equations
+are over $K$.  A vertex therefore has coordinates in $K$, providing
+one globally optimal coupling in the same field as $p_0$ and $E$.
+$K$-points are dense in this polytope, even on each fixed optimal-support
+face; this does \emph{not} put every real optimum in $K$.  Uniformly
+distributing an orbit mass among its cells does not enlarge $K$.  The
+separate support bound of at most sixteen orbits concerns this limiting
+polytope, not a bound on finite labels or persistent states.
+For a nonconstant interior minimum,
+$[\mathbb Q(\theta_*):\mathbb Q(E)]\leq2$: indeed
+$N(X)-(E-\gamma)D(X)$ has degree at most four and a double root at
+$\theta_*$; the separable minimal polynomial over $\mathbb Q(E)$
+therefore has degree at most two.  A rational energy in this branch may
+still require a quadratic field for the displayed witness.
+
+\paragraph{Finite controls and later support questions.}
+The archived rational-arithmetic circuit checker exhausts supports of
+size at most seven, finds all 115 circuits in each layer, and rejects
+sixteen specified mutations.  The AW and IT checkers exercise four
+abstract pencils and seven exact boundary examples, respectively; the
+four pencils are not IG instances.  These are finite exact checks of
+classification and examples.  The universal quantifiers, face reduction,
+endpoint construction, and four-branch coverage above rest on the
+analytic notes and their dependencies.  No compilation of FD/AW/IT in
+Lean is claimed here.
+
+Later results have different targets.  FCL-233 bounds by twelve the
+energy of a \emph{fixed} canonical profile under an additional alignment
+condition.  FCL-254 treats a conditional positive-definite hard-pattern
+stationary branch and yields a degree-at-most-six candidate root there;
+its positivity and support hypotheses do not establish general support
+closure.  FCL-261 leaves 450 signed exclusion or closure obligations in
+its bounded strict-support catalogue open.  FCL-262 concerns every
+complete saddle \emph{that exists} in four declared strict support
+strata, with a joint field of degree at most six.  Neither that stronger
+local quantifier nor those open exclusions are premises of the
+existential global three-round argument above.  The present argument
+likewise says nothing about a uniform degree-six bound at arbitrary
+horizons, universal rationality, or finite-$q$ optimizers.

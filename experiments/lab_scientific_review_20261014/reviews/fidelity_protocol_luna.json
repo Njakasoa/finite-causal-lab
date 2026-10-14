@@ -1,0 +1,103 @@
+{
+  "document": "english_translation_fidelity_protocol_luna",
+  "language": "fr",
+  "reviewer_role": "Luna Max — verification only; no translation or source mutation",
+  "date": "2026-10-14",
+  "status": "protocol_ready_english_targets_pending",
+  "pinned_french_sources": {
+    "main006": {
+      "path": "manuscripts/lab_review/main_v0_1.tex",
+      "sha256": "9eed92d4fc96437eb2fa31ec0b7976d622090b52959d1fe39cabb8982abb32e4"
+    },
+    "supplement003": {
+      "path": "experiments/lab_scientific_review_20261014/drafts/supplement003.tex",
+      "sha256": "5f56200022aee923b186fd86b575875a32a2d1129023606d493b75fc1bd07a54"
+    },
+    "catalogue_fr": {
+      "path": "experiments/lab_scientific_review_20261014/catalogue.json",
+      "sha256": "bb5b9a1e1a39afcbf08007c7f605865641a41854e534e721bcb1da9e688f773b"
+    },
+    "figure_generator": {
+      "path": "experiments/lab_scientific_review_20261014/figures/figures.py",
+      "sha256": "98d994751b57a3913a14b67e5c763d8cabf5044f4c5439635964240768b8f63a"
+    },
+    "figure_tex": {
+      "path": "experiments/lab_scientific_review_20261014/figures/figures.tex",
+      "sha256": "d66307cef2f5b268c9a17e0d87e5c81d993e83bbdfd5b1cf1f042beb6da0bdab"
+    },
+    "figure_certificate": {
+      "path": "experiments/lab_scientific_review_20261014/figures/checkcertificate.json",
+      "sha256": "69f8326f0594148a6496782cd338968ffb26a78bffa8700e2ac41395d7c05f3f"
+    }
+  },
+  "english_targets": null,
+  "structural_invariants": {
+    "main": {
+      "labels": 51,
+      "theorems": 10,
+      "propositions": 6,
+      "remarks": 1,
+      "proof_blocks": 16,
+      "figures": 4,
+      "broken_references": 0
+    },
+    "archived_v019_body_in_supplement": {
+      "statement_environments": 18,
+      "proof_environments": 17,
+      "distinct_lean_identifiers": 219
+    },
+    "catalogue": {
+      "unique_claim_records": 262,
+      "families": 10,
+      "source_formal_verifications": 46,
+      "historical_refuted_conjectures": [
+        "FCL-003",
+        "FCL-007"
+      ]
+    }
+  },
+  "semantic_priority_checks": [
+    "C1 fixed preparation versus C2 common minimax machine; marginal transcript law and action-before-observation semantics",
+    "GH complete four-degree divisibility criterion, universal integer tensor scope and historical cyclic construction kept separate",
+    "C3 global sufficient-period existence versus energy formula conditional on genuine CP seed and integer degree slopes",
+    "singular Laplacian kernel-annihilation condition and exact c^2/(2m) factor",
+    "D6 exact degree six versus all-admissible T=3 degree at most six versus asymptotic IG/CP degree at most 32; no 45|P",
+    "C1 dynamic/static initial-mass costs, N cuts versus N+1 outputs, no implication to uniform TV gap",
+    "analytical/exact finite/numerical/Lean/historical statuses kept distinct",
+    "application conditions, exact fractions, CE records, open obligations, internal review, novelty scope and figure interpretations"
+  ],
+  "catalogue_translation_policy": {
+    "translate_compact_fields": [
+      "statement",
+      "hypotheses",
+      "scientific status"
+    ],
+    "preserve_original_french_logs": "Yes, in separate immutable JSON archive with original hashes",
+    "claim_ids": "FCL-001 through FCL-262, unique and ordered",
+    "status_rules": [
+      "Do not promote mentioned proof to proved result",
+      "Do not call finite exact controls universal proofs",
+      "Do not call internal counter-review external peer review",
+      "Keep Lean scope explicit",
+      "Preserve refuted conjectures and open obligations distinctly"
+    ],
+    "special_separation": [
+      "FCL-235 finite rejected cards versus FCL-261 open signed obligations; both mention 450 but are not the same count object"
+    ]
+  },
+  "verification_plan": [
+    "Freeze English target hashes before comparison",
+    "Compare structural counts, labels, references, citations, equations, constants and figure anchors",
+    "Audit semantic matrix line by line for theorem hypotheses, quantifiers, regime and validation status",
+    "Verify catalogue ID coverage and translated status mapping against unmodified French log archive",
+    "Check exact hashes of translated figure source/certificate against current reviewed data",
+    "Issue final French verdict against exact English main and supplement hashes",
+    "Perform PDF compilation and visual review only after scientific fidelity passes"
+  ],
+  "not_performed": [
+    "No translation performed",
+    "No English source yet pinned",
+    "No PDF visual review before English target",
+    "No new Lean compile or computation"
+  ]
+}

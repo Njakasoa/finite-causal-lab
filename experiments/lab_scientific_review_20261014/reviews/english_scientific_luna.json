@@ -1,0 +1,157 @@
+{
+  "review": "english_scientific_luna",
+  "reviewer": "Luna Max",
+  "date": "2026-10-14",
+  "language": "fr",
+  "verdict": "PASS_WITH_DELIVERY_PREREQUISITES",
+  "scope": "Revue de fidélité du principal anglais, du supplément anglais final, du catalogue complet et des figures intégrées; pas une re-preuve indépendante complète, une revue humaine par les pairs ou un audit de nouveauté.",
+  "targets": {
+    "main": {
+      "path": "manuscripts/lab_review/main_v0_1.tex",
+      "sha256": "ace010e06ad9241e545c5116c31c91ad593b6b9eb9b62664a708eefe0e1eecd8"
+    },
+    "supplement": {
+      "path": "manuscripts/lab_review/supplement_v0_1.tex",
+      "sha256": "89a0ab347aea76d4c10cefe236f2ea15a0fcf0abf4fa34fb8ccf3059db55a86e"
+    },
+    "catalogue": {
+      "path": "experiments/lab_scientific_review_20261014/catalogue_english.json",
+      "sha256": "f68b4769cc781d750fc5453b4727427cc54e16268e021f6dd4522473def80560"
+    },
+    "registry": {
+      "path": "experiments/lab_scientific_review_20261014/registry_before.json",
+      "sha256": "ef26b550e1212695c62cd77cb421354a50e2257c7fd98e146ec7d18399190320"
+    },
+    "embedded_english_proof_body": {
+      "path": "experiments/lab_scientific_review_20261014/drafts/supplement_body_english002.tex",
+      "sha256": "c5eeabf3b427d633b1856ac7b3ceb08795ccf486a51e8f7d78029e72a9d98f4f"
+    },
+    "english_figure_source": {
+      "path": "experiments/lab_scientific_review_20261014/figures/figures_english.tex",
+      "sha256": "85206cf9669c5cb7d103a7a05e857156cedbe255985a2355fbe83a063871c3f4"
+    },
+    "scope_correction_manifest": {
+      "path": "experiments/lab_scientific_review_20261014/notes/english_scope_correction.json",
+      "sha256": "e226f48edc40cbc463d9c571a1581d35b6656fcb94ea6707a0f902c7707429cd"
+    }
+  },
+  "checks": {
+    "main": {
+      "labels": 51,
+      "unique_labels": 51,
+      "unresolved_internal_refs": 0,
+      "bibliography_items": 21,
+      "uncited_bibliography_items": 0,
+      "figure_blocks": 4,
+      "author_blank": true,
+      "english_figures_blocks_identical_to_embedded": true
+    },
+    "supplement": {
+      "statement_environments": 18,
+      "proof_environments": 17,
+      "unique_lean_identifiers": 219,
+      "labels": 72,
+      "unique_labels": 72,
+      "unresolved_internal_refs": 0,
+      "bibliography_items": 21,
+      "uncited_bibliography_items": [
+        "aaronson",
+        "glasser",
+        "kubjas",
+        "maurer",
+        "vaudenay",
+        "zhang"
+      ],
+      "author_blank": true,
+      "body_matches_pinned_english_fragment": true,
+      "body_formula_change_in_scope_correction": false
+    },
+    "catalogue": {
+      "claims": 262,
+      "unique_ids": 262,
+      "tex_catalogue_ids": 262,
+      "unique_tex_ids": 262,
+      "families": 10,
+      "family_counts": [
+        10,
+        20,
+        30,
+        5,
+        10,
+        38,
+        44,
+        96,
+        5,
+        4
+      ],
+      "registry_pointer_or_statement_hash_mismatches": 0,
+      "source_registry_sha256_matches": true,
+      "family_primary_names_english": true,
+      "refuted_conjectures": [
+        "FCL-003",
+        "FCL-007"
+      ]
+    },
+    "prior_art_note": {
+      "inherited_targeted_primary_texts": 15,
+      "additional_targeted_consultations": 10,
+      "overlapping_rereads": 4,
+      "distinct_primary_texts_combined": 21,
+      "partial_or_unverified_dossiers": 8,
+      "claim_of_full_reading_of_all_21": false,
+      "priority_established": false
+    },
+    "pdf": {
+      "compiled_by_reviewer": false,
+      "visual_review_by_reviewer": false,
+      "source_review_allows_compile_with_package_pending": true
+    }
+  },
+  "scientific_scope_findings": [
+    {
+      "id": "NP53_FRONTIER",
+      "status": "corrected_in_final_target",
+      "detail": "Supplement 004 says NP53.2–6 remain open, consistent with G044; NP53.1, conditional affine-ray rigidity and den^-6 separation are scoped as partial Lean results. N^-270 for actual energies and the full strict-liminf/semilinear claims remain open."
+    },
+    {
+      "id": "FCL140_PB_SCOPE",
+      "status": "consistent",
+      "detail": "The supplement specifies the eventual nonempty CP class, seed, integral period-slope products, centered charges, and asymptotic scope; it does not claim small-q uniqueness or classification."
+    },
+    {
+      "id": "DEGREE_BOUNDS",
+      "status": "consistent",
+      "detail": "Degree at most six at T=3 is analytic; degree at most 32 is limited to fixed-parameter asymptotic IG/CP classes; all-horizons degree six remains open."
+    },
+    {
+      "id": "FCL261_450",
+      "status": "consistent",
+      "detail": "The 450 support-closure obligations still open are explicitly distinguished from FCL-235’s 450 finite rejected cards."
+    },
+    {
+      "id": "PRIOR_ART",
+      "status": "properly_qualified",
+      "detail": "Targeted passage-level audit, access gaps retained; no novelty or priority asserted."
+    }
+  ],
+  "delivery_prerequisites": [
+    {
+      "id": "REVIEW_MATERIAL_ZIP",
+      "status": "pending_at_review",
+      "path": "manuscripts/lab_review/review_material_v0_1.zip",
+      "detail": "The supplement promises this proof/Lean-source archive, but it was absent from the checkout at audit time. The source-level review does not block PDF compilation while the archive is prepared; produce and hash it before final delivery."
+    },
+    {
+      "id": "PDF_RENDER_AND_VISUAL_REVIEW",
+      "status": "pending",
+      "detail": "No compile or visual inspection of the English PDF was performed in this review."
+    },
+    {
+      "id": "UNCITED_SUPPLEMENT_REFERENCES",
+      "status": "editorial_optional",
+      "detail": "Six bibliography keys are uncited in the standalone supplement but are cited in the principal."
+    }
+  ],
+  "no_new_research_or_lean": true,
+  "compile_authorized_by_source_review": true
+}
