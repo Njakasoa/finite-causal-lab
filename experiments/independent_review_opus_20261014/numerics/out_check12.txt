@@ -1,0 +1,13 @@
+(a) blocks B_{t,s}: {(0, 0): [2], (0, 1): [0, 1], (1, 0): [1], (1, 1): [0, 2], (2, 0): [0], (2, 1): [1, 2]}
+    rows exactly normalised: True; block sizes in {1,2}: True
+    point mass x open-loop deterministic policies (27 per label): TV values [{Fraction(3, 4)}, {Fraction(3, 4)}, {Fraction(3, 4)}]
+    point mass x 300 random ADAPTIVE deterministic policies: TV values {Fraction(3, 4)}
+    400 random preparations x random policies: max TV = 3/4 (<= 3/4: True)
+    gh_data(3,2,3) (q,r,k,a,b,ell) = (1, 1, 2, 3, 0, 1); criterion: True
+    ||A_witness|| in [1.587401051968200, 1.587401053818898], lambda = 1.587401051968200, 4^(1/3) = 1.587401051968199, z^3 = 2.000000000000
+(b) gh_data(9,2,3) = (4, 1, 1, 3, 6, 1) (claimed q=4,k=1,a=3,b=6); criterion True
+    witness mass 9.0, marginals [[4.0, 5.0], [4.0, 5.0], [4.0, 5.0]]; ||A|| in [4.530983431533146, 4.530983432027310]; lambda_4 = 4.530983431533146
+(c) gh_data(11,2,3) = (5, 1, 1, 4, 7, 1) (claimed q=5,k=1,a=4,b=7); criterion False; lambda_5 = 5.525421341712931 (M(11,2,3) bracket: see check 1)
+(d) m=9: D=9 (<12: True), L=4, sigma_L=0.333333333333333
+(d) m=10: D=6 (<12: True), L=2, sigma_L=0.500000000000000
+    sigma_3=0.381966 <1/2; K=2; m_min = 10; static success ceil(12/10)^-3 = 1/8

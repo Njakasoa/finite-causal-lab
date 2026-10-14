@@ -1,0 +1,9 @@
+random machine pairs x policies: 1600 tests; violations of alpha+T beta: 0; violations of multiplicative bound: 0
+max TV/(alpha+T beta) = 0.900000; max TV/(1-(1-eta)prod(1-eps_t)) = 1.000000
+tightness probe (beta=1/10,T=3): TV=271/1000 = 1-(9/10)^3 = 271/1000; multiplicative bound tight, additive bound 3/10
+
+Fourth worked example (3 labels, 2 states, 3 actions, T=3):
+  rows nonnegative, normalised, 4 zero pairs preserved: True
+  first perturbed row of state 0 action 0: (2501/5000, 2499/5000) [claimed (2501/5000, 2499/5000)]
+  alpha = 1/1000, beta = 1/5000, alpha + 3 beta = 1/625 (claimed 1/625: True)
+  exhaustive over all 2187 deterministic policies (labels irrelevant: encoder rows equal): max TV = 9693001/25000000000 = 3.877e-04; bound 1/625 = 1.600e-03; holds: True

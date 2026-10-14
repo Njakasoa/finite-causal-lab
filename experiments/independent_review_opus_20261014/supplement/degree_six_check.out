@@ -1,0 +1,84 @@
+=== 1. polynomial f and its root theta ===
+content of f (gcd of integer coefficients): 1
+primitive f (descending): [10530000000, -331003800000, 183178800000, 14100771603000, -9071355500975, -158980023885500, 4221657305331]
+number of distinct real roots of f: 2
+roots of f in (I_LO, I_HI]: 1
+f(I_LO), f(I_HI) signs: True False
+gcd(f, f') degree (squarefree iff 0): 0
+Rabin test mod 53: leading coeff mod 53 = 15 -> True {'X^(p^n)-X == 0 mod f': True, 'gcd(f, X^(p^3)-X)': [1], 'gcd(f, X^(p^2)-X)': [1]}
+Rabin test mod 59: irreducible=False
+Rabin test mod 61: irreducible=False
+Rabin test mod 67: irreducible=False
+Rabin test mod 71: irreducible=False
+Rabin test mod 73: irreducible=True
+Rabin test mod 79: irreducible=True
+Rabin test mod 83: irreducible=False
+Rabin test mod 89: irreducible=False
+Rabin test mod 97: irreducible=True
+Rabin test mod 101: irreducible=False
+Rabin test mod 103: irreducible=True
+theta in [0.026516175057405875 ...] width 7.745e-132
+=== 2. pencil, v = P(theta)^-1 b, E = b.v ===
+E approx: 3.008137596435652
+zu - xw == 0 exactly: True
+  x ~ 0.389276121820594
+  z ~ 0.369916782275753
+  u ~ 0.387696609355468
+  w ~ 0.368415821554270
+orders 0<z,u,w<x<1/2: True
+det P(theta) > 0: True 251.41491811311408
+tau approx: 0.32887008570061194
+alpha approx: 0.12361393472435969
+=== 3. D(X), N(X) versus Appendix A ===
+D(X) computed: [Fraction(1031582362, 4100625), Fraction(-174008, 32805), Fraction(-897968, 54675), Fraction(2008, 3645), Fraction(16, 81)]
+D(X) == Appendix A: True
+N(X) computed: [Fraction(3103180786, 4100625), Fraction(-13675472, 820125), Fraction(-1961504, 54675), Fraction(1664, 729)]
+N(X) == Appendix A: True
+E == N(theta)/D(theta): True
+=== 4. minimal polynomial of E ===
+rank of [1,E,...,E^5] (6 columns): 6
+computed primitive minimal polynomial (ascending): [73821674313221642562491608268800, -471818937572760788107900984344576, 418574427939738130337171260945920, -147840623414847073728108325193408, 24231561261935204053996864502853, -1774771675370671945918090770162, 47397302270585949821003906173]
+equals P_E of Appendix A: True
+P_E(E) == 0 in Q(theta): True
+content of P_E: 1
+P_E irreducible mod 53 (certifies irreducibility over Q)
+real roots of P_E: 2 ; in (3,4]: 1
+Appendix interval upper endpoint as /10^18: 3008137596435651958
+roots of P_E in Appendix interval: 1
+E enclosure from theta inside Appendix interval: True
+E ~ 3.0081375964356520391618233
+E (40 digits) = 3.008137596435651957476340360329163655067
+C = Gamma*E = 0.01161857344204367678430478902753173141768
+Gamma == c^2/32 with c=45/128: True
+Theorem height constant M = sum i|p_i|5^(i-1) ~ 3.4296e+34
+deg [Q(theta):Q]=6 and E generates: [Q(E):Q] = 6
+=== 5. labelled 48-vertex reconstruction ===
+physical potential centred in every mode: True
+delta: centred by mode, zero global high sum; ||delta||^2 = 356/45
+all 14 orbit masses strictly positive: True
+layer masses: True True
+permitted cells (layers 1,2): 2880 ; number of orbits: 28
+support size: 2136
+orbit cell counts: {"('C1', 0, 0, 0)": 216, "('C1', 0, 0, 1)": 108, "('C1', 0, 1, 0)": 24, "('C1', 0, 1, 1)": 12, "('C1', 1, 0, 0)": 216, "('C1', 1, 0, 1)": 108, "('C1', 1, 1, 0)": 24, "('C1', 1, 1, 1)": 12, "('C2', 0, 0, 0)": 432, "('C2', 0, 0, 1)": 108, "('C2', 0, 1, 0)": 432, "('C2', 0, 1, 1)": 108, "('C2', 1, 0, 0)": 48, "('C2', 1, 0, 1)": 12, "('C2', 1, 1, 0)": 48, "('C2', 1, 1, 1)": 12, "('D1', 0, 0)": 72, "('D1', 0, 1)": 18, "('D1', 1, 0)": 144, "('D1', 1, 1)": 36, "('D1', 2, 0)": 72, "('D1', 2, 1)": 18, "('D2', 0, 0)": 324, "('D2', 0, 1)": 162, "('D2', 1, 0)": 72, "('D2', 1, 1)": 36, "('D2', 2, 0)": 4, "('D2', 2, 1)": 2}
+96 labelled layer margins exact: True
+48 stationarity equations L_B* p = delta exact: True
+delta.p == E exactly: True
+support connects the 48 vertices: True
+dual system: 25 equations, 24 unknowns, nullity 6
+off-support slacks invariant under the null space (gauge only): True
+equality on all support patterns: True; off-support orbits: 14
+  slack ('C1', 0, 0, 0)  ~ 2.868310e-01  positive=True  equals 2*(text slack)=True
+  slack ('C1', 1, 0, 1)  ~ 1.501110e-02  positive=True  equals 2*(text slack)=True
+  slack ('C1', 1, 1, 0)  ~ 1.168576e-03  positive=True  equals 2*(text slack)=True
+  slack ('C1', 1, 1, 1)  ~ 3.030106e-01  positive=True  equals 2*(text slack)=True
+  slack ('C2', 0, 1, 1)  ~ 2.868310e-01  positive=True  equals 2*(text slack)=True
+  slack ('C2', 1, 0, 1)  ~ 2.725664e-01  positive=True  equals 2*(text slack)=True
+  slack ('C2', 1, 1, 0)  ~ 2.879995e-01  positive=True  equals 2*(text slack)=True
+  slack ('C2', 1, 1, 1)  ~ 8.473969e-01  positive=True  equals 2*(text slack)=True
+  slack ('D1', 0, 0)     ~ 2.868310e-01  positive=True  equals 2*(text slack)=True
+  slack ('D1', 2, 0)     ~ 1.624083e-02  positive=True  equals 2*(text slack)=True
+  slack ('D1', 2, 1)     ~ 3.030718e-01  positive=True  equals 2*(text slack)=True
+  slack ('D2', 1, 1)     ~ 2.868310e-01  positive=True  equals 2*(text slack)=True
+  slack ('D2', 2, 0)     ~ 2.736769e-01  positive=True  equals 2*(text slack)=True
+  slack ('D2', 2, 1)     ~ 8.473388e-01  positive=True  equals 2*(text slack)=True
+all 14 off-support slacks strictly positive: True

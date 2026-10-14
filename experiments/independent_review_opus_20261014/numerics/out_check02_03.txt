@@ -1,0 +1,40 @@
+CHECK 2a: path formula on every enumerated case with n>m and T(n-m)<n
+  (n,m,T)=(3,2,2) D=2 L=3 sigma_L=0.381966011250  M^-T in [0.381966009824,0.381966011250]  agree=True
+  (n,m,T)=(4,3,2) D=2 L=2 sigma_L=0.500000000000  M^-T in [0.500000000000,0.500000000000]  agree=True
+  (n,m,T)=(5,3,2) D=4 L=5 sigma_L=0.307978528370  M^-T in [0.307978525054,0.307978528370]  agree=True
+  (n,m,T)=(5,4,2) D=2 L=2 sigma_L=0.500000000000  M^-T in [0.500000000000,0.500000000000]  agree=True
+  (n,m,T)=(6,4,2) D=4 L=3 sigma_L=0.381966011250  M^-T in [0.381966010686,0.381966011250]  agree=True
+  (n,m,T)=(7,4,2) D=6 L=7 sigma_L=0.283118582858  M^-T in [0.283118576697,0.283118582858]  agree=True
+  (n,m,T)=(6,5,2) D=2 L=2 sigma_L=0.500000000000  M^-T in [0.500000000000,0.500000000000]  agree=True
+  (n,m,T)=(7,5,2) D=4 L=3 sigma_L=0.381966011250  M^-T in [0.381966011250,0.381966011250]  agree=True
+  (n,m,T)=(8,5,2) D=6 L=4 sigma_L=0.333333333333  M^-T in [0.333333333333,0.333333333333]  agree=True
+  (n,m,T)=(7,6,2) D=2 L=2 sigma_L=0.500000000000  M^-T in [0.500000000000,0.500000000000]  agree=True
+  (n,m,T)=(4,3,3) D=3 L=4 sigma_L=0.333333333333  M^-T in [0.333333324128,0.333333333333]  agree=True
+  (n,m,T)=(5,4,3) D=3 L=3 sigma_L=0.381966011250  M^-T in [0.381966011250,0.381966011250]  agree=True
+  applicable cases: 12; all agree: True
+
+CHECK 2b: minimum memory formula vs brute force (only when M(n,m,T) known for all m<n)
+  n=2 T=2: tested 15 tolerances; e.g. eps=0.5 -> formula 2
+  n=3 T=2: tested 15 tolerances; e.g. eps=0.5 -> formula 3
+  n=4 T=2: tested 15 tolerances; e.g. eps=0.5 -> formula 3
+  n=5 T=2: tested 15 tolerances; e.g. eps=0.5 -> formula 4
+  n=6 T=2: tested 15 tolerances; e.g. eps=0.5 -> formula 5
+  n=7 T=2: tested 15 tolerances; e.g. eps=0.5 -> formula 6
+  n=2 T=3: tested 15 tolerances; e.g. eps=0.5 -> formula 2
+  n=3 T=3: tested 15 tolerances; e.g. eps=0.5 -> formula 3
+  n=4 T=3: tested 15 tolerances; e.g. eps=0.5 -> formula 4
+  n=5 T=3: tested 15 tolerances; e.g. eps=0.5 -> formula 5
+  n=2 T=4: tested 15 tolerances; e.g. eps=0.5 -> formula 2
+  n=3 T=4: tested 15 tolerances; e.g. eps=0.5 -> formula 3
+  n=4 T=4: tested 15 tolerances; e.g. eps=0.5 -> formula 4
+  tests: 195; all agree: True
+
+CHECK 3: static memory, success = max_{E,Q static} min_i sum_s E(s|i) prod_t Q_t(i|s)
+  (n,m,T)=(3,2,2): ceil(n/m)^-T=0.250000  best static found=0.248571  (never exceeds: True); dynamic M^-T=0.38196600982440276
+  (n,m,T)=(3,2,3): ceil(n/m)^-T=0.125000  best static found=0.109955  (never exceeds: True); dynamic M^-T=0.2499999998180233
+  (n,m,T)=(5,2,3): ceil(n/m)^-T=0.037037  best static found=0.019594  (never exceeds: True); dynamic M^-T=0.059782406063505954
+  (n,m,T)=(5,3,2): ceil(n/m)^-T=0.250000  best static found=0.170322  (never exceeds: True); dynamic M^-T=0.307978525053989
+  (n,m,T)=(7,3,3): ceil(n/m)^-T=0.037037  best static found=0.007581  (never exceeds: True); dynamic M^-T=0.07358242400681395
+  (n,m,T)=(4,3,4): ceil(n/m)^-T=0.062500  best static found=0.023281  (never exceeds: True); dynamic M^-T=0.2499999996988884
+  (n,m,T)=(6,4,2): ceil(n/m)^-T=0.250000  best static found=0.131459  (never exceeds: True); dynamic M^-T=0.3819660106855774
+  check 3 ok: True  (balanced partition + uniform proposals attains the value exactly)

@@ -1,0 +1,9 @@
+CHECK 4: uniform bit, memoryless (m=1): min error vs 1/2-(1-2^{-1/T})^T
+  T=2: random-start search best error=0.414213622899  equal-p grid=0.414215447900  formula=0.414213562373  diff=+6.05e-08  (m+1 theorem at m=1: 0.414213562373)
+  T=3: random-start search best error=0.491255590583  equal-p grid=0.491220930000  formula=0.491220003110  diff=+3.56e-05  (m+1 theorem at m=1: 0.491220003110)
+  T=4: random-start search best error=0.499391355832  equal-p grid=0.499359261650  formula=0.499359203901  diff=+3.22e-05  (m+1 theorem at m=1: 0.499359203901)
+  T=5: random-start search best error=0.499972858507  equal-p grid=0.499963663548  formula=0.499963650301  diff=+9.21e-06  (m+1 theorem at m=1: 0.499963650301)
+  T=6: random-start search best error=0.499999117618  equal-p grid=0.499998313647  formula=0.499998313528  diff=+8.04e-07  (m+1 theorem at m=1: 0.499998313528)
+  T=2: sqrt2-1 = 0.4142135624
+  T=2 grid (step 1/2000) best error = 0.41429750
+  C2 at n=2,m=1,T=2: one state => product law; max_mu min_i mu(i,i) = max min(p1 q1, p2 q2) = 1/4 => error 1-1/4 = 3/4 = 1-M(2,1,2)^-2 with M=2 (all mass on the unique cell).

@@ -1,0 +1,7 @@
+#!/bin/bash
+# Offline recompilation of copies of the deliverable sources with the pinned Tectonic 0.17.0 (sha256 a98aa59a...).
+export XDG_CACHE_HOME=/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/independent_review_opus_20261014/integrity/recompile/tex_cache XDG_CONFIG_HOME=/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/independent_review_opus_20261014/integrity/recompile/config TECTONIC_CACHE_DIR=/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/independent_review_opus_20261014/integrity/recompile/tex_cache/tectonic
+for k in main supplement; do
+  start=$(date +%s)
+  ( cd /home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/independent_review_opus_20261014/integrity/recompile/$k && timeout 540 /tmp/finite-causal-tex-wsl/tectonic --untrusted --only-cached --keep-logs --outdir /home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/independent_review_opus_20261014/integrity/recompile/$k /home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/independent_review_opus_20261014/integrity/recompile/$k/${k}_v0_1.tex > /home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/independent_review_opus_20261014/integrity/recompile/$k/console.log 2>&1 ); echo "$k rc=$? seconds=$(($(date +%s)-start))" >> /home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/independent_review_opus_20261014/integrity/recompile/status.txt
+done

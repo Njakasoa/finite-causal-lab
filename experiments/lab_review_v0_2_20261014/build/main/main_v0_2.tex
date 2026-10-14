@@ -1,0 +1,1434 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{hyperref}
+\usepackage[a4paper,margin=30mm]{geometry}
+\DeclareFontShape{T1}{lmr}{m}{sc}{<->ssub*lmr/m/n}{}
+\linespread{1.25}
+\setlength{\emergencystretch}{1em}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks
+\renewcommand{\labelitemi}{$\bullet$}
+\hypersetup{hidelinks}
+\theoremstyle{plain}
+\newtheorem{theoreme}{Theorem}[section]
+\newtheorem{proposition}[theoreme]{Proposition}
+\newtheorem{lemme}[theoreme]{Lemma}
+\newtheorem{corollaire}[theoreme]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theoreme]{Definition}
+\newtheorem{exemple}[theoreme]{Example}
+\theoremstyle{remark}
+\newtheorem{remarque}[theoreme]{Remark}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Lab}{\mathsf{L}}
+\newcommand{\Act}{\mathsf{A}}
+\newcommand{\Obs}{\mathsf{O}}
+\newcommand{\Sta}{\mathsf{S}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\nT}[1]{\left\lVert#1\right\rVert_T}
+\newcommand{\niv}[1]{\textup{\small[#1]}}
+\title{Finite Memory and Causal Simulation of a Labelled Source:\\
+Exact Values, Integrality Gaps, and Algebraic Boundaries}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the simulation of a source that retains one of $n$ labels and
+responds to an adaptive tester for $T$ rounds. The simulator reads the
+label only at initialization, then retains at most $m$ states and uses an
+external clock. We distinguish three contracts: approximation of a
+diagonal law under a fixed preparation; robust minimax simulation by a
+single machine for all preparations and policies; and the asymptotic
+integrality gap when $n=mq+r$ and $q$ grows within a congruence class.
+Under the robust contract, for interfaces with a neutral action returning
+the label, the error is $1-M(n,m,T)^{-T}$, where $M$ is
+the minimum of a multilinear norm over integer tensors. A relaxation
+with integer marginals has an explicit value and a complete criterion
+for integer attainment. In realizable classes, the gap of order
+$q^{-3}$ converges to a quadratic Laplacian energy. One three-round
+class has a constant of algebraic degree exactly six. Four exact
+applications illustrate an optimal machine, two integrality verdicts,
+a memory budget, and a perturbation guarantee. We distinguish analytic
+proofs, exact finite checks, and compiled formalization, without
+claiming priority from a targeted prior-art review.
+\end{abstract}
+
+\section{Introduction}
+
+An ideal source holds a label $i$ in a finite set $\Lab$ of size $n$.
+At each round it answers an action with an observation determined by
+$i$; a neutral action simply reads $i$ again. We seek to emulate this
+source with a machine that reads $i$ only once and thereafter has only
+$m$ private memory states, an external clock, and fresh random draws.
+How much memory is required for the law of the resulting transcripts
+to remain close to that of the ideal source against \emph{every}
+adaptive tester?
+
+The answer depends critically on the contract: is the label
+preparation fixed or chosen adversarially, is the machine selected
+before or after the policy, and is a persistent random seed supplied
+outside the memory budget? This article makes these distinctions
+explicit. We separate three contracts (Section~\ref{sec:contrats})
+and compare fixed and adversarial preparation, as well as the effect
+of an uncharged shared seed (Remark~\ref{rem:trois-valeurs}).
+
+\paragraph{Results assembled here.}
+\begin{itemize}
+\item For the neutral-action interface, the robust minimax error is exactly $1-M^{-T}$,
+  where $M=M(n,m,T)$ minimizes a multilinear norm over integer tensors
+  (Theorem~\ref{thm:identite}). The identity persists under state padding,
+  measurable tester randomization, and rational approximation
+  (Proposition~\ref{prop:robustesse}).
+\item The relaxation to real cells with integer marginals has an explicit
+  value $\lambda$, a description of \emph{all} its minimizers
+  (Theorem~\ref{thm:relaxation}), and an arithmetic criterion for integer
+  attainment (Theorem~\ref{thm:atteinte}).
+\item For fixed $(m,T,r)$, $q^3(M-\lambda)$ converges on each class of
+  a sufficient period to a constant $C_s$
+  (Theorem~\ref{thm:global-classes}). In classes identified by an integer
+  seed and realizable profiles, this constant minimizes a Laplacian
+  energy (Theorem~\ref{thm:classe}); for one reference instance it has
+  algebraic degree exactly $6$ (Theorem~\ref{thm:instance}).
+\item Algebraic-degree bounds, arithmetic obstructions, and
+  counterexamples delimit the current results
+  (Section~\ref{sec:frontieres}).
+\end{itemize}
+We also collect results for the fixed-preparation contract
+(Section~\ref{sec:C1}) and general causal tools
+(Section~\ref{sec:outils}). Several of the latter are classical or
+expected and are presented without a priority claim.
+
+\paragraph{Validation and prior art.}
+Each statement carries a validation level (Section~\ref{sec:niveaux}).
+The prior-art search was targeted rather than exhaustive
+(Section~\ref{sec:methodes}); no priority claim is made. The finite-state
+setting with an external clock and an initial random draw is already
+formulated in the literature on the memory cost of temporal correlations
+\cite{bfk,kleinmann,vieira}; what is studied here is the robust
+total-variation contract with an adversarially prepared label and its
+integer-tensor value. Detailed
+proofs, certificates, and the correspondence with formalized
+statements are gathered in the technical dossier described in
+Section~\ref{sec:niveaux}.
+
+\section{Causal framework and three contracts}\label{sec:contrats}
+\subsection{Interface and the law being compared}
+Let $\Lab=\{1,\ldots,n\}$ be the label set, $\Act$ a finite action
+alphabet, $\Obs=\Lab$, and $R:\Lab\times\Act\to\Lab$ the ideal
+response. A neutral action $a_0$ satisfies $R(i,a_0)=i$.
+The preparation $\rho\in\Delta(\Lab)$ is chosen before play.
+The encoder $E(s_0\mid i)$ reads the label only once and initializes
+a state $s_0\in\Sta$, with $|\Sta|\le m$. Thereafter the machine has
+neither an accessible copy of the label nor a shared persistent seed
+outside $\Sta$. At round $t$, the tester selects $a_t$ according to
+$\pi_t(\cdot\mid h_{t-1})$; the joint kernel
+$Q_t(o_t,s_t\mid s_{t-1},a_t)$ then draws an observation and the next
+state. The action precedes the observation, the clock $t$ is external,
+and draws from each kernel row are fresh. Behavioral policies have
+perfect recall and may depend on the entire transcript
+$h_{t-1}=((a_1,o_1),\ldots,(a_{t-1},o_{t-1}))$.
+
+The machine's \emph{marginal} transcript law is
+\begin{equation}\label{eq:law-machine}
+P_{\rho,\pi}^{E,Q}(h_T)=
+\sum_{i,s_0,\ldots,s_T}\rho(i)E(s_0\mid i)
+\prod_{t=1}^{T}\pi_t(a_t\mid h_{t-1})
+Q_t(o_t,s_t\mid s_{t-1},a_t).
+\end{equation}
+The ideal law is
+\begin{equation}\label{eq:law-ideal}
+P_{\rho,\pi}^{\star}(h_T)=
+\sum_i\rho(i)\prod_{t=1}^{T}
+\pi_t(a_t\mid h_{t-1})\mathbf1_{\{o_t=R(i,a_t)\}}.
+\end{equation}
+The hidden label is summed out in both laws. The joint law of
+$(i,h_T)$ can be useful in a proof for a point-mass preparation,
+but it is not the law compared under the contract below.
+Total variation is
+$\TV(P,Q)=\frac12\sum_h|P(h)-Q(h)|$.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(150,71)
+\put(3,60){\framebox(27,9){\scriptsize input law $\rho$}}
+\put(30,64.5){\rule{8mm}{0.2pt}}
+\put(38,64.5){\makebox(0,0)[l]{$\scriptstyle\rightarrow$}}
+\put(38,60){\framebox(28,9){\scriptsize hidden label $I$}}
+\put(66,64.5){\rule{8mm}{0.2pt}}
+\put(74,64.5){\makebox(0,0)[l]{$\scriptstyle\rightarrow$}}
+\put(74,60){\framebox(23,9){\scriptsize encoder $E$}}
+\put(97,64.5){\rule{8mm}{0.2pt}}
+\put(105,64.5){\makebox(0,0)[l]{$\scriptstyle\rightarrow$}}
+\put(105,60){\framebox(42,9){\scriptsize $S_0\sim E(\cdot\mid I)$}}
+\put(105,54){\makebox(42,5){\scriptsize $m$ charged states}}
+\put(109,42){\framebox(28,8){\scriptsize $S_{t-1}$}}
+\put(123,50){\rule{0.2pt}{10mm}}
+\put(123,50){\makebox(0,0){$\scriptstyle\downarrow$}}
+\put(123,33){\rule{0.2pt}{9mm}}
+\put(123,33){\makebox(0,0){$\scriptstyle\downarrow$}}
+\put(3,42){\framebox(54,8){\scriptsize tester $\pi_t(H_{t-1},U)$}}
+\put(57,46){\rule{8mm}{0.2pt}}
+\put(65,46){\makebox(0,0)[l]{$\scriptstyle\rightarrow$}}
+\put(65,42){\framebox(28,8){\scriptsize action $A_t$}}
+\put(93,46){\rule{4mm}{0.2pt}}
+\put(97,31.5){\rule{0.2pt}{14.5mm}}
+\put(97,31.5){\rule{4mm}{0.2pt}}
+\put(101,31.5){\makebox(0,0)[l]{$\scriptstyle\rightarrow$}}
+\put(101,24){\framebox(46,9){\scriptsize $Q_t(O_t,S_t\mid S_{t-1},A_t)$}}
+\put(9,24){\framebox(43,9){\scriptsize external clock $t$}}
+\put(52,28.5){\rule{49mm}{0.2pt}}
+\put(101,28.5){\makebox(0,0)[l]{$\scriptstyle\rightarrow$}}
+\put(124,14){\rule{0.2pt}{10mm}}
+\put(124,14){\makebox(0,0){$\scriptstyle\downarrow$}}
+\put(83,5){\framebox(64,9){\scriptsize joint output $(O_t,S_t)$}}
+\put(54,16){\scriptsize only $O_t$ to tester}
+\put(4,8){\makebox(73,6)[l]{\scriptsize $H_t=(H_{t-1},A_t,O_t)$; private $U$}}
+\put(76,9){\rule{7mm}{0.2pt}}
+\put(76,9){\makebox(0,0)[r]{$\scriptstyle\leftarrow$}}
+\put(5,14){\rule{0.2pt}{28mm}}
+\put(5,42){\makebox(0,0){$\scriptstyle\uparrow$}}
+\end{picture}
+\caption{Diagram of the causal interface in Section~\ref{sec:contrats}. The input law $\rho$ selects the hidden label $I$, which the encoder $E$ reads once. At round $t$, the tester chooses $A_t$ from its history $H_{t-1}$ and private seed $U$ before the joint kernel $Q_t$ is applied. Only $O_t$ returns to the tester; $S_t$ remains private and becomes the input state at the next round (state loop not drawn). Uppercase random variables have realized values $(a_t,o_t)$ in the transcript formulas. The external clock and the tester's memory are separate from the $m$ states charged to the transducer. The diagram is explanatory, not a proof.}
+\label{fig:labreview-causal}
+\end{figure}
+
+\subsection{Fixed preparation, robustness, and class limits}
+Under contract C1, a law $p$ on $\Lab$ is fixed and known when the
+simulator is selected. Its initial state law is free but is not encoded
+conditionally on a hidden label. With no actions, the target is
+$\Delta_p^{(T)}=\sum_i p_i\delta_{(i,\ldots,i)}$.
+The machine emits a law $\mu$ to be compared with this target. It does
+not read a hidden label at every round; doing so would change the
+contract.
+
+Under contract C2, the \emph{same} machine is selected before the
+preparation and policy. The robust error is
+\begin{equation}\label{eq:contract-c2}
+\varepsilon^\star(n,m,T)=
+\inf_{\substack{E,Q\\|\Sta|\le m}}
+\sup_{\rho\in\Delta(\Lab)}
+\sup_{\pi\text{ causal}}
+\TV(P_{\rho,\pi}^{E,Q},P_{\rho,\pi}^{\star}).
+\end{equation}
+The budget means at most $m$ states. Policies may be adaptive; any
+private seed they use is independent of the preparation and the
+machine.
+
+Under contract C3, $m,T\ge2$ and $0<r<m$ are fixed,
+$n=mq+r$, and $q\to\infty$ within a specified congruence class.
+Limits in $m$, $T$, and $q$ are not interchanged.
+
+\begin{remarque}[Contract and resource dependence]\label{rem:trois-valeurs}
+For $n=2,m=1,T=2$, the C1 error for a uniform bit is
+$\sqrt2-1$, whereas the robust C2 error is $3/4$.
+If a persistent seed shared by the encoder and transducer is supplied
+outside the budget, a different resource class gives $1/2$.
+This is outside the resource accounting of C1 and C2. Contract C3
+is asymptotic with $m\ge2$ and has no value at this size.
+\end{remarque}
+
+\subsection{Validation levels}\label{sec:niveaux}
+The marker \niv{A} denotes a written analytic proof;
+\niv{X}, an exact finite check; \niv{L}, a statement whose
+mathematical scope matches a compiled Lean formalization;
+and \niv{Lp}, only a partial formalization. Checking instances
+does not establish universal quantifiers. The laboratory's
+validation milestones are not a count of independently formalized
+claims. The companion PDF supplement contains, in particular,
+the degree-six instance proofs and a catalogue of historical
+statements. Other local analytic proofs, especially those for C1,
+are included in the archive of technical notes. Together these
+materials form the technical dossier.
+
+\section{General causal tools}\label{sec:outils}
+\begin{proposition}[Contraction and stability]\label{prop:composition}
+\niv{A, L} Consider two machines on the same finite alphabets
+$\Lab,\Act,\Obs$ and the same aligned state set $\Sta$.
+If every encoder row has TV distance at most $\alpha$ and every
+\emph{joint} observation--next-state row has TV distance at most
+$\beta$, then for every common preparation and behavioral policy,
+\begin{equation}\label{eq:stability}
+\TV(P_{\rho,\pi}^{E,Q},P_{\rho,\pi}^{\widetilde E,\widetilde Q})
+\le\alpha+T\beta.
+\end{equation}
+The sharper analytic bound
+$1-(1-\eta)\prod_t(1-\epsilon_t)$ follows from local errors
+$\eta,\epsilon_t$; no general Lean scope is claimed for this
+multiplicative variant.
+\end{proposition}
+\begin{proof}[Argument]
+Couple the initial states under the same label. As long as the two
+histories agree, make the same action choice and couple the pairs
+$(o_t,s_t)$. The probability of a first disagreement is bounded by
+the displayed sum, or by the product when survival probabilities
+are retained. Marginalizing the states contracts TV. Histories of probability
+zero contribute nothing to either law. The compiled statement is
+\path{DegreeSix.GeneralCausal.preparation_tv_le} (supplement,
+subsection ``Budget robustness and rational approximations'' and the
+index of G042--G044 additions).
+\end{proof}
+
+A policy with an initial private seed is represented by a random
+variable $U$ independent of the preparation and machine, together
+with a measurable contingent table $(U,h_{t-1})\mapsto a_t$.
+The \emph{same} seed is used when comparing the source and the
+machine. Conditional bounds, integrated over $U$, apply to marginal
+transcript laws. They do not assert a construction of the full
+seed--trajectory measure or a general representation of updated
+private memory. This is the scope of the available formalization;
+there the seed space ranges over one fixed type universe and the
+action alphabet carries measurable singletons.
+
+\begin{proposition}[Conditioning]\label{prop:cond}
+\niv{A} If $\TV(P,Q)\le\delta$ and $P(F),Q(F)>0$, then
+$\TV(P(\cdot\mid F),Q(\cdot\mid F))
+\le\delta/\max\{P(F),Q(F)\}$.
+\end{proposition}
+\begin{proof}[Argument]
+Suppose $b=Q(F)\ge a=P(F)$. The overlap of $P$ and $Q$ on $F$
+is at least $b-\delta$, because their overlap on $F^c$ is at most
+$1-b$. Moreover,
+$\min\{P(x)/a,Q(x)/b\}\ge\min\{P(x),Q(x)\}/b$
+for $x\in F$. Thus the conditional overlap is at least
+$1-\delta/b$. The case $a\ge b$ is symmetric.
+\end{proof}
+
+\section{Contract C1: fixed preparation}\label{sec:C1}
+The target is the diagonal law $\Delta_p^{(T)}$, and the simulator
+is a hidden Markov chain with $m$ states. Its initial law $\mu_0$
+is free; subsequently the joint kernels $K_t(o,s'\mid s)$ may
+depend on time. Fixed latent memory is a distinct subclass,
+with laws $\sum_{j=1}^{m}\omega_j\prod_{t=1}^{T}p_{j,t}(o_t)$:
+state $j$ is drawn once and never updated. Write $\mu$ for the
+emitted law of either class, chosen for the fixed $p$. The overlap
+identity
+\begin{equation}\label{eq:c1-overlap}
+\TV(\mu,\Delta_p^{(T)})
+=1-\sum_i\min\{\mu(i,\ldots,i),p_i\}
+\end{equation}
+follows immediately from
+$\TV(P,Q)=1-\sum_x\min\{P(x),Q(x)\}$.
+Optimization over admissible hidden Markov models comes after this
+identity; it does not grant access to the hidden label during emission.
+
+\begin{proposition}[Uniform bit]\label{prop:bit}
+\niv{A} For a uniform bit and a memoryless machine ($m=1$),
+$T\ge2$, the minimum real error is
+$\frac12-(1-2^{-1/T})^T$; it equals $\sqrt2-1$ when $T=2$.
+The rational infimum equals the real infimum but is not attained
+for any $T\ge2$: the optimal Bernoulli parameter
+$1-2^{-1/T}$ is irrational. Through~\eqref{eq:c1-overlap}, the
+value also follows from the description of the diagonal entries of
+product laws in Kubjas--Rosen~\cite[Theorem~4.1]{kubjas}; the case
+$T=2$ appears in~\cite{aaronson}.
+\end{proposition}
+\begin{proof}[Argument]
+The overlap in \eqref{eq:c1-overlap} depends on the two diagonal
+masses. Equalizing the output probabilities across rounds reduces
+the optimum to one variable. The diagonal-mass ceiling $1/2$ is
+saturated at $2(1-t)^T=1$; substitution gives the formula.
+The technical dossier treats boundary cases and attainment.
+\end{proof}
+
+\begin{theoreme}[One more label than states]\label{thm:mplus1}
+\niv{A} Assume $n=m+1$, a uniform target, $T\ge2$, and
+time-dependent joint kernels. Write $N=T-1=mk+s$ with
+$0\le s<m$, and set $r_j=k+1$ for $s$ indices and $r_j=k$
+for the others; let $\ell_N=\min(m,N)$. There is a unique
+$\lambda\in(0,1)$ and unique $t_j\in(0,1)$ for $r_j>0$
+such that
+\begin{align}
+\lambda t_j^{r_j+1}+t_j&=1,&
+\lambda+\sum_{j:r_j>0}t_j^{-r_j}&=1+\ell_N .
+\label{eq:oms}
+\end{align}
+The optimal error is
+\begin{equation}\label{eq:oms-value}
+\mathcal E=
+\frac1{m+1}
+-\frac{\lambda}{m+1}\prod_{j:r_j>0}(1-t_j)^{r_j}.
+\end{equation}
+When $T=mk+1$, this reduces to a scalar equation. Within this
+family, updated memory strictly outperforms fixed latent memory
+exactly when $m\ge2$ and $T\ge3$.
+\end{theoreme}
+\begin{proof}[Argument]
+Reducing to transition counts per state and applying a discrete
+exchange balances the $N$ transitions into counts $r_j$. Interior
+stationarity gives \eqref{eq:oms}; monotonicity ensures uniqueness.
+Substitution into the objective gives \eqref{eq:oms-value}.
+The boundary analysis and comparison with a fixed state are in the
+technical dossier.
+\end{proof}
+
+Several results complement this family. For $n=3$, $T=3$, a
+two-state hidden chain has optimal error $(13\sqrt{13}-41)/18$;
+the analytic proof also shows that no entirely rational machine
+attains it. This is a C1 value and does not compute the robust
+error at the same size. For fixed partitions, diagonal capacity
+has a convex program with an exact entropy-type dual; uniform
+optimization then reduces to a finite minimization over partition
+histograms. Both steps are required: the local dual alone does
+not select the globally best partition.
+
+For a sorted nonuniform preparation $p$, an optimum exists that
+fills a prefix of the largest caps and then at most one partial
+cap. If $p$ majorizes $p'$, the optimal errors obey
+$\mathcal E(p)\le\mathcal E(p')$. This is an existence result for
+an optimal form, not general uniqueness. For the capacity problem,
+fix $K,m,N\ge1$, with $K=mq_c+r_c$ useful labels,
+$0\le r_c<m$, $m$ states, and $N$ cuts. The cost $C_{\rm dyn}$
+is the minimum total, unnormalized initial mass of an $m$-state
+transducer with normalized time-dependent kernels that assigns
+mass at least $1$ to each of the $K$ constant words of length
+$N+1$. The cost $C_{\rm stat}$ is the same minimum with a fixed
+latent state, equivalently a mixture of at most $m$ product laws:
+\[
+C_{\rm stat}=(m-r_c)q_c^{N+1}
++r_c(q_c+1)^{N+1}.
+\]
+With the convention $0\log0=0$, set
+\[
+S_c=(m-r_c)q_c\log q_c+r_c(q_c+1)\log(q_c+1),
+\qquad A=K\exp(NS_c/K).
+\]
+Dynamic capacity satisfies
+$A\le C_{\rm dyn}\le 2A/(e\log2)$ and, for fixed $K,m$,
+$C_{\rm dyn}/A=1+O(1/N)$. When $K>m$ and $m\nmid K$,
+$C_{\rm stat}/C_{\rm dyn}$ grows exponentially with the
+capacity horizon. Here $C_{\rm dyn}$, $C_{\rm stat}$, and $A$
+are costs in unnormalized initial mass, not physical
+probabilities. Such a cost gap does not imply a uniform TV
+separation. These results are analytic; the technical dossier
+specifies the capacity and preparation models.
+
+\section{Contract C2: exact robust identity}\label{sec:C2}
+A schedule assigns each label a word $c=(c_1,\ldots,c_T)\in[m]^T$;
+the multiplicities form an integer tensor $A\in\N^{[m]^T}$ of
+mass $n$. For $x_t\in\R_{\ge0}^m$ with $\sum_jx_t(j)^T=1$, set
+\begin{equation}\label{eq:norm}
+\nT{A}=\max_{x_1,\ldots,x_T}
+\sum_{c\in[m]^T}A_c\prod_{t=1}^T x_t(c_t),\qquad
+M(n,m,T)=\min_{\substack{A\in\N^{[m]^T}\\\sum_cA_c=n}}\nT{A}.
+\end{equation}
+The minimum exists because the set of integer schedules of mass
+$n$ is finite. In the divisible case $n=mq$, testing the constant
+vectors $x_t(j)=m^{-1/T}$ in \eqref{eq:norm} gives
+$\nT{A}\ge n/m=q$ for every schedule. The diagonal schedule
+placing $q$ units on each cell $(j,\ldots,j)$ has norm $q$ by
+H\"older's inequality. Hence $M(n,m,T)=q$.
+
+\begin{theoreme}[Robust identity]\label{thm:identite}
+\niv{A, L} For $n,m\ge1$, $T\ge2$, and a neutral action that
+reads the label, the value of \eqref{eq:contract-c2} is
+\begin{equation}\label{eq:identity}
+\varepsilon^\star(n,m,T)=1-M(n,m,T)^{-T}.
+\end{equation}
+In the real-valued model, the infimum is attained by one machine
+shared across all preparations and policies. The formula does not
+require $0<r<m$.
+\end{theoreme}
+\begin{proof}[Argument]
+The spectral certificate uses the normal weighting of Lu--Man
+\cite{lu}; for nonnegative multilinear forms on $\ell_T$ spheres see
+also Friedland--Gaubert--Han~\cite{fgh}. The supplement writes the
+normalization out for $T=3$; for general $T$ the compiled statement
+is the reference.
+For the lower bound on error, use the neutral action and a
+point-mass preparation, then optimize the probability of keeping
+the correct label at every round. This probability yields the
+norm in \eqref{eq:norm}. Conversely, a minimizing schedule
+constructs an encoder and label-proposal kernels; the new state
+carries the next round's schedule coordinate. For each label,
+this provides the success mass needed for the TV bound.
+The reduction dominates the \emph{diagonal success masses};
+it does not identify the complete transcript laws of the
+machine and schedule. Convexity for mixed preparations and
+induction over adaptive histories finish the argument.
+The formal proof and its link to the actual TV extrema are
+in the supplement.
+\end{proof}
+
+\begin{proposition}[Budget, private seed, and approximation]
+\label{prop:robustesse}
+\niv{A, L} Allowing every budget $k\le m$ gives the same value
+as allowing exactly $m$ states, by padding with unreachable states.
+Identity \eqref{eq:identity} also holds for \emph{integrated} laws
+under any measurable contingent table driven by an independent
+initial private seed. Finally, rational machines with exactly
+normalized rows and preserved zeros approximate the real infimum;
+this does not assert rational attainment in general.
+\end{proposition}
+\begin{proof}[Argument]
+Padding changes no reachable history. Conditional on the
+independent seed, the theorem's bounds apply to a deterministic
+table; integration followed by TV contraction gives the same
+marginal bound. For approximation, finite simplices have dense
+rational points respecting a fixed support, and
+\eqref{eq:stability} makes the approximation uniform in
+$\rho,\pi$. The supplement specifies measurability conditions
+and the convention of using the same seed in the coupling.
+\end{proof}
+
+\begin{proposition}[Static memory and small deficit]
+\label{prop:static}
+\niv{A} If the state is never updated after encoding, optimal
+robust success is $\ceil{n/m}^{-T}$. For the dynamic machine,
+if $n>m$ and $D=T(n-m)<n$, an analytic formula gives
+\begin{equation}\label{eq:path}
+\sigma^\star=1-\varepsilon^\star
+=\sigma_L=\frac1{4\cos^2(\pi/(L+2))},
+\qquad L=\ceil{\frac{n}{n-D}}.
+\end{equation}
+For a tolerance $0\le\epsilon<3/4$, let
+$K=\max\{a\ge1:\sigma_a\ge1-\epsilon\}$.
+The minimum memory is
+\begin{equation}\label{eq:min-memory}
+m_{\min}=
+\ceil{\frac{(T-1)n+\ceil{n/K}}{T}}.
+\end{equation}
+These analytic formulas are not claimed here as a complete
+Lean theorem.
+\end{proposition}
+\begin{proof}[Argument]
+A static state represents a label block of size at least
+$\ceil{n/m}$; a balanced partition attains the bound.
+When $D<n$, the optimal dynamic schedule decomposes into
+paths with balanced sizes. The path's spectral value, computed with the
+path result of Zhang--Li--Guo~\cite[Theorem~2]{zhang}, gives
+\eqref{eq:path}; inverting its threshold in $L$ gives
+\eqref{eq:min-memory}. The archived analytic proof establishes optimality
+among all admissible schedules and constructs the paths; the supplement
+indexes the path formula as FCL-053 and the memory threshold as FCL-054.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(150,84)
+\put(5,75){\scriptsize $-\log_2 s$}
+\put(21,17){\rule{120mm}{0.2pt}}
+\put(141,17){\makebox(0,0)[l]{$\scriptstyle\rightarrow$}}
+\put(21,17){\rule{0.2pt}{58mm}}
+\put(21,75){\makebox(0,0){$\scriptstyle\uparrow$}}
+\put(143,14){\scriptsize $T$}
+\put(19,17){\rule{2mm}{0.2pt}}
+\put(9,15){\makebox(9,4)[r]{\scriptsize 0}}
+\put(19,33){\rule{2mm}{0.2pt}}
+\put(9,31){\makebox(9,4)[r]{\scriptsize 4}}
+\put(19,49){\rule{2mm}{0.2pt}}
+\put(9,47){\makebox(9,4)[r]{\scriptsize 8}}
+\put(19,65){\rule{2mm}{0.2pt}}
+\put(9,63){\makebox(9,4)[r]{\scriptsize 12}}
+\put(29,15){\rule{0.2pt}{2mm}}
+\put(27,9){\makebox(4,5){\scriptsize 2}}
+\put(46,15){\rule{0.2pt}{2mm}}
+\put(44,9){\makebox(4,5){\scriptsize 3}}
+\put(63,15){\rule{0.2pt}{2mm}}
+\put(61,9){\makebox(4,5){\scriptsize 4}}
+\put(80,15){\rule{0.2pt}{2mm}}
+\put(78,9){\makebox(4,5){\scriptsize 5}}
+\put(97,15){\rule{0.2pt}{2mm}}
+\put(95,9){\makebox(4,5){\scriptsize 6}}
+\put(114,15){\rule{0.2pt}{2mm}}
+\put(112,9){\makebox(4,5){\scriptsize 7}}
+\put(131,15){\rule{0.2pt}{2mm}}
+\put(129,9){\makebox(4,5){\scriptsize 8}}
+\qbezier(29.00,25.00)(37.50,27.00)(46.00,29.00)
+\qbezier(46.00,29.00)(54.50,31.00)(63.00,33.00)
+\qbezier(63.00,33.00)(71.50,35.00)(80.00,37.00)
+\qbezier(80.00,37.00)(88.50,39.00)(97.00,41.00)
+\qbezier(97.00,41.00)(105.50,43.00)(114.00,45.00)
+\qbezier(114.00,45.00)(122.50,47.00)(131.00,49.00)
+\put(28.20,24.20){\rule{1.6mm}{1.6mm}}
+\put(45.20,28.20){\rule{1.6mm}{1.6mm}}
+\put(62.20,32.20){\rule{1.6mm}{1.6mm}}
+\put(79.20,36.20){\rule{1.6mm}{1.6mm}}
+\put(96.20,40.20){\rule{1.6mm}{1.6mm}}
+\put(113.20,44.20){\rule{1.6mm}{1.6mm}}
+\put(130.20,48.20){\rule{1.6mm}{1.6mm}}
+\qbezier(29.00,29.68)(37.50,32.85)(46.00,36.02)
+\qbezier(46.00,36.02)(54.50,39.19)(63.00,42.36)
+\qbezier(63.00,42.36)(71.50,45.53)(80.00,48.70)
+\qbezier(80.00,48.70)(88.50,51.87)(97.00,55.04)
+\qbezier(97.00,55.04)(105.50,58.21)(114.00,61.38)
+\qbezier(114.00,61.38)(122.50,64.55)(131.00,67.72)
+\put(28.00,28.68){\framebox(2,2){}}
+\put(45.00,35.02){\framebox(2,2){}}
+\put(62.00,41.36){\framebox(2,2){}}
+\put(79.00,47.70){\framebox(2,2){}}
+\put(96.00,54.04){\framebox(2,2){}}
+\put(113.00,60.38){\framebox(2,2){}}
+\put(130.00,66.72){\framebox(2,2){}}
+\put(33.2,75.2){\rule{1.6mm}{1.6mm}}
+\put(38,73){\makebox(44,6)[l]{\scriptsize $q=2$, $(n,m)=(6,3)$}}
+\put(84,75){\framebox(2,2){}}
+\put(89,73){\makebox(52,6)[l]{\scriptsize $q=3$, $(n,m)=(6,2)$}}
+\end{picture}
+\caption{Divisible case $n=mq$ and $r=0$ of Theorem~\ref{thm:identite}. For $T=2,\ldots,8$, the minimax success is the exact fraction $s=q^{-T}$ for $(n,m)=(6,3)$ or $(6,2)$. The identity $M=q$ follows from constant test vectors and the diagonal schedule via H\"older's inequality. The ordinate $-\log_2 s$ is only a display scale; the exact fractions and plotted points are recorded in the figure certificate. The plot adds no theorem.}
+\label{fig:labreview-divisible}
+\end{figure}
+
+\section{Relaxation with integer marginals}\label{sec:relaxation}
+Assume $n=mq+r$, $m,T\ge2$, $q\ge1$, and $0<r<m$.
+The relaxation allows nonnegative real cells but retains
+\emph{integer} marginals in every mode. Minimizing marginals
+have $r$ high indices of margin $q+1$ and $m-r$ low indices
+of margin $q$. A cell's layer is the number of its high
+coordinates. Define
+\begin{equation}\label{eq:gh-data}
+k=\floor{\frac{Tr(q+1)}{n}},\qquad
+b=Tr(q+1)-nk,\qquad a=n-b,
+\qquad \ell=m-r.
+\end{equation}
+These integers satisfy $0\le k<T$ and $0\le b<n$.
+
+\begin{theoreme}[Value and all minimizers]
+\label{thm:relaxation}
+\niv{A, L} The relaxed minimum is
+\begin{equation}\label{eq:lambda}
+\lambda_q=
+\max_{z>0}\frac{az^k+bz^{k+1}}{\ell+rz^T}.
+\end{equation}
+Every minimizer has marginals $q$ or $q+1$, support only on
+layers $k$ and $k+1$, and total masses $a$ and $b$ on those
+layers. The four constant degrees per index and layer are
+\[
+\begin{array}{c|cc}
+ &\text{layer }k&\text{layer }k+1\\
+\text{low index}&
+\dfrac{(T-k)a}{T\ell}&
+\dfrac{(T-k-1)b}{T\ell}\\[1ex]
+\text{high index}&
+\dfrac{ka}{Tr}&
+\dfrac{(k+1)b}{Tr}
+\end{array}
+\]
+after selecting the high-index sets in each mode.
+Conversely, any nonnegative tensor satisfying these conditions
+is minimizing. The cases $b=0$, $k=0$, and $k=T-1$ are included
+in the compiled statement (G031). No symmetry or connectivity is assumed for
+competitors.
+\end{theoreme}
+\begin{proof}[Argument]
+Comparing integer marginals balances them at $q,q+1$.
+The spectral inequality under prescribed marginals reduces
+to the high-to-low weight ratio $z$ and yields
+\eqref{eq:lambda}. Equality forces mass onto only the two
+layers around the mean $Tr(q+1)/n$; moving mass from more
+distant layers would strictly improve the objective.
+Marginal equations and spectral equalities determine each
+layer's degrees. The supplement details the equalities,
+including $b=0$.
+\end{proof}
+
+\begin{theoreme}[Exact integer attainment]
+\label{thm:atteinte}
+\niv{A, L} Throughout $m,T\ge2$, $q\ge1$, $0<r<m$,
+\begin{equation}\label{eq:integer-iff}
+M(n,m,T)=\lambda_q
+\quad\Longleftrightarrow\quad
+Tr\mid ka\quad\text{and}\quad
+T(m-r)\mid(T-k)a.
+\end{equation}
+If either divisibility fails, $M>\lambda_q$.
+The criterion and integer realization range over
+\emph{all} integer tensors, without first assuming
+balanced marginals or restricted support.
+\end{theoreme}
+\begin{proof}[Argument]
+Equality forces an integer tensor onto the face of
+Theorem~\ref{thm:relaxation}. Counting integer degrees
+on the high and low indices in the two layers yields
+the divisibilities. Conversely, the divisibilities
+allow the prescribed degrees to be realized by an
+integer tensor on admissible support, which belongs
+to that face. Both characterization and realization
+are compiled in Lean. An older cyclic construction
+supplies historical witnesses but is not identified
+with the construction in that formalization.
+\end{proof}
+
+For $T=2$, the symmetric block representation
+$A\mapsto\bigl[\begin{smallmatrix}0&A\\A^{\mathsf T}&0\end{smallmatrix}\bigr]$
+(supplement, section ``Prior art and scope of the contribution'') brings the relaxation with integer
+margins under the nonnegative symmetric-matrix results of Ben-Shimon,
+Eisner, and Hoory~\cite{bsh}, which yield the lower bound. Their
+realization theorem concerns simple graphs and does not by itself cover
+integer matrices with multiplicities; for $T=2$ the realization criterion
+used here is Theorem~\ref{thm:atteinte}. We claim no novelty for the
+matrix relaxation itself.
+The integral degree realization also uses marginal and transport
+methods \cite{gale,courtois}. With two states, robust values are
+determined analytically for every $n$ at three and four
+rounds. For $n=2q$, they are $q^{-3}$ and $q^{-4}$,
+respectively. At three rounds with $n=2q+1$, an optimal
+schedule has zero corners and balanced cells in intermediate
+layers, with a unique admissible positive root. At four
+rounds with $n=2q+1$, optimal schedules are classified
+up to symmetries; at $n=3$, success is
+$(9-\sqrt{17})/32$. A classification of schedules
+is not a classification of all realizing kernels.
+Root formulas and boundary cases are in the supplement;
+no complete formalization of the four-round family is
+claimed here.
+
+Formula \eqref{eq:lambda} concerns the multilinear
+$\ell_T$ norm, not the spectral radius of a symmetrized
+tensor. When \eqref{eq:integer-iff} fails, it does not
+by itself determine the size of $M-\lambda_q$.
+Exact searches on finite grids do not alter this
+distinction.
+
+\section{Contract C3: asymptotic correction by class}
+\label{sec:C3}
+Fix $m,T\ge2$ and $0<r<m$, and let $q\to\infty$ in
+$n=mq+r$. Set
+\[
+\begin{aligned}
+p&=\frac rm,& k&=\floor{Tp},&
+\beta&=Tp-k,\\
+g&=Tp(1-p),&
+V&=T^2p(1-p)-\beta(1-\beta)>0,&
+c&=\frac gV.
+\end{aligned}
+\]
+The $k$ in this section agrees with \eqref{eq:gh-data}
+for sufficiently large $q$. We call IG the integrality-gap
+problem between the integer minimum $M_q$ and the relaxation
+$\lambda_q$. The CP criteria of exact central feasibility
+and degree periodicity characterize realizable profiles in
+a class. An admissible CP class contains a seed $q_0\ge2mT$
+and a central integer tensor. When a fixed arithmetic progression is
+used, persistence requires its step times the rational layer-degree
+slopes to be integral; the slopes themselves need not be integers.
+
+\begin{theoreme}[Eventual structure and expansion]
+\label{thm:structure}
+\niv{A, L} There is a threshold $Q_0$ depending on
+$(m,T,r)$ such that, for $q\ge Q_0$, every minimizing
+integer tensor has marginals $q$ or $q+1$ and support
+on layers $k,k+1$. Moreover,
+$0\le M_q-\lambda_q=O(q^{-3})$ and
+\[
+M_q=q+\frac rm+\frac{g^2}{2Vq}+O(q^{-2}),
+\qquad q(z_q-1)\longrightarrow c,
+\]
+where $z_q$ maximizes \eqref{eq:lambda}.
+No minimal threshold, or threshold uniform in $T$,
+is asserted.
+\end{theoreme}
+\begin{proof}[Argument]
+The relaxation gives a lower bound, while an integer
+witness approaching its face gives an upper bound.
+The strict costs of distant marginals or layers
+eventually exceed the gap of order $q^{-3}$,
+forcing the stated structure. Differentiating
+\eqref{eq:lambda} near $z=1$ gives the displayed
+expansion. Uniform estimates and constructed
+thresholds are recorded in the supplement.
+\end{proof}
+
+\subsection{The fiber and profile problem}
+To define the limiting energy, a fiber $B$ is a
+nonnegative tensor of mass $m$, with margin $1$ at
+each index in each mode, supported on layers $k,k+1$
+with masses prescribed by $p$ and $\beta$. More
+precisely, for every mode and every low or high index,
+the layer degrees of $B$ are the limits of the four
+degrees in Theorem~\ref{thm:relaxation} after division
+by $q$:
+\[
+\begin{array}{c|cc}
+ &\text{layer }k&\text{layer }k+1\\
+\text{low index}&
+\dfrac{m(T-k)(1-\beta)}{T(m-r)}&
+\dfrac{m(T-k-1)\beta}{T(m-r)}\\[1ex]
+\text{high index}&
+\dfrac{mk(1-\beta)}{Tr}&
+\dfrac{m(k+1)\beta}{Tr}.
+\end{array}
+\]
+On the space
+\[
+U=\left\{x=(x_{t,j}):
+\sum_{j=1}^{m}x_{t,j}=0\ \text{for every }t\right\},
+\]
+define the positive semidefinite quadratic form
+\begin{equation}\label{eq:graph}
+\operatorname{Graph}_B(x)
+=\sum_{e\in[m]^T}B_e
+\sum_{1\le u<v\le T}
+(x_{u,e_u}-x_{v,e_v})^2
+=x^\top L_Bx.
+\end{equation}
+A charge profile $\delta$ sums to zero within each mode.
+At a class seed, its coordinates are the observed integer
+degrees in layer $k$ minus the GH degrees in that layer
+at the same $q_0$. The profiles used here thus arise
+from \emph{actual integer layer degrees} at a seed, followed by
+centering. Integral increments are measured over the progression step. Formal offsets with the
+same norm are insufficient.
+
+\begin{proposition}[Laplacian energy]
+\label{prop:energie}
+\niv{A, L} For admissible $B,\delta$ (recall $c=g/V>0$; the
+compiled dichotomy assumes $c\ne0$), the function
+\begin{equation}\label{eq:phi}
+\Phi(B,\delta)=\sup_{x\in U}
+\left[-\frac cT\delta\cdot x
+-\frac{m}{2T^2}x^\top L_Bx\right]
+\end{equation}
+is finite if and only if
+$\delta\perp\ker(L_B|_U)$. In that case,
+\begin{equation}\label{eq:pinv}
+\Phi(B,\delta)=
+\frac{c^2}{2m}
+\delta^\top(L_B|_U)^\dagger\delta;
+\end{equation}
+otherwise it is $+\infty$.
+\end{proposition}
+\begin{proof}[Argument]
+A nonzero linear component on the kernel makes the
+supremum infinite. On the orthogonal complement of
+the kernel, completing the square in the positive
+quadratic form gives the pseudoinverse and the factor
+$c^2/(2m)$. This includes disconnected supports.
+\end{proof}
+
+For a class containing a seed $q_0$, let
+\[
+f_L=\left\{\frac{(T-k)a(q_0)}{T(m-r)}\right\},
+\qquad
+f_H=\left\{\frac{k\,a(q_0)}{Tr}\right\}
+\]
+be the fractional parts of the GH layer-$k$ degrees
+at $q_0$. Canonical profiles have coordinates in
+$\{-f_L,1-f_L\}$ at low indices and
+$\{-f_H,1-f_H\}$ at high indices, centered charges,
+and the prescribed norm
+\[
+N_0=T\bigl[(m-r)f_L(1-f_L)+r f_H(1-f_H)\bigr].
+\]
+The fractions $f_L,f_H$ depend on the class, and joint
+realizability constraints with $B$ do not reduce to
+this norm. A global comparison in the profile problem
+reduces competitors, within an actually feasible CP
+class, to canonical profiles of the same class and
+realizable couplings. Optimality does not follow from
+$N_0$ alone: the full profile family, charges, supports,
+and saddle conditions enter the minimum. The supplement
+gives definitions and the proof of this comparison.
+
+\begin{theoreme}[Global existence by class]
+\label{thm:global-classes}
+\niv{A, L} There exist a radius $D\ge0$, a finite rational-lattice
+profile family with $|\delta_{t,j}|\le D$, and a common positive
+recovery period $P$, all chosen before the residue class or size
+sequence. Every sufficiently large integer minimizer has a centered
+profile in this family. For every $s<P$, the limit
+\[
+C_s=\lim_{\substack{q\to\infty\\q\equiv s\pmod P}}
+q^3(M_q-\lambda_q)
+\]
+exists, is finite and nonnegative, and has the attained variational
+description below. A period is called sufficient here when it has
+the uniform profile-persistence and recovery properties used in this
+construction; it is not claimed minimal. No unrestricted limit
+across classes is inferred.
+\end{theoreme}
+\begin{proof}[Argument]
+Eventual structure bounds all minimizing profiles in a single
+rational lattice. A common recovery period is constructed before
+the residue is selected. Integer minimizers themselves provide an
+actual seed in each class. Compact extraction, the energy lower
+bound and the regularized recovery argument below identify all
+cluster values. The matrix exceptional format is treated by exact
+minimum equality. These quantifiers match G037--G040.
+\end{proof}
+
+\begin{theoreme}[Closed-fiber variational limit]
+\label{thm:classe}
+\niv{A, L} Use $D$ and $P$ constructed in
+Theorem~\ref{thm:global-classes}, and let $s<P$.
+Let $\Delta_s$ consist of pairs $(h,\delta)$ in the finite family,
+where $h$ selects exactly $r$ high indices in every mode and
+$|\delta_{t,j}|\le D$, for which an actual central integer tensor
+at some $q_0\ge2mT$, $q_0\equiv s\pmod P$, has orientation $h$
+and centered layer-$k$ degrees $\delta$.
+For this orientation let $\mathcal F_h$ be the \emph{closed}
+fiber of all nonnegative $B$ of mass $m$, unit margins, support
+in layers $k,k+1$, and the four limiting layer degrees above.
+No integer recovery condition is imposed on $B$. Then
+\[
+q^3(M_q-\lambda_q)\longrightarrow C_s=
+\min_{(h,\delta)\in\Delta_s}\min_{B\in\mathcal F_h}\Phi(B,\delta)
+\quad(q\to\infty,\ q\equiv s\pmod P).
+\]
+The minimum is finite and attained, possibly by an irrational or
+singular coupling that is not the slope of an integer affine ray.
+Thus only the profile is required to be actually seeded; $B$ ranges
+over its entire closed fiber. The energy is extended-valued as in
+Proposition~\ref{prop:energie}. Every class for the constructed
+period has a seed; an abstract congruent offset is not itself a seed.
+\end{theoreme}
+\begin{proof}[Argument]
+Extract a subsequence of true integer minimizers with a fixed
+orientation and profile and a limiting coupling in the closed
+fiber. Testing fixed potentials in the variational expansion,
+together with lower semicontinuity, gives the lower bound, including
+singular limits. For the upper bound in regular formats, mix any
+finite-energy $B$ with a strictly positive reference coupling,
+approximate the mixture by positive rational couplings in the same
+fiber, and recover each approximant from the class seed. Letting the
+mixing parameter tend to zero gives the upper bound. The closed-domain
+curvature estimate with a uniform cell floor is used on these positive
+approximants, not at the singular target. The exceptional matrix format
+uses exact recovery of the relaxed minimum. Compactness of the fiber,
+lower semicontinuity and the finite seeded family give attainment.
+A family merely converging to a singular $B$ need not recover
+$\Phi(B,\delta)$: FCL-077 records such a failure. These steps are
+compiled in G037--G040; they impose no direct ray recovery at the
+minimizing irrational or singular coupling.
+\end{proof}
+
+The correction to robust success follows from
+\eqref{eq:identity}. In the same class, with
+$\sigma_q=M_q^{-T}$,
+\[
+q^4(1-\sigma_q\lambda_q^T)\to TC_s,
+\qquad
+q^{T+4}(\lambda_q^{-T}-\sigma_q)\to TC_s.
+\]
+These formulas change neither the memory budget
+nor the order of the game's quantifiers.
+
+\section{Algebraic and arithmetic boundaries}
+\label{sec:frontieres}
+\begin{theoreme}[Reference class of degree six]
+\label{thm:instance}
+\niv{A, L} For $(m,T,r)=(16,3,10)$, let
+$s$ be a class of the sufficient period $P$
+containing an actual seed $q_0$ with
+$q_0\equiv s\pmod P$ and
+$q_0\equiv7\pmod{45}$. The constant in
+Section~\ref{sec:C3} is
+\[
+C_s=\frac{2025}{524288}E^\ast,\qquad
+[\mathbb Q(E^\ast):\mathbb Q]=6,
+\]
+where $E^\ast=(2m/c^2)\,C_s$ with $c=45/128$, that is,
+$E^\ast=\min_{(h,\delta)\in\Delta_s}\min_{B\in\mathcal F_h}F(B,\delta)$ as in
+Theorem~\ref{thm:classe}, with $F(B,\delta)=\delta^{\mathsf T}(L_B|_U)^\dagger\delta$
+when $\delta\perp\ker(L_B|_U)$ and $F(B,\delta)=+\infty$ otherwise
+(Proposition~\ref{prop:energie}). The enclosure
+$3<E^\ast<4$ is an exact rational check \niv{X} (supplement,
+Appendix~A); it is not part of the compiled statement.
+The exact isolating polynomial, primal witness,
+and dual certificate are in the supplement.
+The supplement also proves the limit along the whole class
+$q\equiv7\pmod{45}$. We assert neither a sufficient period of $45$
+for all other residues, nor minimality of a period, nor the same
+constant in incompatible classes. The compatibility criterion here
+is intersection of classes; it does not assume $45\mid P$.
+\end{theoreme}
+\begin{proof}[Argument]
+Class symmetry reduces the profile problem to
+an explicit algebraic branch. A rational interval
+isolates the relevant real root, and elimination
+gives an irreducible degree-six polynomial.
+An admissible primal coupling matches the certified
+dual bound. Asymptotic integer recovery in the
+compatible class transfers that value to $C_s$.
+The supplement presents the certificates and
+arithmetic hypotheses used.
+\end{proof}
+
+\begin{theoreme}[Degree bound in IG/CP classes]
+\label{thm:32}
+\niv{A} For classes of the integer--continuous and
+canonical-profile problems satisfying the seed
+and slope hypotheses of Section~\ref{sec:C3},
+the optimal constant is algebraic, and at least one optimal limiting
+pair (potential and coupling) has all coordinates in the same
+real extension of $\mathbb Q$
+of degree at most $32$. This bound applies to
+the specified IG/CP regime, not to every
+abstract quadratic minimax class. It is not asserted here that every
+class $s$ of the period of Theorem~\ref{thm:global-classes} satisfies
+these canonical-profile hypotheses; the bound applies to $C_s$ exactly
+for the classes that do.
+\end{theoreme}
+\begin{proof}[Argument]
+The physical quotient retains at most five rational contrasts, including
+any intergroup type offset. With nonzero projected charge $b$, homogeneous
+normalization to $b^{\mathsf T}z=1$ reduces optimization to at most four
+variables; it does not set that offset to zero. The inverse energy is the
+minimum of a coercive finite maximum of rational quadratics. The generic
+critical-point count is $2^a\binom{k}{a}$ for $a$ active equalities in
+$k\le4$ variables, whose maximum is $32$. Perturbation and nonzero
+specialization cover degenerate critical loci; a primitive linear
+combination bounds one limiting point's joint field. Primal stationarity
+then defines a nonempty polytope over this field, supplying an optimal
+coupling in it. The zero-charge cases have rational witnesses.
+The complete argument, including the hypotheses on the canonical
+profile, appears in Supplement Appendix M. It is an analytic proof;
+no Lean formalization of this uniform field bound is claimed.
+\end{proof}
+
+\begin{theoreme}[Three rounds, all admissible parameters]
+\label{thm:t3-degree}
+\niv{A} For every $m\ge2$ and $0<r<m$, with
+$T=3$ fixed and $q\to\infty$ within a CP
+class having an admissible canonical profile
+as in Section~\ref{sec:C3}, the limiting class constant
+and at least one optimal limiting pair (potential and coupling) lie
+in one real number field of degree at most six. As for
+Theorem~\ref{thm:32}, the bound concerns the classes satisfying these
+hypotheses.
+\end{theoreme}
+\begin{proof}[Argument]
+The four arithmetic branches are exhaustive: $k=0$ or $2$;
+$k=1,h=0$; $k=1,h>0$ with integral $rf_H$; and $k=1,h>0$ with
+nonintegral $rf_H$, where $h=3r-m$ in the last three branches.
+The first three have rational witnesses. In the remaining branch, the
+complete circuit analysis of the active two-layer transport face reduces
+projected matrix variations to a one-parameter rational pencil whose
+direction has rank at most four. Rational-pencil elimination bounds the value's degree by six;
+a separate critical-space and endpoint argument supplies one optimal
+potential and coupling over the same field. Supplement Appendix N
+reproduces this analytic FD/AW/IT route and explains its independence
+from the later strict-support catalogue. No compiled Lean scope is
+claimed for this universal three-round bound.
+\end{proof}
+
+A degree-six bound at \emph{all horizons} remains
+open. The local catalogue of strict-support
+exclusions is also partially open; its closure
+obligations concern uniform exclusion or all-saddle questions in
+specified strata; they are not premises of the existential FD/AW proof.
+FCL-233 concerns a fixed profile under alignment, FCL-254 a conditional
+stationary branch, and FCL-262 all complete saddles in four declared
+strata. Their distinct quantifiers and dependencies are given in
+Supplement Appendix N. Singular supports show that finite energy does
+not follow from marginals or minimum variance alone.
+
+\section{Four exact applications}\label{sec:exemples}
+These examples are mathematical consequences of the preceding
+contracts and theorems. Their finite calculations use exact
+fractions or integers. Universal quantifiers come from the
+theorems, not from enumeration of instances.
+
+\subsection{Three labels with two states}
+Take $T=3$, $m=2$, $\Lab=\{0,1,2\}$, actions
+$a\in\{0,1,2\}$, and ideal response
+$R(i,a)=i+a\pmod3$. Assign the words $110,101,011$
+to labels $0,1,2$. If $f_t(i)$ is coordinate $t$,
+set $B_{t,s}=\{j:f_t(j)=s\}$ and encode by
+$E(s\mid i)=\mathbf1_{\{s=f_1(i)\}}$.
+At round $t$ in state $s$, draw $j$ uniformly
+from $B_{t,s}$, emit $j+a\pmod3$, and store
+$f_{t+1}(j)$, or $0$ at the final round.
+With $g_t(j)=f_{t+1}(j)$ for $t<3$ and
+$g_3(j)=0$, this gives
+\begin{equation}\label{eq:app-machine}
+Q_t(y,s'\mid s,a)=
+\sum_{j\in B_{t,s}}
+\frac{\mathbf1_{\{y=j+a\ (\mathrm{mod}\,3)\}}
+\mathbf1_{\{s'=g_t(j)\}}}{|B_{t,s}|}.
+\end{equation}
+Every block is nonempty, of size one or two,
+and all joint rows are rational and exactly
+normalized. For each label, the probability
+that all three successive proposals are
+correct is $\prod_t|B_{t,f_t(i)}|^{-1}=1/4$.
+This calculation follows the machine's
+transitions even when actions depend on
+previously emitted observations.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(150,69)
+\put(2,60){\scriptsize $m=2,\ n=3,\ T=3$}
+\put(17,49){\makebox(36,6){\scriptsize $t=1$}}
+\put(57,49){\makebox(36,6){\scriptsize $t=2$}}
+\put(97,49){\makebox(36,6){\scriptsize $t=3$}}
+\put(3,41){\scriptsize $S=1$}
+\put(3,32){\scriptsize $S=0$}
+\put(17,40){\framebox(36,8){\scriptsize $\{0,1\}$}}
+\put(57,40){\framebox(36,8){\scriptsize $\{0,2\}$}}
+\put(97,40){\framebox(36,8){\scriptsize $\{1,2\}$}}
+\put(17,31){\framebox(36,8){\scriptsize $\{2\}$}}
+\put(57,31){\framebox(36,8){\scriptsize $\{1\}$}}
+\put(97,31){\framebox(36,8){\scriptsize $\{0\}$}}
+\put(75,25){\rule{0.2pt}{5mm}}
+\put(75,25){\makebox(0,0){$\scriptstyle\downarrow$}}
+\put(15,23){\scriptsize label}
+\put(45,23){\scriptsize $b_1$}
+\put(67,23){\scriptsize $b_2$}
+\put(89,23){\scriptsize $b_3$}
+\put(113,23){\scriptsize cell}
+\put(15,15){\scriptsize $0$}
+\put(46,15){\scriptsize $1$}
+\put(68,15){\scriptsize $1$}
+\put(90,15){\scriptsize $0$}
+\put(97,17){\rule{13mm}{0.2pt}}
+\put(110,17){\makebox(0,0)[l]{$\scriptstyle\rightarrow$}}
+\put(113,15){\scriptsize $A_{110}=1$}
+\put(15,9){\scriptsize $1$}
+\put(46,9){\scriptsize $1$}
+\put(68,9){\scriptsize $0$}
+\put(90,9){\scriptsize $1$}
+\put(97,11){\rule{13mm}{0.2pt}}
+\put(110,11){\makebox(0,0)[l]{$\scriptstyle\rightarrow$}}
+\put(113,9){\scriptsize $A_{101}=1$}
+\put(15,3){\scriptsize $2$}
+\put(46,3){\scriptsize $0$}
+\put(68,3){\scriptsize $1$}
+\put(90,3){\scriptsize $1$}
+\put(97,5){\rule{13mm}{0.2pt}}
+\put(110,5){\makebox(0,0)[l]{$\scriptstyle\rightarrow$}}
+\put(113,3){\scriptsize $A_{011}=1$}
+\end{picture}
+\caption{Exact three-label witness from Section~\ref{sec:exemples}. The $S=1$ and $S=0$ blocks appear in temporal order: the lower singleton blocks are $\{2\}$, $\{1\}$, $\{0\}$. Labels $0,1,2$ have words $110,101,011$, respectively, so $A_{110}=A_{101}=A_{011}=1$ are the only nonzero cells; every marginal is $(1,2)$. Uniform proposals within blocks give conditional success $1/4$ for each label. Global optimality follows from Theorems~\ref{thm:atteinte} and~\ref{thm:identite}, not from the drawing.}
+\label{fig:labreview-three-label}
+\end{figure}
+
+The schedule tensor has one unit in each
+of cells $110,101,011$. In
+\eqref{eq:gh-data}, $q=r=1$, $k=2$,
+$a=3$, and $b=0$; both divisibilities
+in \eqref{eq:integer-iff} hold. The
+relaxed formula gives
+\[
+M=\lambda=\max_{z>0}
+\frac{3z^2}{1+z^3}
+=\sqrt[3]{4},\qquad z^3=2.
+\]
+Theorem~\ref{thm:identite} gives robust
+success $1/4$ and error $3/4$. The
+machine above attains this value against
+all preparations and policies. Under
+a point-mass preparation \emph{and a
+deterministic policy}, the ideal
+transcript law is a Dirac mass, and
+TV is exactly $3/4$. Mixed preparations
+are covered by the causal bridge.
+
+\subsection{Adjacent sizes, opposite integrality verdicts}
+Keep $m=2$, $T=3$, $r=1$, and write
+$n=2q+1$. At $q=4$,
+$(n,k,a,b)=(9,1,3,6)$, and
+$3\mid3$, $3\mid6$. A witness tensor
+has one unit in each of cells
+$100,010,001$, two units in each
+of $110,101,011$, and zero elsewhere:
+its mass is $9$, with marginals $(4,5)$
+in every mode. Hence
+\[
+M(9,2,3)=\lambda_4=
+\max_{z>0}\frac{3z+6z^2}{1+z^3}.
+\]
+At $q=5$, $(n,k,a,b)=(11,1,4,7)$;
+$3\nmid4$ and $3\nmid8$. The integer
+criterion, valid for every tensor of
+mass $11$, yields $M(11,2,3)>\lambda_5$.
+The corresponding robust successes are
+$\lambda_4^{-3}$ and
+$M(11,2,3)^{-3}<\lambda_5^{-3}$.
+This criterion alone determines neither
+$M(11,2,3)$ nor the exact gap size. The separate two-state, three-round
+classification (FCL-059), indexed in the supplement, determines the value.
+
+\subsection{Sizing twelve labels for one-half tolerance}
+Take $n=12$, $T=3$, and a maximum
+robust error of $1/2$, hence success
+at least $1/2$. At $m=10$,
+$D=6<n$ and $L=\ceil{12/(12-6)}=2$;
+\eqref{eq:path} gives
+$\sigma_2=1/[4\cos^2(\pi/4)]=1/2$.
+At $m=9$, $D=9<n$ and $L=4$;
+$\sigma_4=1/[4\cos^2(\pi/6)]=1/3$.
+Since $\sigma_3<1/2$, the threshold
+in \eqref{eq:min-memory} is $K=2$:
+\[
+m_{\min}=
+\ceil{\frac{2\cdot12+\ceil{12/2}}3}
+=10.
+\]
+At the same budget $m=10$, static
+memory achieves only
+$\ceil{12/10}^{-3}=1/8$.
+The fractions and ceilings can be
+checked exactly. Minimality of ten
+states rests on the \emph{analytic}
+proof of \eqref{eq:path}--\eqref{eq:min-memory};
+it is not presented as a new Lean
+specialization.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(150,73)
+\put(4,64){\scriptsize success $s$}
+\put(24,15){\rule{120mm}{0.2pt}}
+\put(144,15){\makebox(0,0)[l]{$\scriptstyle\rightarrow$}}
+\put(24,15){\rule{0.2pt}{53mm}}
+\put(24,68){\makebox(0,0){$\scriptstyle\uparrow$}}
+\put(22,15){\rule{2mm}{0.2pt}}
+\put(4,13){\makebox(17,4)[r]{\scriptsize $0$}}
+\put(22,27){\rule{2mm}{0.2pt}}
+\put(4,25){\makebox(17,4)[r]{\scriptsize $1/8$}}
+\put(22,47){\rule{2mm}{0.2pt}}
+\put(4,45){\makebox(17,4)[r]{\scriptsize $1/3$}}
+\put(22,63){\rule{2mm}{0.2pt}}
+\put(4,61){\makebox(17,4)[r]{\scriptsize $1/2$}}
+\put(36,15){\framebox(19,32){}}
+\put(40,15){\rule{0.2pt}{32mm}}
+\put(44,15){\rule{0.2pt}{32mm}}
+\put(48,15){\rule{0.2pt}{32mm}}
+\put(52,15){\rule{0.2pt}{32mm}}
+\put(36, 49){\makebox(19,5){\scriptsize $1/3$}}
+\put(30,7){\makebox(31,5){\scriptsize dynamic}}
+\put(30,2){\makebox(31,5){\scriptsize $m=9$}}
+\put(74,15){\framebox(19,48){}}
+\put(78,15){\rule{0.2pt}{48mm}}
+\put(82,15){\rule{0.2pt}{48mm}}
+\put(86,15){\rule{0.2pt}{48mm}}
+\put(90,15){\rule{0.2pt}{48mm}}
+\put(74, 65){\makebox(19,5){\scriptsize $1/2$}}
+\put(68,7){\makebox(31,5){\scriptsize dynamic}}
+\put(68,2){\makebox(31,5){\scriptsize $m=10$}}
+\put(112,15){\framebox(19,12){}}
+\put(112,15){\rule{19mm}{12mm}}
+\put(112, 29){\makebox(19,5){\scriptsize $1/8$}}
+\put(106,7){\makebox(31,5){\scriptsize static}}
+\put(106,2){\makebox(31,5){\scriptsize $m=10$}}
+\end{picture}
+\caption{Exact memory sizing for $n=12$, $T=3$, in Section~\ref{sec:exemples}. Proposition~\ref{prop:static} gives dynamic success $1/3$ at $m=9$ and $1/2$ at $m=10$, compared with static success $1/8$ at $m=10$. The three fractions are checked by exact rational arithmetic. Thus a TV tolerance of $1/2$ requires $m=10$ under the hypotheses of the analytic formula. No new instance-level Lean formalization is claimed.}
+\label{fig:labreview-sizing}
+\end{figure}
+
+\subsection{Perturbing joint kernels while preserving zeros}
+Take three labels, two states, three
+actions, and $T=3$. For every label,
+the baseline encoder row is $(1/2,1/2)$
+and the perturbed row is
+$(501/1000,499/1000)$, giving
+$\alpha=1/1000$. The kernels use only
+two pairs, $d_0=(y=0,s'=0)$ and
+$d_1=(y=1,s'=1)$. In state $s=0$,
+the baseline probabilities of $d_0$
+are $1/2,1/4,3/4$ for the three
+actions. In the perturbed machine
+each increases by $1/5000$, while
+the corresponding probability of
+$d_1$ decreases by the same amount.
+Thus the first row $(1/2,1/2)$
+becomes $(2501/5000,2499/5000)$.
+In state $s=1$, the baseline
+probabilities of $d_0$ are
+$1/3,2/3,1/2$ and remain unchanged.
+The same tables apply at every round.
+
+The rows are nonnegative and normalized
+on observation--state pairs; the other
+four pairs remain zero in both machines.
+The maximum joint-row TV distance is
+$\beta=1/5000$. By \eqref{eq:stability},
+for every common preparation and
+adaptive policy,
+\begin{equation}\label{eq:app-stability}
+\TV(P_{\rho,\pi}^{E,Q},
+P_{\rho,\pi}^{\widetilde E,\widetilde Q})
+\le\frac1{1000}+3\frac1{5000}
+=\frac1{625}.
+\end{equation}
+This bound also holds after integrating
+an independent initial private seed
+within the scope specified above.
+These machines illustrate stability;
+they are not assumed minimax.
+
+\section{Methods, scope, and prior art}\label{sec:methodes}
+The analytic results establish causal
+reductions, spectral equalities,
+thresholds, and class limits.
+Exact rational checks verify finite
+witnesses, normalization, and examples;
+they do not replace a proof for every
+policy. Compiled Lean modules cover
+statements marked \niv{L} in their
+precise scope. Compiling a causal bridge
+does not automatically formalize every
+analytic application of it. The
+supplement preserves historical
+statements, counterexamples,
+certificates, and open obligations.
+
+The prior-art review is targeted.
+Flow and convex-order theorems
+\cite{gale,courtois} provide
+comparisons for marginals and
+majorization. Spectral studies
+\cite{lu,bsh,cao,zhang} concern
+graphs or hypergraphs and their
+tensor conventions; they do not
+automatically identify our
+multilinear norm. Design literature
+\cite{sagnol,gpw,zheng,rounding,harman}
+provides symmetrization, $c$-optimality
+for a fixed profile, and rounding
+methods. It does not prove the global
+profile minimum of Section~\ref{sec:C3}.
+Algebraic degree counts
+\cite{nrs,nr,ed,oss} concern, among
+other things, generic systems and
+zero-dimensionality hypotheses.
+Connecting them to degenerate
+strata in our problem requires a
+separate analytic proof.
+
+For C1, \cite{aaronson} covers the
+uniform-bit value at $T=2$, and
+Theorem~4.1 of \cite{kubjas}, on the
+diagonal of product laws, yields the
+value in Proposition~\ref{prop:bit} for
+every $T$.
+\cite{glasser} informs hidden Markov
+state conventions but does not
+equate the memory budgets. We
+compare composition and
+indistinguishability arguments
+with \cite{maurer,vaudenay}, and
+semilinearity with \cite{ginsburg}.
+These references locate specific
+ingredients without proving the
+full causal contract.
+
+The closest framework is the study of
+temporal correlations generated by
+finite-state machines.
+Budroni--Fagundes--Kleinmann~\cite{bfk}
+define the memory cost of a sequence of
+input--output correlations and separate
+the cases without a clock, with an
+external clock, and with initial
+randomness; related work concerns the
+memory cost of contextuality
+\cite{kleinmann}, the maximal probability
+of a sequence under a state budget
+\cite{vieira}, temporal correlations of
+dimension-bounded systems
+\cite{hoffmann,spee,mao}, and temporal
+correlations with sequential
+communication \cite{brierley}. These works
+do not treat a minimax total-variation
+error against an adversarially prepared
+label, nor the integer-tensor value,
+the integrality criterion, or the
+asymptotic class constants. Within the
+targeted search, the candidate
+contribution is therefore restricted to
+these last items; it remains unestablished
+as a priority claim. Inaccessible
+sources remain unverified; silence
+in the sources consulted is not
+taken as evidence of priority.
+
+\section{Discussion and limitations}\label{sec:discussion}
+The three contracts separate resources
+and quantifiers. A robust machine
+must retain the same memory and
+kernels as the preparation or policy
+changes, which is why its integer
+cost differs from that under a
+fixed preparation. The schedule
+reduction calculates the value, but
+only the causal analysis establishes
+performance for actual adaptive
+transcripts.
+
+Integer marginals are decisive.
+Criterion \eqref{eq:integer-iff}
+decides attainment of the relaxation
+for every integer tensor without
+floating-point calculation. When it
+fails, Laplacian energy describes the
+correction only in classes with an
+admissible seed and integer slopes.
+It does not automatically turn a
+centered profile into a schedule.
+
+Open problems include a degree-six
+bound at every horizon; explicit
+identification of constants and
+periods for the globally existing
+classes with the historical CP
+seed and profile families; integer
+values in many positive-gap cases;
+and extensions to other interfaces
+or memory conventions. The three-round degree-six existence bound covers the stated
+admissible IG/CP parameters; the analogous question remains open
+for horizons $T\ge4$.
+A bounded search that finds no
+bound proves no general
+impossibility.
+
+\section{Conclusion}
+The robust value of causal simulation
+by a finite-state machine is governed
+by a multilinear norm over integer
+tensors. Its relaxation has an exact
+arithmetic attainment criterion,
+and its gap has a quadratic limit
+on classes realized by actual
+schedules. The four applications
+show what these results calculate
+without changing the contract.
+Proof conditions and present
+boundaries are documented in the
+technical supplement.
+
+\begin{thebibliography}{99}
+\bibitem{gale} D. Gale, \emph{A theorem on flows in networks}, Pacific J. Math. 7 (1957), 1073--1082, Section 3. \url{https://msp.org/pjm/1957/7-2/pjm-v7-n2-p04-p.pdf}.
+\bibitem{courtois} C. Courtois and M. Denuit, \emph{S-convex extremal distributions with arbitrary discrete support}, J. Math. Inequal. 2 (2008), 197--214, Propositions 3.1 and 4.2. \url{https://files.ele-math.com/articles/jmi-02-18.pdf}.
+\bibitem{lu} L. Lu and S. Man, \emph{Connected Hypergraphs with Small Spectral Radius}, Linear Algebra Appl. 509 (2016), 206--227; consulted copy arXiv:1402.5402v3, Lemmas 3--4. \url{https://arxiv.org/pdf/1402.5402v3}.
+\bibitem{bsh} S. Ben-Shimon, I. Eisner, and S. Hoory, \emph{A New Lower Bound on the Spectral Radius of Graphs with Prescribed Average Degree}, preprint arXiv:2607.17895v1, July 2026. \url{https://arxiv.org/pdf/2607.17895v1}.
+\bibitem{cao} S. Cao, S. He, Z. Li, and Z. Wang, \emph{Extreme ratio between spectral and Frobenius norms of nonnegative tensors}, SIAM J. Matrix Anal. Appl. 44 (2023), 919--944; consulted copy arXiv:2206.07879v1. \url{https://arxiv.org/pdf/2206.07879v1}.
+\bibitem{sagnol} G. Sagnol, \emph{Computing optimal designs of multiresponse experiments reduces to second-order cone programming}, J. Statist. Plann. Inference 141 (2011), 1684--1708; consulted copy arXiv:0912.5467v3. \url{https://arxiv.org/pdf/0912.5467v3}.
+\bibitem{gpw} A. Giovagnoli, F. Pukelsheim, and H. P. Wynn, \emph{Group invariant orderings and experimental designs}, J. Statist. Plann. Inference 17 (1987), 159--171. \url{https://d-nb.info/1275986579/34}.
+\bibitem{nrs} J. Nie, K. Ranestad, and B. Sturmfels, \emph{The Algebraic Degree of Semidefinite Programming}, Mathematical Programming 122 (2010), 379--405; consulted copy arXiv:math/0611562v3. \url{https://arxiv.org/pdf/math/0611562v3}.
+\bibitem{nr} J. Nie and K. Ranestad, \emph{Algebraic Degree of Polynomial Optimization}, SIAM J. Optim. 20 (2009), 485--502; consulted copy arXiv:0802.1233v1. \url{https://arxiv.org/pdf/0802.1233v1}.
+\bibitem{ed} J. Draisma, E. Horobe\c{t}, G. Ottaviani, B. Sturmfels, and R. R. Thomas, \emph{The Euclidean Distance Degree of an Algebraic Variety}, Foundations of Computational Mathematics 16 (2016), 99--149; consulted copy arXiv:1309.0049v3. \url{https://arxiv.org/pdf/1309.0049v3}.
+\bibitem{oss} G. Ottaviani, P.-J. Spaenlehauer, and B. Sturmfels, \emph{Exact Solutions in Structured Low-Rank Approximation}, SIAM J. Matrix Anal. Appl. 35 (2014), 1521--1542. \url{https://members.loria.fr/PJSpaenlehauer/data/papers/OttSpaStu14.pdf}.
+\bibitem{zheng} W. Zheng, \emph{Universally optimal designs for two interference models}, Ann. Statist. 43 (2015), 501--518; consulted copy arXiv:1405.6257v2. \url{https://arxiv.org/pdf/1405.6257v2}.
+\bibitem{rounding} F. Pukelsheim and S. Rieder, \emph{Efficient Rounding of Approximate Designs}, Biometrika 79 (1992), 763--770. \url{https://www.math.uni-augsburg.de/htdocs/emeriti/pukelsheim/1992c.pdf}.
+\bibitem{harman} R. Harman, L. Filová, and S. Rosa, \emph{The polytope of optimal approximate designs: extending the selection of informative experiments}, Statistics and Computing 34 (2024), article 211. \url{https://link.springer.com/article/10.1007/s11222-024-10527-0}.
+\bibitem{ginsburg} S. Ginsburg and E. H. Spanier, \emph{Semigroups, Presburger formulas, and languages}, Pacific J. Math. 16 (1966), 285--296, Theorem 1.3. \url{https://msp.org/pjm/1966/16-2/pjm-v16-n2-p09-s.pdf}.
+\bibitem{maurer} U. Maurer, \emph{Indistinguishability of Random Systems}, EUROCRYPT 2002, LNCS 2332, 110--132, Sections 3--4. \url{https://crypto.ethz.ch/publications/files/Maurer02.pdf}.
+\bibitem{vaudenay} S. Vaudenay, \emph{Introduction to Decorrelation Theory}, author's manual, updated July 15, 2002, Sections 6--7. \url{https://lasec.epfl.ch/events/memo/dec_manual.shtml}.
+\bibitem{kubjas} K. Kubjas and Z. Rosen, \emph{Matrix Completion for the Independence Model}, J. Algebraic Stat. 8 (2017), no.~1; consulted copy arXiv:1407.3254v2, April 28, 2016, Theorems 2.2 and 4.1. \url{https://arxiv.org/pdf/1407.3254v2}.
+\bibitem{glasser} I. Glasser, R. Sweke, N. Pancotti, J. Eisert, and J. I. Cirac, \emph{Expressive power of tensor-network factorizations for probabilistic modeling, with applications from hidden Markov models to quantum machine learning}, Advances in Neural Information Processing Systems 32 (NeurIPS 2019); consulted copy arXiv:1907.03741v2, November 29, 2019, Section 3.1 and Supplement 1.1. \url{https://arxiv.org/pdf/1907.03741v2}.
+\bibitem{aaronson} B. Aaronson, R. Lo Franco, G. Compagno, and G. Adesso, \emph{Hierarchy and dynamics of trace distance correlations}, New J. Phys. 15 (2013), 093022; consulted copy arXiv:1307.3953v2, September 14, 2013, Section 3.1, Equations (18)--(19). \url{https://arxiv.org/pdf/1307.3953v2}.
+\bibitem{zhang} J. Zhang, J. Li, and H. Guo, \emph{Uniform hypergraphs with the first two smallest spectral radii}, Linear Algebra Appl. 594 (2020), 71--80; consulted copy arXiv:1808.08590v1, August 26, 2018, Theorem 2 and definition of the adjacency tensor. \url{https://arxiv.org/pdf/1808.08590v1}.
+\bibitem{fgh} S. Friedland, S. Gaubert, and L. Han, \emph{Perron--Frobenius theorem for nonnegative multilinear forms and extensions}, Linear Algebra Appl. 438 (2013), 738--749; arXiv:0905.1626. \url{https://arxiv.org/pdf/0905.1626v3}.
+\bibitem{bfk} C. Budroni, G. Fagundes, and M. Kleinmann, \emph{Memory cost of temporal correlations}, New J. Phys. 21 (2019), 093018; arXiv:1902.06517. \url{https://arxiv.org/pdf/1902.06517v2}.
+\bibitem{kleinmann} M. Kleinmann, O. G\"uhne, J. R. Portillo, J.-\AA. Larsson, and A. Cabello, \emph{Memory cost of quantum contextuality}, New J. Phys. 13 (2011), 113011; arXiv:1007.3650. \url{https://arxiv.org/pdf/1007.3650v2}.
+\bibitem{vieira} L. B. Vieira and C. Budroni, \emph{Temporal correlations in the simplest measurement sequences}, Quantum 6 (2022), 623; arXiv:2104.02467. \url{https://arxiv.org/pdf/2104.02467v2}.
+\bibitem{hoffmann} J. Hoffmann, C. Spee, O. G\"uhne, and C. Budroni, \emph{Structure of temporal correlations of a qubit}, New J. Phys. 20 (2018), 102001. \url{https://doi.org/10.1088/1367-2630/aae87f}.
+\bibitem{spee} C. Spee, C. Budroni, and O. G\"uhne, \emph{Simulating extremal temporal correlations}, New J. Phys. 22 (2020), 103037. \url{https://doi.org/10.1088/1367-2630/abb899}.
+\bibitem{mao} Y. Mao, C. Spee, Z.-P. Xu, and O. G\"uhne, \emph{Structure of dimension-bounded temporal correlations}, Phys. Rev. A 105 (2022), L020201. \url{https://doi.org/10.1103/PhysRevA.105.L020201}.
+\bibitem{brierley} S. Brierley, A. Kosowski, M. Markiewicz, T. Paterek, and A. Przysiezna, \emph{Non-classicality of temporal correlations}, Phys. Rev. Lett. 115 (2015), 120404; arXiv:1501.03505. \url{https://arxiv.org/pdf/1501.03505v3}.
+\end{thebibliography}
+
+\end{document}

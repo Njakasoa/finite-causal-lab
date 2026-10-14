@@ -1,0 +1,55 @@
+=== article (eq:gh-data) and Section C3 parameters ===
+p, k, beta, g, V, c = 5/8 1 7/8 45/64 2 45/128
+g^2/(2V) = 2025/16384
+Gamma = c^2/(2m) = 2025/524288 == 2025/524288: True
+q in [1,2000) with k != 1: [1, 2, 3, 4, 5]
+a(q)=2q-10, b(q)=14q+20 for q>=6: True
+q=5 data (n,k,a,b): (90, 2, 90, 0)
+layer-1 degrees equal (2q-10)/9 and (q-5)/15: True
+total margins q (low) and q+1 (high): True
+limiting fiber degrees (article table): (Fraction(2, 9), Fraction(7, 9), Fraction(1, 15), Fraction(14, 15)) == (2/9,7/9,1/15,14/15): True
+residues mod 45 with f_L=4/9, f_H=2/15: [7]
+f_L, f_H at q0=97 (article definition): 4/9 2/15
+N0 = 356/45
+K = 6 f_L + 10 f_H = 4 ; J = 30 f_H = 4
+supplement congruences 4q=28 (18) and 2q=14 (30) <=> q=7 (45): True
+IC(q) false for all q=7 mod 45 up to 10^5: True
+residues mod 45 where IC holds (q>=6): [5]
+2mT = 96 ; seed 97 >= 2mT: True ; 97 mod 45 = 7
+a(97), b(97) = 184 1378 ; increment of step 45 masses = 90 630
+residues mod 2700 inside 7 mod 45: 60
+lcm of the denominators of d*_L,d*_H =  45 ; supplement uses 90 = lcm(18,30)
+=== canonical profile (supplement eq:populations) ===
+ mode A charge sum 0 low,high counts 6 10
+ mode S charge sum 0 low,high counts 6 10
+ global high charge 0
+ ||delta||^2 = 356/45 == N0: True
+=== seed at q=97 by the Gale column construction (CP sufficiency) ===
+seed q=97: mass 1562 == 16*97+10: True ; margins 97/98: True ; layer masses [0, 184, 1378, 0]
+=== Lemma scalar ===
+S_q(1) == 180 for q in 6..999: True
+S'_q(1) == -512q+40: True
+1 < t_q <= 1+1/q (sign change of S on [1,1+1/q]) for q in 6..400: True
+ q=1000: q(t-1)=0.3513582806 (c=0.3515625000); q(lam-mu)=0.1234972792 (g^2/2V=0.1235961914); |lam - t(a/9+t(q-a/9))|=8.53e-37
+ q=100000: q(t-1)=0.3515604572 (c=0.3515625000); q(lam-mu)=0.1235952017 (g^2/2V=0.1235961914); |lam - t(a/9+t(q-a/9))|=9.11e-37
+ q=10000000: q(t-1)=0.3515624796 (c=0.3515625000); q(lam-mu)=0.1235961815 (g^2/2V=0.1235961914); |lam - t(a/9+t(q-a/9))|=1.44e-37
+quotient derivative at 1 == 45/64: True
+(7/6)^3 < 2: True ; p*_L >= 1/26 > 1/32 at t^3<2
+=== Lemma curvature constant ===
+1/(32*9*128) == 1/(16 m^2 T^2): True
+=== Hessian / Taylor constants (proof of Prop. IG) ===
+diag -2h/(9p^2) at p=1/16: -32/9 ; cross h/(9p^2): 16/9
+c/3 == 45/384: True ; (1/2)(16/9) == 8/9
+after x=-(3c/16)p: linear coeff 2025/262144 (should be 2*Gamma = 2025/262144 ), quadratic coeff 2025/524288 (Gamma)
+article Phi weights: c/T = 15/128 , m/(2T^2) = 8/9
+=== Prop. upper: uniform integer construction ===
+M1, M2 = 1080 1800
+ q=7200: central balanced=True, c1=13 c2=56 >= q/7200=1.00, n0=370 < 2880, max|A-C|=3.68
+ q=7201: central balanced=True, c1=13 c2=56 >= q/7200=1.00, n0=386 < 2880, max|A-C|=3.67
+ q=7207: central balanced=True, c1=13 c2=56 >= q/7200=1.00, n0=482 < 2880, max|A-C|=4.66
+ q=7252: central balanced=True, c1=13 c2=56 >= q/7200=1.01, n0=1202 < 2880, max|A-C|=8.58
+ q=9999: central balanced=True, c1=18 c2=77 >= q/7200=1.39, n0=1954 < 2880, max|A-C|=15.22
+ q=123457: central balanced=True, c1=228 c2=960 >= q/7200=17.15, n0=1082 < 2880, max|A-C|=7.39
+B0 layer-1 margins low,high: 2/9 1/15 ; layer-2: 7/9 14/15 ; mass 16
+2700*B0 cells: 5 21
+smallest P with P*B0 integral: 2700

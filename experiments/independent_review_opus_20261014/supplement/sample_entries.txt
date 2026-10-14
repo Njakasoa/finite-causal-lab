@@ -1,0 +1,414 @@
+==================== FCL-001 SEM supp line 1558
+STMT: The maximum total variation over finite causal policies is attained by a deterministic policy and computed by a max-over-actions, sum-over-observations recursion on subnormalized masses.
+HYP: Common interface; finite horizon; policy randomness independent of the system; full transcript observed.
+STATUS_EN: Analytic proof, independently reproduced; selected instances checked computationally. The finite checks do not replace the universal proof.
+REG_STATUS: démontré analytiquement | reproduit | instances vérifiées par machine
+REG_DEPS: convexité de TV | induction rétrograde
+==================== FCL-003 SEM supp line 1578
+STMT: Conjecture: a one-state simulator of a bit read twice must have error at least 1/2, even when its first output may be biased.
+HYP: One common Q for all policies; time accessible; rational parameters allowed.
+STATUS_EN: REFUTED. This is a historical false conjecture, not a theorem; the counterexample is retained.
+REG_STATUS: conjecturé puis réfuté
+REG_DEPS: FCL-001
+==================== FCL-006 SEM supp line 1608
+STMT: Delta_m <= min(1,min(m,|U|,|Y|)^(T-1) Delta_ol). The factor is attained when |Y|>=2; m limits action selection only.
+HYP: No signal before the first action; m controller states; public clock; a full final recorder outside the controller's memory budget.
+STATUS_EN: Analytic proof; rational witnesses checked computationally. The controller budget does not bound the final recorder.
+REG_STATUS: démontré analytiquement | témoins rationnels vérifiés par machine
+REG_DEPS: convexité TV | partition des transcripts par mots d'actions
+==================== FCL-007 SEM supp line 1618
+STMT: Conjecture: Delta_ol contracts under every finite causal adapter.
+HYP: The adapter receives outputs and may choose future inputs.
+STATUS_EN: REFUTED. The retained counterexample delimits the use of the open-loop distance.
+REG_STATUS: réfuté
+REG_DEPS: FCL-006
+==================== FCL-011 DIAG supp line 1664
+STMT: For any diagonal target D_p, an optimal mixture of at most m products with T factors can be chosen with symmetric factors within each component and disjoint component supports.
+HYP: Finite n,m; T>=2; nonnegative factors; normalized law; global total variation; freely time-dependent factors.
+STATUS_EN: Analytic proof with internal critical review.
+REG_STATUS: démontré analytiquement | revue contradictoire interne
+REG_DEPS: Hölder | arrondi vers un axe | compacité
+==================== FCL-012 DIAG supp line 1674
+STMT: The static total-variation optimum for a uniform diagonal on n labels and m components has the explicit formula R2.1, with K fully covered labels and at most one partially covered label.
+HYP: Mixtures of at most m products; arbitrary time-dependent factors; T>=2.
+STATUS_EN: Analytic proof with internal critical review. The static latent-state class is distinct from a state that can be updated.
+REG_STATUS: démontré analytiquement | revue contradictoire interne
+REG_DEPS: FCL-011 | convexité sur les blocs | équilibrage entier
+==================== FCL-013 DIAG supp line 1684
+STMT: Every m-state HMM is dominated on all constant-word masses by an m-state HMM whose post-emission state is f_t(label), with emissions supported on the preceding block.
+HYP: Finite horizon; time-dependent joint emission/transition kernels; no free external state. Only diagonal masses are dominated.
+STATUS_EN: Analytic proof with internal critical review. This is not an equality of the full output laws.
+REG_STATUS: démontré analytiquement | revue contradictoire interne
+REG_DEPS: redirection arrière vers le meilleur suffixe constant | élagage hors bloc
+==================== FCL-014 DIAG supp line 1694
+STMT: For n=3,T=3, the minimum total variation over all two-state HMMs is (13 sqrt(13)-41)/18, strictly below the CP2 optimum; the rational infimum is not attained.
+HYP: One uniform preparation; external clock; transition emissions; no free access to earlier outputs.
+STATUS_EN: Analytic proof with internal critical review; witnesses and enclosing bounds checked computationally. This is a fixed-preparation optimum.
+REG_STATUS: démontré analytiquement | revue contradictoire interne | témoins et encadrements vérifiés par machine
+REG_DEPS: FCL-012 | FCL-013 | sac à dos de l'initialisation | optimisation scalaire
+==================== FCL-015 DIAG supp line 1704
+STMT: The adaptive minimax for the source that reveals X and then emits X+u mod n is exactly the action-free diagonal total-variation optimum at the same memory budget.
+HYP: One Q for all policies; action before observation; public time; independent private randomization; identical interfaces.
+STATUS_EN: Analytic proof with internal critical review; two controlled instances checked computationally.
+REG_STATUS: démontré analytiquement | revue contradictoire interne | deux instances contrôlées vérifiées par machine
+REG_DEPS: politique constante pour borne inférieure | bijection causale pour borne supérieure | convexité de TV
+==================== FCL-016 DIAG supp line 1714
+STMT: For n=m+1 and all m>=1,T>=2, the total-variation minimum over all m-state HMMs is given by balanced counts and the unique scalar equations OMS.1-OMS.2. If T=mk+1, E=1/(m+1)-(1-t)^T/(1+(m-1)t), where (m+1)t^(k+1)-(m-1)t-1=0.
+HYP: Uniform diagonal target; time-dependent joint kernels; m persistent states; external clock. The controlled extension uses FCL-015.
+STATUS_EN: Analytic proof with internal critical review; the full proof and boundary conditions are in the technical notes.
+REG_STATUS: démontré analytiquement | revue contradictoire interne
+REG_DEPS: FCL-013 | saturation de l'initialisation | exclusion de deux labels pleins par bloc | concavité de perspective | équation monotone unique
+==================== FCL-017 DIAG supp line 1724
+STMT: In the n=m+1 family, updated memory strictly outperforms every fixed latent memory when m>=2,T>=3; the values coincide when m=1 or T<=2.
+HYP: The conventions of FCL-016 and the fixed latent-memory class of FCL-012; unconditional total variation.
+STATUS_EN: Analytic proof with internal critical review; a strict rational witness checked computationally.
+REG_STATUS: démontré analytiquement | revue contradictoire interne | témoin strict rationnel vérifié par machine
+REG_DEPS: FCL-012 | FCL-016 | concavité stricte de log(1+u)
+==================== FCL-018 DIAG supp line 1734
+STMT: The star theorem extends to n=m+2 for all m>=1,T>=2, with one ignored label and budget u=2. At n=4,m=2,T=3, the minimum is (17 sqrt(17)-55)/32; a rational witness with error 17/36 beats every mixture of two products.
+HYP: The conventions of FCL-016; uniform target law; controlled extension through FCL-015.
+STATUS_EN: Analytic proof with internal critical review; rational witness checked by two computations.
+REG_STATUS: démontré analytiquement | revue contradictoire interne | témoin rationnel vérifié par deux calculs
+REG_DEPS: FCL-013 | FCL-012 | suppression d'un label de diagonale nulle | exclusion de deux labels pleins par bloc | argument de concavité de FCL-016
+==================== FCL-019 DIAG supp line 1744
+STMT: At fixed partitions, diagonal cost has a convex program and the exact entropy dual H(w)+sum of conditional entropies+sum_i w_i log d_i. A finite minimization over partition histograms, together with saturation of initialization, exactly characterizes the uniform total-variation optimum for all n,m,T.
+HYP: Positive diagonal demands; time-dependent joint kernels; m states; external clock; diagonal domination after normalization.
+STATUS_EN: Analytic proof with internal critical review. The fixed-partition dual and the global histogram minimization are separate required steps.
+REG_STATUS: démontré analytiquement | revue contradictoire interne
+REG_DEPS: FCL-013 | dualité géométrique classique | sac à dos de l'initialisation
+==================== FCL-020 DIAG supp line 1754
+STMT: For K=mq+r labels, diagonal cost C is at least A=K exp(N[(m-r)q log q+r(q+1)log(q+1)]/K). If K>m,r>0, equality holds exactly when K divides Nr(q+1), with a rational cyclic construction; otherwise the inequality is strict.
+HYP: Positive integers K,m,N; T=N+1; analytically unnormalized initial mass and normalized kernels; K<=m and r=0 treated separately.
+STATUS_EN: Analytic proof with internal critical review. The unnormalized cost is an analytic device, not a probability law.
+REG_STATUS: démontré analytiquement | revue contradictoire interne
+REG_DEPS: FCL-013 | AM-GM | équilibrage entier des blocs | condition d'égalité | compacité
+==================== FCL-021 DIAG supp line 1764
+STMT: When A is attained in FCL-020 and n=A, the uniform total-variation optimum is exactly 1-K/n. For K>m,r>0, every static mixture of m products has strictly larger error.
+HYP: The conventions of FCL-020; uniform preparation on n labels; global comparison of the two classes; controlled transfer through FCL-015.
+STATUS_EN: Analytic proof with internal critical review; four rational laws recomputed by a separate program.
+REG_STATUS: démontré analytiquement | revue contradictoire interne | quatre lois rationnelles recalculées par machine séparée
+REG_DEPS: FCL-020 | FCL-012 | saturation de l'initialisation | épuisement de la masse initiale
+==================== FCL-022 DIAG supp line 1774
+STMT: Strict exclusions C_*(1^K,theta)>n admit rational entropy certificates covering every histogram, verifiable through integer powers. One instance proves E_(5,2,3)>544681/1000000; the witness 525509/964800 gives an interval narrower than 10^(-6).
+HYP: Rational theta in (0,1); combinatorial completeness checked; the global quantifier depends on the analytic reduction and duality lemmas.
+STATUS_EN: Analytic proof and independently checked integer certificate; altered coverage and inequalities were rejected.
+REG_STATUS: démontré analytiquement | certificat entier vérifié indépendamment | altérations de couverture et d'inégalités rejetées
+REG_DEPS: FCL-019 | densité rationnelle | continuité de l'entropie | finitude des histogrammes
+==================== FCL-023 DIAG supp line 1784
+STMT: For n=m+3, m>=2 and T=3, the total-variation optimum is (21 sqrt(21)-69)/(10(m+3)). Covering m+1 full diagonal entries is possible at T=2 but impossible for T>=3.
+HYP: Uniform target; time-dependent joint kernels; obstruction through a scalar bound at a cut, without a claim about the ranks of all matricizations.
+STATUS_EN: Analytic proof with internal critical review; rational witnesses and enclosures checked.
+REG_STATUS: démontré analytiquement | revue contradictoire interne | témoins et encadrement rationnels vérifiés
+REG_DEPS: FCL-013 | rigidité de saturation | classification de deux paires | optimisation scalaire
+==================== FCL-024 DIAG supp line 1794
+STMT: For all K,m,N, A<=C_dyn<=2A/(e log 2). With K,m fixed, C_dyn/A=1+O(1/N). If K>m and m does not divide K, C_static/C_dyn grows exponentially at an explicit positive rate.
+HYP: The diagonal-capacity model of FCL-020; uniform numerical factor 1.0614757; the O(1/N) constant depends on K,m. A cost gap does not imply a constant total-variation gap.
+STATUS_EN: Analytic proof with internal critical review.
+REG_STATUS: démontré analytiquement | revue contradictoire interne
+REG_DEPS: FCL-020 | FCL-019 | calendrier cyclique | rotations à union connexe | concavité forte locale du dual
+==================== FCL-026 DIAG supp line 1814
+STMT: For any sorted diagonal preparation p and every horizon, an optimal total-variation approximation fills a prefix of the largest caps, followed by at most one partial cap. If p majorizes p', then E(p)<=E(p').
+HYP: Finite n,m,T; a label-permutation-invariant class; time-dependent joint kernels; cost also defined for zero demands. This is an existence claim, not uniqueness.
+STATUS_EN: Analytic proof with internal critical review.
+REG_STATUS: démontré analytiquement | revue contradictoire interne
+REG_DEPS: FCL-013 | FCL-019 | coût symétrique concave | majorisation classique | compacité
+==================== FCL-031 ROB supp line 1870
+STMT: An encoder E(s|i) and a transducer Q common to all preparations reduce exactly at the objective level to T partitions; conditional successes are products of T block probabilities. The worst total variation over all preparation laws p and modular policies is 1-max min_i R_i.
+HYP: E reads i once and transmits one of m states; initialization E#p; external clock; joint kernels; no external shared seed.
+STATUS_EN: Analytic proof with internal critical review. The current compiled causal results additionally establish the common-machine minimax and its attainment under the explicitly stated neutral-action interface; calendar domination concerns useful success masses, not equality of arbitrary full laws.
+REG_STATUS: démontré analytiquement | revue contradictoire interne
+REG_DEPS: Redirection arrière simultanée depuis chaque état initial ; encodage déterministe ; convexité TV ; bijection causale.
+==================== FCL-032 ROB supp line 1880
+STMT: If n=mq+r, robust success s is at most exp(-TS/n), with S=(m-r)q log q+r(q+1)log(q+1). For n>m,r>0, equality holds exactly when n divides Tr(q+1). With n,m fixed, s=exp(-TS/n)(1-O(1/T)).
+HYP: The conventions of FCL-031; n<=m and r=0 are separate exact cases. The success ratio tends to one, without a constant asymptotic total-variation gap.
+STATUS_EN: Analytic proof with internal critical review; the full entropy statement is not labeled as newly formalized here.
+REG_STATUS: démontré analytiquement | revue contradictoire interne
+REG_DEPS: FCL-031 ; AM-GM ; calendriers cycliques ; dual conditionnel ; rotations connexes et courbure.
+==================== FCL-033 ROB supp line 1890
+STMT: Static robust success is ceil(n/m)^(-T). Dynamic memory strictly improves it if and only if T>=2, n>m and m does not divide n; the values coincide in all other cases.
+HYP: One common E and Q; no external seed; positive integers n,m,T; the latent state is retained unchanged in the static class.
+STATUS_EN: Analytic proof with internal critical review.
+REG_STATUS: démontré analytiquement | revue contradictoire interne
+REG_DEPS: FCL-031 ; FCL-032 ; partitions équilibrées décalées ; norme spectrale strictement sous le degré maximal ; prolongement temporel.
+==================== FCL-034 ROB supp line 1900
+STMT: At T=2, s(n,m,2)=1/min ||A||_2^2 over nonnegative integer m-by-m matrices A of total mass n. If n<2m and L=ceil(n/(2m-n)), s=1/[4cos^2(pi/(L+2))]. At m=2 and n=2q+1>=3, s=4/(1+sqrt(1+4q^2))^2; n=2q gives 1/q^2.
+HYP: The conventions of FCL-031; the bridge uses bipartite graphs with multiplicities; a simple forest is used only in the n<2m regime.
+STATUS_EN: Analytic proof with internal critical review. The matrix and path-specific formulas remain separately identified from the compiled general causal bridge.
+REG_STATUS: démontré analytiquement | revue contradictoire interne
+REG_DEPS: FCL-031 ; alpha-normal labeling Lu–Man ; minimum spectral du chemin Csikvári/Lovász–Pelikán ; équilibrage entier et parité.
+==================== FCL-053 ROB supp line 2040
+STMT: For T>=2,n>m and D=T(n-m)<n, exact robust success is sigma_L=1/[4cos^2(pi/(L+2))], where L=ceil(n/(n-D)). A calendar of balanced-size paths, colored into T rounds, attains it with exactly m blocks per round.
+HYP: Minimum over all encoders and transducers in the FCL-031 contract; competitors are not assumed to be pair calendars. The separate n<=m case has success 1. Real probabilities allowed; explicit rational approximants.
+STATUS_EN: Analytic proof using a known theorem; three internal reviews; rational witnesses checked separately. The path formula is not presented as a new compiled Lean theorem.
+REG_STATUS: démontré analytiquement par application d’un théorème connu | trois relectures internes | témoins rationnels vérifiés séparément
+REG_DEPS: FCL-031 | FCL-037 | Zhang–Li–Guo 2018/2020 théorème 2 : minimum spectral connexe au chemin lâche | Cycle d’incidence et produit des poids ; nombre de composantes ; coloriage cyclique exact
+==================== FCL-054 ROB supp line 2050
+STMT: For n>m,T>=2, success is greater than, equal to or less than 1/4 exactly according as T(n-m)<n, =n or >n. For epsilon<3/4, with K=max{a>=1:sigma_a>=1-epsilon}, minimal memory is ceil(((T-1)n+ceil(n/K))/T). At epsilon=3/4 it is ceil((T-1)n/T).
+HYP: Total-variation tolerance epsilon in [0,3/4]; n>=1,T>=2; the FCL-031 quantifiers and memory model. The minimum is first over real kernels; rational tolerances also admit rational realizations. No full profile for epsilon>3/4 and no free external seed are supplied.
+STATUS_EN: Analytic proof with internal critical review. Exact numerical instances do not amount to a compiled specialization of this threshold theorem.
+REG_STATUS: démontré analytiquement | revue contradictoire interne
+REG_DEPS: FCL-053 | Borne géométrique s<=2^(-2T(n-m)/n) | Construction de cycles au bord ; inversion entière de la formule
+==================== FCL-057 ROB supp line 2080
+STMT: For nonnegative real 2-by-2-by-2 tensors of total mass 2q+1 with six integer margins, the minimum multilinear l3 norm is attained by the symmetric tensor with zero corners, singles (q-1)/3 and doubles (q+2)/3. Its only minimizers are independent index swaps. The integer minimum attains this relaxation exactly when q=1 mod 3.
+HYP: q>=1; the l3 norm, not a Z spectral radius. All six margins remain integer even when cells are fractional. Without these margin constraints the real minimum is smaller. Operational contract FCL-031, two states and three rounds.
+STATUS_EN: Analytic proof with independent internal review. The later general compiled GH criterion includes its integer-attainment mechanism under the stated domain.
+REG_STATUS: démontré analytiquement | relecture indépendante interne
+REG_DEPS: FCL-031 | FCL-037 | Contraction bistochastique de l3 ; concavité des moyennes géométriques | Nikiforov théorème2 et preuve autonome du maximum diagonal
+==================== FCL-058 ROB supp line 2090
+STMT: For each q>=1, every integer 2-by-2-by-2 minimizer of mass 2q+1 has margins q,q+1 in every mode. With mu=q+1/2, a candidate has norm at most mu+31/(64mu), while any unbalanced margin forces norm greater than mu+36/(64mu).
+HYP: Minimum over all nonnegative integer tensors, with no initial balancing assumption. Robust-contract normal form; two states and three rounds.
+STATUS_EN: Analytic proof with three internal reviews; the stated finite-q estimates are separate from a general eventual-structure theorem.
+REG_STATUS: démontré analytiquement | trois relectures internes
+REG_DEPS: FCL-031 | FCL-037 | Collatz prouvé par AM–GM ; dualité l3/l(3/2) ; reste Taylor positif
+==================== FCL-059 ROB supp line 2100
+STMT: For two states and three rounds, optimal robust success is determined for every n. If n=2q+1>=3, a global optimum has corners 000=111=0, balanced singles a_i summing to q-1 and complementary doubles a_i+1. Its norm is given by BT.4-BT.8 with a unique admissible positive root; success is norm^(-3). For n=2q, success is q^(-3), and n<=2 is exact. The odd calendar is unique up to mode permutations and bit swaps; even minimizers are exactly those with all six margins equal to q.
+HYP: ONE encoder and ONE transducer for ALL preparations and adaptive modular policies; action before observation; two counted persistent states; external time; no persistent external seed. Optimization over real kernels, with rational approximants and no assumed general rational attainment.
+STATUS_EN: Analytic proof for all n, explicit small-parameter formulas, several internal reviews and additional rational checks. A finite catalogue alone is not the universal proof.
+REG_STATUS: démontré analytiquement pour tout n | petits paramètres analytiques explicites | plusieurs relectures internes | contrôles rationnels supplémentaires
+REG_DEPS: FCL-057 | FCL-058 | Défaut de tangente quantitatif des moyennes géométriques ; exclusion stricte des coins | Convexité et permutations ; deux petits témoins rationnels sans énumération | Perron et réduction scalaire exacte | Rigidité BI.1 par Perron commun et irrationalité quadratique
+==================== FCL-066 ROB supp line 2120
+STMT: For m=2,T=4,n=2q+1,q>=1, every integer l4-norm minimizer has margins q,q+1 in every mode. For even n=2q, the minimum is q, and its minimizers are exactly the tensors whose eight margins all equal q.
+HYP: All nonnegative integer tensors of format 2-by-2-by-2-by-2 and mass n are admitted, including empty blocks. No initial balancing or layer-support assumption. The result classifies robust normal-form calendars, not every realizing kernel.
+STATUS_EN: Analytic proof for all n, independently reviewed; no compiled formalization of this full classification is identified in the historical status.
+REG_STATUS: démontré analytiquement pour tout n | relu indépendamment | aucune formalisation compilée
+REG_DEPS: FCL-031 | FCL-037 | Majoration constructive de Collatz par AM–GM | Borne de marge par dualité l4/l(4/3) et comparaison de Taylor exacte | Témoin à trois labels pour q=1
+==================== FCL-067 ROB supp line 2130
+STMT: For m=2,T=4,n=2q+1,q>=1, every integer minimizer, after orienting the q/q+1 margins, is supported on Hamming layers 2 and 3. For q>=4, one outside cell costs strictly more than the rounding gap of a six-pair candidate; three explicit rational witnesses handle q=1,2,3.
+HYP: FL assumes balanced margins, which FCL-066 imposes on global minimizers. Integer outside mass is at least one. The whole-cube proof includes its boundary, and the analytic small witnesses do not depend on enumeration.
+STATUS_EN: Analytic proof for all q>=1; constants independently reviewed and small witnesses recomputed exactly; no compiled formalization of the full statement identified in the historical status.
+REG_STATUS: démontré analytiquement pour tout q>=1 | constantes relues indépendamment | petits témoins recalculés exactement | aucune formalisation compilée
+REG_DEPS: FCL-066 | FCL-061 | Défaut de sécante des couches et concavité quantitative | Raffinement AM–GM par variance des racines carrées d'Aldaz | Produits rationnels et multiplications croisées explicites des trois petits cas
+==================== FCL-068 ROB supp line 2140
+STMT: For m=2,T=4, optimal robust success is determined for every n. For n=2q+1>=3, all optimal calendars, up to orientation and mode permutations, have A01=1,A23=0,A02=A13=u,A03=A12=v,A023=A123=1, where nonnegative integers u,v sum to q-1; other cells are zero. All have the same norm, giving floor((q-1)/2)+1 orbits. For q>=2, set h=q-1,N(y)=h+2y-hy^4. The unique admissible root of N(y)^4(h+y)=y^8(h+2y+y^5) gives x=N(y)/y^4 and success 1/[(x+h)(h+y)(h+2y)(x+h+y)]. At n=3, success is (9-sqrt(17))/32; for even n=2q it is q^(-4); n<=2 is exact.
+HYP: ONE encoder and ONE transducer for ALL preparations and adaptive modular policies; action before observation; two persistent states before and after emission; external time; no external persistent memory or seed. The root lies in (1,rho), with N(rho)=0 and N(y)>0. Optimal real kernels and rational approximants, with no general rational attainment claimed. Calendars, not all realizing kernels, are classified.
+STATUS_EN: Analytic proof for all n; complete classification of minimizing calendars; several internal reviews. No compiled formalization of this full family is identified in the historical status.
+REG_STATUS: démontré analytiquement pour tout n | tous les calendriers minimaux classés | plusieurs relectures internes | aucune formalisation compilée
+REG_DEPS: FCL-031 | FCL-037 | FCL-066 | FCL-067 | Classification des deux formes de triples et quotient par involution | Exclusions strictes par stationnarité ; indépendance du partage croisé | Égalité primal-dual des poids x,1,y et racine scalaire unique
+==================== FCL-069 ROB supp line 2150
+STMT: For m=2,T=4,n=9 and n=11, exact certificates reduce all competitors to respectively two and three optimal orbits. Of 799 balanced types checked, 794 are strictly excluded and five retained. Coverage of 9033664 tensors uses a quotient and an analytic unbalanced-margin bound; equality among winners is analytic.
+HYP: Finite results only. The 11191 oriented balanced tensors are covered by disjoint S4 orbits, with the total cardinality recomputed from generating-function coefficients. The nine million tensors are not individually enumerated. Floating-point discovery is separate from exact verification; 68 failed rounding attempts are retained.
+STATUS_EN: Numerical discovery archived; exact certification and reproduction; analytic equality proofs. Historical global tests and reproductions passed.
+REG_STATUS: découverte numérique archivée | certifié exactement | vérifié sans le solveur flottant | égalités prouvées analytiquement | 230 tests globaux et toutes les reproductions validés
+REG_DEPS: FCL-031 | FCL-037 | Dual entropique à puissances entières et témoins rationnels par bloc | Décompte indépendant par coefficients et contrôle des orbites | Identités analytiques donnant l'égalité des calendriers retenus
+==================== FCL-073 GH supp line 2302
+STMT: Under FCL-072, all minimizers' degrees in each layer differ from GH degrees by at most a constant; CENTERED profiles belong to a finite q-independent set. For optimal robust success s_q=M_q^(-T), 0<=lambda_q^(-T)-s_q=O(q^(-(T+4))) and 0<=1-s_q/lambda_q^(-T)=O(q^(-4)). Moreover M_q=q+r/m+g^2/(2Vq)+O(q^(-2)), where p=r/m,beta=Tp-floor(Tp),g=Tp(1-p),V=T^2p(1-p)-beta(1-beta)>0.
+HYP: m,T,r fixed and q sufficiently large. ONE encoder and ONE transducer for ALL preparations and adaptive modular policies; action before observation; m persistent states before/after emission; external time; no free external persistent seed. Absolute profiles grow with q; finite centered profiles do not bound the number of tensors per profile. Success uses optimized probabilities, with rational approximants and no general rational attainment.
+STATUS_EN: Analytic proof; the original stated contract is covered by compiled G034-G044 results, including profiles, scalar expansion and operational consequences. Budget padding, normalized rational approximants and integrated measurable private tester seeds are included under their explicit signatures. D6 constants are identified only on compatible classes. Updated private-memory representations remain separate; no equality of historical and constructed profile lists is presumed.
+REG_STATUS: démontré analytiquement | compléments relus indépendamment | constantes asymptotiques à paramètres fixés | formalisation Lean partielle G034 : borne uniforme des deux degrés de couche de tous les vrais minimiseurs et famille finie de profils centrés, sans hypothèses initiales de balance/support/profil | G034 : V>0, paramètres D6, racine GH construite avec q(z-1)→g/V et majorants des deux déficits tensoriels inverse-puissance compilés | G035 : taux contrôlé de la vraie racine GH et expansion de λ=q+r/m+g²/(2Vq)+O(q⁻²) pour q≥2mT, puis du vrai minimum entier M au-delà d’un seuil construit, compilés avec constantes explicites à format fixé | G041 : modèle causal réel à horizon arbitraire, action avant observation, horloge externe et état interne comme seule mémoire persistante. Un même encodeur et les mêmes noyaux servent toutes les préparations et politiques comportementales adaptatives randomisées ; lois de préfixes et transcripts, préparations mélangées et source idéale définies et compilées | G041 : pour m>0, T≥2, n=mq+r>0 et une action neutre, le vrai succès constant optimisé par supremum sur toutes les machines puis infimum sur les préparations ponctuelles vaut s=M^(−T), où M est le vrai minimum entier sur tous les tenseurs de masse n. Le vrai minimax TV sur politiques comportementales et préparations vaut ε=1−M^(−T), avec une seule machine atteignante commune ; aucun succès ni optimalité n’est postulé | G041 : pour chaque machine commune, le vrai supremum sur TOUTES les lois de préparation et toutes les politiques comportementales est égal au supremum sur les préparations ponctuelles. Le minimax sur ces lois mélangées est défini séparément, identifié exactement, et son atteinte est compilée | G041 : purification/redirection/pruning et calendrier spectral général, y compris cellules nulles et blocs vides, relient les vrais objectifs. La réalisation contrôlée domine ponctuellement le vrai transcript idéal pour toute politique adaptative randomisée. Les deux déficits opérationnels satisfont les bornes éventuelles uniformes en q de FCL-073, avec les vraies normalisations et sans hypothèse de classe | Périmètre original FCL-073/075 établi par G034–G044 dans le contrat fixé m,T≥2, 0<r<m et interface modulaire, après audit indépendant des exigences mathématiques. Les témoins suffisants D/P ne sont pas identifiés à IG.1/IG.2 précis ; ces identifications historiques et les variantes de mémoire/interface/horizon restent distinctes. Le labo général, FCL-071 historique, NP53.2–6, hauteur, Presburger, corps minimal, exigences pondérées et antériorité primaire restent ouverts. Aucune nouveauté, résolution totale du labo, période minimale ni limite unique sans classe ne sont affirmées | G042 : transport exact des lois jointes/transcripts par injection et rétraction des états ; vrai domaine union k≤m, égalité des ensembles de valeurs et infimums avec le budget exact, budget zéro exclu pour L non vide, formule spectrale et atteinte communes compilées | G042 : stabilité TV uniforme α+Tβ pour toutes préparations et politiques adaptatives ; noyaux rationnels exactement normalisés avec supports nuls conservés, machines rationnelles ε-optimales communes et égalité des vrais infimum/supremum rationnels aux valeurs G041, sans atteinte rationnelle postulée | G042 : vraie récursion jointe à graine initiale privée finie indépendante, marginale de graine conservée, mélange prouvé ; vrais extrema sur toutes tailles de graines finies identifiés. La réduction universelle par tables et le cas mesurable demeurent analytiques et non compilés | G043 : factorisation des vraies lois causales et équivalence universelle des mélanges de tables/politiques comportementales dans les deux sens, avec une même politique avant M/i/ρ, histoires de poids nul incluses, aucun Nonempty O ajouté | G043 : pushforward fini de toute graine de probabilité avec décisions contingentes mesurables, intégrales des vraies lois conditionnelles, intégrabilité et normalisation dérivées ; vrais sets de valeurs, sSup sur tous espaces Seed:Type u et sInf sur machines égaux aux objectifs comportementaux, formule et atteinte G041 compilées | G043 : vrai infimum de l’union k≤m de machines rationnelles avec supremum mesurable ; minoration par padding et approximant rationnel ε-optimal commun avant toutes graines/préparations, valeur1−M^(−T), aucune atteinte rationnelle générale. Représentation des mémoires privées mises à jour encore séparée | G044 : raccord du vrai minimum variationnel IG général aux constantes D6 sur chaque classe compatible ; mêmes données D/P et coefficients gamma·E pour le gap, 3gamma·E pour les deux déficits. Égalité par unicité des limites, hypothèses et restriction de classe explicites, aucune énergie/profil ou limite postulés
+REG_DEPS: FCL-071 | FCL-072 | FCL-031 | Gradient exact des écarts de degrés et perturbation de taille g_v/(Hq) | Réseau rationnel à dénominateur fixe | Taylor de GH et théorème des accroissements finis pour x^(-T)
+==================== FCL-075 GH supp line 2322
+STMT: For each fixed m>=2,T>=2,0<r<m and n=mq+r, an explicit sufficient period P0 makes q^3(M_q-lambda_q) converge in each residue class s to C_s=min_delta min_B Phi(B,delta). Profiles delta lie in an explicitly bounded finite list and have an integer seed in the class; B fixes limiting layer degrees. Phi=sup_(x in U){-c delta.x/T-m x^t L_B x/(2T^2)}, where U has zero sum in every mode and c=lim q(z_q-1). It equals c^2 delta^t(L_B|U)^dagger delta/(2m) under the range condition, and +infinity otherwise. C_s is zero in GH-attainment classes and strictly positive in the others. For s_q=M_q^(-T), relative and absolute deficits scaled by q^4 and q^(T+4) tend to T C_s in obstructed classes.
+HYP: m,T,r fixed before q; multilinear lT norm and nonnegative integer cells with multiplicities. EC, ES and EL force global-minimizer structure and bounded profiles; no initial connectedness assumed. The period is not minimal, and no unrestricted single limit is claimed. ONE encoder/transducer serves all preparations and adaptive policies; action before observation; m persistent states; external time; no free persistent external seed; optimized real probabilities with rational approximants.
+STATUS_EN: Analytic classwise proof. Compiled G034-G044 cover the original existential contract: finite profiles, attained extended energy, singular supports, recovery, class limits and zero/positive alternatives, plus causal consequences. Constructed sufficient periods and profile lists are not silently identified with the precise historical IG.1/IG.2 witnesses. G044 identifies D6 constants only through the explicit compatible-class witness; no general rational attainment or updated private-memory representation is asserted.
+REG_STATUS: démontré analytiquement par classe arithmétique | relectures indépendantes | formalisation Lean partielle G034 : récupération entière exacte sur toute classe énumérée q0+P0*n, conditionnelle à une vraie graine et deux incréments naturels explicites ; domaine, marges, support, profil et convergence cellulaire compilés | G035 : période suffisante positive et incrément canonique naturels construits pour un même groupe haut dans chaque mode ; produit des dénominateurs construit le second incrément de tout couplage rationnel faisable, supports singuliers admis | G035 : depuis une vraie graine explicite, récupération entière exacte et convergence cellulaire sur toute classe énumérée q0+P*n ; la référence canonique rationnelle donne aussi A0+nH sans prémisse supplémentaire de couplage | G036 : vrai test d’amplitude centré et normalisé, reste cubique et correction q⁴ du normaliseur compilés ; énergie IG EReal incluant +∞, changement bijectif de coordonnées et minoration de tout cluster fini par cette énergie, sans connexité ni cellules strictement positives | G036 : pour une orientation high fixée le long du filtre mais indépendante entre modes, sous structure naturelle GH éventuelle et convergences explicites A/q→B et profil→δ, évaluation=λ, résidu qR→−scalarRootSlope·δ/m, contraintes IG de B et centrage de δ dérivés ; Φ≤L pour tout cluster fini du vrai gap q³(norm−λ), et Φ=+∞ force la divergence | G037 : depuis toute suite divergente de vrais minimiseurs, extraction réelle d’une orientation et d’un profil exactement constants, puis d’un tenseur limite IG faisable et d’un cluster fini du vrai gap, sans convergences ou graine postulées | G037 : D uniforme choisi avant toutes les classes P>0,s<P ; profils de classe restreints aux couples high/δ possédant une vraie graine, candidat faisable d’énergie finie construit depuis les vrais minimiseurs de chaque rayon ; minimum énergétique EReal fini et atteint, sans positivité stricte ni connexité | G037 : pour toute suite q_n→∞ restant finalement dans la classe, le minimum variationnel de cette famille uniforme de profils réellement ensemencés minore le liminf EReal exact du vrai écart q_n³(M_qn−λ_qn) | Développement Lean isolé après G037 : à m=4,T=2,r=2, une vraie graine naturelle GH de q=16 réalise un profil centré et un couplage IG faisable d’énergie physique +∞ à la pente scalaire effective ; source et audit locaux compilés, contre-vérifiés, hors des410modules G037. Aucun caractère minimisant de la graine, ni famille universelle en q, ni lien Lean au noyau de B0, ni limsup/limite complète ne sont affirmés. | G038 : domination quadratique de l’énergie avec majorant réel explicite ; le mélange dans une même fibre IG reste faisable et son énergie EReal converge vers celle de la cible, valeur finie ou +∞, sans hypothèse de connexité | G038 : permutations indépendantes par mode et retour à une orientation canonique construits ; domaines, marges, degrés, profils, objectifs, énergies étendues et graines structurées de classe transportés exactement | G038 : une période positive est construite avant toute orientation, taille initiale, graine et cible ; depuis une vraie graine naturelle GH à q0≥2mT, tout couplage IG rationnel de la même orientation est récupéré sur toute la classe q≥q0 modulo P, avec profil exact, convergence cellulaire et offset uniforme sur toutes les cellules et tailles | G038 : le contre-exemple q=16 est intégré et relié à la vraie référence canonique B0 ; δ est orthogonal à sa direction grossière xK mais un couplage faisable plus déconnecté a une énergie +∞. Le contraste uniforme haut-bas a Q_B0=4 et ne doit pas être confondu avec xK, qui a Q_B0=0. La graine n’est pas affirmée minimisante | G039 : densité rationnelle dans toute fibre IG exacte, avec conservation des équations, des zéros et de la positivité sur le support effectif ; suite rationnelle dont les cellules et l’énergie EReal convergent vers la cible, y compris énergie +∞ | G039 : référence canonique positive sur le support dominant construite et transportée ; toute cible d’énergie majorée par L admet une cible rationnelle positive-dominante d’énergie ≤L+τ pour chaque τ>0, sans finitude de l’énergie de la référence supposée | G039 : défaut AM–GM, localisation q⁻² de tous vrais maximiseurs bords inclus, représentation inverse exactement normalisée et majoration du vrai gap de norme GH dérivés depuis le profil constant et l’offset borné ; aucune convergence de maximiseur ni de gap postulée | G039 : limite normique entière générale par classe compilée. D≥0 et une famille finie uniforme, puis P>0, sont choisis avant toutes classes s<P ; leur minimum variationnel effectivement ensemencé est fini et atteint, et q_n³(M_qn−λ_qn) converge vers lui pour toute suite q_n→∞ finalement dans la classe. L’exception T=2 à reste nul utilise l’égalité exacte M=λ et une constante de classe nulle | G040 : noyau IG complet sur le véritable espace centré construit par l’incidence pondérée ; une énergie physique est finie exactement lorsque le profil annihile tout ce noyau, y compris supports singuliers et déconnectés ; sinon elle vaut +∞. Les contraintes de support et une vraie solution normale sont dérivées, sans inversibilité postulée | G040 : pseudo-inverse de Moore–Penrose construite sur l’espace centré avec projection orthogonale ; les quatre équations de Penrose, les produits de projection et les adjoints sont compilés. La dichotomie énergie finie / +∞, la formule pseudo-inverse et tous les maximiseurs modulo le noyau sont prouvés | G040 : l’énergie IG est nulle exactement pour le profil centré nul. Le minimum variationnel de classe est nul exactement quand une vraie graine de profil nul existe, sans graine minimisante, fibre faisable ou finitude postulées ; non-vacuité et référence canonique transportée sont construites | G040 : pour D≥0, la classe est nulle exactement lorsqu’une taille q≥2mT de cette classe satisfait les deux divisibilités GH G032, équivalemment M_q=λ_q à une telle taille ; elle est strictement positive en leur absence. Une période commune positive, choisie avant les classes, conserve l’atteinte finie et la limite G039 et donne C_s=0 si et seulement si M_q=λ_q pour TOUT q assez grand de la classe, par récupération entière de profil exactement nul | G040 : un unique terminal choisit les mêmes D, P et C_s avant toutes les classes et toutes les suites divergentes finalement congrues ; q³(M_q−λ_q)→C_s et les deux déficits inverse-puissance tensoriels scalés tendent vers T C_s. Les vrais dénominateurs sont positifs dès q≥1 ; le cas C_s=0 et l’exception matricielle sont inclus | G041 : les deux déficits opérationnels modulaires sont exactement les déficits tensoriels des vrais minima ; le terminal G040 est transporté aux limites causales avec les MÊMES D, famille finie, période P et constantes C_s choisis avant toutes les classes et toutes les suites divergentes finalement dans la classe. Les limites scalées valent T C_s ; classes nulles, positivité, finitude et atteinte déjà compilées en G040 sont préservées | G041 : bijection exacte des modèles causaux D6 et général à T=3, identification des erreurs, vrais supremums et vrais infimums pour tout q naturel. Bijection des cellules D6/générales, égalité des domaines indépendants l3, normes, masses, marges et DEUX vrais minima entier/relaxé pour tous q. La référence scalaire historique conserve explicitement q≥6 ; pente et normalisation gamma sont identifiées sans réinterpréter les constantes de classes | Périmètre original FCL-073/075 établi par G034–G044 dans le contrat fixé m,T≥2, 0<r<m et interface modulaire, après audit indépendant des exigences mathématiques. Les témoins suffisants D/P ne sont pas identifiés à IG.1/IG.2 précis ; ces identifications historiques et les variantes de mémoire/interface/horizon restent distinctes. Le labo général, FCL-071 historique, NP53.2–6, hauteur, Presburger, corps minimal, exigences pondérées et antériorité primaire restent ouverts. Aucune nouveauté, résolution totale du labo, période minimale ni limite unique sans classe ne sont affirmées | G042 : transport exact des lois jointes/transcripts par injection et rétraction des états ; vrai domaine union k≤m, égalité des ensembles de valeurs et infimums avec le budget exact, budget zéro exclu pour L non vide, formule spectrale et atteinte communes compilées | G042 : stabilité TV uniforme α+Tβ pour toutes préparations et politiques adaptatives ; noyaux rationnels exactement normalisés avec supports nuls conservés, machines rationnelles ε-optimales communes et égalité des vrais infimum/supremum rationnels aux valeurs G041, sans atteinte rationnelle postulée | G042 : vraie récursion jointe à graine initiale privée finie indépendante, marginale de graine conservée, mélange prouvé ; vrais extrema sur toutes tailles de graines finies identifiés. La réduction universelle par tables et le cas mesurable demeurent analytiques et non compilés | G043 : factorisation des vraies lois causales et équivalence universelle des mélanges de tables/politiques comportementales dans les deux sens, avec une même politique avant M/i/ρ, histoires de poids nul incluses, aucun Nonempty O ajouté | G043 : pushforward fini de toute graine de probabilité avec décisions contingentes mesurables, intégrales des vraies lois conditionnelles, intégrabilité et normalisation dérivées ; vrais sets de valeurs, sSup sur tous espaces Seed:Type u et sInf sur machines égaux aux objectifs comportementaux, formule et atteinte G041 compilées | G043 : vrai infimum de l’union k≤m de machines rationnelles avec supremum mesurable ; minoration par padding et approximant rationnel ε-optimal commun avant toutes graines/préparations, valeur1−M^(−T), aucune atteinte rationnelle générale. Représentation des mémoires privées mises à jour encore séparée | G044 : raccord du vrai minimum variationnel IG général aux constantes D6 sur chaque classe compatible ; mêmes données D/P et coefficients gamma·E pour le gap, 3gamma·E pour les deux déficits. Égalité par unicité des limites, hypothèses et restriction de classe explicites, aucune énergie/profil ou limite postulés
+REG_DEPS: FCL-061 | FCL-071 | FCL-072 | FCL-073 | Taylor tangent, liminf universel et coercivité AM–GM sur supports connectés | Récupération entière par graine et incréments sur toute classe | Régularisation des Laplaciens singuliers et rationalisation intérieure
+==================== FCL-049 MAT supp line 2196
+STMT: For fixed m,r, let g=min(r,m-r), l=max(r,m-r), D=q+1 if r<m-r and D=q otherwise, eta=gD mod l>0 and k=min(eta,l-eta). Along every progression with constant eta, q^3[M(mq+r,m)-lambda] tends to C_eta=l^2 k(l-k)^2/[m^3(l^2-gk)]. Relative and absolute success-deficit constants are 2C_eta at scales q^4 and q^6.
+HYP: Minimum over all nonnegative integer m-by-m matrices of total mass mq+r; no symmetry or proximity to one fixed quotient assumed. Lambda is the positive root of z^2-(F-t)z-Dt, where F=2q+1-D and t=gD/l. Operational interpretation uses T=2, a common encoder and kernels for all preparations and policies, m states, external clock and no free persistent seed. Eta=0 is the known equality case.
+STATUS_EN: Analytic proof, three internal reviews and a separately derived m=4 specialization.
+REG_STATUS: démontré analytiquement | trois relectures internes | spécialisation m4 dérivée séparément
+REG_DEPS: FCL-031 | FCL-034 | FCL-043 | FCL-044 | FCL-047 | Variance minimale sur Z-2eta/l ; extraction d’offsets dans un ensemble fini ; Rayleigh z+(tau/q)R ; construction à deux arrondis
+==================== FCL-051 MAT supp line 2216
+STMT: The two-rounding symmetric construction C_q from FCL-049 satisfies (||C_q||-lambda)/(M-lambda)->1 in every eta>0 class. Sixteen matrices of dimensions 3,...,10 have exact rational enclosures of lambda and ||C_q|| of width 2^(-192); 85 positive leading minors and 16 negative lower determinants are independently recomputed.
+HYP: The limiting ratio is analytic. Certificates cover only the sixteen archived parameter choices, margins, construction and enclosures; they add no finite optimality theorem or universal enumeration. Integer and Fraction arithmetic, with no floating-point solver used as proof.
+STATUS_EN: Analytic ratio proof; exactly checked witnesses; reproduction and separate verifier review.
+REG_STATUS: ratio démontré analytiquement | témoins vérifiés exactement | reproduit | vérificateur relu séparément
+REG_DEPS: FCL-049 | Arrondis cycliques ; gap de la limite du témoin ; complément de Schur | Générateur Bareiss et vérificateur séparé par élimination rationnelle ; Sylvester
+==================== FCL-060 ROB supp line 2110
+STMT: For m=2,T=3,n=9,11,13, exactly one calendar orbit is optimal in each case: 120784 tensors, 3185 types and 3182 strict exclusions through rational powers. The small n=5,7 witnesses and their analytic corner exclusions are also checked exactly.
+HYP: Finite exhaustive enumeration under 48 symmetries; the verifier reconstructs stars-and-bars compositions independently of the floating-point discovery. The certificates alone prove neither an infinite theorem nor an exact success value.
+STATUS_EN: Numerically discovered, exactly certified, verified independently of the solver and fully reproduced within the stated finite scope.
+REG_STATUS: découvert numériquement | certifié exactement | vérification indépendante du solveur | reproduit intégralement
+REG_DEPS: FCL-031 | FCL-037 | Dual entropique à poids entiers et témoins rationnels normalisés par bloc
+==================== FCL-061 GH supp line 2232
+STMT: For T>=2,n=mq+r,q>=1,0<r<m, the minimum multilinear lT norm over nonnegative real tensors of mass n with integer margins is lambda=max_(z>0)(a z^k+b z^(k+1))/(l+r z^T), where l=m-r,k=floor[Tr(q+1)/n],b=Tr(q+1)-nk,a=n-b. The maximizer is unique and z>1. Every minimizer has margins q/q+1, support in layers k,k+1 and constant layer degrees given by GH.1.
+HYP: Cells are real but margins are integer; no balancing, symmetry or connectedness assumed for competitors. The lT norm is used, not a Z spectral radius. T=1, m|n and n<=m are separate cases.
+STATUS_EN: Analytic proof and three internal reviews. Complete compiled Lean formalization in the tensor domain m,T>=2,q>=1,0<r<m: value, unique scalar maximizer, q<lambda<q+1, and an equivalence characterizing ALL real minimizers with natural margins.
+REG_STATUS: démontré analytiquement | trois relectures internes | formalisation Lean compilée complète dans la portée tensorielle m,T≥2,q≥1,0<r<m : valeur, maximum scalaire unique, q<λ<q+1 et équivalence caractérisant TOUS les minimiseurs réels à marges naturelles
+REG_DEPS: FCL-031 | FCL-037 | Contraction bistochastique, concavité des moyennes géométriques, ordre convexe discret | Stationnarité positive et intégralité des marges pour toutes les égalités
+==================== FCL-062 GH supp line 2242
+STMT: In FCL-061, an integer tensor attains the relaxation exactly when Tr divides ka and Tl divides (T-k)a. A cyclic construction realizes all such cases and gives exact robust success lambda^(-T). Without divisibility, optimal integer success is strictly smaller, with no general exact formula supplied. At m=2, the criterion is equivalent to T|n k(k+1).
+HYP: ONE encoder and ONE transducer for ALL preparations and adaptive modular policies; action before observation; m persistent states before and after emission; external time; no free persistent shared randomness. Cell multiplicities allowed; optimal real kernels and rational approximants, without general rational attainment asserted.
+STATUS_EN: Analytic proof and exact rational instances. Current scope: G032 completely compiles the integer necessary-and-sufficient criterion, natural realization and strict gap of the true minima for m,T>=2,q>=1,0<r<m. G041 separately compiles the operational minimax bridge under the neutral-action interface. The historical registry's open-bridge wording is superseded in that contract; the historical cyclic algorithm is not identified here with the Lean construction.
+REG_STATUS: démontré analytiquement | construction explicite | instances rationnelles vérifiées indépendamment | formalisation Lean PARTIELLE : critère entier GH.5 nécessaire et suffisant, réalisation naturelle et écart strict des vrais minima pour m,T≥2,q≥1,0<r<m ; transducteur et succès robuste général encore ouverts
+REG_DEPS: FCL-061 | FCL-031 | Réalisation de chaque couche par segments cycliques et distribution des occurrences entre états | Stationnarité et normalisation des poids 1,z
+==================== FCL-063 GH supp line 2252
+STMT: The lambda^(-T) bound in FCL-061 strictly improves the entropy bound exp(-Th), h=[(m-r)q log q+r(q+1)log(q+1)]/n, exactly when n does not divide Tr(q+1). When divisibility holds, the bounds coincide and are attained. Relaxed minimizers can have several orbits, as can integer attaining minimizers, for example m=2,n=7,T=6.
+HYP: The domain and contract of FCL-061-062. Strict improvement of the bound does not determine the integer optimum in obstructed classes.
+STATUS_EN: Analytic proof and reviewed explicit examples.
+REG_STATUS: démontré analytiquement | exemples explicites relus
+REG_DEPS: FCL-061 | FCL-062 | AM–GM à z=((q+1)/q)^(1/T) | Deux constructions de supports de tailles 5 et 7
+==================== FCL-064 GH supp line 2262
+STMT: At m=2, the optimal calendars for (n,T)=(5,4),(5,5),(7,4),(7,5) have respectively 1,2,2,2 orbits. Verification covers 386 balanced types and 379 rational exclusions, together with all unbalanced cases by a uniform dual: 13183296 tensors covered. Equalities of the n=7 winners are analytic. Repeating an optimal T=2 calendar is strictly suboptimal at T=4 for n=5 and n=7, even after reoptimizing probabilities.
+HYP: Finite classification only; 652289 balanced multisets covered under all label permutations, without individually enumerating the 13 million tensors. Floating-point discovery is separate from exact exclusions. The certificate reduces to the winners; their equality uses separate symbolic proofs.
+STATUS_EN: Numerically discovered, exactly certified, with analytic equality proofs and reproduction without the floating-point solver.
+REG_STATUS: découvert numériquement | certifié exactement | égalités prouvées analytiquement | reproduit sans le solveur flottant
+REG_DEPS: FCL-031 | FCL-037 | Dual entropique à puissances entières et borne des marges déséquilibrées | Identités de produits normalisés et existence de racines positives
+==================== FCL-065 GH supp line 2272
+STMT: Nineteen models from GH-attainment classes have 241 normalized kernels and 232 constant-word probabilities recomputed exactly. Rational successes are enclosed with gaps below 2^(-80); an independent verifier checks calendars, encoders, transitions, margins, subdegrees and root signs.
+HYP: Finite instances only. Universal bounds rely on GH and the analytic normal form; complete laws and every policy tree are not enumerated. The obstruction (14,5,2) and the first incomplete nineteen-model-target run containing eighteen models are archived.
+STATUS_EN: Exact certification; separate generator and verifier; byte-identical reproduction and certificate-tampering tests.
+REG_STATUS: certifié exactement | générateur et vérificateur séparés | reproduit octet pour octet | tests d'altération des certificats
+REG_DEPS: FCL-061 | FCL-062 | Arithmétique rationnelle Fraction ; bisection et produits exacts
+==================== FCL-076 IG supp line 2338
+STMT: The limit q^3(M_q-lambda_q) is 9/320 for m=2,T=3,r=1 in q=0,2 mod 3 and zero in q=1 mod 3; it is 1/128 for m=2,T=4,r=1 for all q, and 1/81 for m=3,T=3,r=1 for all q. The ternary case uses 21 upper-cell multisets: profile squared norms 2,4,6 have respectively 12,3,6 configurations. A disconnected-limit energy with an integer seed attains the universal lower bound.
+HYP: Parameters fixed and q tends to infinity; these are not finite-q exact values of M_q. Binary cases use earlier analytic classifications. The ternary case depends on FCL-075 and dense regularization to turn disconnected energy into an asymptotic infimum; no automatic local equality on that face is assumed.
+STATUS_EN: Analytic proof; constants recomputed rationally. No compiled formalization of these explicit constants is identified in the historical status.
+REG_STATUS: démontré analytiquement | constantes recalculées en rationnels | aucune formalisation compilée
+REG_DEPS: FCL-075 | Classification binaire à trois tours et rigidité | FCL-068 | Calcul exact des Laplaciens et des profils | Minorant Phi>=c^2||delta||^2/(2mT) et graine ternaire explicite
+==================== FCL-077 IG supp line 2348
+STMT: Three obstructions are established: a central-support integer family at m=2,T=4, with balanced margins and bounded profile, has infinite Phi and divergent q^3(nu-lambda); a direct sum at m=4,T=3,r=2,q=1 mod 3 has Phi=27/640 but true constant 27/320 despite a kernel-orthogonal profile; and an m=2,T=4 profile on the correct lattice with zero tangent sums is infeasible because it would require a triple multiplicity of -1.
+HYP: Families and profiles explicitly specified in IV and VC. They respectively refute a q^(-3) bound for every bounded-profile tensor, automatic local equality when Phi is finite, and feasibility from congruences alone. They do not refute the universal liminf or the optimal limit FCL-075.
+STATUS_EN: Explicit analytic counterexamples with checked rational identities; no compiled formalization of these complete examples is identified in the historical status.
+REG_STATUS: contre-exemples analytiques explicites | identités rationnelles contrôlées | aucune formalisation compilée
+REG_DEPS: Calcul des noyaux et des pentes tangentes | Norme d'une somme directe égale au maximum des normes des composantes | Égalité variationnelle sous limite connectée | Non-négativité des multiplicités de triples
+==================== FCL-081 IG supp line 2388
+STMT: For fixed m=2 and odd T=2k+1>=3 with n=2q+1, set c=T/(T^2-1), theta={k(q-k)/T}, v=T theta(1-theta), and tau={k theta}. In every residue class modulo T with theta>0, q^3(M_q-lambda_q) converges to C=c^2 v/[2(T-4 tau(1-tau)/v)]. If theta=0, GH is attained exactly for q>=k+1, equivalently q≡k (mod T). Together with CG, the binary coefficient is explicit at every fixed T: zero when T≡2 (mod 4) and 1/(8T^2) when T≡0 (mod 4). Relative and absolute success deficits on scales q^4 and q^(T+4) have coefficient T C.
+HYP: Fix T before q. The l_T norm is optimized over nonnegative binary integer tensors. One encoder and one transducer serve every preparation and adaptive policy; action before observation; two persistent states, external clock, no free persistent seed. Probabilities are optimized. No general exact finite-q value or uniformity as T grows.
+STATUS_EN: A: analytic proof with same-agent review; no compiled Lean statement of this formula.
+REG_STATUS: démontré analytiquement | relecture par le même agent | aucune formalisation compilée
+REG_DEPS: FCL-072 | FCL-073 | FCL-075 | FCL-079 | Variance minimale entière et minorant sur un rayon | Direction propre par symétries de groupes | Graines entières, incrément de période T et régularisation connexe
+==================== FCL-086 IG supp line 2438
+STMT: For m=3,T=4,r=1,n=3q+1, the limit of q^3(M_q-lambda_q) is 16/2025, 0, 16/2025, or 64/10125 when q modulo 4 is 0,1,2,3, respectively. In class 1, GH is attained exactly. Relative and absolute success deficits on scales q^4 and q^8 have coefficient 4C. No general exact finite-q value or classification of finite optima is asserted.
+HYP: One encoder and one transducer are shared by all preparations and adaptive policies; the action precedes the observation; all m persistent states are charged; the clock is external and no persistent seed is free. Parameters m,T,r are fixed before q tends to infinity. Here m=3,T=4,r=1,n=3q+1 and q is restricted to its stated class modulo 4.
+STATUS_EN: A/X: analytic proof with independent review and exact rational witness checks; no compiled Lean statement of these constants.
+REG_STATUS: démontré analytiquement | construction séparée par sous-agent Sol6.1Max | revue contradictoire ClaudeOpus5.5High traitée | vérification rationnelle des témoins | aucune formalisation compilée
+REG_DEPS: FCL-072 | FCL-073 | FCL-075 | FCL-085 | Graines et incrément de période4 | Régularisation positive avant la limite
+==================== FCL-115 PB supp line 2734
+STMT: There exists a three-round CP profile whose minimum energy is irrational of degree four: m=4,T=3,r=1,q≡2 (mod 3), with low triples (-10,0,10),(-11,0,11),(-14,0,14) and zero high charges.
+HYP: q>=44 in the stated class. The continuous minimum is over all 54 central cells at this fixed profile. E is approximately 282.8098347301651; its quartic is given in the IP proof. The zero profile is admissible and the global constant in this class is zero.
+STATUS_EN: A/X: algebraic analytic certificate with independent exact checking of 54 inequalities; fixed-profile irrationality, not global IG irrationality. No compiled Lean theorem.
+REG_STATUS: preuve analytique par certificat algébrique, relue par Sol6.1Max et root | vérification indépendante en arithmétique rationnelle des54inégalités
+REG_DEPS: IP | CP | dualité variationnelle IG | irréductibilité modulo2
+==================== FCL-139 PB supp line 2974
+STMT: RP: if r f_H is integral, the identical minimum profile is globally optimal and has rational energy and rational witnesses at every horizon.
+HYP: CP/IG contract; the case in which B0 already has zero energy is handled separately. Without divisibility, only a rational relaxation bound and values for dilations divisible by den(r f_H) are given.
+STATUS_EN: A/X: reviewed analytic proof with separate finite rational checks; no compiled Lean theorem for the full RP conclusion identified.
+REG_STATUS: preuve analytique relue | contrôles rationnels finis séparés
+REG_DEPS: RP | BR | EP
+==================== FCL-140 PB supp line 2984
+STMT: PB: the canonical profile of norm N0, with high counts floor(r f_H) or ceil(r f_H), always attains the global minimum over all CP profiles.
+HYP: All IG parameters and an eventually admissible nonempty CP class. This is an existence result without general uniqueness; it asserts neither global rationality nor optimality of the AC face.
+STATUS_EN: A/X/L: reviewed analytic proof and separate rational checks; the asymptotic PB.1 statement is compiled in Lean for every admissible nonempty eventual CP class. No classification of small-q optima.
+REG_STATUS: preuve analytique relue | contrôles rationnels finis séparés | formalisation Lean compilée de PB.1 asymptotique sur toute classe CP éventuelle admissible non vide ; aucun classement des optima à petit q
+REG_DEPS: PB | MB | BR | CP
+==================== FCL-146 PB supp line 3044
+STMT: CS: z_L=-r and z_H=m-r form a common eigenvector for every L_B, with eigenvalue lambda=T-h(m-h)/(T r l)>0. The global problem reduces to 17 real variables.
+HYP: IG/PB contract; the T=2,r=m/2 exception already has zero coefficient. At most five useful potentials and six independent marginals per layer.
+STATUS_EN: A/X: reviewed analytic reduction with separate finite rational checks; no compiled Lean scope identified.
+REG_STATUS: preuve analytique relue | contrôles rationnels finis séparés
+REG_DEPS: PB | UD | CP
+==================== FCL-147 PB supp line 3054
+STMT: CS: every global IG coefficient has an optimal limiting coupling supported on at most 16 orbits, independently of m and T.
+HYP: Linear stationarity followed by complementarity on tight LP columns. The bound 16 does not apply to labelled cells, simulator memory, or finite schedules; minimality of 16 is not proved.
+STATUS_EN: A/X: reviewed analytic proof with separate finite rational checks; no compiled Lean universal statement.
+REG_STATUS: preuve analytique relue | contrôles rationnels finis séparés
+REG_DEPS: CS | dualité LP | solutions basiques
+==================== FCL-152 PB supp line 3104
+STMT: A canonical three-round transport circuit has an irreducible rank-four quadratic form and a feasible exposed edge.
+HYP: This obstructs a global fan of linear sectors. It does not imply irrational optimal energy or that the circuit is active at a global maximizer.
+STATUS_EN: A/X: reviewed analytic construction with separate finite rational checks; no compiled Lean scope identified.
+REG_STATUS: preuve analytique relue | contrôles rationnels finis séparés
+REG_DEPS: circuits | dualité transport
+==================== FCL-177 CART supp line 3360
+STMT: FD.1: at T=3,k=1,h>0 with nonintegral r f_H, if a global invariant potential satisfies x,z,u>0 => x<=max(z,u) and z,x,w>0 => z<=max(x,w), then the value, an optimal potential, and an optimal coupling are rational. All optimal couplings form a rational polytope.
+HYP: Neither localization on V nor weak ordering is required. This criterion is sufficient but not necessary, as COX shows. Missing A categories are covered by RC; missing S categories by deleting columns.
+STATUS_EN: A/X: fully reviewed analytic proof with exact rational circuit classification; no compiled Lean scope identified.
+REG_STATUS: preuve analytique root relue intégralement par Sol6.1Max | classification finie vérifiée en rationnels
+REG_DEPS: PB | MC | RC | CM | classification des circuits complets | point-selle atteint
+==================== FCL-178 CART supp line 3370
+STMT: FD: at T=3,k=1,h>0 with nonintegral r f_H, global energy E and C_IG have algebraic degree at most six over Q, without localization on V or weak ordering.
+HYP: The complete classification has 115 circuits per layer. Rational restrictions contain an optimal potential; the image of variations has dimension at most one and rank at most four. Use the projected problem, not arbitrary inversion of the full Laplacian. Irrationality is not established by this bound.
+STATUS_EN: A/X: fully reviewed analytic proof with exact rational finite classification; no compiled Lean universal degree theorem.
+REG_STATUS: preuve analytique root relue intégralement par Sol6.1Max | classification finie vérifiée en rationnels
+REG_DEPS: PB | MC | RC | CM | classification des circuits complets | point-selle atteint
+==================== FCL-179 CART supp line 3380
+STMT: AW: in the FD regime, an optimal global potential and an optimal global coupling exist in one real number field K of degree at most six. All optimal couplings of the fixed canonical profile form a polytope over K, and K-points are dense at fixed optimal support.
+HYP: T=3,k=1,h>0, nonintegral r f_H. At rational endpoints or constant energy, K=Q suffices. For a nonconstant interior minimum, K=Q(theta*) and [K:Q(E)]<=2. Rational energy alone does not imply rational witnesses here.
+STATUS_EN: A/X: fully reviewed analytic existence proof with separate exact abstract checks, not new IG instances; no compiled Lean scope identified.
+REG_STATUS: preuve analytique root relue intégralement par Sol6.1Max | contrôles abstraits exacts séparés, non instances IG
+REG_DEPS: FD | RC | CS | densité sur espaces critiques | sous-niveau quadratique convexe au bord singulier
+==================== FCL-180 CART supp line 3390
+STMT: At three rounds, for every admissible IG parameter choice, the global value and optimal witnesses lie in a common real field of degree at most six. An invariant coupling can be chosen on at most 16 orbits.
+HYP: Four exhaustive branches: GM-ext for k=0 or 2, CG for k=1,h=0, RP/EP for k=1,h>0 with integral r f_H, and FD/AW otherwise. IT gives a canonical witness on at most nine types for C=1/81 already proved by CG when m=3r; no new boundary value.
+STATUS_EN: A/X: fully reviewed analytic corollary with seven independently checked rational witnesses; no compiled Lean theorem for this full three-round degree statement.
+REG_STATUS: corollaire analytique relu intégralement par Sol6.1Max | sept témoins rationnels contrôlés indépendamment
+REG_DEPS: GM-ext | CG | RP | EP | FD | AW | CS | IT
+==================== FCL-182 CART supp line 3410
+STMT: ST: every global canonical saddle at T=3,k=1,h>0 obeys w>=1/2-x+h(x-z)/(3r) and u>=1/2-z-(m-h)(x-z)/(3l) for present singleton categories. A strict hard face with two usable pairs forces w=x; motifs P00/P11 at w=0 are energetically impossible. On P10, no mixed soft circuit survives. If u=z at an optimal potential, a common witness field of degree at most four suffices. With one hard pair, mixed soft connections force K!=L_h; their nonzero differences permit only u=z or x=u+z. Each equality, when actually established, gives degree at most four; both together yield rational global witnesses.
+HYP: T=3,k=1,0<h<m, canonical PB profile, all four A categories present. Each inequality needs both relevant S categories. The degree-four bound conditional on u=z requires that equality to hold. The face restriction does not exclude an accidental quadratic value. Neither localization on V nor IG irrationality is proved.
+STATUS_EN: A/X: fully reviewed analytic branch result with separately checked exact coefficients; no compiled Lean scope identified.
+REG_STATUS: preuve analytique root relue intégralement par Sol6.1Max | contrôles exacts de coefficients séparés
+REG_DEPS: CO | MC | FD | HM | AW | stationnarité complète | étendue des sommes conditionnelles
+==================== FCL-232 CART supp line 3830
+STMT: O59: the constraint y=(h_AH0-h_AL0)-(h_BH0-h_BL0)=0 does not universally preserve IG optima, even with eight positive categories. Two CP classes have unique optimal potentials with y≠0: m=29,T=5,r=23,q≡287 (mod 345), and the NS58 complement m=23,T=5,r=10,q≡229 (mod 325).
+HYP: IG/CP/PB contract; fix m,T,r before q tends to infinity. Preserve separate marginals and canonical profiles; specify group order to determine the sign of y.
+STATUS_EN: A/X: analytic proof and separate finite rational certificates with independent countercheck; no compiled Lean theorem.
+REG_STATUS: Preuve analytique et certificats rationnels finis distincts | Contre-vérification autonome root/Sol6.1Max | Pas de formalisation compilée
+REG_DEPS: IG/CP/PB | NS58 et permutation des marques avec inversion de la charge et du potentiel | Dual complet de transport, stationnarité et connexité du témoin
+==================== FCL-233 CART supp line 3840
+STMT: Local sufficient criterion: four columns forming a tight rectangle with strictly positive contrast force y=0 or Y=0. For the CT29 projected potential divided by 8, every completion of the exposed face violates AL stationarity by at least 151/640. An optimum in H0∪H1 has degree at most 12; universal coverage is not proved.
+HYP: IG/CP/PB contract with separate layer marginals. Rectangles lie in one layer and under one minorant. The fixed CT29 potential has m=9,T=3,r=4,q≡6 (mod 10). The degree-12 bound is conditional on existence of an aligned optimum.
+STATUS_EN: A/X conditional: local analytic criteria and exact finite witness checks; no general coverage or compiled Lean theorem.
+REG_STATUS: Preuves analytiques à portée explicitement conditionnelle | Vérifications rationnelles finies sur témoins précis | Aucune formalisation compilée ; couverture générale ouverte
+REG_DEPS: Identité du rectangle quadratique et complémentarité | CO/EE57 : ordre des moyennes conditionnelles et équations de stationnarité | CT29 : face exposée de dimension1 | CS et DG54/Q54 : réduction rationnelle et borne algébrique
+==================== FCL-254 CART supp line 4050
+STMT: The 158 independent soft supports split into 55 of rank five and 103 of rank six; four margin compatibilities require a zero population. For a fixed rational profile and a POSITIVE-DEFINITE energy-matrix branch, remaining stationarity reduces to at most one admissible root of a polynomial of degree at most six.
+HYP: T=3 A2/S1 branch with strictly hard 1000, one hard pair, same coupling and two complete lower duals. In rank five retain profile compatibility and a free dual price. The degree conclusion requires Mhat(theta) positive definite, which the inventory alone does not guarantee. Singular endpoints, degenerate intervals, and absent populations remain separate.
+STATUS_EN: A/X conditional: analytic scalar-interval and linear-inequality reduction plus finite exact rational diagnostics; a local candidate was rejected exactly and gives no IG optimum. No general feasibility-by-grid theorem, forced rationality, singular closure, or compiled Lean claim.
+REG_STATUS: Preuve analytique contre-relue : intervalle scalaire du dual et inégalités linéaires, sans fixation arbitraire du prix rang5 | Quatre incompatibilités de marges 0,14,15,29 ; 154 supports non fermés | 2528 diagnostics rationnels du dual, 4740 contrôles de projection, six variations dures et huit identités polynomiales | Témoin local support19 : CP4mod45 avec graine49, masses douces rationnelles, stationnarité irrationnelle prouvée modulo19, rejet exact x−z<0 ; aucun optimum IG | Ces diagnostics finis ne sont pas une preuve par grille de faisabilité générale | Borne globale32 inchangée ; aucune rationalité forcée, fermeture singulière ou formalisation compilée
+REG_DEPS: Catalogue SC51 reconstruit depuis les cellules | Variation dure admissible aux marges, de rang4 | Projection physique par sommes catégorielles de différences | Identités élémentaires de Cramer et dérivées d’inverse
+==================== FCL-255 CART supp line 4060
+STMT: Two elementary rational semidefinite-program examples show that Slater feasibility and uniqueness of both optimizers force neither rational optimal solutions, strict complementarity, nor a zero-dimensional complex KKT variety.
+HYP: Explicit public 2-by-2 and 3-by-3 SDPs; analytic uniqueness proof and exact rational or Q(sqrt(2)) verification of KKT identities, minors, and KKT lines. No automatic transfer to IG/CP/PB or generic degree claims.
+STATUS_EN: CE/A/X: exact illustrative counterexamples and corrected analytic identities; no compiled Lean theorem or causal application is claimed.
+REG_STATUS: Neuf groupes d’identités exactes en rationnels et Q(sqrt(2)) | Claude Opus 5.5 High terminé normalement en389,519s, timeout3600s ; un seul prompt public, outils désactivés | Exemple3 supplémentaire de Claude audité ; facteur2 manquant dans une identité KKT corrigé et vérifié | Sources non lues par Claude et références de mémoire non importées ; aucune formalisation compilée
+REG_DEPS: Exemples élémentaires reconstruits indépendamment de la réponse Claude | Audit ciblé du texte primaire Nie–Ranestad–Sturmfels, théorème7 avec preuve et corollaire8 | Contre-revue Sol du témoin SDP3
+==================== FCL-261 CART supp line 4110
+STMT: IC78 uniformly excludes 18 independent soft supports under strictly hard 1000: 16,17,18,19,33,34,39,40,45,46,69,70,71,73,83,149,150,151. All their physical SC51 phases and both signs are covered. This leaves 136 of the formerly 154 unclosed independent supports.
+HYP: IG/CP/PB, T=3,k=1, eight STRICTLY positive integer populations, c,h>0, one hard pair; integer supports exposed by their common dual even at zero mass. Retain rank-five compatibility and free price zeta; fix parameters before the limit.
+STATUS_EN: A/X: analytic exclusions plus independently reviewed exact finite certificates. Among 664 signed catalogue obligations, 214 are excluded and 450 support-CLOSURE obligations remain OPEN; those 450 are not unbounded algebraic degrees and differ from FCL-235's 450 finite rejected cards. No compiled Lean theorem.
+REG_STATUS: 16/17 exclus analytiquement par les seules marges douces et intégralité | 163certificats directs ;51domaines entiers finis prouvés,26sans profilCP et25listesCP exhaustives | 159pinceaux :275bords échouent le circuit,43singletons,61sans racine intérieure,55racines hors branche | 214sur664obligations signées exclues ;450sans plafond trouvé restent ouvertes | 11supports de rang6 et7de rang5 ; aucun transfert par simple inclusion de supports | Preuve analytique et vérification exacte, contre-revue indépendante ; aucune formalisation compilée
+REG_DEPS: IC76 reconstruction affine des marges et polynôme critique | SG77 régularité sousCP, vérification indépendante de275matrices de bord PD | Identités Farkas rationnelles et plafonds l,r<3K ; CRT CP nécessaire ; Sturm et signes exacts
+==================== FCL-262 CART supp line 4120
+STMT: For a FIXED canonical CP profile, every COMPLETE saddle in the strictly hard 1000, one-hard-pair SP51 stratum with declared SC51 soft support 113/161/164/165 has contrasts, physical potential, 14 masses, and energy in a single real field of degree at most six; complete dual prices can be chosen in that field. A singleton marginal projection gives a rational witness.
+HYP: IG/CP/PB, T=3,k=1,A2/S1, eight STRICTLY positive integer populations, c,h>0. All 14 declared cells stay tight under the same dual in their layer, including at zero mass. Fix profile and CP class before the limit; normalize Mp=b. All physical reduced costs remain required and two free prices per layer are global gauges.
+STATUS_EN: A/X conditional to these four declared complete-saddle strata: reviewed analytic proof and exact Fraction checks of circuits, hard motifs, and compressions, without a population grid. It asserts no new saddle existence, card exclusion, all-horizons degree-six bound, or compiled Lean theorem.
+REG_STATUS: Preuve analytique contre-lue favorablement par Sol6.1Max | Vérification exacte Fraction des quatre circuits, six motifs durs et24 compressions ; aucune grille de populations | Cas plat exclu dans la branche stricte ; bords et singletons conservés | Deux prix libres par couche sont des jauges globales ; tous les coûts réduits restent requis | Aucune nouvelle existence de selle, exclusion de carte, borne universelle ou formalisation compilée
+REG_DEPS: SC51 quatre circuits doux de rang6 :2zy,2zY,2z(y-w),2z(y-w) | SG77/FCL-257 positivité définie et équivalence aux huit stationnarités catégorielles | Projection rationnelle4D, reconstruction normale du paramètre doux et formule de Cramer
+==================== FCL-218 D6 supp line 4136
+STMT: D6: for m=16,T=3,r=10 and q≡7 (mod 45), the asymptotic IG constant is algebraic of degree exactly six. Thus universal rationality fails and the FD degree-six bound is attained.
+HYP: Uniform IG/CP contract with fixed parameters and q tending to infinity in the stated class; preserve each layer's marginals. The conclusion depends on analytic IG, CP, and PB theorems and exact algebraic certificates.
+STATUS_EN: A/X/L within certified scope: analytic proof and two independent exact reconstructions; the D6 core has compiled Lean formalization. Historical priority is unestablished.
+REG_STATUS: preuve analytique et deux reconstructions exactes indépendantes root/Sol6.1Max | 2880 triples autorisés ;96 marges et48 stationnarités étiquetées ;connexité et dual global | Degré du paramètre ET de la valeur vérifiés séparément | statut documentaire actualisé le13octobre2026 : noyau D6 formalisé dans sa portée certifiée; antériorité toujours non établie
+REG_DEPS: IG identification de la limite | CP réalisation et période | PB profil canonique global | Certificat exact du point-selle et irréductibilité modulo53 ; rang des six puissances de énergie
+==================== FCL-259 D6 supp line 4176
+STMT: D6→SC51[113]+: the previously established global D6 witness realizes strictly hard 1000 with context [0,1,-1,-1], 14 positive masses, 14 equalities, and 14 strict slacks. The energy and joint field of this constructed saddle have degree six. No optimal saddle in this CP class can have all its potentials or all its masses in a common real field of degree at most two.
+HYP: Canonical IG/CP/PB, T=3,k=1,m=16,r=10,q≡7 (mod 45); action before observation, common encoder/transducer, m persistent states, external clock, no free persistent seed. Fix parameters before the IG limit; the full declared support is exposed by the same dual in each layer.
+STATUS_EN: A/X with existing D6 bridge: analytic proof and exact computation distinguished; complement class q≡3 (mod 45) has soft 161 but hard 1110 and does not realize 161/hard 1000. No general alignment, new causal degree-six discovery, or compiled Lean theorem for this bridge.
+REG_STATUS: Correction du suivi récent113 sans réalisation ; degré6 causal déjà connu au labo | Le complément CPq3mod45 a soft161 mais hard1110 : il ne réalise pas161/hard1000 | Interprétation exacte : unique approximation rang1 dans une métrique rationnelle PD, distance de degré6 | Audit borné de neuf anciens témoins et18orientations, aucune absence générale déduite | Compatibilité164/165 avec H1 ne force pas H1 ; aucun alignement global établi | Preuve analytique et calcul exact distincts ; aucune formalisation compilée
+REG_DEPS: D6/FCL-218 déjà établi | CP/FCL-219 et SG77/FCL-257 | Raccord exact autonome des cellules, marges, duals et stationnarité
+==================== FCL-222 DEG supp line 4192
+STMT: Q54: the minimum of a coercive finite maximum of rational polynomials of degree at most two on R^k is algebraic of degree at most max_a 2^a binom(k,a), including degeneracies.
+HYP: The family is finite with rational coefficients and the maximum is coercive. Individual convexity is unnecessary; k=0 is direct.
+STATUS_EN: A: independently reviewed analytic degree lemma. Provenance and finite arithmetic were audited; no universal computed certificate or compiled Lean theorem.
+REG_STATUS: Preuve analytique contre-relue Sol6.1Max | Claude retrouve indépendamment le lemme de borne32 ; raccord IG relu séparément | Audit de provenance et arithmétique finie uniquement ; aucun certificat universel calculé
+REG_DEPS: Nie–Ranestad2008 théorème2.2, comptage critique générique | Perturbation rationnelle commune, coercivité uniforme, ensemble actif récurrent et spécialisation non nulle | PB/UD/CS et IG pour le seul raccord DG54
+==================== FCL-223 DEG supp line 4202
+STMT: DG54: every global asymptotic IG constant has algebraic degree at most 32, uniformly in m,T,r and the CP class.
+HYP: Uniform IG/CP/PB contract; fix m,T>=2 and 0<r<m before q tends to infinity in a CP class. T does not vary with q in this limit.
+STATUS_EN: A: independently reviewed analytic bound and IG connection; no universal computed certificate or compiled Lean theorem.
+REG_STATUS: Preuve analytique contre-relue Sol6.1Max | Claude retrouve indépendamment le lemme de borne32 ; raccord IG relu séparément | Audit de provenance et arithmétique finie uniquement ; aucun certificat universel calculé
+REG_DEPS: Nie–Ranestad2008 théorème2.2, comptage critique générique | Perturbation rationnelle commune, coercivité uniforme, ensemble actif récurrent et spécialisation non nulle | PB/UD/CS et IG pour le seul raccord DG54
+==================== FCL-224 DEG supp line 4212
+STMT: JT55: a coercive finite maximum of rational polynomials of degree at most two on R^k has a minimizer whose JOINT field, including its value, has degree at most max_a 2^a binom(k,a).
+HYP: Finite family and coercivity of its maximum; no individual convexity required. The assertion concerns one minimizer, not all minimizers.
+STATUS_EN: A: independently reviewed analytic joint-field theorem, including zero and singular cases. No universal mechanical proof or compiled Lean statement.
+REG_STATUS: Preuve analytique contre-relue root/Sol6.1Max | Cas nuls, singularités, non-invariance et support fixé explicités | Audit de provenance uniquement ; aucune preuve universelle mécanique
+REG_DEPS: Q54 perturbation et algèbre critique finie sur Q(epsilon) | Élément primitif en caractéristique zéro après spécialisation de toute combinaison rationnelle du même tuple | DG54 normalisation et CS support16 pour le seul raccord UW55 | Sommets de polytopes sur un sous-corps réel et point-selle primal/dual
+==================== FCL-225 DEG supp line 4222
+STMT: UW55: at every admissible IG horizon, an optimal potential and coupling lie in one real field K of degree at most 32, with coupling on at most 16 orbits. The polytope of all optima at a FIXED canonical profile is defined over K, has vertices in K, and has dense K-points at fixed support.
+HYP: IG/CP/PB contract; m,T>=2 and 0<r<m fixed before q tends to infinity within a class. The polytope concerns one canonical profile, including its noninvariant couplings.
+STATUS_EN: A: independently reviewed analytic joint-witness theorem; no universal mechanical certificate or compiled Lean theorem.
+REG_STATUS: Preuve analytique contre-relue root/Sol6.1Max | Cas nuls, singularités, non-invariance et support fixé explicités | Audit de provenance uniquement ; aucune preuve universelle mécanique
+REG_DEPS: Q54 perturbation et algèbre critique finie sur Q(epsilon) | Élément primitif en caractéristique zéro après spécialisation de toute combinaison rationnelle du même tuple | DG54 normalisation et CS support16 pour le seul raccord UW55 | Sommets de polytopes sur un sous-corps réel et point-selle primal/dual
