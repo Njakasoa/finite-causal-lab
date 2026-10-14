@@ -1,0 +1,180 @@
+import DegreeSix.GeneralTensorAmplitudeTestData
+import DegreeSix.GeneralTensorAmplitudeCentering
+import DegreeSix.GeneralTensorFiniteProductExpansion
+import DegreeSix.GeneralTensorAmplitudeRawLimit
+import DegreeSix.GeneralTensorAmplitudeNormalization
+import DegreeSix.GeneralTensorAmplitudeNormalizedLimit
+import DegreeSix.GeneralTensorAmplitudeEnergy
+import DegreeSix.GeneralTensorIGEnergyCoordinates
+import DegreeSix.GeneralTensorSingularIGLiminf
+import DegreeSix.GeneralTensorGHLimitTensorData
+import DegreeSix.GeneralTensorGHAmplitudeBridge
+import DegreeSix.GeneralTensorGHLimitLayerData
+import DegreeSix.GeneralTensorGHSingularIGLiminf
+
+set_option autoImplicit false
+
+#check @DegreeSix.GeneralTensor.amplitude_center_exact
+#print axioms DegreeSix.GeneralTensor.amplitude_center_exact
+#check @DegreeSix.GeneralTensor.amplitude_mode_mass_eq_raw
+#print axioms DegreeSix.GeneralTensor.amplitude_mode_mass_eq_raw
+#check @DegreeSix.GeneralTensor.normalized_amplitude_general_value
+#print axioms DegreeSix.GeneralTensor.normalized_amplitude_general_value
+#check @DegreeSix.GeneralTensor.amplitude_margin_linear_test
+#print axioms DegreeSix.GeneralTensor.amplitude_margin_linear_test
+#check @DegreeSix.GeneralTensor.amplitude_center_bound
+#print axioms DegreeSix.GeneralTensor.amplitude_center_bound
+#check @DegreeSix.GeneralTensor.amplitude_center_limit
+#print axioms DegreeSix.GeneralTensor.amplitude_center_limit
+#check @DegreeSix.GeneralTensor.amplitude_dot_general_limit
+#print axioms DegreeSix.GeneralTensor.amplitude_dot_general_limit
+#check @DegreeSix.GeneralTensor.amplitude_pair_general_limit
+#print axioms DegreeSix.GeneralTensor.amplitude_pair_general_limit
+#check @DegreeSix.GeneralTensor.amplitude_pair_insert
+#print axioms DegreeSix.GeneralTensor.amplitude_pair_insert
+#check @DegreeSix.GeneralTensor.amplitude_remainder_insert
+#print axioms DegreeSix.GeneralTensor.amplitude_remainder_insert
+#check @DegreeSix.GeneralTensor.amplitude_product_second_order_exact
+#print axioms DegreeSix.GeneralTensor.amplitude_product_second_order_exact
+#check @DegreeSix.GeneralTensor.amplitude_mode_pair_scale
+#print axioms DegreeSix.GeneralTensor.amplitude_mode_pair_scale
+#check @DegreeSix.GeneralTensor.amplitude_sum_abs_le
+#print axioms DegreeSix.GeneralTensor.amplitude_sum_abs_le
+#check @DegreeSix.GeneralTensor.amplitude_pair_abs_le
+#print axioms DegreeSix.GeneralTensor.amplitude_pair_abs_le
+#check @DegreeSix.GeneralTensor.amplitude_remainder_abs_le
+#print axioms DegreeSix.GeneralTensor.amplitude_remainder_abs_le
+#check @DegreeSix.GeneralTensor.amplitude_product_cubic_bound
+#print axioms DegreeSix.GeneralTensor.amplitude_product_cubic_bound
+#check @DegreeSix.GeneralTensor.amplitude_raw_evaluate_weighted
+#print axioms DegreeSix.GeneralTensor.amplitude_raw_evaluate_weighted
+#check @DegreeSix.GeneralTensor.amplitude_raw_dot_centered
+#print axioms DegreeSix.GeneralTensor.amplitude_raw_dot_centered
+#check @DegreeSix.GeneralTensor.amplitude_raw_gain_exact
+#print axioms DegreeSix.GeneralTensor.amplitude_raw_gain_exact
+#check @DegreeSix.GeneralTensor.amplitude_raw_gain_scaled_exact
+#print axioms DegreeSix.GeneralTensor.amplitude_raw_gain_scaled_exact
+#check @DegreeSix.GeneralTensor.amplitude_raw_remainder_bound
+#print axioms DegreeSix.GeneralTensor.amplitude_raw_remainder_bound
+#check @DegreeSix.GeneralTensor.amplitude_eventually_bounded_of_pointwise
+#print axioms DegreeSix.GeneralTensor.amplitude_eventually_bounded_of_pointwise
+#check @DegreeSix.GeneralTensor.amplitude_raw_scaled_remainder_tends_zero
+#print axioms DegreeSix.GeneralTensor.amplitude_raw_scaled_remainder_tends_zero
+#check @DegreeSix.GeneralTensor.amplitude_raw_scaled_limit
+#print axioms DegreeSix.GeneralTensor.amplitude_raw_scaled_limit
+#check @DegreeSix.GeneralTensor.amplitude_inverse_natural_limit
+#print axioms DegreeSix.GeneralTensor.amplitude_inverse_natural_limit
+#check @DegreeSix.GeneralTensor.amplitude_test_step_limit
+#print axioms DegreeSix.GeneralTensor.amplitude_test_step_limit
+#check @DegreeSix.GeneralTensor.amplitude_weighted_square_limit
+#print axioms DegreeSix.GeneralTensor.amplitude_weighted_square_limit
+#check @DegreeSix.GeneralTensor.amplitude_mode_mass_limit
+#print axioms DegreeSix.GeneralTensor.amplitude_mode_mass_limit
+#check @DegreeSix.GeneralTensor.amplitude_mode_root_limit
+#print axioms DegreeSix.GeneralTensor.amplitude_mode_root_limit
+#check @DegreeSix.GeneralTensor.amplitude_test_normalizer_limit
+#print axioms DegreeSix.GeneralTensor.amplitude_test_normalizer_limit
+#check @DegreeSix.GeneralTensor.normalized_amplitude_test_mem
+#print axioms DegreeSix.GeneralTensor.normalized_amplitude_test_mem
+#check @DegreeSix.GeneralTensor.amplitude_mode_mass_expansion
+#print axioms DegreeSix.GeneralTensor.amplitude_mode_mass_expansion
+#check @DegreeSix.GeneralTensor.amplitude_scaled_cubic_remainder_limit
+#print axioms DegreeSix.GeneralTensor.amplitude_scaled_cubic_remainder_limit
+#check @DegreeSix.GeneralTensor.amplitude_mode_mass_scaled_limit
+#print axioms DegreeSix.GeneralTensor.amplitude_mode_mass_scaled_limit
+#check @DegreeSix.GeneralTensor.amplitude_root_scaled_limit
+#print axioms DegreeSix.GeneralTensor.amplitude_root_scaled_limit
+#check @DegreeSix.GeneralTensor.amplitude_inverse_root_scaled_limit
+#print axioms DegreeSix.GeneralTensor.amplitude_inverse_root_scaled_limit
+#check @DegreeSix.GeneralTensor.amplitude_finite_product_scaled_limit
+#print axioms DegreeSix.GeneralTensor.amplitude_finite_product_scaled_limit
+#check @DegreeSix.GeneralTensor.amplitude_test_normalizer_scaled_limit
+#print axioms DegreeSix.GeneralTensor.amplitude_test_normalizer_scaled_limit
+#check @DegreeSix.GeneralTensor.amplitude_normalized_scaled_limit
+#print axioms DegreeSix.GeneralTensor.amplitude_normalized_scaled_limit
+#check @DegreeSix.GeneralTensor.amplitude_graph_nonneg
+#print axioms DegreeSix.GeneralTensor.amplitude_graph_nonneg
+#check @DegreeSix.GeneralTensor.amplitude_graph_pair_identity
+#print axioms DegreeSix.GeneralTensor.amplitude_graph_pair_identity
+#check @DegreeSix.GeneralTensor.amplitude_dot_scale_right
+#print axioms DegreeSix.GeneralTensor.amplitude_dot_scale_right
+#check @DegreeSix.GeneralTensor.amplitude_graph_scale
+#print axioms DegreeSix.GeneralTensor.amplitude_graph_scale
+#check @DegreeSix.GeneralTensor.amplitude_energy_objective_physical
+#print axioms DegreeSix.GeneralTensor.amplitude_energy_objective_physical
+#check @DegreeSix.GeneralTensor.amplitude_centered_zero
+#print axioms DegreeSix.GeneralTensor.amplitude_centered_zero
+#check @DegreeSix.GeneralTensor.amplitude_centered_scale
+#print axioms DegreeSix.GeneralTensor.amplitude_centered_scale
+#check @DegreeSix.GeneralTensor.amplitude_energy_objective_zero
+#print axioms DegreeSix.GeneralTensor.amplitude_energy_objective_zero
+#check @DegreeSix.GeneralTensor.amplitude_energy_test_le
+#print axioms DegreeSix.GeneralTensor.amplitude_energy_test_le
+#check @DegreeSix.GeneralTensor.amplitude_energy_nonneg
+#print axioms DegreeSix.GeneralTensor.amplitude_energy_nonneg
+#check @DegreeSix.GeneralTensor.amplitude_energy_le_of_all_tests
+#print axioms DegreeSix.GeneralTensor.amplitude_energy_le_of_all_tests
+#check @DegreeSix.GeneralTensor.ig_profile_energy_test_le
+#print axioms DegreeSix.GeneralTensor.ig_profile_energy_test_le
+#check @DegreeSix.GeneralTensor.ig_profile_energy_eq_amplitude_energy
+#print axioms DegreeSix.GeneralTensor.ig_profile_energy_eq_amplitude_energy
+#check @DegreeSix.GeneralTensor.ig_profile_energy_nonneg
+#print axioms DegreeSix.GeneralTensor.ig_profile_energy_nonneg
+#check @DegreeSix.GeneralTensor.singular_ig_normalized_test_limit
+#print axioms DegreeSix.GeneralTensor.singular_ig_normalized_test_limit
+#check @DegreeSix.GeneralTensor.singular_ig_test_dominated
+#print axioms DegreeSix.GeneralTensor.singular_ig_test_dominated
+#check @DegreeSix.GeneralTensor.singular_ig_finite_cluster_bound
+#print axioms DegreeSix.GeneralTensor.singular_ig_finite_cluster_bound
+#check @DegreeSix.GeneralTensor.singular_ig_infinite_energy_diverges
+#print axioms DegreeSix.GeneralTensor.singular_ig_infinite_energy_diverges
+#check @DegreeSix.GeneralTensor.gh_limit_tensor_nonneg
+#print axioms DegreeSix.GeneralTensor.gh_limit_tensor_nonneg
+#check @DegreeSix.GeneralTensor.gh_limit_tensor_margin_ratio
+#print axioms DegreeSix.GeneralTensor.gh_limit_tensor_margin_ratio
+#check @DegreeSix.GeneralTensor.gh_limit_tensor_unit_margins
+#print axioms DegreeSix.GeneralTensor.gh_limit_tensor_unit_margins
+#check @DegreeSix.GeneralTensor.gh_limit_tensor_central_support
+#print axioms DegreeSix.GeneralTensor.gh_limit_tensor_central_support
+#check @DegreeSix.GeneralTensor.gh_limit_tensor_layer_ratio
+#print axioms DegreeSix.GeneralTensor.gh_limit_tensor_layer_ratio
+#check @DegreeSix.GeneralTensor.gh_limit_profile_centered
+#print axioms DegreeSix.GeneralTensor.gh_limit_profile_centered
+#check @DegreeSix.GeneralTensor.gh_amplitude_root_limit
+#print axioms DegreeSix.GeneralTensor.gh_amplitude_root_limit
+#check @DegreeSix.GeneralTensor.gh_amplitude_denominator_limit
+#print axioms DegreeSix.GeneralTensor.gh_amplitude_denominator_limit
+#check @DegreeSix.GeneralTensor.gh_amplitude_coordinate_power_limit
+#print axioms DegreeSix.GeneralTensor.gh_amplitude_coordinate_power_limit
+#check @DegreeSix.GeneralTensor.gh_amplitude_product_limit
+#print axioms DegreeSix.GeneralTensor.gh_amplitude_product_limit
+#check @DegreeSix.GeneralTensor.gh_amplitude_high_group_mass
+#print axioms DegreeSix.GeneralTensor.gh_amplitude_high_group_mass
+#check @DegreeSix.GeneralTensor.gh_amplitude_layer_masses
+#print axioms DegreeSix.GeneralTensor.gh_amplitude_layer_masses
+#check @DegreeSix.GeneralTensor.gh_amplitude_evaluate_exact
+#print axioms DegreeSix.GeneralTensor.gh_amplitude_evaluate_exact
+#check @DegreeSix.GeneralTensor.gh_amplitude_residual_exact
+#print axioms DegreeSix.GeneralTensor.gh_amplitude_residual_exact
+#check @DegreeSix.GeneralTensor.gh_amplitude_potential_mem
+#print axioms DegreeSix.GeneralTensor.gh_amplitude_potential_mem
+#check @DegreeSix.GeneralTensor.gh_amplitude_weighted_limit
+#print axioms DegreeSix.GeneralTensor.gh_amplitude_weighted_limit
+#check @DegreeSix.GeneralTensor.gh_amplitude_value_limit
+#print axioms DegreeSix.GeneralTensor.gh_amplitude_value_limit
+#check @DegreeSix.GeneralTensor.gh_amplitude_residual_limit
+#print axioms DegreeSix.GeneralTensor.gh_amplitude_residual_limit
+#check @DegreeSix.GeneralTensor.gh_lower_mass_quotient_limit
+#print axioms DegreeSix.GeneralTensor.gh_lower_mass_quotient_limit
+#check @DegreeSix.GeneralTensor.gh_lower_degree_quotient_limit
+#print axioms DegreeSix.GeneralTensor.gh_lower_degree_quotient_limit
+#check @DegreeSix.GeneralTensor.gh_limit_tensor_lower_degrees
+#print axioms DegreeSix.GeneralTensor.gh_limit_tensor_lower_degrees
+#check @DegreeSix.GeneralTensor.gh_limit_profile_centered_of_structure
+#print axioms DegreeSix.GeneralTensor.gh_limit_profile_centered_of_structure
+#check @DegreeSix.GeneralTensor.gh_limit_tensor_mass
+#print axioms DegreeSix.GeneralTensor.gh_limit_tensor_mass
+#check @DegreeSix.GeneralTensor.gh_singular_ig_finite_cluster_bound
+#print axioms DegreeSix.GeneralTensor.gh_singular_ig_finite_cluster_bound
+#check @DegreeSix.GeneralTensor.gh_singular_ig_infinite_energy_diverges
+#print axioms DegreeSix.GeneralTensor.gh_singular_ig_infinite_energy_diverges

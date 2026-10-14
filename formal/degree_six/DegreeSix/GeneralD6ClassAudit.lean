@@ -1,0 +1,18 @@
+import DegreeSix.GeneralD6ClassConstant
+
+set_option autoImplicit false
+
+#check @DegreeSix.GeneralTensor.d6_common_class_progression_tendsto
+#print axioms DegreeSix.GeneralTensor.d6_common_class_progression_tendsto
+#check @DegreeSix.GeneralTensor.d6_common_class_progression_mod_period
+#print axioms DegreeSix.GeneralTensor.d6_common_class_progression_mod_period
+#check @DegreeSix.GeneralTensor.d6_common_class_progression_mod_45
+#print axioms DegreeSix.GeneralTensor.d6_common_class_progression_mod_45
+#check @DegreeSix.GeneralTensor.d6_general_scaled_gap_identification
+#print axioms DegreeSix.GeneralTensor.d6_general_scaled_gap_identification
+#check @DegreeSix.GeneralTensor.d6_general_minimum_gap_sequence_limit
+#print axioms DegreeSix.GeneralTensor.d6_general_minimum_gap_sequence_limit
+#check @DegreeSix.GeneralTensor.d6_class_constant_eq_of_limit
+#print axioms DegreeSix.GeneralTensor.d6_class_constant_eq_of_limit
+#check @DegreeSix.GeneralTensor.d6_general_class_variational_and_operational_constants
+#print axioms DegreeSix.GeneralTensor.d6_general_class_variational_and_operational_constants

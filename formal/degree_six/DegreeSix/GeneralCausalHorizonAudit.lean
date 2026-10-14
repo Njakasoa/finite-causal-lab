@@ -1,0 +1,358 @@
+import DegreeSix.GeneralCausalCalendarData
+import DegreeSix.GeneralCausalDomination
+import DegreeSix.GeneralCausalModel
+import DegreeSix.GeneralTensorD6Identification
+import DegreeSix.GeneralCausalCalendarTensor
+import DegreeSix.GeneralCausalConstantBound
+import DegreeSix.GeneralCausalOperationalContract
+import DegreeSix.GeneralCausalCalendarRealization
+import DegreeSix.GeneralCausalCalendarSpectralBound
+import DegreeSix.GeneralCausalExecution
+import DegreeSix.GeneralCausalNormalForm
+import DegreeSix.GeneralCausalCalendarSpectralAttainment
+import DegreeSix.GeneralCausalControlledCalendar
+import DegreeSix.GeneralCausalD6Bridge
+import DegreeSix.GeneralCausalSpectralLowerBound
+import DegreeSix.GeneralCausalCalendarSpectralOptimality
+import DegreeSix.GeneralCausalOperationalLowerBound
+import DegreeSix.GeneralCausalOperationalMinimax
+import DegreeSix.GeneralCausalOptimalSuccess
+import DegreeSix.GeneralCausalModularContract
+import DegreeSix.GeneralCausalClassLimits
+import DegreeSix.GeneralCausalAsymptoticBounds
+import DegreeSix.GeneralCausalPreparationMinimax
+
+set_option autoImplicit false
+
+#check @DegreeSix.GeneralCausal.calendar_success_nonnegative
+#print axioms DegreeSix.GeneralCausal.calendar_success_nonnegative
+#check @DegreeSix.GeneralCausal.tv_le_one_sub_of_domination
+#print axioms DegreeSix.GeneralCausal.tv_le_one_sub_of_domination
+#check @DegreeSix.GeneralCausal.common_mixture_domination
+#print axioms DegreeSix.GeneralCausal.common_mixture_domination
+#check @DegreeSix.GeneralCausal.common_action_domination
+#print axioms DegreeSix.GeneralCausal.common_action_domination
+#check @DegreeSix.GeneralCausal.prefixLaw_zero
+#print axioms DegreeSix.GeneralCausal.prefixLaw_zero
+#check @DegreeSix.GeneralCausal.prefixLaw_succ
+#print axioms DegreeSix.GeneralCausal.prefixLaw_succ
+#check @DegreeSix.GeneralCausal.ideal_deterministic_prefix
+#print axioms DegreeSix.GeneralCausal.ideal_deterministic_prefix
+#check @DegreeSix.GeneralCausal.ideal_deterministic_transcript
+#print axioms DegreeSix.GeneralCausal.ideal_deterministic_transcript
+#check @DegreeSix.GeneralCausal.transcript_law_normalized
+#print axioms DegreeSix.GeneralCausal.transcript_law_normalized
+#check @DegreeSix.GeneralCausal.transcript_law_nonnegative
+#print axioms DegreeSix.GeneralCausal.transcript_law_nonnegative
+#check @DegreeSix.GeneralCausal.deterministic_error_is_failure
+#print axioms DegreeSix.GeneralCausal.deterministic_error_is_failure
+#check @DegreeSix.GeneralCausal.preparation_error_bound
+#print axioms DegreeSix.GeneralCausal.preparation_error_bound
+#check @DegreeSix.GeneralTensor.to_from_d6_tensor
+#print axioms DegreeSix.GeneralTensor.to_from_d6_tensor
+#check @DegreeSix.GeneralTensor.from_to_d6_tensor
+#print axioms DegreeSix.GeneralTensor.from_to_d6_tensor
+#check @DegreeSix.GeneralTensor.d6_sum_identification
+#print axioms DegreeSix.GeneralTensor.d6_sum_identification
+#check @DegreeSix.GeneralTensor.d6_unit_domain_identification
+#print axioms DegreeSix.GeneralTensor.d6_unit_domain_identification
+#check @DegreeSix.GeneralTensor.d6_evaluate_identification
+#print axioms DegreeSix.GeneralTensor.d6_evaluate_identification
+#check @DegreeSix.GeneralTensor.d6_norm_identification
+#print axioms DegreeSix.GeneralTensor.d6_norm_identification
+#check @DegreeSix.GeneralTensor.d6_integer_to_real_identification
+#print axioms DegreeSix.GeneralTensor.d6_integer_to_real_identification
+#check @DegreeSix.GeneralTensor.d6_integer_norm_identification
+#print axioms DegreeSix.GeneralTensor.d6_integer_norm_identification
+#check @DegreeSix.GeneralTensor.d6_integer_domain_identification
+#print axioms DegreeSix.GeneralTensor.d6_integer_domain_identification
+#check @DegreeSix.GeneralTensor.d6_integer_value_set_identification
+#print axioms DegreeSix.GeneralTensor.d6_integer_value_set_identification
+#check @DegreeSix.GeneralTensor.d6_integer_minimum_identification
+#print axioms DegreeSix.GeneralTensor.d6_integer_minimum_identification
+#check @DegreeSix.GeneralTensor.d6_mass_identification
+#print axioms DegreeSix.GeneralTensor.d6_mass_identification
+#check @DegreeSix.GeneralTensor.d6_margin_identification
+#print axioms DegreeSix.GeneralTensor.d6_margin_identification
+#check @DegreeSix.GeneralTensor.d6_tensor_nonnegative_identification
+#print axioms DegreeSix.GeneralTensor.d6_tensor_nonnegative_identification
+#check @DegreeSix.GeneralTensor.d6_relaxed_domain_identification
+#print axioms DegreeSix.GeneralTensor.d6_relaxed_domain_identification
+#check @DegreeSix.GeneralTensor.d6_relaxed_value_set_identification
+#print axioms DegreeSix.GeneralTensor.d6_relaxed_value_set_identification
+#check @DegreeSix.GeneralTensor.d6_relaxed_minimum_identification
+#print axioms DegreeSix.GeneralTensor.d6_relaxed_minimum_identification
+#check @DegreeSix.GeneralTensor.d6_relaxed_minimum_eq_scalar_reference
+#print axioms DegreeSix.GeneralTensor.d6_relaxed_minimum_eq_scalar_reference
+#check @DegreeSix.GeneralTensor.d6_finite_gh_masses
+#print axioms DegreeSix.GeneralTensor.d6_finite_gh_masses
+#check @DegreeSix.GeneralTensor.d6_finite_gh_scalar_identification
+#print axioms DegreeSix.GeneralTensor.d6_finite_gh_scalar_identification
+#check @DegreeSix.GeneralTensor.d6_scalar_slope_identification
+#print axioms DegreeSix.GeneralTensor.d6_scalar_slope_identification
+#check @DegreeSix.GeneralTensor.d6_energy_gamma_normalization
+#print axioms DegreeSix.GeneralTensor.d6_energy_gamma_normalization
+#check @DegreeSix.GeneralCausal.tensor_mass
+#print axioms DegreeSix.GeneralCausal.tensor_mass
+#check @DegreeSix.GeneralCausal.tensor_sum
+#print axioms DegreeSix.GeneralCausal.tensor_sum
+#check @DegreeSix.GeneralCausal.tensor_real_mass
+#print axioms DegreeSix.GeneralCausal.tensor_real_mass
+#check @DegreeSix.GeneralCausal.tensor_nonnegative
+#print axioms DegreeSix.GeneralCausal.tensor_nonnegative
+#check @DegreeSix.GeneralCausal.calendar_evaluate
+#print axioms DegreeSix.GeneralCausal.calendar_evaluate
+#check @DegreeSix.GeneralCausal.cell_profile_mem
+#print axioms DegreeSix.GeneralCausal.cell_profile_mem
+#check @DegreeSix.GeneralCausal.evaluate_cell_profile
+#print axioms DegreeSix.GeneralCausal.evaluate_cell_profile
+#check @DegreeSix.GeneralCausal.cell_le_tensor_norm
+#print axioms DegreeSix.GeneralCausal.cell_le_tensor_norm
+#check @DegreeSix.GeneralCausal.tensor_norm_positive_of_cell
+#print axioms DegreeSix.GeneralCausal.tensor_norm_positive_of_cell
+#check @DegreeSix.GeneralCausal.calendar_tensor_occupied_cell_positive
+#print axioms DegreeSix.GeneralCausal.calendar_tensor_occupied_cell_positive
+#check @DegreeSix.GeneralCausal.calendar_tensor_norm_positive
+#print axioms DegreeSix.GeneralCausal.calendar_tensor_norm_positive
+#check @DegreeSix.GeneralCausal.emission_law_weight
+#print axioms DegreeSix.GeneralCausal.emission_law_weight
+#check @DegreeSix.GeneralCausal.constant_suffix_nonnegative
+#print axioms DegreeSix.GeneralCausal.constant_suffix_nonnegative
+#check @DegreeSix.GeneralCausal.constant_success_nonnegative
+#print axioms DegreeSix.GeneralCausal.constant_success_nonnegative
+#check @DegreeSix.GeneralCausal.constant_suffix_le_product
+#print axioms DegreeSix.GeneralCausal.constant_suffix_le_product
+#check @DegreeSix.GeneralCausal.constant_success_le_product
+#print axioms DegreeSix.GeneralCausal.constant_success_le_product
+#check @DegreeSix.GeneralCausal.emission_max_exists
+#print axioms DegreeSix.GeneralCausal.emission_max_exists
+#check @DegreeSix.GeneralCausal.emission_le_best
+#print axioms DegreeSix.GeneralCausal.emission_le_best
+#check @DegreeSix.GeneralCausal.best_emission_bounds
+#print axioms DegreeSix.GeneralCausal.best_emission_bounds
+#check @DegreeSix.GeneralCausal.constant_probability_le_emission_product
+#print axioms DegreeSix.GeneralCausal.constant_probability_le_emission_product
+#check @DegreeSix.GeneralCausal.error_bounds
+#print axioms DegreeSix.GeneralCausal.error_bounds
+#check @DegreeSix.GeneralCausal.error_le_worst_case
+#print axioms DegreeSix.GeneralCausal.error_le_worst_case
+#check @DegreeSix.GeneralCausal.worst_case_error_bounds
+#print axioms DegreeSix.GeneralCausal.worst_case_error_bounds
+#check @DegreeSix.GeneralCausal.minimax_error_bounds
+#print axioms DegreeSix.GeneralCausal.minimax_error_bounds
+#check @DegreeSix.GeneralCausal.preparation_error_le_worst
+#print axioms DegreeSix.GeneralCausal.preparation_error_le_worst
+#check @DegreeSix.GeneralCausal.realized_calendar_cell
+#print axioms DegreeSix.GeneralCausal.realized_calendar_cell
+#check @DegreeSix.GeneralCausal.realized_calendar_tensorNat
+#print axioms DegreeSix.GeneralCausal.realized_calendar_tensorNat
+#check @DegreeSix.GeneralCausal.realized_calendar_tensor
+#print axioms DegreeSix.GeneralCausal.realized_calendar_tensor
+#check @DegreeSix.GeneralCausal.tensor_iff_calendar
+#print axioms DegreeSix.GeneralCausal.tensor_iff_calendar
+#check @DegreeSix.GeneralCausal.tensor_mass_n_iff_calendar
+#print axioms DegreeSix.GeneralCausal.tensor_mass_n_iff_calendar
+#check @DegreeSix.GeneralCausal.calendar_tensor_mem_integerDomain
+#print axioms DegreeSix.GeneralCausal.calendar_tensor_mem_integerDomain
+#check @DegreeSix.GeneralCausal.integer_domain_iff_calendar
+#print axioms DegreeSix.GeneralCausal.integer_domain_iff_calendar
+#check @DegreeSix.GeneralCausal.calendar_incidence_amgm
+#print axioms DegreeSix.GeneralCausal.calendar_incidence_amgm
+#check @DegreeSix.GeneralCausal.calendar_mode_weighted_sum_le_one
+#print axioms DegreeSix.GeneralCausal.calendar_mode_weighted_sum_le_one
+#check @DegreeSix.GeneralCausal.calendar_spectral_bound
+#print axioms DegreeSix.GeneralCausal.calendar_spectral_bound
+#check @DegreeSix.GeneralCausal.calendar_success_le_inverse_norm_power
+#print axioms DegreeSix.GeneralCausal.calendar_success_le_inverse_norm_power
+#check @DegreeSix.GeneralCausal.prefix_times_ofFn
+#print axioms DegreeSix.GeneralCausal.prefix_times_ofFn
+#check @DegreeSix.GeneralCausal.prefix_times_full
+#print axioms DegreeSix.GeneralCausal.prefix_times_full
+#check @DegreeSix.GeneralCausal.constant_forward_append
+#print axioms DegreeSix.GeneralCausal.constant_forward_append
+#check @DegreeSix.GeneralCausal.constant_forward_total
+#print axioms DegreeSix.GeneralCausal.constant_forward_total
+#check @DegreeSix.GeneralCausal.constant_advance_weight
+#print axioms DegreeSix.GeneralCausal.constant_advance_weight
+#check @DegreeSix.GeneralCausal.bind_constant_advance_weight
+#print axioms DegreeSix.GeneralCausal.bind_constant_advance_weight
+#check @DegreeSix.GeneralCausal.constant_prefix_weight
+#print axioms DegreeSix.GeneralCausal.constant_prefix_weight
+#check @DegreeSix.GeneralCausal.transcript_law_weight
+#print axioms DegreeSix.GeneralCausal.transcript_law_weight
+#check @DegreeSix.GeneralCausal.constant_transcript_probability
+#print axioms DegreeSix.GeneralCausal.constant_transcript_probability
+#check @DegreeSix.GeneralCausal.three_round_transcript_law
+#print axioms DegreeSix.GeneralCausal.three_round_transcript_law
+#check @DegreeSix.GeneralCausal.three_round_preparation_law
+#print axioms DegreeSix.GeneralCausal.three_round_preparation_law
+#check @DegreeSix.GeneralCausal.pruned_calendar_supported
+#print axioms DegreeSix.GeneralCausal.pruned_calendar_supported
+#check @DegreeSix.GeneralCausal.pruning_increases_calendar_probability
+#print axioms DegreeSix.GeneralCausal.pruning_increases_calendar_probability
+#check @DegreeSix.GeneralCausal.exists_calendar_normal_form
+#print axioms DegreeSix.GeneralCausal.exists_calendar_normal_form
+#check @DegreeSix.GeneralCausal.unit_mode_positive_coordinate
+#print axioms DegreeSix.GeneralCausal.unit_mode_positive_coordinate
+#check @DegreeSix.GeneralCausal.other_mode_product_nonnegative
+#print axioms DegreeSix.GeneralCausal.other_mode_product_nonnegative
+#check @DegreeSix.GeneralCausal.mode_slope_positive
+#print axioms DegreeSix.GeneralCausal.mode_slope_positive
+#check @DegreeSix.GeneralCausal.maximizer_zero_coordinate_slope_nonpos
+#print axioms DegreeSix.GeneralCausal.maximizer_zero_coordinate_slope_nonpos
+#check @DegreeSix.GeneralCausal.positive_tensor_maximizer_positive
+#print axioms DegreeSix.GeneralCausal.positive_tensor_maximizer_positive
+#check @DegreeSix.GeneralCausal.positive_tensor_spectral_certificate
+#print axioms DegreeSix.GeneralCausal.positive_tensor_spectral_certificate
+#check @DegreeSix.GeneralCausal.completed_calendar_dominates
+#print axioms DegreeSix.GeneralCausal.completed_calendar_dominates
+#check @DegreeSix.GeneralCausal.completed_calendar_supported
+#print axioms DegreeSix.GeneralCausal.completed_calendar_supported
+#check @DegreeSix.GeneralCausal.calendar_weighted_margin
+#print axioms DegreeSix.GeneralCausal.calendar_weighted_margin
+#check @DegreeSix.GeneralCausal.calendar_weighted_margin_le
+#print axioms DegreeSix.GeneralCausal.calendar_weighted_margin_le
+#check @DegreeSix.GeneralCausal.spectral_proposal_nonnegative
+#print axioms DegreeSix.GeneralCausal.spectral_proposal_nonnegative
+#check @DegreeSix.GeneralCausal.spectral_proposal_row_sum
+#print axioms DegreeSix.GeneralCausal.spectral_proposal_row_sum
+#check @DegreeSix.GeneralCausal.spectral_proposal_product
+#print axioms DegreeSix.GeneralCausal.spectral_proposal_product
+#check @DegreeSix.GeneralCausal.positive_majorant_calendar
+#print axioms DegreeSix.GeneralCausal.positive_majorant_calendar
+#check @DegreeSix.GeneralCausal.positive_regularization_positive
+#print axioms DegreeSix.GeneralCausal.positive_regularization_positive
+#check @DegreeSix.GeneralCausal.positive_regularization_majorizes
+#print axioms DegreeSix.GeneralCausal.positive_regularization_majorizes
+#check @DegreeSix.GeneralCausal.positive_regularization_tendsto
+#print axioms DegreeSix.GeneralCausal.positive_regularization_tendsto
+#check @DegreeSix.GeneralCausal.positive_regularization_norm_tendsto
+#print axioms DegreeSix.GeneralCausal.positive_regularization_norm_tendsto
+#check @DegreeSix.GeneralCausal.array_of_emissions_mem
+#print axioms DegreeSix.GeneralCausal.array_of_emissions_mem
+#check @DegreeSix.GeneralCausal.emission_array_domain_closed
+#print axioms DegreeSix.GeneralCausal.emission_array_domain_closed
+#check @DegreeSix.GeneralCausal.emission_array_domain_compact
+#print axioms DegreeSix.GeneralCausal.emission_array_domain_compact
+#check @DegreeSix.GeneralCausal.calendar_emissions_compact_subsequence
+#print axioms DegreeSix.GeneralCausal.calendar_emissions_compact_subsequence
+#check @DegreeSix.GeneralCausal.calendar_supported_limit
+#print axioms DegreeSix.GeneralCausal.calendar_supported_limit
+#check @DegreeSix.GeneralCausal.calendar_spectral_attainment
+#print axioms DegreeSix.GeneralCausal.calendar_spectral_attainment
+#check @DegreeSix.GeneralCausal.calendar_spectral_threshold_iff
+#print axioms DegreeSix.GeneralCausal.calendar_spectral_threshold_iff
+#check @DegreeSix.GeneralCausal.calendar_state_at_round
+#print axioms DegreeSix.GeneralCausal.calendar_state_at_round
+#check @DegreeSix.GeneralCausal.calendar_state_final
+#print axioms DegreeSix.GeneralCausal.calendar_state_final
+#check @DegreeSix.GeneralCausal.prefix_calendar_success_zero
+#print axioms DegreeSix.GeneralCausal.prefix_calendar_success_zero
+#check @DegreeSix.GeneralCausal.prefix_calendar_success_succ
+#print axioms DegreeSix.GeneralCausal.prefix_calendar_success_succ
+#check @DegreeSix.GeneralCausal.prefix_calendar_success_full
+#print axioms DegreeSix.GeneralCausal.prefix_calendar_success_full
+#check @DegreeSix.GeneralCausal.calendar_success_le_one
+#print axioms DegreeSix.GeneralCausal.calendar_success_le_one
+#check @DegreeSix.GeneralCausal.bind_advance_weight
+#print axioms DegreeSix.GeneralCausal.bind_advance_weight
+#check @DegreeSix.GeneralCausal.ideal_prefix_succ_weight
+#print axioms DegreeSix.GeneralCausal.ideal_prefix_succ_weight
+#check @DegreeSix.GeneralCausal.history_snoc_cases
+#print axioms DegreeSix.GeneralCausal.history_snoc_cases
+#check @DegreeSix.GeneralCausal.ideal_prefix_other_state
+#print axioms DegreeSix.GeneralCausal.ideal_prefix_other_state
+#check @DegreeSix.GeneralCausal.ideal_transcript_weight
+#print axioms DegreeSix.GeneralCausal.ideal_transcript_weight
+#check @DegreeSix.GeneralCausal.map_weight_ge_preimage
+#print axioms DegreeSix.GeneralCausal.map_weight_ge_preimage
+#check @DegreeSix.GeneralCausal.controlled_transition_branch
+#print axioms DegreeSix.GeneralCausal.controlled_transition_branch
+#check @DegreeSix.GeneralCausal.controlled_prefix_domination
+#print axioms DegreeSix.GeneralCausal.controlled_prefix_domination
+#check @DegreeSix.GeneralCausal.controlled_transcript_domination
+#print axioms DegreeSix.GeneralCausal.controlled_transcript_domination
+#check @DegreeSix.GeneralCausal.controlled_calendar_error_le
+#print axioms DegreeSix.GeneralCausal.controlled_calendar_error_le
+#check @DegreeSix.GeneralCausal.to_from_three_round
+#print axioms DegreeSix.GeneralCausal.to_from_three_round
+#check @DegreeSix.GeneralCausal.from_to_three_round
+#print axioms DegreeSix.GeneralCausal.from_to_three_round
+#check @DegreeSix.GeneralCausal.from_three_round_transcript_law
+#print axioms DegreeSix.GeneralCausal.from_three_round_transcript_law
+#check @DegreeSix.GeneralCausal.from_three_round_preparation_law
+#print axioms DegreeSix.GeneralCausal.from_three_round_preparation_law
+#check @DegreeSix.GeneralCausal.d6_error_identification
+#print axioms DegreeSix.GeneralCausal.d6_error_identification
+#check @DegreeSix.GeneralCausal.d6_worst_case_identification
+#print axioms DegreeSix.GeneralCausal.d6_worst_case_identification
+#check @DegreeSix.GeneralCausal.d6_worst_case_range_identification
+#print axioms DegreeSix.GeneralCausal.d6_worst_case_range_identification
+#check @DegreeSix.GeneralCausal.d6_minimax_identification
+#print axioms DegreeSix.GeneralCausal.d6_minimax_identification
+#check @DegreeSix.GeneralCausal.integer_minimum_positive
+#print axioms DegreeSix.GeneralCausal.integer_minimum_positive
+#check @DegreeSix.GeneralCausal.calendar_success_le_inverse_integer_minimum
+#print axioms DegreeSix.GeneralCausal.calendar_success_le_inverse_integer_minimum
+#check @DegreeSix.GeneralCausal.exists_label_constant_success_le_inverse_integer_minimum
+#print axioms DegreeSix.GeneralCausal.exists_label_constant_success_le_inverse_integer_minimum
+#check @DegreeSix.GeneralCausal.exists_label_transcript_success_le_inverse_integer_minimum
+#print axioms DegreeSix.GeneralCausal.exists_label_transcript_success_le_inverse_integer_minimum
+#check @DegreeSix.GeneralCausal.calendar_spectral_upper_label
+#print axioms DegreeSix.GeneralCausal.calendar_spectral_upper_label
+#check @DegreeSix.GeneralCausal.calendar_spectral_optimality
+#print axioms DegreeSix.GeneralCausal.calendar_spectral_optimality
+#check @DegreeSix.GeneralCausal.integer_tensor_spectral_realization
+#print axioms DegreeSix.GeneralCausal.integer_tensor_spectral_realization
+#check @DegreeSix.GeneralCausal.integer_minimum_calendar_attainment
+#print axioms DegreeSix.GeneralCausal.integer_minimum_calendar_attainment
+#check @DegreeSix.GeneralCausal.ideal_constant_history
+#print axioms DegreeSix.GeneralCausal.ideal_constant_history
+#check @DegreeSix.GeneralCausal.ideal_constant_transcript
+#print axioms DegreeSix.GeneralCausal.ideal_constant_transcript
+#check @DegreeSix.GeneralCausal.inverse_integer_minimum_failure_le_worst_case
+#print axioms DegreeSix.GeneralCausal.inverse_integer_minimum_failure_le_worst_case
+#check @DegreeSix.GeneralCausal.inverse_integer_minimum_failure_le_minimax
+#print axioms DegreeSix.GeneralCausal.inverse_integer_minimum_failure_le_minimax
+#check @DegreeSix.GeneralCausal.exists_machine_spectral_worst
+#print axioms DegreeSix.GeneralCausal.exists_machine_spectral_worst
+#check @DegreeSix.GeneralCausal.minimax_spectral_formula
+#print axioms DegreeSix.GeneralCausal.minimax_spectral_formula
+#check @DegreeSix.GeneralCausal.minimax_attained
+#print axioms DegreeSix.GeneralCausal.minimax_attained
+#check @DegreeSix.GeneralCausal.worst_constant_success_le
+#print axioms DegreeSix.GeneralCausal.worst_constant_success_le
+#check @DegreeSix.GeneralCausal.worst_constant_success_le_inverse_integer_minimum
+#print axioms DegreeSix.GeneralCausal.worst_constant_success_le_inverse_integer_minimum
+#check @DegreeSix.GeneralCausal.optimal_constant_success_spectral_formula
+#print axioms DegreeSix.GeneralCausal.optimal_constant_success_spectral_formula
+#check @DegreeSix.GeneralCausal.minimax_eq_one_sub_optimal_success
+#print axioms DegreeSix.GeneralCausal.minimax_eq_one_sub_optimal_success
+#check @DegreeSix.GeneralCausal.modular_response_zero
+#print axioms DegreeSix.GeneralCausal.modular_response_zero
+#check @DegreeSix.GeneralCausal.modular_minimax_spectral_formula
+#print axioms DegreeSix.GeneralCausal.modular_minimax_spectral_formula
+#check @DegreeSix.GeneralCausal.modular_success_spectral_formula
+#print axioms DegreeSix.GeneralCausal.modular_success_spectral_formula
+#check @DegreeSix.GeneralCausal.modular_minimax_eq_one_sub_success
+#print axioms DegreeSix.GeneralCausal.modular_minimax_eq_one_sub_success
+#check @DegreeSix.GeneralCausal.modular_minimax_uniform_attainment
+#print axioms DegreeSix.GeneralCausal.modular_minimax_uniform_attainment
+#check @DegreeSix.GeneralCausal.modular_absolute_deficit_identification
+#print axioms DegreeSix.GeneralCausal.modular_absolute_deficit_identification
+#check @DegreeSix.GeneralCausal.modular_relative_deficit_identification
+#print axioms DegreeSix.GeneralCausal.modular_relative_deficit_identification
+#check @DegreeSix.GeneralCausal.gh_modular_global_class_asymptotics
+#print axioms DegreeSix.GeneralCausal.gh_modular_global_class_asymptotics
+#check @DegreeSix.GeneralCausal.modular_eventual_inverse_power_deficit_bounds
+#print axioms DegreeSix.GeneralCausal.modular_eventual_inverse_power_deficit_bounds
+#check @DegreeSix.GeneralCausal.pure_preparation_error
+#print axioms DegreeSix.GeneralCausal.pure_preparation_error
+#check @DegreeSix.GeneralCausal.preparation_worst_case_eq_point
+#print axioms DegreeSix.GeneralCausal.preparation_worst_case_eq_point
+#check @DegreeSix.GeneralCausal.preparation_minimax_eq_point
+#print axioms DegreeSix.GeneralCausal.preparation_minimax_eq_point
+#check @DegreeSix.GeneralCausal.preparation_minimax_spectral_formula
+#print axioms DegreeSix.GeneralCausal.preparation_minimax_spectral_formula
+#check @DegreeSix.GeneralCausal.preparation_minimax_attained
+#print axioms DegreeSix.GeneralCausal.preparation_minimax_attained
