@@ -1,5 +1,13 @@
 # État reprenable — 12 octobre 2026
 
+## Publication GitHub — 14 octobre 2026
+
+Le dépôt est **public** depuis le 14 octobre 2026 : [github.com/Njakasoa/finite-causal-lab](https://github.com/Njakasoa/finite-causal-lab), branche `main`. La publication a été autorisée explicitement par l'auteur. Le push a porté sur les sources, certificats, manuscrits, revues et la vidéo, au commit `ba2abfd` ; les artefacts régénérables (`.olean`, ZIP de revue, copies jetables) sont exclus par `.gitignore`.
+- **Ce que vaut cette mise en ligne :** une diffusion publique datée, pas une soumission à une revue. Aucune licence n'est attribuée (tous droits réservés par défaut).
+- **Ce qu'elle ne change pas :** la nouveauté et la priorité restent non établies.
+- **Mentions antérieures :** « local », « sans commit ni push » ou « aucune publication » décrivent l'état à leur date.
+- **Suite :** tout nouveau push, changement de visibilité, licence, soumission ou contact reste soumis à autorisation.
+
 ## Vidéo pédagogique (motion design, sans voix off) — 14 octobre 2026
 
 [Vidéo MP4](experiments/edu_video_20261014/render/memoire_finie_simulation_causale_v1.mp4) de 3 min 16 en 1080p, avec des textes en français. Elle explique l'article 0.2 en 8 scènes, de l'exemple à 3 étiquettes jusqu'à la classe de degré six.
@@ -26,7 +34,7 @@
   - ZIP 0.2 anonymisé ;
   - versionnement git.
 
-Tout reste local, sans commit ni push.
+Publié ensuite sur GitHub avec le reste du dépôt (voir « Publication GitHub »).
 
 ## Revue indépendante complète et validation de lab_review 0.1 — 14 octobre 2026
 
@@ -47,7 +55,7 @@ La [synthèse de la revue](experiments/independent_review_opus_20261014/REPORT.m
 - retirer du ZIP les chemins personnels et les sources `.tools` ;
 - versionner les 460 modules Lean non suivis, en ignorant d'abord les `.olean`.
 
-La nouveauté reste non établie. Tout est local, sans commit ni push.
+La nouveauté reste non établie. Publié ensuite sur GitHub (voir « Publication GitHub »).
 
 ## Revue scientifique locale 0.1 — article et supplément PDF en anglais, 14 octobre 2026
 

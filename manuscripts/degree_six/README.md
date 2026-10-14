@@ -1,5 +1,13 @@
 # Premier manuscrit : constante de degré six
 
+## Publication GitHub — 14 octobre 2026
+
+Le dépôt est **public** depuis le 14 octobre 2026 : [github.com/Njakasoa/finite-causal-lab](https://github.com/Njakasoa/finite-causal-lab), branche `main`. La publication a été autorisée explicitement par l'auteur. Le push a porté sur les sources, certificats, manuscrits, revues et la vidéo, au commit `ba2abfd` ; les artefacts régénérables (`.olean`, ZIP de revue, copies jetables) sont exclus par `.gitignore`.
+- **Ce que vaut cette mise en ligne :** une diffusion publique datée, pas une soumission à une revue. Aucune licence n'est attribuée (tous droits réservés par défaut).
+- **Ce qu'elle ne change pas :** la nouveauté et la priorité restent non établies.
+- **Mentions antérieures :** « local », « sans commit ni push » ou « aucune publication » décrivent l'état à leur date.
+- **Suite :** tout nouveau push, changement de visibilité, licence, soumission ou contact reste soumis à autorisation.
+
 ## Manuscrit 0.19-local — robustesse et raccord D6, 14 octobre 2026
 
 [Source 0.19](main_v0_19.tex) et [PDF WSL](main_v0_19.pdf), 45 pages, synchronisent G042–G044 : budgets k≤m, approximation rationnelle exactement normalisée, tables contingentes et graines privées mesurables, puis constante D6 sur les seules classes compatibles. Le [certificat du manuscrit](../../experiments/manuscript_general_robustness_d6_sync_20261014/verification.json) lie le rendu et les revues visuelles root/Luna à leurs empreintes. La frontière scientifique reste G044 : 489 modules, 3144 déclarations auditées, 262 affirmations et 46 jalons formels.

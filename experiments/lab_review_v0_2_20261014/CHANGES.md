@@ -84,4 +84,4 @@ Les 262 entrées du catalogue restent identiques au texte 0.1, donc à `catalogu
 - **Conflits de notation** : seuls s/σ et ℓ/ℓ_N ont été traités.
 - **Registre** : `reports/claims.json` n'est pas modifié ; FCL-062 y garde l'ancienne formulation « partielle ».
 - **ZIP de revue** : non reconstruit. Les chemins personnels et les sources `.tools` sont toujours dans le ZIP 0.1.
-- **Versionnement** : aucun commit ni push.
+- **Versionnement** : aucun commit ni push à la date du changelog ; le dépôt a ensuite été publié sur GitHub le 14 octobre 2026 (commit `ab237de` pour ce dossier).

@@ -4,7 +4,7 @@ Lire README.md, STATE.md et RESEARCH_QUESTION.md avant de poursuivre.
 Langue des comptes rendus : français. Code et identifiants : anglais.
 
 - Préserver les travaux préexistants et rester dans ce dépôt local.
-- Pas de push, publication, dépôt distant, contact, paiement ou licence nouvelle sans autorisation.
+- Dépôt distant public autorisé le 14 octobre 2026 : https://github.com/Njakasoa/finite-causal-lab (branche `main`). Pas de nouveau push, changement de visibilité, publication, soumission, contact, paiement ou licence nouvelle sans autorisation.
 - Python standard, probabilités rationnelles exactes pour certificats. Au plus 4 processus de calcul ; chaque expérience <= 10 minutes.
 - Définir interface, ordre action/observation, préparations, quantificateurs et toutes les mémoires.
 - Distinguer preuve analytique, découverte numérique, vérification exacte et formalisation compilée.

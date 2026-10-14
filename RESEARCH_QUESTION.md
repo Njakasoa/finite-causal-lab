@@ -1,5 +1,13 @@
 # Question formelle — mémoire finie et préparations quelconques
 
+## Publication GitHub — 14 octobre 2026
+
+Le dépôt est **public** depuis le 14 octobre 2026 : [github.com/Njakasoa/finite-causal-lab](https://github.com/Njakasoa/finite-causal-lab), branche `main`. La publication a été autorisée explicitement par l'auteur. Le push a porté sur les sources, certificats, manuscrits, revues et la vidéo, au commit `ba2abfd` ; les artefacts régénérables (`.olean`, ZIP de revue, copies jetables) sont exclus par `.gitignore`.
+- **Ce que vaut cette mise en ligne :** une diffusion publique datée, pas une soumission à une revue. Aucune licence n'est attribuée (tous droits réservés par défaut).
+- **Ce qu'elle ne change pas :** la nouveauté et la priorité restent non établies.
+- **Mentions antérieures :** « local », « sans commit ni push » ou « aucune publication » décrivent l'état à leur date.
+- **Suite :** tout nouveau push, changement de visibilité, licence, soumission ou contact reste soumis à autorisation.
+
 ## Revue scientifique locale 0.1 — article et supplément PDF en anglais, 14 octobre 2026
 
 [Article anonyme en anglais](manuscripts/lab_review/main_v0_1.tex) et [PDF](manuscripts/lab_review/main_v0_1.pdf) ; [supplément en anglais](manuscripts/lab_review/supplement_v0_1.tex) et [PDF](manuscripts/lab_review/supplement_v0_1.pdf) : deux versions locales certifiées par le [reçu PDF](experiments/lab_scientific_review_20261014/verification.json). L'article comporte quatre figures vectorielles, avec leurs schémas et valeurs exactes identifiés. Le [catalogue anglais](experiments/lab_scientific_review_20261014/catalogue_english.json) indexe les 262 affirmations historiques en 10 familles, avec hypothèses, portée et niveaux de preuve distincts ; elles ne sont pas toutes des théorèmes validés. La frontière Lean réutilisée est G044 (489 modules, 3144 déclarations auditées, 219 identifiants cités), sans nouveau résultat formalisé.

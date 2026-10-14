@@ -60,4 +60,4 @@ Le rendu prend environ 3 min avec 4 processus et fonctionne entièrement en loca
   - l'erreur ε est présentée qualitativement (variation totale) ;
   - la scène 6 ne montre qu'un schéma de décroissance.
 - La vidéo affirme seulement ce que l'article affirme, et précise que la nouveauté reste à établir.
-- Aucune publication, aucun envoi externe.
+- Aucun envoi à un service externe pour la fabrication. Le fichier est public depuis le 14 octobre 2026 dans https://github.com/Njakasoa/finite-causal-lab. La mention « travail non publié » de la vidéo signifie : non publié dans une revue.
