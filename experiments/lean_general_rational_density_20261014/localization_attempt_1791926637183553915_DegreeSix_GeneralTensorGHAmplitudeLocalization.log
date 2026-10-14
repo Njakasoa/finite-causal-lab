@@ -1,0 +1,40 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeLocalization.lean:456:13: warning: Variable name `hD` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hD
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeLocalization.lean:561:14: error: expected no space before
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeLocalization.lean:561:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddGroup Prop
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeLocalization.lean:549:57: error: unsolved goals
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+hq : 1 ≤ q
+A : IntegerTensor m T
+hA : A ∈ integerDomain m T q r
+high : Fin T → Fin m → Bool
+hh : ∀ (t : Fin T), highSize (high t) = r
+hmargin : ∀ (t : Fin T) (i : Fin m), naturalMargin A t i = if high t i = true then q + 1 else q
+hsupport :
+  ∀ (e : Cell m T), rowHighCount high e ≠ finiteGHK m T r q → rowHighCount high e ≠ finiteGHK m T r q + 1 → A e = 0
+D : ℝ
+hD : 0 ≤ D
+hprofile : ∀ (t : Fin T) (i : Fin m), |centeredLayerDeviation r q A high t i| ≤ D
+M : ℝ := 2 ^ T * D / ↑q
+hq0 : 0 < ↑q
+hM : 0 ≤ M
+hcoord :
+  ∀ (t : Fin T) (i : Fin m),
+    residualGradient (integerToReal A) (ghAmplitudePotential hm hT hr hrm high q)
+          (evaluate (integerToReal A) (ghAmplitudePotential hm hT hr hrm high q)) t i ^
+        2 ≤
+      M ^ 2
+⊢ residualSquare (integerToReal A) (ghAmplitudePotential hm hT hr hrm high q)
+      (evaluate (integerToReal A) (ghAmplitudePotential hm hT hr hrm high q)) ≤
+    ↑(T * m) * (2 ^ T * D / ↑q) ^ 2

@@ -1,0 +1,94 @@
+import DegreeSix.GeneralTensorGHRootSecondOrderBound
+import DegreeSix.GeneralTensorIGCanonicalIncrement
+import DegreeSix.GeneralTensorScalarCubicRemainder
+import DegreeSix.GeneralTensorGHScalarSecondOrderBound
+import DegreeSix.GeneralTensorIGRationalRecovery
+import DegreeSix.GeneralTensorGHScalarCompletion
+import DegreeSix.GeneralTensorGHIntegerSecondOrderBound
+
+set_option autoImplicit false
+
+#check @DegreeSix.GeneralTensor.gh_root_power_difference_bound
+#print axioms DegreeSix.GeneralTensor.gh_root_power_difference_bound
+#check @DegreeSix.GeneralTensor.gh_root_power_quadratic_bound
+#print axioms DegreeSix.GeneralTensor.gh_root_power_quadratic_bound
+#check @DegreeSix.GeneralTensor.gh_root_power_remainder_bounds
+#print axioms DegreeSix.GeneralTensor.gh_root_power_remainder_bounds
+#check @DegreeSix.GeneralTensor.scalar_variance_numerator_ge_m
+#print axioms DegreeSix.GeneralTensor.scalar_variance_numerator_ge_m
+#check @DegreeSix.GeneralTensor.gh_root_secant_identity
+#print axioms DegreeSix.GeneralTensor.gh_root_secant_identity
+#check @DegreeSix.GeneralTensor.finite_gh_root_linear_identity
+#print axioms DegreeSix.GeneralTensor.finite_gh_root_linear_identity
+#check @DegreeSix.GeneralTensor.finite_gh_root_scaled_error_bound
+#print axioms DegreeSix.GeneralTensor.finite_gh_root_scaled_error_bound
+#check @DegreeSix.GeneralTensor.finite_gh_positive_root_scaled_error_bound
+#print axioms DegreeSix.GeneralTensor.finite_gh_positive_root_scaled_error_bound
+#check @DegreeSix.GeneralTensor.ig_row_high_count_constant
+#print axioms DegreeSix.GeneralTensor.ig_row_high_count_constant
+#check @DegreeSix.GeneralTensor.ig_row_layer_mass_constant
+#print axioms DegreeSix.GeneralTensor.ig_row_layer_mass_constant
+#check @DegreeSix.GeneralTensor.ig_row_layer_margin_constant
+#print axioms DegreeSix.GeneralTensor.ig_row_layer_margin_constant
+#check @DegreeSix.GeneralTensor.ig_canonical_period_pos
+#print axioms DegreeSix.GeneralTensor.ig_canonical_period_pos
+#check @DegreeSix.GeneralTensor.ig_canonical_reference_data
+#print axioms DegreeSix.GeneralTensor.ig_canonical_reference_data
+#check @DegreeSix.GeneralTensor.ig_canonical_increment_cast
+#print axioms DegreeSix.GeneralTensor.ig_canonical_increment_cast
+#check @DegreeSix.GeneralTensor.ig_scaled_natural_increment_data
+#print axioms DegreeSix.GeneralTensor.ig_scaled_natural_increment_data
+#check @DegreeSix.GeneralTensor.ig_canonical_increment_data
+#print axioms DegreeSix.GeneralTensor.ig_canonical_increment_data
+#check @DegreeSix.GeneralTensor.ig_canonical_increment_zero_upper
+#print axioms DegreeSix.GeneralTensor.ig_canonical_increment_zero_upper
+#check @DegreeSix.GeneralTensor.scalar_cubic_remainder_succ
+#print axioms DegreeSix.GeneralTensor.scalar_cubic_remainder_succ
+#check @DegreeSix.GeneralTensor.scalar_cubic_remainder_bound
+#print axioms DegreeSix.GeneralTensor.scalar_cubic_remainder_bound
+#check @DegreeSix.GeneralTensor.finite_gh_centered_numerator_identity
+#print axioms DegreeSix.GeneralTensor.finite_gh_centered_numerator_identity
+#check @DegreeSix.GeneralTensor.scalar_variance_numerator_le_m2T2
+#print axioms DegreeSix.GeneralTensor.scalar_variance_numerator_le_m2T2
+#check @DegreeSix.GeneralTensor.scalar_carry_quadratic_bound
+#print axioms DegreeSix.GeneralTensor.scalar_carry_quadratic_bound
+#check @DegreeSix.GeneralTensor.finite_gh_centered_cubic_error_bound
+#print axioms DegreeSix.GeneralTensor.finite_gh_centered_cubic_error_bound
+#check @DegreeSix.GeneralTensor.finite_gh_centered_numerator_error
+#print axioms DegreeSix.GeneralTensor.finite_gh_centered_numerator_error
+#check @DegreeSix.GeneralTensor.scalar_stable_parabola_bound
+#print axioms DegreeSix.GeneralTensor.scalar_stable_parabola_bound
+#check @DegreeSix.GeneralTensor.finite_gh_centered_quotient_error
+#print axioms DegreeSix.GeneralTensor.finite_gh_centered_quotient_error
+#check @DegreeSix.GeneralTensor.ig_clear_rational_tensor
+#print axioms DegreeSix.GeneralTensor.ig_clear_rational_tensor
+#check @DegreeSix.GeneralTensor.ig_unit_margins_mass
+#print axioms DegreeSix.GeneralTensor.ig_unit_margins_mass
+#check @DegreeSix.GeneralTensor.ig_rational_increment_exists
+#print axioms DegreeSix.GeneralTensor.ig_rational_increment_exists
+#check @DegreeSix.GeneralTensor.ig_recovery_from_rational_reference
+#print axioms DegreeSix.GeneralTensor.ig_recovery_from_rational_reference
+#check @DegreeSix.GeneralTensor.ig_canonical_reference_rational
+#print axioms DegreeSix.GeneralTensor.ig_canonical_reference_rational
+#check @DegreeSix.GeneralTensor.ig_canonical_seed_ray
+#print axioms DegreeSix.GeneralTensor.ig_canonical_seed_ray
+#check @DegreeSix.GeneralTensor.scalar_stable_parabola_complete_square
+#print axioms DegreeSix.GeneralTensor.scalar_stable_parabola_complete_square
+#check @DegreeSix.GeneralTensor.scalar_stable_parabola_error_of_root_rate
+#print axioms DegreeSix.GeneralTensor.scalar_stable_parabola_error_of_root_rate
+#check @DegreeSix.GeneralTensor.finite_gh_relaxed_second_order_bound_of_root
+#print axioms DegreeSix.GeneralTensor.finite_gh_relaxed_second_order_bound_of_root
+#check @DegreeSix.GeneralTensor.finite_gh_relaxed_second_order_bound
+#print axioms DegreeSix.GeneralTensor.finite_gh_relaxed_second_order_bound
+#check @DegreeSix.GeneralTensor.second_order_bound_transfer
+#print axioms DegreeSix.GeneralTensor.second_order_bound_transfer
+#check @DegreeSix.GeneralTensor.finite_gh_relaxed_second_order_center_bound
+#print axioms DegreeSix.GeneralTensor.finite_gh_relaxed_second_order_center_bound
+#check @DegreeSix.GeneralTensor.finite_gh_eventual_integer_second_order_bound
+#print axioms DegreeSix.GeneralTensor.finite_gh_eventual_integer_second_order_bound
+#check @DegreeSix.GeneralTensor.second_order_scaled_limit_of_bound
+#print axioms DegreeSix.GeneralTensor.second_order_scaled_limit_of_bound
+#check @DegreeSix.GeneralTensor.finite_gh_relaxed_second_order_scaled_limit
+#print axioms DegreeSix.GeneralTensor.finite_gh_relaxed_second_order_scaled_limit
+#check @DegreeSix.GeneralTensor.finite_gh_integer_second_order_scaled_limit
+#print axioms DegreeSix.GeneralTensor.finite_gh_integer_second_order_scaled_limit

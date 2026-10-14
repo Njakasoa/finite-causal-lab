@@ -1,0 +1,23 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootSecondOrderBound.lean:131:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(m - r)
+in the target expression
+  ↑(scalarVarianceNumerator m T r) = ↑T ^ 2 * ↑r * (↑m - ↑r) - ↑(layerRemainder m T r) * (↑m - ↑(layerRemainder m T r))
+
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+hq : 2 * m * T ≤ q
+z : ℝ
+hroot : ghStationarity T (finiteGHK m T r q) (m - r) r (finiteGHA m T r q) (finiteGHB m T r q) z = 0
+hqpos : 0 < q
+hqne : ↑q ≠ 0
+hk : finiteGHK m T r q = layerIndex m T r
+hb : finiteGHB m T r q = layerRemainder m T r * q + r * (T - layerIndex m T r)
+hbR : ↑(finiteGHB m T r q) = ↑(layerRemainder m T r) * ↑q + ↑(r * (T - layerIndex m T r))
+hv :
+  ↑(scalarVarianceNumerator m T r) = ↑T ^ 2 * ↑r * (↑m - ↑r) - ↑(layerRemainder m T r) * (↑m - ↑(layerRemainder m T r))
+⊢ ↑(scalarVarianceNumerator m T r) =
+    ↑T * (↑T * ↑r * ↑(m - r)) - ↑(layerRemainder m T r) * (↑m - ↑(layerRemainder m T r))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootSecondOrderBound.lean:158:51: error: No goals to be solved

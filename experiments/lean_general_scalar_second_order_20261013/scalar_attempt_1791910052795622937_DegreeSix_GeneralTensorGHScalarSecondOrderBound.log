@@ -1,0 +1,27 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:45:17: error(lean.unknownIdentifier): Unknown identifier `layerIndex`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:47:17: error(lean.unknownIdentifier): Unknown identifier `layerIndex`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:52:14: error(lean.unknownIdentifier): Unknown identifier `layerIndex`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:53:8: error(lean.unknownIdentifier): Unknown identifier `layerIndex`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:54:19: error(lean.unknownIdentifier): Unknown identifier `layerIndex`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:55:16: error(lean.unknownIdentifier): Unknown identifier `layerIndex`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:69:34: error(lean.unknownIdentifier): Unknown identifier `layerIndex`
+
+Note: It is not possible to treat `layerIndex` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:71:34: error(lean.unknownIdentifier): Unknown identifier `layerIndex`
+
+Note: It is not possible to treat `layerIndex` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:74:11: error(lean.unknownIdentifier): Unknown identifier `layerIndex`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:73:36: error: unsolved goals
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+hq : 2 * m * T ≤ q
+d : ℝ
+⊢ scalarStableCenteredNumerator m T r q d =
+    ↑T * ↑r * (↑m - ↑r) * d - ↑(scalarVarianceNumerator m T r) / 2 * ↑q * d ^ 2 + scalarCarryQuadratic m T r * d ^ 2 +
+        ↑m *
+          (↑(finiteGHA m T r q) * scalarCubicRemainder sorry d +
+            ↑(finiteGHB m T r q) * scalarCubicRemainder (sorry + 1) d) -
+      (↑m * ↑q + ↑r) * ↑r * scalarCubicRemainder T d

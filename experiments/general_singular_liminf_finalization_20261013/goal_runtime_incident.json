@@ -1,0 +1,42 @@
+{
+  "status": "GOAL_TRACKER_BLOCKED_BY_PREVIOUS_TURN_CAPACITY_ERROR",
+  "observed_before": {
+    "goal": {
+      "threadId": "01a12e58-1f2b-7e00-b309-a89c08ff3346",
+      "objective": "Achever FCL-073 : borner uniformément les degrés de couche de tous les minimiseurs entiers et construire la famille finie de profils centrés, avec développement scalaire et hypothèses explicites ; poursuivre FCL-075, limite IG générale par classe arithmétique, y compris supports singuliers, récupération entière et correspondances D6/général et opérationnelles nécessaires. Préserver l’objectif général du labo encore ouvert, toutes les validations antérieures et le manuscrit ; orchestrer Claude Opus 5.5 High via WSL (45 minutes, plafond de sortie 128000 tokens) pour les difficultés majeures, Sol Max pour les implémentations et Luna Max pour les vérifications. Toute avancée retenue doit avoir une formalisation Lean compilée, un audit précis de portée et une mise à jour du registre, de STATE et des notes. Tout reste local, sans publication ni push.",
+      "status": "active",
+      "tokensUsed": 5574453,
+      "timeUsedSeconds": 10859,
+      "createdAt": 1791904793,
+      "updatedAt": 1791915941
+    },
+    "remainingTokens": null,
+    "completionBudgetReport": null
+  },
+  "observed_after": {
+    "goal": {
+      "threadId": "01a12e58-1f2b-7e00-b309-a89c08ff3346",
+      "objective": "Achever FCL-073 : borner uniformément les degrés de couche de tous les minimiseurs entiers et construire la famille finie de profils centrés, avec développement scalaire et hypothèses explicites ; poursuivre FCL-075, limite IG générale par classe arithmétique, y compris supports singuliers, récupération entière et correspondances D6/général et opérationnelles nécessaires. Préserver l’objectif général du labo encore ouvert, toutes les validations antérieures et le manuscrit ; orchestrer Claude Opus 5.5 High via WSL (45 minutes, plafond de sortie 128000 tokens) pour les difficultés majeures, Sol Max pour les implémentations et Luna Max pour les vérifications. Toute avancée retenue doit avoir une formalisation Lean compilée, un audit précis de portée et une mise à jour du registre, de STATE et des notes. Tout reste local, sans publication ni push.",
+      "status": "blocked",
+      "tokensUsed": 6116072,
+      "timeUsedSeconds": 11675,
+      "createdAt": 1791904793,
+      "updatedAt": 1791916815
+    },
+    "remainingTokens": null,
+    "completionBudgetReport": null
+  },
+  "failed_turn": {
+    "id": "01a13662-984a-7613-9f5e-16c050d343d2",
+    "startedAt": 1791913794,
+    "completedAt": 1791916815,
+    "status": "failed",
+    "error": "Selected model is at capacity. Please try a different model."
+  },
+  "evidence": "codex_app.read_thread, latest 3 turns; failure completedAt matches goal updatedAt",
+  "root_called_update_goal": false,
+  "scientific_blocker_identified": false,
+  "local_milestone_math_and_pdf_pass": true,
+  "goal_complete": false,
+  "tracker_resumption_controlled_by_user_or_system": true
+}

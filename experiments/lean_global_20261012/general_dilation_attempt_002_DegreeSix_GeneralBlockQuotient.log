@@ -1,0 +1,38 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralBlockQuotient.lean:42:6: error: Type mismatch: After simplification, term
+  hlt
+ has type
+  @LT.lt ℕ Nat.instPreorder.toLT (∑ i ∈ S, D i) (↑(s * r) * (H / r))
+but is expected to have type
+  @LT.lt ℕ instLTNat (∑ i ∈ S, D i) (s * r * (H / r))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralBlockQuotient.lean:51:6: error: Type mismatch: After simplification, term
+  hsumle
+ has type
+  @LE.le ℕ Nat.instPreorder.toLE (↑(s * r) * (H / r + 1)) (s * H)
+but is expected to have type
+  @LE.le ℕ instLENat (s * r * (H / r + 1)) (s * H)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralBlockQuotient.lean:108:13: error: Function expected at
+  Finset.card_filter_add_card_filter_not fun i => D i = H / r + 1
+but this term has type
+  {i ∈ ?m.180 | D i = H / r + 1}.card + {a ∈ ?m.180 | ¬D a = H / r + 1}.card = Finset.card ?m.180
+
+Note: Expected a function because this term is being applied to the argument
+  S
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralBlockQuotient.lean:93:66: error: unsolved goals
+I : Type u_1
+S : Finset I
+D : I → ℕ
+s r H : ℕ
+hs : 0 < s
+hb : ∀ i ∈ S, ∀ j ∈ S, D i ≤ D j + 1
+hcard : S.card = s * r
+hsum : ∑ i ∈ S, D i = s * H
+hD : ∀ i ∈ S, H / r ≤ D i ∧ D i ≤ H / r + 1
+hupper : {i ∈ S | D i = H / r + 1}.card = s * (H % r)
+hnot : {i ∈ S | ¬D i = H / r + 1} = {i ∈ S | D i = H / r}
+⊢ {i ∈ S | D i = H / r}.card = s * (r - H % r)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralBlockQuotient.lean:144:4: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+r H : ℕ
+hzero : r = 0 → H = 0
+i : Fin r
+⊢ i ∈ {i | (H / r + if ↑i < H % r then 1 else 0) = H / r + 1} ↔ ↑i < H % r

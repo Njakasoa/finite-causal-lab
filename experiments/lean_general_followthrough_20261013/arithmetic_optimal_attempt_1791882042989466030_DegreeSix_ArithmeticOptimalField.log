@@ -1,0 +1,15 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:22:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  total ?f - total ?g
+in the target expression
+  (total fun l i j k => B l i j k * (2 * p 0 i - p 1 j - p 2 k)) =
+    ((2 * total fun l i j k => B l i j k * p 0 i) - total fun l i j k => B l i j k * p 1 j) -
+      total fun l i j k => B l i j k * p 2 k
+
+B : Weights
+p : Potential
+⊢ (total fun l i j k => B l i j k * (2 * p 0 i - p 1 j - p 2 k)) =
+    ((2 * total fun l i j k => B l i j k * p 0 i) - total fun l i j k => B l i j k * p 1 j) -
+      total fun l i j k => B l i j k * p 2 k
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:36:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`

@@ -1,0 +1,7 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHMinimum.lean:111:4: error: Type mismatch
+  integral_margins_scalar_lower hm0 hT0 (LT.lt.le hrm) B hB0 hBint hBmass (layerIndex m T r) (↑a) (↑b) hab hinc
+    (LT.lt.le hz)
+has type
+  (↑a * z ^ layerIndex m T r + ↑b * z ^ (layerIndex m T r + 1)) / (↑(m - r) + ↑r * z ^ T) ≤ norm B
+but is expected to have type
+  B ∈ {x | (fun x => (↑a * z ^ layerIndex m T r + ↑b * z ^ (layerIndex m T r + 1)) / (↑m - ↑r + ↑r * z ^ T) ≤ norm x) x}

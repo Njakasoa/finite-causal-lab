@@ -1,0 +1,129 @@
+{
+  "status": "REVIEWED_GENERAL_FOLLOWTHROUGH",
+  "date": "2026-10-13",
+  "proof_modules": [
+    "ArithmeticAffineRigidity",
+    "ArithmeticAffineRayStructure",
+    "ArithmeticCPCharges",
+    "ArithmeticFiniteEnergy",
+    "ArithmeticLinearDescent",
+    "ArithmeticOptimalField",
+    "ArithmeticPolynomialSeparation",
+    "GeneralTensorNorm",
+    "GeneralTensorScalarReference",
+    "HistoricalVarianceCounterexample",
+    "HistoricalOrbitalCounterexample"
+  ],
+  "reviewed_source_sha256": {
+    "formal/degree_six/DegreeSix/ArithmeticAffineRigidity.lean": "dbca99c00eac3abae5a526f39f8ec8266c078b27edb1312f11b5725f2ec75bbc",
+    "formal/degree_six/DegreeSix/ArithmeticAffineRayStructure.lean": "f1dc695a7e4e44f8ded2fda326a535916eb746edd4ba7d4efc44595efed5db53",
+    "formal/degree_six/DegreeSix/ArithmeticCPCharges.lean": "353c3bea7dcc1c38d7c0a7ea3da34090a41189cbb98e4e8788bf1a28d893fccb",
+    "formal/degree_six/DegreeSix/ArithmeticFiniteEnergy.lean": "cb9625e4787ce7e8d5bdf0cc8aa6bb2e080350296cb76f53a7c61b92dd42f4dc",
+    "formal/degree_six/DegreeSix/ArithmeticLinearDescent.lean": "4ed03d07fa37241ec295405e5a6737b84278392ce75bef3358ba59a19628dd2d",
+    "formal/degree_six/DegreeSix/ArithmeticOptimalField.lean": "ef124ab4ce871b151af806f79ef60c6d39e421ceb7b23d45afd2dc3251aa18d2",
+    "formal/degree_six/DegreeSix/ArithmeticPolynomialSeparation.lean": "fddb502f086cfff657b5716c8df4a94492503456e96607163fd7aad3f60737f0",
+    "formal/degree_six/DegreeSix/GeneralTensorNorm.lean": "1ac3cd3f93225474a56d1bf3986ae525194ee999e0eb7079adafa4ca8ef8fb28",
+    "formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean": "e6a2a57280026a209dd1a246a407e66b2cd04be3e286ee94b402824223f1e94d",
+    "formal/degree_six/DegreeSix/HistoricalVarianceCounterexample.lean": "1e838d283cd80123204e76196b56d09a1a4ac99fc3f5d650378315cdf3073948",
+    "formal/degree_six/DegreeSix/HistoricalOrbitalCounterexample.lean": "27ec1f6fbe3f41a24ea7c92b9adc387ddfd080f873cead9a84878848a95bda2e",
+    "experiments/lean_general_followthrough_20261013/general_ig_norm_scope.md": "8776099cc977b62fa3dee1ab00c976e2f1c6f0eab0f2a68eb277b3a291cd0422",
+    "experiments/lean_general_followthrough_20261013/historical_counterexamples_scope.md": "c9302d5537d07149fa8a27aed675ea5cd5f5076c64eb42ce5c071c6f083d4f37",
+    "experiments/lean_general_followthrough_20261013/arithmetic_field_scope.md": "08e14889c9de816261405ad2959963fe76f683a7eee002c91433d8d7dddcc404",
+    "experiments/lean_general_followthrough_20261013/historical_independent_review.md": "47c3a06aeec04d842e4c1ef1aa7f16e683a97c8efb5d45e827d3ea61de426485",
+    "experiments/lean_general_followthrough_20261013/general_spectral_independent_review.md": "708be607490e7454819035756e02bd5d4f577944851963ec9ebdc275a99a2290",
+    "experiments/lean_general_followthrough_20261013/arithmetic_rigidity_independent_review.md": "a9668e2eaa9fa20b83c057face68814bb74dd052d260c4cdcab002564bbffbab",
+    "experiments/lean_general_followthrough_20261013/arithmetic_field_independent_review.md": "5c0ce343cdb4c43b57737d4a85a53d7601b11e9c0954b517c7ddb77da20b390e",
+    "experiments/lean_general_followthrough_20261013/root_scope_review.md": "d12c82c4bc305360c5159347cb4f3d340a19da76bacfc9ce724db35626fde7b5"
+  },
+  "np53_1": {
+    "status": "COMPILED_FOR_EVENTUALLY_CP_OPTIMAL_D6_COUPLINGS",
+    "theorem": "DegreeSix.Arithmetic.eventual_cp_optimal_spatial_field",
+    "hypotheses": [
+      "D6 m16 T3 r10",
+      "P>0 and s<P",
+      "ten high labels in each mode",
+      "true eventual CP feasibility on the residue class",
+      "thetaPoly.aeval theta=0",
+      "Coupling.Feasible B",
+      "actual Coupling.energy B delta=pencilEnergy theta"
+    ],
+    "conclusions": [
+      "Q(E*) subset of the field of 4096 spatial cells",
+      "at least one spatial cell irrational",
+      "if all spatial cells are algebraic, 6 divides the finite field degree"
+    ],
+    "not_assumed": [
+      "E* field membership",
+      "stationary solution",
+      "invertibility",
+      "strict positive cells",
+      "symmetry of the coupling"
+    ]
+  },
+  "uniform_rational_separation": {
+    "status": "COMPILED",
+    "bound": "exists kappa>0, all x:Q, kappa/den(x)^6<=abs(E*-x)",
+    "N_power_270": "COMPILED_ONLY_UNDER_EXPLICIT_HEIGHT_HYPOTHESIS",
+    "missing": "den(x)<=2025*(4*N)^45 for actual finite rational coupling energies"
+  },
+  "affine_ray_structure": {
+    "status": "COMPILED",
+    "theorem": "DegreeSix.Tensor.near_affine_ray_fixed_structure",
+    "hypotheses": [
+      "q_n natural tending to infinity",
+      "actual natural tensor mass16q_n+10",
+      "actual cell identity A_n=q_n B+C for every n",
+      "eventually actual norm defect<=K/q_n^3; K>=0"
+    ],
+    "conclusions": [
+      "one fixed orientation in original coordinates",
+      "margins q_n+sigma for all n",
+      "nonnegative slope",
+      "both affine terms vanish outside fixed central support"
+    ],
+    "strict_liminf_closed": false,
+    "semilinear_closed": false
+  },
+  "general_spectral_reference": {
+    "status": "COMPILED_WITH_EXPLICIT_POSITIVE_STATIONARITY",
+    "actual_independent_mode_closed_domain": true,
+    "actual_natural_cp_candidate_then_scaled": true,
+    "positive_stationary_root_existence": false,
+    "global_relaxed_minimum_reduction": false,
+    "fcl071_closed": false,
+    "fcl072_closed": false,
+    "general_operational_bridge_closed": false,
+    "signed_tensor_caveat": "the real supremum on nonnegative profiles need not be nonnegative for signed A"
+  },
+  "historical_counterexamples": {
+    "FCL-083": {
+      "compiled_core": true,
+      "variance_universally_minimal": true,
+      "actual_ereal_energy_all_potentials": true,
+      "pre_post_exchange_comparison_wrapper": false
+    },
+    "FCL-135": {
+      "compiled": true,
+      "actual_seed_q29": true,
+      "eventual_cp_mod42": true,
+      "all_minimal_cp_competitors_in_full_orbitope_excluded": true,
+      "all_q_in_residue_class": true
+    }
+  },
+  "remaining_obligations": [
+    "General GH positive-root existence/uniqueness and global relaxed-minimum reduction",
+    "General FCL-071 construction and FCL-072 structure for all integer minimizers outside D6",
+    "General non-D6 integer-gap limits and causal/spectral operational bridge",
+    "NP53.2 full first-layer ray matching and NP53.3 strict liminf for fixed integer increments",
+    "NP53.4 actual rational energy denominator height and explicit polynomial derivative constant",
+    "NP53.5-6 full semilinear/Presburger consequences",
+    "Weighted requirements, old-normalization conversion and exhaustive historical correspondence",
+    "External novelty/prior-art audit remains incomplete"
+  ],
+  "general_pb_fcl140_remains_closed_in_G028_scope": true,
+  "goal_complete": false,
+  "new_primary_literature_audit": false,
+  "novelty_established": false,
+  "subagents": "gpt-6-sol Max; no Ultra",
+  "external_publication": false
+}

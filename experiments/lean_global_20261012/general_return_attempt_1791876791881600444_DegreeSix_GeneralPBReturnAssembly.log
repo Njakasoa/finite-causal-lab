@@ -1,0 +1,13 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:189:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑?x * ↑?y
+in the target expression
+  (↑↑s)⁻¹ * ↑↑s = 1
+
+s : ℕ
+hs : 0 < s
+x y : EReal
+h : ↑s * x ≤ ↑s * y
+hsreal : 0 < ↑s
+hinv : 0 ≤ (↑↑s)⁻¹
+h' : (↑↑s)⁻¹ * (↑s * x) ≤ (↑↑s)⁻¹ * (↑s * y)
+⊢ (↑↑s)⁻¹ * ↑↑s = 1

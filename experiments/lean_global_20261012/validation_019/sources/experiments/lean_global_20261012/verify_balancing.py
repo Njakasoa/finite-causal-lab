@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Offline PB-balancing replay. Canonical quotient and tensor limit remain open."""
+from pathlib import Path
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import time
+
+SESSION = Path(__file__).resolve().parent
+REPO = SESSION.parents[1]
+ROOT = REPO / 'formal/degree_six'
+PREVIOUS = REPO / 'experiments/lean_profiles_20261012'
+spec = importlib.util.spec_from_file_location('profiles_replay', PREVIOUS / 'verify.py')
+previous = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(previous)
+algebra = previous.algebra
+spec_population = importlib.util.spec_from_file_location('population_replay', SESSION / 'verify.py')
+population = importlib.util.module_from_spec(spec_population)
+spec_population.loader.exec_module(population)
+NEW = ['PopulationCentering', 'PopulationModes', 'PopulationTermination',
+       'PopulationInvariants', 'PopulationDenominators', 'PopulationRealization',
+       'PopulationFirstPhase', 'LabelComparison', 'IntegerBlockBalancing',
+       'LabelBlockBalancing', 'CloneBlocks', 'BalancedBlockCounts', 'PopulationBalancingAudit']
+MODULES = population.MODULES + ['DegreeSix.' + name for name in NEW]
+ALLOWED_CHANGES = {'AGENTS.md', 'README.md', 'STATE.md', 'RESEARCH_QUESTION.md',
+                   'formal/degree_six/README.md', 'manuscripts/degree_six/README.md',
+                   'reports/claims.json'}
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main():
+    ids = [int(p.name.split('_')[1]) for p in SESSION.glob('validation_[0-9][0-9][0-9]')]
+    folder = SESSION / f'validation_{max(ids, default=0)+1:03d}'
+    folder.mkdir()
+    start = time.monotonic()
+    sources = list((ROOT / 'DegreeSix').glob('*.lean')) + [ROOT / 'DegreeSix.lean']
+    assert {str(p.relative_to(ROOT)) for p in sources} == {
+        module.replace('.', '/') + '.lean' for module in MODULES}, 'Unregistered Lean module'
+    inputs = sources + [ROOT / name for name in [
+        'lakefile.toml', 'lake-manifest.json', 'lean-toolchain']]
+    inputs += list(SESSION.glob('*.py')) + [SESSION / 'baseline_sha256.json',
+        SESSION / 'balancing_baseline.json', SESSION / 'validation_001/verification.json']
+    before = {str(p.relative_to(REPO)): sha(p) for p in inputs}
+    for p in inputs:
+        dest = folder / 'sources' / p.relative_to(REPO)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(p.read_bytes())
+    for p in sources:
+        source = p.read_text()
+        assert 'set_option autoImplicit false' in source, p
+        clean = re.sub(r'/-.*?-/|--[^\n]*', '', source, flags=re.S)
+        assert not re.search(r'\b(sorry|admit|axiom|native_decide|unsafe)\b', clean), p
+    env = os.environ.copy()
+    env['PATH'] = str(ROOT / '.tools/lean-4.34.1-linux/bin') + ':' + env['PATH']
+    env['LEAN_NUM_THREADS'] = '2'
+    version = subprocess.check_output(['lean', '--version'], cwd=ROOT, env=env, text=True).strip()
+    assert 'version 4.34.1,' in version
+    deps = {}
+    for package in json.loads((ROOT / 'lake-manifest.json').read_text())['packages']:
+        commit = subprocess.check_output(['git', '-C', str(ROOT / '.lake/packages' / package['name']),
+                                         'rev-parse', 'HEAD'], text=True).strip()
+        assert commit == package['rev']
+        deps[package['name']] = commit
+    assert deps['mathlib'] == 'd13f23b723b8a846827a245b89c10fc7d3f11612'
+    generators = [ROOT / 'generate_certificates.py']
+    generators += [previous.PREVIOUS / f'generate_{name}.py'
+                   for name in ['data', 'signs', 'stationarity', 'dual', 'audit']]
+    generators += [PREVIOUS / 'generate_integer.py', PREVIOUS / 'generate_audit.py',
+                   SESSION / 'generate_audit.py', SESSION / 'generate_balancing_audit.py']
+    generation = {}
+    for p in generators:
+        name = p.parent.name + '_' + p.stem
+        generation[name] = algebra.run(['python3', '-B', str(p), '--check'], env, folder, name)
+    builds = {}
+    for module in MODULES:
+        source = ROOT / (module.replace('.', '/') + '.lean')
+        output = ROOT / '.lake/build/lib/lean' / (module.replace('.', '/') + '.olean')
+        output.parent.mkdir(parents=True, exist_ok=True)
+        name = module.replace('.', '_')
+        builds[module] = algebra.run(['lake', 'env', 'lean', '-j2', '-T4000000',
+                                     '-o', str(output), str(source)], env, folder, name)
+        builds[module]['olean_sha256'] = sha(output)
+        log = (folder / (name + '.log')).read_text()
+        assert 'warning:' not in log and 'error:' not in log, module
+        print(f'PASS {module}: {builds[module]["elapsed_seconds"]:.3f}s', flush=True)
+    audited = {}
+    new_names = set()
+    for name in ['Audit', 'CouplingAudit', 'ProfilesAudit', 'PopulationAudit', 'PopulationBalancingAudit']:
+        log = (folder / ('DegreeSix_' + name + '.log')).read_text()
+        entries = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", log)
+        entries += [(n, '') for n in re.findall(r"'([^']+)' does not depend on any axioms", log)]
+        expected = set(re.findall(r'#print axioms (\S+)', (ROOT / 'DegreeSix' / (name+'.lean')).read_text()))
+        assert {n for n, _ in entries} == expected
+        if name == 'PopulationBalancingAudit':
+            new_names = expected
+        for theorem, axioms in entries:
+            actual = set(a.strip() for a in axioms.split(',') if a.strip())
+            assert actual <= algebra.ALLOWED_AXIOMS, (theorem, actual)
+            audited[theorem] = sorted(actual)
+    assert all(sha(REPO / path) == digest for path, digest in before.items())
+    prior_report = json.loads((SESSION / 'validation_001/verification.json').read_text())
+    prior_protected = {p: h for p, h in prior_report['source_sha256'].items()
+                       if p.endswith('.lean') or p.startswith('formal/degree_six/')}
+    assert all(sha(REPO / p) == h for p, h in prior_protected.items()), 'Earlier Lean milestone changed'
+    balancing_baseline = json.loads((SESSION / 'balancing_baseline.json').read_text())
+    assert sha(REPO / 'reports/claims.json') == balancing_baseline['registry_sha256'], 'Registry changed during replay'
+    baseline = json.loads((SESSION / 'baseline_sha256.json').read_text())
+    preserved = {p: h for p, h in baseline['files'].items() if p not in ALLOWED_CHANGES}
+    assert all(sha(REPO / p) == h for p, h in preserved.items())
+    registry_before = json.loads(subprocess.check_output([
+        'git', 'show', baseline['base_commit'] + ':reports/claims.json'], cwd=REPO, text=True))
+    registry = json.loads((REPO / 'reports/claims.json').read_text())
+    for field in ['claims', 'external_source_audits', 'manuscript_drafts', 'manuscript_outputs']:
+        assert registry[field] == registry_before[field], field
+    assert registry['formal_verifications'][:len(registry_before['formal_verifications'])] == \
+        registry_before['formal_verifications']
+    report = {
+        'status': 'PASS_LEAN_TERMINATING_POPULATION_AND_CLONE_BLOCK_BALANCING',
+        'base_commit': baseline['base_commit'], 'lean': version, 'dependencies': deps,
+        'source_sha256': before, 'source_preservation': True,
+        'historical_files_preserved': len(preserved), 'previous_milestone_inputs_preserved': len(prior_protected),
+        'registry_before_sha256': balancing_baseline['registry_sha256'], 'generation': generation, 'builds': builds,
+        'audited_declarations': len(audited), 'new_audited_declarations': len(new_names),
+        'axiom_audit': audited, 'allowed_logical_axioms': sorted(algebra.ALLOWED_AXIOMS),
+        'population_aggregation_and_uniform_lift_formalized': True,
+        'extended_energy_equality_formalized': True,
+        'replication_finite_certificates_formalized': True,
+        'canonical_d6_population_connection_formalized': True,
+        'centered_unrestricted_energy_equality_formalized': True,
+        'terminating_rational_population_balancing_formalized': True,
+        'denominator_clearing_and_finite_label_realization_formalized': True,
+        'terminating_integer_block_energy_balancing_formalized': True,
+        'balanced_clone_composite_certificate_formalized': True,
+        'two_level_block_count_and_divisibility_formalized': True,
+        'global_pb_formalized': False, 'general_cp_iff_formalized': False,
+        'full_tensor_norm_asymptotic_formalized': False,
+        'remaining_obligations': [
+            'D6 arithmetic specialization and final canonical quotient identification',
+            'connection of arbitrary CP profiles to the complete global PB comparison',
+            'general CP construction for arbitrary profiles',
+            'tensor norm and integer optimization domain, scalar reference',
+            'integer upper bound, global curvature, stability and compactness extraction',
+            'Taylor estimates for actual tensor sequences and full recovery',
+            'full-class asymptotic limit, causal reduction and remaining historical claims'],
+        'novelty_established': False, 'external_publication': False,
+        'maximum_simultaneous_lean_processes': 1, 'lean_threads': 2,
+        'per_command_timeout_seconds': 540, 'elapsed_seconds': time.monotonic()-start}
+    (folder / 'verification.json').write_text(json.dumps(report, indent=2)+'\n')
+    print(json.dumps({k: report[k] for k in [
+        'status', 'audited_declarations', 'new_audited_declarations', 'elapsed_seconds']}))
+
+
+if __name__ == '__main__':
+    main()

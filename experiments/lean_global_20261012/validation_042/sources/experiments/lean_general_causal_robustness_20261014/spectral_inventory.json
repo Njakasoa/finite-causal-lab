@@ -1,0 +1,71 @@
+{
+  "status": "LOCAL_COMPILED_CLEAN_AWAITING_INDEPENDENT_AUDIT",
+  "namespace": "DegreeSix.GeneralCausal",
+  "modules": [
+    {
+      "module": "DegreeSix.GeneralCausalStability",
+      "source": "formal/degree_six/DegreeSix/GeneralCausalStability.lean",
+      "source_sha256": "2b0b963d3f5afbeccc40a09e8e96970a0e0554c38c8ef639fd0fa7cdd2d52cb5",
+      "successful_attempt": "experiments/lean_general_causal_robustness_20261014/spectral_attempt_1791939203609067967_DegreeSix_GeneralCausalStability.json",
+      "elapsed_seconds": 3.018372095990344,
+      "public_ids": [
+        "DegreeSix.GeneralCausal.tv_symm",
+        "DegreeSix.GeneralCausal.tv_triangle",
+        "DegreeSix.GeneralCausal.tv_bind_common_kernel_le",
+        "DegreeSix.GeneralCausal.tv_bind_perturbation_le",
+        "DegreeSix.GeneralCausal.tv_map_le",
+        "DegreeSix.GeneralCausal.tv_abs_difference_le",
+        "DegreeSix.GeneralCausal.tv_coordinate_difference_le",
+        "DegreeSix.GeneralCausal.advance_tv_le",
+        "DegreeSix.GeneralCausal.prefix_tv_le",
+        "DegreeSix.GeneralCausal.transcript_tv_le",
+        "DegreeSix.GeneralCausal.preparation_tv_le",
+        "DegreeSix.GeneralCausal.worst_case_error_le_add_of_transcript_tv",
+        "DegreeSix.GeneralCausal.preparation_worst_case_error_le_add_of_transcript_tv",
+        "DegreeSix.GeneralCausal.worst_constant_success_sub_le_of_transcript_tv"
+      ],
+      "public_count": 14,
+      "log_empty": true
+    },
+    {
+      "module": "DegreeSix.GeneralCausalRationalApproximation",
+      "source": "formal/degree_six/DegreeSix/GeneralCausalRationalApproximation.lean",
+      "source_sha256": "838e6c4c294506629d1cad2bd8ea8ab2e95af31cfbadc46768ce9c4f047b62e7",
+      "successful_attempt": "experiments/lean_general_causal_robustness_20261014/spectral_attempt_1791939214207795331_DegreeSix_GeneralCausalRationalApproximation.json",
+      "elapsed_seconds": 3.1688203630037606,
+      "public_ids": [
+        "DegreeSix.GeneralCausal.RationalDistribution",
+        "DegreeSix.GeneralCausal.RationalMachine",
+        "DegreeSix.GeneralCausal.exists_rational_distribution_approx",
+        "DegreeSix.GeneralCausal.exists_rational_machine_row_approx",
+        "DegreeSix.GeneralCausal.exists_rational_machine_uniform_approx"
+      ],
+      "public_count": 5,
+      "log_empty": true
+    },
+    {
+      "module": "DegreeSix.GeneralCausalRationalMinimax",
+      "source": "formal/degree_six/DegreeSix/GeneralCausalRationalMinimax.lean",
+      "source_sha256": "007f943227a6d31f3ed721fd41098228879581e26275251742c8168f50780866",
+      "successful_attempt": "experiments/lean_general_causal_robustness_20261014/spectral_attempt_1791939270543165342_DegreeSix_GeneralCausalRationalMinimax.json",
+      "elapsed_seconds": 3.069107378993067,
+      "public_ids": [
+        "DegreeSix.GeneralCausal.rationalMinimaxError",
+        "DegreeSix.GeneralCausal.rationalOptimalConstantSuccess",
+        "DegreeSix.GeneralCausal.exists_rational_machine_near_spectral_optimum",
+        "DegreeSix.GeneralCausal.rational_minimax_spectral_formula",
+        "DegreeSix.GeneralCausal.rational_minimax_eq_real",
+        "DegreeSix.GeneralCausal.rational_optimal_constant_success_spectral_formula",
+        "DegreeSix.GeneralCausal.rational_optimal_constant_success_eq_real",
+        "DegreeSix.GeneralCausal.rational_minimax_eq_one_sub_rational_optimal_success"
+      ],
+      "public_count": 8,
+      "log_empty": true
+    }
+  ],
+  "module_count": 3,
+  "public_count": 27,
+  "global_gate_accepted": false,
+  "rational_attainment_claimed": false,
+  "scope": "Uniform transcript TV for every finite horizon and all real behavioral policies/preparations; rational spectral infimum/supremum for m>0,T>=2,|L|=mq+r>0 and a neutral action."
+}

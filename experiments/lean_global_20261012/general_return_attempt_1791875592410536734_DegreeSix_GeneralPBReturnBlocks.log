@@ -1,0 +1,54 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnBlocks.lean:137:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.PBReturn.balanced_blocks_return`:
+  [Fintype Side]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Side] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnBlocks.lean:172:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.PBReturn.quotient_profile_bounds`:
+  [Fintype Mode]
+  [Fintype Side]
+  [DecidableEq Mode]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Mode] [Fintype Side] [DecidableEq Mode] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnBlocks.lean:193:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.PBReturn.quotient_side_card`:
+  [Fintype Mode]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Mode] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnBlocks.lean:211:18: error: unsolved goals
+Mode : Type u_1
+Side : Type u_4
+inst✝² : Fintype Mode
+inst✝¹ : Fintype Side
+inst✝ : DecidableEq Side
+m : ℕ
+r : Side → ℕ
+Q : Mode → Side → ℕ
+e : (c : Side) × Fin (r c) ≃ Fin m
+t : Mode
+c : Side
+hz : r c = 0 → Q t c = 0
+⊢ ∑ i with (e.symm i).fst = c, BlockQuotient.quotientDegree (r (e.symm i).fst) (Q t (e.symm i).fst) (e.symm i).snd =
+    ∑ i,
+      if (e.symm i).fst = c then BlockQuotient.quotientDegree (r (e.symm i).fst) (Q t (e.symm i).fst) (e.symm i).snd
+      else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnBlocks.lean:214:6: error: Type mismatch
+  Equiv.sum_comp e.symm ?m.99
+has type
+  ∑ i, ?m.99 (e.symm i) = ∑ i, ?m.99 i
+but is expected to have type
+  (∑ i,
+      if (e.symm i).fst = c then BlockQuotient.quotientDegree (r (e.symm i).fst) (Q t (e.symm i).fst) (e.symm i).snd
+      else 0) =
+    ∑ z, if z.fst = c then BlockQuotient.quotientDegree (r z.fst) (Q t z.fst) z.snd else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnBlocks.lean:211:67: warning: This simp argument is unused:
+  Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [block, quotientSide, quotientProfile]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

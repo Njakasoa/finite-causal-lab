@@ -1,0 +1,135 @@
+{
+  "status": "PASS",
+  "date": "2026-10-13",
+  "modules": [
+    {
+      "module": "DegreeSix.GeneralTensorIGOrientationData",
+      "source": "formal/degree_six/DegreeSix/GeneralTensorIGOrientationData.lean",
+      "source_sha256": "a4216f51d250ae89b0aa724072adf659d1792724aa41f7b278419633f8c1c197",
+      "declaration_count": 24,
+      "definitions": [
+        "relabelHigh",
+        "permuteIntegerTensor"
+      ],
+      "theorems": [
+        "cell_relabel_apply",
+        "relabel_high_inverse",
+        "relabel_high_inverse_right",
+        "relabel_potential_inverse",
+        "relabel_potential_inverse_right",
+        "permute_tensor_inverse",
+        "permute_tensor_inverse_right",
+        "permute_integer_tensor_inverse",
+        "permute_integer_tensor_inverse_right",
+        "integer_to_real_permute",
+        "row_high_count_relabel",
+        "high_size_relabel",
+        "natural_mass_permute",
+        "natural_margin_permute",
+        "row_layer_mass_permute",
+        "row_layer_margin_permute",
+        "natural_row_layer_margin_permute",
+        "gh_lower_layer_degree_relabel",
+        "gh_upper_layer_degree_relabel",
+        "ig_lower_degree_slope_relabel",
+        "centered_layer_deviation_permute",
+        "centered_upper_layer_deviation_permute"
+      ],
+      "attempts": [
+        {
+          "report": "experiments/lean_general_singular_regularization_20261013/orientation_attempt_1791922839735239339_DegreeSix_GeneralTensorIGOrientationData.json",
+          "returncode": 1,
+          "elapsed_seconds": 2.768810237001162,
+          "source_sha256": "d3936e7cadf5942431fdcc90af3d1392d6ad05cd9f8101cc7058b314405bb9c1",
+          "log_sha256": "b87e64e3f85b9c8654f4d609e1f753abc88b9bd5075d702dbe412295b1810adf"
+        },
+        {
+          "report": "experiments/lean_general_singular_regularization_20261013/orientation_attempt_1791922898943644517_DegreeSix_GeneralTensorIGOrientationData.json",
+          "returncode": 1,
+          "elapsed_seconds": 3.0690424670028733,
+          "source_sha256": "f902ba8e56592dc218a84ef4e8f8ad2dc5e3dbc113730bee4b1c36dba091d03c",
+          "log_sha256": "9d9977a5f463d4d1edb70f1687762c09baf727ba70b8e6a04cf85c5ee55fd758"
+        },
+        {
+          "report": "experiments/lean_general_singular_regularization_20261013/orientation_attempt_1791923024819727352_DegreeSix_GeneralTensorIGOrientationData.json",
+          "returncode": 1,
+          "elapsed_seconds": 2.9887351159995887,
+          "source_sha256": "7e0701d2daebd898fdd26cc5b2ae40c5d70406107cb6c5ddc5dc3ae3c129fd92",
+          "log_sha256": "b7570e73ef6659d36220aef6560073a9df7045286954e16215619dbce41e5370"
+        },
+        {
+          "report": "experiments/lean_general_singular_regularization_20261013/orientation_attempt_1791923063779100884_DegreeSix_GeneralTensorIGOrientationData.json",
+          "returncode": 1,
+          "elapsed_seconds": 2.768538719996286,
+          "source_sha256": "e481594ab9cb679abb39cfea2d95b91bae439e2badc4831d8c5da88f80f67ce4",
+          "log_sha256": "b7570e73ef6659d36220aef6560073a9df7045286954e16215619dbce41e5370"
+        },
+        {
+          "report": "experiments/lean_general_singular_regularization_20261013/orientation_attempt_1791923113110200860_DegreeSix_GeneralTensorIGOrientationData.json",
+          "returncode": 0,
+          "elapsed_seconds": 2.8176425919955363,
+          "source_sha256": "a4216f51d250ae89b0aa724072adf659d1792724aa41f7b278419633f8c1c197",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "final_log_empty": true
+    },
+    {
+      "module": "DegreeSix.GeneralTensorIGOrientationTransport",
+      "source": "formal/degree_six/DegreeSix/GeneralTensorIGOrientationTransport.lean",
+      "source_sha256": "713c02787e557f201f18b6eab4986daf6facfcdffeb982f29518d007ccd3146e",
+      "declaration_count": 24,
+      "definitions": [
+        "centeredPotentialRelabelEquiv"
+      ],
+      "theorems": [
+        "gh_normalized_integer_tensor_permute",
+        "integer_domain_permute",
+        "integer_domain_permute_iff",
+        "relaxed_domain_permute",
+        "relaxed_domain_permute_iff",
+        "gh_minimizer_structure_permute",
+        "gh_minimizer_structure_permute_iff",
+        "gh_ig_limit_feasible_permute",
+        "gh_ig_limit_feasible_permute_iff",
+        "amplitude_centered_relabel",
+        "amplitude_centered_relabel_iff",
+        "amplitude_center_relabel",
+        "amplitude_dot_relabel",
+        "amplitude_graph_permute",
+        "amplitude_pair_permute",
+        "amplitude_energy_objective_permute",
+        "ig_profile_objective_permute",
+        "amplitude_energy_permute",
+        "ig_profile_energy_permute",
+        "centered_layer_profile_family_relabel",
+        "centered_layer_profile_family_relabel_iff",
+        "gh_class_seed_profile_permute",
+        "gh_class_seed_profile_permute_iff"
+      ],
+      "attempts": [
+        {
+          "report": "experiments/lean_general_singular_regularization_20261013/orientation_attempt_1791923131699849568_DegreeSix_GeneralTensorIGOrientationTransport.json",
+          "returncode": 0,
+          "elapsed_seconds": 2.869608316999802,
+          "source_sha256": "b2f470391914f2f27b16f00d44c4a7721da07480700e94471d0bc0d60e03e32f",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "report": "experiments/lean_general_singular_regularization_20261013/orientation_attempt_1791923204415656004_DegreeSix_GeneralTensorIGOrientationTransport.json",
+          "returncode": 0,
+          "elapsed_seconds": 2.9688610790035455,
+          "source_sha256": "713c02787e557f201f18b6eab4986daf6facfcdffeb982f29518d007ccd3146e",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "final_log_empty": true
+    }
+  ],
+  "declaration_count": 48,
+  "attempt_count": 7,
+  "failed_attempt_count": 4,
+  "scope_note": "experiments/lean_general_singular_regularization_20261013/orientation_scope.md",
+  "scope_note_sha256": "f24313f3f74d784f2f2b636f94983af99a1abe0d4354472fdd2099cd55eda172",
+  "global_objectives_complete": false
+}

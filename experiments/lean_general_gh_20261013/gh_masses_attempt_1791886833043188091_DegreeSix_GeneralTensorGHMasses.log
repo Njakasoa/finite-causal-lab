@@ -1,0 +1,17 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHMasses.lean:91:2: error: ring failed, ring expressions not equal
+m T r q a b : ℕ
+hrm : r < m
+ha : ↑a = finiteLowerMass m T r q
+hb : ↑b = finiteUpperMass m T r q
+hsum : ↑a + ↑b = ↑m * ↑q + ↑r
+hinc : ↑(layerIndex m T r) * ↑a + (↑(layerIndex m T r) + 1) * ↑b = ↑T * ↑r * (↑q + 1)
+⊢ ↑(GeneralPopulation.IG.lowSize m r) * ↑(layerIndex m T r) * ↑a +
+                    ↑(GeneralPopulation.IG.lowSize m r) * ↑(layerIndex m T r) * ↑b +
+                  ↑(GeneralPopulation.IG.lowSize m r) * ↑b +
+                ↑(layerIndex m T r) * ↑a * ↑r -
+              ↑(layerIndex m T r) * ↑a * ↑m +
+            ↑(layerIndex m T r) * ↑b * ↑r -
+          ↑(layerIndex m T r) * ↑b * ↑m +
+        ↑b * ↑r -
+      ↑b * ↑m =
+    0

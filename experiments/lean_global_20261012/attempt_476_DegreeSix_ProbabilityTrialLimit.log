@@ -1,0 +1,37 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProbabilityTrialLimit.lean:16:55: error: unsolved goals
+D : Potential →L[ℝ] ℝ
+c : ℝ
+h : Potential
+hh : centered h
+⊢ ∑ r, ∑ i, h r i * D (coordinateBasis r i) = ∑ x, ∑ x_1, D (coordinateBasis x x_1) * h x x_1 - c * ∑ i, ∑ i_1, h i i_1
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProbabilityTrialLimit.lean:18:61: warning: This simp argument is unused:
+  hh
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_mul, Finset.sum_sub_distrib, ← Finset.mul_sum, mul_zero, sub_zero, Finset.sum_const_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProbabilityTrialLimit.lean:18:64: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_mul, Finset.sum_sub_distrib, ← Finset.mul_sum, hh, sub_zero, Finset.sum_const_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProbabilityTrialLimit.lean:18:73: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_mul, Finset.sum_sub_distrib, ← Finset.mul_sum, hh, mul_zero, Finset.sum_const_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProbabilityTrialLimit.lean:19:4: warning: This simp argument is unused:
+  Finset.sum_const_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_mul, Finset.sum_sub_distrib, ← Finset.mul_sum, hh, mul_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProbabilityTrialLimit.lean:51:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`

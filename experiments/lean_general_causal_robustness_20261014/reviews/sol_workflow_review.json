@@ -1,0 +1,31 @@
+{
+  "status": "PASS_G042_SOL_STATIC_WORKFLOW_REVIEW",
+  "independent": true,
+  "reviewer": "Sol Max",
+  "scope": [
+    "generate_audit.py",
+    "verify.py"
+  ],
+  "scripts_sha256": {
+    "experiments/lean_general_causal_robustness_20261014/generate_audit.py": "aea6053805c87047ef536db4287682712f635b2027183762dca96f67d037310d",
+    "experiments/lean_general_causal_robustness_20261014/verify.py": "b1d7dddd84581bb5bee1e29c6d35b574adf443f693f199637207f2beb4420eed"
+  },
+  "review_path": "experiments/lean_general_causal_robustness_20261014/reviews/sol_workflow_review.md",
+  "review_sha256": "fa1ab3080e58fafb394c84ff46c9aa6bd91c02354fa1b80baaf316785c9d1846",
+  "blocking_findings": [],
+  "executed_generator_or_verifier": false,
+  "executed_replay_or_check": false,
+  "pure_tests": {
+    "g041_axiom_names": 2996,
+    "g041_map_exact": true,
+    "empty_list": true,
+    "multiline_list": true,
+    "contradictory_internal_duplicate_rejected": true
+  },
+  "pending": [
+    "Luna final review of all three scripts",
+    "Final scope and attempt manifest",
+    "Replay under shared lock and independent --check",
+    "Separate review and receipt before registry integration"
+  ]
+}

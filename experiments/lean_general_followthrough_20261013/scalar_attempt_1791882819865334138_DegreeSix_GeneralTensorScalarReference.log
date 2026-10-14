@@ -1,0 +1,35 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:669:2: error: No goals to be solved
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:681:2: error: No goals to be solved
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:687:66: error: unsolved goals
+m T : ℕ
+high : Fin m → Bool
+hT : 0 < T
+hl : 0 < lowSize high
+hr : 0 < highSize high
+k b : ℕ
+hk : k < T
+hTne : ↑T ≠ 0
+hlne : ↑(lowSize high) ≠ 0
+hrne : ↑(highSize high) ≠ 0
+⊢ ↑b * ↑T - ↑b * ↑k.succ = -↑b + ↑b * ↑T - ↑b * ↑k
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:691:73: warning: This simp argument is unused:
+  Nat.cast_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cpScale, Nat.cast_mul, Nat.cast_sub (Nat.succ_le_of_lt hk), Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:692:4: warning: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cpScale, Nat.cast_mul, Nat.cast_sub (Nat.succ_le_of_lt hk), Nat.cast_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:706:2: error: No goals to be solved

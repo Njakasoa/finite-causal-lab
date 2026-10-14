@@ -1,0 +1,27 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticFiniteEnergy.lean:28:49: error: unsolved goals
+V : Type u_1
+inst✝² : NormedAddCommGroup V
+inst✝¹ : InnerProductSpace ℝ V
+inst✝ : FiniteDimensional ℝ V
+L : V →ₗ[ℝ] V
+b : V
+R : ℝ
+hbound : ∀ (p : V), quadraticDual L b p ≤ R
+v : V
+hv : L v = 0
+ha : ¬inner ℝ b v = 0
+c : ℝ := (R + 1) / (2 * inner ℝ b v)
+⊢ (R + 1) * (2 * inner ℝ b v - 0) = 2 * (R + 1) * inner ℝ b v
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticFiniteEnergy.lean:30:6: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [quadraticDual, map_smul, hv, smul_zero, inner_zero_left, inner_smul_right, c]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticFiniteEnergy.lean:48:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.Arithmetic.quadratic_dual_energy_nonneg`:
+  [FiniteDimensional ℝ V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

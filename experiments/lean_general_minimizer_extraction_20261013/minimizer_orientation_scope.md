@@ -1,0 +1,7 @@
+# Portée de l'extraction orientation/profil
+
+`GeneralTensorGHMinimizerOrientation.lean` compile avec code 0, journal vide et source inchangée (SHA-256 `d4263f1f3dc9a3e4b6fdf2c53322ea198af5cb3bb854f3bcd4371e3488473e66`). Les deux tentatives sont archivées avec source, journal et JSON ; la première a révélé un seul avertissement de linter sur un argument `simp` inutilisé, supprimé dans la version finale.
+
+Le module déduit directement de G034 qu'un vrai minimiseur entier assez grand possède une orientation avec exactement `r` hauts par mode, ses marges **naturelles** `q/q+1`, le support sur `finiteGHK/finiteGHK+1` et un profil de degrés centrés dans une famille finie indépendante de `q`. La conversion des marges réelles G034 en marges naturelles utilise l'identité `integer_to_real_margin`. Les orientations peuvent être distinctes entre modes.
+
+Pour toute suite `q_n→∞` et toute suite de vrais minimiseurs éventuels, `gh_minimizer_fixed_orientation_profile` extrait une sous-suite strictement croissante sur laquelle **un même** `high` et **un même** profil `δ` sont exacts à tous les indices. La preuve applique `Set.Finite.frequently_exists` au produit de l'ensemble fini d'orientations et de `centeredLayerProfileFamily`, puis `extraction_of_frequently_atTop`. Elle ne postule ni tensor limite, ni cluster de l'écart, ni choix canonique d'orientation. Les bornes compactes et le raccord IG constituent le module suivant.

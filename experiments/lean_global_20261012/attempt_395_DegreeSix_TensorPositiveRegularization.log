@@ -1,0 +1,8 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorPositiveRegularization.lean:17:51: error: Tactic `unfold` failed to unfold `positiveRegularization` in
+  0 < 1 / (↑n + 1)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorPositiveRegularization.lean:29:4: error: Type mismatch: After simplification, term
+  Tendsto.comp tendsto_inv_atTop_zero ht
+ has type
+  @Tendsto ℕ ℝ ((fun r => r⁻¹) ∘ fun n => ↑n + 1) atTop (𝓝 0)
+but is expected to have type
+  @Tendsto ℕ ℝ (fun n => (↑n + 1)⁻¹) atTop (𝓝 0)

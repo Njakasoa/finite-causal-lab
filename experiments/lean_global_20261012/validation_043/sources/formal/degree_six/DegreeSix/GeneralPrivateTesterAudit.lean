@@ -1,0 +1,153 @@
+import DegreeSix.GeneralCausalPolicyFactorization
+import DegreeSix.GeneralCausalTableRealization
+import DegreeSix.GeneralCausalTableProduct
+import DegreeSix.FiniteMeasureDistribution
+import DegreeSix.FiniteDistributionMeasure
+import DegreeSix.GeneralCausalMeasurableTester
+import DegreeSix.GeneralCausalMeasurableMinimax
+import DegreeSix.GeneralCausalRobustTerminal
+
+set_option autoImplicit false
+
+#check @DegreeSix.GeneralCausal.realizationWeight_zero
+#print axioms DegreeSix.GeneralCausal.realizationWeight_zero
+#check @DegreeSix.GeneralCausal.realizationWeight_snoc
+#print axioms DegreeSix.GeneralCausal.realizationWeight_snoc
+#check @DegreeSix.GeneralCausal.environmentWeight_zero
+#print axioms DegreeSix.GeneralCausal.environmentWeight_zero
+#check @DegreeSix.GeneralCausal.environmentWeight_snoc
+#print axioms DegreeSix.GeneralCausal.environmentWeight_snoc
+#check @DegreeSix.GeneralCausal.realizationWeight_nonnegative
+#print axioms DegreeSix.GeneralCausal.realizationWeight_nonnegative
+#check @DegreeSix.GeneralCausal.environmentWeight_nonnegative
+#print axioms DegreeSix.GeneralCausal.environmentWeight_nonnegative
+#check @DegreeSix.GeneralCausal.prefixLaw_factorization
+#print axioms DegreeSix.GeneralCausal.prefixLaw_factorization
+#check @DegreeSix.GeneralCausal.transcriptLaw_factorization
+#print axioms DegreeSix.GeneralCausal.transcriptLaw_factorization
+#check @DegreeSix.GeneralCausal.preparationLaw_factorization
+#print axioms DegreeSix.GeneralCausal.preparationLaw_factorization
+#check @DegreeSix.GeneralCausal.historyPrefix_snoc_castSucc
+#print axioms DegreeSix.GeneralCausal.historyPrefix_snoc_castSucc
+#check @DegreeSix.GeneralCausal.historyPrefix_snoc_last
+#print axioms DegreeSix.GeneralCausal.historyPrefix_snoc_last
+#check @DegreeSix.GeneralCausal.tableCompatible_zero
+#print axioms DegreeSix.GeneralCausal.tableCompatible_zero
+#check @DegreeSix.GeneralCausal.tableCompatible_snoc
+#print axioms DegreeSix.GeneralCausal.tableCompatible_snoc
+#check @DegreeSix.GeneralCausal.compatibleWeight_zero
+#print axioms DegreeSix.GeneralCausal.compatibleWeight_zero
+#check @DegreeSix.GeneralCausal.compatibleWeight_snoc
+#print axioms DegreeSix.GeneralCausal.compatibleWeight_snoc
+#check @DegreeSix.GeneralCausal.compatibleWeight_nonnegative
+#print axioms DegreeSix.GeneralCausal.compatibleWeight_nonnegative
+#check @DegreeSix.GeneralCausal.compatibleActionWeight_nonnegative
+#print axioms DegreeSix.GeneralCausal.compatibleActionWeight_nonnegative
+#check @DegreeSix.GeneralCausal.compatibleActionWeight_le
+#print axioms DegreeSix.GeneralCausal.compatibleActionWeight_le
+#check @DegreeSix.GeneralCausal.compatibleActionWeight_sum
+#print axioms DegreeSix.GeneralCausal.compatibleActionWeight_sum
+#check @DegreeSix.GeneralCausal.compatibleWeight_mul_policyFromTables
+#print axioms DegreeSix.GeneralCausal.compatibleWeight_mul_policyFromTables
+#check @DegreeSix.GeneralCausal.realizationWeight_policyFromTables
+#print axioms DegreeSix.GeneralCausal.realizationWeight_policyFromTables
+#check @DegreeSix.GeneralCausal.realizationWeight_deterministic_eq_indicator
+#print axioms DegreeSix.GeneralCausal.realizationWeight_deterministic_eq_indicator
+#check @DegreeSix.GeneralCausal.mixedPrefixLaw_factorization
+#print axioms DegreeSix.GeneralCausal.mixedPrefixLaw_factorization
+#check @DegreeSix.GeneralCausal.prefixLaw_policyFromTables
+#print axioms DegreeSix.GeneralCausal.prefixLaw_policyFromTables
+#check @DegreeSix.GeneralCausal.mixedTranscriptLaw_factorization
+#print axioms DegreeSix.GeneralCausal.mixedTranscriptLaw_factorization
+#check @DegreeSix.GeneralCausal.transcriptLaw_policyFromTables
+#print axioms DegreeSix.GeneralCausal.transcriptLaw_policyFromTables
+#check @DegreeSix.GeneralCausal.mixedPreparationLaw_factorization
+#print axioms DegreeSix.GeneralCausal.mixedPreparationLaw_factorization
+#check @DegreeSix.GeneralCausal.preparationLaw_policyFromTables
+#print axioms DegreeSix.GeneralCausal.preparationLaw_policyFromTables
+#check @DegreeSix.GeneralCausal.finite_product_coordinate_sum
+#print axioms DegreeSix.GeneralCausal.finite_product_coordinate_sum
+#check @DegreeSix.GeneralCausal.finite_product_cylinder
+#print axioms DegreeSix.GeneralCausal.finite_product_cylinder
+#check @DegreeSix.GeneralCausal.table_product_distribution_weight
+#print axioms DegreeSix.GeneralCausal.table_product_distribution_weight
+#check @DegreeSix.GeneralCausal.table_product_cylinder
+#print axioms DegreeSix.GeneralCausal.table_product_cylinder
+#check @DegreeSix.GeneralCausal.visitedDecisionNode_injective
+#print axioms DegreeSix.GeneralCausal.visitedDecisionNode_injective
+#check @DegreeSix.GeneralCausal.realizationWeight_eq_product
+#print axioms DegreeSix.GeneralCausal.realizationWeight_eq_product
+#check @DegreeSix.GeneralCausal.compatibleWeight_tableProductDistribution
+#print axioms DegreeSix.GeneralCausal.compatibleWeight_tableProductDistribution
+#check @DegreeSix.GeneralCausal.prefixLaw_eq_tableProductMixture
+#print axioms DegreeSix.GeneralCausal.prefixLaw_eq_tableProductMixture
+#check @DegreeSix.GeneralCausal.transcriptLaw_eq_tableProductMixture
+#print axioms DegreeSix.GeneralCausal.transcriptLaw_eq_tableProductMixture
+#check @DegreeSix.GeneralCausal.preparationLaw_eq_tableProductMixture
+#print axioms DegreeSix.GeneralCausal.preparationLaw_eq_tableProductMixture
+#check @DegreeSix.CausalMeasure.finite_law_comp_integrable
+#print axioms DegreeSix.CausalMeasure.finite_law_comp_integrable
+#check @DegreeSix.CausalMeasure.integral_finite_law_eq_mixture
+#print axioms DegreeSix.CausalMeasure.integral_finite_law_eq_mixture
+#check @DegreeSix.CausalMeasure.integrated_finite_law_mixture
+#print axioms DegreeSix.CausalMeasure.integrated_finite_law_mixture
+#check @DegreeSix.CausalMeasure.integrated_finite_law_bounds
+#print axioms DegreeSix.CausalMeasure.integrated_finite_law_bounds
+#check @DegreeSix.CausalMeasure.distributionMeasure_singleton
+#print axioms DegreeSix.CausalMeasure.distributionMeasure_singleton
+#check @DegreeSix.CausalMeasure.distributionMeasure_real_singleton
+#print axioms DegreeSix.CausalMeasure.distributionMeasure_real_singleton
+#check @DegreeSix.CausalMeasure.finitePushforward_distributionMeasure
+#print axioms DegreeSix.CausalMeasure.finitePushforward_distributionMeasure
+#check @DegreeSix.CausalMeasure.integratedFiniteLaw_distributionMeasure
+#print axioms DegreeSix.CausalMeasure.integratedFiniteLaw_distributionMeasure
+#check @DegreeSix.GeneralCausal.measurable_tester_table_measurable
+#print axioms DegreeSix.GeneralCausal.measurable_tester_table_measurable
+#check @DegreeSix.GeneralCausal.measurable_seed_prefix_integrable
+#print axioms DegreeSix.GeneralCausal.measurable_seed_prefix_integrable
+#check @DegreeSix.GeneralCausal.measurable_seed_prefix_eq_behavioral
+#print axioms DegreeSix.GeneralCausal.measurable_seed_prefix_eq_behavioral
+#check @DegreeSix.GeneralCausal.measurable_seed_transcript_eq_behavioral
+#print axioms DegreeSix.GeneralCausal.measurable_seed_transcript_eq_behavioral
+#check @DegreeSix.GeneralCausal.measurable_seed_transcript_is_prefix_marginal
+#print axioms DegreeSix.GeneralCausal.measurable_seed_transcript_is_prefix_marginal
+#check @DegreeSix.GeneralCausal.measurable_seed_preparation_eq_behavioral
+#print axioms DegreeSix.GeneralCausal.measurable_seed_preparation_eq_behavioral
+#check @DegreeSix.GeneralCausal.measurable_seed_preparation_is_mixture
+#print axioms DegreeSix.GeneralCausal.measurable_seed_preparation_is_mixture
+#check @DegreeSix.GeneralCausal.exists_measurable_seed_common_policy
+#print axioms DegreeSix.GeneralCausal.exists_measurable_seed_common_policy
+#check @DegreeSix.GeneralCausal.measurable_seed_preparation_error_le_worst
+#print axioms DegreeSix.GeneralCausal.measurable_seed_preparation_error_le_worst
+#check @DegreeSix.GeneralCausal.measurable_seed_table_identity_preparation
+#print axioms DegreeSix.GeneralCausal.measurable_seed_table_identity_preparation
+#check @DegreeSix.GeneralCausal.behavioral_measurable_seed_case_error
+#print axioms DegreeSix.GeneralCausal.behavioral_measurable_seed_case_error
+#check @DegreeSix.GeneralCausal.measurable_seed_case_error_eq_behavioral
+#print axioms DegreeSix.GeneralCausal.measurable_seed_case_error_eq_behavioral
+#check @DegreeSix.GeneralCausal.measurable_seed_error_values_eq_behavioral
+#print axioms DegreeSix.GeneralCausal.measurable_seed_error_values_eq_behavioral
+#check @DegreeSix.GeneralCausal.measurable_seed_worst_case_eq_preparation
+#print axioms DegreeSix.GeneralCausal.measurable_seed_worst_case_eq_preparation
+#check @DegreeSix.GeneralCausal.measurable_seed_worst_case_eq_point
+#print axioms DegreeSix.GeneralCausal.measurable_seed_worst_case_eq_point
+#check @DegreeSix.GeneralCausal.measurable_seed_worst_case_bounds
+#print axioms DegreeSix.GeneralCausal.measurable_seed_worst_case_bounds
+#check @DegreeSix.GeneralCausal.measurable_seed_minimax_eq_preparation
+#print axioms DegreeSix.GeneralCausal.measurable_seed_minimax_eq_preparation
+#check @DegreeSix.GeneralCausal.measurable_seed_minimax_eq_point
+#print axioms DegreeSix.GeneralCausal.measurable_seed_minimax_eq_point
+#check @DegreeSix.GeneralCausal.measurable_seed_minimax_spectral_formula
+#print axioms DegreeSix.GeneralCausal.measurable_seed_minimax_spectral_formula
+#check @DegreeSix.GeneralCausal.measurable_seed_minimax_attained
+#print axioms DegreeSix.GeneralCausal.measurable_seed_minimax_attained
+#check @DegreeSix.GeneralCausal.exists_rational_machine_near_robust_optimum
+#print axioms DegreeSix.GeneralCausal.exists_rational_machine_near_robust_optimum
+#check @DegreeSix.GeneralCausal.spectral_failure_le_measurable_budget_error
+#print axioms DegreeSix.GeneralCausal.spectral_failure_le_measurable_budget_error
+#check @DegreeSix.GeneralCausal.robust_rational_budget_minimax_spectral_formula
+#print axioms DegreeSix.GeneralCausal.robust_rational_budget_minimax_spectral_formula
+#check @DegreeSix.GeneralCausal.robust_rational_budget_minimax_eq_real_budget
+#print axioms DegreeSix.GeneralCausal.robust_rational_budget_minimax_eq_real_budget
+#check @DegreeSix.GeneralCausal.robust_rational_budget_minimax_eq_rational_exact
+#print axioms DegreeSix.GeneralCausal.robust_rational_budget_minimax_eq_rational_exact

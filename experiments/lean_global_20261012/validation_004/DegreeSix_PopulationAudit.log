@@ -1,0 +1,92 @@
+@DegreeSix.Partitions.uniform_energy_eq : ∀ {I : Type u_1} {C : Type u_2} [inst : Fintype I] [inst_1 : Fintype C]
+  [inst_2 : DecidableEq C] {u : Fin 2 → C → ℝ} {allowed : Fin 2 → C → C → C → Prop} {g : Fin 3 → I → C}
+  {β : DegreeSix.Populations.CategoryWeights C},
+  DegreeSix.Populations.Feasible u allowed (fun t => DegreeSix.Partitions.count (g t)) β →
+    (∀ (c : C), u 0 c + u 1 c = 1) →
+      ∀ (δ : C → ℝ),
+        (DegreeSix.Partitions.labeledEnergy (DegreeSix.Partitions.uniformLift g β) fun t i => δ (g t i)) =
+          DegreeSix.Partitions.populationEnergy δ (fun t => DegreeSix.Partitions.count (g t)) β
+@DegreeSix.Partitions.population_certificate_iff : ∀ {I : Type u_1} {C : Type u_2} [inst : Fintype I]
+  [inst_1 : Fintype C] [inst_2 : DecidableEq C] (u : Fin 2 → C → ℝ) (allowed : Fin 2 → C → C → C → Prop)
+  (g : Fin 3 → I → C),
+  (∀ (c : C), u 0 c + u 1 c = 1) →
+    ∀ (δ : C → ℝ) (R : ℝ),
+      (∃ B,
+          DegreeSix.Partitions.LabeledFeasible u allowed g B ∧
+            ∀ (p : DegreeSix.Populations.Population I),
+              DegreeSix.Partitions.labeledObjective B (fun t i => δ (g t i)) p ≤ R) ↔
+        DegreeSix.Populations.Certificate u allowed δ (fun t => DegreeSix.Partitions.count (g t)) R
+@DegreeSix.Partitions.replication_certificate_iff : ∀ {I : Type u_1} {C : Type u_2} [inst : Fintype I] [Fintype C]
+  [DecidableEq C] (u : Fin 2 → C → ℝ) (allowed : Fin 2 → C → C → C → Prop) (g : Fin 3 → I → C),
+  (∀ (c : C), u 0 c + u 1 c = 1) →
+    ∀ (δ : C → ℝ) (R : ℝ) (s : ℕ),
+      0 < s →
+        ((∃ B,
+            DegreeSix.Partitions.LabeledFeasible u allowed (DegreeSix.Partitions.cloneMap g s) B ∧
+              ∀ (p : DegreeSix.Populations.Population (I × Fin s)),
+                DegreeSix.Partitions.labeledObjective B (fun t i => δ (g t i.1)) p ≤ ↑s * R) ↔
+          ∃ B,
+            DegreeSix.Partitions.LabeledFeasible u allowed g B ∧
+              ∀ (p : DegreeSix.Populations.Population I),
+                DegreeSix.Partitions.labeledObjective B (fun t i => δ (g t i)) p ≤ R)
+@DegreeSix.Partitions.d6_population_candidate : ∀ {t : ℝ},
+  t ∈ Set.Ioo DegreeSix.lower DegreeSix.upper →
+    DegreeSix.Populations.Certificate DegreeSix.Coupling.categoryTarget DegreeSix.Coupling.categoryAllowed
+      DegreeSix.Coupling.categoryCharge (fun mode c => ↑(DegreeSix.Coupling.population mode c))
+      (DegreeSix.pencilEnergy t)
+@DegreeSix.Partitions.d6_population_lower_bound : ∀ {t : ℝ},
+  t ∈ Set.Ioo DegreeSix.lower DegreeSix.upper →
+    (Polynomial.aeval t) DegreeSix.thetaPoly = 0 →
+      ∀ {β : DegreeSix.Populations.CategoryWeights (Fin 4)},
+        DegreeSix.Populations.Feasible DegreeSix.Coupling.categoryTarget DegreeSix.Coupling.categoryAllowed
+            (fun mode => DegreeSix.Partitions.count (DegreeSix.Coupling.category mode)) β →
+          ↑(DegreeSix.pencilEnergy t) ≤
+            DegreeSix.Partitions.populationEnergy DegreeSix.Coupling.categoryCharge
+              (fun mode => DegreeSix.Partitions.count (DegreeSix.Coupling.category mode)) β
+'DegreeSix.Partitions.sum_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.sum_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.sum_fibers_dependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.aggregate_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.aggregate_objective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.margin_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.aggregate_margin_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.aggregate_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.aggregate_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.aggregate_energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.aggregate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.count_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.count_pos_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.count_mul_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.average_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.average_one_of_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.uniform_product_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.uniform_product_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.cell_le_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.feasible_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.aggregate_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.uniform_margin_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.uniform_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.variance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.variance_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.supported_counts_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.uniform_product_test_with' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.uniform_square_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.dispersion_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.linear_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.sum_margin_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.all_layer_variances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.uniform_objective_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.uniform_objective_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.uniform_energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.population_certificate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.count_eq_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.count_clone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.clone_population' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.certificate_smul_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.replication_certificate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.d6_feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.d6_population_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.d6_targets_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.d6_objective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.d6_population_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.d6_population_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

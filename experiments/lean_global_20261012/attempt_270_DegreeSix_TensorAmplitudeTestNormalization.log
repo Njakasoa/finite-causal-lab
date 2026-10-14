@@ -1,0 +1,348 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAmplitudeTestNormalization.lean:68:14: error: don't know how to synthesize implicit argument `a`
+  @Tendsto.add ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instAdd
+    (IsTopologicalRing.toIsSemitopologicalRing ℝ).toContinuousAdd ι (fun x => ?m.508 + ?m.523 * (↑(q x))⁻¹ ^ 4 * V x)
+    (fun x => (↑(q x))⁻¹ ^ 6 * T x) l (?m.508 + ?m.523 * 0 ^ 4 * weightedSquare (β r) (x r))
+    (0 ^ 6 * weightedThird (β r) (x r))
+    (Tendsto.add tendsto_const_nhds (Tendsto.mul (Tendsto.mul tendsto_const_nhds (Tendsto.pow hi 4)) hV))
+    (Tendsto.mul (Tendsto.pow hi 6) hT)
+context:
+ι : Type u_1
+l : Filter ι
+q : ι → ℕ
+hq : Tendsto q l atTop
+y w : ι → Potential
+β x : Potential
+hy : ∀ᶠ (n : ι) in l, y n ∈ unitDomain
+hc : ∀ᶠ (n : ι) in l, ∀ (r : Fin 3), ∑ i, y n r i ^ 3 * w n r i = 0
+hβ : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => y n r i ^ 3) l (𝓝 (β r i))
+hw : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => w n r i) l (𝓝 (x r i))
+r : Fin 3
+V : ι → ℝ := ⋯
+T : ι → ℝ := ⋯
+hV : Tendsto V l (𝓝 (weightedSquare (β r) (x r)))
+hT : Tendsto T l (𝓝 (weightedThird (β r) (x r)))
+hi : Tendsto (fun n => (↑(q n))⁻¹) l (𝓝 0)
+he :
+  (fun n => vectorCubeMass (amplitudeTest (q n) (y n) (w n) r)) =ᶠ[l] fun n =>
+    1 + 3 * (↑(q n))⁻¹ ^ 4 * V n + (↑(q n))⁻¹ ^ 6 * T n
+he4 :
+  (fun n => ↑(q n) ^ 4 * (vectorCubeMass (amplitudeTest (q n) (y n) (w n) r) - 1)) =ᶠ[l] fun n =>
+    3 * V n + (↑(q n))⁻¹ ^ 2 * T n
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAmplitudeTestNormalization.lean:68:14: error: don't know how to synthesize implicit argument `f`
+  @Tendsto.add ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instAdd
+    (IsTopologicalRing.toIsSemitopologicalRing ℝ).toContinuousAdd ι (fun x => ?m.508 + ?m.523 * (↑(q x))⁻¹ ^ 4 * V x)
+    (fun x => (↑(q x))⁻¹ ^ 6 * T x) l (?m.508 + ?m.523 * 0 ^ 4 * weightedSquare (β r) (x r))
+    (0 ^ 6 * weightedThird (β r) (x r))
+    (Tendsto.add tendsto_const_nhds (Tendsto.mul (Tendsto.mul tendsto_const_nhds (Tendsto.pow hi 4)) hV))
+    (Tendsto.mul (Tendsto.pow hi 6) hT)
+context:
+ι : Type u_1
+l : Filter ι
+q : ι → ℕ
+hq : Tendsto q l atTop
+y w : ι → Potential
+β x : Potential
+hy : ∀ᶠ (n : ι) in l, y n ∈ unitDomain
+hc : ∀ᶠ (n : ι) in l, ∀ (r : Fin 3), ∑ i, y n r i ^ 3 * w n r i = 0
+hβ : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => y n r i ^ 3) l (𝓝 (β r i))
+hw : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => w n r i) l (𝓝 (x r i))
+r : Fin 3
+V : ι → ℝ := ⋯
+T : ι → ℝ := ⋯
+hV : Tendsto V l (𝓝 (weightedSquare (β r) (x r)))
+hT : Tendsto T l (𝓝 (weightedThird (β r) (x r)))
+hi : Tendsto (fun n => (↑(q n))⁻¹) l (𝓝 0)
+he :
+  (fun n => vectorCubeMass (amplitudeTest (q n) (y n) (w n) r)) =ᶠ[l] fun n =>
+    1 + 3 * (↑(q n))⁻¹ ^ 4 * V n + (↑(q n))⁻¹ ^ 6 * T n
+he4 :
+  (fun n => ↑(q n) ^ 4 * (vectorCubeMass (amplitudeTest (q n) (y n) (w n) r) - 1)) =ᶠ[l] fun n =>
+    3 * V n + (↑(q n))⁻¹ ^ 2 * T n
+⊢ ι → ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAmplitudeTestNormalization.lean:68:15: error: don't know how to synthesize implicit argument `b`
+  @Tendsto.add ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instAdd
+    (IsTopologicalRing.toIsSemitopologicalRing ℝ).toContinuousAdd ι (fun x => ?m.508)
+    (fun x => ?m.523 * (↑(q x))⁻¹ ^ 4 * V x) l ?m.508 (?m.523 * 0 ^ 4 * weightedSquare (β r) (x r)) tendsto_const_nhds
+    (Tendsto.mul (Tendsto.mul tendsto_const_nhds (Tendsto.pow hi 4)) hV)
+context:
+ι : Type u_1
+l : Filter ι
+q : ι → ℕ
+hq : Tendsto q l atTop
+y w : ι → Potential
+β x : Potential
+hy : ∀ᶠ (n : ι) in l, y n ∈ unitDomain
+hc : ∀ᶠ (n : ι) in l, ∀ (r : Fin 3), ∑ i, y n r i ^ 3 * w n r i = 0
+hβ : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => y n r i ^ 3) l (𝓝 (β r i))
+hw : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => w n r i) l (𝓝 (x r i))
+r : Fin 3
+V : ι → ℝ := ⋯
+T : ι → ℝ := ⋯
+hV : Tendsto V l (𝓝 (weightedSquare (β r) (x r)))
+hT : Tendsto T l (𝓝 (weightedThird (β r) (x r)))
+hi : Tendsto (fun n => (↑(q n))⁻¹) l (𝓝 0)
+he :
+  (fun n => vectorCubeMass (amplitudeTest (q n) (y n) (w n) r)) =ᶠ[l] fun n =>
+    1 + 3 * (↑(q n))⁻¹ ^ 4 * V n + (↑(q n))⁻¹ ^ 6 * T n
+he4 :
+  (fun n => ↑(q n) ^ 4 * (vectorCubeMass (amplitudeTest (q n) (y n) (w n) r) - 1)) =ᶠ[l] fun n =>
+    3 * V n + (↑(q n))⁻¹ ^ 2 * T n
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAmplitudeTestNormalization.lean:68:15: error: don't know how to synthesize implicit argument `a`
+  @Tendsto.add ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instAdd
+    (IsTopologicalRing.toIsSemitopologicalRing ℝ).toContinuousAdd ι (fun x => ?m.508)
+    (fun x => ?m.523 * (↑(q x))⁻¹ ^ 4 * V x) l ?m.508 (?m.523 * 0 ^ 4 * weightedSquare (β r) (x r)) tendsto_const_nhds
+    (Tendsto.mul (Tendsto.mul tendsto_const_nhds (Tendsto.pow hi 4)) hV)
+context:
+ι : Type u_1
+l : Filter ι
+q : ι → ℕ
+hq : Tendsto q l atTop
+y w : ι → Potential
+β x : Potential
+hy : ∀ᶠ (n : ι) in l, y n ∈ unitDomain
+hc : ∀ᶠ (n : ι) in l, ∀ (r : Fin 3), ∑ i, y n r i ^ 3 * w n r i = 0
+hβ : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => y n r i ^ 3) l (𝓝 (β r i))
+hw : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => w n r i) l (𝓝 (x r i))
+r : Fin 3
+V : ι → ℝ := ⋯
+T : ι → ℝ := ⋯
+hV : Tendsto V l (𝓝 (weightedSquare (β r) (x r)))
+hT : Tendsto T l (𝓝 (weightedThird (β r) (x r)))
+hi : Tendsto (fun n => (↑(q n))⁻¹) l (𝓝 0)
+he :
+  (fun n => vectorCubeMass (amplitudeTest (q n) (y n) (w n) r)) =ᶠ[l] fun n =>
+    1 + 3 * (↑(q n))⁻¹ ^ 4 * V n + (↑(q n))⁻¹ ^ 6 * T n
+he4 :
+  (fun n => ↑(q n) ^ 4 * (vectorCubeMass (amplitudeTest (q n) (y n) (w n) r) - 1)) =ᶠ[l] fun n =>
+    3 * V n + (↑(q n))⁻¹ ^ 2 * T n
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAmplitudeTestNormalization.lean:68:15: error: don't know how to synthesize implicit argument `g`
+  @Tendsto.add ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instAdd
+    (IsTopologicalRing.toIsSemitopologicalRing ℝ).toContinuousAdd ι (fun x => ?m.508)
+    (fun x => ?m.523 * (↑(q x))⁻¹ ^ 4 * V x) l ?m.508 (?m.523 * 0 ^ 4 * weightedSquare (β r) (x r)) tendsto_const_nhds
+    (Tendsto.mul (Tendsto.mul tendsto_const_nhds (Tendsto.pow hi 4)) hV)
+context:
+ι : Type u_1
+l : Filter ι
+q : ι → ℕ
+hq : Tendsto q l atTop
+y w : ι → Potential
+β x : Potential
+hy : ∀ᶠ (n : ι) in l, y n ∈ unitDomain
+hc : ∀ᶠ (n : ι) in l, ∀ (r : Fin 3), ∑ i, y n r i ^ 3 * w n r i = 0
+hβ : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => y n r i ^ 3) l (𝓝 (β r i))
+hw : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => w n r i) l (𝓝 (x r i))
+r : Fin 3
+V : ι → ℝ := ⋯
+T : ι → ℝ := ⋯
+hV : Tendsto V l (𝓝 (weightedSquare (β r) (x r)))
+hT : Tendsto T l (𝓝 (weightedThird (β r) (x r)))
+hi : Tendsto (fun n => (↑(q n))⁻¹) l (𝓝 0)
+he :
+  (fun n => vectorCubeMass (amplitudeTest (q n) (y n) (w n) r)) =ᶠ[l] fun n =>
+    1 + 3 * (↑(q n))⁻¹ ^ 4 * V n + (↑(q n))⁻¹ ^ 6 * T n
+he4 :
+  (fun n => ↑(q n) ^ 4 * (vectorCubeMass (amplitudeTest (q n) (y n) (w n) r) - 1)) =ᶠ[l] fun n =>
+    3 * V n + (↑(q n))⁻¹ ^ 2 * T n
+⊢ ι → ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAmplitudeTestNormalization.lean:68:15: error: don't know how to synthesize implicit argument `f`
+  @Tendsto.add ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instAdd
+    (IsTopologicalRing.toIsSemitopologicalRing ℝ).toContinuousAdd ι (fun x => ?m.508)
+    (fun x => ?m.523 * (↑(q x))⁻¹ ^ 4 * V x) l ?m.508 (?m.523 * 0 ^ 4 * weightedSquare (β r) (x r)) tendsto_const_nhds
+    (Tendsto.mul (Tendsto.mul tendsto_const_nhds (Tendsto.pow hi 4)) hV)
+context:
+ι : Type u_1
+l : Filter ι
+q : ι → ℕ
+hq : Tendsto q l atTop
+y w : ι → Potential
+β x : Potential
+hy : ∀ᶠ (n : ι) in l, y n ∈ unitDomain
+hc : ∀ᶠ (n : ι) in l, ∀ (r : Fin 3), ∑ i, y n r i ^ 3 * w n r i = 0
+hβ : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => y n r i ^ 3) l (𝓝 (β r i))
+hw : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => w n r i) l (𝓝 (x r i))
+r : Fin 3
+V : ι → ℝ := ⋯
+T : ι → ℝ := ⋯
+hV : Tendsto V l (𝓝 (weightedSquare (β r) (x r)))
+hT : Tendsto T l (𝓝 (weightedThird (β r) (x r)))
+hi : Tendsto (fun n => (↑(q n))⁻¹) l (𝓝 0)
+he :
+  (fun n => vectorCubeMass (amplitudeTest (q n) (y n) (w n) r)) =ᶠ[l] fun n =>
+    1 + 3 * (↑(q n))⁻¹ ^ 4 * V n + (↑(q n))⁻¹ ^ 6 * T n
+he4 :
+  (fun n => ↑(q n) ^ 4 * (vectorCubeMass (amplitudeTest (q n) (y n) (w n) r) - 1)) =ᶠ[l] fun n =>
+    3 * V n + (↑(q n))⁻¹ ^ 2 * T n
+⊢ ι → ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAmplitudeTestNormalization.lean:68:39: error: don't know how to synthesize implicit argument `a`
+  @Tendsto.mul ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instMul
+    instIsTopologicalRingReal.toContinuousMul ι (fun x => ?m.523 * (↑(q x))⁻¹ ^ 4) V l (?m.523 * 0 ^ 4)
+    (weightedSquare (β r) (x r)) (Tendsto.mul tendsto_const_nhds (Tendsto.pow hi 4)) hV
+context:
+ι : Type u_1
+l : Filter ι
+q : ι → ℕ
+hq : Tendsto q l atTop
+y w : ι → Potential
+β x : Potential
+hy : ∀ᶠ (n : ι) in l, y n ∈ unitDomain
+hc : ∀ᶠ (n : ι) in l, ∀ (r : Fin 3), ∑ i, y n r i ^ 3 * w n r i = 0
+hβ : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => y n r i ^ 3) l (𝓝 (β r i))
+hw : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => w n r i) l (𝓝 (x r i))
+r : Fin 3
+V : ι → ℝ := ⋯
+T : ι → ℝ := ⋯
+hV : Tendsto V l (𝓝 (weightedSquare (β r) (x r)))
+hT : Tendsto T l (𝓝 (weightedThird (β r) (x r)))
+hi : Tendsto (fun n => (↑(q n))⁻¹) l (𝓝 0)
+he :
+  (fun n => vectorCubeMass (amplitudeTest (q n) (y n) (w n) r)) =ᶠ[l] fun n =>
+    1 + 3 * (↑(q n))⁻¹ ^ 4 * V n + (↑(q n))⁻¹ ^ 6 * T n
+he4 :
+  (fun n => ↑(q n) ^ 4 * (vectorCubeMass (amplitudeTest (q n) (y n) (w n) r) - 1)) =ᶠ[l] fun n =>
+    3 * V n + (↑(q n))⁻¹ ^ 2 * T n
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAmplitudeTestNormalization.lean:68:39: error: don't know how to synthesize implicit argument `f`
+  @Tendsto.mul ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instMul
+    instIsTopologicalRingReal.toContinuousMul ι (fun x => ?m.523 * (↑(q x))⁻¹ ^ 4) V l (?m.523 * 0 ^ 4)
+    (weightedSquare (β r) (x r)) (Tendsto.mul tendsto_const_nhds (Tendsto.pow hi 4)) hV
+context:
+ι : Type u_1
+l : Filter ι
+q : ι → ℕ
+hq : Tendsto q l atTop
+y w : ι → Potential
+β x : Potential
+hy : ∀ᶠ (n : ι) in l, y n ∈ unitDomain
+hc : ∀ᶠ (n : ι) in l, ∀ (r : Fin 3), ∑ i, y n r i ^ 3 * w n r i = 0
+hβ : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => y n r i ^ 3) l (𝓝 (β r i))
+hw : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => w n r i) l (𝓝 (x r i))
+r : Fin 3
+V : ι → ℝ := ⋯
+T : ι → ℝ := ⋯
+hV : Tendsto V l (𝓝 (weightedSquare (β r) (x r)))
+hT : Tendsto T l (𝓝 (weightedThird (β r) (x r)))
+hi : Tendsto (fun n => (↑(q n))⁻¹) l (𝓝 0)
+he :
+  (fun n => vectorCubeMass (amplitudeTest (q n) (y n) (w n) r)) =ᶠ[l] fun n =>
+    1 + 3 * (↑(q n))⁻¹ ^ 4 * V n + (↑(q n))⁻¹ ^ 6 * T n
+he4 :
+  (fun n => ↑(q n) ^ 4 * (vectorCubeMass (amplitudeTest (q n) (y n) (w n) r) - 1)) =ᶠ[l] fun n =>
+    3 * V n + (↑(q n))⁻¹ ^ 2 * T n
+⊢ ι → ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAmplitudeTestNormalization.lean:68:40: error: don't know how to synthesize implicit argument `a`
+  @Tendsto.mul ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instMul
+    instIsTopologicalRingReal.toContinuousMul ι (fun x => ?m.523) (fun x => (↑(q x))⁻¹ ^ 4) l ?m.523 (0 ^ 4)
+    tendsto_const_nhds (Tendsto.pow hi 4)
+context:
+ι : Type u_1
+l : Filter ι
+q : ι → ℕ
+hq : Tendsto q l atTop
+y w : ι → Potential
+β x : Potential
+hy : ∀ᶠ (n : ι) in l, y n ∈ unitDomain
+hc : ∀ᶠ (n : ι) in l, ∀ (r : Fin 3), ∑ i, y n r i ^ 3 * w n r i = 0
+hβ : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => y n r i ^ 3) l (𝓝 (β r i))
+hw : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => w n r i) l (𝓝 (x r i))
+r : Fin 3
+V : ι → ℝ := ⋯
+T : ι → ℝ := ⋯
+hV : Tendsto V l (𝓝 (weightedSquare (β r) (x r)))
+hT : Tendsto T l (𝓝 (weightedThird (β r) (x r)))
+hi : Tendsto (fun n => (↑(q n))⁻¹) l (𝓝 0)
+he :
+  (fun n => vectorCubeMass (amplitudeTest (q n) (y n) (w n) r)) =ᶠ[l] fun n =>
+    1 + 3 * (↑(q n))⁻¹ ^ 4 * V n + (↑(q n))⁻¹ ^ 6 * T n
+he4 :
+  (fun n => ↑(q n) ^ 4 * (vectorCubeMass (amplitudeTest (q n) (y n) (w n) r) - 1)) =ᶠ[l] fun n =>
+    3 * V n + (↑(q n))⁻¹ ^ 2 * T n
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAmplitudeTestNormalization.lean:68:40: error: don't know how to synthesize implicit argument `f`
+  @Tendsto.mul ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instMul
+    instIsTopologicalRingReal.toContinuousMul ι (fun x => ?m.523) (fun x => (↑(q x))⁻¹ ^ 4) l ?m.523 (0 ^ 4)
+    tendsto_const_nhds (Tendsto.pow hi 4)
+context:
+ι : Type u_1
+l : Filter ι
+q : ι → ℕ
+hq : Tendsto q l atTop
+y w : ι → Potential
+β x : Potential
+hy : ∀ᶠ (n : ι) in l, y n ∈ unitDomain
+hc : ∀ᶠ (n : ι) in l, ∀ (r : Fin 3), ∑ i, y n r i ^ 3 * w n r i = 0
+hβ : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => y n r i ^ 3) l (𝓝 (β r i))
+hw : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => w n r i) l (𝓝 (x r i))
+r : Fin 3
+V : ι → ℝ := ⋯
+T : ι → ℝ := ⋯
+hV : Tendsto V l (𝓝 (weightedSquare (β r) (x r)))
+hT : Tendsto T l (𝓝 (weightedThird (β r) (x r)))
+hi : Tendsto (fun n => (↑(q n))⁻¹) l (𝓝 0)
+he :
+  (fun n => vectorCubeMass (amplitudeTest (q n) (y n) (w n) r)) =ᶠ[l] fun n =>
+    1 + 3 * (↑(q n))⁻¹ ^ 4 * V n + (↑(q n))⁻¹ ^ 6 * T n
+he4 :
+  (fun n => ↑(q n) ^ 4 * (vectorCubeMass (amplitudeTest (q n) (y n) (w n) r) - 1)) =ᶠ[l] fun n =>
+    3 * V n + (↑(q n))⁻¹ ^ 2 * T n
+⊢ ι → ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAmplitudeTestNormalization.lean:68:59: error: don't know how to synthesize placeholder
+context:
+ι : Type u_1
+l : Filter ι
+q : ι → ℕ
+hq : Tendsto q l atTop
+y w : ι → Potential
+β x : Potential
+hy : ∀ᶠ (n : ι) in l, y n ∈ unitDomain
+hc : ∀ᶠ (n : ι) in l, ∀ (r : Fin 3), ∑ i, y n r i ^ 3 * w n r i = 0
+hβ : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => y n r i ^ 3) l (𝓝 (β r i))
+hw : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => w n r i) l (𝓝 (x r i))
+r : Fin 3
+V : ι → ℝ := ⋯
+T : ι → ℝ := ⋯
+hV : Tendsto V l (𝓝 (weightedSquare (β r) (x r)))
+hT : Tendsto T l (𝓝 (weightedThird (β r) (x r)))
+hi : Tendsto (fun n => (↑(q n))⁻¹) l (𝓝 0)
+he :
+  (fun n => vectorCubeMass (amplitudeTest (q n) (y n) (w n) r)) =ᶠ[l] fun n =>
+    1 + 3 * (↑(q n))⁻¹ ^ 4 * V n + (↑(q n))⁻¹ ^ 6 * T n
+he4 :
+  (fun n => ↑(q n) ^ 4 * (vectorCubeMass (amplitudeTest (q n) (y n) (w n) r) - 1)) =ᶠ[l] fun n =>
+    3 * V n + (↑(q n))⁻¹ ^ 2 * T n
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAmplitudeTestNormalization.lean:68:34: error: don't know how to synthesize placeholder
+context:
+ι : Type u_1
+l : Filter ι
+q : ι → ℕ
+hq : Tendsto q l atTop
+y w : ι → Potential
+β x : Potential
+hy : ∀ᶠ (n : ι) in l, y n ∈ unitDomain
+hc : ∀ᶠ (n : ι) in l, ∀ (r : Fin 3), ∑ i, y n r i ^ 3 * w n r i = 0
+hβ : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => y n r i ^ 3) l (𝓝 (β r i))
+hw : ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => w n r i) l (𝓝 (x r i))
+r : Fin 3
+V : ι → ℝ := ⋯
+T : ι → ℝ := ⋯
+hV : Tendsto V l (𝓝 (weightedSquare (β r) (x r)))
+hT : Tendsto T l (𝓝 (weightedThird (β r) (x r)))
+hi : Tendsto (fun n => (↑(q n))⁻¹) l (𝓝 0)
+he :
+  (fun n => vectorCubeMass (amplitudeTest (q n) (y n) (w n) r)) =ᶠ[l] fun n =>
+    1 + 3 * (↑(q n))⁻¹ ^ 4 * V n + (↑(q n))⁻¹ ^ 6 * T n
+he4 :
+  (fun n => ↑(q n) ^ 4 * (vectorCubeMass (amplitudeTest (q n) (y n) (w n) r) - 1)) =ᶠ[l] fun n =>
+    3 * V n + (↑(q n))⁻¹ ^ 2 * T n
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAmplitudeTestNormalization.lean:68:9: error: failed to infer `have` declaration type
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAmplitudeTestNormalization.lean:123:4: error: `simp` made no progress

@@ -1,0 +1,22 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalPolicyMixture.lean:86:2: error: Type mismatch
+  average_first_table M π i
+has type
+  (bind (tableLaw (π 0)) fun f0 => runLastTwoRandom M π i f0) = transcriptLaw M π i
+but is expected to have type
+  (bind (tableLaw (π 0)) fun a =>
+      bind (tableLaw (π 1)) fun a_1 => bind (tableLaw (π 2)) fun a_2 => runTables M i a a_1 a_2) =
+    transcriptLaw M π i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalPolicyMixture.lean:85:41: warning: This simp argument is unused:
+  average_last_table
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [transcript_assembled_policy, average_middle_table]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalPolicyMixture.lean:85:60: warning: This simp argument is unused:
+  average_middle_table
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [transcript_assembled_policy, average_last_table]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

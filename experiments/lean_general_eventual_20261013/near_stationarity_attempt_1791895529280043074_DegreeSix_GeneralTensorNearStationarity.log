@@ -1,0 +1,50 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorNearStationarity.lean:43:12: error: Type mismatch: After simplification, term
+  ih
+ has type
+  @LE.le ℝ Real.instLE ((x + δ) ^ (k + 1)) (x ^ (k + 1) + ↑(k + 1) * x ^ (k + 1 - 1) * δ + 4 ^ (k + 1 + 1) * δ ^ 2)
+but is expected to have type
+  @LE.le ℝ Real.instLE ((x + δ) ^ (k + 1)) (x ^ (k + 1) + ↑(k + 1) * x ^ k * δ + 4 ^ (k + 2) * δ ^ 2)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorNearStationarity.lean:56:14: error: linarith failed to find a contradiction
+x δ : ℝ
+hx0 : 0 ≤ x
+hx1 : x ≤ 1
+hδ0 : 0 ≤ δ
+hδ1 : δ ≤ 1
+k : ℕ
+ih : (x + δ) ^ (k + 1) ≤ x ^ (k + 1) + ↑(k + 1) * x ^ (k + 1 - 1) * δ + 4 ^ (k + 1 + 1) * δ ^ 2
+hxp0 : 0 ≤ x ^ k
+hxp1 : x ^ k ≤ 1
+hC1 : 0 ≤ 4 ^ (k + 2)
+hkC : ↑(k + 2) ≤ 4 ^ (k + 2)
+ih' : (x + δ) ^ (k + 1) ≤ x ^ (k + 1) + ↑(k + 1) * x ^ k * δ + 4 ^ (k + 2) * δ ^ 2
+hmul : (x + δ) ^ (k + 1) * (x + δ) ≤ (x ^ (k + 1) + ↑(k + 1) * x ^ k * δ + 4 ^ (k + 2) * δ ^ 2) * (x + δ)
+hδsq : 0 ≤ δ ^ 2
+hδcube : δ ^ 3 ≤ δ ^ 2
+hknonneg : 0 ≤ ↑(k + 1)
+a✝ : 4 ^ (k + 2) < ↑(k + 1) * x ^ k
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorNearStationarity.lean:76:14: error: linarith failed to find a contradiction
+x δ : ℝ
+hx0 : 0 ≤ x
+hx1 : x ≤ 1
+hδ0 : 0 ≤ δ
+hδ1 : δ ≤ 1
+k : ℕ
+ih : (x + δ) ^ (k + 1) ≤ x ^ (k + 1) + ↑(k + 1) * x ^ (k + 1 - 1) * δ + 4 ^ (k + 1 + 1) * δ ^ 2
+hxp0 : 0 ≤ x ^ k
+hxp1 : x ^ k ≤ 1
+hC1 : 0 ≤ 4 ^ (k + 2)
+hkC : ↑(k + 2) ≤ 4 ^ (k + 2)
+ih' : (x + δ) ^ (k + 1) ≤ x ^ (k + 1) + ↑(k + 1) * x ^ k * δ + 4 ^ (k + 2) * δ ^ 2
+hmul : (x + δ) ^ (k + 1) * (x + δ) ≤ (x ^ (k + 1) + ↑(k + 1) * x ^ k * δ + 4 ^ (k + 2) * δ ^ 2) * (x + δ)
+hδsq : 0 ≤ δ ^ 2
+hδcube : δ ^ 3 ≤ δ ^ 2
+hrem1 : ↑(k + 1) * x ^ k * δ ^ 2 ≤ 4 ^ (k + 2) * δ ^ 2
+hrem2 : 4 ^ (k + 2) * x * δ ^ 2 ≤ 4 ^ (k + 2) * δ ^ 2
+hrem3 : 4 ^ (k + 2) * δ ^ 3 ≤ 4 ^ (k + 2) * δ ^ 2
+a✝ :
+  x ^ (k + 1 + 1) + ↑(k + 1 + 1) * (x ^ k * x) * δ + 4 ^ (k + 2 + 1) * δ ^ 2 <
+    (x ^ k * x + ↑(k + 1) * x ^ k * δ + 4 ^ (k + 1) * 4 * δ ^ 2) * (x + δ)
+⊢ False
+failed

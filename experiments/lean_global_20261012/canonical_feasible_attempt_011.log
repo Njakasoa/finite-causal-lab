@@ -1,0 +1,14 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBFeasible.lean:275:52: error: unsolved goals
+case «0»
+T m P : ℕ
+A0 A1 : NaturalTensor (Fin T) (Fin m)
+t : Fin T
+i : Fin m
+⊢ (∑ x, if x t = i then ↑(A0 x) / ↑P else 0) = ∑ i_1, (if i_1 t = i then ↑(A0 i_1) else 0) / ↑P
+
+case «1»
+T m P : ℕ
+A0 A1 : NaturalTensor (Fin T) (Fin m)
+t : Fin T
+i : Fin m
+⊢ (∑ x, if x t = i then ↑(A1 x) / ↑P else 0) = ∑ i_1, (if i_1 t = i then ↑(A1 i_1) else 0) / ↑P

@@ -1,0 +1,17 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/FiniteTableLaw.lean:36:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x, ∏ i, ?f i (x i)
+in the target expression
+  (∑ x, ∏ j, (d j).weight (x j) * if j = i then if a = x j then 1 else 0 else 1) = (d i).weight a
+
+I : Type u_1
+A : Type u_2
+inst✝¹ : Fintype I
+inst✝ : Fintype A
+d : I → Distribution A
+i : I
+a : A
+he :
+  ∀ (f : I → A),
+    ((∏ j, (d j).weight (f j)) * if a = f i then 1 else 0) =
+      ∏ j, (d j).weight (f j) * if j = i then if a = f j then 1 else 0 else 1
+⊢ (∑ x, ∏ j, (d j).weight (x j) * if j = i then if a = x j then 1 else 0 else 1) = (d i).weight a

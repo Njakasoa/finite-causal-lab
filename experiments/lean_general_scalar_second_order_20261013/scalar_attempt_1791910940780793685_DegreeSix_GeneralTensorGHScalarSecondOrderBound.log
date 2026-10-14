@@ -1,0 +1,27 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:222:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |?a * ?b|
+in the target expression
+  ∀ (c : ℝ), |M * (A * u + B * v) - c| ≤ |M * (A * u + B * v) - (M * Q + R) * R * w| + |(M * Q + R) * R * w - c|
+
+M R Q C A B u v w d : ℝ
+hM : 0 ≤ M
+hR : 0 ≤ R
+hRM : R ≤ M
+hQ : 1 ≤ Q
+hC : 0 ≤ C
+hd : 0 ≤ d
+hqd : Q * d ≤ 1
+hA : 0 ≤ A
+hB : 0 ≤ B
+hAB : A + B = M * Q + R
+hu : |u| ≤ C * d ^ 3
+hv : |v| ≤ C * d ^ 3
+hw : |w| ≤ C * d ^ 3
+hQpos : 0 < Q
+hN : 0 ≤ M * Q + R
+hNle : M * Q + R ≤ 2 * M * Q
+hMR : M + R ≤ 2 * M
+hS : |A * u + B * v| ≤ (A + B) * C * d ^ 3
+hW : |(M * Q + R) * R * w| ≤ (M * Q + R) * R * C * d ^ 3
+h : ∀ (c : ℝ), |M * (A * u + B * v) - c| ≤ |M * (A * u + B * v) - (M * Q + R) * R * w| + |(M * Q + R) * R * w - c|
+⊢ |M * (A * u + B * v) - (M * Q + R) * R * w| ≤ (M * Q + R) * (M + R) * C * d ^ 3

@@ -1,0 +1,1043 @@
+DegreeSix.Arithmetic.bounded_affine_slope_zero : ∀ (a b C : ℝ) (q : ℕ → ℕ),
+  Filter.Tendsto q Filter.atTop Filter.atTop → (∀ᶠ (n : ℕ) in Filter.atTop, |a * ↑(q n) + b| ≤ C) → a = 0
+'DegreeSix.Arithmetic.bounded_affine_slope_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.affine_zero_rigid : ∀ (a b : ℝ) (q : ℕ → ℕ),
+  Filter.Tendsto q Filter.atTop Filter.atTop → (∀ᶠ (n : ℕ) in Filter.atTop, a * ↑(q n) + b = 0) → a = 0 ∧ b = 0
+'DegreeSix.Arithmetic.affine_zero_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.affine_unit_window_rigid : ∀ (a b : ℝ) (q : ℕ → ℕ),
+  Filter.Tendsto q Filter.atTop Filter.atTop →
+    (∀ᶠ (n : ℕ) in Filter.atTop, a * ↑(q n) + b = ↑(q n) ∨ a * ↑(q n) + b = ↑(q n) + 1) → a = 1 ∧ (b = 0 ∨ b = 1)
+'DegreeSix.Arithmetic.affine_unit_window_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.affine_nonnegative_slope : ∀ (a b : ℝ) (q : ℕ → ℕ),
+  Filter.Tendsto q Filter.atTop Filter.atTop → (∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ a * ↑(q n) + b) → 0 ≤ a
+'DegreeSix.Arithmetic.affine_nonnegative_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.finite_lower_mass_rational : ∀ (m T r q : ℕ),
+  ∃ a, ↑a = DegreeSix.GeneralPopulation.IG.finiteLowerMass m T r q
+'DegreeSix.Arithmetic.finite_lower_mass_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.relaxed_low_degree_rational : ∀ (m T r q : ℕ),
+  ∃ a, ↑a = DegreeSix.GeneralPopulation.IG.relaxedLowDegree m T r q
+'DegreeSix.Arithmetic.relaxed_low_degree_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.relaxed_high_degree_rational : ∀ (m T r q : ℕ),
+  ∃ a, ↑a = DegreeSix.GeneralPopulation.IG.relaxedHighDegree m T r q
+'DegreeSix.Arithmetic.relaxed_high_degree_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.Arithmetic.ig_relaxed_degree_rational : ∀ {m T r q : ℕ} (side : Fin T → Fin m → Fin 2) (t : Fin T)
+  (i : Fin m), ∃ a, ↑a = DegreeSix.GeneralCP.igRelaxedDegree m T r q side t i
+'DegreeSix.Arithmetic.ig_relaxed_degree_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.Arithmetic.cp_seed_charge_rational : ∀ {m T r q : ℕ} {side : Fin T → Fin m → Fin 2} {δ : Fin T → Fin m → ℝ},
+  DegreeSix.GeneralCP.IGProfileFeasible m T r q side δ → ∀ (t : Fin T) (i : Fin m), ∃ a, ↑a = δ t i
+'DegreeSix.Arithmetic.cp_seed_charge_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.cp_seed_charge_mem : ∀ (K : IntermediateField ℚ ℝ) {m T r q : ℕ} {side : Fin T → Fin m → Fin 2}
+  {δ : Fin T → Fin m → ℝ}, DegreeSix.GeneralCP.IGProfileFeasible m T r q side δ → ∀ (t : Fin T) (i : Fin m), δ t i ∈ K
+'DegreeSix.Arithmetic.cp_seed_charge_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.Arithmetic.bounded_quadratic_annihilates_kernel : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] (L : V →ₗ[ℝ] V) (b : V) (R : ℝ),
+  (∀ (p : V), DegreeSix.Arithmetic.quadraticDual L b p ≤ R) → ∀ (v : V), L v = 0 → inner ℝ b v = 0
+'DegreeSix.Arithmetic.bounded_quadratic_annihilates_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.Arithmetic.bounded_quadratic_compatible : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (L : V →ₗ[ℝ] V) (b : V) (R : ℝ),
+  L.IsSymmetric → (∀ (p : V), DegreeSix.Arithmetic.quadraticDual L b p ≤ R) → ∃ p, L p = b
+'DegreeSix.Arithmetic.bounded_quadratic_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.Arithmetic.quadratic_dual_energy_nonneg : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] (L : V →ₗ[ℝ] V) (b : V), 0 ≤ DegreeSix.Arithmetic.quadraticDualEnergy L b
+'DegreeSix.Arithmetic.quadratic_dual_energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.Arithmetic.finite_quadratic_compatible : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (L : V →ₗ[ℝ] V) (b : V),
+  L.IsSymmetric → DegreeSix.Arithmetic.quadraticDualEnergy L b ≠ ⊤ → ∃ p, L p = b
+'DegreeSix.Arithmetic.finite_quadratic_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.Arithmetic.linear_system_descends : ∀ {K : Type u_1} {L : Type u_2} [inst : Field K] [inst_1 : Field L]
+  [inst_2 : Algebra K L] {m : Type u_3} {n : Type u_4} [inst_3 : Fintype n] (A : Matrix m n K) (b : m → K),
+  (∃ x, (A.map ⇑(algebraMap K L)).mulVec x = fun i => (algebraMap K L) (b i)) → ∃ y, A.mulVec y = b
+'DegreeSix.Arithmetic.linear_system_descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.Arithmetic.energy_integer_polynomial_root : ∀ {θ : ℝ},
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+    Polynomial.eval (DegreeSix.pencilEnergy θ) (Polynomial.map (algebraMap ℤ ℝ) DegreeSix.energyZ) = 0
+'DegreeSix.Arithmetic.energy_integer_polynomial_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.Arithmetic.pencil_energy_uniform_rational_separation : ∀ {θ : ℝ},
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+    ∃ κ, 0 < κ ∧ ∀ (x : ℚ), κ / ↑x.den ^ 6 ≤ |DegreeSix.pencilEnergy θ - ↑x|
+'DegreeSix.Arithmetic.pencil_energy_uniform_rational_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.Arithmetic.pencil_energy_height_separation : ∀ {θ : ℝ},
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+    ∃ κ,
+      0 < κ ∧
+        ∀ (N : ℕ),
+          1 ≤ N →
+            ∀ (x : ℚ),
+              x.den ≤ 2025 * (4 * N) ^ 45 → DegreeSix.pencilEnergy θ ≤ ↑x → κ / ↑N ^ 270 ≤ ↑x - DegreeSix.pencilEnergy θ
+'DegreeSix.Arithmetic.pencil_energy_height_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.basis_profile_mem : ∀ {m T : ℕ},
+  0 < T → ∀ (i₀ : Fin m), DegreeSix.GeneralTensor.basisProfile i₀ ∈ DegreeSix.GeneralTensor.unitDomain m T
+'DegreeSix.GeneralTensor.basis_profile_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.unit_domain_nonempty : ∀ {m T : ℕ},
+  0 < m → 0 < T → (DegreeSix.GeneralTensor.unitDomain m T).Nonempty
+'DegreeSix.GeneralTensor.unit_domain_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.unit_domain_closed : ∀ (m T : ℕ), IsClosed (DegreeSix.GeneralTensor.unitDomain m T)
+'DegreeSix.GeneralTensor.unit_domain_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.unit_coordinate_bounds : ∀ {m T : ℕ},
+  0 < T →
+    ∀ {x : DegreeSix.GeneralTensor.Potential m T},
+      x ∈ DegreeSix.GeneralTensor.unitDomain m T → ∀ (t : Fin T) (i : Fin m), 0 ≤ x t i ∧ x t i ≤ 1
+'DegreeSix.GeneralTensor.unit_coordinate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.unit_domain_compact : ∀ {m T : ℕ}, 0 < T → IsCompact (DegreeSix.GeneralTensor.unitDomain m T)
+'DegreeSix.GeneralTensor.unit_domain_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.probability_domain_closed : ∀ (m T : ℕ),
+  IsClosed (DegreeSix.GeneralTensor.probabilityDomain m T)
+'DegreeSix.GeneralTensor.probability_domain_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.probability_coordinate_bounds : ∀ {m T : ℕ} {p : DegreeSix.GeneralTensor.Potential m T},
+  p ∈ DegreeSix.GeneralTensor.probabilityDomain m T → ∀ (t : Fin T) (i : Fin m), 0 ≤ p t i ∧ p t i ≤ 1
+'DegreeSix.GeneralTensor.probability_coordinate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.probability_domain_compact : ∀ (m T : ℕ),
+  IsCompact (DegreeSix.GeneralTensor.probabilityDomain m T)
+'DegreeSix.GeneralTensor.probability_domain_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.evaluate_continuous : ∀ {m T : ℕ} (A : DegreeSix.GeneralTensor.RealTensor m T),
+  Continuous (DegreeSix.GeneralTensor.evaluate A)
+'DegreeSix.GeneralTensor.evaluate_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.norm_maximizer : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (A : DegreeSix.GeneralTensor.RealTensor m T),
+        ∃ x ∈ DegreeSix.GeneralTensor.unitDomain m T,
+          IsMaxOn (DegreeSix.GeneralTensor.evaluate A) (DegreeSix.GeneralTensor.unitDomain m T) x ∧
+            DegreeSix.GeneralTensor.norm A = DegreeSix.GeneralTensor.evaluate A x
+'DegreeSix.GeneralTensor.norm_maximizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.evaluate_le_norm : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (A : DegreeSix.GeneralTensor.RealTensor m T) {x : DegreeSix.GeneralTensor.Potential m T},
+        x ∈ DegreeSix.GeneralTensor.unitDomain m T →
+          DegreeSix.GeneralTensor.evaluate A x ≤ DegreeSix.GeneralTensor.norm A
+'DegreeSix.GeneralTensor.evaluate_le_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.root_power : ∀ {T : ℕ}, 0 < T → ∀ {x : ℝ}, 0 ≤ x → (x ^ T) ^ (↑T)⁻¹ = x
+'DegreeSix.GeneralTensor.root_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.power_root : ∀ {T : ℕ}, 0 < T → ∀ {x : ℝ}, 0 ≤ x → (x ^ (↑T)⁻¹) ^ T = x
+'DegreeSix.GeneralTensor.power_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.power_coordinates_mem : ∀ {m T : ℕ} {x : DegreeSix.GeneralTensor.Potential m T},
+  x ∈ DegreeSix.GeneralTensor.unitDomain m T →
+    DegreeSix.GeneralTensor.powerCoordinates x ∈ DegreeSix.GeneralTensor.probabilityDomain m T
+'DegreeSix.GeneralTensor.power_coordinates_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.root_coordinates_mem : ∀ {m T : ℕ},
+  0 < T →
+    ∀ {p : DegreeSix.GeneralTensor.Potential m T},
+      p ∈ DegreeSix.GeneralTensor.probabilityDomain m T →
+        DegreeSix.GeneralTensor.rootCoordinates p ∈ DegreeSix.GeneralTensor.unitDomain m T
+'DegreeSix.GeneralTensor.root_coordinates_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.root_power_coordinates : ∀ {m T : ℕ},
+  0 < T →
+    ∀ {x : DegreeSix.GeneralTensor.Potential m T},
+      (∀ (t : Fin T) (i : Fin m), 0 ≤ x t i) →
+        DegreeSix.GeneralTensor.rootCoordinates (DegreeSix.GeneralTensor.powerCoordinates x) = x
+'DegreeSix.GeneralTensor.root_power_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.power_root_coordinates : ∀ {m T : ℕ},
+  0 < T →
+    ∀ {p : DegreeSix.GeneralTensor.Potential m T},
+      (∀ (t : Fin T) (i : Fin m), 0 ≤ p t i) →
+        DegreeSix.GeneralTensor.powerCoordinates (DegreeSix.GeneralTensor.rootCoordinates p) = p
+'DegreeSix.GeneralTensor.power_root_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.probability_objective_eq_evaluate : ∀ {m T : ℕ} (A : DegreeSix.GeneralTensor.RealTensor m T)
+  (p : DegreeSix.GeneralTensor.Potential m T),
+  DegreeSix.GeneralTensor.probabilityObjective A p =
+    DegreeSix.GeneralTensor.evaluate A (DegreeSix.GeneralTensor.rootCoordinates p)
+'DegreeSix.GeneralTensor.probability_objective_eq_evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.probability_objective_on_powers : ∀ {m T : ℕ},
+  0 < T →
+    ∀ (A : DegreeSix.GeneralTensor.RealTensor m T) {x : DegreeSix.GeneralTensor.Potential m T},
+      (∀ (t : Fin T) (i : Fin m), 0 ≤ x t i) →
+        DegreeSix.GeneralTensor.probabilityObjective A (DegreeSix.GeneralTensor.powerCoordinates x) =
+          DegreeSix.GeneralTensor.evaluate A x
+'DegreeSix.GeneralTensor.probability_objective_on_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.probability_objective_le_norm : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (A : DegreeSix.GeneralTensor.RealTensor m T) {p : DegreeSix.GeneralTensor.Potential m T},
+        p ∈ DegreeSix.GeneralTensor.probabilityDomain m T →
+          DegreeSix.GeneralTensor.probabilityObjective A p ≤ DegreeSix.GeneralTensor.norm A
+'DegreeSix.GeneralTensor.probability_objective_le_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.probability_norm_attained : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (A : DegreeSix.GeneralTensor.RealTensor m T),
+        ∃ p ∈ DegreeSix.GeneralTensor.probabilityDomain m T,
+          DegreeSix.GeneralTensor.probabilityObjective A p = DegreeSix.GeneralTensor.norm A ∧
+            ∀ z ∈ DegreeSix.GeneralTensor.probabilityDomain m T,
+              DegreeSix.GeneralTensor.probabilityObjective A z ≤ DegreeSix.GeneralTensor.probabilityObjective A p
+'DegreeSix.GeneralTensor.probability_norm_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.probability_sup_eq_norm : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (A : DegreeSix.GeneralTensor.RealTensor m T),
+        sSup (DegreeSix.GeneralTensor.probabilityObjective A '' DegreeSix.GeneralTensor.probabilityDomain m T) =
+          DegreeSix.GeneralTensor.norm A
+'DegreeSix.GeneralTensor.probability_sup_eq_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.integer_probability_sup_eq_norm : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (A : DegreeSix.GeneralTensor.IntegerTensor m T),
+        sSup
+            (DegreeSix.GeneralTensor.probabilityObjective (DegreeSix.GeneralTensor.integerToReal A) ''
+              DegreeSix.GeneralTensor.probabilityDomain m T) =
+          DegreeSix.GeneralTensor.norm (DegreeSix.GeneralTensor.integerToReal A)
+'DegreeSix.GeneralTensor.integer_probability_sup_eq_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.side_count : ∀ (t : Fin 3),
+  ∑ i, ↑(DegreeSix.HistoricalOrbitalCounterexample.side t i) = 4
+'DegreeSix.HistoricalOrbitalCounterexample.side_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.row_count : ∀ (t : Fin 3),
+  ∑ i, DegreeSix.HistoricalOrbitalCounterexample.count t i = 5
+'DegreeSix.HistoricalOrbitalCounterexample.row_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.high_count_total : (∑ t,
+    ∑ i,
+      if DegreeSix.HistoricalOrbitalCounterexample.side t i = 1 then DegreeSix.HistoricalOrbitalCounterexample.count t i
+      else 0) =
+  10
+'DegreeSix.HistoricalOrbitalCounterexample.high_count_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.block_balanced : ∀ (t : Fin 3) (i j : Fin 11),
+  DegreeSix.HistoricalOrbitalCounterexample.side t i = DegreeSix.HistoricalOrbitalCounterexample.side t j →
+    DegreeSix.HistoricalOrbitalCounterexample.count t i ≤ DegreeSix.HistoricalOrbitalCounterexample.count t j + 1
+'DegreeSix.HistoricalOrbitalCounterexample.block_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.profile_degree_nat : ∀ (t : Fin 3) (i : Fin 11),
+  DegreeSix.GeneralCP.igProfileDegree 11 3 4 29 DegreeSix.HistoricalOrbitalCounterexample.side
+      DegreeSix.HistoricalOrbitalCounterexample.profile t i =
+    ↑(DegreeSix.HistoricalOrbitalCounterexample.degreeNat t i)
+'DegreeSix.HistoricalOrbitalCounterexample.profile_degree_nat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.profile_centered : ∀ (t : Fin 3),
+  ∑ i, DegreeSix.HistoricalOrbitalCounterexample.profile t i = 0
+'DegreeSix.HistoricalOrbitalCounterexample.profile_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.profile_high_centered : (∑ t,
+    ∑ i,
+      if DegreeSix.HistoricalOrbitalCounterexample.side t i = 1 then
+        DegreeSix.HistoricalOrbitalCounterexample.profile t i
+      else 0) =
+  0
+'DegreeSix.HistoricalOrbitalCounterexample.profile_high_centered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.profile_quadratic_sum : ∑ t,
+    ∑ i, DegreeSix.HistoricalOrbitalCounterexample.profile t i ^ 2 =
+  157 / 21
+'DegreeSix.HistoricalOrbitalCounterexample.profile_quadratic_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.norm_excess : ∑ t,
+    ∑ i, DegreeSix.HistoricalOrbitalCounterexample.profile t i ^ 2 =
+  3 * (7 * (5 / 21) * (1 - 5 / 21) + 4 * (5 / 6) * (1 - 5 / 6)) + 2
+'DegreeSix.HistoricalOrbitalCounterexample.norm_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.cp_feasible_at_29 : DegreeSix.GeneralCP.IGProfileFeasible 11 3 4 29
+  DegreeSix.HistoricalOrbitalCounterexample.side DegreeSix.HistoricalOrbitalCounterexample.profile
+'DegreeSix.HistoricalOrbitalCounterexample.cp_feasible_at_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.slope_period_42 : ∀ (t : Fin 3) (i : Fin 11),
+  DegreeSix.GeneralPopulation.CP.IntegerValued
+    (DegreeSix.GeneralCP.igVertexSlope 11 3 4 DegreeSix.HistoricalOrbitalCounterexample.side t i * 42)
+'DegreeSix.HistoricalOrbitalCounterexample.slope_period_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.profile_eventually_feasible_mod_42 : ∃ Q,
+  ∀ (q : ℕ),
+    Q ≤ q →
+      q % 42 = 29 →
+        DegreeSix.GeneralCP.IGProfileFeasible 11 3 4 q DegreeSix.HistoricalOrbitalCounterexample.side
+          DegreeSix.HistoricalOrbitalCounterexample.profile
+'DegreeSix.HistoricalOrbitalCounterexample.profile_eventually_feasible_mod_42' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.mode_one_binary : ∀ (i : Fin 11),
+  DegreeSix.HistoricalOrbitalCounterexample.count 1 i ≤ 1
+'DegreeSix.HistoricalOrbitalCounterexample.mode_one_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.mode_one_high : (∑ i,
+    if DegreeSix.HistoricalOrbitalCounterexample.side 1 i = 1 then DegreeSix.HistoricalOrbitalCounterexample.count 1 i
+    else 0) =
+  1
+'DegreeSix.HistoricalOrbitalCounterexample.mode_one_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.moved_row : ∀ (g : DegreeSix.HistoricalOrbitalCounterexample.Move)
+  (t : Fin 3), ∑ i, DegreeSix.HistoricalOrbitalCounterexample.movedCount g t i = 5
+'DegreeSix.HistoricalOrbitalCounterexample.moved_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.moved_mode_one_high : ∀ (g : DegreeSix.HistoricalOrbitalCounterexample.Move),
+  DegreeSix.HistoricalOrbitalCounterexample.respectsSide g →
+    ∀ (t : Fin 3),
+      g.1 t = 1 →
+        (∑ i,
+            if DegreeSix.HistoricalOrbitalCounterexample.side t i = 1 then
+              DegreeSix.HistoricalOrbitalCounterexample.movedCount g t i
+            else 0) =
+          1
+'DegreeSix.HistoricalOrbitalCounterexample.moved_mode_one_high' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.no_minimal_shape_in_orbitope : ∀ (η : Fin 3 → Fin 11 → ℝ),
+  DegreeSix.HistoricalOrbitalCounterexample.MinimalShape η →
+    ¬DegreeSix.HistoricalOrbitalCounterexample.InOrbitalConvexHull η
+'DegreeSix.HistoricalOrbitalCounterexample.no_minimal_shape_in_orbitope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.row_norm_identity : ∀ (u : Fin 11 → ℝ),
+  ∑ i, (u i - DegreeSix.HistoricalOrbitalCounterexample.fractionalPart i) ^ 2 =
+    (∑ i, (u i ^ 2 - u i) + 11 / 21 * ∑ i, u i - 25 / 21 * ∑ i, if ↑i < 4 then u i else 0) + 200 / 63
+'DegreeSix.HistoricalOrbitalCounterexample.row_norm_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.integer_norm_identity : ∀ (n : Fin 3 → Fin 11 → ℤ),
+  (∀ (t : Fin 3), ∑ i, n t i = 5) →
+    (∑ t, ∑ i, if ↑i < 4 then n t i else 0) = 10 →
+      ∑ t, ∑ i, DegreeSix.HistoricalOrbitalCounterexample.integerProfile n t i ^ 2 =
+        115 / 21 + ∑ t, ∑ i, (↑(n t i) ^ 2 - ↑(n t i))
+'DegreeSix.HistoricalOrbitalCounterexample.integer_norm_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.integer_square_gap_nonnegative : ∀ (z : ℤ), 0 ≤ ↑z ^ 2 - ↑z
+'DegreeSix.HistoricalOrbitalCounterexample.integer_square_gap_nonnegative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.integer_minimum_has_minimal_shape : ∀ (n : Fin 3 → Fin 11 → ℤ),
+  (∀ (t : Fin 3), ∑ i, n t i = 5) →
+    (∑ t, ∑ i, if ↑i < 4 then n t i else 0) = 10 →
+      ∑ t, ∑ i, DegreeSix.HistoricalOrbitalCounterexample.integerProfile n t i ^ 2 = 115 / 21 →
+        DegreeSix.HistoricalOrbitalCounterexample.MinimalShape fun t i => ↑(n t i)
+'DegreeSix.HistoricalOrbitalCounterexample.integer_minimum_has_minimal_shape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.moved_profile_eq_permutation : ∀
+  (g : DegreeSix.HistoricalOrbitalCounterexample.Move),
+  DegreeSix.HistoricalOrbitalCounterexample.respectsSide g →
+    ∀ (t : Fin 3) (i : Fin 11),
+      DegreeSix.HistoricalOrbitalCounterexample.movedProfile g t i =
+        DegreeSix.HistoricalOrbitalCounterexample.profile (g.1 t) ((g.2 t) i)
+'DegreeSix.HistoricalOrbitalCounterexample.moved_profile_eq_permutation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.profile_hull_implies_count_hull : ∀ (n : Fin 3 → Fin 11 → ℤ),
+  DegreeSix.HistoricalOrbitalCounterexample.InProfileOrbitalConvexHull
+      (DegreeSix.HistoricalOrbitalCounterexample.integerProfile n) →
+    DegreeSix.HistoricalOrbitalCounterexample.InOrbitalConvexHull fun t i => ↑(n t i)
+'DegreeSix.HistoricalOrbitalCounterexample.profile_hull_implies_count_hull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.no_integer_minimal_profile_in_orbitope : ∀ (n : Fin 3 → Fin 11 → ℤ),
+  (∀ (t : Fin 3), ∑ i, n t i = 5) →
+    (∑ t, ∑ i, if ↑i < 4 then n t i else 0) = 10 →
+      ∑ t, ∑ i, DegreeSix.HistoricalOrbitalCounterexample.integerProfile n t i ^ 2 = 115 / 21 →
+        ¬DegreeSix.HistoricalOrbitalCounterexample.InProfileOrbitalConvexHull
+            (DegreeSix.HistoricalOrbitalCounterexample.integerProfile n)
+'DegreeSix.HistoricalOrbitalCounterexample.no_integer_minimal_profile_in_orbitope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.relaxed_degree_at_29 : ∀ (_t : Fin 3) (i : Fin 11),
+  DegreeSix.GeneralCP.igRelaxedDegree 11 3 4 29 DegreeSix.HistoricalOrbitalCounterexample.side _t i =
+    ↑(DegreeSix.HistoricalOrbitalCounterexample.baseDegree i) +
+      DegreeSix.HistoricalOrbitalCounterexample.fractionalPart i
+'DegreeSix.HistoricalOrbitalCounterexample.relaxed_degree_at_29' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.fractional_row_sum : ∑ i,
+    DegreeSix.HistoricalOrbitalCounterexample.fractionalPart i =
+  5
+'DegreeSix.HistoricalOrbitalCounterexample.fractional_row_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.fractional_high_total : (∑ _t,
+    ∑ i, if ↑i < 4 then DegreeSix.HistoricalOrbitalCounterexample.fractionalPart i else 0) =
+  10
+'DegreeSix.HistoricalOrbitalCounterexample.fractional_high_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.integer_data_of_cp_mod_42 : ∀ (q : ℕ) (δ : Fin 3 → Fin 11 → ℝ),
+  q % 42 = 29 →
+    DegreeSix.GeneralCP.IGProfileFeasible 11 3 4 q DegreeSix.HistoricalOrbitalCounterexample.side δ →
+      ∃ n,
+        (∀ (t : Fin 3) (i : Fin 11), δ t i = DegreeSix.HistoricalOrbitalCounterexample.integerProfile n t i) ∧
+          (∀ (t : Fin 3), ∑ i, n t i = 5) ∧ (∑ t, ∑ i, if ↑i < 4 then n t i else 0) = 10
+'DegreeSix.HistoricalOrbitalCounterexample.integer_data_of_cp_mod_42' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.integer_data_of_cp_at_29 : ∀ (δ : Fin 3 → Fin 11 → ℝ),
+  DegreeSix.GeneralCP.IGProfileFeasible 11 3 4 29 DegreeSix.HistoricalOrbitalCounterexample.side δ →
+    ∃ n,
+      (∀ (t : Fin 3) (i : Fin 11), δ t i = DegreeSix.HistoricalOrbitalCounterexample.integerProfile n t i) ∧
+        (∀ (t : Fin 3), ∑ i, n t i = 5) ∧ (∑ t, ∑ i, if ↑i < 4 then n t i else 0) = 10
+'DegreeSix.HistoricalOrbitalCounterexample.integer_data_of_cp_at_29' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.no_cp_minimal_profile_in_orbitope_mod_42 : ∀ (q : ℕ) (δ : Fin 3 → Fin 11 → ℝ),
+  q % 42 = 29 →
+    DegreeSix.GeneralCP.IGProfileFeasible 11 3 4 q DegreeSix.HistoricalOrbitalCounterexample.side δ →
+      ∑ t, ∑ i, δ t i ^ 2 = 115 / 21 → ¬DegreeSix.HistoricalOrbitalCounterexample.InProfileOrbitalConvexHull δ
+'DegreeSix.HistoricalOrbitalCounterexample.no_cp_minimal_profile_in_orbitope_mod_42' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalOrbitalCounterexample.no_cp_minimal_profile_in_orbitope_at_29 : ∀ (δ : Fin 3 → Fin 11 → ℝ),
+  DegreeSix.GeneralCP.IGProfileFeasible 11 3 4 29 DegreeSix.HistoricalOrbitalCounterexample.side δ →
+    ∑ t, ∑ i, δ t i ^ 2 = 115 / 21 → ¬DegreeSix.HistoricalOrbitalCounterexample.InProfileOrbitalConvexHull δ
+'DegreeSix.HistoricalOrbitalCounterexample.no_cp_minimal_profile_in_orbitope_at_29' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.weights_positive : ∀ (a : Fin 9),
+  0 < DegreeSix.HistoricalVarianceCounterexample.pairWeight a
+'DegreeSix.HistoricalVarianceCounterexample.weights_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.lower_mass : ∑ a, DegreeSix.HistoricalVarianceCounterexample.pairWeight a = 1
+'DegreeSix.HistoricalVarianceCounterexample.lower_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.sign_sq : ∀ (a : Fin 9) (t : Fin 5),
+  DegreeSix.HistoricalVarianceCounterexample.sign a t ^ 2 = 1
+'DegreeSix.HistoricalVarianceCounterexample.sign_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.quadratic_nonneg : ∀ (v : Fin 5 → ℝ),
+  0 ≤ DegreeSix.HistoricalVarianceCounterexample.quadratic v
+'DegreeSix.HistoricalVarianceCounterexample.quadratic_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.pair_cardinality : ∀ (a : Fin 9),
+  ∑ t, ↑(DegreeSix.HistoricalVarianceCounterexample.pairHigh a t) = 2
+'DegreeSix.HistoricalVarianceCounterexample.pair_cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.pair_margins : ∀ (t : Fin 5),
+  ∑ a,
+      DegreeSix.HistoricalVarianceCounterexample.pairWeight a *
+        ↑↑(DegreeSix.HistoricalVarianceCounterexample.pairHigh a t) =
+    2 / 5
+'DegreeSix.HistoricalVarianceCounterexample.pair_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.cells_allowed : ∀ (z : Fin 2 × Fin 9),
+  DegreeSix.HistoricalVarianceCounterexample.allowed z
+'DegreeSix.HistoricalVarianceCounterexample.cells_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.coupling_feasible : DegreeSix.GeneralPopulation.Feasible
+  DegreeSix.HistoricalVarianceCounterexample.cellHigh Prod.fst DegreeSix.HistoricalVarianceCounterexample.expectedMargin
+  DegreeSix.HistoricalVarianceCounterexample.allowed (fun x x_1 => 1)
+  DegreeSix.HistoricalVarianceCounterexample.cellWeight
+'DegreeSix.HistoricalVarianceCounterexample.coupling_feasible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.marked_first_moment : ∑ a,
+    DegreeSix.HistoricalVarianceCounterexample.pairWeight a * DegreeSix.HistoricalVarianceCounterexample.pairMarked a =
+  6 / 5
+'DegreeSix.HistoricalVarianceCounterexample.marked_first_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.marked_second_moment : ∑ a,
+    DegreeSix.HistoricalVarianceCounterexample.pairWeight a *
+      DegreeSix.HistoricalVarianceCounterexample.pairMarked a ^ 2 =
+  8 / 5
+'DegreeSix.HistoricalVarianceCounterexample.marked_second_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.marked_variance : ∑ a,
+    DegreeSix.HistoricalVarianceCounterexample.pairWeight a *
+      (DegreeSix.HistoricalVarianceCounterexample.pairMarked a - 6 / 5) ^ 2 =
+  4 / 25
+'DegreeSix.HistoricalVarianceCounterexample.marked_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.HistoricalVarianceCounterexample.integer_variance_lower : ∀ {A : Type u_1} [inst : Fintype A] (w : A → ℝ)
+  (j : A → ℕ),
+  (∀ (a : A), 0 ≤ w a) → ∑ a, w a = 1 → ∑ a, w a * ↑(j a) = 6 / 5 → 4 / 25 ≤ ∑ a, w a * (↑(j a) - 6 / 5) ^ 2
+'DegreeSix.HistoricalVarianceCounterexample.integer_variance_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.marked_support : ∀ (a : Fin 9),
+  DegreeSix.HistoricalVarianceCounterexample.pairMarked a = 1 ∨
+    DegreeSix.HistoricalVarianceCounterexample.pairMarked a = 2
+'DegreeSix.HistoricalVarianceCounterexample.marked_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.centered_charge : ∑ t, DegreeSix.HistoricalVarianceCounterexample.charge t =
+  0
+'DegreeSix.HistoricalVarianceCounterexample.centered_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.laplace_charge : ∀ (t : Fin 5),
+  DegreeSix.HistoricalVarianceCounterexample.laplace DegreeSix.HistoricalVarianceCounterexample.charge t -
+      67 / 15 * DegreeSix.HistoricalVarianceCounterexample.charge t =
+    ![-2 / 15, 0, 2 / 15, 0, 0] t
+'DegreeSix.HistoricalVarianceCounterexample.laplace_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.not_stationary : DegreeSix.HistoricalVarianceCounterexample.laplace
+    DegreeSix.HistoricalVarianceCounterexample.charge 0 ≠
+  67 / 15 * DegreeSix.HistoricalVarianceCounterexample.charge 0
+'DegreeSix.HistoricalVarianceCounterexample.not_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.rayleigh_quotient : ∑ t,
+    DegreeSix.HistoricalVarianceCounterexample.charge t *
+      DegreeSix.HistoricalVarianceCounterexample.laplace DegreeSix.HistoricalVarianceCounterexample.charge t =
+  67 / 15 * ∑ t, DegreeSix.HistoricalVarianceCounterexample.charge t ^ 2
+'DegreeSix.HistoricalVarianceCounterexample.rayleigh_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.inverse_equation : ∀ (t : Fin 5),
+  DegreeSix.HistoricalVarianceCounterexample.laplace DegreeSix.HistoricalVarianceCounterexample.inverse t =
+    DegreeSix.HistoricalVarianceCounterexample.charge t
+'DegreeSix.HistoricalVarianceCounterexample.inverse_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.inverse_energy : (5 / 24) ^ 2 / 2 *
+    ∑ t, DegreeSix.HistoricalVarianceCounterexample.charge t * DegreeSix.HistoricalVarianceCounterexample.inverse t =
+  3844575 / 658224704
+'DegreeSix.HistoricalVarianceCounterexample.inverse_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.energy_strictly_larger : 3844575 / 658224704 > 25 / 4288
+'DegreeSix.HistoricalVarianceCounterexample.energy_strictly_larger' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.tagged_coupling_feasible : DegreeSix.GeneralPopulation.Feasible
+  DegreeSix.HistoricalVarianceCounterexample.taggedIncidence Prod.fst
+  DegreeSix.HistoricalVarianceCounterexample.taggedMargin DegreeSix.HistoricalVarianceCounterexample.allowed
+  DegreeSix.HistoricalVarianceCounterexample.taggedCount DegreeSix.HistoricalVarianceCounterexample.cellWeight
+'DegreeSix.HistoricalVarianceCounterexample.tagged_coupling_feasible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.objective_completion : ∀ (x : Fin 5 → Fin 5 × Fin 2 → ℝ),
+  DegreeSix.GeneralPopulation.objective DegreeSix.HistoricalVarianceCounterexample.taggedIncidence 5
+      DegreeSix.HistoricalVarianceCounterexample.taggedCharge DegreeSix.HistoricalVarianceCounterexample.taggedCount
+      DegreeSix.HistoricalVarianceCounterexample.cellWeight x =
+    (3844575 / 658224704 -
+        2 *
+          DegreeSix.HistoricalVarianceCounterexample.quadratic fun t =>
+            DegreeSix.HistoricalVarianceCounterexample.oddPart x t -
+              5 / 48 * DegreeSix.HistoricalVarianceCounterexample.inverse t) +
+      2 *
+        ((∑ t, DegreeSix.HistoricalVarianceCounterexample.meanPart x t) ^ 2 -
+          5 * ∑ t, DegreeSix.HistoricalVarianceCounterexample.meanPart x t ^ 2)
+'DegreeSix.HistoricalVarianceCounterexample.objective_completion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.rayleigh_objective : DegreeSix.GeneralPopulation.objective
+    DegreeSix.HistoricalVarianceCounterexample.taggedIncidence 5 DegreeSix.HistoricalVarianceCounterexample.taggedCharge
+    DegreeSix.HistoricalVarianceCounterexample.taggedCount DegreeSix.HistoricalVarianceCounterexample.cellWeight
+    DegreeSix.HistoricalVarianceCounterexample.rayleighPotential =
+  25 / 4288
+'DegreeSix.HistoricalVarianceCounterexample.rayleigh_objective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.objective_witness : DegreeSix.GeneralPopulation.objective
+    DegreeSix.HistoricalVarianceCounterexample.taggedIncidence 5 DegreeSix.HistoricalVarianceCounterexample.taggedCharge
+    DegreeSix.HistoricalVarianceCounterexample.taggedCount DegreeSix.HistoricalVarianceCounterexample.cellWeight
+    DegreeSix.HistoricalVarianceCounterexample.taggedPotential =
+  3844575 / 658224704
+'DegreeSix.HistoricalVarianceCounterexample.objective_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.objective_upper : ∀ (x : Fin 5 → Fin 5 × Fin 2 → ℝ),
+  DegreeSix.GeneralPopulation.objective DegreeSix.HistoricalVarianceCounterexample.taggedIncidence 5
+      DegreeSix.HistoricalVarianceCounterexample.taggedCharge DegreeSix.HistoricalVarianceCounterexample.taggedCount
+      DegreeSix.HistoricalVarianceCounterexample.cellWeight x ≤
+    3844575 / 658224704
+'DegreeSix.HistoricalVarianceCounterexample.objective_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.energy_exact : DegreeSix.GeneralPopulation.energy
+    DegreeSix.HistoricalVarianceCounterexample.taggedIncidence 5 DegreeSix.HistoricalVarianceCounterexample.taggedCharge
+    DegreeSix.HistoricalVarianceCounterexample.taggedCount DegreeSix.HistoricalVarianceCounterexample.cellWeight =
+  3844575 / 658224704
+'DegreeSix.HistoricalVarianceCounterexample.energy_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.variational_energy_exceeds_symmetric_value : 25 / 4288 <
+  DegreeSix.GeneralPopulation.energy DegreeSix.HistoricalVarianceCounterexample.taggedIncidence 5
+    DegreeSix.HistoricalVarianceCounterexample.taggedCharge DegreeSix.HistoricalVarianceCounterexample.taggedCount
+    DegreeSix.HistoricalVarianceCounterexample.cellWeight
+'DegreeSix.HistoricalVarianceCounterexample.variational_energy_exceeds_symmetric_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.HistoricalVarianceCounterexample.variance_and_rayleigh_do_not_determine_optimal_potential : DegreeSix.GeneralPopulation.objective
+    DegreeSix.HistoricalVarianceCounterexample.taggedIncidence 5 DegreeSix.HistoricalVarianceCounterexample.taggedCharge
+    DegreeSix.HistoricalVarianceCounterexample.taggedCount DegreeSix.HistoricalVarianceCounterexample.cellWeight
+    DegreeSix.HistoricalVarianceCounterexample.rayleighPotential <
+  DegreeSix.GeneralPopulation.objective DegreeSix.HistoricalVarianceCounterexample.taggedIncidence 5
+    DegreeSix.HistoricalVarianceCounterexample.taggedCharge DegreeSix.HistoricalVarianceCounterexample.taggedCount
+    DegreeSix.HistoricalVarianceCounterexample.cellWeight DegreeSix.HistoricalVarianceCounterexample.taggedPotential
+'DegreeSix.HistoricalVarianceCounterexample.variance_and_rayleigh_do_not_determine_optimal_potential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.Tensor.margin_affine_tensor : ∀ (a : ℝ) (B C : DegreeSix.Tensor.RealTensor) (r : Fin 3)
+  (i : DegreeSix.Coupling.Labels),
+  DegreeSix.Tensor.margin (fun e => a * B e + C e) r i =
+    a * DegreeSix.Tensor.margin B r i + DegreeSix.Tensor.margin C r i
+'DegreeSix.Tensor.margin_affine_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.near_affine_ray_fixed_structure : ∀ (q : ℕ → ℕ),
+  Filter.Tendsto q Filter.atTop Filter.atTop →
+    ∀ (A : ℕ → DegreeSix.Tensor.IntegerTensor),
+      (∀ (n : ℕ), A n ∈ DegreeSix.Tensor.integerDomain (q n)) →
+        ∀ (B C : DegreeSix.Tensor.RealTensor),
+          (∀ (n : ℕ) (e : DegreeSix.Tensor.Cell), DegreeSix.Tensor.castTensor (A n) e = ↑(q n) * B e + C e) →
+            ∀ (K : ℝ),
+              0 ≤ K →
+                (∀ᶠ (n : ℕ) in Filter.atTop,
+                    DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor (A n)) - DegreeSix.Tensor.relaxedMinimum (q n) ≤
+                      K / ↑(q n) ^ 3) →
+                  ∃ σ,
+                    (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), σ r i ≤ 1) ∧
+                      (∀ (r : Fin 3), ∑ i, σ r i = 10) ∧
+                        (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), DegreeSix.Tensor.margin B r i = 1) ∧
+                          (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), DegreeSix.Tensor.margin C r i = ↑(σ r i)) ∧
+                            (∀ (n : ℕ) (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                                DegreeSix.Tensor.naturalMargin (A n) r i = q n + σ r i) ∧
+                              (∀ (e : DegreeSix.Tensor.Cell), 0 ≤ B e) ∧
+                                ∀ (e : DegreeSix.Tensor.Cell),
+                                  ¬DegreeSix.Tensor.centralTypesCell σ e → B e = 0 ∧ C e = 0
+'DegreeSix.Tensor.near_affine_ray_fixed_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.finite_energy_has_stationary_potential : ∀ (B : DegreeSix.Coupling.Weights)
+  (δ : DegreeSix.Coupling.Potential),
+  DegreeSix.Coupling.Feasible B →
+    DegreeSix.Coupling.centered δ →
+      DegreeSix.Coupling.energy B δ ≠ ⊤ → ∃ p, DegreeSix.Coupling.centered p ∧ DegreeSix.Coupling.laplace B p = δ
+'DegreeSix.Arithmetic.finite_energy_has_stationary_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.stationary_potential_descends : ∀ (K : IntermediateField ℚ ℝ) (B : DegreeSix.Coupling.Weights)
+  (δ p : DegreeSix.Coupling.Potential),
+  (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), B l i j k ∈ K) →
+    (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), δ t i ∈ K) →
+      DegreeSix.Coupling.centered p →
+        DegreeSix.Coupling.laplace B p = δ →
+          ∃ q,
+            (DegreeSix.Coupling.centered fun t i => ↑(q t i)) ∧ (DegreeSix.Coupling.laplace B fun t i => ↑(q t i)) = δ
+'DegreeSix.Arithmetic.stationary_potential_descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.stationary_energy_mem_field : ∀ (K : IntermediateField ℚ ℝ) (B : DegreeSix.Coupling.Weights)
+  (δ p : DegreeSix.Coupling.Potential),
+  (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B l i j k) →
+    (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), B l i j k ∈ K) →
+      (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), δ t i ∈ K) →
+        DegreeSix.Coupling.centered p → DegreeSix.Coupling.laplace B p = δ → DegreeSix.Coupling.dot δ p ∈ K
+'DegreeSix.Arithmetic.stationary_energy_mem_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.pencil_energy_mem_field_of_stationary : ∀ (K : IntermediateField ℚ ℝ)
+  (B : DegreeSix.Coupling.Weights) (δ p : DegreeSix.Coupling.Potential) (θ : ℝ),
+  (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B l i j k) →
+    (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), B l i j k ∈ K) →
+      (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), δ t i ∈ K) →
+        DegreeSix.Coupling.centered p →
+          DegreeSix.Coupling.laplace B p = δ →
+            DegreeSix.Coupling.energy B δ = ↑(DegreeSix.pencilEnergy θ) → DegreeSix.pencilEnergy θ ∈ K
+'DegreeSix.Arithmetic.pencil_energy_mem_field_of_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.degree_six_dvd_optimal_field_of_stationary : ∀ (K : IntermediateField ℚ ℝ) [FiniteDimensional ℚ ↥K]
+  (B : DegreeSix.Coupling.Weights) (δ p : DegreeSix.Coupling.Potential) (θ : ℝ),
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+    (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B l i j k) →
+      (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), B l i j k ∈ K) →
+        (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), δ t i ∈ K) →
+          DegreeSix.Coupling.centered p →
+            DegreeSix.Coupling.laplace B p = δ →
+              DegreeSix.Coupling.energy B δ = ↑(DegreeSix.pencilEnergy θ) → 6 ∣ Module.finrank ℚ ↥K
+'DegreeSix.Arithmetic.degree_six_dvd_optimal_field_of_stationary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.Arithmetic.pencil_energy_mem_field_of_finite_optimal : ∀ (K : IntermediateField ℚ ℝ)
+  (B : DegreeSix.Coupling.Weights) (δ : DegreeSix.Coupling.Potential) (θ : ℝ),
+  DegreeSix.Coupling.Feasible B →
+    (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), B l i j k ∈ K) →
+      DegreeSix.Coupling.centered δ →
+        (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), ∃ a, ↑a = δ t i) →
+          DegreeSix.Coupling.energy B δ = ↑(DegreeSix.pencilEnergy θ) → DegreeSix.pencilEnergy θ ∈ K
+'DegreeSix.Arithmetic.pencil_energy_mem_field_of_finite_optimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.Arithmetic.degree_six_dvd_optimal_coupling_field : ∀ (K : IntermediateField ℚ ℝ) [FiniteDimensional ℚ ↥K]
+  (B : DegreeSix.Coupling.Weights) (δ : DegreeSix.Coupling.Potential) (θ : ℝ),
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+    DegreeSix.Coupling.Feasible B →
+      (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), B l i j k ∈ K) →
+        DegreeSix.Coupling.centered δ →
+          (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), ∃ a, ↑a = δ t i) →
+            DegreeSix.Coupling.energy B δ = ↑(DegreeSix.pencilEnergy θ) → 6 ∣ Module.finrank ℚ ↥K
+'DegreeSix.Arithmetic.degree_six_dvd_optimal_coupling_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.optimal_coupling_has_irrational_cell : ∀ (B : DegreeSix.Coupling.Weights)
+  (δ : DegreeSix.Coupling.Potential) (θ : ℝ),
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+    DegreeSix.Coupling.Feasible B →
+      DegreeSix.Coupling.centered δ →
+        (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), ∃ a, ↑a = δ t i) →
+          DegreeSix.Coupling.energy B δ = ↑(DegreeSix.pencilEnergy θ) → ∃ l i j k, ¬∃ a, ↑a = B l i j k
+'DegreeSix.Arithmetic.optimal_coupling_has_irrational_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.pencil_energy_mem_field_of_cp_seed : ∀ (K : IntermediateField ℚ ℝ) (B : DegreeSix.Coupling.Weights)
+  (δ : DegreeSix.Coupling.Potential) (θ : ℝ) (q : ℕ) (side : Fin 3 → DegreeSix.Coupling.Labels → Fin 2),
+  (∀ (t : Fin 3), ∑ i, ↑(side t i) = 10) →
+    96 ≤ q →
+      DegreeSix.GeneralCP.IGProfileFeasible 16 3 10 q side δ →
+        DegreeSix.Coupling.Feasible B →
+          (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), B l i j k ∈ K) →
+            DegreeSix.Coupling.energy B δ = ↑(DegreeSix.pencilEnergy θ) → DegreeSix.pencilEnergy θ ∈ K
+'DegreeSix.Arithmetic.pencil_energy_mem_field_of_cp_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.coupling_cell_mem_field : ∀ (B : DegreeSix.Coupling.Weights) (l : Fin 2)
+  (i j k : DegreeSix.Coupling.Labels), B l i j k ∈ DegreeSix.Arithmetic.couplingCellField B
+'DegreeSix.Arithmetic.coupling_cell_mem_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.coupling_cell_field_finite : ∀ (B : DegreeSix.Coupling.Weights),
+  (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), IsAlgebraic ℚ (B l i j k)) →
+    FiniteDimensional ℚ ↥(DegreeSix.Arithmetic.couplingCellField B)
+'DegreeSix.Arithmetic.coupling_cell_field_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.degree_six_dvd_optimal_coupling_cell_field : ∀ (B : DegreeSix.Coupling.Weights)
+  (δ : DegreeSix.Coupling.Potential) (θ : ℝ),
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+    DegreeSix.Coupling.Feasible B →
+      (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), IsAlgebraic ℚ (B l i j k)) →
+        DegreeSix.Coupling.centered δ →
+          (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), ∃ a, ↑a = δ t i) →
+            DegreeSix.Coupling.energy B δ = ↑(DegreeSix.pencilEnergy θ) →
+              6 ∣ Module.finrank ℚ ↥(DegreeSix.Arithmetic.couplingCellField B)
+'DegreeSix.Arithmetic.degree_six_dvd_optimal_coupling_cell_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.Arithmetic.degree_six_dvd_optimal_cp_coupling_cell_field : ∀ (B : DegreeSix.Coupling.Weights)
+  (δ : DegreeSix.Coupling.Potential) (θ : ℝ) (q : ℕ) (side : Fin 3 → DegreeSix.Coupling.Labels → Fin 2),
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+    (∀ (t : Fin 3), ∑ i, ↑(side t i) = 10) →
+      96 ≤ q →
+        DegreeSix.GeneralCP.IGProfileFeasible 16 3 10 q side δ →
+          DegreeSix.Coupling.Feasible B →
+            (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), IsAlgebraic ℚ (B l i j k)) →
+              DegreeSix.Coupling.energy B δ = ↑(DegreeSix.pencilEnergy θ) →
+                6 ∣ Module.finrank ℚ ↥(DegreeSix.Arithmetic.couplingCellField B)
+'DegreeSix.Arithmetic.degree_six_dvd_optimal_cp_coupling_cell_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.Arithmetic.spatial_cell_mem_field : ∀ (B : DegreeSix.Coupling.Weights) (i j k : DegreeSix.Coupling.Labels),
+  DegreeSix.Arithmetic.spatialCell B i j k ∈ DegreeSix.Arithmetic.spatialCellField B
+'DegreeSix.Arithmetic.spatial_cell_mem_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.coupling_cell_mem_spatial_field : ∀ (B : DegreeSix.Coupling.Weights),
+  DegreeSix.Coupling.Feasible B →
+    ∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), B l i j k ∈ DegreeSix.Arithmetic.spatialCellField B
+'DegreeSix.Arithmetic.coupling_cell_mem_spatial_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.coupling_cell_field_eq_spatial_cell_field : ∀ (B : DegreeSix.Coupling.Weights),
+  DegreeSix.Coupling.Feasible B → DegreeSix.Arithmetic.couplingCellField B = DegreeSix.Arithmetic.spatialCellField B
+'DegreeSix.Arithmetic.coupling_cell_field_eq_spatial_cell_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.Arithmetic.layer_cell_algebraic_of_spatial : ∀ (B : DegreeSix.Coupling.Weights),
+  DegreeSix.Coupling.Feasible B →
+    (∀ (i j k : DegreeSix.Coupling.Labels), IsAlgebraic ℚ (DegreeSix.Arithmetic.spatialCell B i j k)) →
+      ∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), IsAlgebraic ℚ (B l i j k)
+'DegreeSix.Arithmetic.layer_cell_algebraic_of_spatial' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.pencil_energy_field_le_optimal_spatial_cell_field : ∀ (B : DegreeSix.Coupling.Weights)
+  (δ : DegreeSix.Coupling.Potential) (θ : ℝ),
+  DegreeSix.Coupling.Feasible B →
+    DegreeSix.Coupling.centered δ →
+      (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), ∃ a, ↑a = δ t i) →
+        DegreeSix.Coupling.energy B δ = ↑(DegreeSix.pencilEnergy θ) →
+          ℚ⟮DegreeSix.pencilEnergy θ⟯ ≤ DegreeSix.Arithmetic.spatialCellField B
+'DegreeSix.Arithmetic.pencil_energy_field_le_optimal_spatial_cell_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.Arithmetic.degree_six_dvd_optimal_spatial_cell_field : ∀ (B : DegreeSix.Coupling.Weights)
+  (δ : DegreeSix.Coupling.Potential) (θ : ℝ),
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+    DegreeSix.Coupling.Feasible B →
+      (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), IsAlgebraic ℚ (B l i j k)) →
+        DegreeSix.Coupling.centered δ →
+          (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), ∃ a, ↑a = δ t i) →
+            DegreeSix.Coupling.energy B δ = ↑(DegreeSix.pencilEnergy θ) →
+              6 ∣ Module.finrank ℚ ↥(DegreeSix.Arithmetic.spatialCellField B)
+'DegreeSix.Arithmetic.degree_six_dvd_optimal_spatial_cell_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.Arithmetic.degree_six_dvd_optimal_cp_spatial_cell_field : ∀ (B : DegreeSix.Coupling.Weights)
+  (δ : DegreeSix.Coupling.Potential) (θ : ℝ) (q : ℕ) (side : Fin 3 → DegreeSix.Coupling.Labels → Fin 2),
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+    (∀ (t : Fin 3), ∑ i, ↑(side t i) = 10) →
+      96 ≤ q →
+        DegreeSix.GeneralCP.IGProfileFeasible 16 3 10 q side δ →
+          DegreeSix.Coupling.Feasible B →
+            (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), IsAlgebraic ℚ (B l i j k)) →
+              DegreeSix.Coupling.energy B δ = ↑(DegreeSix.pencilEnergy θ) →
+                6 ∣ Module.finrank ℚ ↥(DegreeSix.Arithmetic.spatialCellField B)
+'DegreeSix.Arithmetic.degree_six_dvd_optimal_cp_spatial_cell_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.Arithmetic.optimal_coupling_has_irrational_spatial_cell : ∀ (B : DegreeSix.Coupling.Weights)
+  (δ : DegreeSix.Coupling.Potential) (θ : ℝ),
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+    DegreeSix.Coupling.Feasible B →
+      DegreeSix.Coupling.centered δ →
+        (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), ∃ a, ↑a = δ t i) →
+          DegreeSix.Coupling.energy B δ = ↑(DegreeSix.pencilEnergy θ) →
+            ∃ i j k, ¬∃ a, ↑a = DegreeSix.Arithmetic.spatialCell B i j k
+'DegreeSix.Arithmetic.optimal_coupling_has_irrational_spatial_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.Arithmetic.eventual_cp_optimal_spatial_field : ∀ (P s : ℕ) (side : Fin 3 → DegreeSix.Coupling.Labels → Fin 2)
+  (δ : DegreeSix.Coupling.Potential) (B : DegreeSix.Coupling.Weights) (θ : ℝ),
+  0 < P →
+    s < P →
+      (∀ (t : Fin 3), ∑ i, ↑(side t i) = 10) →
+        DegreeSix.GeneralPopulation.PBGeneral.EventuallyCP 16 3 10 P s side δ →
+          (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+            DegreeSix.Coupling.Feasible B →
+              DegreeSix.Coupling.energy B δ = ↑(DegreeSix.pencilEnergy θ) →
+                ℚ⟮DegreeSix.pencilEnergy θ⟯ ≤ DegreeSix.Arithmetic.spatialCellField B ∧
+                  (∃ i j k, ¬∃ a, ↑a = DegreeSix.Arithmetic.spatialCell B i j k) ∧
+                    ((∀ (i j k : DegreeSix.Coupling.Labels), IsAlgebraic ℚ (DegreeSix.Arithmetic.spatialCell B i j k)) →
+                      6 ∣ Module.finrank ℚ ↥(DegreeSix.Arithmetic.spatialCellField B))
+'DegreeSix.Arithmetic.eventual_cp_optimal_spatial_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.weighted_tensor_nonnegative : ∀ {m T : ℕ} {A : DegreeSix.GeneralTensor.RealTensor m T},
+  (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ A e) →
+    ∀ {v : DegreeSix.GeneralTensor.Potential m T},
+      (∀ (t : Fin T) (i : Fin m), 0 ≤ v t i) →
+        ∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ DegreeSix.GeneralTensor.weightedTensor A v e
+'DegreeSix.GeneralTensor.weighted_tensor_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.weighted_evaluate : ∀ {m T : ℕ} (A : DegreeSix.GeneralTensor.RealTensor m T)
+  (v x : DegreeSix.GeneralTensor.Potential m T),
+  (∀ (t : Fin T) (i : Fin m), 0 < v t i) →
+    DegreeSix.GeneralTensor.evaluate (DegreeSix.GeneralTensor.weightedTensor A v)
+        (DegreeSix.GeneralTensor.dividePotential x v) =
+      DegreeSix.GeneralTensor.evaluate A x
+'DegreeSix.GeneralTensor.weighted_evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.product_le_average_powers : ∀ {T : ℕ},
+  0 < T → ∀ (w : Fin T → ℝ), (∀ (t : Fin T), 0 ≤ w t) → ↑T * ∏ t, w t ≤ ∑ t, w t ^ T
+'DegreeSix.GeneralTensor.product_le_average_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.margin_power_test : ∀ {m T : ℕ} (C : DegreeSix.GeneralTensor.RealTensor m T)
+  (w : DegreeSix.GeneralTensor.Potential m T),
+  ∑ t, ∑ i, DegreeSix.GeneralTensor.margin C t i * w t i ^ T = ∑ e, C e * ∑ t, w t (e t) ^ T
+'DegreeSix.GeneralTensor.margin_power_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.weighted_norm_le : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ {A : DegreeSix.GeneralTensor.RealTensor m T},
+        (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ A e) →
+          ∀ (v : DegreeSix.GeneralTensor.Potential m T),
+            (∀ (t : Fin T) (i : Fin m), 0 < v t i) →
+              ∀ (R : ℝ),
+                (∀ (t : Fin T) (i : Fin m),
+                    DegreeSix.GeneralTensor.margin (DegreeSix.GeneralTensor.weightedTensor A v) t i ≤ R * v t i ^ T) →
+                  DegreeSix.GeneralTensor.norm A ≤ R
+'DegreeSix.GeneralTensor.weighted_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.weighted_norm_eq : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ {A : DegreeSix.GeneralTensor.RealTensor m T},
+        (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ A e) →
+          ∀ (v : DegreeSix.GeneralTensor.Potential m T),
+            (∀ (t : Fin T) (i : Fin m), 0 < v t i) →
+              v ∈ DegreeSix.GeneralTensor.unitDomain m T →
+                ∀ (R : ℝ),
+                  (∀ (t : Fin T) (i : Fin m),
+                      DegreeSix.GeneralTensor.margin (DegreeSix.GeneralTensor.weightedTensor A v) t i ≤ R * v t i ^ T) →
+                    DegreeSix.GeneralTensor.evaluate A v = R → DegreeSix.GeneralTensor.norm A = R
+'DegreeSix.GeneralTensor.weighted_norm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.scalar_denominator_pos : ∀ {m T : ℕ},
+  0 < m → ∀ (high : Fin m → Bool) {z : ℝ}, 0 < z → 0 < DegreeSix.GeneralTensor.scalarDenominator high z
+'DegreeSix.GeneralTensor.scalar_denominator_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.scalar_root_pos : ∀ {m T : ℕ},
+  0 < m → ∀ (high : Fin m → Bool) {z : ℝ}, 0 < z → 0 < DegreeSix.GeneralTensor.scalarRoot high z
+'DegreeSix.GeneralTensor.scalar_root_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.scalar_root_pow : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (high : Fin m → Bool) {z : ℝ},
+        0 < z → DegreeSix.GeneralTensor.scalarRoot high z ^ T = DegreeSix.GeneralTensor.scalarDenominator high z
+'DegreeSix.GeneralTensor.scalar_root_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.scalar_potential_mem : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (high : Fin m → Bool) {z : ℝ},
+        0 < z → DegreeSix.GeneralTensor.scalarPotential high z ∈ DegreeSix.GeneralTensor.unitDomain m T
+'DegreeSix.GeneralTensor.scalar_potential_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.scalar_product : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (high : Fin m → Bool) {z : ℝ},
+        0 < z →
+          ∀ (e : DegreeSix.GeneralTensor.Cell m T),
+            ∏ t, DegreeSix.GeneralTensor.scalarPotential high z t (e t) =
+              z ^ DegreeSix.GeneralTensor.highCount high e / DegreeSix.GeneralTensor.scalarDenominator high z
+'DegreeSix.GeneralTensor.scalar_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.scalar_test_le_norm : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (A : DegreeSix.GeneralTensor.RealTensor m T) (high : Fin m → Bool) {z : ℝ},
+        0 < z →
+          (∑ e, A e * z ^ DegreeSix.GeneralTensor.highCount high e) / DegreeSix.GeneralTensor.scalarDenominator high z ≤
+            DegreeSix.GeneralTensor.norm A
+'DegreeSix.GeneralTensor.scalar_test_le_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.low_high_sizes : ∀ {m : ℕ} (high : Fin m → Bool),
+  DegreeSix.GeneralTensor.lowSize high + DegreeSix.GeneralTensor.highSize high = m
+'DegreeSix.GeneralTensor.low_high_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.scalar_denominator_counts : ∀ {m T : ℕ} (high : Fin m → Bool) (z : ℝ),
+  DegreeSix.GeneralTensor.scalarDenominator high z =
+    ↑(DegreeSix.GeneralTensor.lowSize high) + ↑(DegreeSix.GeneralTensor.highSize high) * z ^ T
+'DegreeSix.GeneralTensor.scalar_denominator_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.two_layer_scalar_numerator : ∀ {m T : ℕ} (A : DegreeSix.GeneralTensor.RealTensor m T)
+  (high : Fin m → Bool) (k : ℕ),
+  (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+      DegreeSix.GeneralTensor.highCount high e ≠ k → DegreeSix.GeneralTensor.highCount high e ≠ k + 1 → A e = 0) →
+    ∀ (z : ℝ),
+      ∑ e, A e * z ^ DegreeSix.GeneralTensor.highCount high e =
+        DegreeSix.GeneralTensor.layerMass A high k * z ^ k +
+          DegreeSix.GeneralTensor.layerMass A high (k + 1) * z ^ (k + 1)
+'DegreeSix.GeneralTensor.two_layer_scalar_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.two_layer_scalar_lower : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (A : DegreeSix.GeneralTensor.RealTensor m T) (high : Fin m → Bool) (k : ℕ),
+        (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+            DegreeSix.GeneralTensor.highCount high e ≠ k → DegreeSix.GeneralTensor.highCount high e ≠ k + 1 → A e = 0) →
+          ∀ (a b : ℝ),
+            DegreeSix.GeneralTensor.layerMass A high k = a →
+              DegreeSix.GeneralTensor.layerMass A high (k + 1) = b →
+                ∀ {z : ℝ},
+                  0 < z →
+                    (a * z ^ k + b * z ^ (k + 1)) /
+                        (↑(DegreeSix.GeneralTensor.lowSize high) + ↑(DegreeSix.GeneralTensor.highSize high) * z ^ T) ≤
+                      DegreeSix.GeneralTensor.norm A
+'DegreeSix.GeneralTensor.two_layer_scalar_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.weighted_margin_two_layers : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (A : DegreeSix.GeneralTensor.RealTensor m T) (high : Fin m → Bool) (k : ℕ),
+        (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+            DegreeSix.GeneralTensor.highCount high e ≠ k → DegreeSix.GeneralTensor.highCount high e ≠ k + 1 → A e = 0) →
+          ∀ {z : ℝ},
+            0 < z →
+              ∀ (t : Fin T) (i : Fin m),
+                DegreeSix.GeneralTensor.margin
+                    (DegreeSix.GeneralTensor.weightedTensor A (DegreeSix.GeneralTensor.scalarPotential high z)) t i =
+                  (DegreeSix.GeneralTensor.layerMargin A high k t i * z ^ k +
+                      DegreeSix.GeneralTensor.layerMargin A high (k + 1) t i * z ^ (k + 1)) /
+                    DegreeSix.GeneralTensor.scalarDenominator high z
+'DegreeSix.GeneralTensor.weighted_margin_two_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.scalar_potential_pow : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (high : Fin m → Bool) {z : ℝ},
+        0 < z →
+          ∀ (t : Fin T) (i : Fin m),
+            DegreeSix.GeneralTensor.scalarPotential high z t i ^ T =
+              (if high i = true then z ^ T else 1) / DegreeSix.GeneralTensor.scalarDenominator high z
+'DegreeSix.GeneralTensor.scalar_potential_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.two_layer_norm_eq_scalar : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (A : DegreeSix.GeneralTensor.RealTensor m T),
+        (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ A e) →
+          ∀ (high : Fin m → Bool),
+            0 < DegreeSix.GeneralTensor.lowSize high →
+              0 < DegreeSix.GeneralTensor.highSize high →
+                ∀ (k : ℕ),
+                  (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                      DegreeSix.GeneralTensor.highCount high e ≠ k →
+                        DegreeSix.GeneralTensor.highCount high e ≠ k + 1 → A e = 0) →
+                    ∀ (a b : ℝ),
+                      DegreeSix.GeneralTensor.layerMass A high k = a →
+                        DegreeSix.GeneralTensor.layerMass A high (k + 1) = b →
+                          (∀ (t : Fin T) (i : Fin m),
+                              high i ≠ true →
+                                DegreeSix.GeneralTensor.layerMargin A high k t i =
+                                  (↑T - ↑k) * a / (↑T * ↑(DegreeSix.GeneralTensor.lowSize high))) →
+                            (∀ (t : Fin T) (i : Fin m),
+                                high i ≠ true →
+                                  DegreeSix.GeneralTensor.layerMargin A high (k + 1) t i =
+                                    (↑T - ↑k - 1) * b / (↑T * ↑(DegreeSix.GeneralTensor.lowSize high))) →
+                              (∀ (t : Fin T) (i : Fin m),
+                                  high i = true →
+                                    DegreeSix.GeneralTensor.layerMargin A high k t i =
+                                      ↑k * a / (↑T * ↑(DegreeSix.GeneralTensor.highSize high))) →
+                                (∀ (t : Fin T) (i : Fin m),
+                                    high i = true →
+                                      DegreeSix.GeneralTensor.layerMargin A high (k + 1) t i =
+                                        (↑k + 1) * b / (↑T * ↑(DegreeSix.GeneralTensor.highSize high))) →
+                                  ∀ {z : ℝ},
+                                    0 < z →
+                                      ↑(DegreeSix.GeneralTensor.lowSize high) * (↑k * a + (↑k + 1) * b * z) =
+                                          ↑(DegreeSix.GeneralTensor.highSize high) * z ^ T *
+                                            ((↑T - ↑k) * a + (↑T - ↑k - 1) * b * z) →
+                                        DegreeSix.GeneralTensor.norm A =
+                                          (a * z ^ k + b * z ^ (k + 1)) /
+                                            (↑(DegreeSix.GeneralTensor.lowSize high) +
+                                              ↑(DegreeSix.GeneralTensor.highSize high) * z ^ T)
+'DegreeSix.GeneralTensor.two_layer_norm_eq_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.high_weight_eq_count : ∀ {m T : ℕ} (high : Fin m → Bool)
+  (e : DegreeSix.GeneralTensor.Cell m T),
+  DegreeSix.GeneralCP.highWeight (DegreeSix.GeneralTensor.sideOfHigh high) e = DegreeSix.GeneralTensor.highCount high e
+'DegreeSix.GeneralTensor.high_weight_eq_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.sum_high_low : ∀ {m : ℕ} (high : Fin m → Bool) (xlow xhigh : ℕ),
+  (∑ i, if high i = true then xhigh else xlow) =
+    DegreeSix.GeneralTensor.highSize high * xhigh + DegreeSix.GeneralTensor.lowSize high * xlow
+'DegreeSix.GeneralTensor.sum_high_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.high_moment_constant : ∀ {m T : ℕ} (high : Fin m → Bool) (xlow xhigh : ℕ),
+  (DegreeSix.GeneralCP.highMoment (DegreeSix.GeneralTensor.sideOfHigh high) fun x i =>
+      if high i = true then xhigh else xlow) =
+    T * DegreeSix.GeneralTensor.highSize high * xhigh
+'DegreeSix.GeneralTensor.high_moment_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.exists_scaled_two_layers : ∀ {m T : ℕ} (high : Fin m → Bool),
+  ∀ k < T,
+    ∀ (a b : ℕ),
+      have S := DegreeSix.GeneralTensor.cpScale T high;
+      ∃ A0 A1,
+        DegreeSix.GeneralCP.tensorMass A0 = S * a ∧
+          DegreeSix.GeneralCP.tensorMass A1 = S * b ∧
+            DegreeSix.GeneralCP.layerSupported (DegreeSix.GeneralTensor.sideOfHigh high) k A0 ∧
+              DegreeSix.GeneralCP.layerSupported (DegreeSix.GeneralTensor.sideOfHigh high) (k + 1) A1 ∧
+                DegreeSix.GeneralCP.tensorMargin A0 = DegreeSix.GeneralTensor.lowerLayerDegrees high k a ∧
+                  DegreeSix.GeneralCP.tensorMargin A1 = DegreeSix.GeneralTensor.upperLayerDegrees high k b
+'DegreeSix.GeneralTensor.exists_scaled_two_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.cp_supported_high_count : ∀ {m T : ℕ} (high : Fin m → Bool) (j : ℕ)
+  (A : DegreeSix.GeneralCP.NaturalTensor (Fin T) (Fin m)),
+  DegreeSix.GeneralCP.layerSupported (DegreeSix.GeneralTensor.sideOfHigh high) j A →
+    ∀ (e : DegreeSix.GeneralTensor.Cell m T), DegreeSix.GeneralTensor.highCount high e ≠ j → A e = 0
+'DegreeSix.GeneralTensor.cp_supported_high_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.layer_mass_add : ∀ {m T : ℕ} (A B : DegreeSix.GeneralTensor.RealTensor m T)
+  (high : Fin m → Bool) (j : ℕ),
+  DegreeSix.GeneralTensor.layerMass (A + B) high j =
+    DegreeSix.GeneralTensor.layerMass A high j + DegreeSix.GeneralTensor.layerMass B high j
+'DegreeSix.GeneralTensor.layer_mass_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.layer_mass_scaled_natural : ∀ {m T : ℕ} (high : Fin m → Bool) (j S : ℕ)
+  (A : DegreeSix.GeneralCP.NaturalTensor (Fin T) (Fin m)),
+  (∀ (e : DegreeSix.GeneralTensor.Cell m T), DegreeSix.GeneralTensor.highCount high e ≠ j → A e = 0) →
+    DegreeSix.GeneralTensor.layerMass (DegreeSix.GeneralTensor.scaledNaturalLayer S A) high j =
+      ↑(DegreeSix.GeneralCP.tensorMass A) / ↑S
+'DegreeSix.GeneralTensor.layer_mass_scaled_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.layer_mass_scaled_natural_other : ∀ {m T : ℕ} (high : Fin m → Bool) (j j' S : ℕ),
+  j ≠ j' →
+    ∀ (A : DegreeSix.GeneralCP.NaturalTensor (Fin T) (Fin m)),
+      (∀ (e : DegreeSix.GeneralTensor.Cell m T), DegreeSix.GeneralTensor.highCount high e ≠ j' → A e = 0) →
+        DegreeSix.GeneralTensor.layerMass (DegreeSix.GeneralTensor.scaledNaturalLayer S A) high j = 0
+'DegreeSix.GeneralTensor.layer_mass_scaled_natural_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.layer_margin_add : ∀ {m T : ℕ} (A B : DegreeSix.GeneralTensor.RealTensor m T)
+  (high : Fin m → Bool) (j : ℕ) (t : Fin T) (i : Fin m),
+  DegreeSix.GeneralTensor.layerMargin (A + B) high j t i =
+    DegreeSix.GeneralTensor.layerMargin A high j t i + DegreeSix.GeneralTensor.layerMargin B high j t i
+'DegreeSix.GeneralTensor.layer_margin_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.layer_margin_scaled_natural : ∀ {m T : ℕ} (high : Fin m → Bool) (j S : ℕ)
+  (A : DegreeSix.GeneralCP.NaturalTensor (Fin T) (Fin m)),
+  (∀ (e : DegreeSix.GeneralTensor.Cell m T), DegreeSix.GeneralTensor.highCount high e ≠ j → A e = 0) →
+    ∀ (t : Fin T) (i : Fin m),
+      DegreeSix.GeneralTensor.layerMargin (DegreeSix.GeneralTensor.scaledNaturalLayer S A) high j t i =
+        ↑(DegreeSix.GeneralCP.tensorMargin A t i) / ↑S
+'DegreeSix.GeneralTensor.layer_margin_scaled_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.layer_margin_scaled_natural_other : ∀ {m T : ℕ} (high : Fin m → Bool) (j j' S : ℕ),
+  j ≠ j' →
+    ∀ (A : DegreeSix.GeneralCP.NaturalTensor (Fin T) (Fin m)),
+      (∀ (e : DegreeSix.GeneralTensor.Cell m T), DegreeSix.GeneralTensor.highCount high e ≠ j' → A e = 0) →
+        ∀ (t : Fin T) (i : Fin m),
+          DegreeSix.GeneralTensor.layerMargin (DegreeSix.GeneralTensor.scaledNaturalLayer S A) high j t i = 0
+'DegreeSix.GeneralTensor.layer_margin_scaled_natural_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.exists_real_two_layer_gh : ∀ {m T : ℕ},
+  0 < T →
+    ∀ (high : Fin m → Bool),
+      0 < DegreeSix.GeneralTensor.lowSize high →
+        0 < DegreeSix.GeneralTensor.highSize high →
+          ∀ k < T,
+            ∀ (a b : ℕ),
+              ∃ A,
+                (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ A e) ∧
+                  (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                      DegreeSix.GeneralTensor.highCount high e ≠ k →
+                        DegreeSix.GeneralTensor.highCount high e ≠ k + 1 → A e = 0) ∧
+                    DegreeSix.GeneralTensor.layerMass A high k = ↑a ∧
+                      DegreeSix.GeneralTensor.layerMass A high (k + 1) = ↑b ∧
+                        (∀ (t : Fin T) (i : Fin m),
+                            high i ≠ true →
+                              DegreeSix.GeneralTensor.layerMargin A high k t i =
+                                (↑T - ↑k) * ↑a / (↑T * ↑(DegreeSix.GeneralTensor.lowSize high))) ∧
+                          (∀ (t : Fin T) (i : Fin m),
+                              high i ≠ true →
+                                DegreeSix.GeneralTensor.layerMargin A high (k + 1) t i =
+                                  (↑T - ↑k - 1) * ↑b / (↑T * ↑(DegreeSix.GeneralTensor.lowSize high))) ∧
+                            (∀ (t : Fin T) (i : Fin m),
+                                high i = true →
+                                  DegreeSix.GeneralTensor.layerMargin A high k t i =
+                                    ↑k * ↑a / (↑T * ↑(DegreeSix.GeneralTensor.highSize high))) ∧
+                              ∀ (t : Fin T) (i : Fin m),
+                                high i = true →
+                                  DegreeSix.GeneralTensor.layerMargin A high (k + 1) t i =
+                                    (↑k + 1) * ↑b / (↑T * ↑(DegreeSix.GeneralTensor.highSize high))
+'DegreeSix.GeneralTensor.exists_real_two_layer_gh' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.exists_gh_reference_norm : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (high : Fin m → Bool),
+        0 < DegreeSix.GeneralTensor.lowSize high →
+          0 < DegreeSix.GeneralTensor.highSize high →
+            ∀ k < T,
+              ∀ (a b : ℕ) {z : ℝ},
+                0 < z →
+                  ↑(DegreeSix.GeneralTensor.lowSize high) * (↑k * ↑a + (↑k + 1) * ↑b * z) =
+                      ↑(DegreeSix.GeneralTensor.highSize high) * z ^ T * ((↑T - ↑k) * ↑a + (↑T - ↑k - 1) * ↑b * z) →
+                    ∃ A,
+                      (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ A e) ∧
+                        (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                            DegreeSix.GeneralTensor.highCount high e ≠ k →
+                              DegreeSix.GeneralTensor.highCount high e ≠ k + 1 → A e = 0) ∧
+                          DegreeSix.GeneralTensor.layerMass A high k = ↑a ∧
+                            DegreeSix.GeneralTensor.layerMass A high (k + 1) = ↑b ∧
+                              DegreeSix.GeneralTensor.norm A =
+                                  (↑a * z ^ k + ↑b * z ^ (k + 1)) /
+                                    (↑(DegreeSix.GeneralTensor.lowSize high) +
+                                      ↑(DegreeSix.GeneralTensor.highSize high) * z ^ T) ∧
+                                ∀ (w : ℝ),
+                                  0 < w →
+                                    (↑a * w ^ k + ↑b * w ^ (k + 1)) /
+                                        (↑(DegreeSix.GeneralTensor.lowSize high) +
+                                          ↑(DegreeSix.GeneralTensor.highSize high) * w ^ T) ≤
+                                      (↑a * z ^ k + ↑b * z ^ (k + 1)) /
+                                        (↑(DegreeSix.GeneralTensor.lowSize high) +
+                                          ↑(DegreeSix.GeneralTensor.highSize high) * z ^ T)
+'DegreeSix.GeneralTensor.exists_gh_reference_norm' depends on axioms: [propext, Classical.choice, Quot.sound]

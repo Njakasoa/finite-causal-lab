@@ -1,0 +1,122 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAdditiveVariation.lean:28:66: error: unsolved goals
+case «0».isTrue
+p : Potential
+i : Labels
+t : ℝ
+e : Cell
+h✝ : e.1 = i
+⊢ p 0 e.1 * p 1 e.2.1 * p 2 e.2.2 + t * p 1 e.2.1 * p 2 e.2.2 =
+    p 0 e.1 * p 1 e.2.1 * p 2 e.2.2 + if e.1 = i then t * p 1 e.2.1 * p 2 e.2.2 else 0
+
+case «0».isFalse
+p : Potential
+i : Labels
+t : ℝ
+e : Cell
+h✝ : ¬e.1 = i
+⊢ p 0 e.1 * p 1 e.2.1 * p 2 e.2.2 = p 0 e.1 * p 1 e.2.1 * p 2 e.2.2 + if e.1 = i then p 1 e.2.1 * p 2 e.2.2 * t else 0
+
+case «1».isTrue
+p : Potential
+i : Labels
+t : ℝ
+e : Cell
+h✝ : e.2.1 = i
+⊢ p 0 e.1 * p 1 e.2.1 * p 2 e.2.2 + p 0 e.1 * t * p 2 e.2.2 =
+    p 0 e.1 * p 1 e.2.1 * p 2 e.2.2 + if e.2.1 = i then p 0 e.1 * t * p 2 e.2.2 else 0
+
+case «1».isFalse
+p : Potential
+i : Labels
+t : ℝ
+e : Cell
+h✝ : ¬e.2.1 = i
+⊢ p 0 e.1 * p 1 e.2.1 * p 2 e.2.2 = p 0 e.1 * p 1 e.2.1 * p 2 e.2.2 + if e.2.1 = i then p 0 e.1 * p 2 e.2.2 * t else 0
+
+case «2».isTrue
+p : Potential
+i : Labels
+t : ℝ
+e : Cell
+h✝ : e.2.2 = i
+⊢ p 0 e.1 * p 1 e.2.1 * p 2 e.2.2 + p 0 e.1 * p 1 e.2.1 * t =
+    p 0 e.1 * p 1 e.2.1 * p 2 e.2.2 + if e.2.2 = i then p 0 e.1 * p 1 e.2.1 * t else 0
+
+case «2».isFalse
+p : Potential
+i : Labels
+t : ℝ
+e : Cell
+h✝ : ¬e.2.2 = i
+⊢ p 0 e.1 * p 1 e.2.1 * p 2 e.2.2 = p 0 e.1 * p 1 e.2.1 * p 2 e.2.2 + if e.2.2 = i then p 0 e.1 * p 1 e.2.1 * t else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAdditiveVariation.lean:39:12: error: simp_all made no progress
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAdditiveVariation.lean:39:27: warning: This simp argument is unused:
+  ite_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all only [ite_false, mul_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAdditiveVariation.lean:39:36: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all only [ite_true, mul_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAdditiveVariation.lean:83:36: error: Application type mismatch: The argument
+  hm
+has type
+  0 ≤ t * P t
+but is expected to have type
+  0 ≤ P t * t
+in the application
+  nonneg_of_mul_nonneg_left hm
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAdditiveVariation.lean:89:25: error(lean.invalidField): Invalid field `mono`: The environment does not contain `Exists.mono`, so it is not possible to project the field `mono` from an expression
+  self_mem_nhdsWithin
+of type
+  ∃ a ∈ 𝓝 ?m.815, ∃ b ∈ 𝓟 ?m.816, ?m.816 = a ∩ b
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAdditiveVariation.lean:88:49: error: Application type mismatch: The argument
+  hlim
+has type
+  Tendsto P (𝓝[>] 0) (𝓝 (3 * v ^ 2 * (v * x ^ 2 - w)))
+but is expected to have type
+  Tendsto ?m.807 ?m.810 (𝓝 0)
+in the application
+  le_of_tendsto hlim

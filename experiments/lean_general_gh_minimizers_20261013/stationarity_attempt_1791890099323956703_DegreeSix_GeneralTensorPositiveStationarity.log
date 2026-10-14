@@ -1,0 +1,149 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorPositiveStationarity.lean:198:81: error: `simp` made no progress
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorPositiveStationarity.lean:214:2: error: unsolved goals
+case e'_9
+m T : ℕ
+hT : 0 < T
+x : Potential m T
+t : Fin T
+i : Fin m
+hm0 : variationMass x t i 0 = 1
+hmass : HasDerivAt (variationMass x t i) (↑T * x t i ^ (T - 1)) 0
+hroot :
+  HasDerivAt (fun y => variationMass x t i y ^ (↑T)⁻¹)
+    (↑T * x t i ^ (T - 1) * (↑T)⁻¹ * variationMass x t i 0 ^ ((↑T)⁻¹ - 1)) 0
+hTreal : ↑T ≠ 0
+⊢ x t i ^ (T - 1) = ↑T * (x t i ^ (T - 1) * (↑T)⁻¹)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorPositiveStationarity.lean:214:15: warning: This simp argument is unused:
+  hTreal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hm0, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorPositiveStationarity.lean:246:37: error: linarith failed to find a contradiction
+m T : ℕ
+hm : 0 < m
+hT : 0 < T
+A : RealTensor m T
+_hA : ∀ (e : Cell m T), 0 ≤ A e
+x : Potential m T
+hx : x ∈ unitDomain m T
+hpos : ∀ (t : Fin T) (i : Fin m), 0 < x t i
+he : evaluate A x = norm A
+t : Fin T
+i : Fin m
+Q : ℝ → ℝ := fun δ => (evaluate A x + δ * modeSlope A x t i) / variationRoot x t i δ
+hroot0 : variationRoot x t i 0 = 1
+hQ0 : Q 0 = norm A
+δ : ℝ
+hδ : δ ∈ Set.Ioi (-x t i)
+a✝ : x t i + δ ≤ 0
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorPositiveStationarity.lean:251:6: error: No goals to be solved
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorPositiveStationarity.lean:252:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Q δ
+in the target expression
+  δ ∈ {x | (fun x => Q x ≤ Q 0) x}
+
+m T : ℕ
+hm : 0 < m
+hT : 0 < T
+A : RealTensor m T
+_hA : ∀ (e : Cell m T), 0 ≤ A e
+x : Potential m T
+hx : x ∈ unitDomain m T
+hpos : ∀ (t : Fin T) (i : Fin m), 0 < x t i
+he : evaluate A x = norm A
+t : Fin T
+i : Fin m
+Q : ℝ → ℝ := fun δ => (evaluate A x + δ * modeSlope A x t i) / variationRoot x t i δ
+hroot0 : variationRoot x t i 0 = 1
+hQ0 : Q 0 = norm A
+δ : ℝ
+hδ : δ ∈ Set.Ioi (-x t i)
+hδpos : 0 < x t i + δ
+hmem : normalizedVariation x t i δ ∈ unitDomain m T
+hle : evaluate A (normalizedVariation x t i δ) ≤ norm A
+hid : Q δ = evaluate A (normalizedVariation x t i δ)
+⊢ δ ∈ {x | (fun x => Q x ≤ Q 0) x}
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorPositiveStationarity.lean:257:69: error: unsolved goals
+case e'_8
+m T : ℕ
+hm : 0 < m
+hT : 0 < T
+A : RealTensor m T
+_hA : ∀ (e : Cell m T), 0 ≤ A e
+x : Potential m T
+hx : x ∈ unitDomain m T
+hpos : ∀ (t : Fin T) (i : Fin m), 0 < x t i
+he : evaluate A x = norm A
+t : Fin T
+i : Fin m
+Q : ℝ → ℝ := fun δ => (evaluate A x + δ * modeSlope A x t i) / variationRoot x t i δ
+hroot0 : variationRoot x t i 0 = 1
+hQ0 : Q 0 = norm A
+hGlobal : IsMaxOn Q (Set.Ioi (-x t i)) 0
+hLocal : IsLocalMax Q 0
+⊢ (fun δ => evaluate A x + δ * modeSlope A x t i) = (fun x_1 => evaluate A x) + fun y => y * modeSlope A x t i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorPositiveStationarity.lean:265:6: error: Tactic `rfl` failed: The left-hand side
+  modeSlope A x t i - norm A * x t i ^ (T - 1)
+is not definitionally equal to the right-hand side
+  (modeSlope A x t i * variationRoot x t i 0 - (evaluate A x + 0 * modeSlope A x t i) * x t i ^ (T - 1)) /
+    variationRoot x t i 0 ^ 2
+
+case e'_9
+m T : ℕ
+hm : 0 < m
+hT : 0 < T
+A : RealTensor m T
+_hA : ∀ (e : Cell m T), 0 ≤ A e
+x : Potential m T
+hx : x ∈ unitDomain m T
+hpos : ∀ (t : Fin T) (i : Fin m), 0 < x t i
+he : evaluate A x = norm A
+t : Fin T
+i : Fin m
+Q : ℝ → ℝ := fun δ => (evaluate A x + δ * modeSlope A x t i) / variationRoot x t i δ
+hroot0 : variationRoot x t i 0 = 1
+hQ0 : Q 0 = norm A
+hGlobal : IsMaxOn Q (Set.Ioi (-x t i)) 0
+hLocal : IsLocalMax Q 0
+hNum : HasDerivAt (fun δ => evaluate A x + δ * modeSlope A x t i) (modeSlope A x t i) 0
+hRoot : HasDerivAt (variationRoot x t i) (x t i ^ (T - 1)) 0
+h :
+  HasDerivAt (fun y => (evaluate A x + y * modeSlope A x t i) / variationRoot x t i y)
+    ((modeSlope A x t i * variationRoot x t i 0 - (evaluate A x + 0 * modeSlope A x t i) * x t i ^ (T - 1)) /
+      variationRoot x t i 0 ^ 2)
+    0
+⊢ modeSlope A x t i - norm A * x t i ^ (T - 1) =
+    (modeSlope A x t i * variationRoot x t i 0 - (evaluate A x + 0 * modeSlope A x t i) * x t i ^ (T - 1)) /
+      variationRoot x t i 0 ^ 2
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorPositiveStationarity.lean:266:4: error: No goals to be solved
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorPositiveStationarity.lean:272:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * ?b * ?c
+in the target expression
+  x t i * (norm A * x t i ^ (T - 1)) = norm A * x t i ^ T
+
+m T : ℕ
+hm : 0 < m
+hT : 0 < T
+A : RealTensor m T
+_hA : ∀ (e : Cell m T), 0 ≤ A e
+x : Potential m T
+hx : x ∈ unitDomain m T
+hpos : ∀ (t : Fin T) (i : Fin m), 0 < x t i
+he : evaluate A x = norm A
+t : Fin T
+i : Fin m
+Q : ℝ → ℝ := fun δ => (evaluate A x + δ * modeSlope A x t i) / variationRoot x t i δ
+hroot0 : variationRoot x t i 0 = 1
+hQ0 : Q 0 = norm A
+hGlobal : IsMaxOn Q (Set.Ioi (-x t i)) 0
+hLocal : IsLocalMax Q 0
+hNum : HasDerivAt (fun δ => evaluate A x + δ * modeSlope A x t i) (modeSlope A x t i) 0
+hRoot : HasDerivAt (variationRoot x t i) (x t i ^ (T - 1)) 0
+hQ : HasDerivAt Q (modeSlope A x t i - norm A * x t i ^ (T - 1)) 0
+hslope : modeSlope A x t i = norm A * x t i ^ (T - 1)
+hTsub : T - 1 + 1 = T
+⊢ x t i * (norm A * x t i ^ (T - 1)) = norm A * x t i ^ T

@@ -1,0 +1,18 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:697:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  spatialCell B i j k
+in the target expression
+  (fun e => spatialCell B e.1 e.2.1 e.2.2) (i, j, k) ∈ ↑⊥
+
+B : Weights
+δ : Potential
+θ : ℝ
+hθ : (Polynomial.aeval θ) thetaPoly = 0
+hB : Feasible B
+hδcenter : centered δ
+hδrat : ∀ (t : Fin 3) (i : Labels), ∃ a, ↑a = δ t i
+hoptimal : Coupling.energy B δ = ↑(pencilEnergy θ)
+hn : ∀ (i j k : Labels), ∃ a, ↑a = spatialCell B i j k
+i j k : Labels
+a : ℚ
+ha : ↑a = spatialCell B i j k
+⊢ (fun e => spatialCell B e.1 e.2.1 e.2.2) (i, j, k) ∈ ↑⊥

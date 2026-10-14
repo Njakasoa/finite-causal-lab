@@ -1,0 +1,223 @@
+import DegreeSix.GeneralTensorIGFeasibleMix
+import DegreeSix.GeneralTensorIGEnergyDomination
+import DegreeSix.GeneralTensorExceptionalKernelCounterexample
+import DegreeSix.GeneralTensorIGSingularRegularization
+import DegreeSix.GeneralTensorExceptionalCanonicalKernel
+import DegreeSix.GeneralTensorIGOrientationData
+import DegreeSix.GeneralTensorIGOrientationTransport
+import DegreeSix.GeneralTensorIGCanonicalOrientation
+import DegreeSix.GeneralTensorIGOrientedIncrement
+import DegreeSix.GeneralTensorIGOrientedRecovery
+
+set_option autoImplicit false
+
+#check @DegreeSix.GeneralTensor.ig_row_layer_margin_mix
+#print axioms DegreeSix.GeneralTensor.ig_row_layer_margin_mix
+#check @DegreeSix.GeneralTensor.gh_ig_limit_feasible_mix
+#print axioms DegreeSix.GeneralTensor.gh_ig_limit_feasible_mix
+#check @DegreeSix.GeneralTensor.ig_mix_tensor_pos_of_right
+#print axioms DegreeSix.GeneralTensor.ig_mix_tensor_pos_of_right
+#check @DegreeSix.GeneralTensor.ig_mix_tensor_tendsto
+#print axioms DegreeSix.GeneralTensor.ig_mix_tensor_tendsto
+#check @DegreeSix.GeneralTensor.amplitude_graph_add
+#print axioms DegreeSix.GeneralTensor.amplitude_graph_add
+#check @DegreeSix.GeneralTensor.amplitude_graph_smul
+#print axioms DegreeSix.GeneralTensor.amplitude_graph_smul
+#check @DegreeSix.GeneralTensor.amplitude_graph_mix
+#print axioms DegreeSix.GeneralTensor.amplitude_graph_mix
+#check @DegreeSix.GeneralTensor.amplitude_graph_mono
+#print axioms DegreeSix.GeneralTensor.amplitude_graph_mono
+#check @DegreeSix.GeneralTensor.amplitude_graph_mono_scaled
+#print axioms DegreeSix.GeneralTensor.amplitude_graph_mono_scaled
+#check @DegreeSix.GeneralTensor.ig_objective_quadratic_domination
+#print axioms DegreeSix.GeneralTensor.ig_objective_quadratic_domination
+#check @DegreeSix.GeneralTensor.ig_energy_quadratic_domination_bound
+#print axioms DegreeSix.GeneralTensor.ig_energy_quadratic_domination_bound
+#check @DegreeSix.GeneralTensor.ig_energy_mix_bound
+#print axioms DegreeSix.GeneralTensor.ig_energy_mix_bound
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.x_centered
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.x_centered
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.δ_centered
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.δ_centered
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.B_nonneg
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.B_nonneg
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.B_mass
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.B_mass
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.B_margins
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.B_margins
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.B_lower_degrees
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.B_lower_degrees
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.B_support
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.B_support
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.B_ig_feasible
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.B_ig_feasible
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.A16_domain
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.A16_domain
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.A16_margins
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.A16_margins
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.A16_lower_degrees
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.A16_lower_degrees
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.high_size
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.high_size
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.A16_support
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.A16_support
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.A16_structure
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.A16_structure
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.A16_profile
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.A16_profile
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.delta_dot_x
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.delta_dot_x
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.delta_dot_uniform_contrast_zero
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.delta_dot_uniform_contrast_zero
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.component_kernel_centered
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.component_kernel_centered
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.delta_dot_component_kernel_zero
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.delta_dot_component_kernel_zero
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.graph_B_component_kernel_zero
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.graph_B_component_kernel_zero
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.scalar_root_slope
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.scalar_root_slope
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.graph_B_x_zero
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.graph_B_x_zero
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.objective_scale
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.objective_scale
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.energy_top
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.energy_top
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.energy_top_actual_slope
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.energy_top_actual_slope
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.exceptional_finiteness_counterexample
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.exceptional_finiteness_counterexample
+#check @DegreeSix.GeneralTensor.ig_energy_mix_tendsto_finite
+#print axioms DegreeSix.GeneralTensor.ig_energy_mix_tendsto_finite
+#check @DegreeSix.GeneralTensor.ig_energy_mix_tendsto_top
+#print axioms DegreeSix.GeneralTensor.ig_energy_mix_tendsto_top
+#check @DegreeSix.GeneralTensor.ig_energy_mix_tendsto
+#print axioms DegreeSix.GeneralTensor.ig_energy_mix_tendsto
+#check @DegreeSix.GeneralTensor.gh_ig_feasible_regularization
+#print axioms DegreeSix.GeneralTensor.gh_ig_feasible_regularization
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.canonical_reference_cell
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.canonical_reference_cell
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.canonical_reference_feasible
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.canonical_reference_feasible
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.canonical_component_kernel_zero
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.canonical_component_kernel_zero
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.canonical_uniform_contrast_energy
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.canonical_uniform_contrast_energy
+#check @DegreeSix.GeneralTensor.ExceptionalKernel.canonical_exceptional_kernel_witness
+#print axioms DegreeSix.GeneralTensor.ExceptionalKernel.canonical_exceptional_kernel_witness
+#check @DegreeSix.GeneralTensor.cell_relabel_apply
+#print axioms DegreeSix.GeneralTensor.cell_relabel_apply
+#check @DegreeSix.GeneralTensor.relabel_high_inverse
+#print axioms DegreeSix.GeneralTensor.relabel_high_inverse
+#check @DegreeSix.GeneralTensor.relabel_high_inverse_right
+#print axioms DegreeSix.GeneralTensor.relabel_high_inverse_right
+#check @DegreeSix.GeneralTensor.relabel_potential_inverse
+#print axioms DegreeSix.GeneralTensor.relabel_potential_inverse
+#check @DegreeSix.GeneralTensor.relabel_potential_inverse_right
+#print axioms DegreeSix.GeneralTensor.relabel_potential_inverse_right
+#check @DegreeSix.GeneralTensor.permute_tensor_inverse
+#print axioms DegreeSix.GeneralTensor.permute_tensor_inverse
+#check @DegreeSix.GeneralTensor.permute_tensor_inverse_right
+#print axioms DegreeSix.GeneralTensor.permute_tensor_inverse_right
+#check @DegreeSix.GeneralTensor.permute_integer_tensor_inverse
+#print axioms DegreeSix.GeneralTensor.permute_integer_tensor_inverse
+#check @DegreeSix.GeneralTensor.permute_integer_tensor_inverse_right
+#print axioms DegreeSix.GeneralTensor.permute_integer_tensor_inverse_right
+#check @DegreeSix.GeneralTensor.integer_to_real_permute
+#print axioms DegreeSix.GeneralTensor.integer_to_real_permute
+#check @DegreeSix.GeneralTensor.row_high_count_relabel
+#print axioms DegreeSix.GeneralTensor.row_high_count_relabel
+#check @DegreeSix.GeneralTensor.high_size_relabel
+#print axioms DegreeSix.GeneralTensor.high_size_relabel
+#check @DegreeSix.GeneralTensor.natural_mass_permute
+#print axioms DegreeSix.GeneralTensor.natural_mass_permute
+#check @DegreeSix.GeneralTensor.natural_margin_permute
+#print axioms DegreeSix.GeneralTensor.natural_margin_permute
+#check @DegreeSix.GeneralTensor.row_layer_mass_permute
+#print axioms DegreeSix.GeneralTensor.row_layer_mass_permute
+#check @DegreeSix.GeneralTensor.row_layer_margin_permute
+#print axioms DegreeSix.GeneralTensor.row_layer_margin_permute
+#check @DegreeSix.GeneralTensor.natural_row_layer_margin_permute
+#print axioms DegreeSix.GeneralTensor.natural_row_layer_margin_permute
+#check @DegreeSix.GeneralTensor.gh_lower_layer_degree_relabel
+#print axioms DegreeSix.GeneralTensor.gh_lower_layer_degree_relabel
+#check @DegreeSix.GeneralTensor.gh_upper_layer_degree_relabel
+#print axioms DegreeSix.GeneralTensor.gh_upper_layer_degree_relabel
+#check @DegreeSix.GeneralTensor.ig_lower_degree_slope_relabel
+#print axioms DegreeSix.GeneralTensor.ig_lower_degree_slope_relabel
+#check @DegreeSix.GeneralTensor.centered_layer_deviation_permute
+#print axioms DegreeSix.GeneralTensor.centered_layer_deviation_permute
+#check @DegreeSix.GeneralTensor.centered_upper_layer_deviation_permute
+#print axioms DegreeSix.GeneralTensor.centered_upper_layer_deviation_permute
+#check @DegreeSix.GeneralTensor.gh_normalized_integer_tensor_permute
+#print axioms DegreeSix.GeneralTensor.gh_normalized_integer_tensor_permute
+#check @DegreeSix.GeneralTensor.integer_domain_permute
+#print axioms DegreeSix.GeneralTensor.integer_domain_permute
+#check @DegreeSix.GeneralTensor.integer_domain_permute_iff
+#print axioms DegreeSix.GeneralTensor.integer_domain_permute_iff
+#check @DegreeSix.GeneralTensor.relaxed_domain_permute
+#print axioms DegreeSix.GeneralTensor.relaxed_domain_permute
+#check @DegreeSix.GeneralTensor.relaxed_domain_permute_iff
+#print axioms DegreeSix.GeneralTensor.relaxed_domain_permute_iff
+#check @DegreeSix.GeneralTensor.gh_minimizer_structure_permute
+#print axioms DegreeSix.GeneralTensor.gh_minimizer_structure_permute
+#check @DegreeSix.GeneralTensor.gh_minimizer_structure_permute_iff
+#print axioms DegreeSix.GeneralTensor.gh_minimizer_structure_permute_iff
+#check @DegreeSix.GeneralTensor.gh_ig_limit_feasible_permute
+#print axioms DegreeSix.GeneralTensor.gh_ig_limit_feasible_permute
+#check @DegreeSix.GeneralTensor.gh_ig_limit_feasible_permute_iff
+#print axioms DegreeSix.GeneralTensor.gh_ig_limit_feasible_permute_iff
+#check @DegreeSix.GeneralTensor.amplitude_centered_relabel
+#print axioms DegreeSix.GeneralTensor.amplitude_centered_relabel
+#check @DegreeSix.GeneralTensor.amplitude_centered_relabel_iff
+#print axioms DegreeSix.GeneralTensor.amplitude_centered_relabel_iff
+#check @DegreeSix.GeneralTensor.amplitude_center_relabel
+#print axioms DegreeSix.GeneralTensor.amplitude_center_relabel
+#check @DegreeSix.GeneralTensor.amplitude_dot_relabel
+#print axioms DegreeSix.GeneralTensor.amplitude_dot_relabel
+#check @DegreeSix.GeneralTensor.amplitude_graph_permute
+#print axioms DegreeSix.GeneralTensor.amplitude_graph_permute
+#check @DegreeSix.GeneralTensor.amplitude_pair_permute
+#print axioms DegreeSix.GeneralTensor.amplitude_pair_permute
+#check @DegreeSix.GeneralTensor.amplitude_energy_objective_permute
+#print axioms DegreeSix.GeneralTensor.amplitude_energy_objective_permute
+#check @DegreeSix.GeneralTensor.ig_profile_objective_permute
+#print axioms DegreeSix.GeneralTensor.ig_profile_objective_permute
+#check @DegreeSix.GeneralTensor.amplitude_energy_permute
+#print axioms DegreeSix.GeneralTensor.amplitude_energy_permute
+#check @DegreeSix.GeneralTensor.ig_profile_energy_permute
+#print axioms DegreeSix.GeneralTensor.ig_profile_energy_permute
+#check @DegreeSix.GeneralTensor.centered_layer_profile_family_relabel
+#print axioms DegreeSix.GeneralTensor.centered_layer_profile_family_relabel
+#check @DegreeSix.GeneralTensor.centered_layer_profile_family_relabel_iff
+#print axioms DegreeSix.GeneralTensor.centered_layer_profile_family_relabel_iff
+#check @DegreeSix.GeneralTensor.gh_class_seed_profile_permute
+#print axioms DegreeSix.GeneralTensor.gh_class_seed_profile_permute
+#check @DegreeSix.GeneralTensor.gh_class_seed_profile_permute_iff
+#print axioms DegreeSix.GeneralTensor.gh_class_seed_profile_permute_iff
+#check @DegreeSix.GeneralTensor.high_true_fiber_card
+#print axioms DegreeSix.GeneralTensor.high_true_fiber_card
+#check @DegreeSix.GeneralTensor.high_false_fiber_card
+#print axioms DegreeSix.GeneralTensor.high_false_fiber_card
+#check @DegreeSix.GeneralTensor.high_fiber_cards_eq
+#print axioms DegreeSix.GeneralTensor.high_fiber_cards_eq
+#check @DegreeSix.GeneralTensor.high_alignment_permutation_apply
+#print axioms DegreeSix.GeneralTensor.high_alignment_permutation_apply
+#check @DegreeSix.GeneralTensor.relabel_high_canonical
+#print axioms DegreeSix.GeneralTensor.relabel_high_canonical
+#check @DegreeSix.GeneralTensor.exists_canonical_orientation
+#print axioms DegreeSix.GeneralTensor.exists_canonical_orientation
+#check @DegreeSix.GeneralTensor.relabel_high_canonical_inverse
+#print axioms DegreeSix.GeneralTensor.relabel_high_canonical_inverse
+#check @DegreeSix.GeneralTensor.ig_oriented_canonical_increment_exists
+#print axioms DegreeSix.GeneralTensor.ig_oriented_canonical_increment_exists
+#check @DegreeSix.GeneralTensor.ig_oriented_recovery_from_increment
+#print axioms DegreeSix.GeneralTensor.ig_oriented_recovery_from_increment
+#check @DegreeSix.GeneralTensor.ig_oriented_rational_recovery
+#print axioms DegreeSix.GeneralTensor.ig_oriented_rational_recovery
+#check @DegreeSix.GeneralTensor.ig_oriented_rational_recovery_class
+#print axioms DegreeSix.GeneralTensor.ig_oriented_rational_recovery_class
+#check @DegreeSix.GeneralTensor.ig_high_set_exists
+#print axioms DegreeSix.GeneralTensor.ig_high_set_exists
+#check @DegreeSix.GeneralTensor.ig_uniform_oriented_rational_recovery
+#print axioms DegreeSix.GeneralTensor.ig_uniform_oriented_rational_recovery

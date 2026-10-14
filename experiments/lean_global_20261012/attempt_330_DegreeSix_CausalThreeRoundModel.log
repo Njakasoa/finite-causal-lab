@@ -1,0 +1,65 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalThreeRoundModel.lean:26:12: error: unexpected token ':'; expected '{', identifier or term
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalThreeRoundModel.lean:37:37: error(lean.invalidField): Invalid field `initialize`: The environment does not contain `DegreeSix.Causal.Machine.initialize`, so it is not possible to project the field `initialize` from an expression
+  M
+of type `Machine L S A O`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalThreeRoundModel.lean:43:36: error(lean.invalidField): Invalid field `transition`: The environment does not contain `DegreeSix.Causal.Machine.transition`, so it is not possible to project the field `transition` from an expression
+  M
+of type `Machine L S A O`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalThreeRoundModel.lean:44:38: error: Invalid projection: Type of
+  ys
+is not known; cannot resolve projection `1`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalThreeRoundModel.lean:44:44: error: Invalid projection: Type of
+  ys
+is not known; cannot resolve projection `2`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalThreeRoundModel.lean:65:2: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `DegreeSix.Causal.Machine.mk` does not have explicit fields, but 2 were provided
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalThreeRoundModel.lean:77:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.Causal.transcript_law_normalized`:
+  [Fintype L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalThreeRoundModel.lean:80:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.Causal.transcript_law_nonnegative`:
+  [Fintype L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalThreeRoundModel.lean:88:107: error: unsolved goals
+L : Type u_1
+A : Type u_3
+O : Type u_4
+inst✝² : Fintype L
+inst✝¹ : Fintype A
+inst✝ : Fintype O
+response : L → A → O
+π : DeterministicPolicy A O
+i : L
+⊢ map Prod.fst
+      (bind
+        (bind (bind (map (fun s => (emptyHistory, s)) (sorry ())) (sorry (sorry ()) (deterministicPolicy π) 0))
+          (sorry (sorry ()) (deterministicPolicy π) 1))
+        (sorry (sorry ()) (deterministicPolicy π) 2)) =
+    pure
+      (Fin.snoc
+        (Fin.snoc (Fin.snoc emptyHistory (π 0 emptyHistory, response i (π 0 emptyHistory)))
+          (π 1 (Fin.snoc emptyHistory (π 0 emptyHistory, response i (π 0 emptyHistory))),
+            response i (π 1 (Fin.snoc emptyHistory (π 0 emptyHistory, response i (π 0 emptyHistory))))))
+        (π 2
+            (Fin.snoc (Fin.snoc emptyHistory (π 0 emptyHistory, response i (π 0 emptyHistory)))
+              (π 1 (Fin.snoc emptyHistory (π 0 emptyHistory, response i (π 0 emptyHistory))),
+                response i (π 1 (Fin.snoc emptyHistory (π 0 emptyHistory, response i (π 0 emptyHistory)))))),
+          response i
+            (π 2
+              (Fin.snoc (Fin.snoc emptyHistory (π 0 emptyHistory, response i (π 0 emptyHistory)))
+                (π 1 (Fin.snoc emptyHistory (π 0 emptyHistory, response i (π 0 emptyHistory))),
+                  response i (π 1 (Fin.snoc emptyHistory (π 0 emptyHistory, response i (π 0 emptyHistory)))))))))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalThreeRoundModel.lean:89:50: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalThreeRoundModel.lean:89:61: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalThreeRoundModel.lean:90:4: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalThreeRoundModel.lean:90:12: warning: This simp argument is unused:
+  deterministicPolicy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [transcriptLaw, thirdLaw, secondLaw, firstLaw, initialLaw, idealMachine, advance, idealTranscript]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

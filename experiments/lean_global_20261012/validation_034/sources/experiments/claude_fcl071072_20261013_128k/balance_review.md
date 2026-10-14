@@ -1,0 +1,21 @@
+# Revue indépendante — GeneralTensorEventualBalance
+
+Date : 13 octobre 2026. Revue des signatures, hypothèses, conclusions et du recours à une perturbation admissible. Aucun code Lean n’a été modifié et aucune compilation n’a été relancée.
+
+## Identité et compilation archivée
+
+La source gelée est formal/degree_six/DegreeSix/GeneralTensorEventualBalance.lean, SHA-256 7491eea34e2fe25740a398a45b85d56189e2d3167475b482355a3dfde8db7194. Le snapshot eventual_balance_attempt_1791899173191449379_DegreeSix_GeneralTensorEventualBalance.lean a la même empreinte. Son JSON d’audit indique returncode 0, source inchangée pendant la compilation, Lean avec -j2 -T4000000, durée 4,63 s et délai 540 s. Le journal est vide et son SHA-256 est la valeur d’un fichier vide. Cette preuve de compilation concerne ce snapshot; elle ne valide pas les prémisses mathématiques pour une instance FCL-071/072.
+
+## Portée des cinq théorèmes
+
+- margin_bounds_force_balance (lignes 13–94) est un argument de sommation : si, dans chaque mode, la somme des marges hautes vaut r(q+1), si chaque marge haute est au moins q+1, si chaque marge basse est au plus q, et si la masse totale vaut mq+r, alors toutes les marges hautes valent q+1 et toutes les basses q. Ce lemme ne requiert ni stationnarité ni même la non-négativité du tenseur réel; il utilise les bornes unilatérales et les sommes exactes.
+- row_scalar_coordinate_lower (lignes 98–130) déduit de la borne du dénominateur que chaque coordonnée du potentiel scalaire est au moins 1/B. Il s’appuie aussi sur l’appartenance au domaine unitaire et la positivité de z.
+- exists_uniform_tangent_step (lignes 134–154) construit c>0 à partir de η>0 et g>0, avec les bornes explicites de pas, courbure et coût. Il ne construit ni les données de support central, ni l’intervalle de l’évaluation scalaire, ni les bornes de dénominateur et d’écart requises par le théorème final.
+- inverse_cube_gap_excludes_tangent (lignes 158–182) dit que, sous une coordonnée intérieure, une borne evaluate A x ≤ 2q, un écart norm A − evaluate A x ≤ C/q³ et 4C < g c q², tout résidu de pente tangent est strictement inférieur à g. Son argument utilise tangent_norm_gain_inv_q : une perturbation normalisée de taille c/q, dans le sens favorable de la dérivée, donne un vrai accroissement d’évaluation et donc une borne inférieure sur norm A. Le lemme traite les deux signes et ne suppose pas de stationnarité.
+- central_inverse_cube_margin_balance (lignes 187–253) conclut à l’équilibre individuel q/q+1, mais seulement sous des hypothèses déjà fortes : A est un tenseur entier de masse mq+r; les groupes hauts de taille r, leur support est déjà limité aux couches k,k+1, et la masse de chaque groupe haut est déjà exactement r(q+1); l’évaluation au potentiel scalaire est dans [q+ε,q+1−ε]; le dénominateur est borné par B; et les contraintes sur c, la courbure, le coût, l’écart C/q³ et 4C < (ε/B)cq² sont satisfaites. Le théorème combine le résultat d’exclusion du résidu tangent avec wrong_margin_tangent_gap : une marge entière incorrecte donne un résidu au moins ε/B, contradiction. Les sommes de groupes et les bornes de marges qui suivent sont ensuite converties en égalités par margin_bounds_force_balance.
+
+## Absence de maximiseur et obligations restantes
+
+Aucune signature ne suppose que A minimise globalement la norme sur integerDomain, qu’il soit un maximiseur d’une évaluation ou qu’un point soit stationnaire. Le prédicat integerDomain ne donne ici que la masse entière requise; l’intégralité des marges vient du type des coefficients naturels. Le gain utilisé est variationnel : il compare l’évaluation en un point unitaire perturbé à la norme, qui est un supremum. Il ne découle pas d’une condition d’optimalité de A.
+
+Le résultat final est donc un composant conditionnel de balance. Il prend déjà en prémisses le support à deux couches et les sommes hautes exactes; il ne les déduit pas lui-même et ne les raccorde pas dans ce fichier à integer_inverse_cube_centrality du module précédent. Il ne démontre pas que les constantes et toutes ces hypothèses sont satisfaites, uniformément ou éventuellement, pour les paramètres de FCL-071/072. Il ne ferme donc pas ces obligations ni FCL-071/072. Le snapshot compilé établit seulement que cet énoncé conditionnel est accepté par Lean.

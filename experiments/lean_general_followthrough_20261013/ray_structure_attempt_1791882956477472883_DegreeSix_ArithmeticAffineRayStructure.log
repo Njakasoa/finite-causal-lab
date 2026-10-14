@@ -1,0 +1,86 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticAffineRayStructure.lean:80:44: error: linarith failed to find a contradiction
+case h1
+q : ℕ → ℕ
+hq : Tendsto q atTop atTop
+A : ℕ → IntegerTensor
+hA : ∀ (n : ℕ), A n ∈ integerDomain (q n)
+B C : RealTensor
+hform : ∀ (n : ℕ) (e : Cell), castTensor (A n) e = ↑(q n) * B e + C e
+K : ℝ
+hK : 0 ≤ K
+hnear : ∀ᶠ (n : ℕ) in atTop, norm (castTensor (A n)) - relaxedMinimum (q n) ≤ K / ↑(q n) ^ 3
+Q : ℕ
+hQ : 48 ≤ Q
+hstructure :
+  ∀ (q : ℕ),
+    Q ≤ q →
+      ∀ A ∈ integerDomain q,
+        norm (castTensor A) - relaxedMinimum q ≤ K / ↑q ^ 3 →
+          ∃ σ,
+            (∀ (r : Fin 3) (i : Labels), σ r i ≤ 1) ∧
+              (∀ (r : Fin 3), ∑ i, σ r i = 10) ∧
+                (∀ (r : Fin 3), {i | σ r i = 0}.card = 6 ∧ {i | σ r i = 1}.card = 10) ∧
+                  (∀ (r : Fin 3) (i : Labels), naturalMargin A r i = q + σ r i) ∧
+                    ∀ (e : Cell), ¬centralTypesCell σ e → A e = 0
+hlarge : ∀ᶠ (n : ℕ) in atTop, Q ≤ q n
+hmargin : ∀ (n : ℕ) (r : Fin 3) (i : Labels), margin (castTensor (A n)) r i = ↑(q n) * margin B r i + margin C r i
+hwindow :
+  ∀ (r : Fin 3) (i : Labels),
+    ∀ᶠ (n : ℕ) in atTop,
+      margin B r i * ↑(q n) + margin C r i = ↑(q n) ∨ margin B r i * ↑(q n) + margin C r i = ↑(q n) + 1
+hrigid : ∀ (r : Fin 3) (i : Labels), margin B r i = 1 ∧ (margin C r i = 0 ∨ margin C r i = 1)
+σ : HighTypes := fun r i => if margin C r i = 0 then 0 else 1
+hσ : ∀ (r : Fin 3) (i : Labels), σ r i ≤ 1
+hC : ∀ (r : Fin 3) (i : Labels), margin C r i = ↑(σ r i)
+hdegrees : ∀ (n : ℕ) (r : Fin 3) (i : Labels), naturalMargin (A n) r i = q n + σ r i
+r : Fin 3
+he : ↑16 * ↑(q 0) + ∑ x, ↑(σ r x) = 16 * ↑(q 0) + 10
+a✝ : ∑ i, ↑(σ r i) < 10
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticAffineRayStructure.lean:102:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  A n e
+in the target expression
+  castTensor (A n) e = 0
+
+q : ℕ → ℕ
+hq : Tendsto q atTop atTop
+A : ℕ → IntegerTensor
+hA : ∀ (n : ℕ), A n ∈ integerDomain (q n)
+B C : RealTensor
+hform : ∀ (n : ℕ) (e : Cell), castTensor (A n) e = ↑(q n) * B e + C e
+K : ℝ
+hK : 0 ≤ K
+hnear : ∀ᶠ (n : ℕ) in atTop, norm (castTensor (A n)) - relaxedMinimum (q n) ≤ K / ↑(q n) ^ 3
+Q : ℕ
+hQ : 48 ≤ Q
+hstructure :
+  ∀ (q : ℕ),
+    Q ≤ q →
+      ∀ A ∈ integerDomain q,
+        norm (castTensor A) - relaxedMinimum q ≤ K / ↑q ^ 3 →
+          ∃ σ,
+            (∀ (r : Fin 3) (i : Labels), σ r i ≤ 1) ∧
+              (∀ (r : Fin 3), ∑ i, σ r i = 10) ∧
+                (∀ (r : Fin 3), {i | σ r i = 0}.card = 6 ∧ {i | σ r i = 1}.card = 10) ∧
+                  (∀ (r : Fin 3) (i : Labels), naturalMargin A r i = q + σ r i) ∧
+                    ∀ (e : Cell), ¬centralTypesCell σ e → A e = 0
+hlarge : ∀ᶠ (n : ℕ) in atTop, Q ≤ q n
+hmargin : ∀ (n : ℕ) (r : Fin 3) (i : Labels), margin (castTensor (A n)) r i = ↑(q n) * margin B r i + margin C r i
+hwindow :
+  ∀ (r : Fin 3) (i : Labels),
+    ∀ᶠ (n : ℕ) in atTop,
+      margin B r i * ↑(q n) + margin C r i = ↑(q n) ∨ margin B r i * ↑(q n) + margin C r i = ↑(q n) + 1
+hrigid : ∀ (r : Fin 3) (i : Labels), margin B r i = 1 ∧ (margin C r i = 0 ∨ margin C r i = 1)
+σ : HighTypes := fun r i => if margin C r i = 0 then 0 else 1
+hσ : ∀ (r : Fin 3) (i : Labels), σ r i ≤ 1
+hC : ∀ (r : Fin 3) (i : Labels), margin C r i = ↑(σ r i)
+hdegrees : ∀ (n : ℕ) (r : Fin 3) (i : Labels), naturalMargin (A n) r i = q n + σ r i
+hs : ∀ (r : Fin 3), ∑ i, σ r i = 10
+hcentral : ∀ᶠ (n : ℕ) in atTop, ∀ (e : Cell), ¬centralTypesCell σ e → A n e = 0
+hB : ∀ (e : Cell), 0 ≤ B e
+e : Cell
+he : ¬centralTypesCell σ e
+n : ℕ
+hn : ∀ (e : Cell), ¬centralTypesCell σ e → A n e = 0
+⊢ castTensor (A n) e = 0

@@ -1,0 +1,23 @@
+{
+  "classification": "shared_lock_wait_expired_before_compiler_started",
+  "observed_at_utc": "2026-10-13T22:24:54.013486+00:00",
+  "command": [
+    "flock",
+    "-w45",
+    "/tmp/finite_causal_lab_lean.lock",
+    "python3",
+    "-B",
+    "experiments/lean_general_class_positivity_20261014/compile.py",
+    "DegreeSix.GeneralTensorGHClassPositivity",
+    "--tag",
+    "positivity"
+  ],
+  "returncode": 1,
+  "lock_wait_limit_seconds": 45,
+  "compiler_started": false,
+  "exec_session_id": 8090,
+  "source_sha256": "e1345e0ef1220ad382da9ddc38a42c8e1a5929e98622c72d3b735e47f625b542",
+  "observed_lock_owner_module": "DegreeSix.GeneralTensorIGKernelEnergy",
+  "observed_lock_owner_lean_pid": 221459,
+  "relaunch_while_original_compiler_alive": false
+}

@@ -1,0 +1,36 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationUniformEnergy.lean:102:83: error: unsolved goals
+Mode : Type u_1
+Label : Type u_2
+Category : Type u_3
+Layer : Type u_4
+inst✝⁷ : Fintype Mode
+inst✝⁶ : Fintype Label
+inst✝⁵ : Fintype Category
+inst✝⁴ : Fintype Layer
+inst✝³ : DecidableEq Mode
+inst✝² : DecidableEq Label
+inst✝¹ : DecidableEq Category
+inst✝ : DecidableEq Layer
+g : Mode → Label → Category
+β : Layer × (Mode → Category) → ℝ
+u : Layer → Category → ℝ
+allowed : Layer × (Mode → Category) → Prop
+hβ : Feasible Prod.snd Prod.fst u allowed (Labeled.counts g) β
+hu : ∀ (c : Category), ∑ l, u l c = 1
+horizon : ℝ
+δ : Category → ℝ
+p : Population Mode Label
+hs : Supported g β
+⊢ ∑ x, ∑ x_1, 2 * δ (g x x_1) * p x x_1 - horizon * ∑ i, ∑ i_1, p i i_1 ^ 2 =
+    ∑ t,
+        ∑ c,
+          Partitions.count (g t) c *
+            (2 * δ c * Partitions.average (g t) (p t) c - horizon * Partitions.average (g t) (p t) c ^ 2) -
+      horizon * ∑ t, ∑ c, Partitions.count (g t) c * Partitions.variance (g t) (p t) c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationUniformEnergy.lean:103:15: warning: This simp argument is unused:
+  linear_average
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_sub_distrib, ← Finset.mul_sum, dispersion]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

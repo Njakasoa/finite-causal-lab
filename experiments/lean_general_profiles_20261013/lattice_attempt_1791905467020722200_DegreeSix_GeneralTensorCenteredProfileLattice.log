@@ -1,0 +1,43 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorCenteredProfileLattice.lean:82:19: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorCenteredProfileLattice.lean:87:19: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorCenteredProfileLattice.lean:82:19: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorCenteredProfileLattice.lean:87:19: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorCenteredProfileLattice.lean:125:4: error: linarith failed to find a contradiction
+case neg.h1
+m T r q : ℕ
+A : IntegerTensor m T
+high : Fin T → Fin m → Bool
+hsupport :
+  ∀ (e : Cell m T), rowHighCount high e ≠ finiteGHK m T r q → rowHighCount high e ≠ finiteGHK m T r q + 1 → A e = 0
+hmargin : ∀ (t : Fin T) (i : Fin m), naturalMargin A t i = if high t i = true then q + 1 else q
+t : Fin T
+i : Fin m
+hsreal :
+  ∀ (e : Cell m T),
+    rowHighCount high e ≠ finiteGHK m T r q → rowHighCount high e ≠ finiteGHK m T r q + 1 → integerToReal A e = 0
+hi : ¬high t i = true
+hsum :
+  ↑(if false = true then q + 1 else q) =
+    rowLayerMargin (integerToReal A) high (finiteGHK m T r q) t i +
+      rowLayerMargin (integerToReal A) high (finiteGHK m T r q + 1) t i
+a✝ :
+  rowLayerMargin (integerToReal A) high (finiteGHK m T r q + 1) t i -
+      ((if false = true then ↑q + 1 else ↑q) - ghLowerLayerDegree m T r q high t i) <
+    -(rowLayerMargin (integerToReal A) high (finiteGHK m T r q) t i - ghLowerLayerDegree m T r q high t i)
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorCenteredProfileLattice.lean:124:19: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hi] at hsum ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

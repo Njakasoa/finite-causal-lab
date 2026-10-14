@@ -1,0 +1,320 @@
+DegreeSix.Tensor.coordinate_basis_apply (r s : Fin 3) (i j : DegreeSix.Coupling.Labels) :
+  DegreeSix.Tensor.coordinateBasis r i s j = if s = r ∧ j = i then 1 else 0
+'DegreeSix.Tensor.coordinate_basis_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.dot_coordinate_basis (z : DegreeSix.Coupling.Potential) (r : Fin 3) (i : DegreeSix.Coupling.Labels) :
+  DegreeSix.Coupling.dot z (DegreeSix.Tensor.coordinateBasis r i) = z r i
+'DegreeSix.Tensor.dot_coordinate_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.coordinate_basis_expansion (z : DegreeSix.Coupling.Potential) :
+  z = ∑ r, ∑ i, z r i • DegreeSix.Tensor.coordinateBasis r i
+'DegreeSix.Tensor.coordinate_basis_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.linear_coordinate_expansion (D : DegreeSix.Coupling.Potential →L[ℝ] ℝ)
+  (z : DegreeSix.Coupling.Potential) : D z = ∑ r, ∑ i, z r i * D (DegreeSix.Tensor.coordinateBasis r i)
+'DegreeSix.Tensor.linear_coordinate_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_first_apply (A : DegreeSix.Tensor.RealTensor) {p : DegreeSix.Coupling.Potential}
+  (hp : p ∈ DegreeSix.Tensor.probabilityPositive) (z : DegreeSix.Coupling.Potential) :
+  (fderiv ℝ (DegreeSix.Tensor.probabilityObjective A) p) z =
+    ∑ e,
+      A e *
+        ∑ r,
+          DegreeSix.ProbabilityCalculus.cubeMonomial ((DegreeSix.Tensor.cellProjection e) p) /
+              (3 * p r (DegreeSix.Tensor.coordinate e r)) *
+            z r (DegreeSix.Tensor.coordinate e r)
+'DegreeSix.Tensor.probability_first_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_first_on_cubes (A : DegreeSix.Tensor.RealTensor) {y : DegreeSix.Coupling.Potential}
+  (hy : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 0 < y r i) (z : DegreeSix.Coupling.Potential) :
+  (fderiv ℝ (DegreeSix.Tensor.probabilityObjective A) (DegreeSix.Tensor.cubeCoordinates y)) z =
+    ∑ r, ∑ i, DegreeSix.Tensor.margin (DegreeSix.Tensor.weightedTensor A y) r i / (3 * y r i ^ 3) * z r i
+'DegreeSix.Tensor.probability_first_on_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_coordinate_on_cubes (A : DegreeSix.Tensor.RealTensor) {y : DegreeSix.Coupling.Potential}
+  (hy : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 0 < y r i) (r : Fin 3) (i : DegreeSix.Coupling.Labels) :
+  (fderiv ℝ (DegreeSix.Tensor.probabilityObjective A) (DegreeSix.Tensor.cubeCoordinates y))
+      (DegreeSix.Tensor.coordinateBasis r i) =
+    DegreeSix.Tensor.margin (DegreeSix.Tensor.weightedTensor A y) r i / (3 * y r i ^ 3)
+'DegreeSix.Tensor.probability_coordinate_on_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.central_residual_zpow (q : ℝ) {t : ℝ} (ht : 0 < t) (B : DegreeSix.Coupling.Weights) (r : Fin 3)
+  (i : DegreeSix.Coupling.Labels) :
+  DegreeSix.Tensor.centralResidual q t B r i =
+    (1 - t) * t ^ (1 - 3 * ↑(DegreeSix.Coupling.highIndicator r i)) *
+        (DegreeSix.Coupling.margin B 0 r i - DegreeSix.Coupling.relaxedDegree q r i) /
+      3
+'DegreeSix.Tensor.central_residual_zpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.central_reference_coordinate (q : ℝ) (B : DegreeSix.Coupling.Weights)
+  (hs : ∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), ¬DegreeSix.Coupling.allowed l i j k → B l i j k = 0)
+  (hm :
+    ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+      DegreeSix.Coupling.margin B 0 r i + DegreeSix.Coupling.margin B 1 r i =
+        q + ↑(DegreeSix.Coupling.highIndicator r i))
+  {t : ℝ} (ht : 1 ≤ t) (hS : DegreeSix.Coupling.scalarStationarity q t = 0) (r : Fin 3)
+  (i : DegreeSix.Coupling.Labels) :
+  (fderiv ℝ (DegreeSix.Tensor.probabilityObjective (DegreeSix.Tensor.mergedTensor B))
+        (DegreeSix.Tensor.cubeCoordinates (DegreeSix.Tensor.normalizedReference t)))
+      (DegreeSix.Tensor.coordinateBasis r i) =
+    DegreeSix.Tensor.scalarQuotient q t / 3 + DegreeSix.Tensor.centralResidual q t B r i
+'DegreeSix.Tensor.central_reference_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.central_reference_gradient (q : ℝ) (B : DegreeSix.Coupling.Weights)
+  (hs : ∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), ¬DegreeSix.Coupling.allowed l i j k → B l i j k = 0)
+  (hm :
+    ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+      DegreeSix.Coupling.margin B 0 r i + DegreeSix.Coupling.margin B 1 r i =
+        q + ↑(DegreeSix.Coupling.highIndicator r i))
+  {t : ℝ} (ht : 1 ≤ t) (hS : DegreeSix.Coupling.scalarStationarity q t = 0) (z : DegreeSix.Coupling.Potential) :
+  (fderiv ℝ (DegreeSix.Tensor.probabilityObjective (DegreeSix.Tensor.mergedTensor B))
+        (DegreeSix.Tensor.cubeCoordinates (DegreeSix.Tensor.normalizedReference t)))
+      z =
+    DegreeSix.Tensor.scalarQuotient q t / 3 * ∑ r, ∑ i, z r i +
+      DegreeSix.Coupling.dot (DegreeSix.Tensor.centralResidual q t B) z
+'DegreeSix.Tensor.central_reference_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.central_reference_centered_gradient (q : ℝ) (B : DegreeSix.Coupling.Weights)
+  (hs : ∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), ¬DegreeSix.Coupling.allowed l i j k → B l i j k = 0)
+  (hm :
+    ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+      DegreeSix.Coupling.margin B 0 r i + DegreeSix.Coupling.margin B 1 r i =
+        q + ↑(DegreeSix.Coupling.highIndicator r i))
+  {t : ℝ} (ht : 1 ≤ t) (hS : DegreeSix.Coupling.scalarStationarity q t = 0) (z : DegreeSix.Coupling.Potential)
+  (hz : DegreeSix.Coupling.centered z) :
+  (fderiv ℝ (DegreeSix.Tensor.probabilityObjective (DegreeSix.Tensor.mergedTensor B))
+        (DegreeSix.Tensor.cubeCoordinates (DegreeSix.Tensor.normalizedReference t)))
+      z =
+    DegreeSix.Coupling.dot (DegreeSix.Tensor.centralResidual q t B) z
+'DegreeSix.Tensor.central_reference_centered_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.central_reference_residual_coordinate (q : ℝ) (B : DegreeSix.Coupling.Weights)
+  (hs : ∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), ¬DegreeSix.Coupling.allowed l i j k → B l i j k = 0)
+  (hm :
+    ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+      DegreeSix.Coupling.margin B 0 r i + DegreeSix.Coupling.margin B 1 r i =
+        q + ↑(DegreeSix.Coupling.highIndicator r i))
+  {t : ℝ} (ht : 1 ≤ t) (hS : DegreeSix.Coupling.scalarStationarity q t = 0) (r : Fin 3)
+  (i : DegreeSix.Coupling.Labels) :
+  (fderiv ℝ (DegreeSix.Tensor.probabilityObjective (DegreeSix.Tensor.mergedTensor B))
+          (DegreeSix.Tensor.cubeCoordinates (DegreeSix.Tensor.normalizedReference t)))
+        (DegreeSix.Tensor.coordinateBasis r i) -
+      DegreeSix.Tensor.scalarQuotient q t / 3 =
+    (1 - t) * t ^ (1 - 3 * ↑(DegreeSix.Coupling.highIndicator r i)) *
+        (DegreeSix.Coupling.margin B 0 r i - DegreeSix.Coupling.relaxedDegree q r i) /
+      3
+'DegreeSix.Tensor.central_reference_residual_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_probability_coordinate (q : ℕ) (hq : 6 ≤ q) (B : DegreeSix.Coupling.Weights)
+  (hs : ∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), ¬DegreeSix.Coupling.allowed l i j k → B l i j k = 0)
+  (hm :
+    ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+      DegreeSix.Coupling.margin B 0 r i + DegreeSix.Coupling.margin B 1 r i =
+        ↑q + ↑(DegreeSix.Coupling.highIndicator r i))
+  (r : Fin 3) (i : DegreeSix.Coupling.Labels) :
+  (fderiv ℝ (DegreeSix.Tensor.probabilityObjective (DegreeSix.Tensor.mergedTensor B))
+        (DegreeSix.Tensor.referenceProbability q))
+      (DegreeSix.Tensor.coordinateBasis r i) =
+    DegreeSix.Tensor.relaxedMinimum q / 3 +
+      DegreeSix.Tensor.centralResidual (↑q) (DegreeSix.Tensor.scalarParameter q) B r i
+'DegreeSix.Tensor.reference_probability_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.cell_projection_coordinate_absent (e : DegreeSix.Tensor.Cell) (r : Fin 3)
+  (i : DegreeSix.Coupling.Labels) (hi : DegreeSix.Tensor.coordinate e r ≠ i) :
+  (DegreeSix.Tensor.cellProjection e) (DegreeSix.Tensor.coordinateBasis r i) = 0
+'DegreeSix.Tensor.cell_projection_coordinate_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.cell_first_coordinate_absent (e : DegreeSix.Tensor.Cell) {p : DegreeSix.Coupling.Potential}
+  (hp : p ∈ DegreeSix.Tensor.probabilityPositive) (r : Fin 3) (i : DegreeSix.Coupling.Labels)
+  (hi : DegreeSix.Tensor.coordinate e r ≠ i) :
+  (fderiv ℝ (fun x => DegreeSix.ProbabilityCalculus.cubeMonomial ((DegreeSix.Tensor.cellProjection e) x)) p)
+      (DegreeSix.Tensor.coordinateBasis r i) =
+    0
+'DegreeSix.Tensor.cell_first_coordinate_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.cell_second_coordinates_absent (e : DegreeSix.Tensor.Cell) {p : DegreeSix.Coupling.Potential}
+  (hp : p ∈ DegreeSix.Tensor.probabilityPositive) (r s : Fin 3) (i j : DegreeSix.Coupling.Labels)
+  (hm : DegreeSix.Tensor.coordinate e r ≠ i ∨ DegreeSix.Tensor.coordinate e s ≠ j) :
+  ((fderiv ℝ (fderiv ℝ fun x => DegreeSix.ProbabilityCalculus.cubeMonomial ((DegreeSix.Tensor.cellProjection e) x)) p)
+        (DegreeSix.Tensor.coordinateBasis r i))
+      (DegreeSix.Tensor.coordinateBasis s j) =
+    0
+'DegreeSix.Tensor.cell_second_coordinates_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.cell_third_coordinates_absent (e : DegreeSix.Tensor.Cell) {p : DegreeSix.Coupling.Potential}
+  (hp : p ∈ DegreeSix.Tensor.probabilityPositive) (r s t : Fin 3) (i j k : DegreeSix.Coupling.Labels)
+  (hm :
+    DegreeSix.Tensor.coordinate e r ≠ i ∨ DegreeSix.Tensor.coordinate e s ≠ j ∨ DegreeSix.Tensor.coordinate e t ≠ k) :
+  (((fderiv ℝ
+            (fderiv ℝ
+              (fderiv ℝ fun x => DegreeSix.ProbabilityCalculus.cubeMonomial ((DegreeSix.Tensor.cellProjection e) x)))
+            p)
+          (DegreeSix.Tensor.coordinateBasis r i))
+        (DegreeSix.Tensor.coordinateBasis s j))
+      (DegreeSix.Tensor.coordinateBasis t k) =
+    0
+'DegreeSix.Tensor.cell_third_coordinates_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.cell_second_derivative_pullback (e : DegreeSix.Tensor.Cell) {p : DegreeSix.Coupling.Potential}
+  (hp : p ∈ DegreeSix.Tensor.probabilityPositive) (z w : DegreeSix.Coupling.Potential) :
+  ((fderiv ℝ (fderiv ℝ fun x => DegreeSix.ProbabilityCalculus.cubeMonomial ((DegreeSix.Tensor.cellProjection e) x)) p)
+        z)
+      w =
+    ((fderiv ℝ (fderiv ℝ DegreeSix.ProbabilityCalculus.cubeMonomial) ((DegreeSix.Tensor.cellProjection e) p))
+        ((DegreeSix.Tensor.cellProjection e) z))
+      ((DegreeSix.Tensor.cellProjection e) w)
+'DegreeSix.Tensor.cell_second_derivative_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.cell_second_coordinate_formula (e : DegreeSix.Tensor.Cell) {p : DegreeSix.Coupling.Potential}
+  (hp : p ∈ DegreeSix.Tensor.probabilityPositive) (r s : Fin 3) (i j : DegreeSix.Coupling.Labels) :
+  ((fderiv ℝ (fderiv ℝ fun x => DegreeSix.ProbabilityCalculus.cubeMonomial ((DegreeSix.Tensor.cellProjection e) x)) p)
+        (DegreeSix.Tensor.coordinateBasis r i))
+      (DegreeSix.Tensor.coordinateBasis s j) =
+    if DegreeSix.Tensor.coordinate e r = i ∧ DegreeSix.Tensor.coordinate e s = j then
+      if r = s then
+        -2 * DegreeSix.ProbabilityCalculus.cubeMonomial ((DegreeSix.Tensor.cellProjection e) p) / (9 * p r i ^ 2)
+      else DegreeSix.ProbabilityCalculus.cubeMonomial ((DegreeSix.Tensor.cellProjection e) p) / (9 * p r i * p s j)
+    else 0
+'DegreeSix.Tensor.cell_second_coordinate_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.cell_first_coordinate_formula (e : DegreeSix.Tensor.Cell) {p : DegreeSix.Coupling.Potential}
+  (hp : p ∈ DegreeSix.Tensor.probabilityPositive) (r : Fin 3) (i : DegreeSix.Coupling.Labels) :
+  (fderiv ℝ (fun x => DegreeSix.ProbabilityCalculus.cubeMonomial ((DegreeSix.Tensor.cellProjection e) x)) p)
+      (DegreeSix.Tensor.coordinateBasis r i) =
+    if DegreeSix.Tensor.coordinate e r = i then
+      DegreeSix.ProbabilityCalculus.cubeMonomial ((DegreeSix.Tensor.cellProjection e) p) / (3 * p r i)
+    else 0
+'DegreeSix.Tensor.cell_first_coordinate_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_second_coordinate_formula (A : DegreeSix.Tensor.RealTensor)
+  {p : DegreeSix.Coupling.Potential} (hp : p ∈ DegreeSix.Tensor.probabilityPositive) (r s : Fin 3)
+  (i j : DegreeSix.Coupling.Labels) :
+  ((fderiv ℝ (fderiv ℝ (DegreeSix.Tensor.probabilityObjective A)) p) (DegreeSix.Tensor.coordinateBasis r i))
+      (DegreeSix.Tensor.coordinateBasis s j) =
+    ∑ e,
+      A e *
+        if DegreeSix.Tensor.coordinate e r = i ∧ DegreeSix.Tensor.coordinate e s = j then
+          if r = s then
+            -2 * DegreeSix.ProbabilityCalculus.cubeMonomial ((DegreeSix.Tensor.cellProjection e) p) / (9 * p r i ^ 2)
+          else DegreeSix.ProbabilityCalculus.cubeMonomial ((DegreeSix.Tensor.cellProjection e) p) / (9 * p r i * p s j)
+        else 0
+'DegreeSix.Tensor.probability_second_coordinate_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_second_distinct_same_mode (A : DegreeSix.Tensor.RealTensor)
+  {p : DegreeSix.Coupling.Potential} (hp : p ∈ DegreeSix.Tensor.probabilityPositive) (r : Fin 3)
+  (i j : DegreeSix.Coupling.Labels) (hij : i ≠ j) :
+  ((fderiv ℝ (fderiv ℝ (DegreeSix.Tensor.probabilityObjective A)) p) (DegreeSix.Tensor.coordinateBasis r i))
+      (DegreeSix.Tensor.coordinateBasis r j) =
+    0
+'DegreeSix.Tensor.probability_second_distinct_same_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.paired_margin_symm (B : DegreeSix.Coupling.Weights) (r s : Fin 3) (i j : DegreeSix.Coupling.Labels) :
+  DegreeSix.Tensor.pairedMargin B r i s j = DegreeSix.Tensor.pairedMargin B s j r i
+'DegreeSix.Tensor.paired_margin_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.laplace_coordinate_same (B : DegreeSix.Coupling.Weights) (r : Fin 3)
+  (i j : DegreeSix.Coupling.Labels) :
+  DegreeSix.Coupling.laplace B (DegreeSix.Tensor.coordinateBasis r i) r j =
+    if j = i then 2 * (DegreeSix.Coupling.margin B 0 r i + DegreeSix.Coupling.margin B 1 r i) else 0
+'DegreeSix.Tensor.laplace_coordinate_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.laplace_coordinate_cross (B : DegreeSix.Coupling.Weights) (r s : Fin 3) (hrs : r ≠ s)
+  (i j : DegreeSix.Coupling.Labels) :
+  DegreeSix.Coupling.laplace B (DegreeSix.Tensor.coordinateBasis r i) s j = -DegreeSix.Tensor.pairedMargin B r i s j
+'DegreeSix.Tensor.laplace_coordinate_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.uniform_hessian_coordinate_diagonal (B : DegreeSix.Coupling.Weights) (r : Fin 3)
+  (i : DegreeSix.Coupling.Labels) :
+  DegreeSix.Tensor.probabilityHessianCoordinate (DegreeSix.Tensor.mergedTensor B) DegreeSix.Tensor.uniformProbability r
+      i r i =
+    -(32 / 9) * (DegreeSix.Coupling.margin B 0 r i + DegreeSix.Coupling.margin B 1 r i)
+'DegreeSix.Tensor.uniform_hessian_coordinate_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.uniform_hessian_coordinate_same_mode (B : DegreeSix.Coupling.Weights) (r : Fin 3)
+  (i j : DegreeSix.Coupling.Labels) (hij : i ≠ j) :
+  DegreeSix.Tensor.probabilityHessianCoordinate (DegreeSix.Tensor.mergedTensor B) DegreeSix.Tensor.uniformProbability r
+      i r j =
+    0
+'DegreeSix.Tensor.uniform_hessian_coordinate_same_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.uniform_hessian_coordinate_cross_modes (B : DegreeSix.Coupling.Weights) (r s : Fin 3) (hrs : r ≠ s)
+  (i j : DegreeSix.Coupling.Labels) :
+  DegreeSix.Tensor.probabilityHessianCoordinate (DegreeSix.Tensor.mergedTensor B) DegreeSix.Tensor.uniformProbability r
+      i s j =
+    16 / 9 * DegreeSix.Tensor.pairedMargin B r i s j
+'DegreeSix.Tensor.uniform_hessian_coordinate_cross_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.feasible_uniform_hessian_diagonal (B : DegreeSix.Coupling.Weights) (hB : DegreeSix.Coupling.Feasible B)
+  (r : Fin 3) (i : DegreeSix.Coupling.Labels) :
+  DegreeSix.Tensor.probabilityHessianCoordinate (DegreeSix.Tensor.mergedTensor B) DegreeSix.Tensor.uniformProbability r
+      i r i =
+    -(32 / 9)
+'DegreeSix.Tensor.feasible_uniform_hessian_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_coordinate_amplitude_residual (A : DegreeSix.Tensor.RealTensor)
+  {y : DegreeSix.Coupling.Potential} (hy : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 0 < y r i) (value : ℝ)
+  (r : Fin 3) (i : DegreeSix.Coupling.Labels) :
+  (fderiv ℝ (DegreeSix.Tensor.probabilityObjective A) (DegreeSix.Tensor.cubeCoordinates y))
+        (DegreeSix.Tensor.coordinateBasis r i) -
+      value / 3 =
+    DegreeSix.Tensor.amplitudeResidual A y value r i / (3 * y r i ^ 3)
+'DegreeSix.Tensor.probability_coordinate_amplitude_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_residual_coordinate_limit.{u_1} {ι : Type u_1} {l : Filter ι} (q : ι → ℕ)
+  (hq : Filter.Tendsto q l Filter.atTop) (B : ι → DegreeSix.Coupling.Weights) (δ : DegreeSix.Coupling.Potential)
+  (hs :
+    ∀ᶠ (n : ι) in l,
+      ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), ¬DegreeSix.Coupling.allowed a i j k → B n a i j k = 0)
+  (hm :
+    ∀ᶠ (n : ι) in l,
+      ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+        DegreeSix.Coupling.margin (B n) 0 r i + DegreeSix.Coupling.margin (B n) 1 r i =
+          ↑(q n) + ↑(DegreeSix.Coupling.highIndicator r i))
+  (hδ :
+    ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+      Filter.Tendsto (fun n => DegreeSix.Coupling.margin (B n) 0 r i - DegreeSix.Coupling.relaxedDegree (↑(q n)) r i) l
+        (nhds (δ r i)))
+  (r : Fin 3) (i : DegreeSix.Coupling.Labels) :
+  Filter.Tendsto
+    (fun n =>
+      ↑(q n) *
+        ((fderiv ℝ (DegreeSix.Tensor.probabilityObjective (DegreeSix.Tensor.mergedTensor (B n)))
+              (DegreeSix.Tensor.referenceProbability (q n)))
+            (DegreeSix.Tensor.coordinateBasis r i) -
+          DegreeSix.Tensor.relaxedMinimum (q n) / 3))
+    l (nhds (-(15 / 128) * δ r i))
+'DegreeSix.Tensor.reference_residual_coordinate_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_hessian_coordinate_limit.{u_1} {ι : Type u_1} {l : Filter ι} (q : ι → ℕ)
+  (hq : Filter.Tendsto q l Filter.atTop) (A : ι → DegreeSix.Tensor.RealTensor) (B : DegreeSix.Coupling.Weights)
+  (hA :
+    ∀ (e : DegreeSix.Tensor.Cell),
+      Filter.Tendsto (fun n => A n e / ↑(q n)) l (nhds (DegreeSix.Tensor.mergedTensor B e)))
+  (r s : Fin 3) (i j : DegreeSix.Coupling.Labels) :
+  Filter.Tendsto
+    (fun n =>
+      (↑(q n))⁻¹ *
+        DegreeSix.Tensor.probabilityHessianCoordinate (A n) (DegreeSix.Tensor.referenceProbability (q n)) r i s j)
+    l
+    (nhds
+      (DegreeSix.Tensor.probabilityHessianCoordinate (DegreeSix.Tensor.mergedTensor B)
+        DegreeSix.Tensor.uniformProbability r i s j))
+'DegreeSix.Tensor.reference_hessian_coordinate_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_hessian_diagonal_limit.{u_1} {ι : Type u_1} {l : Filter ι} (q : ι → ℕ)
+  (hq : Filter.Tendsto q l Filter.atTop) (A : ι → DegreeSix.Tensor.RealTensor) (B : DegreeSix.Coupling.Weights)
+  (hA :
+    ∀ (e : DegreeSix.Tensor.Cell),
+      Filter.Tendsto (fun n => A n e / ↑(q n)) l (nhds (DegreeSix.Tensor.mergedTensor B e)))
+  (r : Fin 3) (i : DegreeSix.Coupling.Labels) :
+  Filter.Tendsto
+    (fun n =>
+      (↑(q n))⁻¹ *
+        DegreeSix.Tensor.probabilityHessianCoordinate (A n) (DegreeSix.Tensor.referenceProbability (q n)) r i r i)
+    l (nhds (-(32 / 9) * (DegreeSix.Coupling.margin B 0 r i + DegreeSix.Coupling.margin B 1 r i)))
+'DegreeSix.Tensor.reference_hessian_diagonal_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_hessian_same_mode_limit.{u_1} {ι : Type u_1} {l : Filter ι} (q : ι → ℕ)
+  (hq : Filter.Tendsto q l Filter.atTop) (A : ι → DegreeSix.Tensor.RealTensor) (B : DegreeSix.Coupling.Weights)
+  (hA :
+    ∀ (e : DegreeSix.Tensor.Cell),
+      Filter.Tendsto (fun n => A n e / ↑(q n)) l (nhds (DegreeSix.Tensor.mergedTensor B e)))
+  (r : Fin 3) (i j : DegreeSix.Coupling.Labels) (hij : i ≠ j) :
+  Filter.Tendsto
+    (fun n =>
+      (↑(q n))⁻¹ *
+        DegreeSix.Tensor.probabilityHessianCoordinate (A n) (DegreeSix.Tensor.referenceProbability (q n)) r i r j)
+    l (nhds 0)
+'DegreeSix.Tensor.reference_hessian_same_mode_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_hessian_cross_modes_limit.{u_1} {ι : Type u_1} {l : Filter ι} (q : ι → ℕ)
+  (hq : Filter.Tendsto q l Filter.atTop) (A : ι → DegreeSix.Tensor.RealTensor) (B : DegreeSix.Coupling.Weights)
+  (hA :
+    ∀ (e : DegreeSix.Tensor.Cell),
+      Filter.Tendsto (fun n => A n e / ↑(q n)) l (nhds (DegreeSix.Tensor.mergedTensor B e)))
+  (r s : Fin 3) (hrs : r ≠ s) (i j : DegreeSix.Coupling.Labels) :
+  Filter.Tendsto
+    (fun n =>
+      (↑(q n))⁻¹ *
+        DegreeSix.Tensor.probabilityHessianCoordinate (A n) (DegreeSix.Tensor.referenceProbability (q n)) r i s j)
+    l (nhds (16 / 9 * DegreeSix.Tensor.pairedMargin B r i s j))
+'DegreeSix.Tensor.reference_hessian_cross_modes_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.feasible_reference_hessian_diagonal_limit.{u_1} {ι : Type u_1} {l : Filter ι} (q : ι → ℕ)
+  (hq : Filter.Tendsto q l Filter.atTop) (A : ι → DegreeSix.Tensor.RealTensor) (B : DegreeSix.Coupling.Weights)
+  (hB : DegreeSix.Coupling.Feasible B)
+  (hA :
+    ∀ (e : DegreeSix.Tensor.Cell),
+      Filter.Tendsto (fun n => A n e / ↑(q n)) l (nhds (DegreeSix.Tensor.mergedTensor B e)))
+  (r : Fin 3) (i : DegreeSix.Coupling.Labels) :
+  Filter.Tendsto
+    (fun n =>
+      (↑(q n))⁻¹ *
+        DegreeSix.Tensor.probabilityHessianCoordinate (A n) (DegreeSix.Tensor.referenceProbability (q n)) r i r i)
+    l (nhds (-(32 / 9)))
+'DegreeSix.Tensor.feasible_reference_hessian_diagonal_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,16 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerPoincare.lean:444:6: error: linarith failed to find a contradiction
+case «1»
+m : ℕ
+v : Potential m 2
+anchor : Fin m
+Q : ℝ
+hQ : 0 ≤ Q
+h0 : ∀ (i : Fin m), (v 0 i - v 1 anchor) ^ 2 ≤ Q
+h1 : ∀ (i : Fin m), (v 1 i - v 0 anchor) ^ 2 ≤ Q
+ha : (v 1 anchor - v 0 anchor) ^ 2 ≤ Q
+s t : Fin 2
+i j a : Fin m
+h : (v 1 a - v 0 anchor) ^ 2 ≤ Q
+a✝ : 4 * Q < (v ((fun i => i) ⟨1, ⋯⟩) a - v 0 anchor) ^ 2
+⊢ False
+failed

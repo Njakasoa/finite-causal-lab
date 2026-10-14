@@ -1,0 +1,62 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalRationalMinimax.lean:83:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  preparationWorstCaseError response N
+in the target expression
+  0 ≤ (fun N => preparationWorstCaseError response ↑N) ⟨N, hN⟩
+
+m T q r : ℕ
+L : Type u_1
+A : Type u_2
+inst✝² : Fintype L
+inst✝¹ : Nonempty L
+inst✝ : Fintype A
+hm : 0 < m
+hT : 2 ≤ T
+hcard : Fintype.card L = m * q + r
+response : L → A → L
+a₀ : A
+hzero : ∀ (i : L), response i a₀ = i
+i₀ : L := Classical.choice ⋯
+N₀ : Machine T L (Fin m) A L
+hN₀ : RationalMachine N₀
+left✝¹ : preparationWorstCaseError response N₀ ≤ 1 - 1 / GeneralTensor.integerMinimum m T q r ^ T + 1
+left✝ : 1 / GeneralTensor.integerMinimum m T q r ^ T - 1 ≤ worstConstantSuccess N₀ a₀
+right✝ :
+  ∀ (ρ : Distribution L) (π : Policy T A L),
+    tv (preparationLaw N₀ π ρ) (preparationLaw (idealMachine response) π ρ) ≤
+      1 - 1 / GeneralTensor.integerMinimum m T q r ^ T + 1
+hne : (Set.range fun N => preparationWorstCaseError response ↑N).Nonempty
+N : Machine T L (Fin m) A L
+hN : RationalMachine N
+⊢ 0 ≤ (fun N => preparationWorstCaseError response ↑N) ⟨N, hN⟩
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalRationalMinimax.lean:94:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  preparationWorstCaseError response N
+in the target expression
+  1 - 1 / GeneralTensor.integerMinimum m T q r ^ T ≤ (fun N => preparationWorstCaseError response ↑N) ⟨N, hN⟩
+
+case a
+m T q r : ℕ
+L : Type u_1
+A : Type u_2
+inst✝² : Fintype L
+inst✝¹ : Nonempty L
+inst✝ : Fintype A
+hm : 0 < m
+hT : 2 ≤ T
+hcard : Fintype.card L = m * q + r
+response : L → A → L
+a₀ : A
+hzero : ∀ (i : L), response i a₀ = i
+i₀ : L := Classical.choice ⋯
+N₀ : Machine T L (Fin m) A L
+hN₀ : RationalMachine N₀
+left✝¹ : preparationWorstCaseError response N₀ ≤ 1 - 1 / GeneralTensor.integerMinimum m T q r ^ T + 1
+left✝ : 1 / GeneralTensor.integerMinimum m T q r ^ T - 1 ≤ worstConstantSuccess N₀ a₀
+right✝ :
+  ∀ (ρ : Distribution L) (π : Policy T A L),
+    tv (preparationLaw N₀ π ρ) (preparationLaw (idealMachine response) π ρ) ≤
+      1 - 1 / GeneralTensor.integerMinimum m T q r ^ T + 1
+hne : (Set.range fun N => preparationWorstCaseError response ↑N).Nonempty
+hb : BddBelow (Set.range fun N => preparationWorstCaseError response ↑N)
+N : Machine T L (Fin m) A L
+hN : RationalMachine N
+⊢ 1 - 1 / GeneralTensor.integerMinimum m T q r ^ T ≤ (fun N => preparationWorstCaseError response ↑N) ⟨N, hN⟩

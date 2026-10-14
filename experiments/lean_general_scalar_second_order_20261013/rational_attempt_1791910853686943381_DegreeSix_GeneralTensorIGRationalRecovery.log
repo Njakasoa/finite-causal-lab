@@ -1,0 +1,56 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRationalRecovery.lean:124:63: error: unsolved goals
+m T r : ℕ
+high : Fin m → Bool
+e : Cell m T
+⊢ ↑(if highCount high e = layerIndex m T r then ↑(m - layerRemainder m T r) / ↑(layerCells high (layerIndex m T r)).card
+        else 0) +
+      ↑(if highCount high e = layerIndex m T r + 1 then
+          ↑(layerRemainder m T r) / ↑(layerCells high (layerIndex m T r + 1)).card
+        else 0) =
+    (if highCount high e = layerIndex m T r then
+        ↑(m - layerRemainder m T r) / ↑(layerCells high (layerIndex m T r)).card
+      else 0) +
+      if highCount high e = layerIndex m T r + 1 then
+        ↑(layerRemainder m T r) / ↑(layerCells high (layerIndex m T r + 1)).card
+      else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRationalRecovery.lean:184:2: error: Type mismatch: After simplification, term
+  hall.right
+ has type
+  (∀ (n : ℕ),
+      igRecoveryTensor A₀ (igCanonicalIncrement r high) (igCanonicalIncrement r high) 1 n ∈
+          integerDomain m T (igRecoveryIndex q₀ (igCanonicalPeriod r high) n) r ∧
+        (∀ (t : Fin T) (i : Fin m),
+            naturalMargin (igRecoveryTensor A₀ (igCanonicalIncrement r high) (igCanonicalIncrement r high) 1 n) t i =
+              if high i = true then igRecoveryIndex q₀ (igCanonicalPeriod r high) n + 1
+              else igRecoveryIndex q₀ (igCanonicalPeriod r high) n) ∧
+          (∀ (e : Cell m T),
+              rowHighCount (fun x => high) e ≠ layerIndex m T r →
+                rowHighCount (fun x => high) e ≠ layerIndex m T r + 1 → A₀ e + n * igCanonicalIncrement r high e = 0) ∧
+            ∀ (t : Fin T) (i : Fin m),
+              centeredLayerDeviation r (igRecoveryIndex q₀ (igCanonicalPeriod r high) n)
+                  (igRecoveryTensor A₀ (igCanonicalIncrement r high) (igCanonicalIncrement r high) 1 n) (fun x => high)
+                  t i =
+                centeredLayerDeviation r q₀ A₀ (fun x => high) t i) ∧
+    ∀ (e : Cell m T),
+      Tendsto
+        (fun n => ↑(A₀ e + n * igCanonicalIncrement r high e) / ↑(igRecoveryIndex q₀ (igCanonicalPeriod r high) n))
+        atTop (𝓝 (igCanonicalReference r high e))
+but is expected to have type
+  (∀ (n : ℕ),
+      (fun e => A₀ e + n * igCanonicalIncrement r high e) ∈
+          integerDomain m T (igRecoveryIndex q₀ (igCanonicalPeriod r high) n) r ∧
+        (∀ (t : Fin T) (i : Fin m),
+            naturalMargin (fun e => A₀ e + n * igCanonicalIncrement r high e) t i =
+              if high i = true then igRecoveryIndex q₀ (igCanonicalPeriod r high) n + 1
+              else igRecoveryIndex q₀ (igCanonicalPeriod r high) n) ∧
+          (∀ (e : Cell m T),
+              rowHighCount (fun x => high) e ≠ layerIndex m T r →
+                rowHighCount (fun x => high) e ≠ layerIndex m T r + 1 → A₀ e + n * igCanonicalIncrement r high e = 0) ∧
+            ∀ (t : Fin T) (i : Fin m),
+              centeredLayerDeviation r (igRecoveryIndex q₀ (igCanonicalPeriod r high) n)
+                  (fun e => A₀ e + n * igCanonicalIncrement r high e) (fun x => high) t i =
+                centeredLayerDeviation r q₀ A₀ (fun x => high) t i) ∧
+    ∀ (e : Cell m T),
+      Tendsto
+        (fun n => ↑(A₀ e + n * igCanonicalIncrement r high e) / ↑(igRecoveryIndex q₀ (igCanonicalPeriod r high) n))
+        atTop (𝓝 (igCanonicalReference r high e))

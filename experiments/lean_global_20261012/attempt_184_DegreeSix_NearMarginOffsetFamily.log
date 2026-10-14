@@ -1,0 +1,27 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/NearMarginOffsetFamily.lean:30:37: error: Tactic `assumption` failed
+
+K : ℝ
+N : ℕ
+hN : marginOffsetSquareBound K < ↑N
+z : Fin 3 × Labels → ℤ
+hz : z ∈ nearMarginOffsetFamily K
+v : Fin 3 × Labels
+hs : ↑(z v) ^ 2 ≤ ↑N
+hlo : -(↑N + 1) ≤ ↑(z v)
+hhi : ↑(z v) ≤ ↑N + 1
+⊢ Int.negSucc N ≤ z v
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/NearMarginOffsetFamily.lean:30:37: error: Tactic `assumption` failed
+
+K : ℝ
+N : ℕ
+hN : marginOffsetSquareBound K < ↑N
+z : Fin 3 × Labels → ℤ
+hz : z ∈ nearMarginOffsetFamily K
+v : Fin 3 × Labels
+hs : ↑(z v) ^ 2 ≤ ↑N
+hlo : -(↑N + 1) ≤ ↑(z v)
+hhi : ↑(z v) ≤ ↑N + 1
+⊢ z v ≤ ↑(N + 1)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/NearMarginOffsetFamily.lean:40:4: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information

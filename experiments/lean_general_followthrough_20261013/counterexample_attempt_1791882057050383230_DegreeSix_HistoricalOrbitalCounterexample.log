@@ -1,0 +1,30 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalOrbitalCounterexample.lean:55:73: error: Tactic `decide` failed for proposition
+  2 + ↑{x | ↑x + 1 < 4}.card - 5 = 0
+because its `Decidable` instance
+  (2 + ↑{x | ↑x + 1 < 4}.card - 5).decidableEq 0
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `Classical.propDecidable`, `LinearOrder.toDecidableEq`, and `Real.decidableEq`, reduction got stuck at the `Decidable` instance
+  Classical.choice ⋯
+
+Hint: Reduction got stuck on `Classical.choice`, which indicates that a `Decidable` instance is defined using classical reasoning, proving an instance exists rather than giving a concrete construction. The `decide` tactic works by evaluating a decision procedure via reduction, and it cannot make progress with such instances. This can occur due to the `open scoped Classical` command, which enables the instance `Classical.propDecidable`.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalOrbitalCounterexample.lean:55:73: error: Tactic `decide` failed for proposition
+  ↑{x | x = 0 ∨ 4 ≤ ↑x ∧ ↑x < 8}.card - 5 = 0
+because its `Decidable` instance
+  (↑{x | x = 0 ∨ 4 ≤ ↑x ∧ ↑x < 8}.card - 5).decidableEq 0
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `Classical.propDecidable`, `LinearOrder.toDecidableEq`, and `Real.decidableEq`, reduction got stuck at the `Decidable` instance
+  Classical.choice ⋯
+
+Hint: Reduction got stuck on `Classical.choice`, which indicates that a `Decidable` instance is defined using classical reasoning, proving an instance exists rather than giving a concrete construction. The `decide` tactic works by evaluating a decision procedure via reduction, and it cannot make progress with such instances. This can occur due to the `open scoped Classical` command, which enables the instance `Classical.propDecidable`.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalOrbitalCounterexample.lean:55:73: error: Tactic `decide` failed for proposition
+  ↑{x | ↑x < 5}.card - 5 = 0
+because its `Decidable` instance
+  (↑{x | ↑x < 5}.card - 5).decidableEq 0
+did not reduce to `isTrue` or `isFalse`.
+
+After unfolding the instances `Classical.propDecidable`, `LinearOrder.toDecidableEq`, and `Real.decidableEq`, reduction got stuck at the `Decidable` instance
+  Classical.choice ⋯
+
+Hint: Reduction got stuck on `Classical.choice`, which indicates that a `Decidable` instance is defined using classical reasoning, proving an instance exists rather than giving a concrete construction. The `decide` tactic works by evaluating a decision procedure via reduction, and it cannot make progress with such instances. This can occur due to the `open scoped Classical` command, which enables the instance `Classical.propDecidable`.

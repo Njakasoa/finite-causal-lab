@@ -1,0 +1,197 @@
+import DegreeSix.ArithmeticLinearDescent
+import DegreeSix.PhysicalGlobalPB
+import DegreeSix.ArithmeticFiniteEnergy
+import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+
+set_option autoImplicit false
+noncomputable section
+set_option maxHeartbeats 4000000
+
+namespace DegreeSix.Arithmetic
+open DegreeSix.Coupling
+
+private theorem total_laplace_zero (B : Weights) (p : Potential) :
+    total (fun l i j k => B l i j k * (2*p 0 i-p 1 j-p 2 k)) =
+      2*(∑ l, ∑ i, margin B l 0 i*p 0 i) -
+      (∑ l, ∑ j, margin B l 1 j*p 1 j) -
+      (∑ l, ∑ k, margin B l 2 k*p 2 k) := by
+  calc
+    _ = 2*total (fun l i j k => B l i j k*p 0 i) -
+        total (fun l i j k => B l i j k*p 1 j) -
+        total (fun l i j k => B l i j k*p 2 k) := by
+      rw [← total_smul, ← total_sub, ← total_sub]
+      congr 1
+      funext l i j k
+      ring
+    _ = _ := by rw [first_moment, second_moment, third_moment]
+
+private theorem total_laplace_zero_of_feasible (B : Weights) (hB : Feasible B)
+    (p : Potential) (hp : centered p) :
+    total (fun l i j k => B l i j k * (2*p 0 i-p 1 j-p 2 k)) = 0 := by
+  rw [total_laplace_zero]
+  have hm (t : Fin 3) :
+      (∑ l, ∑ i, margin B l t i*p t i) = 0 := by
+    rw [Fin.sum_univ_two]
+    simp only [← Finset.sum_add_distrib]
+    simp [← add_mul, total_margins hB, hp t]
+  rw [hm 0, hm 1, hm 2]
+  ring
+
+private theorem total_laplace_one_of_feasible (B : Weights) (hB : Feasible B)
+    (p : Potential) (hp : centered p) :
+    total (fun l i j k => B l i j k * (2*p 1 j-p 0 i-p 2 k)) = 0 := by
+  have hdecomp :
+      total (fun l i j k => B l i j k * (2*p 1 j-p 0 i-p 2 k)) =
+        2*total (fun l i j k => B l i j k*p 1 j) -
+        total (fun l i j k => B l i j k*p 0 i) -
+        total (fun l i j k => B l i j k*p 2 k) := by
+    rw [← total_smul, ← total_sub, ← total_sub]
+    congr 1
+    funext l i j k
+    ring
+  rw [hdecomp,first_moment,second_moment,third_moment]
+  have hm (t : Fin 3) :
+      (∑ l, ∑ i, margin B l t i*p t i) = 0 := by
+    rw [Fin.sum_univ_two]
+    simp only [← Finset.sum_add_distrib]
+    simp [← add_mul, total_margins hB, hp t]
+  rw [hm 0, hm 1, hm 2]
+  ring
+
+private theorem total_laplace_two_of_feasible (B : Weights) (hB : Feasible B)
+    (p : Potential) (hp : centered p) :
+    total (fun l i j k => B l i j k * (2*p 2 k-p 0 i-p 1 j)) = 0 := by
+  have hdecomp :
+      total (fun l i j k => B l i j k * (2*p 2 k-p 0 i-p 1 j)) =
+        2*total (fun l i j k => B l i j k*p 2 k) -
+        total (fun l i j k => B l i j k*p 0 i) -
+        total (fun l i j k => B l i j k*p 1 j) := by
+    rw [← total_smul, ← total_sub, ← total_sub]
+    congr 1
+    funext l i j k
+    ring
+  rw [hdecomp,first_moment,second_moment,third_moment]
+  have hm (t : Fin 3) :
+      (∑ l, ∑ i, margin B l t i*p t i) = 0 := by
+    rw [Fin.sum_univ_two]
+    simp only [← Finset.sum_add_distrib]
+    simp [← add_mul, total_margins hB, hp t]
+  rw [hm 0, hm 1, hm 2]
+  ring
+
+private theorem laplace_centered_of_feasible (B : Weights) (hB : Feasible B)
+    (p : Potential) (hp : centered p) : centered (laplace B p) := by
+  intro t
+  fin_cases t
+  · simpa [laplace,total,Finset.sum_comm] using total_laplace_zero_of_feasible B hB p hp
+  · simpa [laplace,total,Finset.sum_comm] using total_laplace_one_of_feasible B hB p hp
+  · simpa [laplace,total,Finset.sum_comm] using total_laplace_two_of_feasible B hB p hp
+
+/-- Descent of a real stationary potential through a finite-cell Laplacian.
+    The retraction is linear over the cell field, so singular Laplacians cause
+    no difficulty. -/
+theorem stationary_potential_descends (K : IntermediateField ℚ ℝ)
+    (B : Weights) (δ p : Potential)
+    (hB : ∀ l i j k, B l i j k ∈ K)
+    (hδ : ∀ t i, δ t i ∈ K)
+    (hp : centered p) (hs : laplace B p = δ) :
+    ∃ q : Fin 3 → Labels → K,
+      centered (fun t i => (q t i : ℝ)) ∧
+      laplace B (fun t i => (q t i : ℝ)) = δ := by
+  classical
+  let ι : K →ₗ[K] ℝ := Algebra.linearMap K ℝ
+  have hι : LinearMap.ker ι = ⊥ :=
+    LinearMap.ker_eq_bot.mpr (FaithfulSMul.algebraMap_injective K ℝ)
+  obtain ⟨π, hπ⟩ := ι.exists_leftInverse_of_injective hι
+  let q : Fin 3 → Labels → K := fun t i => π (p t i)
+  refine ⟨q, ?_, ?_⟩
+  · intro t
+    have ht := congrArg π (hp t)
+    have hz : π (0 : ℝ) = 0 := map_zero π
+    simp only [hz] at ht
+    rw [map_sum] at ht
+    exact congrArg (fun x : K => (x : ℝ)) ht
+  · funext t i
+    have hfix (a : ℝ) (ha : a ∈ K) : ((π a : K) : ℝ) = a := by
+      let aK : K := ⟨a, ha⟩
+      have h := LinearMap.congr_fun hπ aK
+      have hh : π a = aK := by simpa [ι, aK] using h
+      exact congrArg (fun x : K => (x : ℝ)) hh
+    have hmul (a x : ℝ) (ha : a ∈ K) :
+        ((π (a*x) : K) : ℝ) = a*((π x : K) : ℝ) := by
+      let aK : K := ⟨a, ha⟩
+      have h := π.map_smul aK x
+      have hh : π (a*x) = aK * π x := by
+        simpa [aK, Algebra.smul_def, smul_eq_mul] using h
+      exact congrArg (fun z : K => (z : ℝ)) hh
+    have hdouble (x : ℝ) : ((π (2*x) : K) : ℝ) = 2*((π x : K) : ℝ) :=
+      hmul 2 x (K.natCast_mem 2)
+    have hsub (x y : ℝ) : ((π (x-y) : K) : ℝ) = ((π x : K) : ℝ)-((π y : K) : ℝ) := by
+      simp
+    have hsum {α : Type} [Fintype α] (f : α → ℝ) :
+        ((π (∑ a, f a) : K) : ℝ) = ∑ a, ((π (f a) : K) : ℝ) := by
+      simp
+    have hstation := congrArg π (congrFun (congrFun hs t) i)
+    have hstation' := congrArg (fun z : K => (z : ℝ)) hstation
+    have hright : ((π (δ t i) : K) : ℝ) = δ t i := hfix _ (hδ t i)
+    rw [hright] at hstation'
+    fin_cases t <;>
+      simpa [laplace, hsum, hmul, hB, hdouble, hsub, q] using hstation'
+
+/-- The value of a finite stationary energy lies in the field generated by
+    the cell coefficients and the charge. No positive-rank assumption occurs. -/
+theorem stationary_energy_mem_field (K : IntermediateField ℚ ℝ)
+    (B : Weights) (δ p : Potential)
+    (hBnonneg : ∀ l i j k, 0 ≤ B l i j k)
+    (hB : ∀ l i j k, B l i j k ∈ K)
+    (hδ : ∀ t i, δ t i ∈ K)
+    (hp : centered p) (hs : laplace B p = δ) :
+    dot δ p ∈ K := by
+  obtain ⟨q, hqcenter, hqstation⟩ :=
+    stationary_potential_descends K B δ p hB hδ hp hs
+  have he : (dot δ p : EReal) =
+      (dot δ (fun t i => (q t i : ℝ)) : EReal) := by
+    exact (stationary_energy hBnonneg hs hp).symm.trans
+      (stationary_energy hBnonneg hqstation hqcenter)
+  have he' : dot δ p = dot δ (fun t i => (q t i : ℝ)) :=
+    EReal.coe_injective he
+  rw [he']
+  unfold dot
+  apply K.sum_mem
+  intro t _
+  apply K.sum_mem
+  intro i _
+  exact K.mul_mem (hδ t i) (q t i).property
+
+/-- Exact optimal-energy equality yields the needed field membership from
+    a real stationary potential, without assuming it as a premise. -/
+theorem pencil_energy_mem_field_of_stationary (K : IntermediateField ℚ ℝ)
+    (B : Weights) (δ p : Potential) (θ : ℝ)
+    (hBnonneg : ∀ l i j k, 0 ≤ B l i j k)
+    (hB : ∀ l i j k, B l i j k ∈ K)
+    (hδ : ∀ t i, δ t i ∈ K)
+    (hp : centered p) (hs : laplace B p = δ)
+    (hoptimal : Coupling.energy B δ = (pencilEnergy θ : EReal)) :
+    pencilEnergy θ ∈ K := by
+  have hv : pencilEnergy θ = dot δ p :=
+    EReal.coe_injective (hoptimal.symm.trans (stationary_energy hBnonneg hs hp))
+  rw [hv]
+  exact stationary_energy_mem_field K B δ p hBnonneg hB hδ hp hs
+
+/-- Once the optimum is known to have degree six, its cell field has degree
+    divisible by six. The real stationarity premise will be discharged by
+    the finite-energy compatibility bridge. -/
+theorem degree_six_dvd_optimal_field_of_stationary
+    (K : IntermediateField ℚ ℝ) [FiniteDimensional ℚ K]
+    (B : Weights) (δ p : Potential) (θ : ℝ)
+    (hθ : thetaPoly.aeval θ = 0)
+    (hBnonneg : ∀ l i j k, 0 ≤ B l i j k)
+    (hB : ∀ l i j k, B l i j k ∈ K)
+    (hδ : ∀ t i, δ t i ∈ K)
+    (hp : centered p) (hs : laplace B p = δ)
+    (hoptimal : Coupling.energy B δ = (pencilEnergy θ : EReal)) :
+    6 ∣ Module.finrank ℚ K := by
+  exact pencil_energy_containing_field_degree K hθ
+    (pencil_energy_mem_field_of_stationary K B δ p θ hBnonneg hB hδ hp hs hoptimal)
+
+end DegreeSix.Arithmetic

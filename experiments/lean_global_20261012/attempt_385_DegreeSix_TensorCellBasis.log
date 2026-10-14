@@ -1,0 +1,21 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorCellBasis.lean:18:90: error: unsolved goals
+A : RealTensor
+i j k : Labels
+⊢ ∑ x,
+      ∑ x_1,
+        ∑ x_2, A (x, x_1, x_2) * (((if x = i then 1 else 0) * if x_1 = j then 1 else 0) * if x_2 = k then 1 else 0) =
+    A (i, j, k)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorCellBasis.lean:20:60: warning: This simp argument is unused:
+  mul_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [evaluate, cellBasis, coordinate, Fintype.sum_prod_type, ite_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorCellBasis.lean:20:68: warning: This simp argument is unused:
+  ite_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [evaluate, cellBasis, coordinate, Fintype.sum_prod_type, mul_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

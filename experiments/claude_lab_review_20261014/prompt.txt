@@ -1,0 +1,304 @@
+Tu es consulté comme éditeur et relecteur mathématique d'un manuscrit scientifique de synthèse, préparé pour revue scientifique humaine. Aucune source privée n'est jointe: seul ce résumé expressément soumis à approbation est transmis. Aucun outil, fichier, accès réseau ni compilation n'est autorisé dans cet appel. Lis tout; n'invente ni résultats, ni références, ni nouvelles applications empiriques. La question unique est éditoriale: transformer le corpus ci-dessous en article cohérent et publiable pour revue, avec des exemples d'application mathématiquement vérifiables.
+
+Contraintes: français scientifique; version anonyme pour relecture faute de métadonnées d'auteurs; pas de journal de sessions ni de noms d'agents/modèles au milieu de l'article. Les outils d'assistance et niveaux de validation sont divulgués sobrement dans méthodes/provenance. Le document principal doit se lire indépendamment du dépôt. Toute priorité reste non établie; l'audit est ciblé, non exhaustif. Aucun commit, envoi à une revue ni publication n'est demandé. Tu ne prouves pas un énoncé par ton avis: toute affirmation retenue sera vérifiée contre les preuves locales.
+
+État: 262 affirmations au registre, 46 validations formelles; le compagnon Lean G044 contient 489 modules et 3144 déclarations auditées. Le manuscrit local précédent porte surtout sur D6, 45 pages dont beaucoup de chronologie et 219 identifiants Lean; 14 énoncés/13 preuves de son noyau plus4 propositions/4preuves des résultats causaux généraux. Ce nouveau projet couvre le LABORATOIRE ENTIER, pas seulement D6. L'article doit couvrir toutes les familles établies sans prétendre que chacune des262 lignes du registre est un théorème neuf. Un supplément séparé peut conserver preuves détaillées, audit, cartographie de tous les résultats et certificats; le corps ne doit pas devenir un catalogue de noms de fichiers.
+
+Trois contrats doivent rester DISTINCTS:
+(1) Une préparation fixée/moyennée et l'approximation TV d'une loi diagonale par une mémoire latente ou mise à jour. Le contrôle bit uniforme a une erreur minimale à un état sqrt(2)-1 à deux lectures, déjà connue. Ce n'est pas la valeur du contrat robuste suivant.
+(2) Le contrat robuste: n labels, un encodeur E(s|i) lit le label une fois, puis T noyaux Q_t(o,s'|s,a); étatS contient toute mémoire persistante, horloge externe, action avant tirage JOINT observation/état. Même machine choisie avant toute loi de préparation rho et politique adaptative pi à rappel parfait; pas de copie du label/historique ni graine commune persistante gratuite. Source idéale R(i,a), actionneutre a0 avecR(i,a0)=i, O=L. Minimaxinf_machine sup_rho,pi TV vraie loi du transcript. Pourm>0,T>=2,Lnonvide,|L|=mq+r, formule1-M^(-T),M vrai minimum de norme multilineairelT sur tous tenseurs naturelsm^T de masse n. Pas de0<r<m nécessaire pour cette identité finie.
+(3) L'asymptotique à m,T>=2,0<r<m FIXÉS puisq→infini, profils entiers/GH/CP et énergiesIG. Jamais intervertir les limitesm,T,q ni transférer un contrat par analogie.
+
+Compagnon compilé: les développements généraux GH, courbure globale bords inclus, PB global éventuellementCP, normeO(q^-3), profils de tousminimiseursfinis, extraction/récupération/énergiesétendues etlimitesIG parclasse sont formalisés dans leurs signatures. Pour chaqueformatfixé sont construitsD,famillefinie etP>0 AVANTlesclassess<P et toutes suites divergentes finalementcongrues. MinimumC_s fini nonnégatif atteint par vraiegraine/profil/couplageIG; noyau complet et MoorePenrose, régularisation supports singuliers, récupération nécessaireaulimsup, classesnulles/existenceGH etégalitéexacteéventuelle, deuxdéficitsdeconstanteTC_s. P suffisant,pasminimal; paségalitéentreclasses.
+
+G042-G043 compilés: paddingpréservevraiesloispréfixe/état/transcript/préparations, unionk<=m égaleexactm; budget0 impossibleLnonvide. StabilitéuniformeTV<=alpha+Tbeta pourlignes JOINTES. Approximation rationnelleexactementnormalisée,zérospréservés, mêmeapproximantavant toutesrho/pi. Au budgetexactm infimum rationnelerreur/supremum succèsconstant égauxauxvaleursréelles; pasatteinterationnellegénérale. Tablescontingentesd_t:H_t→A: Wpoidscompatibilité,Vpoidsprochaineaction; policyV/W siW>0,pointmassea0sinon, Wpi=VycomprisW0. Unepolitiqueavant toutesmachines/labels/préparations. Réciproqueproduitindépendant sur tousnœuds, aucunNonemptyOajouté. PourtoutespaceprobabiliséOmega et décisionscontingentesmesurables (Afinite,singletonsmesurables), pushforwardsurtablesfinies; intégrabilitéetnormalisationdérivéesdesvraiesloisconditionnelles. Erreur=TVdesLOISINTÉGRÉES, jamaisE[TVconditionnelle]; graineprivéeindépendantecachée. Vraisup sur tousSeed:Typeu dansununiversfixé, toutestribus/probabilités/préparations, puisvraiinf. Terminalconjoint rationnels+unionbudgets+grainesmesurables vaut1-M^(-T), mêmesapproximantscommuns. PasmesurecomplèteOmega×trajectoires ni représentationgénéralemémoireprivéemiseàjour; grainepartagée/révélée/corréléelabelhorscontrat.
+
+G044 compilé: m16,T3,r10, racinephysiquetheta dansintervalleisolantouvertETannulantpolynômeexact. TerminalconstruitD,famillefinie,P>0,vraiesgraines/couplagesIGatteignants. Pour touteclassess<P avec ∃q0:q0modP=s ETq0mod45=7, Cs=C=GammaE*,Gamma2025/524288; mêmeCdegré6. PourTOUTEsuiteq_n→infini finalementdanssmodP: q_n^3(M-lambda)→C, q_n^4[1-succes/lambda^(-3)]→3C, q_n^7[lambda^(-3)-succes]→3C. Identitédesvraisdomaines,normesetminimaau mêmeqcompilée; progressionq0+45PnsertseulementàidentifierCs, conclusiontoutesuitescompatible. Pasconstantepourclassesincompatibles,pasCRT/positivitéouautrecorollaireajouté;D/PpasidentifiésauxtémoinshistoriquesIG.1/IG.2particuliers.
+
+Statuts: plusieurs familles anciennes (petitbudget, horizonlong, degréuniversel32 et corpsjoint≤6dansunestrate) disposent de preuves analytiques et contrôlesexacts, mais ne sont pas toutes Leancompilées. Les14/13anciensénoncés D6 incluent hauteur/rayon/Presburgeranalytiques dont signaturesentièresrestentpartiellementouvertesenLean. Ne paslesrétracter mais distinguer lesniveaux. Ni degré≤6universel ni champminimal6universel n'estétabli;32 borneglobale démontréeanalytiquement,6atteintetbornedestratesdéclaréesseulement. Lescontreexemples de critèresfaibles sont scientifiques et doiventêtre conservés.
+
+Voici une sélection de formulations du registre, avec leurs hypothèses et statuts historiques. Respecter la portée et les réfutations; ne pas supposer qu'un énoncé de registre est autonome ou nouveau. Les preuves détaillées, constantes et versions seront prises dans les sources locales par le rédacteur.
+
+
+FCL-001
+Énoncé: Le maximum de TV sur les politiques causales finies est atteint par une politique déterministe et calculé par la récurrence max-action/somme-observation sur masses sous-normalisées.
+Hypothèses: Même interface, horizon fini, aléa de politique indépendant du système, transcript complet.
+Statuts enregistrés: ['démontré analytiquement', 'reproduit', 'instances vérifiées par machine']
+
+
+FCL-004
+Énoncé: Pour le bit uniforme mémorisé lu pendant T>=2 tours, minimum réel à un état =1/2-(1-2^(-1/T))^T ; même infimum rationnel, non atteint ; deux états suffisent et sont nécessaires à erreur zéro.
+Hypothèses: Préparation unique uniforme ; actions et observations binaires ; horloge externe ; Q ne lit que temps/action, tirages frais indépendants, aucun registre de graine persistant gratuit.
+Statuts enregistrés: ['démontré analytiquement', 'revue contradictoire interne', 'approximants rationnels T=2..6 vérifiés par machine']
+
+
+FCL-006
+Énoncé: Delta_m <= min(1,min(m,|U|,|Y|)^(T-1) Delta_ol), facteur atteint pour |Y|>=2 ; m limite seulement la sélection des actions.
+Hypothèses: Pas de signal avant première action ; m états du contrôleur, horloge publique, enregistreur final complet hors budget.
+Statuts enregistrés: ['démontré analytiquement', 'témoins rationnels vérifiés par machine']
+
+
+FCL-009
+Énoncé: Un quotient satisfaisant des erreurs locales epsilon_t et initiale eta dans [0,1] a erreur adaptative <=1-(1-eta)prod(1-epsilon_t).
+Hypothèses: Uniformité par état/action, couplage des observations et blocs suivants, initialisation compatible.
+Statuts enregistrés: ['démontré', 'contrôle local reproduit']
+
+
+FCL-010
+Énoncé: Petite TV non conditionnée n'implique pas petite TV après événement rare ; avec P(E),Q(E)>0, borne delta/max(P(E),Q(E)).
+Hypothèses: Lois finies ; deux masses strictement positives.
+Statuts enregistrés: ['démontré', 'contre-exemple et grille bornée vérifiés']
+
+
+FCL-014
+Énoncé: Pour n=3,T=3, le minimum TV parmi tous les HMM à deux états vaut (13 sqrt(13)-41)/18, strictement inférieur à l'optimum CP2 ; infimum rationnel non atteint.
+Hypothèses: Préparation uniforme unique, horloge externe, émission sur transition ; pas d'accès gratuit aux anciennes sorties.
+Statuts enregistrés: ['démontré analytiquement', 'revue contradictoire interne', 'témoins et encadrements vérifiés par machine']
+
+
+FCL-015
+Énoncé: Le minimax adaptatif de la source révélant X puis émettant X+u mod n égale exactement l'optimum TV diagonal sans actions, au même budget mémoire.
+Hypothèses: Un seul Q pour toutes politiques ; action avant observation ; temps public ; randomisation privée indépendante ; mêmes interfaces.
+Statuts enregistrés: ['démontré analytiquement', 'revue contradictoire interne', 'deux instances contrôlées vérifiées par machine']
+
+
+FCL-016
+Énoncé: Pour n=m+1 et tous m>=1,T>=2, le minimum TV parmi tous les HMM à m états est donné par les comptes équilibrés et l'unique équation scalaire (OMS.1)-(OMS.2). Si T=mk+1, E=1/(m+1)-(1-t)^T/(1+(m-1)t), où (m+1)t^(k+1)-(m-1)t-1=0.
+Hypothèses: Cible uniforme diagonale ; noyaux joints dépendant du temps ; m états persistants, horloge externe ; extension contrôlée via FCL-015.
+Statuts enregistrés: ['démontré analytiquement', 'revue contradictoire interne']
+
+
+FCL-017
+Énoncé: Pour la famille n=m+1, la mémoire mise à jour bat strictement toute mémoire latente fixe lorsque m>=2,T>=3 ; les valeurs coïncident pour m=1 ou T<=2.
+Hypothèses: Conventions de FCL-016 et de la mémoire latente fixe de FCL-012 ; TV non conditionnée.
+Statuts enregistrés: ['démontré analytiquement', 'revue contradictoire interne', 'témoin strict rationnel vérifié par machine']
+
+
+FCL-019
+Énoncé: À partitions fixées, le coût diagonal a un programme convexe et un dual exact H(w)+somme des entropies conditionnelles+somme w log d. La minimisation finie sur histogrammes et la saturation de l'initialisation caractérisent exactement l'optimum TV uniforme pour tous n,m,T.
+Hypothèses: Diagonales positives, noyaux joints dépendant du temps, m états, horloge externe ; domination des diagonales après normalisation.
+Statuts enregistrés: ['démontré analytiquement', 'revue contradictoire interne']
+
+
+FCL-024
+Énoncé: Pour tout K,m,N, A<=C_dyn<=2A/(e log2). À K,m fixés, C_dyn/A=1+O(1/N). Si K>m et m ne divise pas K, le rapport C_static/C_dyn croît exponentiellement avec un taux explicite positif.
+Hypothèses: Capacité diagonale de FCL-020 ; borne numérique uniforme 1,0614757, constante O(1/N) dépendante de K,m ; l'écart de coût ne signifie pas un écart TV constant.
+Statuts enregistrés: ['démontré analytiquement', 'revue contradictoire interne']
+
+
+FCL-026
+Énoncé: Pour toute préparation diagonale p triée, à tout horizon, un optimum TV remplit un préfixe des plus gros plafonds, puis au plus un plafond partiel. Si p majorise p′, E(p)<=E(p′).
+Hypothèses: n,m,T finis ; classe invariante par permutation des labels ; noyaux joints dépendant du temps ; coût défini aussi sur les exigences nulles. Assertion d’existence, pas d’unicité.
+Statuts enregistrés: ['démontré analytiquement', 'revue contradictoire interne']
+
+
+FCL-031
+Énoncé: Un encodeur E(s|i) et un transducteur Q communs à toutes les préparations se réduisent exactement à T partitions ; les succès conditionnels sont des produits de T probabilités de bloc. Le pire TV sur toutes les lois p et politiques modulaires vaut 1-max min_i R_i.
+Hypothèses: E lit i une seule fois et transmet un état parmi m ; initialisation E#p ; horloge externe, noyaux joints ; aucune graine commune extérieure.
+Statuts enregistrés: ['démontré analytiquement', 'revue contradictoire interne']
+
+
+FCL-033
+Énoncé: Le succès statique robuste est ceil(n/m)^(-T). La mémoire dynamique le bat strictement iff T>=2,n>m et m ne divise pas n ; égalité dans tous les autres cas.
+Hypothèses: Un E et un Q communs, sans graine extérieure ; tous n,m,T entiers positifs ; état latent conservé dans la classe statique.
+Statuts enregistrés: ['démontré analytiquement', 'revue contradictoire interne']
+
+
+FCL-036
+Énoncé: Avec une graine commune persistante extérieure indépendante de la préparation, le succès robuste optimal vaut min(1,m/n) pour tout T. Si la préparation est choisie après révélation de la graine, la valeur redevient le succès privé s_*.
+Hypothèses: Ordres min_i E_theta et E_theta min_i explicitement séparés ; graine accessible à E et Q, non comptée dans m, donc autre classe de ressources.
+Statuts enregistrés: ['démontré analytiquement', 'revue contradictoire interne']
+
+
+FCL-037
+Énoncé: Un calendrier de partitions est un multihypergraphe T-parti T-uniforme. À exigences positives d_e, max_b min_e(prod_v b(v,e)/d_e)=Lambda(H,d)^(-T), Lambda=max T sum_e d_e^(1/T)prod_v x_v sous sum x_v^T=1. Le coût ancien vaut C_P(d)=Lambda^T avec une partie initiale singleton.
+Hypothèses: Arêtes étiquetées et multiplicités comptées ; composantes traitées séparément ; T1 et d identiquement nul séparés ; à T2 A_ab=sum sqrt(d_e).
+Statuts enregistrés: ['démontré analytiquement', 'revue contradictoire interne']
+
+
+FCL-043
+Énoncé: Pour n=mq+r, q>=1 et 0<r<m, la relaxation spectrale globale à marges entières donne M(n,m)>=lambda. Avec gD<=lF, g+l=m, D,F=q/q+1 et t=gD/l, lambda est la racine positive de z²-(F-t)z-Dt. Égalité entière si et seulement si l divise gD, avec tous les minimiseurs décrits par blocs équitables.
+Hypothèses: Matrices entières non négatives, multiplicité et marges nulles admissibles ; norme opérateur ; aucune connexité supposée. L’équilibre de tous les minimiseurs entiers n’est conclu que si la relaxation est atteinte.
+Statuts enregistrés: ['démontré analytiquement', 'revue contradictoire interne', 'antécédent couvrant identifié']
+
+
+FCL-049
+Énoncé: Pour m,r fixés, g=min(r,m-r), l=max(r,m-r), D=q+1 si r<m-r et D=q sinon, eta=gD mod l>0 et k=min(eta,l-eta), q³[M(mq+r,m)-lambda] tend vers C_eta=l²k(l-k)²/[m³(l²-gk)] sur chaque progression où eta est constant. Les constantes du déficit relatif et de l’écart absolu de succès sont 2C_eta aux échelles q⁴ et q⁶.
+Hypothèses: Minimum sur toutes matrices entières non négatives m×m de somme mq+r ; aucun concurrent supposé symétrique ou proche d’un même quotient constant. Lambda est la racine positive de z²-(F-t)z-Dt, F=2q+1-D, t=gD/l. Pour l’interprétation opérationnelle : T=2, encodeur commun, mêmes noyaux pour toutes préparations et politiques, m états, horloge externe, pas de graine persistante offerte. Eta=0 relève de l’égalité connue.
+Statuts enregistrés: ['démontré analytiquement', 'trois relectures internes', 'spécialisation m4 dérivée séparément']
+
+
+FCL-053
+Énoncé: Pour T>=2, n>m et D=T(n-m)<n, le succès robuste exact est sigma_L=1/[4cos²(pi/(L+2))], L=ceil(n/(n-D)). Un calendrier de chemins aux tailles équilibrées, colorié en T tours, atteint la valeur avec exactement m blocs par tour.
+Hypothèses: Minimum sur tous encodeurs et transducteurs du contrat FCL-031 ; les concurrents ne sont pas supposés être des calendriers de paires. n<=m donne succès 1 séparément. Probabilités réelles autorisées ; approximants rationnels explicites.
+Statuts enregistrés: ['démontré analytiquement par application d’un théorème connu', 'trois relectures internes', 'témoins rationnels vérifiés séparément']
+
+
+FCL-054
+Énoncé: Pour n>m,T>=2, s est supérieur, égal ou inférieur à 1/4 exactement selon T(n-m)<n, =n ou >n. Pour epsilon<3/4, avec K=max{a>=1:sigma_a>=1-epsilon}, la mémoire minimale vaut ceil(((T-1)n+ceil(n/K))/T). Pour epsilon=3/4, elle vaut ceil((T-1)n/T).
+Hypothèses: Tolérance TV epsilon dans [0,3/4], n>=1,T>=2, mêmes quantificateurs et mémoire que FCL-031. Minimum d’abord sur noyaux réels ; les tolérances rationnelles possèdent aussi des réalisateurs rationnels. Pas de profil complet pour epsilon>3/4, pas de graine extérieure offerte.
+Statuts enregistrés: ['démontré analytiquement', 'revue contradictoire interne']
+
+
+FCL-059
+Énoncé: Pour deux états et trois tours, le succès robuste optimal est déterminé pour tout n. Si n=2q+1>=3, un optimum global a coins000=111=0, singles a_i équilibrés de sommeq−1 et doubles complémentaires a_i+1. Sa norme est donnée par BT.4–8 à racine positive admissible unique ; succès=norme^(-3). Pour n=2q, succès=q^(-3), et n<=2 est exact. Le calendrier impair est unique à permutations des modes et échanges des bits près ; les minimiseurs pairs sont exactement ceux dont les six marges valent q.
+Hypothèses: UN encodeur et UN transducteur pour TOUTES préparations et politiques modulaires adaptatives ; action avant observation ; deux états persistants comptés ; temps externe ; pas de graine persistante extérieure. Optimum sur noyaux réels, rationnels approchants sans atteinte rationnelle générale supposée.
+Statuts enregistrés: ['démontré analytiquement pour tout n', 'petits paramètres analytiques explicites', 'plusieurs relectures internes', 'contrôles rationnels supplémentaires']
+
+
+FCL-061
+Énoncé: Pour T>=2,n=mq+r,q>=1,0<r<m, le minimum de norme multilineaire lT sur les tenseurs réels non négatifs de masse n à marges entières vaut lambda=max_z>0 (a z^k+b z^(k+1))/(l+r z^T), où l=m−r,k=floor[T r(q+1)/n],b=T r(q+1)−nk,a=n−b. Le maximum est unique, z>1. Tous les minimiseurs ont marges q/q+1, support dans les couches k,k+1 et degrés par couche constants donnés par GH.1.
+Hypothèses: Les cellules sont réelles mais les marges sont entières. Aucun équilibre, symétrie ou connexité des concurrents n'est supposé. Norme lT, pas rayon Z. Cas T=1, m|n et n<=m distingués.
+Statuts enregistrés: ['démontré analytiquement', 'trois relectures internes', 'formalisation Lean compilée complète dans la portée tensorielle m,T≥2,q≥1,0<r<m : valeur, maximum scalaire unique, q<λ<q+1 et équivalence caractérisant TOUS les minimiseurs réels à marges naturelles']
+
+
+FCL-062
+Énoncé: Dans FCL-061, la relaxation est atteinte par un tenseur entier exactement si Tr divise ka et Tl divise (T−k)a. Une construction cyclique réalise tous ces cas et donne le succès robuste exact lambda^(-T). Hors divisibilité, le succès optimal entier est strictement inférieur, sans formule générale fournie. À m=2, le critère équivaut à T|n k(k+1).
+Hypothèses: UN encodeur et UN transducteur pour TOUTES préparations et politiques modulaires adaptatives, action avant observation, m états persistants avant et après émission, temps externe et aucun aléa commun persistant gratuit. Multiplicités de cellules autorisées ; noyaux réels optimaux et approximants rationnels, sans atteinte rationnelle générale affirmée.
+Statuts enregistrés: ['démontré analytiquement', 'construction explicite', 'instances rationnelles vérifiées indépendamment', 'formalisation Lean PARTIELLE : critère entier GH.5 nécessaire et suffisant, réalisation naturelle et écart strict des vrais minima pour m,T≥2,q≥1,0<r<m ; transducteur et succès robuste général encore ouverts']
+
+
+FCL-068
+Énoncé: Pour m=2,T=4 et tout n, le succès robuste optimal est déterminé. Si n=2q+1>=3, tous les calendriers optimaux sont, à orientation et permutation des modes près, A01=1,A23=0,A02=A13=u,A03=A12=v,A023=A123=1, avec u,v entiers non négatifs de somme q−1 et autres cellules nulles. Tous ont la même norme et donnent floor((q−1)/2)+1 orbites. Pour q>=2, h=q−1,N(y)=h+2y−hy^4, l'unique racine admissible y de N(y)^4(h+y)=y^8(h+2y+y^5) donne x=N(y)/y^4 et succès 1/[(x+h)(h+y)(h+2y)(x+h+y)]. Pour n=3, succès=(9−sqrt(17))/32 ; pour n=2q pair, succès=q^(-4) ; n<=2 est exact.
+Hypothèses: UN encodeur et UN transducteur couvrent TOUTES les préparations et politiques modulaires adaptatives ; action avant observation, deux états persistants avant et après émission, temps externe, aucune mémoire ou graine persistante extérieure. La racine est prise dans (1,rho), où N(rho)=0 et N(y)>0. Noyaux réels optimaux et approximants rationnels, sans atteinte rationnelle générale affirmée. La classification porte sur les calendriers, pas tous les noyaux réalisateurs.
+Statuts enregistrés: ['démontré analytiquement pour tout n', 'tous les calendriers minimaux classés', 'plusieurs relectures internes', 'aucune formalisation compilée']
+
+
+FCL-072
+Énoncé: Pour chaque m>=2,T>=2 et 0<r<m fixés, il existe Q tel que pour chaque entier q>=Q, TOUS les minimiseurs entiers de masse n=mq+r ont leurs marges q/q+1 dans chaque mode. Après orientation des r états hauts, leur support est dans les couches k,k+1, k=floor(Tr/m), de masses a=n−b et b=Tr(q+1)−kn. Le minimum entier M_q vérifie 0<=M_q−lambda_q<=C/q^3.
+Hypothèses: Aucune symétrie, connexité, marge équilibrée ou restriction de support n'est supposée sur les concurrents initiaux. Le quantificateur fixe m,T,r avant q ; aucun seuil minimal ou uniforme en horizon n'est annoncé. L'énoncé ne donne ni valeur entière exacte dans toutes les classes obstructives, ni classification interne complète des deux couches.
+Statuts enregistrés: ['démontré analytiquement avec seuil éventuel', 'tous les minimiseurs couverts', 'plusieurs relectures internes', 'formalisation Lean compilée complète G033 dans le domaine tensoriel à format fixé; tous les vrais minimiseurs entiers, marges naturelles q/q+1, support et masses exacts, majorant q^-3 dérivé sans prémisse hupper ou hgraph']
+
+
+FCL-073
+Énoncé: Dans FCL-072, les degrés de chaque couche de tous les minimiseurs diffèrent d'au plus une constante des degrés GH ; leurs profils CENTRES appartiennent à un ensemble fini indépendant de q. Pour le succès robuste optimal s_q=M_q^(-T), on a 0<=lambda_q^(-T)−s_q=O(q^(-(T+4))) et 0<=1−s_q/lambda_q^(-T)=O(q^(-4)). De plus M_q=q+r/m+g^2/(2Vq)+O(q^(-2)), avec p=r/m,beta=Tp−floor(Tp),g=Tp(1−p),V=T^2p(1−p)−beta(1−beta)>0.
+Hypothèses: m,T,r fixés et q assez grand. UN encodeur et UN transducteur communs à TOUTES les préparations et politiques modulaires adaptatives, action avant observation, m états persistants avant/après émission, temps externe, aucune graine persistante extérieure. Les profils absolus croissent avec q ; la finitude des profils centrés ne borne pas le nombre de tenseurs par profil. Le succès concerne les probabilités optimisées, avec approximants rationnels possibles, sans atteinte rationnelle générale affirmée.
+Statuts enregistrés: ['démontré analytiquement', 'compléments relus indépendamment', 'constantes asymptotiques à paramètres fixés', 'formalisation Lean partielle G034 : borne uniforme des deux degrés de couche de tous les vrais minimiseurs et famille finie de profils centrés, sans hypothèses initiales de balance/support/profil', 'G034 : V>0, paramètres D6, racine GH construite avec q(z-1)→g/V et majorants des deux déficits tensoriels inverse-puissance compilés', 'G035 : taux contrôlé de la vraie racine GH et expansion de λ=q+r/m+g²/(2Vq)+O(q⁻²) pour q≥2mT, puis du vrai minimum entier M au-delà d’un seuil construit, compilés avec constantes explicites à format fixé', 'G041 : modèle causal réel à horizon arbitraire, action avant observation, horloge externe et état interne comme seule mémoire persistante. Un même encodeur et les mêmes noyaux servent toutes les préparations et politiques comportementales adaptatives randomisées ; lois de préfixes et transcripts, préparations mélangées et source idéale définies et compilées', 'G041 : pour m>0, T≥2, n=mq+r>0 et une action neutre, le vrai succès constant optimisé par supremum sur toutes les machines puis infimum sur les préparations ponctuelles vaut s=M^(−T), où M est le vrai minimum entier sur tous les tenseurs de masse n. Le vrai minimax TV sur politiques comportementales et préparations vaut ε=1−M^(−T), avec une seule machine atteignante commune ; aucun succès ni optimalité n’est postulé', 'G041 : pour chaque machine commune, le vrai supremum sur TOUTES les lois de préparation et toutes les politiques comportementales est égal au supremum sur les préparations ponctuelles. Le minimax sur ces lois mélangées est défini séparément, identifié exactement, et son atteinte est compilée', 'G041 : purification/redirection/pruning et calendrier spectral général, y compris cellules nulles et blocs vides, relient les vrais objectifs. La réalisation contrôlée domine ponctuellement le vrai transcript idéal pour toute politique adaptative randomisée. Les deux déficits opérationnels satisfont les bornes éventuelles uniformes en q de FCL-073, avec les vraies normalisations et sans hypothèse de classe', 'Périmètre original FCL-073/075 établi par G034–G044 dans le contrat fixé m,T≥2, 0<r<m et interface modulaire, après audit indépendant des exigences mathématiques. Les témoins suffisants D/P ne sont pas identifiés à IG.1/IG.2 précis ; ces identifications historiques et les variantes de mémoire/interface/horizon restent distinctes. Le labo général, FCL-071 historique, NP53.2–6, hauteur, Presburger, corps minimal, exigences pondérées et antériorité primaire restent ouverts. Aucune nouveauté, résolution totale du labo, période minimale ni limite unique sans classe ne sont affirmées', 'G042 : transport exact des lois jointes/transcripts par injection et rétraction des états ; vrai domaine union k≤m, égalité des ensembles de valeurs et infimums avec le budget exact, budget zéro exclu pour L non vide, formule spectrale et atteinte communes compilées', 'G042 : stabilité TV uniforme α+Tβ pour toutes préparations et politiques adaptatives ; noyaux rationnels exactement normalisés avec supports nuls conservés, machines rationnelles ε-optimales communes et égalité des vrais infimum/supremum rationnels aux valeurs G041, sans atteinte rationnelle postulée', 'G042 : vraie récursion jointe à graine initiale privée finie indépendante, marginale de graine conservée, mélange prouvé ; vrais extrema sur toutes tailles de graines finies identifiés. La réduction universelle par tables et le cas mesurable demeurent analytiques et non compilés', 'G043 : factorisation des vraies lois causales et équivalence universelle des mélanges de tables/politiques comportementales dans les deux sens, avec une même politique avant M/i/ρ, histoires de poids nul incluses, aucun Nonempty O ajouté', 'G043 : pushforward fini de toute graine de probabilité avec décisions contingentes mesurables, intégrales des vraies lois conditionnelles, intégrabilité et normalisation dérivées ; vrais sets de valeurs, sSup sur tous espaces Seed:Type u et sInf sur machines égaux aux objectifs comportementaux, formule et atteinte G041 compilées', 'G043 : vrai infimum de l’union k≤m de machines rationnelles avec supremum mesurable ; minoration par padding et approximant rationnel ε-optimal commun avant toutes graines/préparations, valeur1−M^(−T), aucune atteinte rationnelle générale. Représentation des mémoires privées mises à jour encore séparée', 'G044 : raccord du vrai minimum variationnel IG général aux constantes D6 sur chaque classe compatible ; mêmes données D/P et coefficients gamma·E pour le gap, 3gamma·E pour les deux déficits. Égalité par unicité des limites, hypothèses et restriction de classe explicites, aucune énergie/profil ou limite postulés']
+
+
+FCL-075
+Énoncé: Pour chaque m>=2,T>=2,0<r<m fixés, n=mq+r, il existe une période explicite suffisante P0 telle que q^3(M_q−lambda_q) converge dans chaque classe s modulo P0 vers C_s=min_delta min_B Phi(B,delta). Les profils delta appartiennent à une liste finie bornée explicitement et possèdent une graine entière dans la classe ; B fixe les degrés limites de chaque couche. Phi=sup_(x dans U){−c delta·x/T−m x^t L_B x/(2T^2)}, où U impose une somme nulle par mode et c=lim q(z_q−1). Elle vaut c^2 delta^t(L_B|U)^dagger delta/(2m) sous condition d'image, +infini sinon. C_s est nul dans les classes d'atteinte GH et strictement positif dans les autres. Pour le succès optimisé s_q=M_q^(-T), les déficits relatif et absolu, multipliés respectivement par q^4 et q^(T+4), convergent vers T C_s dans les classes obstructives.
+Hypothèses: m,T,r sont fixés avant q ; norme multilinéaire lT et cellules entières non négatives avec multiplicité. EC, ES et EL imposent la structure aux minimiseurs globaux et bornent leurs profils. Aucune connexité initiale n'est supposée. La période n'est pas minimale et une limite unique sans restriction de classe n'est pas affirmée. UN encodeur et UN transducteur servent toutes préparations et politiques adaptatives, action avant observation, m états persistants, temps externe, aucune graine persistante extérieure ; probabilités optimisées réelles et approximants rationnels.
+Statuts enregistrés: ['démontré analytiquement par classe arithmétique', 'relectures indépendantes', 'formalisation Lean partielle G034 : récupération entière exacte sur toute classe énumérée q0+P0*n, conditionnelle à une vraie graine et deux incréments naturels explicites ; domaine, marges, support, profil et convergence cellulaire compilés', 'G035 : période suffisante positive et incrément canonique naturels construits pour un même groupe haut dans chaque mode ; produit des dénominateurs construit le second incrément de tout couplage rationnel faisable, supports singuliers admis', 'G035 : depuis une vraie graine explicite, récupération entière exacte et convergence cellulaire sur toute classe énumérée q0+P*n ; la référence canonique rationnelle donne aussi A0+nH sans prémisse supplémentaire de couplage', 'G036 : vrai test d’amplitude centré et normalisé, reste cubique et correction q⁴ du normaliseur compilés ; énergie IG EReal incluant +∞, changement bijectif de coordonnées et minoration de tout cluster fini par cette énergie, sans connexité ni cellules strictement positives', 'G036 : pour une orientation high fixée le long du filtre mais indépendante entre modes, sous structure naturelle GH éventuelle et convergences explicites A/q→B et profil→δ, évaluation=λ, résidu qR→−scalarRootSlope·δ/m, contraintes IG de B et centrage de δ dérivés ; Φ≤L pour tout cluster fini du vrai gap q³(norm−λ), et Φ=+∞ force la divergence', 'G037 : depuis toute suite divergente de vrais minimiseurs, extraction réelle d’une orientation et d’un profil exactement constants, puis d’un tenseur limite IG faisable et d’un cluster fini du vrai gap, sans convergences ou graine postulées', 'G037 : D uniforme choisi avant toutes les classes P>0,s<P ; profils de classe restreints aux couples high/δ possédant une vraie graine, candidat faisable d’énergie finie construit depuis les vrais minimiseurs de chaque rayon ; minimum énergétique EReal fini et atteint, sans positivité stricte ni connexité', 'G037 : pour toute suite q_n→∞ restant finalement dans la classe, le minimum variationnel de cette famille uniforme de profils réellement ensemencés minore le liminf EReal exact du vrai écart q_n³(M_qn−λ_qn)', 'Développement Lean isolé après G037 : à m=4,T=2,r=2, une vraie graine naturelle GH de q=16 réalise un profil centré et un couplage IG faisable d’énergie physique +∞ à la pente scalaire effective ; source et audit locaux compilés, contre-vérifiés, hors des410modules G037. Aucun caractère minimisant de la graine, ni famille universelle en q, ni lien Lean au noyau de B0, ni limsup/limite complète ne sont affirmés.', 'G038 : domination quadratique de l’énergie avec majorant réel explicite ; le mélange dans une même fibre IG reste faisable et son énergie EReal converge vers celle de la cible, valeur finie ou +∞, sans hypothèse de connexité', 'G038 : permutations indépendantes par mode et retour à une orientation canonique construits ; domaines, marges, degrés, profils, objectifs, énergies étendues et graines structurées de classe transportés exactement', 'G038 : une période positive est construite avant toute orientation, taille initiale, graine et cible ; depuis une vraie graine naturelle GH à q0≥2mT, tout couplage IG rationnel de la même orientation est récupéré sur toute la classe q≥q0 modulo P, avec profil exact, convergence cellulaire et offset uniforme sur toutes les cellules et tailles', 'G038 : le contre-exemple q=16 est intégré et relié à la vraie référence canonique B0 ; δ est orthogonal à sa direction grossière xK mais un couplage faisable plus déconnecté a une énergie +∞. Le contraste uniforme haut-bas a Q_B0=4 et ne doit pas être confondu avec xK, qui a Q_B0=0. La graine n’est pas affirmée minimisante', 'G039 : densité rationnelle dans toute fibre IG exacte, avec conservation des équations, des zéros et de la positivité sur le support effectif ; suite rationnelle dont les cellules et l’énergie EReal convergent vers la cible, y compris énergie +∞', 'G039 : référence canonique positive sur le support dominant construite et transportée ; toute cible d’énergie majorée par L admet une cible rationnelle positive-dominante d’énergie ≤L+τ pour chaque τ>0, sans finitude de l’énergie de la référence supposée', 'G039 : défaut AM–GM, localisation q⁻² de tous vrais maximiseurs bords inclus, représentation inverse exactement normalisée et majoration du vrai gap de norme GH dérivés depuis le profil constant et l’offset borné ; aucune convergence de maximiseur ni de gap postulée', 'G039 : limite normique entière générale par classe compilée. D≥0 et une famille finie uniforme, puis P>0, sont choisis avant toutes classes s<P ; leur minimum variationnel effectivement ensemencé est fini et atteint, et q_n³(M_qn−λ_qn) converge vers lui pour toute suite q_n→∞ finalement dans la classe. L’exception T=2 à reste nul utilise l’égalité exacte M=λ et une constante de classe nulle', 'G040 : noyau IG complet sur le véritable espace centré construit par l’incidence pondérée ; une énergie physique est finie exactement lorsque le profil annihile tout ce noyau, y compris supports singuliers et déconnectés ; sinon elle vaut +∞. Les contraintes de support et une vraie solution normale sont dérivées, sans inversibilité postulée', 'G040 : pseudo-inverse de Moore–Penrose construite sur l’espace centré avec projection orthogonale ; les quatre équations de Penrose, les produits de projection et les adjoints sont compilés. La dichotomie énergie finie / +∞, la formule pseudo-inverse et tous les maximiseurs modulo le noyau sont prouvés', 'G040 : l’énergie IG est nulle exactement pour le profil centré nul. Le minimum variationnel de classe est nul exactement quand une vraie graine de profil nul existe, sans graine minimisante, fibre faisable ou finitude postulées ; non-vacuité et référence canonique transportée sont construites', 'G040 : pour D≥0, la classe est nulle exactement lorsqu’une taille q≥2mT de cette classe satisfait les deux divisibilités GH G032, équivalemment M_q=λ_q à une telle taille ; elle est strictement positive en leur absence. Une période commune positive, choisie avant les classes, conserve l’atteinte finie et la limite G039 et donne C_s=0 si et seulement si M_q=λ_q pour TOUT q assez grand de la classe, par récupération entière de profil exactement nul', 'G040 : un unique terminal choisit les mêmes D, P et C_s avant toutes les classes et toutes les suites divergentes finalement congrues ; q³(M_q−λ_q)→C_s et les deux déficits inverse-puissance tensoriels scalés tendent vers T C_s. Les vrais dénominateurs sont positifs dès q≥1 ; le cas C_s=0 et l’exception matricielle sont inclus', 'G041 : les deux déficits opérationnels modulaires sont exactement les déficits tensoriels des vrais minima ; le terminal G040 est transporté aux limites causales avec les MÊMES D, famille finie, période P et constantes C_s choisis avant toutes les classes et toutes les suites divergentes finalement dans la classe. Les limites scalées valent T C_s ; classes nulles, positivité, finitude et atteinte déjà compilées en G040 sont préservées', 'G041 : bijection exacte des modèles causaux D6 et général à T=3, identification des erreurs, vrais supremums et vrais infimums pour tout q naturel. Bijection des cellules D6/générales, égalité des domaines indépendants l3, normes, masses, marges et DEUX vrais minima entier/relaxé pour tous q. La référence scalaire historique conserve explicitement q≥6 ; pente et normalisation gamma sont identifiées sans réinterpréter les constantes de classes', 'Périmètre original FCL-073/075 établi par G034–G044 dans le contrat fixé m,T≥2, 0<r<m et interface modulaire, après audit indépendant des exigences mathématiques. Les témoins suffisants D/P ne sont pas identifiés à IG.1/IG.2 précis ; ces identifications historiques et les variantes de mémoire/interface/horizon restent distinctes. Le labo général, FCL-071 historique, NP53.2–6, hauteur, Presburger, corps minimal, exigences pondérées et antériorité primaire restent ouverts. Aucune nouveauté, résolution totale du labo, période minimale ni limite unique sans classe ne sont affirmées', 'G042 : transport exact des lois jointes/transcripts par injection et rétraction des états ; vrai domaine union k≤m, égalité des ensembles de valeurs et infimums avec le budget exact, budget zéro exclu pour L non vide, formule spectrale et atteinte communes compilées', 'G042 : stabilité TV uniforme α+Tβ pour toutes préparations et politiques adaptatives ; noyaux rationnels exactement normalisés avec supports nuls conservés, machines rationnelles ε-optimales communes et égalité des vrais infimum/supremum rationnels aux valeurs G041, sans atteinte rationnelle postulée', 'G042 : vraie récursion jointe à graine initiale privée finie indépendante, marginale de graine conservée, mélange prouvé ; vrais extrema sur toutes tailles de graines finies identifiés. La réduction universelle par tables et le cas mesurable demeurent analytiques et non compilés', 'G043 : factorisation des vraies lois causales et équivalence universelle des mélanges de tables/politiques comportementales dans les deux sens, avec une même politique avant M/i/ρ, histoires de poids nul incluses, aucun Nonempty O ajouté', 'G043 : pushforward fini de toute graine de probabilité avec décisions contingentes mesurables, intégrales des vraies lois conditionnelles, intégrabilité et normalisation dérivées ; vrais sets de valeurs, sSup sur tous espaces Seed:Type u et sInf sur machines égaux aux objectifs comportementaux, formule et atteinte G041 compilées', 'G043 : vrai infimum de l’union k≤m de machines rationnelles avec supremum mesurable ; minoration par padding et approximant rationnel ε-optimal commun avant toutes graines/préparations, valeur1−M^(−T), aucune atteinte rationnelle générale. Représentation des mémoires privées mises à jour encore séparée', 'G044 : raccord du vrai minimum variationnel IG général aux constantes D6 sur chaque classe compatible ; mêmes données D/P et coefficients gamma·E pour le gap, 3gamma·E pour les deux déficits. Égalité par unicité des limites, hypothèses et restriction de classe explicites, aucune énergie/profil ou limite postulés']
+
+
+FCL-083
+Énoncé: À T5 et theta3/5, un échange de quatre paires de poids1/30 et de leurs compléments conserve les degrés de chaque couche et la loi du compte marqué J, avec variance4/25. Il conserve le quotient de Rayleigh67/15 mais détruit l’équation propre. L’énergie inverse exacte devient3844575/658224704, strictement supérieure à25/4288. Les marges et la variance minimale ne suffisent donc pas à l’optimalité quadratique.
+Hypothèses: Tenseur rationnel limite de18 cellules, profil haut (2/5,2/5,2/5,−3/5,−3/5). L’équation inverse est vérifiée exactement. Le résultat porte sur Phi et ne prétend pas classifier un optimum spectral à q fini.
+Statuts enregistrés: ['contre-exemple analytique', 'certifié rationnellement par programme séparé', 'noyau du contre-exemple formalisé et compilé :18cellules, variance universellement minimale, Rayleigh, défaut propre et vraie énergie EReal ; comparaison avant/après échange non emballée']
+
+
+FCL-135
+Énoncé: Un profil CP équilibré de norme N0+2 peut avoir une enveloppe convexe de permutations ne contenant aucun profil minimal.
+Hypothèses: Exemple m11T3r4q29 ; réfute cette méthode de réduction, pas la suffisance globale de N0.
+Statuts enregistrés: ['preuve analytique relue', 'vérification exacte de contrôles, portée explicitée', 'contre-exemple formalisé et compilé sur toute la classe q≡29mod42 ; vraie CP éventuelle et exclusion de tous les profils CP minimaux dans l’orbitope complet']
+
+
+FCL-140
+Énoncé: PB : le profil canonique de norme N0 avec comptes hauts floor(rfH)/ceil(rfH) atteint toujours le minimum global sur tous les profils CP.
+Hypothèses: Tous paramètres IG ; existence, sans unicité générale ; ne prétend ni rationalité globale ni face AC optimale.
+Statuts enregistrés: ['preuve analytique relue', 'contrôles rationnels finis séparés', 'formalisation Lean compilée de PB.1 asymptotique sur toute classe CP éventuelle admissible non vide ; aucun classement des optima à petit q']
+
+
+FCL-218
+Énoncé: D6 : la constante asymptotique IG pour m16,T3,r10,q≡7mod45 est algébrique de degré exactement6 ; rationalité universelle réfutée et borne FD atteinte.
+Hypothèses: Contrat uniforme IG/CP, paramètres fixes, q→infini dans la classe ; toutes les marges de chaque couche conservées. Dépend des théorèmes analytiques IG, CP et PB.
+Statuts enregistrés: ['preuve analytique et deux reconstructions exactes indépendantes root/Sol6.1Max', '2880 triples autorisés ;96 marges et48 stationnarités étiquetées ;connexité et dual global', 'Degré du paramètre ET de la valeur vérifiés séparément', 'statut documentaire actualisé le13octobre2026 : noyau D6 formalisé dans sa portée certifiée; antériorité toujours non établie']
+
+
+FCL-220
+Énoncé: NP53.1–4 : corps collectif contenant Q(E*) et impossibilité quantitative pour un incrément entier fixe d’atteindre le coefficient IG optimal D6 ; séparation ≥kappa N^-270 à dénominateur fixé.
+Hypothèses: Contrat IG/CP uniforme ; m16,T3,r10,q≡7mod45 ; paramètres fixes. Périodicité de construction en q, pas temporelle.
+Statuts enregistrés: ['Preuve analytique contre-relue root/Sol6.1Max', 'Contrôles rationnels et de corps exacts ciblés ; singularités et non-estimabilité incluses', 'formalisation Lean PARTIELLE : NP53.1 pour tous couplages optimaux D6 à profil éventuellement CP ; rigidité affine et séparation den^-6 compilées ; NP53.2–4 complètes restent ouvertes']
+
+
+FCL-221
+Énoncé: NP53.5–6 : aucune partie infinie du graphe des calendriers exactement optimaux D6 n’est semilinéaire ni définissable en arithmétique additive de Presburger.
+Hypothèses: Contrat IG/CP uniforme ; m16,T3,r10,q≡7mod45 ; paramètres fixes. Périodicité de construction en q, pas temporelle.
+Statuts enregistrés: ['Preuve analytique contre-relue root/Sol6.1Max', 'Contrôles rationnels et de corps exacts ciblés ; singularités et non-estimabilité incluses']
+
+
+FCL-222
+Énoncé: Q54 : le minimum d’un maximum coercif fini de polynômes rationnels de degré≤2 sur R^k est algébrique de degré≤max_a 2^a binom(k,a), dégénérescences incluses.
+Hypothèses: Famille finie, coefficients rationnels, coercivité du maximum ; convexité individuelle non requise. k=0 traité directement.
+Statuts enregistrés: ['Preuve analytique contre-relue Sol6.1Max', 'Claude retrouve indépendamment le lemme de borne32 ; raccord IG relu séparément', 'Audit de provenance et arithmétique finie uniquement ; aucun certificat universel calculé']
+
+
+FCL-223
+Énoncé: DG54 : toute constante asymptotique globale IG a degré algébrique≤32, uniformément en m,T,r et dans la classe CP.
+Hypothèses: Contrat uniforme IG/CP/PB ; m,T≥2,0<r<m fixés, q→infini sur une classe CP. Aucun T variant avec q dans la même limite.
+Statuts enregistrés: ['Preuve analytique contre-relue Sol6.1Max', 'Claude retrouve indépendamment le lemme de borne32 ; raccord IG relu séparément', 'Audit de provenance et arithmétique finie uniquement ; aucun certificat universel calculé']
+
+
+FCL-224
+Énoncé: JT55 : un maximum coercif fini de polynômes rationnels de degré≤2 sur R^k possède un minimiseur dont le corps JOINT a degré≤max_a 2^a binom(k,a), avec la valeur dans le même corps.
+Hypothèses: Famille finie et coercivité du maximum ; pas de convexité individuelle requise. Un minimiseur est affirmé, pas tous.
+Statuts enregistrés: ['Preuve analytique contre-relue root/Sol6.1Max', 'Cas nuls, singularités, non-invariance et support fixé explicités', 'Audit de provenance uniquement ; aucune preuve universelle mécanique']
+
+
+FCL-225
+Énoncé: UW55 : à tout horizon IG admissible, potentiel et couplage optimaux dans un même corps réel K de degré≤32, couplage sur≤16orbites ; polytope de tous les optima du profil canonique fixé défini sur K, sommets dans K et points K denses à support fixé.
+Hypothèses: Contrat IG/CP/PB, m,T≥2,0<r<m fixés avant q→infini sur une classe. Le polytope concerne un seul profil canonique, y compris ses couplages non invariants.
+Statuts enregistrés: ['Preuve analytique contre-relue root/Sol6.1Max', 'Cas nuls, singularités, non-invariance et support fixé explicités', 'Audit de provenance uniquement ; aucune preuve universelle mécanique']
+
+
+FCL-247
+Énoncé: Trois contre-exemples finis rationnels réfutent des transpositions affaiblies : seules marginales dans le lemme des répliques, fixation uniforme de graine depuis une garantie moyennée, et exclusion des noyaux stochastiques depuis la non-réalisabilité par cartes déterministes.
+Hypothèses: Exemples finis explicitement définis, probabilités rationnelles exactes ; entropies dyadiques en bits. Aucun des lemmes publics correctement énoncés n’est réfuté. Aucun théorème gaussien, Coulomb ou de stabilité global importé.
+Statuts enregistrés: ['Trois contre-exemples exacts calculés par Python standard et Fraction', 'Deux audits documentaires distincts Luna Max ; sources et plages lues empreintées', 'Revue Claude Opus5.5High publique ciblée : COMPLETED_SCOPED_REVIEW_NO_GLOBAL_THEOREM_CERTIFIED', 'Aucune compilation Lean, exécution de code tiers ou validation indépendante des théorèmes externes globaux', 'Aucune carte mixte supplémentaire exclue ; classification générale, priorité historique et percée majeure ouvertes']
+
+
+FCL-254
+Énoncé: Les 158 supports doux indépendants se reconstruisent en 55 de rang5 et 103 de rang6 ; quatre compatibilités imposent une population nulle. Pour un profil rationnel fixé et une branche de matrice énergétique définie positive, la stationnarité restante se réduit à au plus une racine admissible d’un polynôme de degré au plus6.
+Hypothèses: Branche A2/S1 à T=3, hard1000 strict, une paire dure, même couplage et deux duals inférieurs complets. En rang5, compatibilité de profil et prix dual libre conservés. La conclusion de degré exige Mhat(theta) définie positive ; l’inventaire ne garantit pas cette propriété. Extrémités singulières, intervalles dégénérés et populations absentes restent séparés.
+Statuts enregistrés: ['Preuve analytique contre-relue : intervalle scalaire du dual et inégalités linéaires, sans fixation arbitraire du prix rang5', 'Quatre incompatibilités de marges 0,14,15,29 ; 154 supports non fermés', '2528 diagnostics rationnels du dual, 4740 contrôles de projection, six variations dures et huit identités polynomiales', 'Témoin local support19 : CP4mod45 avec graine49, masses douces rationnelles, stationnarité irrationnelle prouvée modulo19, rejet exact x−z<0 ; aucun optimum IG', 'Ces diagnostics finis ne sont pas une preuve par grille de faisabilité générale', 'Borne globale32 inchangée ; aucune rationalité forcée, fermeture singulière ou formalisation compilée']
+
+
+FCL-255
+Énoncé: Deux exemples SDP rationnels élémentaires montrent que Slater et l’unicité des deux optimiseurs ne forcent ni la rationalité des optimums, ni la complémentarité stricte, ni une variété KKT complexe de dimension zéro.
+Hypothèses: SDP publics explicites de tailles2 et3 ; preuve analytique d’unicité et vérification exacte des identités, mineurs et droites KKT. Aucun transfert automatique à IG/CP/PB ou aux degrés génériques.
+Statuts enregistrés: ['Neuf groupes d’identités exactes en rationnels et Q(sqrt(2))', 'Claude Opus 5.5 High terminé normalement en389,519s, timeout3600s ; un seul prompt public, outils désactivés', 'Exemple3 supplémentaire de Claude audité ; facteur2 manquant dans une identité KKT corrigé et vérifié', 'Sources non lues par Claude et références de mémoire non importées ; aucune formalisation compilée']
+
+
+FCL-257
+Énoncé: SG77 : tout transport catégoriel invariant à deux couches satisfaisant les marges CP avec huit populations positives a un graphe agrégé connecté. Sa matrice énergétique projetée de dimension5 est définie positive, y compris lorsque certaines masses de transport sont nulles.
+Hypothèses: T=3,k=1,profil canonique A2/S1 ; populations (l−a,a,r−b,b,l−a+s,a−s,r−b−s,b+s)>0, s=±1, c=2l−r>0,h=2r−l>0 ; deux transports effectifs non négatifs avec leurs marges de couches, et congruence CP nécessaire conservée. Potentiels invariants sous échange des deux modes A, projection physique à trois contraintes. Pas de conclusion automatique sur le Laplacien complet de tous les états/modes.
+Statuts enregistrés: ['Preuve analytique uniforme ; énumération exacte des4140partitions, huit candidates déconnectées rejetées par identités', 'Reconstruction indépendante des127coupures et contre-exemples aux suppressions de CP ou de la seconde couche', 'Raccord au bloc physique de dimension5 contre-relu, stationnarité5⇔8 par les directions propres pondérées ; conditions de noyau conservées dans les exemples hors contrat', 'La condition PD de IC76 est automatique sur tout point de transport réellement admissible sous ce contrat ; les154supports indépendants restent non fermés', 'Populations absentes et raccord causal global non couverts ; borne globale32 inchangée']
+
+
+FCL-259
+Énoncé: Raccord D6→SC51[113]+ : le témoin global déjà établi au tour52 réalise hard1000strict avec contexte[0,1,-1,-1],14masses positives,14égalités et14écarts stricts. Son énergie et le corps commun de la selle construite ont degré6. Aucune selle optimale de cette classe ne peut avoir tous ses potentiels ou toutes ses masses dans un même corps réel de degré≤2.
+Hypothèses: Contrat IG/CP/PB canonique,T3,k1,m16,r10,q7mod45 ; action avant observation, encodeur/transducteur communs, mémoire m, horloge extérieure, aucune graine persistante gratuite ; paramètres fixés avant limite ; support entier exposé par le même dual de chaque couche.
+Statuts enregistrés: ['Correction du suivi récent113 sans réalisation ; degré6 causal déjà connu au labo', 'Le complément CPq3mod45 a soft161 mais hard1110 : il ne réalise pas161/hard1000', 'Interprétation exacte : unique approximation rang1 dans une métrique rationnelle PD, distance de degré6', 'Audit borné de neuf anciens témoins et18orientations, aucune absence générale déduite', 'Compatibilité164/165 avec H1 ne force pas H1 ; aucun alignement global établi', 'Preuve analytique et calcul exact distincts ; aucune formalisation compilée']
+
+
+FCL-260
+Énoncé: SG78 : avec au moins une catégorie absente, les marges des deux couches imposent la connexion du graphe des catégories présentes dans toute la branche canonique T3,k1,c,h>0. Aucune congruence CP n’est nécessaire sur cette frontière. Le bloc physique a dimensionN−3 et son énergie est définie positive ; le système physique est équivalent à la stationnarité complète sur les catégories présentes.
+Hypothèses: Contrat IG/CP/PB, transport invariant sous échange des deuxA, populations canoniques non négatives,s±1,l,r>0,c,h>0 ; supprimer les catégories nulles avant W^{-1}. Deux centrages modaux et orthogonalité pondérée à la direction de type ; aucune PD5 annoncée siN<8.
+Statuts enregistrés: ['Preuve analytique uniforme,80motifs de présence et1840coupures exactes', 'Contrôles rationnels illustratifs distincts de la preuve, contre-vérification indépendante', 'Masses nulles et intervalles dégénérés conservés ; potentiel rationnel seulement si transport rationnel', 'Ne réalise ni exclut à lui seul un support ; ne classe pas les phases de frontière', 'Aucune formalisation compilée, nouvelle borne de degré ou priorité historique']
+
+
+FCL-261
+Énoncé: IC78 exclut uniformément18supports doux indépendants sous hard1000strict :16,17,18,19,33,34,39,40,45,46,69,70,71,73,83,149,150,151. Toutes leurs phases physiques SC51 et les deux signes sont couverts. Restent136des154supports auparavant non fermés.
+Hypothèses: IG/CP/PB,T3,k1,huit populations entières strictement positives,c,h>0,une paire dure ; supports entiers exposés par leur dual commun même à masse nulle ; compatibilité et prixlibreζ du rang5 conservés ; paramètres fixés avant limite.
+Statuts enregistrés: ['16/17 exclus analytiquement par les seules marges douces et intégralité', '163certificats directs ;51domaines entiers finis prouvés,26sans profilCP et25listesCP exhaustives', '159pinceaux :275bords échouent le circuit,43singletons,61sans racine intérieure,55racines hors branche', '214sur664obligations signées exclues ;450sans plafond trouvé restent ouvertes', '11supports de rang6 et7de rang5 ; aucun transfert par simple inclusion de supports', 'Preuve analytique et vérification exacte, contre-revue indépendante ; aucune formalisation compilée']
+
+
+FCL-262
+Énoncé: À profil canonique CP fixé, toute selle complète de la strate hard1000 stricte à une paire dure SP51 et support doux déclaré SC51[113/161/164/165] possède contrastes, potentiel physique, quatorze masses et énergie dans un même corps réel de degré au plus6 ; ses duaux complets peuvent être choisis dans ce corps. Une projection marginale singleton donne un témoin rationnel.
+Hypothèses: IG/CP/PB,T3,k1,A2/S1,huit populations entières strictement positives,c,h>0 ; toutes les quatorze cellules déclarées restent tendues dans le même dual de leur couche, même à masse nulle ; profil et classe CP fixés avant limite ; normalisation Mp=b.
+Statuts enregistrés: ['Preuve analytique contre-lue favorablement par Sol6.1Max', 'Vérification exacte Fraction des quatre circuits, six motifs durs et24 compressions ; aucune grille de populations', 'Cas plat exclu dans la branche stricte ; bords et singletons conservés', 'Deux prix libres par couche sont des jauges globales ; tous les coûts réduits restent requis', 'Aucune nouvelle existence de selle, exclusion de carte, borne universelle ou formalisation compilée']
+
+
+Exemples d'application envisagés, à contrôler avant insertion:
+A. Dimensionnementmémoire ducontratrobuste: n=12,T=3, erreurcible1/2. FCL054 avecK=2donne m_min=ceil((2*12+ceil(12/2))/3)=10. Àm10,L=2,succès1/2; àm9,L=4,succès1/3. Mémoirelatentefixeàm10:ceil(12/10)^(-3)=1/8 (FCL033). Ce sontconséquencesdesformulesétablies, pasdonnéesempiriquesni applicationsindustriellesaffirmées. Vérifiercontratsn>m,T(n-m)<n et seuilserreur.
+B. Implantationrationnelle: pourT3,encoderTValpha<=1/1000, lignesJOINTESbeta<=1/5000, TVtranscripts<=1/625uniformémenttoutesrho/pi. Exemplederowsrationalesnormaliséesàconstruireexactement, aucunefausseprécisiondécimale. Bornecertifiée, pasestimationdel'erreureffectivenitightness.
+C. Énergie/planscontraints: témoinD6 certifieoptimumlimiteirrationneldegré6etobstructionrationnelleàcoefficientoptimal; compatibleavecapproximantsrationnelsvariablesetmachinesεoptimales. Ne pasannoncerapplicationsstatistiquesnon démontrées niimpossibilitédetoutarrondi. Àprofildonné l'énergie estc-optimalitécontraintedeLaplacienavecchargesestimables; donnerrôleducontreexemplesingulier etdifférenceoptimumexact/approché.
+D. Gainadaptatif/composition: exempledes14cas exacts oùfeedback2états amplifieerreurope n2^(1-T)à1; contrôleavanttransposerlesconditions. Lesexpériencesbornées32/256pairesnesontpasclassificationgénérale.
+
+Antériorité existante:15textesprimairesD6lusparpassagesciblés,8dossierspartiels/inaccessibles. Outilsclassiques: hypergraphesLu–Man; degrésSDPdeNie–Ranestad–Sturmfels, c-optimalitéSagnolTh4.3, symétrisationGiovagnoli–Pukelsheim–Wynn, irrationnelsplansZheng(origineKunertnonvérifiée), semilinearPresburgerGinsburg–Spanier, convexorderCourtois–Denuit, coucheentièreGale. Auditcomplémentairelocalen cours pourprotocolesadaptatifsMaurer/Vaudenay et approximationdiagonaleKubjas–Rosen/Aaronson: aucune nouvelleattributionprécisen'estàinventer. Tu n'asaccèsàaucune sourceprimaire etne dois pasprésumerleurcontenu.
+
+Livrables attendus, un seul avis complet:
+1. Avisfranc d'éditeur: structurede article principal+supplément couvrantlaboentier, risquesscientifiquesconcrets etcequ'ilfautcondensersansperdrepreuve. Distinguer résultatsdebaseconnus, contributionscandidatesetnonrésolus. Proposertitre/résumé en français et anglais, motsclés etordrelogiquedesrésultats. Pasdelistedejournauxnideprioritéaffirmée.
+2. Unbloc LaTeX FRANÇAIS substantiel, cohérentetprêtàadapter (pasMarkdowndanslecode), pourl'introduction, modèles/contrats, panorama des familles dethéorèmes, 3–4exemplesapplications(déroulés avec calculs), discussionstatuts/limites etconclusion. Viser12–18pagesajoutéesmax; nepasredémontrertout lecertificatD6déjà disponible etn'inventepaslespolynômes/seuilsmanquants. Siunstatementexactnécessiteunesourceindisponible, écrireuneréférenceinterneàalignerplutôtqueparamètreinventé. Desmodèles/résultatsdéjàconnusdoiventêtre attribuéscomme tels.
+3. Tabledecontrôlesindispensablesavantrevue: applicationsinstanciations, niveauxpreuvevsLean, nombres/certificats, biblio, notationscollisions, anonymisation/métadonnéesmanquantes. Toute lacune ou objection doitêtreexplicite, aucunevalidationni lectureextérieureprétendue.

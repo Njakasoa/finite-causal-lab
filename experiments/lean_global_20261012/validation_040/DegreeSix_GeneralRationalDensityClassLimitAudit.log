@@ -1,0 +1,1201 @@
+DegreeSix.RationalAffine.exists_linear_approximation_sequence : ∃ f,
+  ∀ (x : ℝ), Filter.Tendsto (fun n => ↑((f n) x)) Filter.atTop (nhds x)
+'DegreeSix.RationalAffine.exists_linear_approximation_sequence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.RationalAffine.exists_retraction_sequence : ∃ f,
+  (∀ (n : ℕ), (f n) 1 = 1) ∧ ∀ (x : ℝ), Filter.Tendsto (fun n => ↑((f n) x)) Filter.atTop (nhds x)
+'DegreeSix.RationalAffine.exists_retraction_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.RationalAffine.linear_retraction_ratCast : ∀ (f : ℝ →ₗ[ℚ] ℚ), f 1 = 1 → ∀ (a : ℚ), f ↑a = a
+'DegreeSix.RationalAffine.linear_retraction_ratCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.RationalAffine.linear_retraction_preserves_equation : ∀ {ι : Type u_1} [inst : Fintype ι] (f : ℝ →ₗ[ℚ] ℚ),
+  f 1 = 1 → ∀ (a : ι → ℚ) (b : ℚ) (x : ι → ℝ), ∑ i, ↑(a i) * x i = ↑b → ∑ i, a i * f (x i) = b
+'DegreeSix.RationalAffine.linear_retraction_preserves_equation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.RationalAffine.nonnegative_affine_fiber_sequence : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι]
+  (a : κ → ι → ℚ) (b : κ → ℚ) (x : ι → ℝ),
+  (∀ (k : κ), ∑ i, ↑(a k i) * x i = ↑(b k)) →
+    (∀ (i : ι), 0 ≤ x i) →
+      ∃ q,
+        (∀ (n : ℕ) (k : κ), ∑ i, a k i * q n i = b k) ∧
+          (∀ (n : ℕ) (i : ι), 0 ≤ q n i) ∧
+            (∀ (n : ℕ) (i : ι), q n i = 0 ↔ x i = 0) ∧
+              (∀ (n : ℕ) (i : ι), 0 < x i → 0 < q n i) ∧
+                ∀ (i : ι), Filter.Tendsto (fun n => ↑(q n i)) Filter.atTop (nhds (x i))
+'DegreeSix.RationalAffine.nonnegative_affine_fiber_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.RationalAffine.nonnegative_affine_fiber_approx : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι]
+  (a : κ → ι → ℚ) (b : κ → ℚ) (x : ι → ℝ),
+  (∀ (k : κ), ∑ i, ↑(a k i) * x i = ↑(b k)) →
+    (∀ (i : ι), 0 ≤ x i) →
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∃ q,
+            (∀ (k : κ), ∑ i, a k i * q i = b k) ∧
+              (∀ (i : ι), 0 ≤ q i) ∧ (∀ (i : ι), q i = 0 ↔ x i = 0) ∧ ∀ (i : ι), |↑(q i) - x i| < ε
+'DegreeSix.RationalAffine.nonnegative_affine_fiber_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.ig_rational_lower_degree_slope_cast : ∀ (m T r : ℕ) (high : Fin T → Fin m → Bool) (t : Fin T)
+  (i : Fin m),
+  ↑(DegreeSix.GeneralTensor.igRationalLowerDegreeSlope m T r high t i) =
+    DegreeSix.GeneralTensor.igLowerDegreeSlope m T r high t i
+'DegreeSix.GeneralTensor.ig_rational_lower_degree_slope_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.gh_ig_feasible_affine_equations : ∀ {m T r : ℕ} (high : Fin T → Fin m → Bool)
+  (B : DegreeSix.GeneralTensor.RealTensor m T),
+  DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high B →
+    ∀ (k : DegreeSix.GeneralTensor.IGAffineConstraint m T),
+      ∑ e, ↑(DegreeSix.GeneralTensor.igAffineCoefficient r high k e) * B e =
+        ↑(DegreeSix.GeneralTensor.igAffineRightHandSide r high k)
+'DegreeSix.GeneralTensor.gh_ig_feasible_affine_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.gh_ig_affine_equations_data : ∀ {m T r : ℕ} (high : Fin T → Fin m → Bool)
+  (B : DegreeSix.GeneralTensor.RealTensor m T),
+  (∀ (k : DegreeSix.GeneralTensor.IGAffineConstraint m T),
+      ∑ e, ↑(DegreeSix.GeneralTensor.igAffineCoefficient r high k e) * B e =
+        ↑(DegreeSix.GeneralTensor.igAffineRightHandSide r high k)) →
+    DegreeSix.GeneralTensor.mass B = ↑m ∧
+      (∀ (t : Fin T) (i : Fin m), DegreeSix.GeneralTensor.margin B t i = 1) ∧
+        ∀ (t : Fin T) (i : Fin m),
+          DegreeSix.GeneralTensor.rowLayerMargin B high (DegreeSix.GeneralPopulation.IG.layerIndex m T r) t i =
+            DegreeSix.GeneralTensor.igLowerDegreeSlope m T r high t i
+'DegreeSix.GeneralTensor.gh_ig_affine_equations_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.gh_ig_rational_density_sequence : ∀ {m T r : ℕ} (high : Fin T → Fin m → Bool)
+  (B : DegreeSix.GeneralTensor.RealTensor m T),
+  DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high B →
+    ∃ R,
+      (∀ (n : ℕ), DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high (R n)) ∧
+        (∀ (n : ℕ), DegreeSix.GeneralTensor.igRationalTensor (R n)) ∧
+          (∀ (n : ℕ) (e : DegreeSix.GeneralTensor.Cell m T), R n e = 0 ↔ B e = 0) ∧
+            (∀ (n : ℕ) (e : DegreeSix.GeneralTensor.Cell m T), 0 < B e → 0 < R n e) ∧
+              ∀ (e : DegreeSix.GeneralTensor.Cell m T), Filter.Tendsto (fun n => R n e) Filter.atTop (nhds (B e))
+'DegreeSix.GeneralTensor.gh_ig_rational_density_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.gh_ig_rational_density_approx : ∀ {m T r : ℕ} (high : Fin T → Fin m → Bool)
+  (B : DegreeSix.GeneralTensor.RealTensor m T),
+  DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high B →
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ R,
+          DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high R ∧
+            DegreeSix.GeneralTensor.igRationalTensor R ∧
+              (∀ (e : DegreeSix.GeneralTensor.Cell m T), R e = 0 ↔ B e = 0) ∧
+                ∀ (e : DegreeSix.GeneralTensor.Cell m T), |R e - B e| < ε
+'DegreeSix.GeneralTensor.gh_ig_rational_density_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.gh_ig_rational_density_relative_approx : ∀ {m T r : ℕ} (high : Fin T → Fin m → Bool)
+  (B : DegreeSix.GeneralTensor.RealTensor m T),
+  DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high B →
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ R,
+          DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high R ∧
+            DegreeSix.GeneralTensor.igRationalTensor R ∧
+              (∀ (e : DegreeSix.GeneralTensor.Cell m T), R e = 0 ↔ B e = 0) ∧
+                ∀ (e : DegreeSix.GeneralTensor.Cell m T), |R e - B e| ≤ ε * B e
+'DegreeSix.GeneralTensor.gh_ig_rational_density_relative_approx' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.gh_ig_rational_density_multiplicative_approx : ∀ {m T r : ℕ} (high : Fin T → Fin m → Bool)
+  (B : DegreeSix.GeneralTensor.RealTensor m T),
+  DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high B →
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ R,
+          DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high R ∧
+            DegreeSix.GeneralTensor.igRationalTensor R ∧
+              (∀ (e : DegreeSix.GeneralTensor.Cell m T), R e = 0 ↔ B e = 0) ∧
+                ∀ (e : DegreeSix.GeneralTensor.Cell m T), (1 - ε) * B e ≤ R e ∧ R e ≤ (1 + ε) * B e
+'DegreeSix.GeneralTensor.gh_ig_rational_density_multiplicative_approx' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.gh_ig_rational_energy_bound : ∀ {m T r : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (high : Fin T → Fin m → Bool) (B : DegreeSix.GeneralTensor.RealTensor m T),
+        DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high B →
+          ∀ (δ : DegreeSix.GeneralTensor.Potential m T) (c L : ℝ),
+            DegreeSix.GeneralTensor.igProfileEnergyGeneral B δ c ≤ ↑L →
+              ∀ (ε : ℝ),
+                0 < ε →
+                  ε < 1 →
+                    ∃ C,
+                      DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high C ∧
+                        DegreeSix.GeneralTensor.igRationalTensor C ∧
+                          (∀ (e : DegreeSix.GeneralTensor.Cell m T), C e = 0 ↔ B e = 0) ∧
+                            (∀ (e : DegreeSix.GeneralTensor.Cell m T), |C e - B e| ≤ ε * B e) ∧
+                              DegreeSix.GeneralTensor.igProfileEnergyGeneral C δ c ≤ ↑(L / (1 - ε))
+'DegreeSix.GeneralTensor.gh_ig_rational_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.gh_ig_rational_energy_additive_approx : ∀ {m T r : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (high : Fin T → Fin m → Bool) (B : DegreeSix.GeneralTensor.RealTensor m T),
+        DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high B →
+          ∀ (δ : DegreeSix.GeneralTensor.Potential m T) (c L : ℝ),
+            DegreeSix.GeneralTensor.igProfileEnergyGeneral B δ c ≤ ↑L →
+              ∀ (τ : ℝ),
+                0 < τ →
+                  ∃ C,
+                    DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high C ∧
+                      DegreeSix.GeneralTensor.igRationalTensor C ∧
+                        (∀ (e : DegreeSix.GeneralTensor.Cell m T), C e = 0 ↔ B e = 0) ∧
+                          DegreeSix.GeneralTensor.igProfileEnergyGeneral C δ c ≤ ↑(L + τ)
+'DegreeSix.GeneralTensor.gh_ig_rational_energy_additive_approx' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.ig_energy_tendsto_of_cell_domination : ∀ {α : Type u_1} {l : Filter α} {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (B : DegreeSix.GeneralTensor.RealTensor m T) (C : α → DegreeSix.GeneralTensor.RealTensor m T)
+        (δ : DegreeSix.GeneralTensor.Potential m T) (c : ℝ) (η : α → ℝ),
+        Filter.Tendsto C l (nhds B) →
+          Filter.Tendsto η l (nhds 0) →
+            (∀ᶠ (n : α) in l, η n < 1) →
+              (∀ᶠ (n : α) in l, ∀ (e : DegreeSix.GeneralTensor.Cell m T), (1 - η n) * B e ≤ C n e) →
+                Filter.Tendsto (fun n => DegreeSix.GeneralTensor.igProfileEnergyGeneral (C n) δ c) l
+                  (nhds (DegreeSix.GeneralTensor.igProfileEnergyGeneral B δ c))
+'DegreeSix.GeneralTensor.ig_energy_tendsto_of_cell_domination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.gh_ig_rational_energy_density_sequence : ∀ {m T r : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (high : Fin T → Fin m → Bool) (B : DegreeSix.GeneralTensor.RealTensor m T),
+        DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high B →
+          ∀ (δ : DegreeSix.GeneralTensor.Potential m T) (c : ℝ),
+            ∃ C,
+              (∀ (n : ℕ), DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high (C n)) ∧
+                (∀ (n : ℕ), DegreeSix.GeneralTensor.igRationalTensor (C n)) ∧
+                  (∀ (n : ℕ) (e : DegreeSix.GeneralTensor.Cell m T), C n e = 0 ↔ B e = 0) ∧
+                    (∀ (n : ℕ) (e : DegreeSix.GeneralTensor.Cell m T), |C n e - B e| ≤ (↑(n + 2))⁻¹ * B e) ∧
+                      Filter.Tendsto C Filter.atTop (nhds B) ∧
+                        Filter.Tendsto (fun n => DegreeSix.GeneralTensor.igProfileEnergyGeneral (C n) δ c) Filter.atTop
+                          (nhds (DegreeSix.GeneralTensor.igProfileEnergyGeneral B δ c))
+'DegreeSix.GeneralTensor.gh_ig_rational_energy_density_sequence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.sqrt_power_pair_le_amgm_defect : ∀ {T : ℕ},
+  0 < T →
+    ∀ (v : Fin T → ℝ),
+      (∀ (t : Fin T), 0 ≤ v t) →
+        (DegreeSix.GeneralTensor.orderedPairEnergy fun t => √(v t ^ T)) ≤ 2 * ↑T ^ 2 * ((∑ t, v t ^ T) / ↑T - ∏ t, v t)
+'DegreeSix.GeneralTensor.sqrt_power_pair_le_amgm_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.weighted_sqrt_pair_le_tangent_defect : ∀ {m T : ℕ},
+  0 < T →
+    ∀ {A : DegreeSix.GeneralTensor.RealTensor m T},
+      (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ A e) →
+        ∀ (y x : DegreeSix.GeneralTensor.Potential m T),
+          (∀ (t : Fin T) (i : Fin m), 0 < y t i) →
+            (∀ (t : Fin T) (i : Fin m), 0 ≤ x t i) →
+              DegreeSix.GeneralTensor.weightedSqrtPowerPairEnergy A y x ≤
+                2 * ↑T ^ 2 * (DegreeSix.GeneralTensor.amgmTangent A y x - DegreeSix.GeneralTensor.evaluate A x)
+'DegreeSix.GeneralTensor.weighted_sqrt_pair_le_tangent_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.sqrt_power_pair_energy_nonnegative : ∀ {m T : ℕ} (z : DegreeSix.GeneralTensor.Potential m T)
+  (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ DegreeSix.GeneralTensor.orderedPairEnergy fun t => √(z t (e t) ^ T)
+'DegreeSix.GeneralTensor.sqrt_power_pair_energy_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.support_sqrt_pair_le_weighted : ∀ {m T : ℕ} {A : DegreeSix.GeneralTensor.RealTensor m T},
+  (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ A e) →
+    ∀ (y x : DegreeSix.GeneralTensor.Potential m T),
+      (∀ (t : Fin T) (i : Fin m), 0 ≤ y t i) →
+        ∀ (E : Finset (DegreeSix.GeneralTensor.Cell m T)) {c : ℝ},
+          0 ≤ c →
+            (∀ e ∈ E, c ≤ DegreeSix.GeneralTensor.weightedTensor A y e) →
+              c * DegreeSix.GeneralTensor.supportSqrtPowerPairEnergy E (DegreeSix.GeneralTensor.dividePotential x y) ≤
+                DegreeSix.GeneralTensor.weightedSqrtPowerPairEnergy A y x
+'DegreeSix.GeneralTensor.support_sqrt_pair_le_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.support_sqrt_pair_le_tangent_defect : ∀ {m T : ℕ},
+  0 < T →
+    ∀ {A : DegreeSix.GeneralTensor.RealTensor m T},
+      (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ A e) →
+        ∀ (y x : DegreeSix.GeneralTensor.Potential m T),
+          (∀ (t : Fin T) (i : Fin m), 0 < y t i) →
+            (∀ (t : Fin T) (i : Fin m), 0 ≤ x t i) →
+              ∀ (E : Finset (DegreeSix.GeneralTensor.Cell m T)) {c : ℝ},
+                0 ≤ c →
+                  (∀ e ∈ E, c ≤ DegreeSix.GeneralTensor.weightedTensor A y e) →
+                    c *
+                        DegreeSix.GeneralTensor.supportSqrtPowerPairEnergy E
+                          (DegreeSix.GeneralTensor.dividePotential x y) ≤
+                      2 * ↑T ^ 2 * (DegreeSix.GeneralTensor.amgmTangent A y x - DegreeSix.GeneralTensor.evaluate A x)
+'DegreeSix.GeneralTensor.support_sqrt_pair_le_tangent_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.maximizer_displacement_of_curvature : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (A : DegreeSix.GeneralTensor.RealTensor m T) (y x : DegreeSix.GeneralTensor.Potential m T),
+        (∀ (t : Fin T) (i : Fin m), 0 < y t i) →
+          y ∈ DegreeSix.GeneralTensor.unitDomain m T →
+            x ∈ DegreeSix.GeneralTensor.unitDomain m T →
+              DegreeSix.GeneralTensor.evaluate A x = DegreeSix.GeneralTensor.norm A →
+                ∀ (R gamma : ℝ),
+                  0 < gamma →
+                    gamma * DegreeSix.GeneralTensor.squaredDisplacement x y ≤
+                        DegreeSix.GeneralTensor.amgmTangent A y x - DegreeSix.GeneralTensor.evaluate A x →
+                      DegreeSix.GeneralTensor.squaredDisplacement x y ≤
+                        DegreeSix.GeneralTensor.residualSquare A y R / gamma ^ 2
+'DegreeSix.GeneralTensor.maximizer_displacement_of_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.maximizer_displacement_of_weighted_pair : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (A : DegreeSix.GeneralTensor.RealTensor m T),
+        (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ A e) →
+          ∀ (y x : DegreeSix.GeneralTensor.Potential m T),
+            (∀ (t : Fin T) (i : Fin m), 0 < y t i) →
+              y ∈ DegreeSix.GeneralTensor.unitDomain m T →
+                x ∈ DegreeSix.GeneralTensor.unitDomain m T →
+                  DegreeSix.GeneralTensor.evaluate A x = DegreeSix.GeneralTensor.norm A →
+                    ∀ (R B gamma : ℝ),
+                      0 < B →
+                        0 < gamma →
+                          (∀ (t : Fin T) (i : Fin m), DegreeSix.GeneralTensor.dividePotential x y t i ^ T ≤ B) →
+                            8 * B * ↑T ^ 2 * gamma * DegreeSix.GeneralTensor.squaredDisplacement x y ≤
+                                DegreeSix.GeneralTensor.weightedPowerPairEnergy A y x →
+                              DegreeSix.GeneralTensor.squaredDisplacement x y ≤
+                                DegreeSix.GeneralTensor.residualSquare A y R / gamma ^ 2
+'DegreeSix.GeneralTensor.maximizer_displacement_of_weighted_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.support_maximizer_displacement : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (A : DegreeSix.GeneralTensor.RealTensor m T),
+        (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ A e) →
+          ∀ (y x : DegreeSix.GeneralTensor.Potential m T),
+            (∀ (t : Fin T) (i : Fin m), 0 < y t i) →
+              y ∈ DegreeSix.GeneralTensor.unitDomain m T →
+                x ∈ DegreeSix.GeneralTensor.unitDomain m T →
+                  DegreeSix.GeneralTensor.evaluate A x = DegreeSix.GeneralTensor.norm A →
+                    ∀ (R : ℝ) (E : Finset (DegreeSix.GeneralTensor.Cell m T)) (K c B : ℝ),
+                      0 < K →
+                        0 < c →
+                          0 < B →
+                            (∀ e ∈ E, c ≤ DegreeSix.GeneralTensor.weightedTensor A y e) →
+                              DegreeSix.GeneralTensor.squaredDisplacement x y ≤
+                                  K *
+                                    DegreeSix.GeneralTensor.supportPowerPairEnergy E
+                                      (DegreeSix.GeneralTensor.dividePotential x y) →
+                                (∀ (t : Fin T) (i : Fin m), DegreeSix.GeneralTensor.dividePotential x y t i ^ T ≤ B) →
+                                  DegreeSix.GeneralTensor.squaredDisplacement x y ≤
+                                    DegreeSix.GeneralTensor.residualSquare A y R / (c / (K * (8 * B * ↑T ^ 2))) ^ 2
+'DegreeSix.GeneralTensor.support_maximizer_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.row_dominant_cells_constant : ∀ {m T : ℕ} (high : Fin m → Bool) (r : ℕ),
+  DegreeSix.GeneralTensor.rowDominantLayerCells (fun x => high) r = DegreeSix.GeneralTensor.dominantLayerCells high r
+'DegreeSix.GeneralTensor.row_dominant_cells_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.squared_displacement_relabel : ∀ {m T : ℕ} (σ : Fin T → Equiv.Perm (Fin m))
+  (x y : DegreeSix.GeneralTensor.Potential m T),
+  DegreeSix.GeneralTensor.squaredDisplacement (DegreeSix.GeneralTensor.relabelPotential σ x)
+      (DegreeSix.GeneralTensor.relabelPotential σ y) =
+    DegreeSix.GeneralTensor.squaredDisplacement x y
+'DegreeSix.GeneralTensor.squared_displacement_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.support_power_pair_relabel_filter : ∀ {m T : ℕ} (σ : Fin T → Equiv.Perm (Fin m))
+  (p : DegreeSix.GeneralTensor.Cell m T → Prop) [inst : DecidablePred p] (x y : DegreeSix.GeneralTensor.Potential m T),
+  DegreeSix.GeneralTensor.supportPowerPairEnergy {e | p ((DegreeSix.GeneralTensor.cellRelabel σ) e)}
+      (DegreeSix.GeneralTensor.dividePotential (DegreeSix.GeneralTensor.relabelPotential σ x)
+        (DegreeSix.GeneralTensor.relabelPotential σ y)) =
+    DegreeSix.GeneralTensor.supportPowerPairEnergy (Finset.filter p Finset.univ)
+      (DegreeSix.GeneralTensor.dividePotential x y)
+'DegreeSix.GeneralTensor.support_power_pair_relabel_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.row_dominant_support_power_pair_relabel : ∀ {m T : ℕ} (σ : Fin T → Equiv.Perm (Fin m))
+  (high : Fin T → Fin m → Bool) (r : ℕ) (x y : DegreeSix.GeneralTensor.Potential m T),
+  DegreeSix.GeneralTensor.supportPowerPairEnergy
+      (DegreeSix.GeneralTensor.rowDominantLayerCells (DegreeSix.GeneralTensor.relabelHigh σ high) r)
+      (DegreeSix.GeneralTensor.dividePotential (DegreeSix.GeneralTensor.relabelPotential σ x)
+        (DegreeSix.GeneralTensor.relabelPotential σ y)) =
+    DegreeSix.GeneralTensor.supportPowerPairEnergy (DegreeSix.GeneralTensor.rowDominantLayerCells high r)
+      (DegreeSix.GeneralTensor.dividePotential x y)
+'DegreeSix.GeneralTensor.row_dominant_support_power_pair_relabel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.row_dominant_layer_poincare_uniform : ∀ {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          (T = 2 → 0 < DegreeSix.GeneralPopulation.IG.layerRemainder m T r) →
+            ∀ (high : Fin T → Fin m → Bool),
+              (∀ (t : Fin T), DegreeSix.GeneralTensor.highSize (high t) = r) →
+                ∀ (x y : DegreeSix.GeneralTensor.Potential m T),
+                  (∀ (t : Fin T) (i : Fin m), 0 < y t i) →
+                    x ∈ DegreeSix.GeneralTensor.unitDomain m T →
+                      y ∈ DegreeSix.GeneralTensor.unitDomain m T →
+                        DegreeSix.GeneralTensor.squaredDisplacement x y ≤
+                          DegreeSix.GeneralTensor.layerGraphFactor m T *
+                            DegreeSix.GeneralTensor.supportPowerPairEnergy
+                              (DegreeSix.GeneralTensor.rowDominantLayerCells high r)
+                              (DegreeSix.GeneralTensor.dividePotential x y)
+'DegreeSix.GeneralTensor.row_dominant_layer_poincare_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.row_scalar_ratio_power_le_format : ∀ {m T r : ℕ},
+  0 < m →
+    0 < T →
+      r ≤ m →
+        ∀ (high : Fin T → Fin m → Bool),
+          (∀ (t : Fin T), DegreeSix.GeneralTensor.highSize (high t) = r) →
+            ∀ {z : ℝ},
+              1 < z →
+                z ≤ 2 →
+                  ∀ x ∈ DegreeSix.GeneralTensor.unitDomain m T,
+                    ∀ (t : Fin T) (i : Fin m),
+                      DegreeSix.GeneralTensor.dividePotential x (DegreeSix.GeneralTensor.rowScalarPotential high z) t
+                            i ^
+                          T ≤
+                        DegreeSix.GeneralTensor.layerFormatBound m T
+'DegreeSix.GeneralTensor.row_scalar_ratio_power_le_format' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.row_scalar_product_floor : ∀ {m T r : ℕ},
+  0 < m →
+    0 < T →
+      r ≤ m →
+        ∀ (high : Fin T → Fin m → Bool),
+          (∀ (t : Fin T), DegreeSix.GeneralTensor.highSize (high t) = r) →
+            ∀ {z : ℝ},
+              1 < z →
+                z ≤ 2 →
+                  ∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                    1 / DegreeSix.GeneralTensor.layerFormatBound m T ≤
+                      ∏ t, DegreeSix.GeneralTensor.rowScalarPotential high z t (e t)
+'DegreeSix.GeneralTensor.row_scalar_product_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.row_scalar_weighted_cell_floor : ∀ {m T r : ℕ},
+  0 < m →
+    0 < T →
+      r ≤ m →
+        ∀ (high : Fin T → Fin m → Bool),
+          (∀ (t : Fin T), DegreeSix.GeneralTensor.highSize (high t) = r) →
+            ∀ {z : ℝ},
+              1 < z →
+                z ≤ 2 →
+                  ∀ (A : DegreeSix.GeneralTensor.RealTensor m T) (u : ℝ),
+                    0 ≤ u →
+                      ∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                        u ≤ A e →
+                          u / DegreeSix.GeneralTensor.layerFormatBound m T ≤
+                            DegreeSix.GeneralTensor.weightedTensor A (DegreeSix.GeneralTensor.rowScalarPotential high z)
+                              e
+'DegreeSix.GeneralTensor.row_scalar_weighted_cell_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.row_dominant_gh_maximizer_displacement : ∀ {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          (T = 2 → 0 < DegreeSix.GeneralPopulation.IG.layerRemainder m T r) →
+            ∀ (high : Fin T → Fin m → Bool),
+              (∀ (t : Fin T), DegreeSix.GeneralTensor.highSize (high t) = r) →
+                ∀ (A : DegreeSix.GeneralTensor.RealTensor m T),
+                  (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ A e) →
+                    ∀ (u : ℝ),
+                      0 < u →
+                        (∀ e ∈ DegreeSix.GeneralTensor.rowDominantLayerCells high r, u ≤ A e) →
+                          ∀ {z : ℝ},
+                            1 < z →
+                              z ≤ 2 →
+                                ∀ (R : ℝ),
+                                  ∀ x ∈ DegreeSix.GeneralTensor.unitDomain m T,
+                                    DegreeSix.GeneralTensor.evaluate A x = DegreeSix.GeneralTensor.norm A →
+                                      DegreeSix.GeneralTensor.squaredDisplacement x
+                                          (DegreeSix.GeneralTensor.rowScalarPotential high z) ≤
+                                        DegreeSix.GeneralTensor.residualSquare A
+                                            (DegreeSix.GeneralTensor.rowScalarPotential high z) R /
+                                          DegreeSix.GeneralTensor.layerGraphGamma m T u ^ 2
+'DegreeSix.GeneralTensor.row_dominant_gh_maximizer_displacement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.residual_gradient_eq_amplitude_residual : ∀ {m T : ℕ},
+  0 < T →
+    ∀ (A : DegreeSix.GeneralTensor.RealTensor m T) (y : DegreeSix.GeneralTensor.Potential m T),
+      (∀ (t : Fin T) (i : Fin m), 0 < y t i) →
+        ∀ (value : ℝ) (t : Fin T) (i : Fin m),
+          DegreeSix.GeneralTensor.residualGradient A y value t i =
+            DegreeSix.GeneralTensor.amplitudeResidualGeneral A y value t i / (↑T * y t i ^ T)
+'DegreeSix.GeneralTensor.residual_gradient_eq_amplitude_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.gh_row_residual_gradient_exact : ∀ {m T r q : ℕ} (hm : 2 ≤ m) (hT : 2 ≤ T) (hr : 0 < r)
+  (hrm : r < m),
+  1 ≤ q →
+    ∀ A ∈ DegreeSix.GeneralTensor.integerDomain m T q r,
+      ∀ (high : Fin T → Fin m → Bool),
+        (∀ (t : Fin T), DegreeSix.GeneralTensor.highSize (high t) = r) →
+          (∀ (t : Fin T) (i : Fin m),
+              DegreeSix.GeneralTensor.naturalMargin A t i = if high t i = true then q + 1 else q) →
+            (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                DegreeSix.GeneralTensor.rowHighCount high e ≠ DegreeSix.GeneralTensor.finiteGHK m T r q →
+                  DegreeSix.GeneralTensor.rowHighCount high e ≠ DegreeSix.GeneralTensor.finiteGHK m T r q + 1 →
+                    A e = 0) →
+              ∀ (t : Fin T) (i : Fin m),
+                DegreeSix.GeneralTensor.residualGradient (DegreeSix.GeneralTensor.integerToReal A)
+                    (DegreeSix.GeneralTensor.ghAmplitudePotential hm hT hr hrm high q)
+                    (DegreeSix.GeneralTensor.evaluate (DegreeSix.GeneralTensor.integerToReal A)
+                      (DegreeSix.GeneralTensor.ghAmplitudePotential hm hT hr hrm high q))
+                    t i =
+                  -DegreeSix.GeneralTensor.ghAmplitudeRoot hm hT hr hrm q ^ DegreeSix.GeneralTensor.finiteGHK m T r q *
+                        (DegreeSix.GeneralTensor.ghAmplitudeRoot hm hT hr hrm q - 1) *
+                      DegreeSix.GeneralTensor.centeredLayerDeviation r q A high t i /
+                    (↑T * if high t i = true then DegreeSix.GeneralTensor.ghAmplitudeRoot hm hT hr hrm q ^ T else 1)
+'DegreeSix.GeneralTensor.gh_row_residual_gradient_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.gh_row_residual_gradient_le_inv_q : ∀ {m T r q : ℕ} (hm : 2 ≤ m) (hT : 2 ≤ T) (hr : 0 < r)
+  (hrm : r < m),
+  1 ≤ q →
+    ∀ A ∈ DegreeSix.GeneralTensor.integerDomain m T q r,
+      ∀ (high : Fin T → Fin m → Bool),
+        (∀ (t : Fin T), DegreeSix.GeneralTensor.highSize (high t) = r) →
+          (∀ (t : Fin T) (i : Fin m),
+              DegreeSix.GeneralTensor.naturalMargin A t i = if high t i = true then q + 1 else q) →
+            (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                DegreeSix.GeneralTensor.rowHighCount high e ≠ DegreeSix.GeneralTensor.finiteGHK m T r q →
+                  DegreeSix.GeneralTensor.rowHighCount high e ≠ DegreeSix.GeneralTensor.finiteGHK m T r q + 1 →
+                    A e = 0) →
+              ∀ (D : ℝ),
+                0 ≤ D →
+                  (∀ (t : Fin T) (i : Fin m), |DegreeSix.GeneralTensor.centeredLayerDeviation r q A high t i| ≤ D) →
+                    ∀ (t : Fin T) (i : Fin m),
+                      |DegreeSix.GeneralTensor.residualGradient (DegreeSix.GeneralTensor.integerToReal A)
+                            (DegreeSix.GeneralTensor.ghAmplitudePotential hm hT hr hrm high q)
+                            (DegreeSix.GeneralTensor.evaluate (DegreeSix.GeneralTensor.integerToReal A)
+                              (DegreeSix.GeneralTensor.ghAmplitudePotential hm hT hr hrm high q))
+                            t i| ≤
+                        2 ^ T * D / ↑q
+'DegreeSix.GeneralTensor.gh_row_residual_gradient_le_inv_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.gh_row_residual_square_le_inv_q_sq : ∀ {m T r q : ℕ} (hm : 2 ≤ m) (hT : 2 ≤ T) (hr : 0 < r)
+  (hrm : r < m),
+  1 ≤ q →
+    ∀ A ∈ DegreeSix.GeneralTensor.integerDomain m T q r,
+      ∀ (high : Fin T → Fin m → Bool),
+        (∀ (t : Fin T), DegreeSix.GeneralTensor.highSize (high t) = r) →
+          (∀ (t : Fin T) (i : Fin m),
+              DegreeSix.GeneralTensor.naturalMargin A t i = if high t i = true then q + 1 else q) →
+            (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                DegreeSix.GeneralTensor.rowHighCount high e ≠ DegreeSix.GeneralTensor.finiteGHK m T r q →
+                  DegreeSix.GeneralTensor.rowHighCount high e ≠ DegreeSix.GeneralTensor.finiteGHK m T r q + 1 →
+                    A e = 0) →
+              ∀ (D : ℝ),
+                0 ≤ D →
+                  (∀ (t : Fin T) (i : Fin m), |DegreeSix.GeneralTensor.centeredLayerDeviation r q A high t i| ≤ D) →
+                    DegreeSix.GeneralTensor.residualSquare (DegreeSix.GeneralTensor.integerToReal A)
+                        (DegreeSix.GeneralTensor.ghAmplitudePotential hm hT hr hrm high q)
+                        (DegreeSix.GeneralTensor.evaluate (DegreeSix.GeneralTensor.integerToReal A)
+                          (DegreeSix.GeneralTensor.ghAmplitudePotential hm hT hr hrm high q)) ≤
+                      ↑(T * m) * (2 ^ T * D / ↑q) ^ 2
+'DegreeSix.GeneralTensor.gh_row_residual_square_le_inv_q_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.layer_graph_gamma_scale : ∀ {m T : ℕ} (q : ℕ) (a : ℝ),
+  DegreeSix.GeneralTensor.layerGraphGamma m T (↑q * a) = ↑q * DegreeSix.GeneralTensor.layerGraphGamma m T a
+'DegreeSix.GeneralTensor.layer_graph_gamma_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.gh_amplitude_root_le_two : ∀ {m T r q : ℕ} (hm : 2 ≤ m) (hT : 2 ≤ T) (hr : 0 < r)
+  (hrm : r < m), 1 ≤ q → DegreeSix.GeneralTensor.ghAmplitudeRoot hm hT hr hrm q ≤ 2
+'DegreeSix.GeneralTensor.gh_amplitude_root_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.gh_row_maximizer_q4_displacement : ∀ {m T r q : ℕ} (hm : 2 ≤ m) (hT : 2 ≤ T) (hr : 0 < r)
+  (hrm : r < m),
+  (T = 2 → 0 < DegreeSix.GeneralPopulation.IG.layerRemainder m T r) →
+    1 ≤ q →
+      ∀ A ∈ DegreeSix.GeneralTensor.integerDomain m T q r,
+        ∀ (high : Fin T → Fin m → Bool),
+          (∀ (t : Fin T), DegreeSix.GeneralTensor.highSize (high t) = r) →
+            (∀ (t : Fin T) (i : Fin m),
+                DegreeSix.GeneralTensor.naturalMargin A t i = if high t i = true then q + 1 else q) →
+              (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                  DegreeSix.GeneralTensor.rowHighCount high e ≠ DegreeSix.GeneralTensor.finiteGHK m T r q →
+                    DegreeSix.GeneralTensor.rowHighCount high e ≠ DegreeSix.GeneralTensor.finiteGHK m T r q + 1 →
+                      A e = 0) →
+                ∀ (D a : ℝ),
+                  0 ≤ D →
+                    0 < a →
+                      (∀ (t : Fin T) (i : Fin m), |DegreeSix.GeneralTensor.centeredLayerDeviation r q A high t i| ≤ D) →
+                        (∀ e ∈ DegreeSix.GeneralTensor.rowDominantLayerCells high r,
+                            ↑q * a ≤ DegreeSix.GeneralTensor.integerToReal A e) →
+                          ∀ x ∈ DegreeSix.GeneralTensor.unitDomain m T,
+                            DegreeSix.GeneralTensor.evaluate (DegreeSix.GeneralTensor.integerToReal A) x =
+                                DegreeSix.GeneralTensor.norm (DegreeSix.GeneralTensor.integerToReal A) →
+                              ↑q ^ 4 *
+                                  DegreeSix.GeneralTensor.squaredDisplacement x
+                                    (DegreeSix.GeneralTensor.ghAmplitudePotential hm hT hr hrm high q) ≤
+                                ↑(T * m) * (2 ^ T * D) ^ 2 / DegreeSix.GeneralTensor.layerGraphGamma m T a ^ 2
+'DegreeSix.GeneralTensor.gh_row_maximizer_q4_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.positive_limit_cell_activity : ∀ {m T r q : ℕ} (high : Fin T → Fin m → Bool)
+  (A : DegreeSix.GeneralTensor.IntegerTensor m T) (B : DegreeSix.GeneralTensor.RealTensor m T) (b K : ℝ),
+  0 < b →
+    0 ≤ K →
+      (∀ e ∈ DegreeSix.GeneralTensor.rowDominantLayerCells high r, b ≤ B e) →
+        (∀ (e : DegreeSix.GeneralTensor.Cell m T), |DegreeSix.GeneralTensor.integerToReal A e - ↑q * B e| ≤ K) →
+          2 * K ≤ ↑q * b →
+            ∀ e ∈ DegreeSix.GeneralTensor.rowDominantLayerCells high r,
+              ↑q * (b / 2) ≤ DegreeSix.GeneralTensor.integerToReal A e
+'DegreeSix.GeneralTensor.positive_limit_cell_activity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.gh_row_maximizer_q4_of_positive_limit : ∀ {m T r q : ℕ} (hm : 2 ≤ m) (hT : 2 ≤ T) (hr : 0 < r)
+  (hrm : r < m),
+  (T = 2 → 0 < DegreeSix.GeneralPopulation.IG.layerRemainder m T r) →
+    1 ≤ q →
+      ∀ A ∈ DegreeSix.GeneralTensor.integerDomain m T q r,
+        ∀ (high : Fin T → Fin m → Bool),
+          (∀ (t : Fin T), DegreeSix.GeneralTensor.highSize (high t) = r) →
+            (∀ (t : Fin T) (i : Fin m),
+                DegreeSix.GeneralTensor.naturalMargin A t i = if high t i = true then q + 1 else q) →
+              (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                  DegreeSix.GeneralTensor.rowHighCount high e ≠ DegreeSix.GeneralTensor.finiteGHK m T r q →
+                    DegreeSix.GeneralTensor.rowHighCount high e ≠ DegreeSix.GeneralTensor.finiteGHK m T r q + 1 →
+                      A e = 0) →
+                ∀ (D : ℝ),
+                  0 ≤ D →
+                    (∀ (t : Fin T) (i : Fin m), |DegreeSix.GeneralTensor.centeredLayerDeviation r q A high t i| ≤ D) →
+                      ∀ (B : DegreeSix.GeneralTensor.RealTensor m T) (b K : ℝ),
+                        0 < b →
+                          0 ≤ K →
+                            (∀ e ∈ DegreeSix.GeneralTensor.rowDominantLayerCells high r, b ≤ B e) →
+                              (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                                  |DegreeSix.GeneralTensor.integerToReal A e - ↑q * B e| ≤ K) →
+                                2 * K ≤ ↑q * b →
+                                  ∀ x ∈ DegreeSix.GeneralTensor.unitDomain m T,
+                                    DegreeSix.GeneralTensor.evaluate (DegreeSix.GeneralTensor.integerToReal A) x =
+                                        DegreeSix.GeneralTensor.norm (DegreeSix.GeneralTensor.integerToReal A) →
+                                      ↑q ^ 4 *
+                                          DegreeSix.GeneralTensor.squaredDisplacement x
+                                            (DegreeSix.GeneralTensor.ghAmplitudePotential hm hT hr hrm high q) ≤
+                                        ↑(T * m) * (2 ^ T * D) ^ 2 /
+                                          DegreeSix.GeneralTensor.layerGraphGamma m T (b / 2) ^ 2
+'DegreeSix.GeneralTensor.gh_row_maximizer_q4_of_positive_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.centered_profile_family_coordinate_bound : ∀ {m T r : ℕ},
+  0 < T →
+    0 < r →
+      r < m →
+        ∀ (D : ℝ),
+          ∀ δ ∈ DegreeSix.GeneralTensor.centeredLayerProfileFamily m T r D, ∀ (t : Fin T) (i : Fin m), |δ t i| ≤ D
+'DegreeSix.GeneralTensor.centered_profile_family_coordinate_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.dominant_gh_maximizer_displacement : ∀ {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          (T = 2 → 0 < DegreeSix.GeneralPopulation.IG.layerRemainder m T r) →
+            ∀ (high : Fin m → Bool),
+              DegreeSix.GeneralTensor.highSize high = r →
+                ∀ (A : DegreeSix.GeneralTensor.RealTensor m T),
+                  (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ A e) →
+                    ∀ (u : ℝ),
+                      0 < u →
+                        (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                            DegreeSix.GeneralTensor.highCount high e = DegreeSix.GeneralPopulation.IG.layerIndex m T r →
+                              u ≤ A e) →
+                          (0 < DegreeSix.GeneralPopulation.IG.layerRemainder m T r →
+                              ∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                                DegreeSix.GeneralTensor.highCount high e =
+                                    DegreeSix.GeneralPopulation.IG.layerIndex m T r + 1 →
+                                  u ≤ A e) →
+                            ∀ {z : ℝ},
+                              1 < z →
+                                z ≤ 2 →
+                                  ∀ (R : ℝ),
+                                    ∀ x ∈ DegreeSix.GeneralTensor.unitDomain m T,
+                                      DegreeSix.GeneralTensor.evaluate A x = DegreeSix.GeneralTensor.norm A →
+                                        DegreeSix.GeneralTensor.squaredDisplacement x
+                                            (DegreeSix.GeneralTensor.scalarPotential high z) ≤
+                                          DegreeSix.GeneralTensor.residualSquare A
+                                              (DegreeSix.GeneralTensor.scalarPotential high z) R /
+                                            DegreeSix.GeneralTensor.layerGraphGamma m T u ^ 2
+'DegreeSix.GeneralTensor.dominant_gh_maximizer_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.dominant_gh_localized_maximizer_exists : ∀ {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          (T = 2 → 0 < DegreeSix.GeneralPopulation.IG.layerRemainder m T r) →
+            ∀ (high : Fin m → Bool),
+              DegreeSix.GeneralTensor.highSize high = r →
+                ∀ (A : DegreeSix.GeneralTensor.RealTensor m T),
+                  (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ A e) →
+                    ∀ (u : ℝ),
+                      0 < u →
+                        (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                            DegreeSix.GeneralTensor.highCount high e = DegreeSix.GeneralPopulation.IG.layerIndex m T r →
+                              u ≤ A e) →
+                          (0 < DegreeSix.GeneralPopulation.IG.layerRemainder m T r →
+                              ∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                                DegreeSix.GeneralTensor.highCount high e =
+                                    DegreeSix.GeneralPopulation.IG.layerIndex m T r + 1 →
+                                  u ≤ A e) →
+                            ∀ {z : ℝ},
+                              1 < z →
+                                z ≤ 2 →
+                                  ∀ (R : ℝ),
+                                    ∃ x ∈ DegreeSix.GeneralTensor.unitDomain m T,
+                                      DegreeSix.GeneralTensor.evaluate A x = DegreeSix.GeneralTensor.norm A ∧
+                                        DegreeSix.GeneralTensor.squaredDisplacement x
+                                            (DegreeSix.GeneralTensor.scalarPotential high z) ≤
+                                          DegreeSix.GeneralTensor.residualSquare A
+                                              (DegreeSix.GeneralTensor.scalarPotential high z) R /
+                                            DegreeSix.GeneralTensor.layerGraphGamma m T u ^ 2
+'DegreeSix.GeneralTensor.dominant_gh_localized_maximizer_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.amplitude_mode_average_pos : ∀ {m T : ℕ},
+  0 < T →
+    ∀ (x y : DegreeSix.GeneralTensor.Potential m T),
+      x ∈ DegreeSix.GeneralTensor.unitDomain m T →
+        (∀ (t : Fin T) (i : Fin m), 0 < y t i) → ∀ (t : Fin T), 0 < DegreeSix.GeneralTensor.amplitudeModeAverage x y t
+'DegreeSix.GeneralTensor.amplitude_mode_average_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.inverse_amplitude_weighted_center : ∀ {m T : ℕ} (q : ℕ)
+  (x y : DegreeSix.GeneralTensor.Potential m T),
+  y ∈ DegreeSix.GeneralTensor.unitDomain m T →
+    (∀ (t : Fin T), DegreeSix.GeneralTensor.amplitudeModeAverage x y t ≠ 0) →
+      ∀ (t : Fin T), ∑ i, y t i ^ T * DegreeSix.GeneralTensor.inverseAmplitudePotential q x y t i = 0
+'DegreeSix.GeneralTensor.inverse_amplitude_weighted_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.raw_inverse_amplitude : ∀ {m T : ℕ} (q : ℕ),
+  0 < q →
+    ∀ (x y : DegreeSix.GeneralTensor.Potential m T),
+      (∀ (t : Fin T) (i : Fin m), 0 < y t i) →
+        (∀ (t : Fin T), DegreeSix.GeneralTensor.amplitudeModeAverage x y t ≠ 0) →
+          ∀ (t : Fin T) (i : Fin m),
+            DegreeSix.GeneralTensor.rawAmplitudeTestGeneral q y
+                (DegreeSix.GeneralTensor.inverseAmplitudePotential q x y) t i =
+              x t i / DegreeSix.GeneralTensor.amplitudeModeAverage x y t
+'DegreeSix.GeneralTensor.raw_inverse_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.inverse_amplitude_mode_mass : ∀ {m T : ℕ} (q : ℕ),
+  0 < q →
+    ∀ (x y : DegreeSix.GeneralTensor.Potential m T),
+      x ∈ DegreeSix.GeneralTensor.unitDomain m T →
+        (∀ (t : Fin T) (i : Fin m), 0 < y t i) →
+          (∀ (t : Fin T), DegreeSix.GeneralTensor.amplitudeModeAverage x y t ≠ 0) →
+            ∀ (t : Fin T),
+              DegreeSix.GeneralTensor.amplitudeModeMassGeneral q y
+                  (DegreeSix.GeneralTensor.inverseAmplitudePotential q x y) t =
+                (1 / DegreeSix.GeneralTensor.amplitudeModeAverage x y t) ^ T
+'DegreeSix.GeneralTensor.inverse_amplitude_mode_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.inverse_amplitude_mode_root : ∀ {m T : ℕ},
+  0 < T →
+    ∀ (q : ℕ),
+      0 < q →
+        ∀ (x y : DegreeSix.GeneralTensor.Potential m T),
+          x ∈ DegreeSix.GeneralTensor.unitDomain m T →
+            (∀ (t : Fin T) (i : Fin m), 0 < y t i) →
+              ∀ (t : Fin T),
+                DegreeSix.GeneralTensor.amplitudeModeRootGeneral q y
+                    (DegreeSix.GeneralTensor.inverseAmplitudePotential q x y) t =
+                  1 / DegreeSix.GeneralTensor.amplitudeModeAverage x y t
+'DegreeSix.GeneralTensor.inverse_amplitude_mode_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.normalized_inverse_amplitude : ∀ {m T : ℕ},
+  0 < T →
+    ∀ (q : ℕ),
+      0 < q →
+        ∀ (x y : DegreeSix.GeneralTensor.Potential m T),
+          x ∈ DegreeSix.GeneralTensor.unitDomain m T →
+            (∀ (t : Fin T) (i : Fin m), 0 < y t i) →
+              DegreeSix.GeneralTensor.normalizedAmplitudeTestGeneral q y
+                  (DegreeSix.GeneralTensor.inverseAmplitudePotential q x y) =
+                x
+'DegreeSix.GeneralTensor.normalized_inverse_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.admissible_normalized_amplitude_representation : ∀ {m T : ℕ},
+  0 < T →
+    ∀ (q : ℕ),
+      0 < q →
+        ∀ (x y : DegreeSix.GeneralTensor.Potential m T),
+          x ∈ DegreeSix.GeneralTensor.unitDomain m T →
+            y ∈ DegreeSix.GeneralTensor.unitDomain m T →
+              (∀ (t : Fin T) (i : Fin m), 0 < y t i) →
+                ∃ w,
+                  (∀ (t : Fin T), ∑ i, y t i ^ T * w t i = 0) ∧
+                    DegreeSix.GeneralTensor.normalizedAmplitudeTestGeneral q y w = x
+'DegreeSix.GeneralTensor.admissible_normalized_amplitude_representation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.abs_sub_one_le_abs_power_sub_one : ∀ {T : ℕ}, 0 < T → ∀ (a : ℝ), 0 ≤ a → |a - 1| ≤ |a ^ T - 1|
+'DegreeSix.GeneralTensor.abs_sub_one_le_abs_power_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.amplitude_ratio_scaled_bound : ∀ {T : ℕ},
+  0 < T →
+    ∀ (x y q b K : ℝ), 0 ≤ x → 0 < y → 0 < b → b ≤ y ^ T → q ^ 2 * |x ^ T - y ^ T| ≤ K → q ^ 2 * |x / y - 1| ≤ K / b
+'DegreeSix.GeneralTensor.amplitude_ratio_scaled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.amplitude_mode_average_abs_bound : ∀ {m T : ℕ} (x y : DegreeSix.GeneralTensor.Potential m T),
+  y ∈ DegreeSix.GeneralTensor.unitDomain m T →
+    ∀ (d : ℝ),
+      (∀ (t : Fin T) (i : Fin m), |x t i / y t i - 1| ≤ d) →
+        ∀ (t : Fin T), |DegreeSix.GeneralTensor.amplitudeModeAverage x y t - 1| ≤ d
+'DegreeSix.GeneralTensor.amplitude_mode_average_abs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.inverse_amplitude_bound_of_scaled_ratio : ∀ {m T : ℕ} (q : ℕ),
+  0 < q →
+    ∀ (x y : DegreeSix.GeneralTensor.Potential m T),
+      y ∈ DegreeSix.GeneralTensor.unitDomain m T →
+        ∀ (D : ℝ),
+          0 ≤ D →
+            2 * D ≤ ↑q ^ 2 →
+              (∀ (t : Fin T) (i : Fin m), ↑q ^ 2 * |x t i / y t i - 1| ≤ D) →
+                (∀ (t : Fin T), 1 / 2 ≤ DegreeSix.GeneralTensor.amplitudeModeAverage x y t) ∧
+                  ∀ (t : Fin T) (i : Fin m), |DegreeSix.GeneralTensor.inverseAmplitudePotential q x y t i| ≤ 4 * D
+'DegreeSix.GeneralTensor.inverse_amplitude_bound_of_scaled_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.weighted_center_limit_centered : ∀ {ι : Type u_1} {l : Filter ι} [l.NeBot] {m T : ℕ},
+  0 < m →
+    ∀ (y w : ι → DegreeSix.GeneralTensor.Potential m T) (u : DegreeSix.GeneralTensor.Potential m T),
+      (∀ᶠ (n : ι) in l, ∀ (t : Fin T), ∑ i, y n t i ^ T * w n t i = 0) →
+        (∀ (t : Fin T) (i : Fin m), Filter.Tendsto (fun n => y n t i ^ T) l (nhds (1 / ↑m))) →
+          (∀ (t : Fin T) (i : Fin m), Filter.Tendsto (fun n => w n t i) l (nhds (u t i))) →
+            DegreeSix.GeneralTensor.amplitudeCenteredGeneral u
+'DegreeSix.GeneralTensor.weighted_center_limit_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.singular_ig_centered_normalized_limit : ∀ {ι : Type u_1} {l : Filter ι} [l.NeBot] {m T : ℕ},
+  0 < m →
+    2 ≤ T →
+      ∀ (q : ι → ℕ) (A : ι → DegreeSix.GeneralTensor.RealTensor m T) (y w : ι → DegreeSix.GeneralTensor.Potential m T)
+        (B : DegreeSix.GeneralTensor.RealTensor m T) (δ u : DegreeSix.GeneralTensor.Potential m T) (c : ℝ),
+        Filter.Tendsto q l Filter.atTop →
+          (∀ᶠ (n : ι) in l, ∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ A n e) →
+            (∀ᶠ (n : ι) in l, y n ∈ DegreeSix.GeneralTensor.unitDomain m T) →
+              (∀ᶠ (n : ι) in l, ∀ (t : Fin T), ∑ i, y n t i ^ T * w n t i = 0) →
+                (∀ (t : Fin T) (i : Fin m), Filter.Tendsto (fun n => y n t i ^ T) l (nhds (1 / ↑m))) →
+                  (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                      Filter.Tendsto (fun n => DegreeSix.GeneralTensor.weightedTensor (A n) (y n) e / ↑(q n)) l
+                        (nhds (B e / ↑m))) →
+                    (∀ (t : Fin T) (i : Fin m),
+                        Filter.Tendsto
+                          (fun n =>
+                            ↑(q n) *
+                              DegreeSix.GeneralTensor.amplitudeResidualGeneral (A n) (y n)
+                                (DegreeSix.GeneralTensor.evaluate (A n) (y n)) t i)
+                          l (nhds (-(c / ↑m) * δ t i))) →
+                      (∀ (t : Fin T) (i : Fin m), Filter.Tendsto (fun n => w n t i) l (nhds (u t i))) →
+                        Filter.Tendsto (fun n => DegreeSix.GeneralTensor.evaluate (A n) (y n) / ↑(q n)) l (nhds 1) →
+                          (∀ (t : Fin T) (i : Fin m), DegreeSix.GeneralTensor.margin B t i = 1) →
+                            Filter.Tendsto
+                              (fun n =>
+                                ↑(q n) ^ 3 *
+                                  (DegreeSix.GeneralTensor.evaluate (A n)
+                                      (DegreeSix.GeneralTensor.normalizedAmplitudeTestGeneral (q n) (y n) (w n)) -
+                                    DegreeSix.GeneralTensor.evaluate (A n) (y n)))
+                              l (nhds (DegreeSix.GeneralTensor.amplitudeEnergyObjectiveGeneral B δ c u))
+'DegreeSix.GeneralTensor.singular_ig_centered_normalized_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.singular_ig_true_maximizer_cluster_limit : ∀ {ι : Type u_1} {l : Filter ι} [l.NeBot] {m T : ℕ},
+  0 < m →
+    2 ≤ T →
+      ∀ (q : ι → ℕ) (A : ι → DegreeSix.GeneralTensor.RealTensor m T) (y x : ι → DegreeSix.GeneralTensor.Potential m T)
+        (B : DegreeSix.GeneralTensor.RealTensor m T) (δ u : DegreeSix.GeneralTensor.Potential m T) (c : ℝ),
+        Filter.Tendsto q l Filter.atTop →
+          (∀ᶠ (n : ι) in l, ∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ A n e) →
+            (∀ᶠ (n : ι) in l, y n ∈ DegreeSix.GeneralTensor.unitDomain m T) →
+              (∀ᶠ (n : ι) in l, ∀ (t : Fin T) (i : Fin m), 0 < y n t i) →
+                (∀ᶠ (n : ι) in l,
+                    x n ∈ DegreeSix.GeneralTensor.unitDomain m T ∧
+                      DegreeSix.GeneralTensor.norm (A n) = DegreeSix.GeneralTensor.evaluate (A n) (x n)) →
+                  (∀ (t : Fin T) (i : Fin m), Filter.Tendsto (fun n => y n t i ^ T) l (nhds (1 / ↑m))) →
+                    (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                        Filter.Tendsto (fun n => DegreeSix.GeneralTensor.weightedTensor (A n) (y n) e / ↑(q n)) l
+                          (nhds (B e / ↑m))) →
+                      (∀ (t : Fin T) (i : Fin m),
+                          Filter.Tendsto
+                            (fun n =>
+                              ↑(q n) *
+                                DegreeSix.GeneralTensor.amplitudeResidualGeneral (A n) (y n)
+                                  (DegreeSix.GeneralTensor.evaluate (A n) (y n)) t i)
+                            l (nhds (-(c / ↑m) * δ t i))) →
+                        (∀ (t : Fin T) (i : Fin m),
+                            Filter.Tendsto
+                              (fun n => DegreeSix.GeneralTensor.inverseAmplitudePotential (q n) (x n) (y n) t i) l
+                              (nhds (u t i))) →
+                          Filter.Tendsto (fun n => DegreeSix.GeneralTensor.evaluate (A n) (y n) / ↑(q n)) l (nhds 1) →
+                            (∀ (t : Fin T) (i : Fin m), DegreeSix.GeneralTensor.margin B t i = 1) →
+                              DegreeSix.GeneralTensor.amplitudeCenteredGeneral u ∧
+                                Filter.Tendsto
+                                  (fun n =>
+                                    ↑(q n) ^ 3 *
+                                      (DegreeSix.GeneralTensor.norm (A n) -
+                                        DegreeSix.GeneralTensor.evaluate (A n) (y n)))
+                                  l (nhds (DegreeSix.GeneralTensor.amplitudeEnergyObjectiveGeneral B δ c u))
+'DegreeSix.GeneralTensor.singular_ig_true_maximizer_cluster_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.bounded_inverse_amplitude_subsequence : ∀ {m T : ℕ}
+  (w : ℕ → DegreeSix.GeneralTensor.Potential m T) (W : ℝ),
+  (∀ᶠ (n : ℕ) in Filter.atTop, ∀ (t : Fin T) (i : Fin m), |w n t i| ≤ W) →
+    ∃ u φ, StrictMono φ ∧ ∀ (t : Fin T) (i : Fin m), Filter.Tendsto (fun n => w (φ n) t i) Filter.atTop (nhds (u t i))
+'DegreeSix.GeneralTensor.bounded_inverse_amplitude_subsequence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.singular_ig_true_norm_eventual_upper : ∀ {m T : ℕ},
+  0 < m →
+    2 ≤ T →
+      ∀ (q : ℕ → ℕ) (A : ℕ → DegreeSix.GeneralTensor.RealTensor m T) (y : ℕ → DegreeSix.GeneralTensor.Potential m T)
+        (B : DegreeSix.GeneralTensor.RealTensor m T) (δ : DegreeSix.GeneralTensor.Potential m T) (c W L : ℝ),
+        Filter.Tendsto q Filter.atTop Filter.atTop →
+          (∀ᶠ (n : ℕ) in Filter.atTop, ∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ A n e) →
+            (∀ᶠ (n : ℕ) in Filter.atTop, y n ∈ DegreeSix.GeneralTensor.unitDomain m T) →
+              (∀ᶠ (n : ℕ) in Filter.atTop, ∀ (t : Fin T) (i : Fin m), 0 < y n t i) →
+                (∀ (t : Fin T) (i : Fin m), Filter.Tendsto (fun n => y n t i ^ T) Filter.atTop (nhds (1 / ↑m))) →
+                  (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                      Filter.Tendsto (fun n => DegreeSix.GeneralTensor.weightedTensor (A n) (y n) e / ↑(q n))
+                        Filter.atTop (nhds (B e / ↑m))) →
+                    (∀ (t : Fin T) (i : Fin m),
+                        Filter.Tendsto
+                          (fun n =>
+                            ↑(q n) *
+                              DegreeSix.GeneralTensor.amplitudeResidualGeneral (A n) (y n)
+                                (DegreeSix.GeneralTensor.evaluate (A n) (y n)) t i)
+                          Filter.atTop (nhds (-(c / ↑m) * δ t i))) →
+                      Filter.Tendsto (fun n => DegreeSix.GeneralTensor.evaluate (A n) (y n) / ↑(q n)) Filter.atTop
+                          (nhds 1) →
+                        (∀ (t : Fin T) (i : Fin m), DegreeSix.GeneralTensor.margin B t i = 1) →
+                          DegreeSix.GeneralTensor.amplitudeEnergyGeneral B δ c ≤ ↑L →
+                            (∀ᶠ (n : ℕ) in Filter.atTop,
+                                ∀ x ∈ DegreeSix.GeneralTensor.unitDomain m T,
+                                  DegreeSix.GeneralTensor.norm (A n) = DegreeSix.GeneralTensor.evaluate (A n) x →
+                                    ∀ (t : Fin T) (i : Fin m),
+                                      |DegreeSix.GeneralTensor.inverseAmplitudePotential (q n) x (y n) t i| ≤ W) →
+                              ∀ (ε : ℝ),
+                                0 < ε →
+                                  ∀ᶠ (n : ℕ) in Filter.atTop,
+                                    ↑(q n) ^ 3 *
+                                        (DegreeSix.GeneralTensor.norm (A n) -
+                                          DegreeSix.GeneralTensor.evaluate (A n) (y n)) <
+                                      L + ε
+'DegreeSix.GeneralTensor.singular_ig_true_norm_eventual_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.inverse_amplitude_bound_of_q4_displacement : ∀ {m T : ℕ},
+  0 < T →
+    ∀ (q : ℕ),
+      0 < q →
+        ∀ (x y : DegreeSix.GeneralTensor.Potential m T),
+          x ∈ DegreeSix.GeneralTensor.unitDomain m T →
+            y ∈ DegreeSix.GeneralTensor.unitDomain m T →
+              (∀ (t : Fin T) (i : Fin m), 0 < y t i) →
+                ∀ (b K : ℝ),
+                  0 < b →
+                    0 ≤ K →
+                      (∀ (t : Fin T) (i : Fin m), b ≤ y t i ^ T) →
+                        ↑q ^ 4 * DegreeSix.GeneralTensor.squaredDisplacement x y ≤ K →
+                          2 * ((K + 1) / b) ≤ ↑q ^ 2 →
+                            ∀ (t : Fin T) (i : Fin m),
+                              |DegreeSix.GeneralTensor.inverseAmplitudePotential q x y t i| ≤ 4 * ((K + 1) / b)
+'DegreeSix.GeneralTensor.inverse_amplitude_bound_of_q4_displacement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.gh_inverse_amplitude_eventually_bounded : ∀ {m T r : ℕ} (hm : 2 ≤ m) (hT : 2 ≤ T) (hr : 0 < r)
+  (hrm : r < m),
+  (T = 2 → 0 < DegreeSix.GeneralPopulation.IG.layerRemainder m T r) →
+    ∀ (high : Fin T → Fin m → Bool),
+      (∀ (t : Fin T), DegreeSix.GeneralTensor.highSize (high t) = r) →
+        ∀ (q : ℕ → ℕ),
+          Filter.Tendsto q Filter.atTop Filter.atTop →
+            ∀ (A : ℕ → DegreeSix.GeneralTensor.IntegerTensor m T) (B : DegreeSix.GeneralTensor.RealTensor m T)
+              (D b K : ℝ),
+              0 ≤ D →
+                0 < b →
+                  0 ≤ K →
+                    (∀ e ∈ DegreeSix.GeneralTensor.rowDominantLayerCells high r, b ≤ B e) →
+                      (∀ᶠ (n : ℕ) in Filter.atTop,
+                          A n ∈ DegreeSix.GeneralTensor.integerDomain m T (q n) r ∧
+                            (∀ (t : Fin T) (i : Fin m),
+                                DegreeSix.GeneralTensor.naturalMargin (A n) t i =
+                                  if high t i = true then q n + 1 else q n) ∧
+                              (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                                  DegreeSix.GeneralTensor.rowHighCount high e ≠
+                                      DegreeSix.GeneralTensor.finiteGHK m T r (q n) →
+                                    DegreeSix.GeneralTensor.rowHighCount high e ≠
+                                        DegreeSix.GeneralTensor.finiteGHK m T r (q n) + 1 →
+                                      A n e = 0) ∧
+                                (∀ (t : Fin T) (i : Fin m),
+                                    |DegreeSix.GeneralTensor.centeredLayerDeviation r (q n) (A n) high t i| ≤ D) ∧
+                                  ∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                                    |DegreeSix.GeneralTensor.integerToReal (A n) e - ↑(q n) * B e| ≤ K) →
+                        ∃ W,
+                          0 ≤ W ∧
+                            ∀ᶠ (n : ℕ) in Filter.atTop,
+                              ∀ x ∈ DegreeSix.GeneralTensor.unitDomain m T,
+                                DegreeSix.GeneralTensor.evaluate (DegreeSix.GeneralTensor.integerToReal (A n)) x =
+                                    DegreeSix.GeneralTensor.norm (DegreeSix.GeneralTensor.integerToReal (A n)) →
+                                  ∀ (t : Fin T) (i : Fin m),
+                                    |DegreeSix.GeneralTensor.inverseAmplitudePotential (q n) x
+                                          (DegreeSix.GeneralTensor.ghAmplitudePotential hm hT hr hrm high (q n)) t i| ≤
+                                      W
+'DegreeSix.GeneralTensor.gh_inverse_amplitude_eventually_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.bounded_natural_offset_ratio_limit : ∀ {ι : Type u_1} {l : Filter ι} {m T : ℕ} (q : ι → ℕ),
+  Filter.Tendsto q l Filter.atTop →
+    ∀ (A : ι → DegreeSix.GeneralTensor.IntegerTensor m T) (B : DegreeSix.GeneralTensor.RealTensor m T) (K : ℝ),
+      (∀ᶠ (n : ι) in l,
+          ∀ (e : DegreeSix.GeneralTensor.Cell m T),
+            |DegreeSix.GeneralTensor.integerToReal (A n) e - ↑(q n) * B e| ≤ K) →
+        ∀ (e : DegreeSix.GeneralTensor.Cell m T), Filter.Tendsto (fun n => ↑(A n e) / ↑(q n)) l (nhds (B e))
+'DegreeSix.GeneralTensor.bounded_natural_offset_ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.gh_norm_eventual_upper_from_positive_limit : ∀ {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          (T = 2 → 0 < DegreeSix.GeneralPopulation.IG.layerRemainder m T r) →
+            ∀ (high : Fin T → Fin m → Bool),
+              (∀ (t : Fin T), DegreeSix.GeneralTensor.highSize (high t) = r) →
+                ∀ (q : ℕ → ℕ),
+                  Filter.Tendsto q Filter.atTop Filter.atTop →
+                    ∀ (A : ℕ → DegreeSix.GeneralTensor.IntegerTensor m T) (B : DegreeSix.GeneralTensor.RealTensor m T)
+                      (δ : DegreeSix.GeneralTensor.Potential m T) (D b K L : ℝ),
+                      0 ≤ D →
+                        0 < b →
+                          0 ≤ K →
+                            (∀ (t : Fin T) (i : Fin m), |δ t i| ≤ D) →
+                              (∀ e ∈ DegreeSix.GeneralTensor.rowDominantLayerCells high r, b ≤ B e) →
+                                (∀ᶠ (n : ℕ) in Filter.atTop,
+                                    A n ∈ DegreeSix.GeneralTensor.integerDomain m T (q n) r ∧
+                                      (∀ (t : Fin T) (i : Fin m),
+                                          DegreeSix.GeneralTensor.naturalMargin (A n) t i =
+                                            if high t i = true then q n + 1 else q n) ∧
+                                        ∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                                          DegreeSix.GeneralTensor.rowHighCount high e ≠
+                                              DegreeSix.GeneralTensor.finiteGHK m T r (q n) →
+                                            DegreeSix.GeneralTensor.rowHighCount high e ≠
+                                                DegreeSix.GeneralTensor.finiteGHK m T r (q n) + 1 →
+                                              A n e = 0) →
+                                  (∀ᶠ (n : ℕ) in Filter.atTop,
+                                      ∀ (t : Fin T) (i : Fin m),
+                                        DegreeSix.GeneralTensor.centeredLayerDeviation r (q n) (A n) high t i = δ t i) →
+                                    (∀ᶠ (n : ℕ) in Filter.atTop,
+                                        ∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                                          |DegreeSix.GeneralTensor.integerToReal (A n) e - ↑(q n) * B e| ≤ K) →
+                                      DegreeSix.GeneralTensor.igProfileEnergyGeneral B δ
+                                            (DegreeSix.GeneralTensor.scalarRootSlope m T r) ≤
+                                          ↑L →
+                                        ∀ (ε : ℝ),
+                                          0 < ε →
+                                            ∀ᶠ (n : ℕ) in Filter.atTop,
+                                              ↑(q n) ^ 3 *
+                                                  (DegreeSix.GeneralTensor.norm
+                                                      (DegreeSix.GeneralTensor.integerToReal (A n)) -
+                                                    DegreeSix.GeneralTensor.relaxedMinimum m T (q n) r) <
+                                                L + ε
+'DegreeSix.GeneralTensor.gh_norm_eventual_upper_from_positive_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.positive_finset_uniform_lower_bound : ∀ {ι : Type u_1} (E : Finset ι) (f : ι → ℝ),
+  (∀ e ∈ E, 0 < f e) → ∃ b, 0 < b ∧ ∀ e ∈ E, b ≤ f e
+'DegreeSix.GeneralTensor.positive_finset_uniform_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.row_dominant_cells_relabel_mem_iff : ∀ {m T : ℕ} (σ : Fin T → Equiv.Perm (Fin m))
+  (high : Fin T → Fin m → Bool) (r : ℕ) (e : DegreeSix.GeneralTensor.Cell m T),
+  e ∈ DegreeSix.GeneralTensor.rowDominantLayerCells (DegreeSix.GeneralTensor.relabelHigh σ high) r ↔
+    (DegreeSix.GeneralTensor.cellRelabel σ) e ∈ DegreeSix.GeneralTensor.rowDominantLayerCells high r
+'DegreeSix.GeneralTensor.row_dominant_cells_relabel_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.ig_canonical_reference_pos_on_dominant : ∀ {m T r : ℕ},
+  0 < m →
+    ∀ (high : Fin m → Bool),
+      ∀ e ∈ DegreeSix.GeneralTensor.rowDominantLayerCells (fun x => high) r,
+        0 < DegreeSix.GeneralTensor.igCanonicalReference r high e
+'DegreeSix.GeneralTensor.ig_canonical_reference_pos_on_dominant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.ig_positive_reference_exists : ∀ {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          ∀ (high : Fin T → Fin m → Bool),
+            (∀ (t : Fin T), DegreeSix.GeneralTensor.highSize (high t) = r) →
+              ∃ B₀,
+                DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high B₀ ∧
+                  DegreeSix.GeneralTensor.igRationalTensor B₀ ∧
+                    ∃ b, 0 < b ∧ ∀ e ∈ DegreeSix.GeneralTensor.rowDominantLayerCells high r, b ≤ B₀ e
+'DegreeSix.GeneralTensor.ig_positive_reference_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.gh_ig_positive_rational_energy_approx : ∀ {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          ∀ (high : Fin T → Fin m → Bool),
+            (∀ (t : Fin T), DegreeSix.GeneralTensor.highSize (high t) = r) →
+              ∀ (B : DegreeSix.GeneralTensor.RealTensor m T),
+                DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high B →
+                  ∀ (δ : DegreeSix.GeneralTensor.Potential m T) (c L : ℝ),
+                    DegreeSix.GeneralTensor.igProfileEnergyGeneral B δ c ≤ ↑L →
+                      ∀ (τ : ℝ),
+                        0 < τ →
+                          ∃ C,
+                            DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high C ∧
+                              DegreeSix.GeneralTensor.igRationalTensor C ∧
+                                (∃ b, 0 < b ∧ ∀ e ∈ DegreeSix.GeneralTensor.rowDominantLayerCells high r, b ≤ C e) ∧
+                                  DegreeSix.GeneralTensor.igProfileEnergyGeneral C δ c ≤ ↑(L + τ)
+'DegreeSix.GeneralTensor.gh_ig_positive_rational_energy_approx' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.gh_scaled_integer_gap_le_recovered : ∀ {m T r q : ℕ},
+  0 < m →
+    ∀ A ∈ DegreeSix.GeneralTensor.integerDomain m T q r,
+      DegreeSix.GeneralTensor.ghScaledIntegerGap m T r q ≤
+        ↑q ^ 3 *
+          (DegreeSix.GeneralTensor.norm (DegreeSix.GeneralTensor.integerToReal A) -
+            DegreeSix.GeneralTensor.relaxedMinimum m T q r)
+'DegreeSix.GeneralTensor.gh_scaled_integer_gap_le_recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.gh_uniform_class_seed_rational_recovery : ∀ {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          ∃ P,
+            0 < P ∧
+              ∀ s < P,
+                ∀ (D : ℝ) (high : Fin T → Fin m → Bool) (δ : DegreeSix.GeneralTensor.Potential m T)
+                  (B : DegreeSix.GeneralTensor.RealTensor m T),
+                  DegreeSix.GeneralTensor.ghClassSeedProfile m T r P s D high δ →
+                    DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high B →
+                      DegreeSix.GeneralTensor.igRationalTensor B →
+                        ∀ (q : ℕ → ℕ),
+                          Filter.Tendsto q Filter.atTop Filter.atTop →
+                            (∀ᶠ (n : ℕ) in Filter.atTop, q n % P = s) →
+                              ∃ R C,
+                                0 ≤ C ∧
+                                  ∀ᶠ (n : ℕ) in Filter.atTop,
+                                    R n ∈ DegreeSix.GeneralTensor.integerDomain m T (q n) r ∧
+                                      DegreeSix.GeneralTensor.ghMinimizerStructure m T r (q n) (R n) high ∧
+                                        (fun t i =>
+                                              DegreeSix.GeneralTensor.centeredLayerDeviation r (q n) (R n) high t i) =
+                                            δ ∧
+                                          ∀ (e : DegreeSix.GeneralTensor.Cell m T), |↑(R n e) - ↑(q n) * B e| ≤ C
+'DegreeSix.GeneralTensor.gh_uniform_class_seed_rational_recovery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.gh_uniform_class_integer_upper_of_positive_rational_targets : ∀ {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          (T = 2 → 0 < DegreeSix.GeneralPopulation.IG.layerRemainder m T r) →
+            ∃ P,
+              0 < P ∧
+                ∀ s < P,
+                  ∀ (D : ℝ),
+                    0 ≤ D →
+                      ∀ (L : ℝ),
+                        (∀ (τ : ℝ),
+                            0 < τ →
+                              ∃ high δ B b,
+                                DegreeSix.GeneralTensor.ghClassSeedProfile m T r P s D high δ ∧
+                                  DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high B ∧
+                                    DegreeSix.GeneralTensor.igRationalTensor B ∧
+                                      0 < b ∧
+                                        (∀ e ∈ DegreeSix.GeneralTensor.rowDominantLayerCells high r, b ≤ B e) ∧
+                                          DegreeSix.GeneralTensor.igProfileEnergyGeneral B δ
+                                              (DegreeSix.GeneralTensor.scalarRootSlope m T r) ≤
+                                            ↑(L + τ)) →
+                          ∀ (q : ℕ → ℕ),
+                            Filter.Tendsto q Filter.atTop Filter.atTop →
+                              (∀ᶠ (n : ℕ) in Filter.atTop, q n % P = s) →
+                                ∀ (ε : ℝ),
+                                  0 < ε →
+                                    ∀ᶠ (n : ℕ) in Filter.atTop,
+                                      DegreeSix.GeneralTensor.ghScaledIntegerGap m T r (q n) < L + ε
+'DegreeSix.GeneralTensor.gh_uniform_class_integer_upper_of_positive_rational_targets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.gh_class_variational_real_value : ∀ {m T r P s : ℕ} (D L : ℝ),
+  0 ≤ DegreeSix.GeneralTensor.ghClassVariationalMinimum m T r P s D →
+    DegreeSix.GeneralTensor.ghClassVariationalMinimum m T r P s D ≤ ↑L →
+      ∃ M, DegreeSix.GeneralTensor.ghClassVariationalMinimum m T r P s D = ↑M ∧ 0 ≤ M
+'DegreeSix.GeneralTensor.gh_class_variational_real_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.gh_class_gap_tendsto_of_eventual_upper : ∀ {m T r P s : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          ∀ (D M : ℝ),
+            DegreeSix.GeneralTensor.ghUniformMinimizerProfileFamily m T r D →
+              DegreeSix.GeneralTensor.ghClassVariationalMinimum m T r P s D = ↑M →
+                ∀ (q : ℕ → ℕ),
+                  Filter.Tendsto q Filter.atTop Filter.atTop →
+                    (∀ᶠ (n : ℕ) in Filter.atTop, q n % P = s) →
+                      (∀ (ε : ℝ),
+                          0 < ε →
+                            ∀ᶠ (n : ℕ) in Filter.atTop,
+                              DegreeSix.GeneralTensor.ghScaledIntegerGap m T r (q n) < M + ε) →
+                        Filter.Tendsto (fun n => DegreeSix.GeneralTensor.ghScaledIntegerGap m T r (q n)) Filter.atTop
+                          (nhds M)
+'DegreeSix.GeneralTensor.gh_class_gap_tendsto_of_eventual_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.gh_exceptional_class_variational_zero : ∀ {m r P s : ℕ},
+  2 ≤ m →
+    0 < r →
+      r < m →
+        DegreeSix.GeneralPopulation.IG.layerRemainder m 2 r = 0 →
+          ∀ (D : ℝ),
+            DegreeSix.GeneralTensor.ghUniformMinimizerProfileFamily m 2 r D →
+              0 < P → s < P → DegreeSix.GeneralTensor.ghClassVariationalMinimum m 2 r P s D = 0
+'DegreeSix.GeneralTensor.gh_exceptional_class_variational_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.gh_global_class_variational_limit_regular : ∀ {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          (T = 2 → 0 < DegreeSix.GeneralPopulation.IG.layerRemainder m T r) →
+            ∃ D,
+              0 ≤ D ∧
+                DegreeSix.GeneralTensor.ghUniformMinimizerProfileFamily m T r D ∧
+                  (DegreeSix.GeneralTensor.centeredLayerProfileFamily m T r D).Finite ∧
+                    ∃ P,
+                      0 < P ∧
+                        ∀ s < P,
+                          ∃ high δ B M,
+                            DegreeSix.GeneralTensor.ghClassSeedProfile m T r P s D high δ ∧
+                              DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high B ∧
+                                DegreeSix.GeneralTensor.ghClassVariationalMinimum m T r P s D =
+                                    DegreeSix.GeneralTensor.igProfileEnergyGeneral B δ
+                                      (DegreeSix.GeneralTensor.scalarRootSlope m T r) ∧
+                                  DegreeSix.GeneralTensor.ghClassVariationalMinimum m T r P s D = ↑M ∧
+                                    0 ≤ M ∧
+                                      ∀ (q : ℕ → ℕ),
+                                        Filter.Tendsto q Filter.atTop Filter.atTop →
+                                          (∀ᶠ (n : ℕ) in Filter.atTop, q n % P = s) →
+                                            Filter.Tendsto
+                                              (fun n => DegreeSix.GeneralTensor.ghScaledIntegerGap m T r (q n))
+                                              Filter.atTop (nhds M)
+'DegreeSix.GeneralTensor.gh_global_class_variational_limit_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.gh_global_class_variational_limit_exceptional : ∀ {m r : ℕ},
+  2 ≤ m →
+    0 < r →
+      r < m →
+        DegreeSix.GeneralPopulation.IG.layerRemainder m 2 r = 0 →
+          ∃ D,
+            0 ≤ D ∧
+              DegreeSix.GeneralTensor.ghUniformMinimizerProfileFamily m 2 r D ∧
+                (DegreeSix.GeneralTensor.centeredLayerProfileFamily m 2 r D).Finite ∧
+                  ∃ P,
+                    0 < P ∧
+                      ∀ s < P,
+                        ∃ high δ B M,
+                          DegreeSix.GeneralTensor.ghClassSeedProfile m 2 r P s D high δ ∧
+                            DegreeSix.GeneralTensor.ghIGLimitFeasible m 2 r high B ∧
+                              DegreeSix.GeneralTensor.ghClassVariationalMinimum m 2 r P s D =
+                                  DegreeSix.GeneralTensor.igProfileEnergyGeneral B δ
+                                    (DegreeSix.GeneralTensor.scalarRootSlope m 2 r) ∧
+                                DegreeSix.GeneralTensor.ghClassVariationalMinimum m 2 r P s D = ↑M ∧
+                                  0 ≤ M ∧
+                                    ∀ (q : ℕ → ℕ),
+                                      Filter.Tendsto q Filter.atTop Filter.atTop →
+                                        (∀ᶠ (n : ℕ) in Filter.atTop, q n % P = s) →
+                                          Filter.Tendsto
+                                            (fun n => DegreeSix.GeneralTensor.ghScaledIntegerGap m 2 r (q n))
+                                            Filter.atTop (nhds M)
+'DegreeSix.GeneralTensor.gh_global_class_variational_limit_exceptional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.gh_global_class_variational_limit : ∀ {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          ∃ D,
+            0 ≤ D ∧
+              DegreeSix.GeneralTensor.ghUniformMinimizerProfileFamily m T r D ∧
+                (DegreeSix.GeneralTensor.centeredLayerProfileFamily m T r D).Finite ∧
+                  ∃ P,
+                    0 < P ∧
+                      ∀ s < P,
+                        ∃ high δ B M,
+                          DegreeSix.GeneralTensor.ghClassSeedProfile m T r P s D high δ ∧
+                            DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high B ∧
+                              DegreeSix.GeneralTensor.ghClassVariationalMinimum m T r P s D =
+                                  DegreeSix.GeneralTensor.igProfileEnergyGeneral B δ
+                                    (DegreeSix.GeneralTensor.scalarRootSlope m T r) ∧
+                                DegreeSix.GeneralTensor.ghClassVariationalMinimum m T r P s D = ↑M ∧
+                                  0 ≤ M ∧
+                                    ∀ (q : ℕ → ℕ),
+                                      Filter.Tendsto q Filter.atTop Filter.atTop →
+                                        (∀ᶠ (n : ℕ) in Filter.atTop, q n % P = s) →
+                                          Filter.Tendsto
+                                            (fun n => DegreeSix.GeneralTensor.ghScaledIntegerGap m T r (q n))
+                                            Filter.atTop (nhds M)
+'DegreeSix.GeneralTensor.gh_global_class_variational_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

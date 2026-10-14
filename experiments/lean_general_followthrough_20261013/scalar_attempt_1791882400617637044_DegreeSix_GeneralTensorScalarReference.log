@@ -1,0 +1,11 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:476:8: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:463:37: error: unsolved goals
+m T : ℕ
+high : Fin m → Bool
+xlow xhigh : ℕ
+ht :
+  ∀ (t : Fin T),
+    (∑ i, if sideOfHigh high t i = 1 then if high i = true then xhigh else xlow else 0) = highSize high * xhigh
+⊢ T * (highSize high * xhigh) = T * highSize high * xhigh

@@ -1,0 +1,105 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CentralTypeResidual.lean:46:4: error: unsolved goals
+case pos
+A : RealTensor
+σ : HighTypes
+hcentral : ∀ (e : Cell), ¬centralTypesCell σ e → A e = 0
+t : ℝ
+e : Cell
+h1 : ¬cellHigh σ e = 1
+h2 : cellHigh σ e = 2
+⊢ A e * cubeNormalizer t ^ 3 * t ^ 2 =
+    (A e * cubeNormalizer t ^ 3 * t ^ 2 + cubeNormalizer t ^ 3 * t * if 2 = 1 then A e else 0) -
+      cubeNormalizer t ^ 3 * t ^ 2 * if 2 = 1 then A e else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CentralTypeResidual.lean:48:29: error: unsolved goals
+A : RealTensor
+σ : HighTypes
+hcentral : ∀ (e : Cell), ¬centralTypesCell σ e → A e = 0
+t : ℝ
+e : Cell
+h1 : ¬cellHigh σ e = 1
+h2 : ¬cellHigh σ e = 2
+⊢ ¬False
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CentralTypeResidual.lean:46:33: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [firstTypeTensor, ite_false, h2, sub_zero, zero_mul, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CentralTypeResidual.lean:46:36: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [firstTypeTensor, h1, h2, sub_zero, zero_mul, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CentralTypeResidual.lean:46:49: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [firstTypeTensor, h1, ite_false, h2, zero_mul, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CentralTypeResidual.lean:46:58: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [firstTypeTensor, h1, ite_false, h2, sub_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CentralTypeResidual.lean:46:67: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [firstTypeTensor, h1, ite_false, h2, sub_zero, zero_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CentralTypeResidual.lean:58:2: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.61 ?m.58 = Finset.sum ?m.61 ?m.59
+with the goal
+  (∑ e, if coordinate e r = i then weightedTensor A (twoLevelProfile σ t) e else 0) =
+    cubeNormalizer t ^ 3 *
+      ((∑ i_1, t * if coordinate i_1 r = i then firstTypeTensor A σ i_1 else 0) +
+        t ^ 2 *
+          ((∑ e, if coordinate e r = i then A e else 0) - ∑ e, if coordinate e r = i then firstTypeTensor A σ e else 0))
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.61, ?m.58 x = ?m.59 x) → Finset.sum ?m.61 ?m.58 = Finset.sum ?m.61 ?m.59
+
+A : RealTensor
+σ : HighTypes
+hcentral : ∀ (e : Cell), ¬centralTypesCell σ e → A e = 0
+t : ℝ
+r : Fin 3
+i : Labels
+⊢ (∑ e, if coordinate e r = i then weightedTensor A (twoLevelProfile σ t) e else 0) =
+    cubeNormalizer t ^ 3 *
+      ((∑ i_1, t * if coordinate i_1 r = i then firstTypeTensor A σ i_1 else 0) +
+        t ^ 2 *
+          ((∑ e, if coordinate e r = i then A e else 0) - ∑ e, if coordinate e r = i then firstTypeTensor A σ e else 0))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CentralTypeResidual.lean:57:28: warning: This simp argument is unused:
+  Finset.sum_sub_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mul_sum, Finset.sum_add_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CentralTypeResidual.lean:57:51: warning: This simp argument is unused:
+  Finset.sum_add_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mul_sum, Finset.sum_sub_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CentralTypeResidual.lean:72:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CentralTypeResidual.lean:72:76: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

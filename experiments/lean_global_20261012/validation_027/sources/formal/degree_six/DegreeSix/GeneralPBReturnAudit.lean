@@ -1,0 +1,375 @@
+import DegreeSix.GeneralCPAffineBounds
+import DegreeSix.GeneralCPBinary
+import DegreeSix.GeneralPBModeSymmetry
+import DegreeSix.GeneralPBReturnBlocks
+import DegreeSix.GeneralCPLayers
+import DegreeSix.GeneralIGAffineDegrees
+import DegreeSix.GeneralPBReturnAssembly
+import DegreeSix.GeneralIGIntegralDegrees
+import DegreeSix.GeneralPBCanonicalIdentification
+import DegreeSix.GeneralCPProfiles
+import DegreeSix.GeneralIGFractionalPeriodicity
+import DegreeSix.GeneralPBCanonicalProfile
+import DegreeSix.GeneralPBCanonicalEnergy
+import DegreeSix.GeneralPBFeasible
+import DegreeSix.GeneralPBProfileEncoding
+import DegreeSix.GeneralPBCanonicalPeriodicity
+import DegreeSix.GeneralPBMinimum
+import DegreeSix.GeneralPBReturnCentered
+import DegreeSix.GeneralPBCanonicalCP
+import DegreeSix.GeneralPBGeneral
+
+set_option autoImplicit false
+
+#check @DegreeSix.GeneralPopulation.CP.affine_eventually_nonnegative
+#print axioms DegreeSix.GeneralPopulation.CP.affine_eventually_nonnegative
+#check @DegreeSix.GeneralPopulation.CP.affine_eventually_bounded
+#print axioms DegreeSix.GeneralPopulation.CP.affine_eventually_bounded
+#check @DegreeSix.GeneralPopulation.CP.persistent_bounds_of_one_index
+#print axioms DegreeSix.GeneralPopulation.CP.persistent_bounds_of_one_index
+#check @DegreeSix.GeneralPopulation.CP.finite_affine_bounds_iff
+#print axioms DegreeSix.GeneralPopulation.CP.finite_affine_bounds_iff
+#check @DegreeSix.GeneralPopulation.CP.affine_integer_residue_iff
+#print axioms DegreeSix.GeneralPopulation.CP.affine_integer_residue_iff
+#check @DegreeSix.GeneralCP.exists_first_column
+#print axioms DegreeSix.GeneralCP.exists_first_column
+#check @DegreeSix.GeneralCP.exists_binary_schedule
+#print axioms DegreeSix.GeneralCP.exists_binary_schedule
+#check @DegreeSix.GeneralCP.exists_typed_schedule
+#print axioms DegreeSix.GeneralCP.exists_typed_schedule
+#check @DegreeSix.GeneralPopulation.partial_energy_mode_permutation
+#print axioms DegreeSix.GeneralPopulation.partial_energy_mode_permutation
+#check @DegreeSix.GeneralPopulation.Labeled.counts_mode_permutation
+#print axioms DegreeSix.GeneralPopulation.Labeled.counts_mode_permutation
+#check @DegreeSix.GeneralPopulation.Labeled.labeled_partial_energy_mode_permutation
+#print axioms DegreeSix.GeneralPopulation.Labeled.labeled_partial_energy_mode_permutation
+#check @DegreeSix.GeneralPopulation.PBReturn.labeled_partial_energy_refine
+#print axioms DegreeSix.GeneralPopulation.PBReturn.labeled_partial_energy_refine
+#check @DegreeSix.GeneralPopulation.PBReturn.labeled_partial_energy_reindex
+#print axioms DegreeSix.GeneralPopulation.PBReturn.labeled_partial_energy_reindex
+#check @DegreeSix.GeneralPopulation.PBReturn.labeled_partial_energy_replication
+#print axioms DegreeSix.GeneralPopulation.PBReturn.labeled_partial_energy_replication
+#check @DegreeSix.GeneralPopulation.PBReturn.balanced_blocks_equiv
+#print axioms DegreeSix.GeneralPopulation.PBReturn.balanced_blocks_equiv
+#check @DegreeSix.GeneralPopulation.PBReturn.balanced_blocks_return
+#print axioms DegreeSix.GeneralPopulation.PBReturn.balanced_blocks_return
+#check @DegreeSix.GeneralPopulation.PBReturn.quotient_profile_bounds
+#print axioms DegreeSix.GeneralPopulation.PBReturn.quotient_profile_bounds
+#check @DegreeSix.GeneralPopulation.PBReturn.quotient_side_card
+#print axioms DegreeSix.GeneralPopulation.PBReturn.quotient_side_card
+#check @DegreeSix.GeneralPopulation.PBReturn.quotient_block_sum
+#print axioms DegreeSix.GeneralPopulation.PBReturn.quotient_block_sum
+#check @DegreeSix.GeneralCP.sum_fiber_weight
+#print axioms DegreeSix.GeneralCP.sum_fiber_weight
+#check @DegreeSix.GeneralCP.tensor_margin_sum
+#print axioms DegreeSix.GeneralCP.tensor_margin_sum
+#check @DegreeSix.GeneralCP.high_moment_as_weighted
+#print axioms DegreeSix.GeneralCP.high_moment_as_weighted
+#check @DegreeSix.GeneralCP.tensor_high_moment
+#print axioms DegreeSix.GeneralCP.tensor_high_moment
+#check @DegreeSix.GeneralCP.supported_high_moment
+#print axioms DegreeSix.GeneralCP.supported_high_moment
+#check @DegreeSix.GeneralCP.schedule_tensor_mass
+#print axioms DegreeSix.GeneralCP.schedule_tensor_mass
+#check @DegreeSix.GeneralCP.schedule_tensor_margin
+#print axioms DegreeSix.GeneralCP.schedule_tensor_margin
+#check @DegreeSix.GeneralCP.schedule_tensor_supported
+#print axioms DegreeSix.GeneralCP.schedule_tensor_supported
+#check @DegreeSix.GeneralCP.layer_realizable_iff
+#print axioms DegreeSix.GeneralCP.layer_realizable_iff
+#check @DegreeSix.GeneralCP.exists_two_layers
+#print axioms DegreeSix.GeneralCP.exists_two_layers
+#check @DegreeSix.GeneralCP.tensor_margin_add
+#print axioms DegreeSix.GeneralCP.tensor_margin_add
+#check @DegreeSix.GeneralCP.complementary_high_moment
+#print axioms DegreeSix.GeneralCP.complementary_high_moment
+#check @DegreeSix.GeneralCP.central_realizable_iff
+#print axioms DegreeSix.GeneralCP.central_realizable_iff
+#check @DegreeSix.GeneralPopulation.IG.finite_layer_mass_sum
+#print axioms DegreeSix.GeneralPopulation.IG.finite_layer_mass_sum
+#check @DegreeSix.GeneralPopulation.IG.finite_high_incidence_identity
+#print axioms DegreeSix.GeneralPopulation.IG.finite_high_incidence_identity
+#check @DegreeSix.GeneralPopulation.IG.relaxed_degree_row_total
+#print axioms DegreeSix.GeneralPopulation.IG.relaxed_degree_row_total
+#check @DegreeSix.GeneralPopulation.IG.relaxed_degree_global_high
+#print axioms DegreeSix.GeneralPopulation.IG.relaxed_degree_global_high
+#check @DegreeSix.GeneralPopulation.IG.relaxed_low_degree_affine
+#print axioms DegreeSix.GeneralPopulation.IG.relaxed_low_degree_affine
+#check @DegreeSix.GeneralPopulation.IG.relaxed_high_degree_affine
+#print axioms DegreeSix.GeneralPopulation.IG.relaxed_high_degree_affine
+#check @DegreeSix.GeneralPopulation.IG.finite_layer_masses_nonnegative
+#print axioms DegreeSix.GeneralPopulation.IG.finite_layer_masses_nonnegative
+#check @DegreeSix.GeneralPopulation.IG.relaxed_degrees_nonnegative
+#print axioms DegreeSix.GeneralPopulation.IG.relaxed_degrees_nonnegative
+#check @DegreeSix.GeneralPopulation.IG.complementary_degree_row_total
+#print axioms DegreeSix.GeneralPopulation.IG.complementary_degree_row_total
+#check @DegreeSix.GeneralPopulation.IG.complementary_degree_global_high
+#print axioms DegreeSix.GeneralPopulation.IG.complementary_degree_global_high
+#check @DegreeSix.GeneralPopulation.PBReturn.category_side_count
+#print axioms DegreeSix.GeneralPopulation.PBReturn.category_side_count
+#check @DegreeSix.GeneralPopulation.PBReturn.category_side_degree
+#print axioms DegreeSix.GeneralPopulation.PBReturn.category_side_degree
+#check @DegreeSix.GeneralPopulation.PBReturn.category_total_count
+#print axioms DegreeSix.GeneralPopulation.PBReturn.category_total_count
+#check @DegreeSix.GeneralPopulation.PBReturn.category_total_degree
+#print axioms DegreeSix.GeneralPopulation.PBReturn.category_total_degree
+#check @DegreeSix.GeneralPopulation.PBReturn.counts_rational
+#print axioms DegreeSix.GeneralPopulation.PBReturn.counts_rational
+#check @DegreeSix.GeneralPopulation.PBReturn.counts_nonnegative
+#print axioms DegreeSix.GeneralPopulation.PBReturn.counts_nonnegative
+#check @DegreeSix.GeneralPopulation.PBReturn.block_degree_sum_eq_weighted
+#print axioms DegreeSix.GeneralPopulation.PBReturn.block_degree_sum_eq_weighted
+#check @DegreeSix.GeneralPopulation.PBReturn.block_degree_sum_moves
+#print axioms DegreeSix.GeneralPopulation.PBReturn.block_degree_sum_moves
+#check @DegreeSix.GeneralPopulation.PBReturn.integral_population_return
+#print axioms DegreeSix.GeneralPopulation.PBReturn.integral_population_return
+#check @DegreeSix.GeneralPopulation.PBReturn.cancel_positive_replication
+#print axioms DegreeSix.GeneralPopulation.PBReturn.cancel_positive_replication
+#check @DegreeSix.GeneralPopulation.PBReturn.two_side_degree_split
+#print axioms DegreeSix.GeneralPopulation.PBReturn.two_side_degree_split
+#check @DegreeSix.GeneralPopulation.PBReturn.balanced_integral_data
+#print axioms DegreeSix.GeneralPopulation.PBReturn.balanced_integral_data
+#check @DegreeSix.GeneralPopulation.IG.nonnegative_integer_has_natural
+#print axioms DegreeSix.GeneralPopulation.IG.nonnegative_integer_has_natural
+#check @DegreeSix.GeneralPopulation.IG.finite_lower_mass_integer
+#print axioms DegreeSix.GeneralPopulation.IG.finite_lower_mass_integer
+#check @DegreeSix.GeneralPopulation.IG.finite_upper_mass_integer
+#print axioms DegreeSix.GeneralPopulation.IG.finite_upper_mass_integer
+#check @DegreeSix.GeneralPopulation.IG.finite_layer_masses_natural
+#print axioms DegreeSix.GeneralPopulation.IG.finite_layer_masses_natural
+#check @DegreeSix.GeneralPopulation.IG.low_slope_period_integer
+#print axioms DegreeSix.GeneralPopulation.IG.low_slope_period_integer
+#check @DegreeSix.GeneralPopulation.IG.high_slope_period_integer
+#print axioms DegreeSix.GeneralPopulation.IG.high_slope_period_integer
+#check @DegreeSix.GeneralPopulation.IG.sufficient_degree_period
+#print axioms DegreeSix.GeneralPopulation.IG.sufficient_degree_period
+#check @DegreeSix.GeneralPopulation.PBCanonical.degree_fraction_bounds
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.degree_fraction_bounds
+#check @DegreeSix.GeneralPopulation.PBCanonical.degree_decomposition
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.degree_decomposition
+#check @DegreeSix.GeneralPopulation.PBCanonical.integral_mark_data
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.integral_mark_data
+#check @DegreeSix.GeneralPopulation.PBCanonical.relaxed_integral_mark_data
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.relaxed_integral_mark_data
+#check @DegreeSix.GeneralPopulation.PBCanonical.balanced_total_lower
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.balanced_total_lower
+#check @DegreeSix.GeneralPopulation.PBCanonical.balanced_mark_data
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.balanced_mark_data
+#check @DegreeSix.GeneralPopulation.PBCanonical.balanced_mode_permutation
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.balanced_mode_permutation
+#check @DegreeSix.GeneralPopulation.PBCanonical.balanced_mark_group_counts
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.balanced_mark_group_counts
+#check @DegreeSix.GeneralPopulation.PBCanonical.balanced_average_floor_ceil
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.balanced_average_floor_ceil
+#check @DegreeSix.GeneralPopulation.PBCanonical.balanced_relaxed_identification
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.balanced_relaxed_identification
+#check @DegreeSix.GeneralPopulation.PBCanonical.quotient_degree_marked
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.quotient_degree_marked
+#check @DegreeSix.GeneralPopulation.PBCanonical.ig_fractional_mark_data
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.ig_fractional_mark_data
+#check @DegreeSix.GeneralCP.cast_high_moment
+#print axioms DegreeSix.GeneralCP.cast_high_moment
+#check @DegreeSix.GeneralCP.real_degrees_feasible_iff
+#print axioms DegreeSix.GeneralCP.real_degrees_feasible_iff
+#check @DegreeSix.GeneralCP.typed_constant_sum
+#print axioms DegreeSix.GeneralCP.typed_constant_sum
+#check @DegreeSix.GeneralCP.ig_relaxed_row_total
+#print axioms DegreeSix.GeneralCP.ig_relaxed_row_total
+#check @DegreeSix.GeneralCP.ig_relaxed_high_total
+#print axioms DegreeSix.GeneralCP.ig_relaxed_high_total
+#check @DegreeSix.GeneralCP.ig_total_row
+#print axioms DegreeSix.GeneralCP.ig_total_row
+#check @DegreeSix.GeneralCP.ig_total_high
+#print axioms DegreeSix.GeneralCP.ig_total_high
+#check @DegreeSix.GeneralCP.real_high_add
+#print axioms DegreeSix.GeneralCP.real_high_add
+#check @DegreeSix.GeneralCP.ig_profile_centering_iff
+#print axioms DegreeSix.GeneralCP.ig_profile_centering_iff
+#check @DegreeSix.GeneralCP.ig_profile_feasible_iff
+#print axioms DegreeSix.GeneralCP.ig_profile_feasible_iff
+#check @DegreeSix.GeneralCP.ig_profile_feasible_iff_of_large
+#print axioms DegreeSix.GeneralCP.ig_profile_feasible_iff_of_large
+#check @DegreeSix.GeneralCP.ig_profile_degree_affine
+#print axioms DegreeSix.GeneralCP.ig_profile_degree_affine
+#check @DegreeSix.GeneralCP.ig_vertex_slope_bounds
+#print axioms DegreeSix.GeneralCP.ig_vertex_slope_bounds
+#check @DegreeSix.GeneralCP.ig_persistent_bounds_from_feasible
+#print axioms DegreeSix.GeneralCP.ig_persistent_bounds_from_feasible
+#check @DegreeSix.GeneralCP.ig_profile_eventually_realizable
+#print axioms DegreeSix.GeneralCP.ig_profile_eventually_realizable
+#check @DegreeSix.GeneralCP.exists_large_residue
+#print axioms DegreeSix.GeneralCP.exists_large_residue
+#check @DegreeSix.GeneralCP.ig_profile_eventually_realizable_iff
+#print axioms DegreeSix.GeneralCP.ig_profile_eventually_realizable_iff
+#check @DegreeSix.GeneralCP.ig_vertex_sufficient_period
+#print axioms DegreeSix.GeneralCP.ig_vertex_sufficient_period
+#check @DegreeSix.GeneralCP.zero_remainder_vertex_slopes
+#print axioms DegreeSix.GeneralCP.zero_remainder_vertex_slopes
+#check @DegreeSix.GeneralCP.zero_nonnegative_type_charges
+#print axioms DegreeSix.GeneralCP.zero_nonnegative_type_charges
+#check @DegreeSix.GeneralCP.zero_index_high_charges
+#print axioms DegreeSix.GeneralCP.zero_index_high_charges
+#check @DegreeSix.GeneralCP.binary_real_charge_total
+#print axioms DegreeSix.GeneralCP.binary_real_charge_total
+#check @DegreeSix.GeneralCP.last_index_low_charges
+#print axioms DegreeSix.GeneralCP.last_index_low_charges
+#check @DegreeSix.GeneralCP.ig_profile_eventually_of_degree_seed
+#print axioms DegreeSix.GeneralCP.ig_profile_eventually_of_degree_seed
+#check @DegreeSix.GeneralCP.ig_profile_eventually_of_feasible_seed
+#print axioms DegreeSix.GeneralCP.ig_profile_eventually_of_feasible_seed
+#check @DegreeSix.GeneralPopulation.IG.affine_difference_integer_of_residue
+#print axioms DegreeSix.GeneralPopulation.IG.affine_difference_integer_of_residue
+#check @DegreeSix.GeneralPopulation.IG.degree_fraction_eq_of_integer_difference
+#print axioms DegreeSix.GeneralPopulation.IG.degree_fraction_eq_of_integer_difference
+#check @DegreeSix.GeneralPopulation.IG.relaxed_degree_fractions_residue
+#print axioms DegreeSix.GeneralPopulation.IG.relaxed_degree_fractions_residue
+#check @DegreeSix.GeneralPopulation.IG.relaxed_degree_fractions_sufficient_period
+#print axioms DegreeSix.GeneralPopulation.IG.relaxed_degree_fractions_sufficient_period
+#check @DegreeSix.GeneralPopulation.PBCanonical.category_side_quotient
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.category_side_quotient
+#check @DegreeSix.GeneralPopulation.PBCanonical.finite_initial_segment_sum
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.finite_initial_segment_sum
+#check @DegreeSix.GeneralPopulation.PBCanonical.two_valued_category_count
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.two_valued_category_count
+#check @DegreeSix.GeneralPopulation.PBCanonical.sum_category_count
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.sum_category_count
+#check @DegreeSix.GeneralPopulation.PBCanonical.quotient_category_count
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.quotient_category_count
+#check @DegreeSix.GeneralPopulation.PBCanonical.row_count_canonical
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.row_count_canonical
+#check @DegreeSix.GeneralPopulation.PBCanonical.quotient_degree_category
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.quotient_degree_category
+#check @DegreeSix.GeneralPopulation.PBCanonical.quotient_charge_category
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.quotient_charge_category
+#check @DegreeSix.GeneralPopulation.PBCanonical.category_equiv_of_counts
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.category_equiv_of_counts
+#check @DegreeSix.GeneralPopulation.PBCanonical.arbitrary_profile_canonical_equiv
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.arbitrary_profile_canonical_equiv
+#check @DegreeSix.GeneralPopulation.PBCanonical.balanced_quotient_canonical
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.balanced_quotient_canonical
+#check @DegreeSix.GeneralPopulation.PBCanonical.canonical_degree_bounds_of_quotient
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.canonical_degree_bounds_of_quotient
+#check @DegreeSix.GeneralPopulation.PBCanonical.low_mark_floor_ceil
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.low_mark_floor_ceil
+#check @DegreeSix.GeneralPopulation.PBCanonical.quotient_category_empty
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.quotient_category_empty
+#check @DegreeSix.GeneralPopulation.PBCanonical.balanced_quotient_quadratic_sum
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.balanced_quotient_quadratic_sum
+#check @DegreeSix.GeneralPopulation.PBCanonical.ig_balanced_quotient_canonical
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.ig_balanced_quotient_canonical
+#check @DegreeSix.GeneralPopulation.PBCanonical.profile_identification_energy
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.profile_identification_energy
+#check @DegreeSix.GeneralPopulation.PBCanonical.quotient_identification_energy
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.quotient_identification_energy
+#check @DegreeSix.GeneralPopulation.Labeled.Centering.centered_partial_energy_eq_labeled
+#print axioms DegreeSix.GeneralPopulation.Labeled.Centering.centered_partial_energy_eq_labeled
+#check @DegreeSix.GeneralPopulation.PBFeasible.ig_allowed_mode_permutation
+#print axioms DegreeSix.GeneralPopulation.PBFeasible.ig_allowed_mode_permutation
+#check @DegreeSix.GeneralPopulation.PBFeasible.side_slope0_integer_period
+#print axioms DegreeSix.GeneralPopulation.PBFeasible.side_slope0_integer_period
+#check @DegreeSix.GeneralPopulation.PBFeasible.side_slope_integer_period
+#print axioms DegreeSix.GeneralPopulation.PBFeasible.side_slope_integer_period
+#check @DegreeSix.GeneralPopulation.PBFeasible.side_slope_row_sum
+#print axioms DegreeSix.GeneralPopulation.PBFeasible.side_slope_row_sum
+#check @DegreeSix.GeneralPopulation.PBFeasible.side_slope_high_sum
+#print axioms DegreeSix.GeneralPopulation.PBFeasible.side_slope_high_sum
+#check @DegreeSix.GeneralPopulation.PBFeasible.lower_high_slope_mass
+#print axioms DegreeSix.GeneralPopulation.PBFeasible.lower_high_slope_mass
+#check @DegreeSix.GeneralPopulation.PBFeasible.upper_high_slope_mass
+#print axioms DegreeSix.GeneralPopulation.PBFeasible.upper_high_slope_mass
+#check @DegreeSix.GeneralPopulation.PBFeasible.side_slope_row_mass
+#print axioms DegreeSix.GeneralPopulation.PBFeasible.side_slope_row_mass
+#check @DegreeSix.GeneralPopulation.PBFeasible.side_slope_high_mass
+#print axioms DegreeSix.GeneralPopulation.PBFeasible.side_slope_high_mass
+#check @DegreeSix.GeneralPopulation.PBFeasible.exists_scaled_ig_margins
+#print axioms DegreeSix.GeneralPopulation.PBFeasible.exists_scaled_ig_margins
+#check @DegreeSix.GeneralPopulation.PBFeasible.exists_scaled_ig_layers
+#print axioms DegreeSix.GeneralPopulation.PBFeasible.exists_scaled_ig_layers
+#check @DegreeSix.GeneralPopulation.PBFeasible.normalized_ig_margin
+#print axioms DegreeSix.GeneralPopulation.PBFeasible.normalized_ig_margin
+#check @DegreeSix.GeneralPopulation.PBFeasible.ig_labeled_feasible
+#print axioms DegreeSix.GeneralPopulation.PBFeasible.ig_labeled_feasible
+#check @DegreeSix.GeneralPopulation.PBEncoding.category_degree_bound
+#print axioms DegreeSix.GeneralPopulation.PBEncoding.category_degree_bound
+#check @DegreeSix.GeneralPopulation.PBEncoding.encoded_side
+#print axioms DegreeSix.GeneralPopulation.PBEncoding.encoded_side
+#check @DegreeSix.GeneralPopulation.PBEncoding.encoded_degree
+#print axioms DegreeSix.GeneralPopulation.PBEncoding.encoded_degree
+#check @DegreeSix.GeneralPopulation.PBEncoding.encoded_charge
+#print axioms DegreeSix.GeneralPopulation.PBEncoding.encoded_charge
+#check @DegreeSix.GeneralPopulation.PBEncoding.exists_ig_profile_encoding
+#print axioms DegreeSix.GeneralPopulation.PBEncoding.exists_ig_profile_encoding
+#check @DegreeSix.GeneralPopulation.PBCanonical.ig_canonical_parameters_residue
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.ig_canonical_parameters_residue
+#check @DegreeSix.GeneralPopulation.PBCanonical.canonical_energy_of_counts
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.canonical_energy_of_counts
+#check @DegreeSix.GeneralPopulation.PBCanonical.canonical_energy_residue
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.canonical_energy_residue
+#check @DegreeSix.GeneralPopulation.Labeled.exists_labeled_minimizing_coupling
+#print axioms DegreeSix.GeneralPopulation.Labeled.exists_labeled_minimizing_coupling
+#check @DegreeSix.GeneralPopulation.Labeled.Centering.exists_centered_minimizing_coupling
+#print axioms DegreeSix.GeneralPopulation.Labeled.Centering.exists_centered_minimizing_coupling
+#check @DegreeSix.GeneralPopulation.PBReturn.sigmaSideEquivSum_symm_inl
+#print axioms DegreeSix.GeneralPopulation.PBReturn.sigmaSideEquivSum_symm_inl
+#check @DegreeSix.GeneralPopulation.PBReturn.sigmaSideEquivSum_symm_inr
+#print axioms DegreeSix.GeneralPopulation.PBReturn.sigmaSideEquivSum_symm_inr
+#check @DegreeSix.GeneralPopulation.PBReturn.quotient_side_of_sum
+#print axioms DegreeSix.GeneralPopulation.PBReturn.quotient_side_of_sum
+#check @DegreeSix.GeneralPopulation.PBReturn.quotient_profile_of_sum
+#print axioms DegreeSix.GeneralPopulation.PBReturn.quotient_profile_of_sum
+#check @DegreeSix.GeneralPopulation.PBReturn.ig_side_card
+#print axioms DegreeSix.GeneralPopulation.PBReturn.ig_side_card
+#check @DegreeSix.GeneralPopulation.PBReturn.original_to_quotient
+#print axioms DegreeSix.GeneralPopulation.PBReturn.original_to_quotient
+#check @DegreeSix.GeneralPopulation.PBReturn.ig_profile_return
+#print axioms DegreeSix.GeneralPopulation.PBReturn.ig_profile_return
+#check @DegreeSix.GeneralPopulation.PBReturn.ig_profile_return_sum
+#print axioms DegreeSix.GeneralPopulation.PBReturn.ig_profile_return_sum
+#check @DegreeSix.GeneralPopulation.PBCanonical.canonical_ig_profile_degree
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.canonical_ig_profile_degree
+#check @DegreeSix.GeneralPopulation.PBCanonical.canonical_side_count_of_counts
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.canonical_side_count_of_counts
+#check @DegreeSix.GeneralPopulation.PBCanonical.canonical_charge_centered_of_counts
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.canonical_charge_centered_of_counts
+#check @DegreeSix.GeneralPopulation.PBCanonical.canonical_high_charge_centered_of_counts
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.canonical_high_charge_centered_of_counts
+#check @DegreeSix.GeneralPopulation.PBCanonical.canonical_ig_feasible_of_counts
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.canonical_ig_feasible_of_counts
+#check @DegreeSix.GeneralPopulation.PBCanonical.count_fin_congr
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.count_fin_congr
+#check @DegreeSix.GeneralPopulation.PBCanonical.ig_balanced_quotient_cp_seed
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.ig_balanced_quotient_cp_seed
+#check @DegreeSix.GeneralPopulation.PBCanonical.ig_balanced_quotient_cp_eventually
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.ig_balanced_quotient_cp_eventually
+#check @DegreeSix.GeneralPopulation.PBCanonical.ig_profile_return_canonical_cp_eventually
+#print axioms DegreeSix.GeneralPopulation.PBCanonical.ig_profile_return_canonical_cp_eventually
+#check @DegreeSix.GeneralPopulation.PBGeneral.exists_large_residue
+#print axioms DegreeSix.GeneralPopulation.PBGeneral.exists_large_residue
+#check @DegreeSix.GeneralPopulation.PBGeneral.vertex_period_of_side_period
+#print axioms DegreeSix.GeneralPopulation.PBGeneral.vertex_period_of_side_period
+#check @DegreeSix.GeneralPopulation.PBGeneral.eventually_cp_centered
+#print axioms DegreeSix.GeneralPopulation.PBGeneral.eventually_cp_centered
+#check @DegreeSix.GeneralPopulation.PBGeneral.eventual_centered_values_eq
+#print axioms DegreeSix.GeneralPopulation.PBGeneral.eventual_centered_values_eq
+#check @DegreeSix.GeneralPopulation.PBGeneral.seed_value_mem_eventual_class
+#print axioms DegreeSix.GeneralPopulation.PBGeneral.seed_value_mem_eventual_class
+#check @DegreeSix.GeneralPopulation.PBGeneral.ig_profile_to_canonical
+#print axioms DegreeSix.GeneralPopulation.PBGeneral.ig_profile_to_canonical
+#check @DegreeSix.GeneralPopulation.PBGeneral.canonical_quadratic_sum_ig
+#print axioms DegreeSix.GeneralPopulation.PBGeneral.canonical_quadratic_sum_ig
+#check @DegreeSix.GeneralPopulation.PBGeneral.canonical_centered_ig
+#print axioms DegreeSix.GeneralPopulation.PBGeneral.canonical_centered_ig
+#check @DegreeSix.GeneralPopulation.PBGeneral.canonical_isLeast_eventual_class
+#print axioms DegreeSix.GeneralPopulation.PBGeneral.canonical_isLeast_eventual_class
+#check @DegreeSix.GeneralPopulation.PBGeneral.centered_isLeast_of_labeled
+#print axioms DegreeSix.GeneralPopulation.PBGeneral.centered_isLeast_of_labeled
+#check @DegreeSix.GeneralPopulation.PBGeneral.canonical_profile_persistent_parameters
+#print axioms DegreeSix.GeneralPopulation.PBGeneral.canonical_profile_persistent_parameters
+#check @DegreeSix.GeneralPopulation.PBGeneral.canonical_isLeast_eventual_centered_class
+#print axioms DegreeSix.GeneralPopulation.PBGeneral.canonical_isLeast_eventual_centered_class
+#check @DegreeSix.GeneralPopulation.PBGeneral.exists_canonical_minimum_of_nonempty_class
+#print axioms DegreeSix.GeneralPopulation.PBGeneral.exists_canonical_minimum_of_nonempty_class
+#check @DegreeSix.GeneralPopulation.PBGeneral.ig_physical_canonical_minimum
+#print axioms DegreeSix.GeneralPopulation.PBGeneral.ig_physical_canonical_minimum
+#check @DegreeSix.GeneralPopulation.PBGeneral.ig_physical_minimum_of_nonempty_class
+#print axioms DegreeSix.GeneralPopulation.PBGeneral.ig_physical_minimum_of_nonempty_class

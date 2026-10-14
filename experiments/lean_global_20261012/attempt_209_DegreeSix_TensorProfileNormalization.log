@@ -1,0 +1,19 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProfileNormalization.lean:27:8: error(lean.unknownIdentifier): Unknown identifier `pow_eq_zero`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProfileNormalization.lean:95:66: error: unsolved goals
+A : RealTensor
+hA : ∀ (e : Cell), 0 ≤ A e
+p : Potential
+hp : ∀ (r : Fin 3) (i : Labels), 0 ≤ p r i
+hz : ¬∃ r, vectorCubeMass (p r) = 0
+hm : ∀ (r : Fin 3), 0 < vectorCubeMass (p r)
+htest : evaluate A (normalizeProfile p) ≤ norm A
+hc :
+  (vectorCubeNormalizer (p 0) * vectorCubeNormalizer (p 1) * vectorCubeNormalizer (p 2)) ^ 3 * evaluate A p ^ 3 ≤
+    norm A ^ 3
+hprod :
+  (vectorCubeNormalizer (p 0) * vectorCubeNormalizer (p 1) * vectorCubeNormalizer (p 2)) ^ 3 * evaluate A p ^ 3 *
+      profileCubeProduct p ≤
+    norm A ^ 3 * profileCubeProduct p
+⊢ vectorCubeMass (p 0) * vectorCubeMass (p 1) * vectorCubeMass (p 2) * evaluate A p ^ 3 /
+      (vectorCubeMass (p 0) * vectorCubeMass (p 1) * vectorCubeMass (p 2)) =
+    evaluate A p ^ 3

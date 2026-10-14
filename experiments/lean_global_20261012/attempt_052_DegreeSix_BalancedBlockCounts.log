@@ -1,0 +1,9 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/BalancedBlockCounts.lean:49:13: error: unsolved goals
+I : Type u_1
+inst✝ : DecidableEq I
+S : Finset I
+D : I → ℕ
+b : ℕ
+hD : ∀ i ∈ S, b ≤ D i ∧ D i ≤ b + 1
+he : ∀ i ∈ S, D i = b + if D i = b + 1 then 1 else 0
+⊢ (↑S.card * b + ∑ x ∈ S, if D x = b + 1 then 1 else 0) = S.card * b + ∑ x ∈ S, if D x = b + 1 then 1 else 0

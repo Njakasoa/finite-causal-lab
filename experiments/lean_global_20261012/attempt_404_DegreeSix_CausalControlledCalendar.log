@@ -1,0 +1,80 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalControlledCalendar.lean:29:74: error: unsolved goals
+L : Type u_1
+S : Type u_2
+A : Type u_3
+O : Type u_4
+inst✝³ : Fintype L
+inst✝² : Fintype S
+inst✝¹ : Fintype A
+inst✝ : Fintype O
+response : L → A → O
+f : Calendar L S
+b : CalendarEmissions L S
+sFinal : S
+π : DeterministicPolicy A O
+i : L
+⊢ (bind (b 0 (f 0 i)) fun a =>
+      bind (b 1 (f 1 a)) fun a_1 =>
+        bind (b 2 (f 2 a_1)) fun a_2 =>
+          pure
+            (Fin.snoc
+              (Fin.snoc (Fin.snoc emptyHistory (π 0 emptyHistory, response a (π 0 emptyHistory)))
+                (π 1 (Fin.snoc emptyHistory (π 0 emptyHistory, response a (π 0 emptyHistory))),
+                  response a_1 (π 1 (Fin.snoc emptyHistory (π 0 emptyHistory, response a (π 0 emptyHistory))))))
+              (π 2
+                  (Fin.snoc (Fin.snoc emptyHistory (π 0 emptyHistory, response a (π 0 emptyHistory)))
+                    (π 1 (Fin.snoc emptyHistory (π 0 emptyHistory, response a (π 0 emptyHistory))),
+                      response a_1 (π 1 (Fin.snoc emptyHistory (π 0 emptyHistory, response a (π 0 emptyHistory)))))),
+                response a_2
+                  (π 2
+                    (Fin.snoc (Fin.snoc emptyHistory (π 0 emptyHistory, response a (π 0 emptyHistory)))
+                      (π 1 (Fin.snoc emptyHistory (π 0 emptyHistory, response a (π 0 emptyHistory))),
+                        response a_1
+                          (π 1 (Fin.snoc emptyHistory (π 0 emptyHistory, response a (π 0 emptyHistory)))))))))) =
+    bind (b 0 (f 0 i)) fun z0 =>
+      bind (b 1 (f 1 z0)) fun z1 => map (controlledHistoryThree response π z0 z1) (b 2 (f 2 z1))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalControlledCalendar.lean:32:13: warning: This simp argument is unused:
+  map_composition
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [transcriptLaw, thirdLaw, secondLaw, firstLaw, initialLaw, advance, controlledCalendarMachine,
+    deterministicPolicy, pure_bind, bind_assoc, bind_map, map_bind, map_pure, Function.comp_def, controlledHistoryThree,
+    controlledHistoryTwo, controlledHistoryOne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalControlledCalendar.lean:32:29: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [transcriptLaw, thirdLaw, secondLaw, firstLaw, initialLaw, advance, controlledCalendarMachine,
+    deterministicPolicy, pure_bind, bind_assoc, bind_map, map_bind, map_pure, map_composition, controlledHistoryThree,
+    controlledHistoryTwo, controlledHistoryOne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalControlledCalendar.lean:32:47: warning: This simp argument is unused:
+  controlledHistoryThree
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [transcriptLaw, thirdLaw, secondLaw, firstLaw, initialLaw, advance, controlledCalendarMachine,
+    deterministicPolicy, pure_bind, bind_assoc, bind_map, map_bind, map_pure, map_composition, Function.comp_def,
+    controlledHistoryTwo, controlledHistoryOne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalControlledCalendar.lean:32:70: warning: This simp argument is unused:
+  controlledHistoryTwo
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [transcriptLaw, thirdLaw, secondLaw, firstLaw, initialLaw, advance, controlledCalendarMachine,
+    deterministicPolicy, pure_bind, bind_assoc, bind_map, map_bind, map_pure, map_composition, Function.comp_def,
+    controlledHistoryThree, controlledHistoryOne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalControlledCalendar.lean:33:4: warning: This simp argument is unused:
+  controlledHistoryOne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [transcriptLaw, thirdLaw, secondLaw, firstLaw, initialLaw, advance, controlledCalendarMachine,
+    deterministicPolicy, pure_bind, bind_assoc, bind_map, map_bind, map_pure, map_composition, Function.comp_def,
+    controlledHistoryThree, controlledHistoryTwo]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

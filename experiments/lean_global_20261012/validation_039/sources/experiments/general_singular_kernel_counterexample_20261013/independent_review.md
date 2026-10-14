@@ -1,0 +1,21 @@
+# Relecture Luna indépendante — noyau exceptionnel singulier
+
+La source est un scratch isolé dans `experiments/`, non promu dans `formal/degree_six`, G037 ou le registre. J’ai relu le terminal, les définitions importées de l’énergie, le manifeste, les snapshots archivés, l’audit `#print axioms` et la réconciliation du noyau. Je n’ai lancé ni compilation ni vérificateur.
+
+## Résultat mathématique et portée
+
+Le terminal `exceptional_finiteness_counterexample` assemble bien une graine naturelle `A16`, sa structure GH et son profil exact, un tenseur limite `B` IG-faisable, le centrage de `δ`, et l’énergie infinie au taux scalaire effectivement calculé. Les hypothèses sont cohérentes pour `T=2,m=4,r=2`, hauts `{0,1}` dans les deux modes, `q=16` : `A16` a masse 66, marges hautes 17 et basses 16; ses cellules non nulles sont dans les couches 1 et 2. Les degrés inférieurs sont `(17,15,16,16)` dans chaque mode, contre degré GH fini 16, donc `δ=(1,-1,0,0)`.
+
+`B` a quatre arêtes `(0,2),(1,3),(2,0),(3,1)`, poids 1, marges unitaires, masse 4, support dans la couche IG 1 et degrés inférieurs unitaires. Le potentiel `x` est centré mode par mode; ses valeurs coïncident sur chaque arête de `B`, d’où `Q_B(x)=0`, alors que `δ·x=-2`. La définition importée donne `J_{B,δ}(x)=-(c/T)δ·x-(m/(2T²))Q_B(x)`. Le terminal prouve `scalarRootSlope(4,2,2)=1/2` puis, pour tout réel `a`, `J_{B,δ}(a x)=a/2`; le supremum EReal sur tous les potentiels centrés est donc `⊤`. C’est un contre-exemple compilé à la finitude universelle déduite de la seule orthogonalité au noyau grossier.
+
+Le correctif de vecteurs est explicite dans le module : `uniformHighContrast=high-p` (mêmes signes entre modes) et `componentKernel` (signes opposés entre modes) sont deux potentiels différents; le module prouve que `δ` est orthogonal aux deux. `componentKernel` est centré et `Q_B(componentKernel)=0`. La limite de portée est à garder nette : le scratch ne définit pas `B₀`, donc l’identification de `componentKernel` comme élément de `ker Q_{B₀}` n’est pas un théorème Lean de ce fichier. Le contrôle séparé `coarse_kernel_reconciliation.json` donne, en fractions exactes, `Q_{B₀}(componentKernel)=0` et `Q_{B₀}(uniformHighContrast)=4`; la note root précise cette distinction. Ne pas attribuer cette identité avec `B₀` au terminal Lean.
+
+Le témoin `A16` n’est pas affirmé minimiseur. La famille naturelle `A(q)` pour tout `q≥16`, sa convergence `A(q)/q→B`, un limsup et une limite complète ne sont pas formalisés. Le résultat reste un contre-exemple énergétique ponctuel issu d’une vraie graine structurée, indépendant de G037 et sans fermeture de FCL-075.
+
+## Intégrité des artefacts déjà compilés
+
+Le SHA de la source active et du snapshot final est `1a7db09b8e4b87fcaa68a5ed096e77e1c3ce53bed1db1406f84c9a54338b1b78`; ils sont identiques. Le rapport final indique `returncode=0`, source inchangée, journal vide, délai de 4,522 s sur 540 s. Le SHA du rapport est `4a8135793d2b57166362056ea5bb32824172ce1d60168167e8aee56b22ca0e5d`; celui du manifeste récapitulatif `scratch_result.json` est `2799222c4aab17ef758650b80501612777f3ac682af12997b5d87baf2224b9e3`. J’ai recalculé les hashes des 15 rapports, snapshots et journaux : ils concordent tous avec le manifeste, les 4 codes d’échec sont préservés, et les 15 rapports déclarent la source inchangée.
+
+Les horodatages finaux sont cohérents : source active 23:07:08 +0300, snapshot final 23:07:12, rapport final 23:07:17. L’audit distinct compile aussi avec code 0 et source inchangée. Son journal a huit entrées `#print axioms` pour `B_ig_feasible`, `A16_structure`, `A16_profile`, l’orthogonalité à `componentKernel`, la pente scalaire, l’identité d’échelle, l’énergie au taux réel et le théorème terminal; les seules dépendances listées sont `propext`, `Classical.choice` et `Quot.sound`. Les hashes de la source d’audit et du snapshot concordent (`f3e507df4a3a420eb24cda3fb9d6ca77b2a7c4ca8cbce5788a64a12c6b8ac6f3`).
+
+La réconciliation rationnelle est séparée du scratch Lean (`root_kernel_reconciliation.md` SHA `97c67b18bc1537e775a12f9553a64ef08bf5ac35201cc1d4a7b11aec03abd91c`; JSON SHA `c84d70f94d8ca7cf86d26ab719072c5854619f46ff6cbb7bfe4f6fe17e810efa`). La validation G037 relue reste à son SHA `700daebe2146c5973f22f79c24a1a485460bfa29acb5639a509b857487ee4882`. Aucun fichier gelé, registre, `STATE.md` ou goal n’a été modifié.

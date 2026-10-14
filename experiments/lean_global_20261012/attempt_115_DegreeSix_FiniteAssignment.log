@@ -1,0 +1,58 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/FiniteAssignment.lean:19:56: error: unsolved goals
+C : Type u_2
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+d : C → ℕ
+c : C
+⊢ {x | x.fst = c}.card = d c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/FiniteAssignment.lean:21:19: warning: This simp argument is unused:
+  Fintype.sum_sigma
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fiberCount, mul_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/FiniteAssignment.lean:21:37: warning: This simp argument is unused:
+  mul_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fiberCount, Fintype.sum_sigma]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/FiniteAssignment.lean:24:77: error: unexpected token 'omit'; expected 'lemma'
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/FiniteAssignment.lean:42:42: error: unsolved goals
+I : Type u_1
+C : Type u_2
+B : Type u_3
+inst✝⁴ : Fintype I
+inst✝³ : Fintype C
+inst✝² : Fintype B
+inst✝¹ : DecidableEq C
+inst✝ : DecidableEq B
+pattern : I → B
+side : C → B
+d : C → ℕ
+h : ∀ (b : B), fiberCount pattern b = ∑ c, if side c = b then d c else 0
+P : Type (max u_2 0) := (c : C) × Fin (d c)
+b : B
+⊢ {x | side x.fst = b}.card = ∑ c, if side c = b then d c else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/FiniteAssignment.lean:46:60: error: Type mismatch
+  h b
+has type
+  fiberCount pattern b = ∑ c, if side c = b then d c else 0
+but is expected to have type
+  {x | pattern x = b}.card = ∑ c, if side c = b then d c else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/FiniteAssignment.lean:44:12: warning: This simp argument is unused:
+  Fintype.sum_sigma
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [P, mul_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/FiniteAssignment.lean:44:30: warning: This simp argument is unused:
+  mul_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [P, Fintype.sum_sigma]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

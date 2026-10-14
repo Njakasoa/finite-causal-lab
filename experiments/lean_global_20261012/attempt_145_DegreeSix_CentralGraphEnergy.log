@@ -1,0 +1,38 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CentralGraphEnergy.lean:33:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  Iff (allowed l e.1 e.2.1 (Matrix.vecHead (Matrix.vecTail ![e.2.1, e.2.2])))
+    (highIndicator 0 e.1 + highIndicator 1 e.2.1 + highIndicator 2 (Matrix.vecHead (Matrix.vecTail ![e.2.1, e.2.2])) =
+      ↑l + 1)
+but is expected to have type
+  Iff (allowed l e.1 e.2.1 e.2.2) (highIndicator 0 e.1 + highIndicator 1 e.2.1 + highIndicator 2 e.2.2 = ↑l + 1)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CentralGraphEnergy.lean:65:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @LE.le ℝ Real.instPreorder.toLE (edgeEnergy v e) (∑ x, if centralCell x then edgeEnergy v x else 0)
+but is expected to have type
+  @LE.le ℝ Real.instLE (edgeEnergy v e) (centralGraphEnergy v)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CentralGraphEnergy.lean:107:6: error: linarith failed to find a contradiction
+case «0».«2»
+v : Potential
+i j : Labels
+hrs : (fun i => i) ⟨0, ⋯⟩ ≠ (fun i => i) ⟨2, ⋯⟩
+a✝ : centralGraphEnergy v < (v ((fun i => i) ⟨0, ⋯⟩) i - v ((fun i => i) ⟨2, ⋯⟩) j) ^ 2
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CentralGraphEnergy.lean:107:6: error: linarith failed to find a contradiction
+case «1».«0»
+v : Potential
+i j : Labels
+hrs : (fun i => i) ⟨1, ⋯⟩ ≠ (fun i => i) ⟨0, ⋯⟩
+a✝ : centralGraphEnergy v < (v ((fun i => i) ⟨1, ⋯⟩) i - v ((fun i => i) ⟨0, ⋯⟩) j) ^ 2
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CentralGraphEnergy.lean:107:6: error: linarith failed to find a contradiction
+case «2».«1»
+v : Potential
+i j : Labels
+hrs : (fun i => i) ⟨2, ⋯⟩ ≠ (fun i => i) ⟨1, ⋯⟩
+a✝ : centralGraphEnergy v < (v ((fun i => i) ⟨2, ⋯⟩) i - v ((fun i => i) ⟨1, ⋯⟩) j) ^ 2
+⊢ False
+failed

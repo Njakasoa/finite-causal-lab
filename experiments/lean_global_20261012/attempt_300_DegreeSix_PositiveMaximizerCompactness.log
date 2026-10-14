@@ -1,0 +1,10 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositiveMaximizerCompactness.lean:67:55: error: failed to synthesize
+  Zero ?m.210
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositiveMaximizerCompactness.lean:66:8: error: Type mismatch
+  Finset.single_le_sum (fun s x => Finset.sum_nonneg fun j x_1 => ?m.221) (Finset.mem_univ r)
+has type
+  ∑ i ∈ ?m.216 r, ?m.217 r i ≤ ∑ x, ∑ i ∈ ?m.216 x, ?m.217 x i
+but is expected to have type
+  ∑ j, (|δ r j| + 1) ≤ ∑ s, ∑ j, (|δ s j| + 1)

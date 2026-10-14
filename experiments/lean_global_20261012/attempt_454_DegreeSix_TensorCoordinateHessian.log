@@ -1,0 +1,48 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorCoordinateHessian.lean:42:68: error: unsolved goals
+case «0».«1»
+B : Weights
+i j : Labels
+hrs : (fun i => i) ⟨0, ⋯⟩ ≠ (fun i => i) ⟨1, ⋯⟩
+⊢ -∑ x, B 1 i j x + -∑ x, B 0 i j x =
+    (-∑ i_1, ∑ j_1, ∑ k, if i_1 = i then if j_1 = j then B 1 i_1 j_1 k else 0 else 0) +
+      -∑ i_1, ∑ j_1, ∑ k, if i_1 = i then if j_1 = j then B 0 i_1 j_1 k else 0 else 0
+
+case «0».«2»
+B : Weights
+i j : Labels
+hrs : (fun i => i) ⟨0, ⋯⟩ ≠ (fun i => i) ⟨2, ⋯⟩
+⊢ -∑ x, B 1 i x j + -∑ x, B 0 i x j =
+    (-∑ i_1, ∑ j_1, ∑ k, if i_1 = i then if k = j then B 1 i_1 j_1 k else 0 else 0) +
+      -∑ i_1, ∑ j_1, ∑ k, if i_1 = i then if k = j then B 0 i_1 j_1 k else 0 else 0
+
+case «1».«0»
+B : Weights
+i j : Labels
+hrs : (fun i => i) ⟨1, ⋯⟩ ≠ (fun i => i) ⟨0, ⋯⟩
+⊢ -∑ x, B 1 j i x + -∑ x, B 0 j i x =
+    (-∑ i_1, ∑ j_1, ∑ k, if j_1 = i then if i_1 = j then B 1 i_1 j_1 k else 0 else 0) +
+      -∑ i_1, ∑ j_1, ∑ k, if j_1 = i then if i_1 = j then B 0 i_1 j_1 k else 0 else 0
+
+case «1».«2»
+B : Weights
+i j : Labels
+hrs : (fun i => i) ⟨1, ⋯⟩ ≠ (fun i => i) ⟨2, ⋯⟩
+⊢ -∑ x, B 1 x i j + -∑ x, B 0 x i j =
+    (-∑ i_1, ∑ j_1, ∑ k, if j_1 = i then if k = j then B 1 i_1 j_1 k else 0 else 0) +
+      -∑ i_1, ∑ j_1, ∑ k, if j_1 = i then if k = j then B 0 i_1 j_1 k else 0 else 0
+
+case «2».«0»
+B : Weights
+i j : Labels
+hrs : (fun i => i) ⟨2, ⋯⟩ ≠ (fun i => i) ⟨0, ⋯⟩
+⊢ -∑ x, B 1 j x i + -∑ x, B 0 j x i =
+    (-∑ i_1, ∑ j_1, ∑ k, if k = i then if i_1 = j then B 1 i_1 j_1 k else 0 else 0) +
+      -∑ i_1, ∑ j_1, ∑ k, if k = i then if i_1 = j then B 0 i_1 j_1 k else 0 else 0
+
+case «2».«1»
+B : Weights
+i j : Labels
+hrs : (fun i => i) ⟨2, ⋯⟩ ≠ (fun i => i) ⟨1, ⋯⟩
+⊢ -∑ x, B 1 x j i + -∑ x, B 0 x j i =
+    (-∑ i_1, ∑ j_1, ∑ k, if k = i then if j_1 = j then B 1 i_1 j_1 k else 0 else 0) +
+      -∑ i_1, ∑ j_1, ∑ k, if k = i then if j_1 = j then B 0 i_1 j_1 k else 0 else 0

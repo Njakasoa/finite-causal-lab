@@ -1,0 +1,3 @@
+# Autorisation et périmètre — 13 octobre 2026
+
+L’utilisateur demande explicitement de lancer un agent Claude via WSL, Opus5.5High, pour les tâches complexes du lab, puis SolMax pour les tâches intermédiaires et LunaMax pour les vérifications. Ce seul prompt mathématique circonscrit est envoyé à Claude ; aucun accès au dépôt, fichier annexe, outil, MCP, contact, publication, paiement ou nouvelle licence n’est autorisé. Les artefacts sont conservés localement. La consultation utilise le service Claude demandé, distinct de la conservation locale des fichiers. Timeout540sec, pas de relance automatique. Toute proposition reste non validée jusqu'à contrôle Lean.

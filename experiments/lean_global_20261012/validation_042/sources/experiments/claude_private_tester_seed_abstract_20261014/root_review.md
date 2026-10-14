@@ -1,0 +1,13 @@
+# Revue root — graines privées et tables contingentes
+
+La consultation est TERMINAL_OK : un tour Opus 5.5 High via CLI WSL, 517,224 secondes, 58841 tokens de sortie dont 47469 de raisonnement ; plafond 128000 et limite 2700 secondes respectés. Le prompt ne contient qu’un problème abstrait ciblé, sans fichier privé ni outil. La réponse originale reste intacte.
+
+J’ai relu toute la réponse. Le cœur fini est correct : factorisation des poids de préfixe en poids de réalisation du testeur et poids interventional de l’environnement ; compatibilité récursive des tables avec les actions déjà observées ; V défini directement pour ne pas supposer les observations non vides ; identité W·π=V, y compris W=0 ; une seule politique dépendant de μ avant toute machine, label et préparation. Le produit indépendant sur les nœuds de décision fournit le sens réciproque. Les nœuds distincts sont justifiés par leur temps, non par une identification implicite de types d’histoires.
+
+Réserve de formulation : la phrase selon laquelle seules A non vide et μ≥0 sont nécessaires doit être lue localement pour la construction de V et l’identité sans division. Les identités W(vide)=1 et Rπ=W utilisent aussi la normalisation de μ, explicitement présente dans le cadre Δ(D). Cette normalisation ne doit pas disparaître des hypothèses Lean.
+
+L’extension mesurable exige les coordonnées de table mesurables, une vraie loi de probabilité du seed, son indépendance structurelle de ρ/E/Q, le pushforward fini et l’égalité des intégrales de la vraie récursion. La bornitude est dérivée de la normalisation, non postulée. Le cas de mémoire privée mise à jour demande encore une représentation (pathwise pour fonctions et bruits mesurables ; au niveau des lois par noyaux pour les espaces généraux). Ces arguments sont analytiques, non compilés dans le présent lot. Les noms Mathlib suggérés ne sont pas présumés valides.
+
+Les deux modules root du lot courant établissent seulement la vraie récursion à graine initiale finie, sa représentation en mélange, puis les égalités des valeurs de pire cas et minimax via convexité et graine ponctuelle. Ils ne revendiquent ni la construction universelle πμ ni le cas mesurable. Les graines lisibles par la machine, corrélées avec la préparation ou les stratégies privées sans représentation établie conservent une portée séparée.
+
+Les affirmations historiques de la réponse (Kuhn, Aumann, non-nouveauté) ne constituent pas un audit de textes primaires. Aucune nouvelle priorité ni antériorité n’est adoptée sans vérification primaire ; aucune nouveauté n’est établie ici. Tout reste local, sans publication.

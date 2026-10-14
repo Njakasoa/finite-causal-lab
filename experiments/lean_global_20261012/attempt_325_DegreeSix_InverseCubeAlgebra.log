@@ -1,0 +1,30 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/InverseCubeAlgebra.lean:31:2: error: Type mismatch: After simplification, term
+  Tendsto.add (Tendsto.add (Tendsto.pow hu 2) (Tendsto.mul hu hv)) (Tendsto.pow hv 2)
+ has type
+  Tendsto (fun x => u x ^ 2 + u x * v x + v x ^ 2) l (𝓝 (1 + 1 + 1))
+but is expected to have type
+  Tendsto (fun n => u n ^ 2 + u n * v n + v n ^ 2) l (𝓝 3)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/InverseCubeAlgebra.lean:36:2: error: Type mismatch: After simplification, term
+  Tendsto.div (normalized_cubic_sum_limit hu hv) (Tendsto.pow hu 3)
+    (Mathlib.Meta.NormNum.isNat_eq_false
+      (Mathlib.Meta.NormNum.isNat_pow (Eq.refl HPow.hPow) (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+        (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 3)) Mathlib.Meta.NormNum.one_natPow)
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl false))
+ has type
+  @Tendsto ι ℝ ((fun n => u n ^ 2 + u n * v n + v n ^ 2) / fun x => u x ^ 3) l (𝓝 3)
+but is expected to have type
+  @Tendsto ι ℝ (fun n => (u n ^ 2 + u n * v n + v n ^ 2) / u n ^ 3) l (𝓝 3)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/InverseCubeAlgebra.lean:41:2: error: Type mismatch: After simplification, term
+  Tendsto.div (normalized_cubic_sum_limit hu hv) (Tendsto.mul (Tendsto.pow hu 3) (Tendsto.pow hv 3))
+    (Mathlib.Meta.NormNum.isNat_eq_false
+      (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+        (Mathlib.Meta.NormNum.isNat_pow (Eq.refl HPow.hPow) (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+          (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 3)) Mathlib.Meta.NormNum.one_natPow)
+        (Mathlib.Meta.NormNum.isNat_pow (Eq.refl HPow.hPow) (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+          (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 3)) Mathlib.Meta.NormNum.one_natPow)
+        (Eq.refl 1))
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl false))
+ has type
+  @Tendsto ι ℝ ((fun n => u n ^ 2 + u n * v n + v n ^ 2) / fun x => u x ^ 3 * v x ^ 3) l (𝓝 3)
+but is expected to have type
+  @Tendsto ι ℝ (fun n => (u n ^ 2 + u n * v n + v n ^ 2) / (u n ^ 3 * v n ^ 3)) l (𝓝 3)

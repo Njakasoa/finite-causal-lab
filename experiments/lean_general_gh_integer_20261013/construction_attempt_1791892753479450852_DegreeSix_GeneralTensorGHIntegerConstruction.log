@@ -1,0 +1,370 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerConstruction.lean:18:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerConstruction.lean:80:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(GeneralPopulation.IG.lowSize m r)
+in the target expression
+  (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(m - r)) +
+      (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(m - r)) =
+    ↑q
+
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+high : Fin m → Bool
+hh : highSize high = r
+A₀ A₁ : IntegerTensor m T
+hm₀ : GeneralCP.tensorMass A₀ = finiteGHA m T r q
+hm₁ : GeneralCP.tensorMass A₁ = finiteGHB m T r q
+hs₀ : GeneralCP.layerSupported (sideOfHigh high) (finiteGHK m T r q) A₀
+hs₁ : GeneralCP.layerSupported (sideOfHigh high) (finiteGHK m T r q + 1) A₁
+hd₀ :
+  ∀ (t : Fin T) (i : Fin m),
+    high i ≠ true →
+      ↑(GeneralCP.tensorMargin A₀ t i) = (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(m - r))
+hd₁ :
+  ∀ (t : Fin T) (i : Fin m),
+    high i = true → ↑(GeneralCP.tensorMargin A₀ t i) = ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r)
+htotal :
+  ∀ (t : Fin T) (i : Fin m),
+    GeneralCP.tensorMargin A₀ t i + GeneralCP.tensorMargin A₁ t i = if high i = true then q + 1 else q
+k : ℕ := finiteGHK m T r q
+B : IntegerTensor m T := fun e => A₀ e + A₁ e
+A : RealTensor m T := integerToReal B
+hs₀' : ∀ (e : Cell m T), highCount high e ≠ k → A₀ e = 0
+hs₁' : ∀ (e : Cell m T), highCount high e ≠ k + 1 → A₁ e = 0
+hA : A = normalizedCpTensor 1 A₀ A₁
+hlow :
+  (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) +
+      (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) =
+    ↑q
+hhigh :
+  ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r) +
+      (↑(finiteGHK m T r q) + 1) * ↑(finiteGHB m T r q) / (↑T * ↑r) =
+    ↑q + 1
+⊢ (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(m - r)) +
+      (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(m - r)) =
+    ↑q
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerConstruction.lean:107:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  layerMass (?A + ?B) ?high ?j
+in the target expression
+  layerMass (normalizedCpTensor 1 A₀ A₁) high k = ↑(finiteGHA m T r q)
+
+case refine_5
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+high : Fin m → Bool
+hh : highSize high = r
+A₀ A₁ : IntegerTensor m T
+hm₀ : GeneralCP.tensorMass A₀ = finiteGHA m T r q
+hm₁ : GeneralCP.tensorMass A₁ = finiteGHB m T r q
+hs₀ : GeneralCP.layerSupported (sideOfHigh high) (finiteGHK m T r q) A₀
+hs₁ : GeneralCP.layerSupported (sideOfHigh high) (finiteGHK m T r q + 1) A₁
+hd₀ :
+  ∀ (t : Fin T) (i : Fin m),
+    high i ≠ true →
+      ↑(GeneralCP.tensorMargin A₀ t i) = (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(m - r))
+hd₁ :
+  ∀ (t : Fin T) (i : Fin m),
+    high i = true → ↑(GeneralCP.tensorMargin A₀ t i) = ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r)
+htotal :
+  ∀ (t : Fin T) (i : Fin m),
+    GeneralCP.tensorMargin A₀ t i + GeneralCP.tensorMargin A₁ t i = if high i = true then q + 1 else q
+k : ℕ := finiteGHK m T r q
+B : IntegerTensor m T := fun e => A₀ e + A₁ e
+A : RealTensor m T := integerToReal B
+hs₀' : ∀ (e : Cell m T), highCount high e ≠ k → A₀ e = 0
+hs₁' : ∀ (e : Cell m T), highCount high e ≠ k + 1 → A₁ e = 0
+hA : A = normalizedCpTensor 1 A₀ A₁
+hlow :
+  (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) +
+      (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) =
+    ↑q
+hhigh :
+  ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r) +
+      (↑(finiteGHK m T r q) + 1) * ↑(finiteGHB m T r q) / (↑T * ↑r) =
+    ↑q + 1
+hlow' :
+  (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(m - r)) +
+      (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(m - r)) =
+    ↑q
+⊢ layerMass (normalizedCpTensor 1 A₀ A₁) high k = ↑(finiteGHA m T r q)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerConstruction.lean:114:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  layerMass (?A + ?B) ?high ?j
+in the target expression
+  layerMass (normalizedCpTensor 1 A₀ A₁) high (k + 1) = ↑(finiteGHB m T r q)
+
+case refine_6
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+high : Fin m → Bool
+hh : highSize high = r
+A₀ A₁ : IntegerTensor m T
+hm₀ : GeneralCP.tensorMass A₀ = finiteGHA m T r q
+hm₁ : GeneralCP.tensorMass A₁ = finiteGHB m T r q
+hs₀ : GeneralCP.layerSupported (sideOfHigh high) (finiteGHK m T r q) A₀
+hs₁ : GeneralCP.layerSupported (sideOfHigh high) (finiteGHK m T r q + 1) A₁
+hd₀ :
+  ∀ (t : Fin T) (i : Fin m),
+    high i ≠ true →
+      ↑(GeneralCP.tensorMargin A₀ t i) = (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(m - r))
+hd₁ :
+  ∀ (t : Fin T) (i : Fin m),
+    high i = true → ↑(GeneralCP.tensorMargin A₀ t i) = ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r)
+htotal :
+  ∀ (t : Fin T) (i : Fin m),
+    GeneralCP.tensorMargin A₀ t i + GeneralCP.tensorMargin A₁ t i = if high i = true then q + 1 else q
+k : ℕ := finiteGHK m T r q
+B : IntegerTensor m T := fun e => A₀ e + A₁ e
+A : RealTensor m T := integerToReal B
+hs₀' : ∀ (e : Cell m T), highCount high e ≠ k → A₀ e = 0
+hs₁' : ∀ (e : Cell m T), highCount high e ≠ k + 1 → A₁ e = 0
+hA : A = normalizedCpTensor 1 A₀ A₁
+hlow :
+  (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) +
+      (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) =
+    ↑q
+hhigh :
+  ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r) +
+      (↑(finiteGHK m T r q) + 1) * ↑(finiteGHB m T r q) / (↑T * ↑r) =
+    ↑q + 1
+hlow' :
+  (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(m - r)) +
+      (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(m - r)) =
+    ↑q
+⊢ layerMass (normalizedCpTensor 1 A₀ A₁) high (k + 1) = ↑(finiteGHB m T r q)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerConstruction.lean:121:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  layerMargin (?A + ?B) ?high ?j ?t ?i
+in the target expression
+  layerMargin (normalizedCpTensor 1 A₀ A₁) high k t i =
+    (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(m - r))
+
+case refine_7
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+high : Fin m → Bool
+hh : highSize high = r
+A₀ A₁ : IntegerTensor m T
+hm₀ : GeneralCP.tensorMass A₀ = finiteGHA m T r q
+hm₁ : GeneralCP.tensorMass A₁ = finiteGHB m T r q
+hs₀ : GeneralCP.layerSupported (sideOfHigh high) (finiteGHK m T r q) A₀
+hs₁ : GeneralCP.layerSupported (sideOfHigh high) (finiteGHK m T r q + 1) A₁
+hd₀ :
+  ∀ (t : Fin T) (i : Fin m),
+    high i ≠ true →
+      ↑(GeneralCP.tensorMargin A₀ t i) = (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(m - r))
+hd₁ :
+  ∀ (t : Fin T) (i : Fin m),
+    high i = true → ↑(GeneralCP.tensorMargin A₀ t i) = ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r)
+htotal :
+  ∀ (t : Fin T) (i : Fin m),
+    GeneralCP.tensorMargin A₀ t i + GeneralCP.tensorMargin A₁ t i = if high i = true then q + 1 else q
+k : ℕ := finiteGHK m T r q
+B : IntegerTensor m T := fun e => A₀ e + A₁ e
+A : RealTensor m T := integerToReal B
+hs₀' : ∀ (e : Cell m T), highCount high e ≠ k → A₀ e = 0
+hs₁' : ∀ (e : Cell m T), highCount high e ≠ k + 1 → A₁ e = 0
+hA : A = normalizedCpTensor 1 A₀ A₁
+hlow :
+  (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) +
+      (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) =
+    ↑q
+hhigh :
+  ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r) +
+      (↑(finiteGHK m T r q) + 1) * ↑(finiteGHB m T r q) / (↑T * ↑r) =
+    ↑q + 1
+hlow' :
+  (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(m - r)) +
+      (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(m - r)) =
+    ↑q
+t : Fin T
+i : Fin m
+hi : (fun x => high) t i ≠ true
+⊢ layerMargin (normalizedCpTensor 1 A₀ A₁) high k t i =
+    (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(m - r))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerConstruction.lean:129:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  layerMargin (?A + ?B) ?high ?j ?t ?i
+in the target expression
+  layerMargin (normalizedCpTensor 1 A₀ A₁) high (k + 1) t i =
+    (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(m - r))
+
+case refine_8
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+high : Fin m → Bool
+hh : highSize high = r
+A₀ A₁ : IntegerTensor m T
+hm₀ : GeneralCP.tensorMass A₀ = finiteGHA m T r q
+hm₁ : GeneralCP.tensorMass A₁ = finiteGHB m T r q
+hs₀ : GeneralCP.layerSupported (sideOfHigh high) (finiteGHK m T r q) A₀
+hs₁ : GeneralCP.layerSupported (sideOfHigh high) (finiteGHK m T r q + 1) A₁
+hd₀ :
+  ∀ (t : Fin T) (i : Fin m),
+    high i ≠ true →
+      ↑(GeneralCP.tensorMargin A₀ t i) = (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(m - r))
+hd₁ :
+  ∀ (t : Fin T) (i : Fin m),
+    high i = true → ↑(GeneralCP.tensorMargin A₀ t i) = ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r)
+htotal :
+  ∀ (t : Fin T) (i : Fin m),
+    GeneralCP.tensorMargin A₀ t i + GeneralCP.tensorMargin A₁ t i = if high i = true then q + 1 else q
+k : ℕ := finiteGHK m T r q
+B : IntegerTensor m T := fun e => A₀ e + A₁ e
+A : RealTensor m T := integerToReal B
+hs₀' : ∀ (e : Cell m T), highCount high e ≠ k → A₀ e = 0
+hs₁' : ∀ (e : Cell m T), highCount high e ≠ k + 1 → A₁ e = 0
+hA : A = normalizedCpTensor 1 A₀ A₁
+hlow :
+  (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) +
+      (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) =
+    ↑q
+hhigh :
+  ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r) +
+      (↑(finiteGHK m T r q) + 1) * ↑(finiteGHB m T r q) / (↑T * ↑r) =
+    ↑q + 1
+hlow' :
+  (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(m - r)) +
+      (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(m - r)) =
+    ↑q
+t : Fin T
+i : Fin m
+hi : (fun x => high) t i ≠ true
+⊢ layerMargin (normalizedCpTensor 1 A₀ A₁) high (k + 1) t i =
+    (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(m - r))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerConstruction.lean:143:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  layerMargin (?A + ?B) ?high ?j ?t ?i
+in the target expression
+  layerMargin (normalizedCpTensor 1 A₀ A₁) high k t i = ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r)
+
+case refine_9
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+high : Fin m → Bool
+hh : highSize high = r
+A₀ A₁ : IntegerTensor m T
+hm₀ : GeneralCP.tensorMass A₀ = finiteGHA m T r q
+hm₁ : GeneralCP.tensorMass A₁ = finiteGHB m T r q
+hs₀ : GeneralCP.layerSupported (sideOfHigh high) (finiteGHK m T r q) A₀
+hs₁ : GeneralCP.layerSupported (sideOfHigh high) (finiteGHK m T r q + 1) A₁
+hd₀ :
+  ∀ (t : Fin T) (i : Fin m),
+    high i ≠ true →
+      ↑(GeneralCP.tensorMargin A₀ t i) = (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(m - r))
+hd₁ :
+  ∀ (t : Fin T) (i : Fin m),
+    high i = true → ↑(GeneralCP.tensorMargin A₀ t i) = ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r)
+htotal :
+  ∀ (t : Fin T) (i : Fin m),
+    GeneralCP.tensorMargin A₀ t i + GeneralCP.tensorMargin A₁ t i = if high i = true then q + 1 else q
+k : ℕ := finiteGHK m T r q
+B : IntegerTensor m T := fun e => A₀ e + A₁ e
+A : RealTensor m T := integerToReal B
+hs₀' : ∀ (e : Cell m T), highCount high e ≠ k → A₀ e = 0
+hs₁' : ∀ (e : Cell m T), highCount high e ≠ k + 1 → A₁ e = 0
+hA : A = normalizedCpTensor 1 A₀ A₁
+hlow :
+  (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) +
+      (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) =
+    ↑q
+hhigh :
+  ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r) +
+      (↑(finiteGHK m T r q) + 1) * ↑(finiteGHB m T r q) / (↑T * ↑r) =
+    ↑q + 1
+hlow' :
+  (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(m - r)) +
+      (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(m - r)) =
+    ↑q
+t : Fin T
+i : Fin m
+hi : (fun x => high) t i = true
+⊢ layerMargin (normalizedCpTensor 1 A₀ A₁) high k t i = ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerConstruction.lean:151:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  layerMargin (?A + ?B) ?high ?j ?t ?i
+in the target expression
+  layerMargin (normalizedCpTensor 1 A₀ A₁) high (k + 1) t i =
+    (↑(finiteGHK m T r q) + 1) * ↑(finiteGHB m T r q) / (↑T * ↑r)
+
+case refine_10
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+high : Fin m → Bool
+hh : highSize high = r
+A₀ A₁ : IntegerTensor m T
+hm₀ : GeneralCP.tensorMass A₀ = finiteGHA m T r q
+hm₁ : GeneralCP.tensorMass A₁ = finiteGHB m T r q
+hs₀ : GeneralCP.layerSupported (sideOfHigh high) (finiteGHK m T r q) A₀
+hs₁ : GeneralCP.layerSupported (sideOfHigh high) (finiteGHK m T r q + 1) A₁
+hd₀ :
+  ∀ (t : Fin T) (i : Fin m),
+    high i ≠ true →
+      ↑(GeneralCP.tensorMargin A₀ t i) = (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(m - r))
+hd₁ :
+  ∀ (t : Fin T) (i : Fin m),
+    high i = true → ↑(GeneralCP.tensorMargin A₀ t i) = ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r)
+htotal :
+  ∀ (t : Fin T) (i : Fin m),
+    GeneralCP.tensorMargin A₀ t i + GeneralCP.tensorMargin A₁ t i = if high i = true then q + 1 else q
+k : ℕ := finiteGHK m T r q
+B : IntegerTensor m T := fun e => A₀ e + A₁ e
+A : RealTensor m T := integerToReal B
+hs₀' : ∀ (e : Cell m T), highCount high e ≠ k → A₀ e = 0
+hs₁' : ∀ (e : Cell m T), highCount high e ≠ k + 1 → A₁ e = 0
+hA : A = normalizedCpTensor 1 A₀ A₁
+hlow :
+  (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) +
+      (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) =
+    ↑q
+hhigh :
+  ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r) +
+      (↑(finiteGHK m T r q) + 1) * ↑(finiteGHB m T r q) / (↑T * ↑r) =
+    ↑q + 1
+hlow' :
+  (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(m - r)) +
+      (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(m - r)) =
+    ↑q
+t : Fin T
+i : Fin m
+hi : (fun x => high) t i = true
+⊢ layerMargin (normalizedCpTensor 1 A₀ A₁) high (k + 1) t i =
+    (↑(finiteGHK m T r q) + 1) * ↑(finiteGHB m T r q) / (↑T * ↑r)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerConstruction.lean:104:10: warning: This simp argument is unused:
+  A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [B, integerToReal, h0, h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerConstruction.lean:104:13: warning: This simp argument is unused:
+  B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [A, integerToReal, h0, h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

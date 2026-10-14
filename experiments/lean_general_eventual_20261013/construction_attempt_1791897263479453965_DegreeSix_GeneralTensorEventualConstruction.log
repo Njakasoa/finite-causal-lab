@@ -1,0 +1,121 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:1011:4: error: failed to prove positivity/nonnegativity/nonzeroness
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:1014:2: error: unsolved goals
+case refine_3
+m T k a b : ℕ
+high : Fin m → Bool
+hT : 0 < T
+hl : 0 < lowSize high
+hr : 0 < highSize high
+hk : k < T
+ha : 0 < a
+S : ℕ := cpScale T high
+hS : 0 < S
+hSreal : ↑S ≠ 0
+hTreal : ↑T ≠ 0
+hlreal : ↑(lowSize high) ≠ 0
+hrreal : ↑(highSize high) ≠ 0
+C0 : RealTensor m T
+hC0 : ∀ (e : Cell m T), 0 ≤ C0 e
+hm0 : mass C0 = ↑(cpScale T high * a)
+hd0 : ∀ (t : Fin T) (i : Fin m), margin C0 t i = ↑(lowerLayerDegrees high k a t i)
+hs0 : ∀ (e : Cell m T), highCount high e ≠ k → C0 e = 0
+hc0 : ∀ (e : Cell m T), highCount high e = k → ↑a / ↑{e | highCount high e = k}.card ≤ C0 e
+w✝ A1 : GeneralCP.NaturalTensor (Fin T) (Fin m)
+left✝² : GeneralCP.tensorMass w✝ = cpScale T high * a
+hm1 : GeneralCP.tensorMass A1 = cpScale T high * b
+left✝¹ : GeneralCP.layerSupported (sideOfHigh high) k w✝
+hs1 : GeneralCP.layerSupported (sideOfHigh high) (k + 1) A1
+left✝ : GeneralCP.tensorMargin w✝ = lowerLayerDegrees high k a
+hd1 : GeneralCP.tensorMargin A1 = upperLayerDegrees high k b
+hs1' : ∀ (e : Cell m T), highCount high e ≠ k + 1 → A1 e = 0
+C : RealTensor m T := scaledRealLayer S C0 + scaledNaturalLayer S A1
+⊢ ↑(cpScale T high) = ↑S
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:1020:2: error: unsolved goals
+case refine_4
+m T k a b : ℕ
+high : Fin m → Bool
+hT : 0 < T
+hl : 0 < lowSize high
+hr : 0 < highSize high
+hk : k < T
+ha : 0 < a
+S : ℕ := cpScale T high
+hS : 0 < S
+hSreal : ↑S ≠ 0
+hTreal : ↑T ≠ 0
+hlreal : ↑(lowSize high) ≠ 0
+hrreal : ↑(highSize high) ≠ 0
+C0 : RealTensor m T
+hC0 : ∀ (e : Cell m T), 0 ≤ C0 e
+hm0 : mass C0 = ↑(cpScale T high * a)
+hd0 : ∀ (t : Fin T) (i : Fin m), margin C0 t i = ↑(lowerLayerDegrees high k a t i)
+hs0 : ∀ (e : Cell m T), highCount high e ≠ k → C0 e = 0
+hc0 : ∀ (e : Cell m T), highCount high e = k → ↑a / ↑{e | highCount high e = k}.card ≤ C0 e
+w✝ A1 : GeneralCP.NaturalTensor (Fin T) (Fin m)
+left✝² : GeneralCP.tensorMass w✝ = cpScale T high * a
+hm1 : GeneralCP.tensorMass A1 = cpScale T high * b
+left✝¹ : GeneralCP.layerSupported (sideOfHigh high) k w✝
+hs1 : GeneralCP.layerSupported (sideOfHigh high) (k + 1) A1
+left✝ : GeneralCP.tensorMargin w✝ = lowerLayerDegrees high k a
+hd1 : GeneralCP.tensorMargin A1 = upperLayerDegrees high k b
+hs1' : ∀ (e : Cell m T), highCount high e ≠ k + 1 → A1 e = 0
+C : RealTensor m T := scaledRealLayer S C0 + scaledNaturalLayer S A1
+⊢ ↑(cpScale T high) * ↑b = ↑b * ↑S
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:1035:4: error: No goals to be solved
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:1036:2: error: unsolved goals
+case refine_6
+m T k a b : ℕ
+high : Fin m → Bool
+hT : 0 < T
+hl : 0 < lowSize high
+hr : 0 < highSize high
+hk : k < T
+ha : 0 < a
+S : ℕ := cpScale T high
+hS : 0 < S
+hSreal : ↑S ≠ 0
+hTreal : ↑T ≠ 0
+hlreal : ↑(lowSize high) ≠ 0
+hrreal : ↑(highSize high) ≠ 0
+C0 : RealTensor m T
+hC0 : ∀ (e : Cell m T), 0 ≤ C0 e
+hm0 : mass C0 = ↑(cpScale T high * a)
+hd0 : ∀ (t : Fin T) (i : Fin m), margin C0 t i = ↑(lowerLayerDegrees high k a t i)
+hs0 : ∀ (e : Cell m T), highCount high e ≠ k → C0 e = 0
+hc0 : ∀ (e : Cell m T), highCount high e = k → ↑a / ↑{e | highCount high e = k}.card ≤ C0 e
+w✝ A1 : GeneralCP.NaturalTensor (Fin T) (Fin m)
+left✝² : GeneralCP.tensorMass w✝ = cpScale T high * a
+hm1 : GeneralCP.tensorMass A1 = cpScale T high * b
+left✝¹ : GeneralCP.layerSupported (sideOfHigh high) k w✝
+hs1 : GeneralCP.layerSupported (sideOfHigh high) (k + 1) A1
+left✝ : GeneralCP.tensorMargin w✝ = lowerLayerDegrees high k a
+hd1 : GeneralCP.tensorMargin A1 = upperLayerDegrees high k b
+hs1' : ∀ (e : Cell m T), highCount high e ≠ k + 1 → A1 e = 0
+C : RealTensor m T := scaledRealLayer S C0 + scaledNaturalLayer S A1
+t : Fin T
+i : Fin m
+hi : high i ≠ true
+⊢ ↑b * ↑T - ↑b * ↑k.succ = -↑b + ↑b * ↑T - ↑b * ↑k
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:1057:4: error: No goals to be solved
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:1068:4: error: No goals to be solved
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:1074:23: error(lean.unknownIdentifier): Unknown identifier `M`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:1044:66: warning: This simp argument is unused:
+  Nat.cast_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_mul, Nat.cast_sub (Nat.succ_le_of_lt hk), Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:1045:6: warning: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_mul, Nat.cast_sub (Nat.succ_le_of_lt hk), Nat.cast_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

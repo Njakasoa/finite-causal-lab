@@ -1,0 +1,44 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeBridge.lean:374:4: error: Tactic `apply` failed: could not unify the conclusion of `fun hl => Tendsto.congr' hl hp`
+  Tendsto ?m.164 l (𝓝 (1 ^ layerIndex m T r))
+with the goal
+  Tendsto (fun n => ghAmplitudeRoot hm hT hr hrm (q n) ^ finiteGHK m T r (q n)) l (𝓝 1)
+
+Note: The full type of `fun hl => Tendsto.congr' hl hp` is
+  (fun x => ghAmplitudeRoot hm hT hr hrm (q x) ^ layerIndex m T r) =ᶠ[l] ?m.164 →
+    Tendsto ?m.164 l (𝓝 (1 ^ layerIndex m T r))
+
+ι : Type u_1
+l : Filter ι
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+high : Fin T → Fin m → Bool
+hh : ∀ (t : Fin T), highSize (high t) = r
+q : ι → ℕ
+hq : Tendsto q l atTop
+A : ι → IntegerTensor m T
+hstructure :
+  ∀ᶠ (n : ι) in l,
+    A n ∈ integerDomain m T (q n) r ∧
+      (∀ (t : Fin T) (i : Fin m), naturalMargin (A n) t i = if high t i = true then q n + 1 else q n) ∧
+        ∀ (e : Cell m T),
+          rowHighCount high e ≠ finiteGHK m T r (q n) → rowHighCount high e ≠ finiteGHK m T r (q n) + 1 → A n e = 0
+δ : Potential m T
+hprofile : ∀ (t : Fin T) (i : Fin m), Tendsto (fun n => centeredLayerDeviation r (q n) (A n) high t i) l (𝓝 (δ t i))
+t : Fin T
+i : Fin m
+hz : Tendsto (fun n => ghAmplitudeRoot hm hT hr hrm (q n)) l (𝓝 1)
+hden : Tendsto (fun n => ↑(m - r) + ↑r * ghAmplitudeRoot hm hT hr hrm (q n) ^ T) l (𝓝 ↑m)
+hmne : ↑m ≠ 0
+hp : Tendsto (fun x => ghAmplitudeRoot hm hT hr hrm (q x) ^ layerIndex m T r) l (𝓝 (1 ^ layerIndex m T r))
+⊢ Tendsto (fun n => ghAmplitudeRoot hm hT hr hrm (q n) ^ finiteGHK m T r (q n)) l (𝓝 1)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeBridge.lean:384:4: error: No goals to be solved
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeBridge.lean:398:6: error: No goals to be solved
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.

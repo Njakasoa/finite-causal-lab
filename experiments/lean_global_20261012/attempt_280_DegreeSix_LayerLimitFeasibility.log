@@ -1,0 +1,85 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LayerLimitFeasibility.lean:18:35: warning: This simp argument is unused:
+  Fin.zero_eta
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [target, categoryTarget, Fin.isValue, ite_true, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LayerLimitFeasibility.lean:18:69: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [target, categoryTarget, Fin.zero_eta, Fin.isValue, ite_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LayerLimitFeasibility.lean:30:16: error: No goals to be solved
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LayerLimitFeasibility.lean:32:2: error: Type mismatch: After simplification, term
+  Tendsto.mul_const (target 0 r i) (Tendsto.sub tendsto_const_nhds (Tendsto.mul tendsto_const_nhds hi))
+ has type
+  Tendsto (fun x => (?m.125 - ?m.140 * (↑(q x))⁻¹) * target 0 r i) l (𝓝 (?m.125 * target 0 r i))
+but is expected to have type
+  Tendsto (fun n => (1 - 5 * (↑(q n))⁻¹) * target 0 r i) l (𝓝 (target 0 r i))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LayerLimitFeasibility.lean:55:4: error: Type mismatch
+  tendsto_finsetSum Finset.univ fun j x => tendsto_finsetSum Finset.univ fun k x => hlim a i j k
+has type
+  Tendsto (fun b => ∑ c, ∑ c_1, B b a i c c_1 / ↑(q b)) l (𝓝 (∑ c, ∑ c_1, C a i c c_1))
+but is expected to have type
+  Tendsto (fun n => ![∑ j, ∑ k, B n a i j k, ∑ j, ∑ k, B n a j i k, ∑ j, ∑ k, B n a j k i] ⟨0, ⋯⟩ / ↑(q n)) l
+    (𝓝 (![∑ j, ∑ k, C a i j k, ∑ j, ∑ k, C a j i k, ∑ j, ∑ k, C a j k i] ⟨0, ⋯⟩))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LayerLimitFeasibility.lean:57:4: error: Type mismatch
+  tendsto_finsetSum Finset.univ fun j x => tendsto_finsetSum Finset.univ fun k x => hlim a j i k
+has type
+  Tendsto (fun b => ∑ c, ∑ c_1, B b a c i c_1 / ↑(q b)) l (𝓝 (∑ c, ∑ c_1, C a c i c_1))
+but is expected to have type
+  Tendsto (fun n => ![∑ j, ∑ k, B n a i j k, ∑ j, ∑ k, B n a j i k, ∑ j, ∑ k, B n a j k i] ⟨1, ⋯⟩ / ↑(q n)) l
+    (𝓝 (![∑ j, ∑ k, C a i j k, ∑ j, ∑ k, C a j i k, ∑ j, ∑ k, C a j k i] ⟨1, ⋯⟩))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LayerLimitFeasibility.lean:59:4: error: Type mismatch
+  tendsto_finsetSum Finset.univ fun j x => tendsto_finsetSum Finset.univ fun k x => hlim a j k i
+has type
+  Tendsto (fun b => ∑ c, ∑ c_1, B b a c c_1 i / ↑(q b)) l (𝓝 (∑ c, ∑ c_1, C a c c_1 i))
+but is expected to have type
+  Tendsto (fun n => ![∑ j, ∑ k, B n a i j k, ∑ j, ∑ k, B n a j i k, ∑ j, ∑ k, B n a j k i] ⟨2, ⋯⟩ / ↑(q n)) l
+    (𝓝 (![∑ j, ∑ k, C a i j k, ∑ j, ∑ k, C a j i k, ∑ j, ∑ k, C a j k i] ⟨2, ⋯⟩))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LayerLimitFeasibility.lean:54:45: warning: This simp argument is unused:
+  Finset.sum_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Coupling.margin]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LayerLimitFeasibility.lean:76:16: error: No goals to be solved
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LayerLimitFeasibility.lean:97:4: error: Tactic `apply` failed: could not unify the conclusion of `le_of_tendsto (hlim a i j k)`
+  C a i j k ≤ ?m.93
+with the goal
+  0 ≤ C a i j k
+
+Note: The full type of `le_of_tendsto (hlim a i j k)` is
+  (∀ᶠ (c : ι) in l, B c a i j k / ↑(q c) ≤ ?m.93) → C a i j k ≤ ?m.93
+
+case refine_1
+ι : Type u_1
+l : Filter ι
+inst✝ : l.NeBot
+q : ι → ℕ
+hq : Tendsto q l atTop
+B : ι → Weights
+C : Weights
+δ : Potential
+hn : ∀ᶠ (n : ι) in l, ∀ (a : Fin 2) (i j k : Labels), 0 ≤ B n a i j k
+hs : ∀ᶠ (n : ι) in l, ∀ (a : Fin 2) (i j k : Labels), ¬allowed a i j k → B n a i j k = 0
+hm :
+  ∀ᶠ (n : ι) in l,
+    ∀ (r : Fin 3) (i : Labels),
+      Coupling.margin (B n) 0 r i + Coupling.margin (B n) 1 r i = ↑(q n) + ↑(highIndicator r i)
+hlim : ∀ (a : Fin 2) (i j k : Labels), Tendsto (fun n => B n a i j k / ↑(q n)) l (𝓝 (C a i j k))
+hδ :
+  ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => Coupling.margin (B n) 0 r i - relaxedDegree (↑(q n)) r i) l (𝓝 (δ r i))
+a : Fin 2
+i j k : Labels
+⊢ 0 ≤ C a i j k

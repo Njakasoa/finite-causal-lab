@@ -1,0 +1,60 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationPartialInfimum.lean:149:2: error: unsolved goals
+case pos
+Mode : Type u_1
+Category : Type u_2
+Cell : Type u_3
+Layer : Type u_4
+inst✝² : Fintype Mode
+inst✝¹ : Fintype Category
+inst✝ : Fintype Cell
+incidence : Cell → Mode → Category
+layer : Cell → Layer
+u : Layer → Category → ℝ
+allowed : Cell → Prop
+horizon : ℝ
+δ : Category → ℝ
+n m : Population Mode Category
+a : ℝ
+ha : 0 ≤ a
+ha' : a ≤ 1
+ha0 : a = 0
+⊢ partialEnergy incidence layer u allowed horizon δ (mixPopulation 0 n m) ≤
+    partialEnergy incidence layer u allowed horizon δ n
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationPartialInfimum.lean:151:2: error: unsolved goals
+case pos
+Mode : Type u_1
+Category : Type u_2
+Cell : Type u_3
+Layer : Type u_4
+inst✝² : Fintype Mode
+inst✝¹ : Fintype Category
+inst✝ : Fintype Cell
+incidence : Cell → Mode → Category
+layer : Cell → Layer
+u : Layer → Category → ℝ
+allowed : Cell → Prop
+horizon : ℝ
+δ : Category → ℝ
+n m : Population Mode Category
+a : ℝ
+ha : 0 ≤ a
+ha' : a ≤ 1
+ha0 : ¬a = 0
+ha1 : a = 1
+⊢ partialEnergy incidence layer u allowed horizon δ (mixPopulation 1 n m) ≤
+    partialEnergy incidence layer u allowed horizon δ m
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationPartialInfimum.lean:149:14: warning: This simp argument is unused:
+  mixPopulation
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ha0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationPartialInfimum.lean:151:14: warning: This simp argument is unused:
+  mixPopulation
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ha1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationPartialInfimum.lean:199:2: error: No goals to be solved

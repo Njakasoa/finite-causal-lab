@@ -1,0 +1,40 @@
+Consultation mathématique abstraite ciblée, en français. Outils désactivés ; aucun accès au dépôt, aucun fichier privé joint. Réponds en un seul tour, sans instruction de continuation. Le problème est la dernière étape de représentation/compacité pour une borne limsup de norme tensorielle, après une localisation globale déjà disponible. Vérifie tous les facteurs et les cas au bord. Ne cherche pas la bibliographie ni une nouveauté.
+
+Fixer des entiers m,T≥2. Les cellules e appartiennent à {1,…,m}^T. Un tenseur A≥0 a pour norme
+N(A)=max{F_A(x)=Σ_e A_e∏_t x_(t,e_t) : x_(t,i)≥0 et Σ_i x_(t,i)^T=1 pour chaque t}.
+Le domaine fermé est compact ; tous les vecteurs des T modes sont indépendants. Une suite q_n d’entiers positifs tend vers l’infini. On dispose d’une référence y_n strictement positive, dans ce même domaine, et λ_n=F_(A_n)(y_n). Poser π_n(t,i)=y_n(t,i)^T, C_n(e)=A_n(e)∏_t y_n(t,e_t), et R_n(t,i)=Σ_(e:e_t=i) C_n(e)−λ_nπ_n(t,i).
+
+Les données asymptotiques sont établies :
+1. π_n(t,i)→1/m, C_n(e)/q_n→B_e/m, λ_n/q_n→1 ;
+2. q_n R_n(t,i)→−cδ_(t,i)/m pour c réel fixé et un profil δ centré : Σ_i δ_(t,i)=0 ;
+3. B≥0, Σ_(e:e_t=i)B_e=1 pour chaque t,i. B peut avoir des cellules nulles.
+4. Une coercivité de support appropriée a DÉJÀ fourni des constantes K,C<∞ et n0 tels que pour tout n≥n0 et TOUT maximiseur x de F_(A_n),
+   q_n^4 Σ_(t,i)(x_(t,i)^T−π_n(t,i))²≤K,
+   0≤q_n³(N(A_n)−λ_n)≤C.
+   Il ne s’agit pas de prémisses du futur résultat global : elles seront dérivées séparément du défaut AM–GM et de poids positifs sur une couche dominante. Tu peux les utiliser comme lemme intermédiaire ici. Le format exceptionnel déconnecté est traité séparément et n’a pas besoin d’être résolu dans cette consultation.
+
+Un théorème de Taylor normalisé est également disponible et peut être employé exactement sous cette forme : pour toute suite w_n de potentiels avec centrage pondéré EXACT Σ_i π_n(t,i)w_n(t,i)=0, et w_n(t,i)→u_(t,i), définir le vecteur brut
+a_n(t,i)=y_n(t,i)[1+w_n(t,i)/q_n²],
+puis normaliser séparément chaque mode par le facteur (Σ_i a_n(t,i)^T)^(−1/T). Si w_n est borné et les données ci-dessus tiennent, les vecteurs normalisés appartiennent finalement au domaine et
+q_n³(F_(A_n)(normalized(a_n))−λ_n)→ −(c/m)Σ_(t,i)δ_(t,i)u_(t,i)−Q_B(u)/(2m),
+où Q_B(u)=Σ_e B_e Σ_(s<t)(u_(s,e_s)−u_(t,e_t))².
+Les limites de ce théorème sont pointwise le long de n, pas une hypothèse de convergence de tous les maximiseurs. Tout changement de coordonnées doit être explicite.
+
+Objectif précis : fournir une preuve complète et économique de
+limsup_n q_n³(N(A_n)−λ_n) ≤ Φ(B,δ),
+avec Φ(B,δ)=sup_(x:Σ_i x_(t,i)=0) {−(c/T)Σδx−m Q_B(x)/(2T²)} dans [0,+∞].
+La preuve doit transformer de VRAIS maximiseurs en tests normalisés sans stationnarité postulée, choisir les sous-suites nécessaires et ne pas supposer d’emblée une limite de maximiseur ou de gap. Le cas Φ=+∞ est trivial pour la majoration mais doit être distingué du cas fini ; aucune finitude universelle des énergies sur tous supports n’est permise.
+
+Route candidate à vérifier avec détails quantitatifs : choisir un maximiseur x_n, poser v_n(t,i)=x_n(t,i)/y_n(t,i), s_n(t)=Σ_iπ_n(t,i)v_n(t,i), puis
+w_n(t,i)=q_n²[v_n(t,i)/s_n(t)−1].
+On souhaite démontrer :
+(a) s_n(t)>0, avec une borne inférieure uniforme éventuelle ;
+(b) le centrage pondéré exact ;
+(c) la borne uniforme de w_n à partir de la seule localisation en puissances donnée plus haut ;
+(d) normalized(y_n·(1+w_n/q_n²))=x_n EXACTEMENT, y compris si un maximiseur possède initialement des coordonnées nulles ;
+(e) toute limite de w_n est centrée dans le sens NON pondéré et la limite Taylor vaut exactement l’objectif physique évalué en x=(T/m)u ;
+(f) l’extraction de w_n et du vrai gap, puis un argument de contradiction par sous-suite pour le limsup de TOUTE la suite (pas seulement un cluster choisi).
+
+Il est permis de démontrer que les maximiseurs deviennent intérieurs à partir de la localisation, mais cela ne doit pas être supposé pour exclure les bords. Il ne faut pas utiliser l’hypothèse plus forte s_n−1=O(q_n^−4) si elle n’est pas nécessaire. Donne des bornes numériques simples, même non optimales, permettant une formalisation élémentaire (par exemple π_n≥1/(2m), q_n²|v_n−1|≤D, s_n≥1/2, |w_n|≤4D).
+
+Signale explicitement toute erreur ou condition manquante dans cette route. Termine par une liste courte de lemmes et leurs quantificateurs, sans écrire un faux code Lean. Aucun résultat sur le cas exceptionnel, la densité rationnelle, la périodicité, les machines causales ou l’antériorité n’est demandé ici.

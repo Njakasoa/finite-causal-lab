@@ -1,0 +1,72 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:251:4: error: expected token
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:259:2: error: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          (fun l i j k =>
+              B l i j k *
+                ((p 0 i - p 1 j) * (q 0 i - q 1 j) + (p 0 i - p 2 k) * (q 0 i - q 2 k) +
+                  (p 1 j - p 2 k) * (q 1 j - q 2 k)))
+            l i j k =
+    ∑ i,
+      ∑ j,
+        ∑ k,
+          (fun l i j k =>
+              B l i j k *
+                ((q 0 i - q 1 j) * (p 0 i - p 1 j) + (q 0 i - q 2 k) * (p 0 i - p 2 k) +
+                  (q 1 j - q 2 k) * (p 1 j - p 2 k)))
+            l i j k
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.9} {β : α → Sort ?u.8} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+case e_f
+B : Weights
+p q : Potential
+l : Fin 2
+⊢ ∑ i,
+      ∑ j,
+        ∑ k,
+          (fun l i j k =>
+              B l i j k *
+                ((p 0 i - p 1 j) * (q 0 i - q 1 j) + (p 0 i - p 2 k) * (q 0 i - q 2 k) +
+                  (p 1 j - p 2 k) * (q 1 j - q 2 k)))
+            l i j k =
+    ∑ i,
+      ∑ j,
+        ∑ k,
+          (fun l i j k =>
+              B l i j k *
+                ((q 0 i - q 1 j) * (p 0 i - p 1 j) + (q 0 i - q 2 k) * (p 0 i - p 2 k) +
+                  (q 1 j - q 2 k) * (p 1 j - p 2 k)))
+            l i j k
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:262:16: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:272:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:273:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:274:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:275:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:271:2: warning: Unused tactic linter: `rw [euclidean_inner_eq_dot, euclidean_inner_eq_dot, hx, hy]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:272:2: warning: Unused tactic linter: `rw [← bilinear_laplace]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:273:2: warning: Unused tactic linter: `rw [bilinear_symmetric]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:274:2: warning: Unused tactic linter: `rw [bilinear_laplace]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:275:2: warning: Unused tactic linter: `exact dot_comm _ _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

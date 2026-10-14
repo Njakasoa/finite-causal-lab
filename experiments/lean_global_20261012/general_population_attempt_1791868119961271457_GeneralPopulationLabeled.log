@@ -1,0 +1,18 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:64:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.Labeled.aggregate_eq_product`:
+  [Fintype Category]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Category] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:128:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  (∑ x, if x.1 = l then aggregate g B x * f (x.2 t) else 0) = ∑ z, B z * if z.1 = l then f (g t (z.2 t)) else 0
+but is expected to have type
+  (∑ e, if e.1 = l then aggregate g B e * f (e.2 t) else 0) = ∑ e, if e.1 = l then B e * f (g t (e.2 t)) else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:169:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.Labeled.labeled_energy_nonneg`:
+  [DecidableEq Layer]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Layer] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

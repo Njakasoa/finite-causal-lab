@@ -1,0 +1,55 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorNearStationarity.lean:19:6: error: not a positivity goal
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorNearStationarity.lean:25:10: error: linarith failed to find a contradiction
+case succ.zero
+x δ : ℝ
+hx0 : 0 ≤ x
+hx1 : x ≤ 1
+hδ0 : 0 ≤ δ
+hδ1 : δ ≤ 1
+ih : (x + δ) ^ 0 ≤ x ^ 0 + ↑0 * x ^ (0 - 1) * δ + 4 ^ (0 + 1) * δ ^ 2
+a✝ : x + ↑(0 + 1) * x ^ (0 + 1 - 1) * δ + 4 * 4 * (δ * δ) < x + δ
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorNearStationarity.lean:39:16: error: linarith failed to find a contradiction
+case succ
+x δ : ℝ
+hx0 : 0 ≤ x
+hx1 : x ≤ 1
+hδ0 : 0 ≤ δ
+hδ1 : δ ≤ 1
+j : ℕ
+hxp0 : 0 ≤ x ^ (j + 1)
+hxp1 : x ^ (j + 1) ≤ 1
+hC0 : 0 ≤ 4 ^ (j + 1 + 3)
+hC1 : 0 ≤ 4 ^ (j + 1 + 2)
+hbase : 1 ≤ 4 ^ (j + 1 + 2)
+hp : 1 ≤ 4 ^ (j + 2)
+ihj :
+  (x + δ) ^ (j + 1) ≤ x ^ (j + 1) + (↑j + 1) * x ^ j * δ + 4 ^ (j + 1 + 1) * δ ^ 2 →
+    0 ≤ x ^ j → x ^ j ≤ 1 → 0 ≤ 4 ^ (j + 3) → 0 ≤ 4 ^ (j + 2) → 1 ≤ 4 ^ (j + 2) → ↑j + 2 ≤ 4 ^ (j + 2)
+ih : (x + δ) ^ (j + 1 + 1) ≤ x ^ (j + 1 + 1) + (↑j + 1 + 1) * x ^ (j + 1) * δ + 4 ^ (j + 1 + 1 + 1) * δ ^ 2
+a✝ : 4 ^ (j + 2) * 4 < ↑j + 2 + 1
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorNearStationarity.lean:60:10: error: `simp` made no progress
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorNearStationarity.lean:23:21: warning: This simp argument is unused:
+  pow_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_one, Nat.add_sub_cancel_left, pow_zero, one_mul, pow_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorNearStationarity.lean:23:30: warning: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pow_one, Nat.add_sub_cancel_left, pow_zero, one_mul, pow_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorNearStationarity.lean:23:44: warning: This simp argument is unused:
+  Nat.add_sub_cancel_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pow_one, Nat.cast_one, pow_zero, one_mul, pow_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

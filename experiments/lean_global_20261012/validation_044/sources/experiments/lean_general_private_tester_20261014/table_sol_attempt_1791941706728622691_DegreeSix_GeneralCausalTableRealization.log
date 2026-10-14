@@ -1,0 +1,80 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableRealization.lean:24:25: error: Application type mismatch: The argument
+  p
+has type
+  A × O
+but is expected to have type
+  (i : Fin k) → ?m.21 i.castSucc
+in the application
+  Fin.snoc_castSucc ?m.22 p
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableRealization.lean:30:51: error: Application type mismatch: The argument
+  p
+has type
+  A × O
+but is expected to have type
+  (i : Fin ↑(Fin.last k)) → ?m.17 i.castSucc
+in the application
+  Fin.snoc_castSucc ?m.18 p
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableRealization.lean:54:6: error: Type mismatch: After simplification, term
+  hc j.castSucc
+ has type
+  @Eq A (d ⟨↑j.castSucc, ⋯⟩ (historyPrefix h j)) (h j).1
+but is expected to have type
+  @Eq A (d ⟨↑j, ⋯⟩ (historyPrefix h j)) (h j).1
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableRealization.lean:55:6: error: Type mismatch: After simplification, term
+  hc (Fin.last k)
+ has type
+  @Eq A (d ⟨↑(Fin.last k), ⋯⟩ h) a
+but is expected to have type
+  @Eq A (d ⟨k, ⋯⟩ h) a
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableRealization.lean:58:6: error: Type mismatch: After simplification, term
+  ha
+ has type
+  @Eq A (d ⟨k, ⋯⟩ h) a
+but is expected to have type
+  @Eq A (d ⟨↑(Fin.last k), ⋯⟩ h) a
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableRealization.lean:59:6: error: Type mismatch: After simplification, term
+  hc v
+ has type
+  @Eq A (d ⟨↑v, ⋯⟩ (historyPrefix h v)) (h v).1
+but is expected to have type
+  @Eq A (d ⟨↑v.castSucc, ⋯⟩ (historyPrefix h v)) (h v).1
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableRealization.lean:144:32: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableRealization.lean:162:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  compatibleWeight ?μ ↑?t ⋯ ?h * (policyFromTables ?μ ?a0 ?t ?h).weight ?a
+in the target expression
+  compatibleWeight μ k ⋯ h0 * (policyFromTables μ a0 ⟨k, ⋯⟩ h0).weight a = compatibleActionWeight μ ⟨k, ⋯⟩ h0 a
+
+case succ
+T : ℕ
+A : Type u_3
+O : Type u_4
+inst✝¹ : Fintype A
+inst✝ : Fintype O
+μ : Distribution (DeterministicPolicy T A O)
+a0 : A
+k : ℕ
+ih : ∀ (hk : k ≤ T) (h : History A O k), realizationWeight (policyFromTables μ a0) k hk h = compatibleWeight μ k hk h
+hk : k + 1 ≤ T
+h0 : History A O k
+a : A
+y : O
+⊢ compatibleWeight μ k ⋯ h0 * (policyFromTables μ a0 ⟨k, ⋯⟩ h0).weight a = compatibleActionWeight μ ⟨k, ⋯⟩ h0 a
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableRealization.lean:170:14: error: unsolved goals
+case neg
+T : ℕ
+A : Type u_3
+O : Type u_4
+inst✝¹ : Fintype A
+inst✝ : Fintype O
+d : DeterministicPolicy T A O
+k : ℕ
+ih :
+  ∀ (hk : k ≤ T) (h : History A O k),
+    realizationWeight (deterministicPolicy d) k hk h = if tableCompatible d k hk h then 1 else 0
+hk : k + 1 ≤ T
+h0 : History A O k
+a : A
+y : O
+hc : tableCompatible d k ⋯ h0
+ha : ¬d ⟨k, ⋯⟩ h0 = a
+⊢ ¬a = d ⟨k, ⋯⟩ h0

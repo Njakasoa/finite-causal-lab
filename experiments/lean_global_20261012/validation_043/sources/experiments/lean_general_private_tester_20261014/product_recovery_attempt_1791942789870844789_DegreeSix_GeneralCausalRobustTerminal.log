@@ -1,0 +1,31 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalRobustTerminal.lean:96:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  measurableSeedWorstCaseError response B.snd
+in the target expression
+  0 ≤ (fun B => measurableSeedWorstCaseError response (↑B).snd) ⟨B, hB⟩
+
+T m q r : ℕ
+L A : Type u
+inst✝⁴ : Fintype L
+inst✝³ : Fintype A
+inst✝² : MeasurableSpace A
+inst✝¹ : MeasurableSingletonClass A
+inst✝ : Nonempty L
+hm : 0 < m
+hT : 2 ≤ T
+hcard : Fintype.card L = m * q + r
+response : L → A → L
+a0 : A
+hzero : ∀ (i : L), response i a0 = i
+N0 : Machine T L (Fin m) A L
+hN0 : RationalMachine N0
+left✝¹ : measurableSeedWorstCaseError response N0 ≤ 1 - 1 / GeneralTensor.integerMinimum m T q r ^ T + 1
+left✝ : 1 / GeneralTensor.integerMinimum m T q r ^ T - 1 ≤ worstConstantSuccess N0 a0
+right✝ :
+  ∀ {Ω : Type ?u.60} [inst : MeasurableSpace Ω] (μ : Measure Ω) [inst_1 : IsProbabilityMeasure μ]
+    (τ : MeasurableTester T Ω A L) (ρ : Distribution L),
+    tv (measurableSeedPreparationLaw N0 μ τ ρ) (measurableSeedPreparationLaw (idealMachine response) μ τ ρ) ≤
+      1 - 1 / GeneralTensor.integerMinimum m T q r ^ T + 1
+hne : (Set.range fun B => measurableSeedWorstCaseError response (↑B).snd).Nonempty
+B : StateBudgetMachine T m L A L
+hB : RationalMachine B.snd
+⊢ 0 ≤ (fun B => measurableSeedWorstCaseError response (↑B).snd) ⟨B, hB⟩

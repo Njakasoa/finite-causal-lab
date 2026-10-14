@@ -1,0 +1,29 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalConstantExecution.lean:49:13: error: Function expected at
+  eq_comm
+but this term has type
+  ?m.109 = ?m.110 ↔ ?m.110 = ?m.109
+
+Note: Expected a function because this term is being applied to the argument
+  (constantTranscript a y)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalConstantExecution.lean:49:2: error: `simp` made no progress
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalConstantExecution.lean:58:61: error: unsolved goals
+L : Type u_1
+S : Type u_2
+A : Type u_3
+O : Type u_4
+inst✝² : Fintype S
+inst✝¹ : Fintype A
+inst✝ : Fintype O
+M : Machine L S A O
+a : A
+t : Fin 3
+s : S
+y : O
+⊢ (∑ x, ∑ x_1, if y = x then (M.transition t s a).weight (x, x_1) else 0) = ∑ s', (M.transition t s a).weight (y, s')
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalConstantExecution.lean:59:56: warning: This simp argument is unused:
+  Finset.sum_ite_irrel
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [emissionLaw, map, bind, pure, Fintype.sum_prod_type]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

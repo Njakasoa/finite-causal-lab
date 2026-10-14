@@ -1,0 +1,46 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorHessianLimit.lean:111:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((fderiv ℝ (fderiv ℝ (probabilityObjective (mergedTensor ?B))) uniformProbability) ?z) ?w
+in the target expression
+  Tendsto
+    (⇑((ContinuousLinearMap.apply ℝ ℝ) w) ∘
+      ⇑((ContinuousLinearMap.apply ℝ (Potential →L[ℝ] ℝ)) z) ∘ fun n =>
+        (q n)⁻¹ • fderiv ℝ (fderiv ℝ (probabilityObjective (A n))) (p n))
+    l
+    (𝓝
+      (((ContinuousLinearMap.apply ℝ ℝ) w)
+        (((ContinuousLinearMap.apply ℝ (Potential →L[ℝ] ℝ)) z)
+          (fderiv ℝ (fderiv ℝ (probabilityObjective (mergedTensor B))) uniformProbability))))
+
+ι : Type u_1
+l : Filter ι
+q : ι → ℝ
+A : ι → RealTensor
+B : Weights
+p : ι → Potential
+hA : ∀ (e : Cell), Tendsto (fun n => A n e / q n) l (𝓝 (mergedTensor B e))
+hp : Tendsto p l (𝓝 uniformProbability)
+z w : Potential
+h0 :
+  Tendsto (fun n => (q n)⁻¹ • fderiv ℝ (fderiv ℝ (probabilityObjective (A n))) (p n)) l
+    (𝓝 (probabilitySecond (mergedTensor B) uniformProbability))
+h1 :
+  Tendsto
+    (⇑((ContinuousLinearMap.apply ℝ (Potential →L[ℝ] ℝ)) z) ∘ fun n =>
+      (q n)⁻¹ • fderiv ℝ (fderiv ℝ (probabilityObjective (A n))) (p n))
+    l
+    (𝓝 (((ContinuousLinearMap.apply ℝ (Potential →L[ℝ] ℝ)) z) (probabilitySecond (mergedTensor B) uniformProbability)))
+h :
+  Tendsto
+    (⇑((ContinuousLinearMap.apply ℝ ℝ) w) ∘
+      ⇑((ContinuousLinearMap.apply ℝ (Potential →L[ℝ] ℝ)) z) ∘ fun n =>
+        (q n)⁻¹ • fderiv ℝ (fderiv ℝ (probabilityObjective (A n))) (p n))
+    l
+    (𝓝
+      (((ContinuousLinearMap.apply ℝ ℝ) w)
+        (((ContinuousLinearMap.apply ℝ (Potential →L[ℝ] ℝ)) z)
+          (fderiv ℝ (fderiv ℝ (probabilityObjective (mergedTensor B))) uniformProbability))))
+he :
+  fderiv ℝ (fderiv ℝ (probabilityObjective (mergedTensor B))) uniformProbability =
+    probabilitySecond (mergedTensor B) uniformProbability
+⊢ Tendsto (fun n => (q n)⁻¹ * ((fderiv ℝ (fderiv ℝ (probabilityObjective (A n))) (p n)) z) w) l
+    (𝓝 (-(16 / 9) * bilinear B z w))

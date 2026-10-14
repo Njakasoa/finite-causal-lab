@@ -1,0 +1,16 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarCubicRemainder.lean:55:52: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |?a * ?b|
+in the target expression
+  |1 + d| * |scalarCubicRemainder n d| + |↑n * (↑n - 1) / 2| * |d ^ 3| =
+    |1 + d| * |scalarCubicRemainder n d| + |↑n * (↑n - 1) / 2| * |d| ^ 3
+
+d : ℝ
+hd : |d| ≤ 1
+n : ℕ
+ih : |scalarCubicRemainder n d| ≤ ↑n ^ 3 * 2 ^ n * |d| ^ 3
+hn : 0 ≤ ↑n
+hp : 1 ≤ 2 ^ n
+hdf : |1 + d| ≤ 2
+hc : |↑n * (↑n - 1) / 2| ≤ ↑n ^ 2
+⊢ |1 + d| * |scalarCubicRemainder n d| + |↑n * (↑n - 1) / 2| * |d ^ 3| =
+    |1 + d| * |scalarCubicRemainder n d| + |↑n * (↑n - 1) / 2| * |d| ^ 3

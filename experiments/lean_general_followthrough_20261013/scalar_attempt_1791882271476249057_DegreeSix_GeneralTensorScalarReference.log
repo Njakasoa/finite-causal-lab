@@ -1,0 +1,5 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:441:77: error: unsolved goals
+m T : ℕ
+high : Fin m → Bool
+e : Cell m T
+⊢ ∑ t, ↑(if high (e t) = true then 1 else 0) = {x | high (e x) = true}.card

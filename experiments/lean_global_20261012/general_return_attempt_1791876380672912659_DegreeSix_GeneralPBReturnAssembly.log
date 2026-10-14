@@ -1,0 +1,42 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:69:6: error: Tactic `rfl` failed: The left-hand side
+  ∑ i with g t i = c, ↑(D (t, i))
+is not definitionally equal to the right-hand side
+  ∑ i, if g t i = c then ↑(D (t, i)) else 0
+
+Mode : Type u_1
+Label : Type u_2
+Side : Type u_4
+inst✝³ : Fintype Mode
+inst✝² : Fintype Label
+inst✝¹ : DecidableEq Mode
+inst✝ : DecidableEq Side
+g : Mode → Label → Side
+D : Mode × Label → ℕ
+t : Mode
+c : Side
+⊢ ∑ i with g t i = c, ↑(D (t, i)) = ∑ i, if g t i = c then ↑(D (t, i)) else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:73:6: error: Tactic `rfl` failed: The left-hand side
+  Finset.sum.{u_2, 0} {x | g t x = c} fun x => ↑(D (t, x))
+is not definitionally equal to the right-hand side
+  Finset.sum.{u_1, 0} Finset.univ fun x => ∑ x_1 with x = t ∧ g x x_1 = c, ↑(D (x, x_1))
+
+Mode : Type u_1
+Label : Type u_2
+Side : Type u_4
+inst✝³ : Fintype Mode
+inst✝² : Fintype Label
+inst✝¹ : DecidableEq Mode
+inst✝ : DecidableEq Side
+g : Mode → Label → Side
+D : Mode × Label → ℕ
+t : Mode
+c : Side
+⊢ ∑ x with g t x = c, ↑(D (t, x)) = ∑ x, ∑ x_1 with x = t ∧ g x x_1 = c, ↑(D (x, x_1))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:91:4: error: Type mismatch: After simplification, term
+  hm
+ has type
+  @Eq ℝ (∑ r, ↑(E r) * if (r.1, g r.1 r.2) = (t, c) then 1 else 0)
+    (∑ r, ↑(D r) * if (r.1, g r.1 r.2) = (t, c) then 1 else 0)
+but is expected to have type
+  @Eq ℝ (∑ z, ↑(E z) * if (z.1, g z.1 z.2) = (t, c) then 1 else 0)
+    (∑ z, ↑(D z) * if (z.1, g z.1 z.2) = (t, c) then 1 else 0)

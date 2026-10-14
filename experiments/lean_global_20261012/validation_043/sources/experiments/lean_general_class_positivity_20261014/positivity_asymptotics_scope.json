@@ -1,0 +1,44 @@
+{
+  "recorded_at_utc": "2026-10-13T22:38:48.843748+00:00",
+  "module": "DegreeSix.GeneralTensorGHClassAsymptotics",
+  "source": "formal/degree_six/DegreeSix/GeneralTensorGHClassAsymptotics.lean",
+  "source_sha256": "20c31bed12444f7c733029d990286940e3f50c842e89e428dae18e9b811b668c",
+  "object": "formal/degree_six/.lake/build/lib/lean/DegreeSix/GeneralTensorGHClassAsymptotics.olean",
+  "object_sha256": "8eff2e1a316ec5f3317cb2d609ba46a94b5df90613071753641139c9139f2424",
+  "terminal_report": "experiments/lean_general_class_positivity_20261014/positivity_attempt_1791931056233894118_DegreeSix_GeneralTensorGHClassAsymptotics.json",
+  "terminal_report_sha256": "d99ede228379dbd4a6788d42a9108d7767f272507c3dc3d6d745590619fa5e6c",
+  "terminal_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "public_theorem_count": 1,
+  "declarations": [
+    {
+      "name": "DegreeSix.GeneralTensor.gh_global_class_asymptotics",
+      "line": 22
+    }
+  ],
+  "compiled": true,
+  "warnings": 0,
+  "forbidden_source_tokens": [],
+  "axiom_dependencies_independently_printed": false,
+  "hypotheses": "m>=2, T>=2, 0<r<m; no additional premises",
+  "quantifier_order": "D>=0 and one finite uniform profile family; then one P>0 with the derived zero recovery property; then every s<P; then an attained high/profile/B/real constant C; then every divergent size sequence eventually in the same class.",
+  "proved_scope": [
+    "The same D, P and C are reused for all conclusions, without combining incompatible existential period witnesses.",
+    "The finite nonnegative real C equals the attained genuinely seeded class variational minimum.",
+    "C=0 iff some q>=2*m*T in the class satisfies finiteGHIntegerCriterion, namely T*r divides finiteGHK*finiteGHA and T*(m-r) divides (T-finiteGHK)*finiteGHA.",
+    "C>0 iff no such q satisfies the two exact divisibilities.",
+    "C=0 iff there exists q0>=2*m*T such that integerMinimum=relaxedMinimum for every q>=q0 in the class.",
+    "For every divergent natural sequence eventually congruent to s modulo P, ghScaledIntegerGap tends to C.",
+    "For the same sequence, tensorRelativeInversePowerDeficit and tensorAbsoluteInversePowerDeficit both tend to T*C.",
+    "First-order ratios and eventual strictly positive true minima are derived by finite_gh_minimum_inverse_power_limits; C=0 and the matrix exception are included."
+  ],
+  "limitations": [
+    "These are tensorial consequences; a general causal success identity remains a separate obligation.",
+    "The common period is sufficient and not claimed minimal.",
+    "No exact equality below the constructed class threshold is claimed.",
+    "No new primary-source novelty audit is supplied."
+  ],
+  "previous_sources_frozen": {
+    "GeneralTensorGHClassPositivity.lean": "44c581f4e30a7a5b60ba6c3fbfee6445b6e01656514a01f280aabad4886a9ebf",
+    "GeneralTensorGHClassZeroRecovery.lean": "38db1286a0f8e56f700e25a74a49cbb8b7efeb502076c8f7242d4fbd4b76734f"
+  }
+}

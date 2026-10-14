@@ -1,0 +1,6 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarRootLimit.lean:176:4: error: Type mismatch: After simplification, term
+  Tendsto.mul tendsto_const_nhds hi
+ has type
+  Tendsto (fun x => ↑(r * (T - layerIndex m T r)) * (1 * (↑(q x))⁻¹)) l (𝓝 0)
+but is expected to have type
+  Tendsto (fun n => ↑(r * (T - layerIndex m T r)) * (↑(q n))⁻¹) l (𝓝 0)

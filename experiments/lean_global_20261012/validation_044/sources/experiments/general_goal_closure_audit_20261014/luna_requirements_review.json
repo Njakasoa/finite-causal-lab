@@ -1,0 +1,409 @@
+{
+  "status": "INCOMPLETE_ORIGINAL_GOAL_REQUIREMENTS_REVIEW",
+  "reviewer": "Luna Max",
+  "independent": true,
+  "scope": "Audit des exigences originales FCL-073/FCL-075, distinct des extensions de labo.",
+  "goal_checkpoint": "experiments/lean_general_d6_class_bridge_20261014/goal_checkpoint.json",
+  "goal_checkpoint_sha256": "57e684ea01b81336a75ad9bee7285df4fe6fda59a49d02c239523f0fc0779ddd",
+  "goal_status": "active",
+  "goal_complete": false,
+  "overall_finding": "Le raccord compilé C_s=gamma*E pour les classes générales compatibles avec q≡7 mod 45, puis T*C_s=3*gamma*E, reste incomplet jusqu’à réception et revue des sources/certificats G044.",
+  "blocking_findings": [
+    "G044: preuve compilée nécessaire reliant la limite de classe générale et la constante D6 historique sur les classes compatibles, puis les déficits opérationnels."
+  ],
+  "nonblocking_unverified": [
+    "Identité formelle de la période et de la liste du terminal avec les choix historiques exacts IG.1/IG.2; le statement FCL-075 ne demande que des témoins suffisants explicites.",
+    "La nouveauté/priorité primaire n’a pas été auditée dans cette revue."
+  ],
+  "counts": {
+    "registry_claims": 262,
+    "formal_milestones": 45,
+    "G043_modules": 487,
+    "G043_audited_declarations": 3137,
+    "G043_new_audited_declarations": 71,
+    "G043_freshly_recompiled_modules": 9,
+    "G043_generation_checks": 50
+  },
+  "certificates_sha256": {
+    "G034": "729081af844c3f8e7b5862b1a5f56a2db8afb810573244e08e0bbc5b43d47e8d",
+    "G035": "195e01e3496238ae0bbd49a0d063b33f2016d6f260f7da3f711976c1cf78b69c",
+    "G036": "081b3272ab32d9b133ada111145dd85cafad29ea3f4e5e6cbaab8824fcaadab9",
+    "G037": "700daebe2146c5973f22f79c24a1a485460bfa29acb5639a509b857487ee4882",
+    "G038": "9fcb601bd4b8bc1e5aed52b297c2e6ca810fa922935d76eee9ba5d0480a20c6a",
+    "G039": "b53e340e5de8395f3386489d53f378786966536cbc05e91ea2f03ab93aaf7ff2",
+    "G040": "f84c236b3d838ea05422b41bc6f2bb3d060dfe414c9ded944270cdb032f0afef",
+    "G041": "e79e85d73199d4cf75e258b8473d1820270d1797d3f5cbfcbbd97c1c11350685",
+    "G042": "559898e8ddbf0cb70623566ce58970d1a28dc382118defaa7f4e444d8bcc862f",
+    "G043": "f5325d9193a055f2aae879ae0ab45268dea98044f88cd6e46c447c21fe6633c9"
+  },
+  "requirements": [
+    {
+      "id": "F073-quantifiers-and-contract",
+      "status": "PASS",
+      "blocking_for_original_goal": false,
+      "requirement": "Format fixé m,T≥2,0<r<m; q assez grand; vrai contrat causal commun avec action avant observation et mémoire persistante de m états.",
+      "finding": "Les statements originaux et les théorèmes causaux utilisent le même ordre de quantification et les mêmes limites de modèle.",
+      "sources": [
+        "reports/claims.json:FCL-073",
+        "proofs/eventual_integer_structure.md:11-28",
+        "formal/degree_six/DegreeSix/GeneralTensorLayerDegreeBound.lean:570-603",
+        "formal/degree_six/DegreeSix/GeneralCausalModularContract.lean:18-64"
+      ],
+      "hidden_hypothesis_risks": [
+        "Ne pas extrapoler aux horizons croissants, aux interfaces non modulaires ou à l’accès du simulateur à une graine externe persistante."
+      ]
+    },
+    {
+      "id": "F073-all-minimizers-two-layers-finite-profiles",
+      "status": "PASS",
+      "blocking_for_original_goal": false,
+      "requirement": "Tous les minimiseurs entiers ont les deux couches GH et des écarts de degrés uniformément bornés; les profils centrés forment un ensemble fini indépendant de q.",
+      "finding": "G034 donne D,Q uniformes puis quantifie sur tout minimiseur réel; les profils centrés forment une famille finie pour chaque format fixé.",
+      "sources": [
+        "formal/degree_six/DegreeSix/GeneralTensorLayerDegreeBound.lean:570-603",
+        "formal/degree_six/DegreeSix/GeneralTensorFiniteLayerProfiles.lean:37-49",
+        "experiments/lean_global_20261012/validation_034/verification.json"
+      ],
+      "hidden_hypothesis_risks": [
+        "La finitude ne borne pas le nombre de tenseurs par profil et ne s’uniformise pas lorsque m,T,r varient."
+      ]
+    },
+    {
+      "id": "F073-scalar-expansion",
+      "status": "PASS",
+      "blocking_for_original_goal": false,
+      "requirement": "V>0, pente c=g/V et développement M_q=q+r/m+g²/(2Vq)+O(q^-2).",
+      "finding": "G034–G035 établissent les paramètres, la positivité et le développement de la racine GH puis du vrai minimum entier à format fixé.",
+      "sources": [
+        "formal/degree_six/DegreeSix/GeneralTensorScalarParameters.lean:15-131",
+        "formal/degree_six/DegreeSix/GeneralTensorGHRootSecondOrderBound.lean",
+        "formal/degree_six/DegreeSix/GeneralTensorGHIntegerSecondOrderBound.lean:13-63,128-142",
+        "experiments/lean_global_20261012/validation_035/verification.json"
+      ],
+      "hidden_hypothesis_risks": [
+        "Pas de borne uniforme quand le format varie; les constantes sont permises à dépendre de m,T,r."
+      ]
+    },
+    {
+      "id": "F073-causal-success-common-minimax",
+      "status": "PASS",
+      "blocking_for_original_goal": false,
+      "requirement": "Le succès optimal est M_q^-T et une seule machine réalise le minimax pour toutes préparations et politiques adaptatives du contrat.",
+      "finding": "G041 prouve formule spectrale, identité minimax/succès et atteinte commune pour l’interface modulaire.",
+      "sources": [
+        "formal/degree_six/DegreeSix/GeneralCausalModularContract.lean:18-64",
+        "experiments/lean_global_20261012/validation_041/verification.json",
+        "reports/claims.json:FCL-073"
+      ],
+      "hidden_hypothesis_risks": [
+        "T≥2 et action neutre de l’interface sont les hypothèses utilisées; les variantes restent ouvertes séparément."
+      ]
+    },
+    {
+      "id": "F073-operational-deficits",
+      "status": "PASS",
+      "blocking_for_original_goal": false,
+      "requirement": "Déficits du vrai succès aux ordres q^-4 et q^-(T+4).",
+      "finding": "Une même constante et un seuil suffisent pour tout q assez grand, sans restriction à une classe.",
+      "sources": [
+        "formal/degree_six/DegreeSix/GeneralCausalAsymptoticBounds.lean:13-32",
+        "formal/degree_six/DegreeSix/GeneralCausalClassLimits.lean:20-33",
+        "proofs/eventual_integer_structure.md:260-268",
+        "experiments/lean_global_20261012/validation_041/verification.json"
+      ],
+      "hidden_hypothesis_risks": [
+        "Les normalisations sont celles du vrai succès modulaire et de la relaxation GH positive à q suffisamment grand."
+      ]
+    },
+    {
+      "id": "F075-classwise-limit-attainment",
+      "status": "PASS",
+      "blocking_for_original_goal": false,
+      "requirement": "Vrai écart entier convergent dans chaque classe avec période commune, famille finie uniforme et minimum variationnel fini/atteint.",
+      "finding": "G039–G040 quantifient sur toutes les classes après choix commun D,P et sur toute suite divergente finalement dans une classe.",
+      "sources": [
+        "formal/degree_six/DegreeSix/GeneralTensorGHClassLimit.lean:200-216",
+        "formal/degree_six/DegreeSix/GeneralTensorGHClassAsymptotics.lean:22-50",
+        "formal/degree_six/DegreeSix/GeneralTensorGHClassVariationalData.lean:13-28",
+        "experiments/lean_global_20261012/validation_040/verification.json"
+      ],
+      "hidden_hypothesis_risks": [
+        "T=2 reste traité par une branche exceptionnelle; l’énoncé ne revendique pas une limite sans restriction de classe."
+      ]
+    },
+    {
+      "id": "F075-sufficient-period-and-seeded-list",
+      "status": "PASS",
+      "blocking_for_original_goal": false,
+      "requirement": "Période suffisante explicite et liste finie bornée de profils qui ont une vraie graine dans la classe.",
+      "finding": "Le code construit une période par une expression Lean, une récupération entière depuis toute graine admissible et une famille finie de profils réellement ensemencés.",
+      "sources": [
+        "formal/degree_six/DegreeSix/GeneralTensorIGCanonicalIncrement.lean:14-17",
+        "formal/degree_six/DegreeSix/GeneralTensorIGOrientedRecovery.lean:137-171",
+        "formal/degree_six/DegreeSix/GeneralTensorGHClassVariationalData.lean:13-28",
+        "formal/degree_six/DegreeSix/GeneralTensorGHClassZeroRecovery.lean:119-135"
+      ],
+      "hidden_hypothesis_risks": [
+        "La période est suffisante, pas minimale; la récupération directe est pour les cibles rationnelles, le limsup réel utilise la densité énergétique."
+      ]
+    },
+    {
+      "id": "historical-IG1-IG2-exact-witness-identity",
+      "status": "UNVERIFIED",
+      "blocking_for_original_goal": false,
+      "requirement": "Identifier les témoins de période et liste formules exactement à IG.1/IG.2 de la note analytique.",
+      "finding": "La note expose ces formules historiques; aucun résultat compilé consulté n’identifie explicitement ces choix aux périodes/profils du terminal général. Ce renforcement n’est pas exigé par le statement FCL-075, qui demande des témoins suffisants explicites.",
+      "sources": [
+        "proofs/integer_gap_limit.md:63-89",
+        "formal/degree_six/DegreeSix/GeneralTensorIGCanonicalIncrement.lean:14-17",
+        "formal/degree_six/DegreeSix/GeneralTensorGHClassZeroRecovery.lean:119-135",
+        "reports/claims.json:FCL-075"
+      ],
+      "hidden_hypothesis_risks": [
+        "Ne pas confondre une période suffisante construite avec le plus petit P0 historique, ni une famille ensemencée avec l’identité de la liste D_s particulière."
+      ]
+    },
+    {
+      "id": "F075-singular-energy-pseudoinverse",
+      "status": "PASS",
+      "blocking_for_original_goal": false,
+      "requirement": "Formule de Phi/supremum et traitement des supports singuliers, énergie +∞ si incompatibilité au noyau.",
+      "finding": "Le dichotomie pseudo-inverse est prouvée sans connexité, rationalité, support strictement positif ou graine.",
+      "sources": [
+        "formal/degree_six/DegreeSix/GeneralTensorIGPseudoInverseEnergy.lean:62-78",
+        "formal/degree_six/DegreeSix/GeneralTensorAmplitudeEnergy.lean:19,95",
+        "formal/degree_six/DegreeSix/GeneralTensorIGEnergyCoordinates.lean:10-26",
+        "experiments/lean_global_20261012/validation_036/verification.json",
+        "experiments/lean_global_20261012/validation_040/verification.json"
+      ],
+      "hidden_hypothesis_risks": [
+        "La formule finie exige la compatibilité avec tout le noyau; sinon la valeur est +∞. Une borne liminf n’est pas une égalité sur toute face déconnectée."
+      ]
+    },
+    {
+      "id": "F075-integer-recovery-and-limsup",
+      "status": "PASS",
+      "blocking_for_original_goal": false,
+      "requirement": "Liminf depuis tous les vrais minimiseurs, rationalisation énergétique des faces, récupération entière suffisante et égalité limite.",
+      "finding": "G036–G039 prouvent extraction, liminf, densité dans la fibre, approximation d’énergie étendue et limsup récupérant le minimum fini.",
+      "sources": [
+        "formal/degree_six/DegreeSix/GeneralTensorIGOrientedRecovery.lean:137-171",
+        "formal/degree_six/DegreeSix/GeneralTensorIGRationalDensity.lean:92-145",
+        "formal/degree_six/DegreeSix/GeneralTensorIGRationalEnergy.lean",
+        "formal/degree_six/DegreeSix/GeneralTensorIGPositiveApproximation.lean",
+        "formal/degree_six/DegreeSix/GeneralTensorGHClassLimit.lean:102-216",
+        "experiments/lean_global_20261012/validation_036/verification.json",
+        "experiments/lean_global_20261012/validation_038/verification.json",
+        "experiments/lean_global_20261012/validation_039/verification.json"
+      ],
+      "hidden_hypothesis_risks": [
+        "Ne pas prétendre récupérer exactement une cible irrationnelle par un tenseur entier; l’argument est par approximation énergétique."
+      ]
+    },
+    {
+      "id": "F075-zero-positive-class-criteria",
+      "status": "PASS",
+      "blocking_for_original_goal": false,
+      "requirement": "C_s=0 exactement dans les classes GH atteintes et C_s>0 dans les classes obstructives.",
+      "finding": "G040 donne les critères par témoin entier et égalité éventuelle des minima dans la classe, avec l’exception matricielle.",
+      "sources": [
+        "formal/degree_six/DegreeSix/GeneralTensorGHClassAsymptotics.lean:22-50",
+        "formal/degree_six/DegreeSix/GeneralTensorGHClassZeroRecovery.lean:92-135",
+        "experiments/lean_global_20261012/validation_040/verification.json"
+      ],
+      "hidden_hypothesis_risks": [
+        "Le critère est par classe du P construit; aucune égalité des constantes entre classes n’est affirmée."
+      ]
+    },
+    {
+      "id": "F075-operational-class-limits",
+      "status": "PASS",
+      "blocking_for_original_goal": false,
+      "requirement": "Les deux vrais déficits scalés convergent vers T*C_s dans chaque classe obstructive.",
+      "finding": "G041 utilise les mêmes données de classe et convertit les limites tensorielle en limites du succès optimal réellement défini.",
+      "sources": [
+        "formal/degree_six/DegreeSix/GeneralCausalClassLimits.lean:35-71",
+        "formal/degree_six/DegreeSix/GeneralCausalModularContract.lean:35-46",
+        "experiments/lean_global_20261012/validation_041/verification.json"
+      ],
+      "hidden_hypothesis_risks": [
+        "Le coefficient est T*C_s; sa valeur D6 historique requiert le raccord distinct ci-dessous."
+      ]
+    },
+    {
+      "id": "D6-finite-norm-minima-and-slope-identification",
+      "status": "PASS",
+      "blocking_for_original_goal": false,
+      "requirement": "Correspondance exacte des domaines, normes, vrais minima, relaxation et normalisation scalaire D6/général.",
+      "finding": "Le fichier D6 identifie minima entiers et relâchés à chaque q, les normes et marges, la fonction scalaire et le facteur gamma; le minimax D6 est aussi identifié.",
+      "sources": [
+        "formal/degree_six/DegreeSix/GeneralTensorD6Identification.lean:80-205",
+        "formal/degree_six/DegreeSix/GeneralCausalD6Bridge.lean:56-72",
+        "experiments/lean_global_20261012/validation_041/verification.json"
+      ],
+      "hidden_hypothesis_risks": [
+        "Ces égalités fixes ne prouvent pas automatiquement l’identité de la constante de classe générale."
+      ]
+    },
+    {
+      "id": "D6-historical-residue-limit",
+      "status": "PASS",
+      "blocking_for_original_goal": false,
+      "requirement": "Limite vraie du minimum D6 pour q≡7 mod45 vers gamma E.",
+      "finding": "Le terminal D6 fournit convergence sur la classe entière, énoncé séquentiel, borne epsilon et degré algébrique six.",
+      "sources": [
+        "formal/degree_six/DegreeSix/IntegerMinimumLimit.lean:14-80",
+        "experiments/lean_global_20261012/validation_042/verification.json"
+      ],
+      "hidden_hypothesis_risks": [
+        "La conclusion est sur la classe D6 indiquée, pas encore convertie en chaque constante de classe abstraite compatible."
+      ]
+    },
+    {
+      "id": "D6-general-class-constant-and-operational-bridge",
+      "status": "INCOMPLETE",
+      "blocking_for_original_goal": true,
+      "requirement": "Pour les classes générales compatibles avec q≡7 mod45, prouver C_s=gamma E puis T*C_s=3*gamma E.",
+      "finding": "Les deux limites sont certifiées séparément, mais aucun théorème final G044 ni reçu compilé ne les identifie encore.",
+      "sources": [
+        "formal/degree_six/DegreeSix/GeneralTensorGHClassAsymptotics.lean:22-50",
+        "formal/degree_six/DegreeSix/GeneralCausalClassLimits.lean:37-71",
+        "formal/degree_six/DegreeSix/IntegerMinimumLimit.lean:47-80",
+        "formal/degree_six/DegreeSix/GeneralTensorD6Identification.lean:202-205",
+        "experiments/lean_general_d6_class_bridge_20261014/goal_checkpoint.json"
+      ],
+      "hidden_hypothesis_risks": [
+        "Ne pas postuler une classe compatible ou un optimum/limite; G044 doit les construire des théorèmes généraux acquis puis prouver l’égalité. Ne pas conclure les déficits 3*gamma*E avant le raccord."
+      ]
+    },
+    {
+      "id": "keep-broader-lab-objective-open",
+      "status": "PASS",
+      "blocking_for_original_goal": false,
+      "requirement": "Préserver l’objectif général, les obligations historiques et l’antériorité comme ouverts.",
+      "finding": "Le goal checkpoint et G043 disent actifs/non clos; les reçus gardent false les drapeaux de clôture intégrale et de nouveauté. STATE liste les extensions et obligations historiques restantes.",
+      "sources": [
+        "experiments/lean_general_d6_class_bridge_20261014/goal_checkpoint.json",
+        "experiments/lean_global_20261012/validation_043/verification.json",
+        "STATE.md:3-13",
+        "reports/claims.json:FCL-073,FCL-075"
+      ],
+      "hidden_hypothesis_risks": [
+        "La couverture des statements bornés ne ferme pas FCL-071, NP53.2–6, hauteur, Presburger, corps minimal, exigences pondérées ou antériorité."
+      ]
+    },
+    {
+      "id": "variants-distinguished",
+      "status": "PASS",
+      "blocking_for_original_goal": false,
+      "requirement": "Séparer mémoire privée mise à jour, T=0/1, autres interfaces et loi complète Ω×paths du scope original.",
+      "finding": "G043 couvre des tables/comportements et graines mesurables indépendantes avec lois observables/préfixe-état intégrées; il ne revendique pas une représentation générale de mémoire mise à jour ni la mesure Ω×paths. Ces compléments ne sont pas une hypothèse du contrat FCL-073/075.",
+      "sources": [
+        "experiments/lean_general_private_tester_20261014/notes/session.md",
+        "experiments/lean_global_20261012/validation_043/verification.json",
+        "STATE.md:3-13",
+        "reports/claims.json:FCL-073"
+      ],
+      "hidden_hypothesis_risks": [
+        "Ne pas étendre l’égalité des lois intégrées à une loi jointe seed-chemin non construite."
+      ]
+    },
+    {
+      "id": "preserve-validations-and-manuscript",
+      "status": "PASS",
+      "blocking_for_original_goal": false,
+      "requirement": "Préserver les validations antérieures, archives et manuscrit/PDF 0.18 certifié.",
+      "finding": "G043 certifie la continuité de G042 et la préservation des 4976 fichiers historiques, objets/inputs, artefacts de manuscrit et reçus. Manuscrit et PDF 0.18 restent non synchronisés avec G042/G043.",
+      "sources": [
+        "experiments/lean_global_20261012/validation_043/verification.json",
+        "experiments/lean_global_20261012/validation_042/verification.json",
+        "experiments/lean_general_causal_robustness_20261014/final_integrity.json",
+        "STATE.md:11-12"
+      ],
+      "hidden_hypothesis_risks": [
+        "La prochaine synchronisation du manuscrit doit créer une nouvelle version locale, pas modifier l’archive certifiée."
+      ]
+    },
+    {
+      "id": "orchestration-policy-locality",
+      "status": "PASS",
+      "blocking_for_original_goal": false,
+      "requirement": "Conserver la politique Claude WSL autorisée, Sol Max pour implémentation, Luna Max pour vérification, tout local.",
+      "finding": "La politique verrouille Opus 5.5 High, 1 tour, 2700 s, 128000 tokens, outils désactivés et aucune relance. Les réponses sont archivées puis vérifiées en Lean; les nouvelles actions restent dans le dépôt local. Publication, nouveauté et audit primaire ne sont pas revendiqués.",
+      "sources": [
+        "experiments/claude_cli_policy_20261013/policy.json",
+        "experiments/claude_cli_policy_20261013/run.py",
+        "experiments/lean_general_private_tester_20261014/notes/session.md",
+        "experiments/lean_global_20261012/validation_043/verification.json"
+      ],
+      "hidden_hypothesis_risks": [
+        "La politique opératoire ne rend pas les références historiques de Claude vérifiées; aucun audit externe n’a été mené pour cette revue."
+      ]
+    },
+    {
+      "id": "registry-state-and-compiled-evidence",
+      "status": "PASS",
+      "blocking_for_original_goal": false,
+      "requirement": "G043 est compilé/audité et le registre, STATE et note de jalon sont raccordés sans fermer le goal intégral.",
+      "finding": "G043 a son certificat PASS et sa contre-vérification avant mutation. Le registre courant a 262 affirmations; STATE et la note G043 rapportent 45 jalons formels, gardent le goal actif et disent explicitement que le raccord de constantes reste à faire.",
+      "sources": [
+        "experiments/lean_global_20261012/validation_043/verification.json",
+        "experiments/lean_general_private_tester_20261014/independent_check.json",
+        "experiments/lean_general_private_tester_20261014/notes/session.md",
+        "reports/claims.json",
+        "STATE.md:3-13"
+      ],
+      "hidden_hypothesis_risks": [
+        "Le certificat indépendant est antérieur à l’intégration G043; le compte courant 262/45 est l’état post-intégration lu dans le registre et STATE."
+      ]
+    }
+  ],
+  "sources_sha256": {
+    "README.md": "131da267141694f66ec862f454176dedd9f188bedae48f430142742417fa20ca",
+    "RESEARCH_QUESTION.md": "b52d42dc1e7b4488a8d0d26c3b5f10f7a048aa0cfbe1cc51e0d55aab5b7bdd1d",
+    "STATE.md": "89ca4c1d5cf528bd7eb39da93618a3ceca651a53d1a534ebd572ed9ad4e61e9a",
+    "experiments/claude_cli_policy_20261013/policy.json": "97b69d7eca5862d4d3557e39e82d2f7569ed02d8943d8937cb0b5ffbaefbd4e9",
+    "experiments/claude_cli_policy_20261013/run.py": "cb664bd930c35190729e625a8f299e61acd577864979553b01dee28648dabdf4",
+    "experiments/general_goal_closure_audit_20261014/sol_scope_review.md": "eb0f201511294a198cd3ae53dd9014242c308eb560101115f4c2f8af71a08f0d",
+    "experiments/lean_general_causal_robustness_20261014/final_integrity.json": "377c935522448cc5ba0a835eb0ca090774b62326f31fa374f27f9b001dcd8807",
+    "experiments/lean_general_d6_class_bridge_20261014/goal_checkpoint.json": "57e684ea01b81336a75ad9bee7285df4fe6fda59a49d02c239523f0fc0779ddd",
+    "experiments/lean_general_private_tester_20261014/final_integrity.json": "b794efda4795f649709a5aae9107a049350a96fb301f43f476581794ebc0e24e",
+    "experiments/lean_general_private_tester_20261014/independent_check.json": "853c8a2a5be6e8304bbf210ce484ea11a799b58e3b4eab3dd803d501ea491af9",
+    "experiments/lean_general_private_tester_20261014/notes/session.md": "4f457992efb5ae7877f74baaddc81aefd6757490562a246173696fc3888029d9",
+    "experiments/lean_global_20261012/validation_034/verification.json": "729081af844c3f8e7b5862b1a5f56a2db8afb810573244e08e0bbc5b43d47e8d",
+    "experiments/lean_global_20261012/validation_035/verification.json": "195e01e3496238ae0bbd49a0d063b33f2016d6f260f7da3f711976c1cf78b69c",
+    "experiments/lean_global_20261012/validation_036/verification.json": "081b3272ab32d9b133ada111145dd85cafad29ea3f4e5e6cbaab8824fcaadab9",
+    "experiments/lean_global_20261012/validation_037/verification.json": "700daebe2146c5973f22f79c24a1a485460bfa29acb5639a509b857487ee4882",
+    "experiments/lean_global_20261012/validation_038/verification.json": "9fcb601bd4b8bc1e5aed52b297c2e6ca810fa922935d76eee9ba5d0480a20c6a",
+    "experiments/lean_global_20261012/validation_039/verification.json": "b53e340e5de8395f3386489d53f378786966536cbc05e91ea2f03ab93aaf7ff2",
+    "experiments/lean_global_20261012/validation_040/verification.json": "f84c236b3d838ea05422b41bc6f2bb3d060dfe414c9ded944270cdb032f0afef",
+    "experiments/lean_global_20261012/validation_041/verification.json": "e79e85d73199d4cf75e258b8473d1820270d1797d3f5cbfcbbd97c1c11350685",
+    "experiments/lean_global_20261012/validation_042/verification.json": "559898e8ddbf0cb70623566ce58970d1a28dc382118defaa7f4e444d8bcc862f",
+    "experiments/lean_global_20261012/validation_043/verification.json": "f5325d9193a055f2aae879ae0ab45268dea98044f88cd6e46c447c21fe6633c9",
+    "formal/degree_six/DegreeSix/GeneralCausalAsymptoticBounds.lean": "a58da8d0625d75283132da2c68088df12b00f3918856a345daa7f3c08b1c6dd5",
+    "formal/degree_six/DegreeSix/GeneralCausalClassLimits.lean": "30be6330cde5a4a2c6c6fd9dad0635057667c350c02652af0fc6a8fcff639267",
+    "formal/degree_six/DegreeSix/GeneralCausalD6Bridge.lean": "002c17f33863784f4f013b538b158230adf7c7ead4829c58244c16b0ebc79cc3",
+    "formal/degree_six/DegreeSix/GeneralCausalModularContract.lean": "cc660f8f2ea7e9750df57ac731c1bdb45ec7d621099a977b04b461ed41caf346",
+    "formal/degree_six/DegreeSix/GeneralTensorD6Identification.lean": "eae30bcd3141092ac6fb409663b9b007317a2dc6b522b995d80952d040952faa",
+    "formal/degree_six/DegreeSix/GeneralTensorFiniteLayerProfiles.lean": "d2c0c51ff9e75bd46c2d330f27da245798fd2f32fe9d03eebf190b11cd39a082",
+    "formal/degree_six/DegreeSix/GeneralTensorGHClassAsymptotics.lean": "20c31bed12444f7c733029d990286940e3f50c842e89e428dae18e9b811b668c",
+    "formal/degree_six/DegreeSix/GeneralTensorGHClassLimit.lean": "92036a96dbe6728c25e10b559c992ed3f9e731372a34e884733f48746ae35cf4",
+    "formal/degree_six/DegreeSix/GeneralTensorGHClassVariationalData.lean": "a91e5a52a427b7a35e0b7a4ce4e09d8cc70f81f621589646e98c831f35309480",
+    "formal/degree_six/DegreeSix/GeneralTensorGHClassZeroRecovery.lean": "38db1286a0f8e56f700e25a74a49cbb8b7efeb502076c8f7242d4fbd4b76734f",
+    "formal/degree_six/DegreeSix/GeneralTensorGHIntegerSecondOrderBound.lean": "296b903c25115c3a85690c90b1a241d57f4a5be93d86eecd9a523e3362030e62",
+    "formal/degree_six/DegreeSix/GeneralTensorGHRootSecondOrderBound.lean": "5a095ca82fbfdc107a260f9163a9682512451e1258a1bce2dd7181b4ed2e92f4",
+    "formal/degree_six/DegreeSix/GeneralTensorIGCanonicalIncrement.lean": "df738629c4782dc51818605e2e2336c84aa93f750e30d3763edd7e317c24d68b",
+    "formal/degree_six/DegreeSix/GeneralTensorIGOrientedRecovery.lean": "67a28d793dd7edbc1bf2eb8b3730be39d9058e6e6692f6ee7256e62a340cd1d0",
+    "formal/degree_six/DegreeSix/GeneralTensorIGPositiveApproximation.lean": "77a85b947a4d7b6bee1a16e9ac19fd6f9397590d7be12f3fa5dc4f8d7e974ee6",
+    "formal/degree_six/DegreeSix/GeneralTensorIGPseudoInverseEnergy.lean": "6914e77b1006d235a4e24443ae6649d32fd0d0a7817c0fe1ce68c283d38a1bb0",
+    "formal/degree_six/DegreeSix/GeneralTensorIGRationalDensity.lean": "014d653b9e6ce1eac25c34a5684a01cc9ee8f23c5a301b27263cf40501d477b5",
+    "formal/degree_six/DegreeSix/GeneralTensorIGRationalEnergy.lean": "e73ffdd90837e6d57f482baced6753e97039227085c41b819ea33b5c01a39ef4",
+    "formal/degree_six/DegreeSix/GeneralTensorLayerDegreeBound.lean": "9e9fb3e3d5ffac470613e7665832017b7053e171dfb5efdb45a34a3fa0f5ab6d",
+    "formal/degree_six/DegreeSix/GeneralTensorScalarParameters.lean": "741b1895f0e215705d5bf57b6cb4c83bbd2d396830c6b3791bbb4014c4aeafb5",
+    "formal/degree_six/DegreeSix/IntegerMinimumLimit.lean": "7fa9e1f07d8565616df5a4c2351425ddf47174e904bab9ece9d48808b5603c41",
+    "proofs/eventual_integer_structure.md": "dccf42f7ffccd7989fcb3f3978140095c8b76b5665980374a85f9b8bf1115be3",
+    "proofs/integer_gap_limit.md": "129905ebefb16db3e833e334585b4e06d02089d831f98726e24cf64387240227",
+    "reports/claims.json": "89fbb942377bc012118f0e98eaf20c31c38d3babf71d5b1d74dcc899442c6c20"
+  },
+  "review_sha256": "5f098f998ecd6fbde8466eef56bcf39b1a2690403342347ef411fc71d1575b79"
+}

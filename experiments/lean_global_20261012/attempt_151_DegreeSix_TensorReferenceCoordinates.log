@@ -1,0 +1,32 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorReferenceCoordinates.lean:66:23: error: unsolved goals
+case ha
+t : ℝ
+ht : 1 ≤ t
+hu : t ≤ 7 / 6
+p : Potential
+hp : p ∈ unitDomain
+r : Fin 3
+i : Labels
+hy : 0 < normalizedReference t r i
+hyl : 1 / 32 ≤ normalizedReference t r i ^ 3
+hx : 0 ≤ p r i ∧ p r i ≤ 1
+z : ℝ := ⋯
+hz : 0 ≤ z
+he : z ^ 3 * normalizedReference t r i ^ 3 = p r i ^ 3
+⊢ 0 ≤ p r i
+
+case hab
+t : ℝ
+ht : 1 ≤ t
+hu : t ≤ 7 / 6
+p : Potential
+hp : p ∈ unitDomain
+r : Fin 3
+i : Labels
+hy : 0 < normalizedReference t r i
+hyl : 1 / 32 ≤ normalizedReference t r i ^ 3
+hx : 0 ≤ p r i ∧ p r i ≤ 1
+z : ℝ := ⋯
+hz : 0 ≤ z
+he : z ^ 3 * normalizedReference t r i ^ 3 = p r i ^ 3
+⊢ p r i ≤ 1

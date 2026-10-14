@@ -1,0 +1,81 @@
+{
+  "status": "REVIEWED_GENERAL_GH_INTEGER_ATTAINMENT",
+  "date": "2026-10-13",
+  "proof_modules": [
+    "GeneralTensorGHIntegerDomain",
+    "GeneralTensorGHIntegerArithmetic",
+    "GeneralTensorGHIntegerConstruction",
+    "GeneralTensorGHIntegerMinimum"
+  ],
+  "reviewed_source_sha256": {
+    "formal/degree_six/DegreeSix/GeneralTensorGHIntegerDomain.lean": "298a7aa8c96f17ff874ece1f9911c640573a49af8f1b712b958d1d80f3db9109",
+    "formal/degree_six/DegreeSix/GeneralTensorGHIntegerArithmetic.lean": "6670499067479db481052e23dd7e26505ac5e71db904766f3034721825114e55",
+    "formal/degree_six/DegreeSix/GeneralTensorGHIntegerConstruction.lean": "fc86dcb3c42afedbb82dfa55c5571e4845b23191bae07b990f2c7aec79f6b38b",
+    "formal/degree_six/DegreeSix/GeneralTensorGHIntegerMinimum.lean": "cedb81474d2b024275dd536059da797693f39d5fe3c32acca7a1742c30e43260",
+    "experiments/lean_general_gh_integer_20261013/integer_domain_scope.md": "04a7ced7e694a794296f31560e138dad55e207f03d23eadaa47dd07bd594700d",
+    "experiments/lean_general_gh_integer_20261013/integer_arithmetic_scope.md": "50018108a3deaa1aead35b9490920d12c193aa94a91fb22a0f8b0d36f254d9cd",
+    "experiments/lean_general_gh_integer_20261013/integer_construction_scope.md": "4d46d4142ba91cab902cd3ab5f287db58f0d856170918c68b31b7c03d073e303",
+    "experiments/lean_general_gh_integer_20261013/root_integer_minimum_scope.md": "220e3f861e8313358b42c975a4799b4559414cae1372df9093570d3408d11693",
+    "experiments/lean_general_gh_integer_20261013/integer_domain_independent_review.md": "1aa05d3ac4a61f1ff5d2d79fba1fd6471542f98ada78c9513ebd24cb17c35a58",
+    "experiments/lean_general_gh_integer_20261013/integer_arithmetic_independent_review.md": "dc8481a28d733b75408f9ff5042a1c3201cedaa4aafd7dfa9011d75406c2619c",
+    "experiments/lean_general_gh_integer_20261013/integer_construction_independent_review.md": "96aa07a1b9ae4da826626e23cf4f97be9c11ad1e5a2f36801aaf9c5cdf9ad468",
+    "experiments/lean_general_gh_integer_20261013/root_integer_review.md": "b20fdf0b789654502747931ec264ebf7ef26af44489a3bba45214f1833545678"
+  },
+  "fcl062_correspondence": {
+    "full_claim_closed": false,
+    "tensorial_criterion_closed": true,
+    "parameter_range": "m,T>=2, q>=1, 0<r<m; includes b=0 and k=0,T-1",
+    "domain": "all natural-cell tensors of mass m*q+r; no initial balance or support restrictions",
+    "cast": "preexisting integerToReal; entrywise exact natural-to-real coercion",
+    "norm": "true multilinear supremum on T independent nonnegative lT unit vectors, boundary included",
+    "finite_parameters": "n=m*q+r; H=r*(q+1); k=T*H/n; b=T*H%n; a=n-b",
+    "criterion": "(T*r divides k*a) and (T*(m-r) divides (T-k)*a)",
+    "existence_iff_criterion": "COMPILED",
+    "genuine_integer_minimum_attained": "COMPILED",
+    "integer_minimum_equals_relaxed_iff_criterion": "COMPILED",
+    "strict_positive_gap_iff_criterion_failure": "COMPILED",
+    "complementary_upper_layer_divisibilities": "COMPILED",
+    "binary_m_equals_two": "criterion iff T divides n*k*(k+1); finite k, all q>=1",
+    "construction": "actual natural CP layers, derived from exact integral degree data",
+    "hypotheses_not_assumed": [
+      "balanced margins",
+      "central support",
+      "symmetry",
+      "connectivity",
+      "candidate existence",
+      "integer equality witness"
+    ],
+    "core_theorems": [
+      "DegreeSix.GeneralTensor.finite_gh_integer_attainment_iff",
+      "DegreeSix.GeneralTensor.finite_gh_integer_minimum_eq_iff",
+      "DegreeSix.GeneralTensor.finite_gh_integer_gap_pos_iff",
+      "DegreeSix.GeneralTensor.finite_gh_integer_attainment_necessary",
+      "DegreeSix.GeneralTensor.finite_gh_integer_realization",
+      "DegreeSix.GeneralTensor.integer_domain_finite",
+      "DegreeSix.GeneralTensor.integer_minimum_attained",
+      "DegreeSix.GeneralTensor.integer_minimum_eq_relaxed_iff",
+      "DegreeSix.GeneralTensor.finite_gh_binary_integer_criterion_iff",
+      "DegreeSix.GeneralTensor.finite_gh_integer_criterion_complementary"
+    ],
+    "general_causal_transducer_and_robust_success_lambda_inverse_T": "OPEN",
+    "specific_cyclic_algorithm_extraction_claimed": false
+  },
+  "remaining_obligations": [
+    "FCL-062 general operational interpretation and robust success lambda^(-T)",
+    "General FCL-071 construction and FCL-072 structure for all integer minimizers outside D6",
+    "General non-D6 integer-gap limits and causal/spectral operational bridge",
+    "NP53.2 full first-layer ray matching and NP53.3 strict liminf for fixed integer increments",
+    "NP53.4 actual rational energy denominator height and explicit polynomial derivative constant",
+    "NP53.5-6 full semilinear/Presburger consequences and minimal-field realization of the D6 witness",
+    "Weighted requirements, old-normalization conversion and exhaustive historical correspondence",
+    "External novelty/prior-art audit remains incomplete"
+  ],
+  "general_pb_fcl140_remains_closed_in_G028_scope": true,
+  "fcl061_remains_closed_in_G030_G031_tensorial_scope": true,
+  "np53_1_remains_compiled_in_G029_scope": true,
+  "goal_complete": false,
+  "new_primary_literature_audit": false,
+  "novelty_established": false,
+  "subagents": "gpt-6-sol Max; no Ultra",
+  "external_publication": false
+}

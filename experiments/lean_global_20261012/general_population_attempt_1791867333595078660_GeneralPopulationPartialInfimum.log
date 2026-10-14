@@ -1,0 +1,15 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationPartialInfimum.lean:42:18: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationPartialInfimum.lean:81:46: error: Application type mismatch: The argument
+  hR
+has type
+  ↑R < ⊤
+but is expected to have type
+  partialEnergy incidence layer u allowed horizon δ n < ↑R
+in the application
+  certificate_of_partial_energy_lt hR
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationPartialInfimum.lean:90:2: error: Type mismatch
+  Iff.symm (not_congr (partial_energy_ne_top_iff incidence layer u allowed horizon δ n))
+has type
+  (¬∃ R, Certificate incidence layer u allowed horizon δ n R) ↔ ¬partialEnergy incidence layer u allowed horizon δ n ≠ ⊤
+but is expected to have type
+  partialEnergy incidence layer u allowed horizon δ n = ⊤ ↔ ¬∃ R, Certificate incidence layer u allowed horizon δ n R

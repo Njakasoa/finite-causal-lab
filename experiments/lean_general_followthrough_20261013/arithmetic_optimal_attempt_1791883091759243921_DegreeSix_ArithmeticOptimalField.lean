@@ -1,0 +1,491 @@
+import DegreeSix.ArithmeticLinearDescent
+import DegreeSix.PhysicalGlobalPB
+import DegreeSix.ArithmeticFiniteEnergy
+import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+
+set_option autoImplicit false
+noncomputable section
+set_option maxHeartbeats 4000000
+
+namespace DegreeSix.Arithmetic
+open DegreeSix.Coupling
+
+private theorem total_laplace_zero (B : Weights) (p : Potential) :
+    total (fun l i j k => B l i j k * (2*p 0 i-p 1 j-p 2 k)) =
+      2*(∑ l, ∑ i, margin B l 0 i*p 0 i) -
+      (∑ l, ∑ j, margin B l 1 j*p 1 j) -
+      (∑ l, ∑ k, margin B l 2 k*p 2 k) := by
+  calc
+    _ = 2*total (fun l i j k => B l i j k*p 0 i) -
+        total (fun l i j k => B l i j k*p 1 j) -
+        total (fun l i j k => B l i j k*p 2 k) := by
+      rw [← total_smul, ← total_sub, ← total_sub]
+      congr 1
+      funext l i j k
+      ring
+    _ = _ := by rw [first_moment, second_moment, third_moment]
+
+private theorem total_laplace_zero_of_feasible (B : Weights) (hB : Feasible B)
+    (p : Potential) (hp : centered p) :
+    total (fun l i j k => B l i j k * (2*p 0 i-p 1 j-p 2 k)) = 0 := by
+  rw [total_laplace_zero]
+  have hm (t : Fin 3) :
+      (∑ l, ∑ i, margin B l t i*p t i) = 0 := by
+    rw [Fin.sum_univ_two]
+    simp only [← Finset.sum_add_distrib]
+    simp [← add_mul, total_margins hB, hp t]
+  rw [hm 0, hm 1, hm 2]
+  ring
+
+private theorem total_laplace_one_of_feasible (B : Weights) (hB : Feasible B)
+    (p : Potential) (hp : centered p) :
+    total (fun l i j k => B l i j k * (2*p 1 j-p 0 i-p 2 k)) = 0 := by
+  have hdecomp :
+      total (fun l i j k => B l i j k * (2*p 1 j-p 0 i-p 2 k)) =
+        2*total (fun l i j k => B l i j k*p 1 j) -
+        total (fun l i j k => B l i j k*p 0 i) -
+        total (fun l i j k => B l i j k*p 2 k) := by
+    rw [← total_smul, ← total_sub, ← total_sub]
+    congr 1
+    funext l i j k
+    ring
+  rw [hdecomp,first_moment,second_moment,third_moment]
+  have hm (t : Fin 3) :
+      (∑ l, ∑ i, margin B l t i*p t i) = 0 := by
+    rw [Fin.sum_univ_two]
+    simp only [← Finset.sum_add_distrib]
+    simp [← add_mul, total_margins hB, hp t]
+  rw [hm 0, hm 1, hm 2]
+  ring
+
+private theorem total_laplace_two_of_feasible (B : Weights) (hB : Feasible B)
+    (p : Potential) (hp : centered p) :
+    total (fun l i j k => B l i j k * (2*p 2 k-p 0 i-p 1 j)) = 0 := by
+  have hdecomp :
+      total (fun l i j k => B l i j k * (2*p 2 k-p 0 i-p 1 j)) =
+        2*total (fun l i j k => B l i j k*p 2 k) -
+        total (fun l i j k => B l i j k*p 0 i) -
+        total (fun l i j k => B l i j k*p 1 j) := by
+    rw [← total_smul, ← total_sub, ← total_sub]
+    congr 1
+    funext l i j k
+    ring
+  rw [hdecomp,first_moment,second_moment,third_moment]
+  have hm (t : Fin 3) :
+      (∑ l, ∑ i, margin B l t i*p t i) = 0 := by
+    rw [Fin.sum_univ_two]
+    simp only [← Finset.sum_add_distrib]
+    simp [← add_mul, total_margins hB, hp t]
+  rw [hm 0, hm 1, hm 2]
+  ring
+
+private theorem laplace_centered_of_feasible (B : Weights) (hB : Feasible B)
+    (p : Potential) (hp : centered p) : centered (laplace B p) := by
+  intro t
+  fin_cases t
+  · change (∑ i, ∑ l, ∑ j, ∑ k,
+        B l i j k * (2*p 0 i-p 1 j-p 2 k)) = 0
+    rw [Finset.sum_comm]
+    exact total_laplace_zero_of_feasible B hB p hp
+  · change (∑ i, ∑ l, ∑ j, ∑ k,
+        B l j i k * (2*p 1 i-p 0 j-p 2 k)) = 0
+    rw [Finset.sum_comm]
+    have hswap :
+        (∑ l, ∑ i, ∑ j, ∑ k,
+          B l j i k * (2*p 1 i-p 0 j-p 2 k)) =
+        (∑ l, ∑ j, ∑ i, ∑ k,
+          B l j i k * (2*p 1 i-p 0 j-p 2 k)) := by
+      apply Finset.sum_congr rfl
+      intro l _
+      exact Finset.sum_comm
+    rw [hswap]
+    simpa only [total] using total_laplace_one_of_feasible B hB p hp
+  · change (∑ i, ∑ l, ∑ j, ∑ k,
+        B l j k i * (2*p 2 i-p 0 j-p 1 k)) = 0
+    rw [Finset.sum_comm]
+    have hswap :
+        (∑ l, ∑ i, ∑ j, ∑ k,
+          B l j k i * (2*p 2 i-p 0 j-p 1 k)) =
+        (∑ l, ∑ j, ∑ k, ∑ i,
+          B l j k i * (2*p 2 i-p 0 j-p 1 k)) := by
+      apply Finset.sum_congr rfl
+      intro l _
+      calc
+        _ = ∑ j, ∑ i, ∑ k,
+            B l j k i * (2*p 2 i-p 0 j-p 1 k) := Finset.sum_comm
+        _ = _ := by
+          apply Finset.sum_congr rfl
+          intro j _
+          exact Finset.sum_comm
+    rw [hswap]
+    simpa only [total] using total_laplace_two_of_feasible B hB p hp
+
+private abbrev Vertex := Fin 3 × Labels
+private abbrev PotentialE := EuclideanSpace ℝ Vertex
+
+private def fromEuclidean (x : PotentialE) : Potential := fun t i => x (t,i)
+
+private def centeredSubspace : Submodule ℝ PotentialE where
+  carrier := {x | centered (fromEuclidean x)}
+  zero_mem' := by simp [centered,fromEuclidean]
+  add_mem' := by
+    intro x y hx hy t
+    simp only [centered,fromEuclidean] at hx hy ⊢
+    simp only [PiLp.add_apply, Finset.sum_add_distrib, hx t, hy t, add_zero]
+  smul_mem' := by
+    intro a x hx t
+    simp only [centered,fromEuclidean] at hx ⊢
+    simp [PiLp.smul_apply, ← Finset.mul_sum, hx t]
+
+private def toEuclidean (p : Potential) : PotentialE :=
+  WithLp.toLp 2 (fun e => p e.1 e.2)
+
+private theorem from_toEuclidean (p : Potential) :
+    fromEuclidean (toEuclidean p) = p := by
+  funext t i
+  rfl
+
+private theorem to_fromEuclidean (x : PotentialE) :
+    toEuclidean (fromEuclidean x) = x := by
+  ext e
+  rfl
+
+private theorem toEuclidean_mem_centered (p : Potential) (hp : centered p) :
+    toEuclidean p ∈ centeredSubspace := by
+  change centered (fromEuclidean (toEuclidean p))
+  rwa [from_toEuclidean]
+
+private def laplaceLinear (B : Weights) : Potential →ₗ[ℝ] Potential where
+  toFun := laplace B
+  map_add' := by
+    intro p q
+    funext t i
+    fin_cases t
+    · change (∑ l, ∑ j, ∑ k,
+          B l i j k * (2*(p 0 i+q 0 i)-(p 1 j+q 1 j)-(p 2 k+q 2 k))) =
+          (∑ l, ∑ j, ∑ k, B l i j k*(2*p 0 i-p 1 j-p 2 k)) +
+          (∑ l, ∑ j, ∑ k, B l i j k*(2*q 0 i-q 1 j-q 2 k))
+      rw [← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl; intro l _
+      rw [← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl; intro j _
+      rw [← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl; intro k _
+      ring
+    · change (∑ l, ∑ j, ∑ k,
+          B l j i k * (2*(p 1 i+q 1 i)-(p 0 j+q 0 j)-(p 2 k+q 2 k))) =
+          (∑ l, ∑ j, ∑ k, B l j i k*(2*p 1 i-p 0 j-p 2 k)) +
+          (∑ l, ∑ j, ∑ k, B l j i k*(2*q 1 i-q 0 j-q 2 k))
+      rw [← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl; intro l _
+      rw [← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl; intro j _
+      rw [← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl; intro k _
+      ring
+    · change (∑ l, ∑ j, ∑ k,
+          B l j k i * (2*(p 2 i+q 2 i)-(p 0 j+q 0 j)-(p 1 k+q 1 k))) =
+          (∑ l, ∑ j, ∑ k, B l j k i*(2*p 2 i-p 0 j-p 1 k)) +
+          (∑ l, ∑ j, ∑ k, B l j k i*(2*q 2 i-q 0 j-q 1 k))
+      rw [← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl; intro l _
+      rw [← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl; intro j _
+      rw [← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl; intro k _
+      ring
+  map_smul' := by
+    intro a p
+    funext t i
+    fin_cases t
+    · change (∑ l, ∑ j, ∑ k,
+          B l i j k*(2*(a*p 0 i)-a*p 1 j-a*p 2 k)) =
+          a*(∑ l, ∑ j, ∑ k, B l i j k*(2*p 0 i-p 1 j-p 2 k))
+      simp only [Finset.mul_sum]
+      apply Finset.sum_congr rfl; intro l _
+      apply Finset.sum_congr rfl; intro j _
+      apply Finset.sum_congr rfl; intro k _
+      ring
+    · change (∑ l, ∑ j, ∑ k,
+          B l j i k*(2*(a*p 1 i)-a*p 0 j-a*p 2 k)) =
+          a*(∑ l, ∑ j, ∑ k, B l j i k*(2*p 1 i-p 0 j-p 2 k))
+      simp only [Finset.mul_sum]
+      apply Finset.sum_congr rfl; intro l _
+      apply Finset.sum_congr rfl; intro j _
+      apply Finset.sum_congr rfl; intro k _
+      ring
+    · change (∑ l, ∑ j, ∑ k,
+          B l j k i*(2*(a*p 2 i)-a*p 0 j-a*p 1 k)) =
+          a*(∑ l, ∑ j, ∑ k, B l j k i*(2*p 2 i-p 0 j-p 1 k))
+      simp only [Finset.mul_sum]
+      apply Finset.sum_congr rfl; intro l _
+      apply Finset.sum_congr rfl; intro j _
+      apply Finset.sum_congr rfl; intro k _
+      ring
+
+private def fromEuclideanLinear : PotentialE →ₗ[ℝ] Potential where
+  toFun := fromEuclidean
+  map_add' := by intro x y; rfl
+  map_smul' := by intro a x; rfl
+
+private def toEuclideanLinear : Potential →ₗ[ℝ] PotentialE where
+  toFun := toEuclidean
+  map_add' := by intro p q; ext e; rfl
+  map_smul' := by intro a p; ext e; rfl
+
+private def laplaceEuclidean (B : Weights) : PotentialE →ₗ[ℝ] PotentialE :=
+  toEuclideanLinear.comp ((laplaceLinear B).comp fromEuclideanLinear)
+
+private theorem laplaceEuclidean_apply (B : Weights) (x : PotentialE) :
+    laplaceEuclidean B x = toEuclidean (laplace B (fromEuclidean x)) := rfl
+
+private def laplaceCentered (B : Weights) (hB : Feasible B) :
+    centeredSubspace →ₗ[ℝ] centeredSubspace :=
+  (laplaceEuclidean B |>.comp centeredSubspace.subtype).codRestrict centeredSubspace (by
+    intro x
+    change toEuclidean (laplace B (fromEuclidean x.val)) ∈ centeredSubspace
+    exact toEuclidean_mem_centered _
+      (laplace_centered_of_feasible B hB _ x.property))
+
+private theorem euclidean_inner_eq_dot (x y : PotentialE) :
+    inner ℝ x y = dot (fromEuclidean x) (fromEuclidean y) := by
+  change (∑ e : Vertex, y e*x e) =
+    ∑ t : Fin 3, ∑ i : Labels, x (t,i)*y (t,i)
+  rw [← Finset.univ_product_univ, Finset.sum_product]
+  simp [mul_comm]
+
+private theorem bilinear_symmetric (B : Weights) (p q : Potential) :
+    bilinear B p q = bilinear B q p := by
+  unfold bilinear total
+  apply Finset.sum_congr rfl
+  intro l _
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro j _
+  apply Finset.sum_congr rfl
+  intro k _
+  ring
+
+private theorem laplaceCentered_symmetric (B : Weights) (hB : Feasible B) :
+    (laplaceCentered B hB).IsSymmetric := by
+  intro x y
+  have hx : fromEuclidean (laplaceCentered B hB x).val =
+      laplace B (fromEuclidean x.val) := by
+    exact from_toEuclidean _
+  have hy : fromEuclidean (laplaceCentered B hB y).val =
+      laplace B (fromEuclidean y.val) := by
+    exact from_toEuclidean _
+  change inner ℝ (laplaceCentered B hB x).val y.val =
+    inner ℝ x.val (laplaceCentered B hB y).val
+  rw [euclidean_inner_eq_dot,euclidean_inner_eq_dot,hx,hy]
+  rw [← bilinear_laplace]
+  rw [bilinear_symmetric]
+  rw [bilinear_laplace]
+  simp [dot, mul_comm]
+
+private theorem dual_eq_objective (B : Weights) (hB : Feasible B)
+    (δ : Potential) (hδ : centered δ) (x : centeredSubspace) :
+    quadraticDual (laplaceCentered B hB)
+      (⟨toEuclidean δ, toEuclidean_mem_centered δ hδ⟩ : centeredSubspace) x =
+      objective B δ (fromEuclidean x.val) := by
+  unfold quadraticDual objective
+  change 2*inner ℝ (toEuclidean δ) x.val -
+      inner ℝ (laplaceCentered B hB x).val x.val = _
+  rw [euclidean_inner_eq_dot, euclidean_inner_eq_dot, from_toEuclidean]
+  have hx : fromEuclidean (laplaceCentered B hB x).val =
+      laplace B (fromEuclidean x.val) := from_toEuclidean _
+  rw [hx, quadratic, bilinear_laplace]
+
+theorem finite_energy_has_stationary_potential (B : Weights) (δ : Potential)
+    (hB : Feasible B) (hδ : centered δ)
+    (hfinite : Coupling.energy B δ ≠ ⊤) :
+    ∃ p : Potential, centered p ∧ laplace B p = δ := by
+  let L := laplaceCentered B hB
+  let b : centeredSubspace :=
+    ⟨toEuclidean δ, toEuclidean_mem_centered δ hδ⟩
+  have hbot : Coupling.energy B δ ≠ ⊥ := by
+    exact ne_of_gt (lt_of_lt_of_le (EReal.bot_lt_coe 0) (energy_nonneg B δ))
+  have he := EReal.coe_toReal hfinite hbot
+  have hbound : EnergyBound B δ (Coupling.energy B δ).toReal :=
+    (bound_iff_energy_le B δ _).mpr (le_of_eq he.symm)
+  have hdual : ∀ x : centeredSubspace,
+      quadraticDual L b x ≤ (Coupling.energy B δ).toReal := by
+    intro x
+    rw [dual_eq_objective B hB δ hδ x]
+    exact hbound (fromEuclidean x.val) x.property
+  obtain ⟨x,hx⟩ := bounded_quadratic_compatible L b
+    (Coupling.energy B δ).toReal (laplaceCentered_symmetric B hB) hdual
+  refine ⟨fromEuclidean x.val,x.property,?_⟩
+  have hval := congrArg Subtype.val hx
+  have hcoord := congrArg fromEuclidean hval
+  change fromEuclidean (toEuclidean (laplace B (fromEuclidean x.val))) = δ at hcoord
+  simpa only [from_toEuclidean] using hcoord
+
+/-- Descent of a real stationary potential through a finite-cell Laplacian.
+    The retraction is linear over the cell field, so singular Laplacians cause
+    no difficulty. -/
+theorem stationary_potential_descends (K : IntermediateField ℚ ℝ)
+    (B : Weights) (δ p : Potential)
+    (hB : ∀ l i j k, B l i j k ∈ K)
+    (hδ : ∀ t i, δ t i ∈ K)
+    (hp : centered p) (hs : laplace B p = δ) :
+    ∃ q : Fin 3 → Labels → K,
+      centered (fun t i => (q t i : ℝ)) ∧
+      laplace B (fun t i => (q t i : ℝ)) = δ := by
+  classical
+  let ι : K →ₗ[K] ℝ := Algebra.linearMap K ℝ
+  have hι : LinearMap.ker ι = ⊥ :=
+    LinearMap.ker_eq_bot.mpr (FaithfulSMul.algebraMap_injective K ℝ)
+  obtain ⟨π, hπ⟩ := ι.exists_leftInverse_of_injective hι
+  let q : Fin 3 → Labels → K := fun t i => π (p t i)
+  refine ⟨q, ?_, ?_⟩
+  · intro t
+    have ht := congrArg π (hp t)
+    have hz : π (0 : ℝ) = 0 := map_zero π
+    simp only [hz] at ht
+    rw [map_sum] at ht
+    exact congrArg (fun x : K => (x : ℝ)) ht
+  · funext t i
+    have hfix (a : ℝ) (ha : a ∈ K) : ((π a : K) : ℝ) = a := by
+      let aK : K := ⟨a, ha⟩
+      have h := LinearMap.congr_fun hπ aK
+      have hh : π a = aK := by simpa [ι, aK] using h
+      exact congrArg (fun x : K => (x : ℝ)) hh
+    have hmul (a x : ℝ) (ha : a ∈ K) :
+        ((π (a*x) : K) : ℝ) = a*((π x : K) : ℝ) := by
+      let aK : K := ⟨a, ha⟩
+      have h := π.map_smul aK x
+      have hh : π (a*x) = aK * π x := by
+        simpa [aK, Algebra.smul_def, smul_eq_mul] using h
+      exact congrArg (fun z : K => (z : ℝ)) hh
+    have hdouble (x : ℝ) : ((π (2*x) : K) : ℝ) = 2*((π x : K) : ℝ) :=
+      hmul 2 x (K.natCast_mem 2)
+    have hsub (x y : ℝ) : ((π (x-y) : K) : ℝ) = ((π x : K) : ℝ)-((π y : K) : ℝ) := by
+      simp
+    have hsum {α : Type} [Fintype α] (f : α → ℝ) :
+        ((π (∑ a, f a) : K) : ℝ) = ∑ a, ((π (f a) : K) : ℝ) := by
+      simp
+    have hstation := congrArg π (congrFun (congrFun hs t) i)
+    have hstation' := congrArg (fun z : K => (z : ℝ)) hstation
+    have hright : ((π (δ t i) : K) : ℝ) = δ t i := hfix _ (hδ t i)
+    rw [hright] at hstation'
+    fin_cases t <;>
+      simpa [laplace, hsum, hmul, hB, hdouble, hsub, q] using hstation'
+
+/-- The value of a finite stationary energy lies in the field generated by
+    the cell coefficients and the charge. No positive-rank assumption occurs. -/
+theorem stationary_energy_mem_field (K : IntermediateField ℚ ℝ)
+    (B : Weights) (δ p : Potential)
+    (hBnonneg : ∀ l i j k, 0 ≤ B l i j k)
+    (hB : ∀ l i j k, B l i j k ∈ K)
+    (hδ : ∀ t i, δ t i ∈ K)
+    (hp : centered p) (hs : laplace B p = δ) :
+    dot δ p ∈ K := by
+  obtain ⟨q, hqcenter, hqstation⟩ :=
+    stationary_potential_descends K B δ p hB hδ hp hs
+  have he : (dot δ p : EReal) =
+      (dot δ (fun t i => (q t i : ℝ)) : EReal) := by
+    exact (stationary_energy hBnonneg hs hp).symm.trans
+      (stationary_energy hBnonneg hqstation hqcenter)
+  have he' : dot δ p = dot δ (fun t i => (q t i : ℝ)) :=
+    EReal.coe_injective he
+  rw [he']
+  unfold dot
+  apply K.sum_mem
+  intro t _
+  apply K.sum_mem
+  intro i _
+  exact K.mul_mem (hδ t i) (q t i).property
+
+/-- Exact optimal-energy equality yields the needed field membership from
+    a real stationary potential, without assuming it as a premise. -/
+theorem pencil_energy_mem_field_of_stationary (K : IntermediateField ℚ ℝ)
+    (B : Weights) (δ p : Potential) (θ : ℝ)
+    (hBnonneg : ∀ l i j k, 0 ≤ B l i j k)
+    (hB : ∀ l i j k, B l i j k ∈ K)
+    (hδ : ∀ t i, δ t i ∈ K)
+    (hp : centered p) (hs : laplace B p = δ)
+    (hoptimal : Coupling.energy B δ = (pencilEnergy θ : EReal)) :
+    pencilEnergy θ ∈ K := by
+  have hv : pencilEnergy θ = dot δ p :=
+    EReal.coe_injective (hoptimal.symm.trans (stationary_energy hBnonneg hs hp))
+  rw [hv]
+  exact stationary_energy_mem_field K B δ p hBnonneg hB hδ hp hs
+
+/-- Once the optimum is known to have degree six, its cell field has degree
+    divisible by six. The real stationarity premise will be discharged by
+    the finite-energy compatibility bridge. -/
+theorem degree_six_dvd_optimal_field_of_stationary
+    (K : IntermediateField ℚ ℝ) [FiniteDimensional ℚ K]
+    (B : Weights) (δ p : Potential) (θ : ℝ)
+    (hθ : thetaPoly.aeval θ = 0)
+    (hBnonneg : ∀ l i j k, 0 ≤ B l i j k)
+    (hB : ∀ l i j k, B l i j k ∈ K)
+    (hδ : ∀ t i, δ t i ∈ K)
+    (hp : centered p) (hs : laplace B p = δ)
+    (hoptimal : Coupling.energy B δ = (pencilEnergy θ : EReal)) :
+    6 ∣ Module.finrank ℚ K := by
+  exact pencil_energy_containing_field_degree K hθ
+    (pencil_energy_mem_field_of_stationary K B δ p θ hBnonneg hB hδ hp hs hoptimal)
+
+/-- A finite optimal physical coupling forces its optimal value into any
+    intermediate field containing its cells. Rationality of the charge is
+    explicit and implies field membership without a separate hypothesis. -/
+theorem pencil_energy_mem_field_of_finite_optimal
+    (K : IntermediateField ℚ ℝ) (B : Weights) (δ : Potential) (θ : ℝ)
+    (hB : Feasible B)
+    (hBfield : ∀ l i j k, B l i j k ∈ K)
+    (hδcenter : centered δ)
+    (hδrat : ∀ t i, ∃ a : ℚ, (a : ℝ) = δ t i)
+    (hoptimal : Coupling.energy B δ = (pencilEnergy θ : EReal)) :
+    pencilEnergy θ ∈ K := by
+  have hfinite : Coupling.energy B δ ≠ ⊤ := by
+    rw [hoptimal]
+    exact EReal.coe_ne_top _
+  obtain ⟨p,hp,hs⟩ := finite_energy_has_stationary_potential B δ hB hδcenter hfinite
+  have hδfield : ∀ t i, δ t i ∈ K := by
+    intro t i
+    obtain ⟨a,ha⟩ := hδrat t i
+    rw [← ha]
+    exact K.algebraMap_mem a
+  exact pencil_energy_mem_field_of_stationary K B δ p θ hB.1 hBfield hδfield
+    hp hs hoptimal
+
+theorem degree_six_dvd_optimal_coupling_field
+    (K : IntermediateField ℚ ℝ) [FiniteDimensional ℚ K]
+    (B : Weights) (δ : Potential) (θ : ℝ)
+    (hθ : thetaPoly.aeval θ = 0)
+    (hB : Feasible B)
+    (hBfield : ∀ l i j k, B l i j k ∈ K)
+    (hδcenter : centered δ)
+    (hδrat : ∀ t i, ∃ a : ℚ, (a : ℝ) = δ t i)
+    (hoptimal : Coupling.energy B δ = (pencilEnergy θ : EReal)) :
+    6 ∣ Module.finrank ℚ K := by
+  exact pencil_energy_containing_field_degree K hθ
+    (pencil_energy_mem_field_of_finite_optimal K B δ θ hB hBfield hδcenter
+      hδrat hoptimal)
+
+/-- A coupling attaining the D6 degree-six optimum cannot have all cells
+    rational. The profile charge may be any rational centered charge. -/
+theorem optimal_coupling_has_irrational_cell
+    (B : Weights) (δ : Potential) (θ : ℝ)
+    (hθ : thetaPoly.aeval θ = 0)
+    (hB : Feasible B)
+    (hδcenter : centered δ)
+    (hδrat : ∀ t i, ∃ a : ℚ, (a : ℝ) = δ t i)
+    (hoptimal : Coupling.energy B δ = (pencilEnergy θ : EReal)) :
+    ∃ l i j k, ¬∃ a : ℚ, (a : ℝ) = B l i j k := by
+  by_contra hn
+  push Not at hn
+  have hBfield : ∀ l i j k, B l i j k ∈ (⊥ : IntermediateField ℚ ℝ) := by
+    intro l i j k
+    obtain ⟨a,ha⟩ := hn l i j k
+    rw [←ha]
+    exact IntermediateField.algebraMap_mem _ a
+  have hmem := pencil_energy_mem_field_of_finite_optimal
+    (⊥ : IntermediateField ℚ ℝ) B δ θ hB hBfield hδcenter hδrat hoptimal
+  obtain ⟨a,ha⟩ := IntermediateField.mem_bot.mp hmem
+  exact (pencil_energy_irrational hθ).ne_rat a ha.symm
+
+end DegreeSix.Arithmetic

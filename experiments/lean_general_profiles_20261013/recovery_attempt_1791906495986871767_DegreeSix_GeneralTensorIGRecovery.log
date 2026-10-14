@@ -1,0 +1,22 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRecovery.lean:272:49: error: unsolved goals
+m T q₀ P₀ M n : ℕ
+A₀ H K : IntegerTensor m T
+B₀ B : RealTensor m T
+hH : ∀ (e : Cell m T), ↑(H e) = ↑P₀ * B₀ e
+hK : ∀ (e : Cell m T), ↑(K e) = ↑(P₀ * M) * B e
+e : Cell m T
+⊢ ↑(A₀ e) + ↑(n % M) * ↑P₀ * B₀ e - ↑(n % M) * ↑P₀ * B e - ↑P₀ * ↑(n / M) * B e * ↑M + ↑(n / M) * ↑(P₀ * M) * B e -
+      B e * ↑q₀ =
+    ↑(A₀ e) + ↑(n % M) * ↑P₀ * B₀ e - ↑(n % M) * ↑P₀ * B e - B e * ↑q₀
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRecovery.lean:280:44: warning: Variable name `q₀` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q₀
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

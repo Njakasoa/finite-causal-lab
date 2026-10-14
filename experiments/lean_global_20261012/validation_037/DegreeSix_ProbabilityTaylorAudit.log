@@ -1,0 +1,372 @@
+DegreeSix.ProbabilityCalculus.second_order_segment_lagrange (f : ℝ → ℝ) (hf : ContDiffOn ℝ 3 f (Set.Icc 0 1))
+  (h0 : ContDiffAt ℝ 2 f 0) : ∃ u ∈ Set.Ioo 0 1, f 1 - f 0 - deriv f 0 - deriv (deriv f) 0 / 2 = iteratedDeriv 3 f u / 6
+'DegreeSix.ProbabilityCalculus.second_order_segment_lagrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.cell_objective_cont_diff_at (n : WithTop ℕ∞) (e : DegreeSix.Tensor.Cell)
+  {p : DegreeSix.Coupling.Potential} (hp : p ∈ DegreeSix.Tensor.probabilityPositive) :
+  ContDiffAt ℝ n (fun z => DegreeSix.ProbabilityCalculus.cubeMonomial ((DegreeSix.Tensor.cellProjection e) z)) p
+'DegreeSix.Tensor.cell_objective_cont_diff_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_objective_cont_diff_at (n : WithTop ℕ∞) (A : DegreeSix.Tensor.RealTensor)
+  {p : DegreeSix.Coupling.Potential} (hp : p ∈ DegreeSix.Tensor.probabilityPositive) :
+  ContDiffAt ℝ n (DegreeSix.Tensor.probabilityObjective A) p
+'DegreeSix.Tensor.probability_objective_cont_diff_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_objective_cont_diff_on (n : WithTop ℕ∞) (A : DegreeSix.Tensor.RealTensor) :
+  ContDiffOn ℝ n (DegreeSix.Tensor.probabilityObjective A) DegreeSix.Tensor.probabilityPositive
+'DegreeSix.Tensor.probability_objective_cont_diff_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_line_apply (p d : DegreeSix.Coupling.Potential) (u : ℝ) (r : Fin 3)
+  (i : DegreeSix.Coupling.Labels) : DegreeSix.Tensor.probabilityLine p d u r i = p r i + u * d r i
+'DegreeSix.Tensor.probability_line_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_line_zero (p d : DegreeSix.Coupling.Potential) : DegreeSix.Tensor.probabilityLine p d 0 = p
+'DegreeSix.Tensor.probability_line_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_line_chord_one (p₀ p₁ : DegreeSix.Coupling.Potential) :
+  DegreeSix.Tensor.probabilityLine p₀ (p₁ - p₀) 1 = p₁
+'DegreeSix.Tensor.probability_line_chord_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_line_has_deriv (p d : DegreeSix.Coupling.Potential) (u : ℝ) :
+  HasDerivAt (DegreeSix.Tensor.probabilityLine p d) d u
+'DegreeSix.Tensor.probability_line_has_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_line_cont_diff (n : WithTop ℕ∞) (p d : DegreeSix.Coupling.Potential) :
+  ContDiff ℝ n (DegreeSix.Tensor.probabilityLine p d)
+'DegreeSix.Tensor.probability_line_cont_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_chord_lower {p₀ p₁ : DegreeSix.Coupling.Potential} {a u : ℝ}
+  (h₀ : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), a ≤ p₀ r i)
+  (h₁ : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), a ≤ p₁ r i) (hu : u ∈ Set.Icc 0 1) (r : Fin 3)
+  (i : DegreeSix.Coupling.Labels) : a ≤ DegreeSix.Tensor.probabilityLine p₀ (p₁ - p₀) u r i
+'DegreeSix.Tensor.probability_chord_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_chord_upper {p₀ p₁ : DegreeSix.Coupling.Potential} {b u : ℝ}
+  (h₀ : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), p₀ r i ≤ b)
+  (h₁ : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), p₁ r i ≤ b) (hu : u ∈ Set.Icc 0 1) (r : Fin 3)
+  (i : DegreeSix.Coupling.Labels) : DegreeSix.Tensor.probabilityLine p₀ (p₁ - p₀) u r i ≤ b
+'DegreeSix.Tensor.probability_chord_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_chord_mem {p₀ p₁ : DegreeSix.Coupling.Potential}
+  (h₀ : p₀ ∈ DegreeSix.Tensor.probabilityDomain) (h₁ : p₁ ∈ DegreeSix.Tensor.probabilityDomain) {u : ℝ}
+  (hu : u ∈ Set.Icc 0 1) : DegreeSix.Tensor.probabilityLine p₀ (p₁ - p₀) u ∈ DegreeSix.Tensor.probabilityDomain
+'DegreeSix.Tensor.probability_chord_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_domain_coordinate_upper {p : DegreeSix.Coupling.Potential}
+  (hp : p ∈ DegreeSix.Tensor.probabilityDomain) (r : Fin 3) (i : DegreeSix.Coupling.Labels) : p r i ≤ 1
+'DegreeSix.Tensor.probability_domain_coordinate_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_line_positive_eventually (p d : DegreeSix.Coupling.Potential) {u : ℝ}
+  (hp : DegreeSix.Tensor.probabilityLine p d u ∈ DegreeSix.Tensor.probabilityPositive) :
+  ∀ᶠ (v : ℝ) in nhds u, DegreeSix.Tensor.probabilityLine p d v ∈ DegreeSix.Tensor.probabilityPositive
+'DegreeSix.Tensor.probability_line_positive_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_path_cont_diff_at (n : WithTop ℕ∞) (A : DegreeSix.Tensor.RealTensor)
+  (p d : DegreeSix.Coupling.Potential) {u : ℝ}
+  (hp : DegreeSix.Tensor.probabilityLine p d u ∈ DegreeSix.Tensor.probabilityPositive) :
+  ContDiffAt ℝ n (DegreeSix.Tensor.probabilityPath A p d) u
+'DegreeSix.Tensor.probability_path_cont_diff_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_path_has_deriv (A : DegreeSix.Tensor.RealTensor) (p d : DegreeSix.Coupling.Potential)
+  {u : ℝ} (hp : DegreeSix.Tensor.probabilityLine p d u ∈ DegreeSix.Tensor.probabilityPositive) :
+  HasDerivAt (DegreeSix.Tensor.probabilityPath A p d) (DegreeSix.Tensor.probabilityPathFirst A p d u) u
+'DegreeSix.Tensor.probability_path_has_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_path_first_has_deriv (A : DegreeSix.Tensor.RealTensor) (p d : DegreeSix.Coupling.Potential)
+  {u : ℝ} (hp : DegreeSix.Tensor.probabilityLine p d u ∈ DegreeSix.Tensor.probabilityPositive) :
+  HasDerivAt (DegreeSix.Tensor.probabilityPathFirst A p d) (DegreeSix.Tensor.probabilityPathSecond A p d u) u
+'DegreeSix.Tensor.probability_path_first_has_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_path_second_has_deriv (A : DegreeSix.Tensor.RealTensor)
+  (p d : DegreeSix.Coupling.Potential) {u : ℝ}
+  (hp : DegreeSix.Tensor.probabilityLine p d u ∈ DegreeSix.Tensor.probabilityPositive) :
+  HasDerivAt (DegreeSix.Tensor.probabilityPathSecond A p d) (DegreeSix.Tensor.probabilityPathThird A p d u) u
+'DegreeSix.Tensor.probability_path_second_has_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_path_deriv (A : DegreeSix.Tensor.RealTensor) (p d : DegreeSix.Coupling.Potential) {u : ℝ}
+  (hp : DegreeSix.Tensor.probabilityLine p d u ∈ DegreeSix.Tensor.probabilityPositive) :
+  deriv (DegreeSix.Tensor.probabilityPath A p d) u = DegreeSix.Tensor.probabilityPathFirst A p d u
+'DegreeSix.Tensor.probability_path_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_path_second_deriv (A : DegreeSix.Tensor.RealTensor) (p d : DegreeSix.Coupling.Potential)
+  {u : ℝ} (hp : DegreeSix.Tensor.probabilityLine p d u ∈ DegreeSix.Tensor.probabilityPositive) :
+  deriv (deriv (DegreeSix.Tensor.probabilityPath A p d)) u = DegreeSix.Tensor.probabilityPathSecond A p d u
+'DegreeSix.Tensor.probability_path_second_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_path_third_iterated_deriv (A : DegreeSix.Tensor.RealTensor)
+  (p d : DegreeSix.Coupling.Potential) {u : ℝ}
+  (hp : DegreeSix.Tensor.probabilityLine p d u ∈ DegreeSix.Tensor.probabilityPositive) :
+  iteratedDeriv 3 (DegreeSix.Tensor.probabilityPath A p d) u = DegreeSix.Tensor.probabilityPathThird A p d u
+'DegreeSix.Tensor.probability_path_third_iterated_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_taylor_lagrange (A : DegreeSix.Tensor.RealTensor) {p₀ p₁ : DegreeSix.Coupling.Potential}
+  {a : ℝ} (ha : 0 < a) (h₀ : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), a ≤ p₀ r i)
+  (h₁ : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), a ≤ p₁ r i) :
+  ∃ u ∈ Set.Ioo 0 1,
+    DegreeSix.Tensor.probabilityTaylorRemainder A p₀ (p₁ - p₀) =
+      DegreeSix.Tensor.probabilityPathThird A p₀ (p₁ - p₀) u / 6
+'DegreeSix.Tensor.probability_taylor_lagrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_third_evaluation_bound (A : DegreeSix.Tensor.RealTensor)
+  (hA : ∀ (e : DegreeSix.Tensor.Cell), 0 ≤ A e) {a : ℝ} (ha : 0 < a) {p : DegreeSix.Coupling.Potential}
+  (hl : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), a ≤ p r i)
+  (hu : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), p r i ≤ 1) (d : DegreeSix.Coupling.Potential) :
+  |(((DegreeSix.Tensor.probabilityThird A p) d) d) d| ≤ 10 * DegreeSix.Tensor.mass A / a ^ 3 * ‖d‖ ^ 3
+'DegreeSix.Tensor.probability_third_evaluation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_taylor_remainder_bound (A : DegreeSix.Tensor.RealTensor)
+  (hA : ∀ (e : DegreeSix.Tensor.Cell), 0 ≤ A e) {a : ℝ} (ha : 0 < a) {p₀ p₁ : DegreeSix.Coupling.Potential}
+  (h₀ : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), a ≤ p₀ r i)
+  (h₁ : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), a ≤ p₁ r i)
+  (u₀ : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), p₀ r i ≤ 1)
+  (u₁ : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), p₁ r i ≤ 1) :
+  |DegreeSix.Tensor.probabilityTaylorRemainder A p₀ (p₁ - p₀)| ≤
+    5 * DegreeSix.Tensor.mass A / (3 * a ^ 3) * ‖p₁ - p₀‖ ^ 3
+'DegreeSix.Tensor.probability_taylor_remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_simplex_taylor_bound (A : DegreeSix.Tensor.RealTensor)
+  (hA : ∀ (e : DegreeSix.Tensor.Cell), 0 ≤ A e) {a : ℝ} (ha : 0 < a) {p₀ p₁ : DegreeSix.Coupling.Potential}
+  (hp₀ : p₀ ∈ DegreeSix.Tensor.probabilityDomain) (hp₁ : p₁ ∈ DegreeSix.Tensor.probabilityDomain)
+  (h₀ : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), a ≤ p₀ r i)
+  (h₁ : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), a ≤ p₁ r i) :
+  |DegreeSix.Tensor.probabilityTaylorRemainder A p₀ (p₁ - p₀)| ≤
+    5 * DegreeSix.Tensor.mass A / (3 * a ^ 3) * ‖p₁ - p₀‖ ^ 3
+'DegreeSix.Tensor.probability_simplex_taylor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_displacement_norm_le (p y : DegreeSix.Coupling.Potential) :
+  ‖DegreeSix.Tensor.cubeCoordinates p - DegreeSix.Tensor.cubeCoordinates y‖ ≤
+    √(DegreeSix.Tensor.squaredDisplacement p y)
+'DegreeSix.Tensor.probability_displacement_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.central_maximizer_probability_interior (q : ℕ) (hq : 6 ≤ q) (B : DegreeSix.Coupling.Weights)
+  (hn : ∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B l i j k)
+  (hs : ∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), ¬DegreeSix.Coupling.allowed l i j k → B l i j k = 0)
+  (hm :
+    ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+      DegreeSix.Coupling.margin B 0 r i + DegreeSix.Coupling.margin B 1 r i =
+        ↑q + ↑(DegreeSix.Coupling.highIndicator r i))
+  {κ R : ℝ} (hκ : 0 < κ) (hR : 0 ≤ R)
+  (hl : ∀ (e : DegreeSix.Tensor.Cell), DegreeSix.Tensor.centralCell e → κ * ↑q ≤ DegreeSix.Tensor.mergedTensor B e)
+  (hd :
+    ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+      |DegreeSix.Coupling.margin B 0 r i - DegreeSix.Coupling.relaxedDegree (↑q) r i| ≤ R)
+  (hsmall : DegreeSix.Tensor.localizationConstant κ R / ↑q ^ 4 < 1 / 4096) {p : DegreeSix.Coupling.Potential}
+  (hp : p ∈ DegreeSix.Tensor.unitDomain)
+  (hmax :
+    DegreeSix.Tensor.evaluate (DegreeSix.Tensor.mergedTensor B) p =
+      DegreeSix.Tensor.norm (DegreeSix.Tensor.mergedTensor B))
+  (r : Fin 3) (i : DegreeSix.Coupling.Labels) : 1 / 64 < DegreeSix.Tensor.cubeCoordinates p r i
+'DegreeSix.Tensor.central_maximizer_probability_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.central_maximizer_probability_norm_bound (q : ℕ) (hq : 6 ≤ q) (B : DegreeSix.Coupling.Weights)
+  (hn : ∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B l i j k)
+  (hs : ∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), ¬DegreeSix.Coupling.allowed l i j k → B l i j k = 0)
+  (hm :
+    ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+      DegreeSix.Coupling.margin B 0 r i + DegreeSix.Coupling.margin B 1 r i =
+        ↑q + ↑(DegreeSix.Coupling.highIndicator r i))
+  {κ R : ℝ} (hκ : 0 < κ) (hR : 0 ≤ R)
+  (hl : ∀ (e : DegreeSix.Tensor.Cell), DegreeSix.Tensor.centralCell e → κ * ↑q ≤ DegreeSix.Tensor.mergedTensor B e)
+  (hd :
+    ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+      |DegreeSix.Coupling.margin B 0 r i - DegreeSix.Coupling.relaxedDegree (↑q) r i| ≤ R)
+  {p : DegreeSix.Coupling.Potential} (hp : p ∈ DegreeSix.Tensor.unitDomain)
+  (hmax :
+    DegreeSix.Tensor.evaluate (DegreeSix.Tensor.mergedTensor B) p =
+      DegreeSix.Tensor.norm (DegreeSix.Tensor.mergedTensor B)) :
+  ‖DegreeSix.Tensor.cubeCoordinates p - DegreeSix.Tensor.referenceProbability q‖ ≤
+    √(DegreeSix.Tensor.localizationConstant κ R) / ↑q ^ 2
+'DegreeSix.Tensor.central_maximizer_probability_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.localization_scale_tendsto (κ R : ℝ) :
+  Filter.Tendsto (fun q => DegreeSix.Tensor.localizationConstant κ R / ↑q ^ 4) Filter.atTop (nhds 0)
+'DegreeSix.Tensor.localization_scale_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.central_maximizer_eventually_interior.{u_1} {ι : Type u_1} {l : Filter ι} (q : ι → ℕ)
+  (hq : Filter.Tendsto q l Filter.atTop) (B : ι → DegreeSix.Coupling.Weights) (p : ι → DegreeSix.Coupling.Potential)
+  {κ R : ℝ} (hκ : 0 < κ) (hR : 0 ≤ R)
+  (hn : ∀ᶠ (n : ι) in l, ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B n a i j k)
+  (hs :
+    ∀ᶠ (n : ι) in l,
+      ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), ¬DegreeSix.Coupling.allowed a i j k → B n a i j k = 0)
+  (hm :
+    ∀ᶠ (n : ι) in l,
+      ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+        DegreeSix.Coupling.margin (B n) 0 r i + DegreeSix.Coupling.margin (B n) 1 r i =
+          ↑(q n) + ↑(DegreeSix.Coupling.highIndicator r i))
+  (hl :
+    ∀ᶠ (n : ι) in l,
+      ∀ (e : DegreeSix.Tensor.Cell),
+        DegreeSix.Tensor.centralCell e → κ * ↑(q n) ≤ DegreeSix.Tensor.mergedTensor (B n) e)
+  (hd :
+    ∀ᶠ (n : ι) in l,
+      ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+        |DegreeSix.Coupling.margin (B n) 0 r i - DegreeSix.Coupling.relaxedDegree (↑(q n)) r i| ≤ R)
+  (hp : ∀ᶠ (n : ι) in l, p n ∈ DegreeSix.Tensor.unitDomain)
+  (hmax :
+    ∀ᶠ (n : ι) in l,
+      DegreeSix.Tensor.evaluate (DegreeSix.Tensor.mergedTensor (B n)) (p n) =
+        DegreeSix.Tensor.norm (DegreeSix.Tensor.mergedTensor (B n))) :
+  ∀ᶠ (n : ι) in l, ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 1 / 64 < DegreeSix.Tensor.cubeCoordinates (p n) r i
+'DegreeSix.Tensor.central_maximizer_eventually_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.potential_coordinate_abs_le_norm (h : DegreeSix.Coupling.Potential) (r : Fin 3)
+  (i : DegreeSix.Coupling.Labels) : |h r i| ≤ ‖h‖
+'DegreeSix.Tensor.potential_coordinate_abs_le_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_trial_normalized (q : ℕ) (hq : 6 ≤ q) (h : DegreeSix.Coupling.Potential)
+  (hh : DegreeSix.Coupling.centered h) (r : Fin 3) : ∑ i, DegreeSix.Tensor.referenceTrial q h r i = 1
+'DegreeSix.Tensor.reference_trial_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_trial_lower (q : ℕ) (hq : 6 ≤ q) (h : DegreeSix.Coupling.Potential)
+  (hsmall : (↑q)⁻¹ ^ 2 * ‖h‖ ≤ 1 / 64) (r : Fin 3) (i : DegreeSix.Coupling.Labels) :
+  1 / 64 ≤ DegreeSix.Tensor.referenceTrial q h r i
+'DegreeSix.Tensor.reference_trial_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_trial_mem (q : ℕ) (hq : 6 ≤ q) (h : DegreeSix.Coupling.Potential)
+  (hh : DegreeSix.Coupling.centered h) (hsmall : (↑q)⁻¹ ^ 2 * ‖h‖ ≤ 1 / 64) :
+  DegreeSix.Tensor.referenceTrial q h ∈ DegreeSix.Tensor.probabilityDomain
+'DegreeSix.Tensor.reference_trial_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_trial_displacement_norm (q : ℕ) (h : DegreeSix.Coupling.Potential) :
+  ‖DegreeSix.Tensor.referenceTrial q h - DegreeSix.Tensor.referenceProbability q‖ = (↑q)⁻¹ ^ 2 * ‖h‖
+'DegreeSix.Tensor.reference_trial_displacement_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_trial_scale_tendsto (h : DegreeSix.Coupling.Potential) :
+  Filter.Tendsto (fun q => (↑q)⁻¹ ^ 2 * ‖h‖) Filter.atTop (nhds 0)
+'DegreeSix.Tensor.reference_trial_scale_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_trial_eventually_admissible (h : DegreeSix.Coupling.Potential)
+  (hh : DegreeSix.Coupling.centered h) :
+  ∀ᶠ (q : ℕ) in Filter.atTop,
+    DegreeSix.Tensor.referenceTrial q h ∈ DegreeSix.Tensor.probabilityDomain ∧
+      ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+        1 / 64 ≤ DegreeSix.Tensor.referenceTrial q h r i ∧ DegreeSix.Tensor.referenceTrial q h r i ≤ 1
+'DegreeSix.Tensor.reference_trial_eventually_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.scaled_cubic_remainder_identity {q a : ℝ} (hq : q ≠ 0) (ha : a ≠ 0) (H : ℝ) :
+  q ^ 3 * (5 * (16 * q + 10) / (3 * a ^ 3) * (H / q ^ 2) ^ 3) = 5 * H ^ 3 / (3 * a ^ 3) * (16 * q⁻¹ ^ 2 + 10 * q⁻¹ ^ 3)
+'DegreeSix.Tensor.scaled_cubic_remainder_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_scaled_taylor_remainder_limit.{u_1} {ι : Type u_1} {l : Filter ι} (q : ι → ℕ)
+  (hq : Filter.Tendsto q l Filter.atTop) (A : ι → DegreeSix.Tensor.RealTensor)
+  (p₀ p₁ : ι → DegreeSix.Coupling.Potential) {a H : ℝ} (ha : 0 < a)
+  (hn : ∀ᶠ (n : ι) in l, ∀ (e : DegreeSix.Tensor.Cell), 0 ≤ A n e)
+  (hm : ∀ᶠ (n : ι) in l, DegreeSix.Tensor.mass (A n) = 16 * ↑(q n) + 10)
+  (hl₀ : ∀ᶠ (n : ι) in l, ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), a ≤ p₀ n r i)
+  (hl₁ : ∀ᶠ (n : ι) in l, ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), a ≤ p₁ n r i)
+  (hu₀ : ∀ᶠ (n : ι) in l, ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), p₀ n r i ≤ 1)
+  (hu₁ : ∀ᶠ (n : ι) in l, ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), p₁ n r i ≤ 1)
+  (hd : ∀ᶠ (n : ι) in l, ‖p₁ n - p₀ n‖ ≤ H / ↑(q n) ^ 2) :
+  Filter.Tendsto (fun n => ↑(q n) ^ 3 * DegreeSix.Tensor.probabilityTaylorRemainder (A n) (p₀ n) (p₁ n - p₀ n)) l
+    (nhds 0)
+'DegreeSix.Tensor.probability_scaled_taylor_remainder_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.central_maximizer_taylor_remainder_limit.{u_1} {ι : Type u_1} {l : Filter ι} (q : ι → ℕ)
+  (hq : Filter.Tendsto q l Filter.atTop) (B : ι → DegreeSix.Coupling.Weights) (p : ι → DegreeSix.Coupling.Potential)
+  {κ R : ℝ} (hκ : 0 < κ) (hR : 0 ≤ R)
+  (hn : ∀ᶠ (n : ι) in l, ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B n a i j k)
+  (hs :
+    ∀ᶠ (n : ι) in l,
+      ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), ¬DegreeSix.Coupling.allowed a i j k → B n a i j k = 0)
+  (hm :
+    ∀ᶠ (n : ι) in l,
+      ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+        DegreeSix.Coupling.margin (B n) 0 r i + DegreeSix.Coupling.margin (B n) 1 r i =
+          ↑(q n) + ↑(DegreeSix.Coupling.highIndicator r i))
+  (hl :
+    ∀ᶠ (n : ι) in l,
+      ∀ (e : DegreeSix.Tensor.Cell),
+        DegreeSix.Tensor.centralCell e → κ * ↑(q n) ≤ DegreeSix.Tensor.mergedTensor (B n) e)
+  (hd :
+    ∀ᶠ (n : ι) in l,
+      ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+        |DegreeSix.Coupling.margin (B n) 0 r i - DegreeSix.Coupling.relaxedDegree (↑(q n)) r i| ≤ R)
+  (hp : ∀ᶠ (n : ι) in l, p n ∈ DegreeSix.Tensor.unitDomain)
+  (hmax :
+    ∀ᶠ (n : ι) in l,
+      DegreeSix.Tensor.evaluate (DegreeSix.Tensor.mergedTensor (B n)) (p n) =
+        DegreeSix.Tensor.norm (DegreeSix.Tensor.mergedTensor (B n))) :
+  Filter.Tendsto
+    (fun n =>
+      ↑(q n) ^ 3 *
+        DegreeSix.Tensor.probabilityTaylorRemainder (DegreeSix.Tensor.mergedTensor (B n))
+          (DegreeSix.Tensor.referenceProbability (q n))
+          (DegreeSix.Tensor.cubeCoordinates (p n) - DegreeSix.Tensor.referenceProbability (q n)))
+    l (nhds 0)
+'DegreeSix.Tensor.central_maximizer_taylor_remainder_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_trial_taylor_remainder_limit.{u_1} {ι : Type u_1} {l : Filter ι} (q : ι → ℕ)
+  (hq : Filter.Tendsto q l Filter.atTop) (A : ι → DegreeSix.Tensor.RealTensor)
+  (hn : ∀ᶠ (n : ι) in l, ∀ (e : DegreeSix.Tensor.Cell), 0 ≤ A n e)
+  (hm : ∀ᶠ (n : ι) in l, DegreeSix.Tensor.mass (A n) = 16 * ↑(q n) + 10) (h : DegreeSix.Coupling.Potential)
+  (hh : DegreeSix.Coupling.centered h) :
+  Filter.Tendsto
+    (fun n =>
+      ↑(q n) ^ 3 *
+        DegreeSix.Tensor.probabilityTaylorRemainder (A n) (DegreeSix.Tensor.referenceProbability (q n))
+          (DegreeSix.Tensor.referenceTrial (q n) h - DegreeSix.Tensor.referenceProbability (q n)))
+    l (nhds 0)
+'DegreeSix.Tensor.reference_trial_taylor_remainder_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.centered_linear_coordinate_expansion (D : DegreeSix.Coupling.Potential →L[ℝ] ℝ) (c : ℝ)
+  (h : DegreeSix.Coupling.Potential) (hh : DegreeSix.Coupling.centered h) :
+  D h = ∑ r, ∑ i, (D (DegreeSix.Tensor.coordinateBasis r i) - c) * h r i
+'DegreeSix.Tensor.centered_linear_coordinate_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_centered_gradient_limit.{u_1} {ι : Type u_1} {l : Filter ι} (q : ι → ℕ)
+  (hq : Filter.Tendsto q l Filter.atTop) (B : ι → DegreeSix.Coupling.Weights) (δ : DegreeSix.Coupling.Potential)
+  (hs :
+    ∀ᶠ (n : ι) in l,
+      ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), ¬DegreeSix.Coupling.allowed a i j k → B n a i j k = 0)
+  (hm :
+    ∀ᶠ (n : ι) in l,
+      ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+        DegreeSix.Coupling.margin (B n) 0 r i + DegreeSix.Coupling.margin (B n) 1 r i =
+          ↑(q n) + ↑(DegreeSix.Coupling.highIndicator r i))
+  (hδ :
+    ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+      Filter.Tendsto (fun n => DegreeSix.Coupling.margin (B n) 0 r i - DegreeSix.Coupling.relaxedDegree (↑(q n)) r i) l
+        (nhds (δ r i)))
+  (h : DegreeSix.Coupling.Potential) (hh : DegreeSix.Coupling.centered h) :
+  Filter.Tendsto
+    (fun n =>
+      ↑(q n) *
+        (fderiv ℝ (DegreeSix.Tensor.probabilityObjective (DegreeSix.Tensor.mergedTensor (B n)))
+            (DegreeSix.Tensor.referenceProbability (q n)))
+          h)
+    l (nhds (-(15 / 128) * DegreeSix.Coupling.dot δ h))
+'DegreeSix.Tensor.reference_centered_gradient_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_trial_taylor_identity (q : ℕ) (hq : 0 < q) (A : DegreeSix.Tensor.RealTensor)
+  (h : DegreeSix.Coupling.Potential) :
+  ↑q ^ 3 *
+      (DegreeSix.Tensor.probabilityObjective A (DegreeSix.Tensor.referenceTrial q h) -
+        DegreeSix.Tensor.probabilityObjective A (DegreeSix.Tensor.referenceProbability q)) =
+    ↑q * (fderiv ℝ (DegreeSix.Tensor.probabilityObjective A) (DegreeSix.Tensor.referenceProbability q)) h +
+        (↑q)⁻¹ *
+            ((fderiv ℝ (fderiv ℝ (DegreeSix.Tensor.probabilityObjective A)) (DegreeSix.Tensor.referenceProbability q))
+                h)
+              h /
+          2 +
+      ↑q ^ 3 *
+        DegreeSix.Tensor.probabilityTaylorRemainder A (DegreeSix.Tensor.referenceProbability q)
+          (DegreeSix.Tensor.referenceTrial q h - DegreeSix.Tensor.referenceProbability q)
+'DegreeSix.Tensor.reference_trial_taylor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_trial_value_limit.{u_1} {ι : Type u_1} {l : Filter ι} (q : ι → ℕ)
+  (hq : Filter.Tendsto q l Filter.atTop) (B : ι → DegreeSix.Coupling.Weights) (C : DegreeSix.Coupling.Weights)
+  (δ : DegreeSix.Coupling.Potential)
+  (hn : ∀ᶠ (n : ι) in l, ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B n a i j k)
+  (hs :
+    ∀ᶠ (n : ι) in l,
+      ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), ¬DegreeSix.Coupling.allowed a i j k → B n a i j k = 0)
+  (hm :
+    ∀ᶠ (n : ι) in l,
+      ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+        DegreeSix.Coupling.margin (B n) 0 r i + DegreeSix.Coupling.margin (B n) 1 r i =
+          ↑(q n) + ↑(DegreeSix.Coupling.highIndicator r i))
+  (hδ :
+    ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+      Filter.Tendsto (fun n => DegreeSix.Coupling.margin (B n) 0 r i - DegreeSix.Coupling.relaxedDegree (↑(q n)) r i) l
+        (nhds (δ r i)))
+  (hcell :
+    ∀ (e : DegreeSix.Tensor.Cell),
+      Filter.Tendsto (fun n => DegreeSix.Tensor.mergedTensor (B n) e / ↑(q n)) l
+        (nhds (DegreeSix.Tensor.mergedTensor C e)))
+  (h : DegreeSix.Coupling.Potential) (hh : DegreeSix.Coupling.centered h) :
+  Filter.Tendsto
+    (fun n =>
+      ↑(q n) ^ 3 *
+        (DegreeSix.Tensor.probabilityObjective (DegreeSix.Tensor.mergedTensor (B n))
+            (DegreeSix.Tensor.referenceTrial (q n) h) -
+          DegreeSix.Tensor.probabilityObjective (DegreeSix.Tensor.mergedTensor (B n))
+            (DegreeSix.Tensor.referenceProbability (q n))))
+    l (nhds (-(15 / 128) * DegreeSix.Coupling.dot δ h - 8 / 9 * DegreeSix.Coupling.quadratic C h))
+'DegreeSix.Tensor.reference_trial_value_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_trial_energy_limit.{u_1} {ι : Type u_1} {l : Filter ι} (q : ι → ℕ)
+  (hq : Filter.Tendsto q l Filter.atTop) (B : ι → DegreeSix.Coupling.Weights) (C : DegreeSix.Coupling.Weights)
+  (δ : DegreeSix.Coupling.Potential)
+  (hn : ∀ᶠ (n : ι) in l, ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B n a i j k)
+  (hs :
+    ∀ᶠ (n : ι) in l,
+      ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), ¬DegreeSix.Coupling.allowed a i j k → B n a i j k = 0)
+  (hm :
+    ∀ᶠ (n : ι) in l,
+      ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+        DegreeSix.Coupling.margin (B n) 0 r i + DegreeSix.Coupling.margin (B n) 1 r i =
+          ↑(q n) + ↑(DegreeSix.Coupling.highIndicator r i))
+  (hδ :
+    ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+      Filter.Tendsto (fun n => DegreeSix.Coupling.margin (B n) 0 r i - DegreeSix.Coupling.relaxedDegree (↑(q n)) r i) l
+        (nhds (δ r i)))
+  (hcell :
+    ∀ (e : DegreeSix.Tensor.Cell),
+      Filter.Tendsto (fun n => DegreeSix.Tensor.mergedTensor (B n) e / ↑(q n)) l
+        (nhds (DegreeSix.Tensor.mergedTensor C e)))
+  (u : DegreeSix.Coupling.Potential) (hu : DegreeSix.Coupling.centered u) :
+  Filter.Tendsto
+    (fun n =>
+      ↑(q n) ^ 3 *
+        (DegreeSix.Tensor.probabilityObjective (DegreeSix.Tensor.mergedTensor (B n))
+            (DegreeSix.Tensor.referenceTrial (q n) (-(135 / 2048) • u)) -
+          DegreeSix.Tensor.probabilityObjective (DegreeSix.Tensor.mergedTensor (B n))
+            (DegreeSix.Tensor.referenceProbability (q n))))
+    l (nhds (DegreeSix.Coupling.gamma * DegreeSix.Coupling.objective C δ u))
+'DegreeSix.Tensor.reference_trial_energy_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

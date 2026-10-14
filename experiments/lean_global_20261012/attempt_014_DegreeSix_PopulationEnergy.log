@@ -1,0 +1,408 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:76:57: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  average ?g fun x => 1
+in the target expression
+  average (g ((fun i => i) ⟨1, ⋯⟩)) (![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] ((fun i => i) ⟨1, ⋯⟩)) c =
+    ![v 0, fun x => 1, fun x => 1] ((fun i => i) ⟨1, ⋯⟩) c
+
+case «1»
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+hs : Supported g β
+l : Fin 2
+p : Populations.Population I
+m : Populations.Population C := fun t => average (g t) (p t)
+v : Populations.Population C := fun t => average (g t) fun i => p t i ^ 2
+c : C
+hc : count (g ((fun i => i) ⟨1, ⋯⟩)) c ≠ 0
+⊢ average (g ((fun i => i) ⟨1, ⋯⟩)) (![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] ((fun i => i) ⟨1, ⋯⟩)) c =
+    ![v 0, fun x => 1, fun x => 1] ((fun i => i) ⟨1, ⋯⟩) c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:76:57: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  average ?g fun x => 1
+in the target expression
+  average (g ((fun i => i) ⟨2, ⋯⟩)) (![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] ((fun i => i) ⟨2, ⋯⟩)) c =
+    ![v 0, fun x => 1, fun x => 1] ((fun i => i) ⟨2, ⋯⟩) c
+
+case «2»
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+hs : Supported g β
+l : Fin 2
+p : Populations.Population I
+m : Populations.Population C := fun t => average (g t) (p t)
+v : Populations.Population C := fun t => average (g t) fun i => p t i ^ 2
+c : C
+hc : count (g ((fun i => i) ⟨2, ⋯⟩)) c ≠ 0
+⊢ average (g ((fun i => i) ⟨2, ⋯⟩)) (![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] ((fun i => i) ⟨2, ⋯⟩)) c =
+    ![v 0, fun x => 1, fun x => 1] ((fun i => i) ⟨2, ⋯⟩) c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:79:57: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  average ?g fun x => 1
+in the target expression
+  average (g ((fun i => i) ⟨0, ⋯⟩)) (![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] ((fun i => i) ⟨0, ⋯⟩)) c =
+    ![fun x => 1, v 1, fun x => 1] ((fun i => i) ⟨0, ⋯⟩) c
+
+case «0»
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+hs : Supported g β
+l : Fin 2
+p : Populations.Population I
+m : Populations.Population C := fun t => average (g t) (p t)
+v : Populations.Population C := fun t => average (g t) fun i => p t i ^ 2
+h0 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 0 i *
+              ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 1 j *
+            ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![v 0, fun x => 1, fun x => 1] 0 a * ![v 0, fun x => 1, fun x => 1] 1 b *
+            ![v 0, fun x => 1, fun x => 1] 2 c
+c : C
+hc : count (g ((fun i => i) ⟨0, ⋯⟩)) c ≠ 0
+⊢ average (g ((fun i => i) ⟨0, ⋯⟩)) (![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] ((fun i => i) ⟨0, ⋯⟩)) c =
+    ![fun x => 1, v 1, fun x => 1] ((fun i => i) ⟨0, ⋯⟩) c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:79:57: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  average ?g fun x => 1
+in the target expression
+  average (g ((fun i => i) ⟨2, ⋯⟩)) (![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] ((fun i => i) ⟨2, ⋯⟩)) c =
+    ![fun x => 1, v 1, fun x => 1] ((fun i => i) ⟨2, ⋯⟩) c
+
+case «2»
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+hs : Supported g β
+l : Fin 2
+p : Populations.Population I
+m : Populations.Population C := fun t => average (g t) (p t)
+v : Populations.Population C := fun t => average (g t) fun i => p t i ^ 2
+h0 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 0 i *
+              ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 1 j *
+            ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![v 0, fun x => 1, fun x => 1] 0 a * ![v 0, fun x => 1, fun x => 1] 1 b *
+            ![v 0, fun x => 1, fun x => 1] 2 c
+c : C
+hc : count (g ((fun i => i) ⟨2, ⋯⟩)) c ≠ 0
+⊢ average (g ((fun i => i) ⟨2, ⋯⟩)) (![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] ((fun i => i) ⟨2, ⋯⟩)) c =
+    ![fun x => 1, v 1, fun x => 1] ((fun i => i) ⟨2, ⋯⟩) c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:82:57: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  average ?g fun x => 1
+in the target expression
+  average (g ((fun i => i) ⟨0, ⋯⟩)) (![fun x => 1, fun x => 1, fun i => p 2 i ^ 2] ((fun i => i) ⟨0, ⋯⟩)) c =
+    ![fun x => 1, fun x => 1, v 2] ((fun i => i) ⟨0, ⋯⟩) c
+
+case «0»
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+hs : Supported g β
+l : Fin 2
+p : Populations.Population I
+m : Populations.Population C := fun t => average (g t) (p t)
+v : Populations.Population C := fun t => average (g t) fun i => p t i ^ 2
+h0 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 0 i *
+              ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 1 j *
+            ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![v 0, fun x => 1, fun x => 1] 0 a * ![v 0, fun x => 1, fun x => 1] 1 b *
+            ![v 0, fun x => 1, fun x => 1] 2 c
+h1 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 0 i *
+              ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 1 j *
+            ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![fun x => 1, v 1, fun x => 1] 0 a * ![fun x => 1, v 1, fun x => 1] 1 b *
+            ![fun x => 1, v 1, fun x => 1] 2 c
+c : C
+hc : count (g ((fun i => i) ⟨0, ⋯⟩)) c ≠ 0
+⊢ average (g ((fun i => i) ⟨0, ⋯⟩)) (![fun x => 1, fun x => 1, fun i => p 2 i ^ 2] ((fun i => i) ⟨0, ⋯⟩)) c =
+    ![fun x => 1, fun x => 1, v 2] ((fun i => i) ⟨0, ⋯⟩) c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:82:57: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  average ?g fun x => 1
+in the target expression
+  average (g ((fun i => i) ⟨1, ⋯⟩)) (![fun x => 1, fun x => 1, fun i => p 2 i ^ 2] ((fun i => i) ⟨1, ⋯⟩)) c =
+    ![fun x => 1, fun x => 1, v 2] ((fun i => i) ⟨1, ⋯⟩) c
+
+case «1»
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+hs : Supported g β
+l : Fin 2
+p : Populations.Population I
+m : Populations.Population C := fun t => average (g t) (p t)
+v : Populations.Population C := fun t => average (g t) fun i => p t i ^ 2
+h0 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 0 i *
+              ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 1 j *
+            ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![v 0, fun x => 1, fun x => 1] 0 a * ![v 0, fun x => 1, fun x => 1] 1 b *
+            ![v 0, fun x => 1, fun x => 1] 2 c
+h1 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 0 i *
+              ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 1 j *
+            ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![fun x => 1, v 1, fun x => 1] 0 a * ![fun x => 1, v 1, fun x => 1] 1 b *
+            ![fun x => 1, v 1, fun x => 1] 2 c
+c : C
+hc : count (g ((fun i => i) ⟨1, ⋯⟩)) c ≠ 0
+⊢ average (g ((fun i => i) ⟨1, ⋯⟩)) (![fun x => 1, fun x => 1, fun i => p 2 i ^ 2] ((fun i => i) ⟨1, ⋯⟩)) c =
+    ![fun x => 1, fun x => 1, v 2] ((fun i => i) ⟨1, ⋯⟩) c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:85:57: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  average ?g fun x => 1
+in the target expression
+  average (g ((fun i => i) ⟨2, ⋯⟩)) (![p 0, p 1, fun x => 1] ((fun i => i) ⟨2, ⋯⟩)) c =
+    ![m 0, m 1, fun x => 1] ((fun i => i) ⟨2, ⋯⟩) c
+
+case «2»
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+hs : Supported g β
+l : Fin 2
+p : Populations.Population I
+m : Populations.Population C := fun t => average (g t) (p t)
+v : Populations.Population C := fun t => average (g t) fun i => p t i ^ 2
+h0 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 0 i *
+              ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 1 j *
+            ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![v 0, fun x => 1, fun x => 1] 0 a * ![v 0, fun x => 1, fun x => 1] 1 b *
+            ![v 0, fun x => 1, fun x => 1] 2 c
+h1 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 0 i *
+              ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 1 j *
+            ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![fun x => 1, v 1, fun x => 1] 0 a * ![fun x => 1, v 1, fun x => 1] 1 b *
+            ![fun x => 1, v 1, fun x => 1] 2 c
+h2 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun x => 1, fun x => 1, fun i => p 2 i ^ 2] 0 i *
+              ![fun x => 1, fun x => 1, fun i => p 2 i ^ 2] 1 j *
+            ![fun x => 1, fun x => 1, fun i => p 2 i ^ 2] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![fun x => 1, fun x => 1, v 2] 0 a * ![fun x => 1, fun x => 1, v 2] 1 b *
+            ![fun x => 1, fun x => 1, v 2] 2 c
+c : C
+hc : count (g ((fun i => i) ⟨2, ⋯⟩)) c ≠ 0
+⊢ average (g ((fun i => i) ⟨2, ⋯⟩)) (![p 0, p 1, fun x => 1] ((fun i => i) ⟨2, ⋯⟩)) c =
+    ![m 0, m 1, fun x => 1] ((fun i => i) ⟨2, ⋯⟩) c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:88:57: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  average ?g fun x => 1
+in the target expression
+  average (g ((fun i => i) ⟨1, ⋯⟩)) (![p 0, fun x => 1, p 2] ((fun i => i) ⟨1, ⋯⟩)) c =
+    ![m 0, fun x => 1, m 2] ((fun i => i) ⟨1, ⋯⟩) c
+
+case «1»
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+hs : Supported g β
+l : Fin 2
+p : Populations.Population I
+m : Populations.Population C := fun t => average (g t) (p t)
+v : Populations.Population C := fun t => average (g t) fun i => p t i ^ 2
+h0 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 0 i *
+              ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 1 j *
+            ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![v 0, fun x => 1, fun x => 1] 0 a * ![v 0, fun x => 1, fun x => 1] 1 b *
+            ![v 0, fun x => 1, fun x => 1] 2 c
+h1 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 0 i *
+              ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 1 j *
+            ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![fun x => 1, v 1, fun x => 1] 0 a * ![fun x => 1, v 1, fun x => 1] 1 b *
+            ![fun x => 1, v 1, fun x => 1] 2 c
+h2 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun x => 1, fun x => 1, fun i => p 2 i ^ 2] 0 i *
+              ![fun x => 1, fun x => 1, fun i => p 2 i ^ 2] 1 j *
+            ![fun x => 1, fun x => 1, fun i => p 2 i ^ 2] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![fun x => 1, fun x => 1, v 2] 0 a * ![fun x => 1, fun x => 1, v 2] 1 b *
+            ![fun x => 1, fun x => 1, v 2] 2 c
+h01 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![p 0, p 1, fun x => 1] 0 i * ![p 0, p 1, fun x => 1] 1 j *
+            ![p 0, p 1, fun x => 1] 2 k =
+    ∑ a, ∑ b, ∑ c, β l a b c * ![m 0, m 1, fun x => 1] 0 a * ![m 0, m 1, fun x => 1] 1 b * ![m 0, m 1, fun x => 1] 2 c
+c : C
+hc : count (g ((fun i => i) ⟨1, ⋯⟩)) c ≠ 0
+⊢ average (g ((fun i => i) ⟨1, ⋯⟩)) (![p 0, fun x => 1, p 2] ((fun i => i) ⟨1, ⋯⟩)) c =
+    ![m 0, fun x => 1, m 2] ((fun i => i) ⟨1, ⋯⟩) c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:91:57: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  average ?g fun x => 1
+in the target expression
+  average (g ((fun i => i) ⟨0, ⋯⟩)) (![fun x => 1, p 1, p 2] ((fun i => i) ⟨0, ⋯⟩)) c =
+    ![fun x => 1, m 1, m 2] ((fun i => i) ⟨0, ⋯⟩) c
+
+case «0»
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+hs : Supported g β
+l : Fin 2
+p : Populations.Population I
+m : Populations.Population C := fun t => average (g t) (p t)
+v : Populations.Population C := fun t => average (g t) fun i => p t i ^ 2
+h0 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 0 i *
+              ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 1 j *
+            ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![v 0, fun x => 1, fun x => 1] 0 a * ![v 0, fun x => 1, fun x => 1] 1 b *
+            ![v 0, fun x => 1, fun x => 1] 2 c
+h1 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 0 i *
+              ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 1 j *
+            ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![fun x => 1, v 1, fun x => 1] 0 a * ![fun x => 1, v 1, fun x => 1] 1 b *
+            ![fun x => 1, v 1, fun x => 1] 2 c
+h2 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun x => 1, fun x => 1, fun i => p 2 i ^ 2] 0 i *
+              ![fun x => 1, fun x => 1, fun i => p 2 i ^ 2] 1 j *
+            ![fun x => 1, fun x => 1, fun i => p 2 i ^ 2] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![fun x => 1, fun x => 1, v 2] 0 a * ![fun x => 1, fun x => 1, v 2] 1 b *
+            ![fun x => 1, fun x => 1, v 2] 2 c
+h01 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![p 0, p 1, fun x => 1] 0 i * ![p 0, p 1, fun x => 1] 1 j *
+            ![p 0, p 1, fun x => 1] 2 k =
+    ∑ a, ∑ b, ∑ c, β l a b c * ![m 0, m 1, fun x => 1] 0 a * ![m 0, m 1, fun x => 1] 1 b * ![m 0, m 1, fun x => 1] 2 c
+h02 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![p 0, fun x => 1, p 2] 0 i * ![p 0, fun x => 1, p 2] 1 j *
+            ![p 0, fun x => 1, p 2] 2 k =
+    ∑ a, ∑ b, ∑ c, β l a b c * ![m 0, fun x => 1, m 2] 0 a * ![m 0, fun x => 1, m 2] 1 b * ![m 0, fun x => 1, m 2] 2 c
+c : C
+hc : count (g ((fun i => i) ⟨0, ⋯⟩)) c ≠ 0
+⊢ average (g ((fun i => i) ⟨0, ⋯⟩)) (![fun x => 1, p 1, p 2] ((fun i => i) ⟨0, ⋯⟩)) c =
+    ![fun x => 1, m 1, m 2] ((fun i => i) ⟨0, ⋯⟩) c

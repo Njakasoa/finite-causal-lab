@@ -1,0 +1,62 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorWrongMarginGap.lean:23:4: error: linarith failed to find a contradiction
+case h1
+m T : ℕ
+hT : 0 < T
+A : RealTensor m T
+x : Potential m T
+hx : x ∈ unitDomain m T
+R : ℝ
+t : Fin T
+i : Fin m
+hpow : x t i * x t i ^ (T - 1) = x t i ^ T
+a✝ : x t i * modeSlope A x t i - R * x t i ^ T < x t i * (modeSlope A x t i - R * x t i ^ (T - 1))
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorWrongMarginGap.lean:74:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorWrongMarginGap.lean:84:36: error: failed to prove positivity/nonnegativity/nonzeroness
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorWrongMarginGap.lean:87:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorWrongMarginGap.lean:92:8: error: linarith failed to find a contradiction
+m T r : ℕ
+hm : 0 < m
+hT : 0 < T
+hrm : r ≤ m
+A : RealTensor m T
+hA : ∀ (e : Cell m T), 0 ≤ A e
+high : Fin T → Fin m → Bool
+hh : ∀ (t : Fin T), highSize (high t) = r
+k : ℕ
+hk : k < T
+hsupport : ∀ (e : Cell m T), rowHighCount high e ≠ k → rowHighCount high e ≠ k + 1 → A e = 0
+z q ε B : ℝ
+hz : 1 < z
+hε : 0 < ε
+hden : ↑(m - r) + ↑r * z ^ T ≤ B
+hRlow : q + ε ≤ evaluate A (rowScalarPotential high z)
+hRhigh : evaluate A (rowScalarPotential high z) ≤ q + 1 - ε
+t : Fin T
+i : Fin m
+D : ℝ := ↑(m - r) + ↑r * z ^ T
+R : ℝ := evaluate A (rowScalarPotential high z)
+U : ℝ := rowLayerMargin A high k t i * z ^ k + rowLayerMargin A high (k + 1) t i * z ^ (k + 1)
+hz0 : 0 < z
+hD : 0 < D
+hB : 0 < B
+hεdiv : ε / B ≤ ε / D
+h0 : 0 ≤ rowLayerMargin A high k t i
+h1 : 0 ≤ rowLayerMargin A high (k + 1) t i
+hsum : margin A t i = rowLayerMargin A high k t i + rowLayerMargin A high (k + 1) t i
+hweighted :
+  margin (weightedTensor A (rowScalarPotential high z)) t i =
+    (rowLayerMargin A high k t i * z ^ k + rowLayerMargin A high (k + 1) t i * z ^ (k + 1)) / (↑(m - r) + ↑r * z ^ T)
+hpower : rowScalarPotential high z t i ^ T = (if high t i = true then z ^ T else 1) / (↑(m - r) + ↑r * z ^ T)
+hgap :
+  |margin (weightedTensor A (rowScalarPotential high z)) t i - R * rowScalarPotential high z t i ^ T| ≤
+    |modeSlope A (rowScalarPotential high z) t i - R * rowScalarPotential high z t i ^ (T - 1)|
+hi : high t i = true
+hw : margin A t i ≤ q
+hpk : z ^ k ≤ z ^ T
+hpk1 : z ^ (k + 1) ≤ z ^ T
+a✝ : margin A t i * z ^ T < rowLayerMargin A high k t i * z ^ k + rowLayerMargin A high (k + 1) t i * z ^ (k + 1)
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorWrongMarginGap.lean:102:40: error: failed to prove positivity/nonnegativity/nonzeroness

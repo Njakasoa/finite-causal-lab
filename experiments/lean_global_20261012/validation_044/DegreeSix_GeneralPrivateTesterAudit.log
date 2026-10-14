@@ -1,0 +1,556 @@
+@DegreeSix.GeneralCausal.realizationWeight_zero : ∀ {T : ℕ} {A : Type u_1} {O : Type u_2} [inst : Fintype A]
+  (π : DegreeSix.GeneralCausal.Policy T A O) (hk : 0 ≤ T) (h : DegreeSix.GeneralCausal.History A O 0),
+  DegreeSix.GeneralCausal.realizationWeight π 0 hk h = 1
+'DegreeSix.GeneralCausal.realizationWeight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.realizationWeight_snoc : ∀ {T : ℕ} {A : Type u_1} {O : Type u_2} [inst : Fintype A]
+  (π : DegreeSix.GeneralCausal.Policy T A O) (k : ℕ) (hk : k + 1 ≤ T) (h : DegreeSix.GeneralCausal.History A O k)
+  (a : A) (y : O),
+  DegreeSix.GeneralCausal.realizationWeight π (k + 1) hk (Fin.snoc h (a, y)) =
+    DegreeSix.GeneralCausal.realizationWeight π k ⋯ h * (π ⟨k, ⋯⟩ h).weight a
+'DegreeSix.GeneralCausal.realizationWeight_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.environmentWeight_zero : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype O] (M : DegreeSix.GeneralCausal.Machine T L S A O) (i : L) (hk : 0 ≤ T)
+  (h : DegreeSix.GeneralCausal.History A O 0) (s : S),
+  DegreeSix.GeneralCausal.environmentWeight M i 0 hk h s = (M.encode i).weight s
+'DegreeSix.GeneralCausal.environmentWeight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.environmentWeight_snoc : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype O] (M : DegreeSix.GeneralCausal.Machine T L S A O) (i : L) (k : ℕ)
+  (hk : k + 1 ≤ T) (h : DegreeSix.GeneralCausal.History A O k) (a : A) (y : O) (s' : S),
+  DegreeSix.GeneralCausal.environmentWeight M i (k + 1) hk (Fin.snoc h (a, y)) s' =
+    ∑ s, DegreeSix.GeneralCausal.environmentWeight M i k ⋯ h s * (M.transition ⟨k, ⋯⟩ s a).weight (y, s')
+'DegreeSix.GeneralCausal.environmentWeight_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.realizationWeight_nonnegative : ∀ {T : ℕ} {A : Type u_1} {O : Type u_2} [inst : Fintype A]
+  (π : DegreeSix.GeneralCausal.Policy T A O) (k : ℕ) (hk : k ≤ T) (h : DegreeSix.GeneralCausal.History A O k),
+  0 ≤ DegreeSix.GeneralCausal.realizationWeight π k hk h
+'DegreeSix.GeneralCausal.realizationWeight_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.environmentWeight_nonnegative : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype S] [inst_1 : Fintype O] (M : DegreeSix.GeneralCausal.Machine T L S A O) (i : L) (k : ℕ)
+  (hk : k ≤ T) (h : DegreeSix.GeneralCausal.History A O k) (s' : S),
+  0 ≤ DegreeSix.GeneralCausal.environmentWeight M i k hk h s'
+'DegreeSix.GeneralCausal.environmentWeight_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.prefixLaw_factorization : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O] (M : DegreeSix.GeneralCausal.Machine T L S A O)
+  (π : DegreeSix.GeneralCausal.Policy T A O) (i : L) (k : ℕ) (hk : k ≤ T) (h : DegreeSix.GeneralCausal.History A O k)
+  (s' : S),
+  (DegreeSix.GeneralCausal.prefixLaw M π i k hk).weight (h, s') =
+    DegreeSix.GeneralCausal.realizationWeight π k hk h * DegreeSix.GeneralCausal.environmentWeight M i k hk h s'
+'DegreeSix.GeneralCausal.prefixLaw_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.transcriptLaw_factorization : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O]
+  (M : DegreeSix.GeneralCausal.Machine T L S A O) (π : DegreeSix.GeneralCausal.Policy T A O) (i : L)
+  (h : DegreeSix.GeneralCausal.History A O T),
+  (DegreeSix.GeneralCausal.transcriptLaw M π i).weight h =
+    DegreeSix.GeneralCausal.realizationWeight π T ⋯ h * DegreeSix.GeneralCausal.environmentTranscriptWeight M i h
+'DegreeSix.GeneralCausal.transcriptLaw_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.preparationLaw_factorization : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] [inst_3 : Fintype O]
+  (M : DegreeSix.GeneralCausal.Machine T L S A O) (π : DegreeSix.GeneralCausal.Policy T A O)
+  (ρ : DegreeSix.Causal.Distribution L) (h : DegreeSix.GeneralCausal.History A O T),
+  (DegreeSix.GeneralCausal.preparationLaw M π ρ).weight h =
+    DegreeSix.GeneralCausal.realizationWeight π T ⋯ h * DegreeSix.GeneralCausal.environmentPreparationWeight M ρ h
+'DegreeSix.GeneralCausal.preparationLaw_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.historyPrefix_snoc_castSucc : ∀ {A : Type u_1} {O : Type u_2} {k : ℕ}
+  (h : DegreeSix.GeneralCausal.History A O k) (p : A × O) (j : Fin k),
+  DegreeSix.GeneralCausal.historyPrefix (Fin.snoc h p) j.castSucc = DegreeSix.GeneralCausal.historyPrefix h j
+'DegreeSix.GeneralCausal.historyPrefix_snoc_castSucc' depends on axioms: [propext, Quot.sound]
+@DegreeSix.GeneralCausal.historyPrefix_snoc_last : ∀ {A : Type u_1} {O : Type u_2} {k : ℕ}
+  (h : DegreeSix.GeneralCausal.History A O k) (p : A × O),
+  DegreeSix.GeneralCausal.historyPrefix (Fin.snoc h p) (Fin.last k) = h
+'DegreeSix.GeneralCausal.historyPrefix_snoc_last' depends on axioms: [propext, Quot.sound]
+@DegreeSix.GeneralCausal.tableCompatible_zero : ∀ {T : ℕ} {A : Type u_1} {O : Type u_2}
+  (d : DegreeSix.GeneralCausal.DeterministicPolicy T A O) (hk : 0 ≤ T) (h : DegreeSix.GeneralCausal.History A O 0),
+  DegreeSix.GeneralCausal.tableCompatible d 0 hk h
+'DegreeSix.GeneralCausal.tableCompatible_zero' does not depend on any axioms
+@DegreeSix.GeneralCausal.tableCompatible_snoc : ∀ {T : ℕ} {A : Type u_1} {O : Type u_2}
+  (d : DegreeSix.GeneralCausal.DeterministicPolicy T A O) (k : ℕ) (hk : k + 1 ≤ T)
+  (h : DegreeSix.GeneralCausal.History A O k) (a : A) (y : O),
+  DegreeSix.GeneralCausal.tableCompatible d (k + 1) hk (Fin.snoc h (a, y)) ↔
+    DegreeSix.GeneralCausal.tableCompatible d k ⋯ h ∧ d ⟨k, ⋯⟩ h = a
+'DegreeSix.GeneralCausal.tableCompatible_snoc' depends on axioms: [propext, Quot.sound]
+@DegreeSix.GeneralCausal.compatibleWeight_zero : ∀ {T : ℕ} {A : Type u_1} {O : Type u_2} [inst : Fintype A]
+  [inst_1 : Fintype O] (μ : DegreeSix.Causal.Distribution (DegreeSix.GeneralCausal.DeterministicPolicy T A O))
+  (hk : 0 ≤ T) (h : DegreeSix.GeneralCausal.History A O 0), DegreeSix.GeneralCausal.compatibleWeight μ 0 hk h = 1
+'DegreeSix.GeneralCausal.compatibleWeight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.compatibleWeight_snoc : ∀ {T : ℕ} {A : Type u_1} {O : Type u_2} [inst : Fintype A]
+  [inst_1 : Fintype O] (μ : DegreeSix.Causal.Distribution (DegreeSix.GeneralCausal.DeterministicPolicy T A O)) (k : ℕ)
+  (hk : k + 1 ≤ T) (h : DegreeSix.GeneralCausal.History A O k) (a : A) (y : O),
+  DegreeSix.GeneralCausal.compatibleWeight μ (k + 1) hk (Fin.snoc h (a, y)) =
+    DegreeSix.GeneralCausal.compatibleActionWeight μ ⟨k, ⋯⟩ h a
+'DegreeSix.GeneralCausal.compatibleWeight_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.compatibleWeight_nonnegative : ∀ {T : ℕ} {A : Type u_1} {O : Type u_2} [inst : Fintype A]
+  [inst_1 : Fintype O] (μ : DegreeSix.Causal.Distribution (DegreeSix.GeneralCausal.DeterministicPolicy T A O)) (k : ℕ)
+  (hk : k ≤ T) (h : DegreeSix.GeneralCausal.History A O k), 0 ≤ DegreeSix.GeneralCausal.compatibleWeight μ k hk h
+'DegreeSix.GeneralCausal.compatibleWeight_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.compatibleActionWeight_nonnegative : ∀ {T : ℕ} {A : Type u_1} {O : Type u_2} [inst : Fintype A]
+  [inst_1 : Fintype O] (μ : DegreeSix.Causal.Distribution (DegreeSix.GeneralCausal.DeterministicPolicy T A O))
+  (t : Fin T) (h : DegreeSix.GeneralCausal.History A O ↑t) (a : A),
+  0 ≤ DegreeSix.GeneralCausal.compatibleActionWeight μ t h a
+'DegreeSix.GeneralCausal.compatibleActionWeight_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.compatibleActionWeight_le : ∀ {T : ℕ} {A : Type u_1} {O : Type u_2} [inst : Fintype A]
+  [inst_1 : Fintype O] (μ : DegreeSix.Causal.Distribution (DegreeSix.GeneralCausal.DeterministicPolicy T A O))
+  (t : Fin T) (h : DegreeSix.GeneralCausal.History A O ↑t) (a : A),
+  DegreeSix.GeneralCausal.compatibleActionWeight μ t h a ≤ DegreeSix.GeneralCausal.compatibleWeight μ ↑t ⋯ h
+'DegreeSix.GeneralCausal.compatibleActionWeight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.compatibleActionWeight_sum : ∀ {T : ℕ} {A : Type u_1} {O : Type u_2} [inst : Fintype A]
+  [inst_1 : Fintype O] (μ : DegreeSix.Causal.Distribution (DegreeSix.GeneralCausal.DeterministicPolicy T A O))
+  (t : Fin T) (h : DegreeSix.GeneralCausal.History A O ↑t),
+  ∑ a, DegreeSix.GeneralCausal.compatibleActionWeight μ t h a = DegreeSix.GeneralCausal.compatibleWeight μ ↑t ⋯ h
+'DegreeSix.GeneralCausal.compatibleActionWeight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.compatibleWeight_mul_policyFromTables : ∀ {T : ℕ} {A : Type u_1} {O : Type u_2}
+  [inst : Fintype A] [inst_1 : Fintype O]
+  (μ : DegreeSix.Causal.Distribution (DegreeSix.GeneralCausal.DeterministicPolicy T A O)) (a0 : A) (t : Fin T)
+  (h : DegreeSix.GeneralCausal.History A O ↑t) (a : A),
+  DegreeSix.GeneralCausal.compatibleWeight μ ↑t ⋯ h * (DegreeSix.GeneralCausal.policyFromTables μ a0 t h).weight a =
+    DegreeSix.GeneralCausal.compatibleActionWeight μ t h a
+'DegreeSix.GeneralCausal.compatibleWeight_mul_policyFromTables' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.realizationWeight_policyFromTables : ∀ {T : ℕ} {A : Type u_1} {O : Type u_2} [inst : Fintype A]
+  [inst_1 : Fintype O] (μ : DegreeSix.Causal.Distribution (DegreeSix.GeneralCausal.DeterministicPolicy T A O)) (a0 : A)
+  (k : ℕ) (hk : k ≤ T) (h : DegreeSix.GeneralCausal.History A O k),
+  DegreeSix.GeneralCausal.realizationWeight (DegreeSix.GeneralCausal.policyFromTables μ a0) k hk h =
+    DegreeSix.GeneralCausal.compatibleWeight μ k hk h
+'DegreeSix.GeneralCausal.realizationWeight_policyFromTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.realizationWeight_deterministic_eq_indicator : ∀ {T : ℕ} {A : Type u_1} {O : Type u_2}
+  [inst : Fintype A] (d : DegreeSix.GeneralCausal.DeterministicPolicy T A O) (k : ℕ) (hk : k ≤ T)
+  (h : DegreeSix.GeneralCausal.History A O k),
+  DegreeSix.GeneralCausal.realizationWeight (DegreeSix.GeneralCausal.deterministicPolicy d) k hk h =
+    if DegreeSix.GeneralCausal.tableCompatible d k hk h then 1 else 0
+'DegreeSix.GeneralCausal.realizationWeight_deterministic_eq_indicator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.mixedPrefixLaw_factorization : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype A] [inst_1 : Fintype O] [inst_2 : Fintype S]
+  (M : DegreeSix.GeneralCausal.Machine T L S A O)
+  (μ : DegreeSix.Causal.Distribution (DegreeSix.GeneralCausal.DeterministicPolicy T A O)) (i : L) (k : ℕ) (hk : k ≤ T)
+  (h : DegreeSix.GeneralCausal.History A O k) (s : S),
+  (DegreeSix.GeneralCausal.mixedPrefixLaw M μ i k hk).weight (h, s) =
+    DegreeSix.GeneralCausal.compatibleWeight μ k hk h * DegreeSix.GeneralCausal.environmentWeight M i k hk h s
+'DegreeSix.GeneralCausal.mixedPrefixLaw_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.prefixLaw_policyFromTables : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype A] [inst_1 : Fintype O] [inst_2 : Fintype S]
+  (M : DegreeSix.GeneralCausal.Machine T L S A O)
+  (μ : DegreeSix.Causal.Distribution (DegreeSix.GeneralCausal.DeterministicPolicy T A O)) (a0 : A) (i : L) (k : ℕ)
+  (hk : k ≤ T),
+  DegreeSix.GeneralCausal.prefixLaw M (DegreeSix.GeneralCausal.policyFromTables μ a0) i k hk =
+    DegreeSix.GeneralCausal.mixedPrefixLaw M μ i k hk
+'DegreeSix.GeneralCausal.prefixLaw_policyFromTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.mixedTranscriptLaw_factorization : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype A] [inst_1 : Fintype O] [inst_2 : Fintype S]
+  (M : DegreeSix.GeneralCausal.Machine T L S A O)
+  (μ : DegreeSix.Causal.Distribution (DegreeSix.GeneralCausal.DeterministicPolicy T A O)) (i : L)
+  (h : DegreeSix.GeneralCausal.History A O T),
+  (DegreeSix.GeneralCausal.mixedTranscriptLaw M μ i).weight h =
+    DegreeSix.GeneralCausal.compatibleWeight μ T ⋯ h * DegreeSix.GeneralCausal.environmentTranscriptWeight M i h
+'DegreeSix.GeneralCausal.mixedTranscriptLaw_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.transcriptLaw_policyFromTables : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype A] [inst_1 : Fintype O] [inst_2 : Fintype S]
+  (M : DegreeSix.GeneralCausal.Machine T L S A O)
+  (μ : DegreeSix.Causal.Distribution (DegreeSix.GeneralCausal.DeterministicPolicy T A O)) (a0 : A) (i : L),
+  DegreeSix.GeneralCausal.transcriptLaw M (DegreeSix.GeneralCausal.policyFromTables μ a0) i =
+    DegreeSix.GeneralCausal.mixedTranscriptLaw M μ i
+'DegreeSix.GeneralCausal.transcriptLaw_policyFromTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.mixedPreparationLaw_factorization : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype A] [inst_1 : Fintype O] [inst_2 : Fintype L] [inst_3 : Fintype S]
+  (M : DegreeSix.GeneralCausal.Machine T L S A O)
+  (μ : DegreeSix.Causal.Distribution (DegreeSix.GeneralCausal.DeterministicPolicy T A O))
+  (ρ : DegreeSix.Causal.Distribution L) (h : DegreeSix.GeneralCausal.History A O T),
+  (DegreeSix.GeneralCausal.mixedPreparationLaw M μ ρ).weight h =
+    DegreeSix.GeneralCausal.compatibleWeight μ T ⋯ h * DegreeSix.GeneralCausal.environmentPreparationWeight M ρ h
+'DegreeSix.GeneralCausal.mixedPreparationLaw_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.preparationLaw_policyFromTables : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype A] [inst_1 : Fintype O] [inst_2 : Fintype L] [inst_3 : Fintype S]
+  (M : DegreeSix.GeneralCausal.Machine T L S A O)
+  (μ : DegreeSix.Causal.Distribution (DegreeSix.GeneralCausal.DeterministicPolicy T A O)) (a0 : A)
+  (ρ : DegreeSix.Causal.Distribution L),
+  DegreeSix.GeneralCausal.preparationLaw M (DegreeSix.GeneralCausal.policyFromTables μ a0) ρ =
+    DegreeSix.GeneralCausal.mixedPreparationLaw M μ ρ
+'DegreeSix.GeneralCausal.preparationLaw_policyFromTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.finite_product_coordinate_sum : ∀ {N : Type u_1} {A : Type u_2} {J : Type u_3} [Fintype N]
+  [inst : Fintype A] [inst_1 : Fintype J] [inst_2 : DecidableEq N] (p : N → DegreeSix.Causal.Distribution A)
+  (e : J → N),
+  Function.Injective e →
+    ∀ (v : J → A) (n : N),
+      (∑ a, if ∀ (j : J), e j = n → a = v j then (p n).weight a else 0) = ∏ j, if e j = n then (p n).weight (v j) else 1
+'DegreeSix.GeneralCausal.finite_product_coordinate_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.finite_product_cylinder : ∀ {N : Type u_1} {A : Type u_2} {J : Type u_3} [inst : Fintype N]
+  [inst_1 : Fintype A] [inst_2 : Fintype J] [inst_3 : DecidableEq N] (p : N → DegreeSix.Causal.Distribution A)
+  (e : J → N),
+  Function.Injective e →
+    ∀ (v : J → A),
+      (∑ d, if ∀ (j : J), d (e j) = v j then (DegreeSix.GeneralCausal.finiteProductDistribution p).weight d else 0) =
+        ∏ j, (p (e j)).weight (v j)
+'DegreeSix.GeneralCausal.finite_product_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.table_product_distribution_weight : ∀ {T : ℕ} {A : Type u_1} {O : Type u_2} [inst : Fintype A]
+  [inst_1 : Fintype O] (π : DegreeSix.GeneralCausal.Policy T A O)
+  (d : DegreeSix.GeneralCausal.DeterministicPolicy T A O),
+  (DegreeSix.GeneralCausal.tableProductDistribution π).weight d = ∏ n, (π n.fst n.snd).weight (d n.fst n.snd)
+'DegreeSix.GeneralCausal.table_product_distribution_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.table_product_cylinder : ∀ {T : ℕ} {A : Type u_1} {O : Type u_2} {J : Type u_3}
+  [inst : Fintype A] [inst_1 : Fintype O] [inst_2 : Fintype J] (π : DegreeSix.GeneralCausal.Policy T A O)
+  (e : J → DegreeSix.GeneralCausal.DecisionNode T A O),
+  Function.Injective e →
+    ∀ (v : J → A),
+      (∑ d,
+          if ∀ (j : J), d (e j).fst (e j).snd = v j then (DegreeSix.GeneralCausal.tableProductDistribution π).weight d
+          else 0) =
+        ∏ j, (π (e j).fst (e j).snd).weight (v j)
+'DegreeSix.GeneralCausal.table_product_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.visitedDecisionNode_injective : ∀ {T k : ℕ} {A : Type u_1} {O : Type u_2} (hk : k ≤ T)
+  (h : DegreeSix.GeneralCausal.History A O k), Function.Injective (DegreeSix.GeneralCausal.visitedDecisionNode hk h)
+'DegreeSix.GeneralCausal.visitedDecisionNode_injective' does not depend on any axioms
+@DegreeSix.GeneralCausal.realizationWeight_eq_product : ∀ {T : ℕ} {A : Type u_1} {O : Type u_2} [inst : Fintype A]
+  (π : DegreeSix.GeneralCausal.Policy T A O) (k : ℕ) (hk : k ≤ T) (h : DegreeSix.GeneralCausal.History A O k),
+  DegreeSix.GeneralCausal.realizationWeight π k hk h =
+    ∏ j, (π ⟨↑j, ⋯⟩ (DegreeSix.GeneralCausal.historyPrefix h j)).weight (h j).1
+'DegreeSix.GeneralCausal.realizationWeight_eq_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.compatibleWeight_tableProductDistribution : ∀ {T : ℕ} {A : Type u_1} {O : Type u_2}
+  [inst : Fintype A] [inst_1 : Fintype O] (π : DegreeSix.GeneralCausal.Policy T A O) (k : ℕ) (hk : k ≤ T)
+  (h : DegreeSix.GeneralCausal.History A O k),
+  DegreeSix.GeneralCausal.compatibleWeight (DegreeSix.GeneralCausal.tableProductDistribution π) k hk h =
+    DegreeSix.GeneralCausal.realizationWeight π k hk h
+'DegreeSix.GeneralCausal.compatibleWeight_tableProductDistribution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.prefixLaw_eq_tableProductMixture : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O] (π : DegreeSix.GeneralCausal.Policy T A O)
+  (M : DegreeSix.GeneralCausal.Machine T L S A O) (i : L) (k : ℕ) (hk : k ≤ T),
+  DegreeSix.GeneralCausal.prefixLaw M π i k hk =
+    DegreeSix.GeneralCausal.mixedPrefixLaw M (DegreeSix.GeneralCausal.tableProductDistribution π) i k hk
+'DegreeSix.GeneralCausal.prefixLaw_eq_tableProductMixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.transcriptLaw_eq_tableProductMixture : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O] (π : DegreeSix.GeneralCausal.Policy T A O)
+  (M : DegreeSix.GeneralCausal.Machine T L S A O) (i : L),
+  DegreeSix.GeneralCausal.transcriptLaw M π i =
+    DegreeSix.GeneralCausal.mixedTranscriptLaw M (DegreeSix.GeneralCausal.tableProductDistribution π) i
+'DegreeSix.GeneralCausal.transcriptLaw_eq_tableProductMixture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.preparationLaw_eq_tableProductMixture : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] [inst_3 : Fintype O]
+  (π : DegreeSix.GeneralCausal.Policy T A O) (M : DegreeSix.GeneralCausal.Machine T L S A O)
+  (ρ : DegreeSix.Causal.Distribution L),
+  DegreeSix.GeneralCausal.preparationLaw M π ρ =
+    DegreeSix.GeneralCausal.mixedPreparationLaw M (DegreeSix.GeneralCausal.tableProductDistribution π) ρ
+'DegreeSix.GeneralCausal.preparationLaw_eq_tableProductMixture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.CausalMeasure.finite_law_comp_integrable : ∀ {Ω : Type u_1} {D : Type u_2} {X : Type u_3}
+  [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace D] [Fintype D] [MeasurableSingletonClass D] [inst_4 : Fintype X]
+  (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (f : Ω → D),
+  Measurable f →
+    ∀ (K : D → DegreeSix.Causal.Distribution X) (x : X), MeasureTheory.Integrable (fun ω => (K (f ω)).weight x) μ
+'DegreeSix.CausalMeasure.finite_law_comp_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.CausalMeasure.integral_finite_law_eq_mixture : ∀ {Ω : Type u_1} {D : Type u_2} {X : Type u_3}
+  [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace D] [inst_2 : Fintype D] [inst_3 : MeasurableSingletonClass D]
+  [inst_4 : Fintype X] (μ : MeasureTheory.Measure Ω) [inst_5 : MeasureTheory.IsProbabilityMeasure μ] (f : Ω → D)
+  (hf : Measurable f) (K : D → DegreeSix.Causal.Distribution X) (x : X),
+  ∫ (ω : Ω), (K (f ω)).weight x ∂μ =
+    (DegreeSix.Causal.bind (DegreeSix.CausalMeasure.finitePushforward μ f hf) K).weight x
+'DegreeSix.CausalMeasure.integral_finite_law_eq_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.CausalMeasure.integrated_finite_law_mixture : ∀ {Ω : Type u_1} {D : Type u_2} {X : Type u_3}
+  [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace D] [inst_2 : Fintype D] [inst_3 : MeasurableSingletonClass D]
+  [inst_4 : Fintype X] (μ : MeasureTheory.Measure Ω) [inst_5 : MeasureTheory.IsProbabilityMeasure μ] (f : Ω → D)
+  (hf : Measurable f) (K : D → DegreeSix.Causal.Distribution X),
+  DegreeSix.CausalMeasure.integratedFiniteLaw μ f hf K =
+    DegreeSix.Causal.bind (DegreeSix.CausalMeasure.finitePushforward μ f hf) K
+'DegreeSix.CausalMeasure.integrated_finite_law_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.CausalMeasure.integrated_finite_law_bounds : ∀ {Ω : Type u_1} {D : Type u_2} {X : Type u_3}
+  [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace D] [Fintype D] [MeasurableSingletonClass D] [inst_4 : Fintype X]
+  (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (f : Ω → D),
+  Measurable f →
+    ∀ (K : D → DegreeSix.Causal.Distribution X) (x : X),
+      0 ≤ ∫ (ω : Ω), (K (f ω)).weight x ∂μ ∧ ∫ (ω : Ω), (K (f ω)).weight x ∂μ ≤ 1
+'DegreeSix.CausalMeasure.integrated_finite_law_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.CausalMeasure.distributionMeasure_singleton : ∀ {D : Type u_1} [inst : Fintype D]
+  [inst_1 : MeasurableSpace D] [MeasurableSingletonClass D] (ν : DegreeSix.Causal.Distribution D) (d : D),
+  (DegreeSix.CausalMeasure.distributionMeasure ν) {d} = ENNReal.ofReal (ν.weight d)
+'DegreeSix.CausalMeasure.distributionMeasure_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.CausalMeasure.distributionMeasure_real_singleton : ∀ {D : Type u_1} [inst : Fintype D]
+  [inst_1 : MeasurableSpace D] [MeasurableSingletonClass D] (ν : DegreeSix.Causal.Distribution D) (d : D),
+  (DegreeSix.CausalMeasure.distributionMeasure ν).real {d} = ν.weight d
+'DegreeSix.CausalMeasure.distributionMeasure_real_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.CausalMeasure.finitePushforward_distributionMeasure : ∀ {D : Type u_1} [inst : Fintype D]
+  [inst_1 : MeasurableSpace D] [inst_2 : MeasurableSingletonClass D] (ν : DegreeSix.Causal.Distribution D),
+  DegreeSix.CausalMeasure.finitePushforward (DegreeSix.CausalMeasure.distributionMeasure ν) id ⋯ = ν
+'DegreeSix.CausalMeasure.finitePushforward_distributionMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.CausalMeasure.integratedFiniteLaw_distributionMeasure : ∀ {D : Type u_1} {X : Type u_2} [inst : Fintype D]
+  [inst_1 : MeasurableSpace D] [inst_2 : MeasurableSingletonClass D] [inst_3 : Fintype X]
+  (ν : DegreeSix.Causal.Distribution D) (K : D → DegreeSix.Causal.Distribution X),
+  DegreeSix.CausalMeasure.integratedFiniteLaw (DegreeSix.CausalMeasure.distributionMeasure ν) id ⋯ K =
+    DegreeSix.Causal.bind ν K
+'DegreeSix.CausalMeasure.integratedFiniteLaw_distributionMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.measurable_tester_table_measurable : ∀ {T : ℕ} {Ω : Type u_1} {A : Type u_2} {O : Type u_3}
+  [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace A] (τ : DegreeSix.GeneralCausal.MeasurableTester T Ω A O),
+  Measurable τ.decision
+'DegreeSix.GeneralCausal.measurable_tester_table_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.measurable_seed_prefix_integrable : ∀ {T : ℕ} {Ω : Type u_1} {L : Type u_2} {S : Type u_3}
+  {A : Type u_4} {O : Type u_5} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace A] [MeasurableSingletonClass A]
+  [inst_3 : Fintype A] [inst_4 : Fintype O] [inst_5 : Fintype S] (M : DegreeSix.GeneralCausal.Machine T L S A O)
+  (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+  (τ : DegreeSix.GeneralCausal.MeasurableTester T Ω A O) (i : L) (k : ℕ) (hk : k ≤ T)
+  (hs : DegreeSix.GeneralCausal.History A O k × S),
+  MeasureTheory.Integrable
+    (fun ω =>
+      (DegreeSix.GeneralCausal.prefixLaw M (DegreeSix.GeneralCausal.deterministicPolicy (τ.decision ω)) i k hk).weight
+        hs)
+    μ
+'DegreeSix.GeneralCausal.measurable_seed_prefix_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.measurable_seed_prefix_eq_behavioral : ∀ {T : ℕ} {Ω : Type u_1} {L : Type u_2} {S : Type u_3}
+  {A : Type u_4} {O : Type u_5} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace A]
+  [inst_2 : MeasurableSingletonClass A] [inst_3 : Fintype A] [inst_4 : Fintype O] [inst_5 : Fintype S]
+  (M : DegreeSix.GeneralCausal.Machine T L S A O) (μ : MeasureTheory.Measure Ω)
+  [inst_6 : MeasureTheory.IsProbabilityMeasure μ] (τ : DegreeSix.GeneralCausal.MeasurableTester T Ω A O) (a0 : A)
+  (i : L) (k : ℕ) (hk : k ≤ T),
+  DegreeSix.GeneralCausal.measurableSeedPrefixLaw M μ τ i k hk =
+    DegreeSix.GeneralCausal.prefixLaw M (DegreeSix.GeneralCausal.measurableSeedPolicy μ τ a0) i k hk
+'DegreeSix.GeneralCausal.measurable_seed_prefix_eq_behavioral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.measurable_seed_transcript_eq_behavioral : ∀ {T : ℕ} {Ω : Type u_1} {L : Type u_2}
+  {S : Type u_3} {A : Type u_4} {O : Type u_5} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace A]
+  [inst_2 : MeasurableSingletonClass A] [inst_3 : Fintype A] [inst_4 : Fintype O] [inst_5 : Fintype S]
+  (M : DegreeSix.GeneralCausal.Machine T L S A O) (μ : MeasureTheory.Measure Ω)
+  [inst_6 : MeasureTheory.IsProbabilityMeasure μ] (τ : DegreeSix.GeneralCausal.MeasurableTester T Ω A O) (a0 : A)
+  (i : L),
+  DegreeSix.GeneralCausal.measurableSeedTranscriptLaw M μ τ i =
+    DegreeSix.GeneralCausal.transcriptLaw M (DegreeSix.GeneralCausal.measurableSeedPolicy μ τ a0) i
+'DegreeSix.GeneralCausal.measurable_seed_transcript_eq_behavioral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.measurable_seed_transcript_is_prefix_marginal : ∀ {T : ℕ} {Ω : Type u_1} {L : Type u_2}
+  {S : Type u_3} {A : Type u_4} {O : Type u_5} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace A]
+  [inst_2 : MeasurableSingletonClass A] [inst_3 : Fintype A] [inst_4 : Fintype O] [inst_5 : Fintype S]
+  (M : DegreeSix.GeneralCausal.Machine T L S A O) (μ : MeasureTheory.Measure Ω)
+  [inst_6 : MeasureTheory.IsProbabilityMeasure μ] (τ : DegreeSix.GeneralCausal.MeasurableTester T Ω A O) (a0 : A)
+  (i : L),
+  DegreeSix.Causal.map Prod.fst (DegreeSix.GeneralCausal.measurableSeedPrefixLaw M μ τ i T ⋯) =
+    DegreeSix.GeneralCausal.measurableSeedTranscriptLaw M μ τ i
+'DegreeSix.GeneralCausal.measurable_seed_transcript_is_prefix_marginal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.measurable_seed_preparation_eq_behavioral : ∀ {T : ℕ} {Ω : Type u_1} {L : Type u_2}
+  {S : Type u_3} {A : Type u_4} {O : Type u_5} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace A]
+  [inst_2 : MeasurableSingletonClass A] [inst_3 : Fintype A] [inst_4 : Fintype O] [inst_5 : Fintype S]
+  [inst_6 : Fintype L] (M : DegreeSix.GeneralCausal.Machine T L S A O) (μ : MeasureTheory.Measure Ω)
+  [inst_7 : MeasureTheory.IsProbabilityMeasure μ] (τ : DegreeSix.GeneralCausal.MeasurableTester T Ω A O) (a0 : A)
+  (ρ : DegreeSix.Causal.Distribution L),
+  DegreeSix.GeneralCausal.measurableSeedPreparationLaw M μ τ ρ =
+    DegreeSix.GeneralCausal.preparationLaw M (DegreeSix.GeneralCausal.measurableSeedPolicy μ τ a0) ρ
+'DegreeSix.GeneralCausal.measurable_seed_preparation_eq_behavioral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.measurable_seed_preparation_is_mixture : ∀ {T : ℕ} {Ω : Type u_1} {L : Type u_2} {S : Type u_3}
+  {A : Type u_4} {O : Type u_5} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace A]
+  [inst_2 : MeasurableSingletonClass A] [inst_3 : Fintype A] [inst_4 : Fintype O] [inst_5 : Fintype S]
+  [inst_6 : Fintype L] (M : DegreeSix.GeneralCausal.Machine T L S A O) (μ : MeasureTheory.Measure Ω)
+  [inst_7 : MeasureTheory.IsProbabilityMeasure μ] (τ : DegreeSix.GeneralCausal.MeasurableTester T Ω A O) (a0 : A)
+  (ρ : DegreeSix.Causal.Distribution L),
+  DegreeSix.GeneralCausal.measurableSeedPreparationLaw M μ τ ρ =
+    DegreeSix.Causal.bind ρ (DegreeSix.GeneralCausal.measurableSeedTranscriptLaw M μ τ)
+'DegreeSix.GeneralCausal.measurable_seed_preparation_is_mixture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.exists_measurable_seed_common_policy : ∀ {T : ℕ} {Ω : Type u_1} {L : Type u_2} {S : Type u_3}
+  {A : Type u_4} {O : Type u_5} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace A]
+  [inst_2 : MeasurableSingletonClass A] [inst_3 : Fintype A] [inst_4 : Fintype O] [inst_5 : Fintype S]
+  [inst_6 : Fintype L] (μ : MeasureTheory.Measure Ω) [inst_7 : MeasureTheory.IsProbabilityMeasure μ]
+  (τ : DegreeSix.GeneralCausal.MeasurableTester T Ω A O) (a0 : A),
+  ∃ π,
+    (∀ (M : DegreeSix.GeneralCausal.Machine T L S A O) (i : L) (k : ℕ) (hk : k ≤ T),
+        DegreeSix.GeneralCausal.measurableSeedPrefixLaw M μ τ i k hk = DegreeSix.GeneralCausal.prefixLaw M π i k hk) ∧
+      ∀ (M : DegreeSix.GeneralCausal.Machine T L S A O) (ρ : DegreeSix.Causal.Distribution L),
+        DegreeSix.GeneralCausal.measurableSeedPreparationLaw M μ τ ρ = DegreeSix.GeneralCausal.preparationLaw M π ρ
+'DegreeSix.GeneralCausal.exists_measurable_seed_common_policy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.measurable_seed_preparation_error_le_worst : ∀ {T : ℕ} {Ω : Type u_1} {L : Type u_2}
+  {S : Type u_3} {A : Type u_4} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace A]
+  [inst_2 : MeasurableSingletonClass A] [inst_3 : Fintype A] [inst_4 : Fintype S] [inst_5 : Fintype L]
+  (response : L → A → L) (M : DegreeSix.GeneralCausal.Machine T L S A L) (μ : MeasureTheory.Measure Ω)
+  [inst_6 : MeasureTheory.IsProbabilityMeasure μ] (τ : DegreeSix.GeneralCausal.MeasurableTester T Ω A L) (a0 : A)
+  (ρ : DegreeSix.Causal.Distribution L),
+  DegreeSix.Causal.tv (DegreeSix.GeneralCausal.measurableSeedPreparationLaw M μ τ ρ)
+      (DegreeSix.GeneralCausal.measurableSeedPreparationLaw (DegreeSix.GeneralCausal.idealMachine response) μ τ ρ) ≤
+    DegreeSix.GeneralCausal.worstCaseError response M
+'DegreeSix.GeneralCausal.measurable_seed_preparation_error_le_worst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.measurable_seed_table_identity_preparation : ∀ {T : ℕ} {L A : Type u_1} {S : Type u_2}
+  [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] [inst_3 : MeasurableSpace A]
+  [inst_4 : MeasurableSingletonClass A] (M : DegreeSix.GeneralCausal.Machine T L S A L)
+  (ν : DegreeSix.Causal.Distribution (DegreeSix.GeneralCausal.DeterministicPolicy T A L))
+  (ρ : DegreeSix.Causal.Distribution L),
+  DegreeSix.GeneralCausal.measurableSeedPreparationLaw M (DegreeSix.CausalMeasure.distributionMeasure ν)
+      DegreeSix.GeneralCausal.tableIdentityTester ρ =
+    DegreeSix.GeneralCausal.mixedPreparationLaw M ν ρ
+'DegreeSix.GeneralCausal.measurable_seed_table_identity_preparation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.behavioral_measurable_seed_case_error : ∀ {T : ℕ} {L A : Type u_1} {S : Type u_2}
+  [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] [inst_3 : MeasurableSpace A]
+  [inst_4 : MeasurableSingletonClass A] (response : L → A → L) (M : DegreeSix.GeneralCausal.Machine T L S A L)
+  (π : DegreeSix.GeneralCausal.Policy T A L) (ρ : DegreeSix.Causal.Distribution L),
+  DegreeSix.GeneralCausal.measurableSeedCaseError response M
+      (DegreeSix.GeneralCausal.behavioralMeasurableSeedCase π ρ) =
+    DegreeSix.GeneralCausal.preparationError response M π ρ
+'DegreeSix.GeneralCausal.behavioral_measurable_seed_case_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.measurable_seed_case_error_eq_behavioral : ∀ {T : ℕ} {L A : Type u_1} {S : Type u_2}
+  [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] [inst_3 : MeasurableSpace A]
+  [inst_4 : MeasurableSingletonClass A] (response : L → A → L) (M : DegreeSix.GeneralCausal.Machine T L S A L)
+  (c : DegreeSix.GeneralCausal.MeasurableSeedCase T L A) (a0 : A),
+  DegreeSix.GeneralCausal.measurableSeedCaseError response M c =
+    DegreeSix.GeneralCausal.preparationError response M
+      (DegreeSix.GeneralCausal.measurableSeedPolicy c.seedMeasure c.tester a0) c.preparation
+'DegreeSix.GeneralCausal.measurable_seed_case_error_eq_behavioral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.measurable_seed_error_values_eq_behavioral : ∀ {T : ℕ} {L A : Type u_1} {S : Type u_2}
+  [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] [inst_3 : MeasurableSpace A]
+  [inst_4 : MeasurableSingletonClass A] (response : L → A → L) (M : DegreeSix.GeneralCausal.Machine T L S A L) (a0 : A),
+  Set.range (DegreeSix.GeneralCausal.measurableSeedCaseError response M) =
+    Set.range fun rp => DegreeSix.GeneralCausal.preparationError response M rp.2 rp.1
+'DegreeSix.GeneralCausal.measurable_seed_error_values_eq_behavioral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.measurable_seed_worst_case_eq_preparation : ∀ {T : ℕ} {L A : Type u_1} {S : Type u_2}
+  [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] [inst_3 : MeasurableSpace A]
+  [inst_4 : MeasurableSingletonClass A] (response : L → A → L) (M : DegreeSix.GeneralCausal.Machine T L S A L) (a0 : A),
+  DegreeSix.GeneralCausal.measurableSeedWorstCaseError response M =
+    DegreeSix.GeneralCausal.preparationWorstCaseError response M
+'DegreeSix.GeneralCausal.measurable_seed_worst_case_eq_preparation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.measurable_seed_worst_case_eq_point : ∀ {T : ℕ} {L A : Type u_1} {S : Type u_2}
+  [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] [inst_3 : MeasurableSpace A]
+  [inst_4 : MeasurableSingletonClass A] (response : L → A → L) (M : DegreeSix.GeneralCausal.Machine T L S A L) (a0 : A)
+  (i0 : L),
+  DegreeSix.GeneralCausal.measurableSeedWorstCaseError response M = DegreeSix.GeneralCausal.worstCaseError response M
+'DegreeSix.GeneralCausal.measurable_seed_worst_case_eq_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.measurable_seed_worst_case_bounds : ∀ {T : ℕ} {L A : Type u_1} {S : Type u_2}
+  [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] [inst_3 : MeasurableSpace A]
+  [inst_4 : MeasurableSingletonClass A] (response : L → A → L) (M : DegreeSix.GeneralCausal.Machine T L S A L) (a0 : A)
+  (i0 : L),
+  0 ≤ DegreeSix.GeneralCausal.measurableSeedWorstCaseError response M ∧
+    DegreeSix.GeneralCausal.measurableSeedWorstCaseError response M ≤ 1
+'DegreeSix.GeneralCausal.measurable_seed_worst_case_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.measurable_seed_minimax_eq_preparation : ∀ {T : ℕ} {L A : Type u_1} {S : Type u_2}
+  [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] [inst_3 : MeasurableSpace A]
+  [inst_4 : MeasurableSingletonClass A] (response : L → A → L) (a0 : A),
+  DegreeSix.GeneralCausal.measurableSeedMinimaxError response = DegreeSix.GeneralCausal.preparationMinimaxError response
+'DegreeSix.GeneralCausal.measurable_seed_minimax_eq_preparation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.measurable_seed_minimax_eq_point : ∀ {T : ℕ} {L A : Type u_1} {S : Type u_2} [inst : Fintype L]
+  [inst_1 : Fintype S] [inst_2 : Fintype A] [inst_3 : MeasurableSpace A] [inst_4 : MeasurableSingletonClass A]
+  (response : L → A → L) (a0 : A) (i0 : L),
+  DegreeSix.GeneralCausal.measurableSeedMinimaxError response = DegreeSix.GeneralCausal.minimaxError response
+'DegreeSix.GeneralCausal.measurable_seed_minimax_eq_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.measurable_seed_minimax_spectral_formula : ∀ {T : ℕ} {L A : Type u_1} [inst : Fintype L]
+  [inst_1 : Fintype A] [inst_2 : MeasurableSpace A] [inst_3 : MeasurableSingletonClass A] {m q r : ℕ} [Nonempty L],
+  0 < m →
+    2 ≤ T →
+      Fintype.card L = m * q + r →
+        ∀ (response : L → A → L) (a0 : A),
+          (∀ (i : L), response i a0 = i) →
+            DegreeSix.GeneralCausal.measurableSeedMinimaxError response =
+              1 - 1 / DegreeSix.GeneralTensor.integerMinimum m T q r ^ T
+'DegreeSix.GeneralCausal.measurable_seed_minimax_spectral_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.measurable_seed_minimax_attained : ∀ {T : ℕ} {L A : Type u_1} [inst : Fintype L]
+  [inst_1 : Fintype A] [inst_2 : MeasurableSpace A] [inst_3 : MeasurableSingletonClass A] {m q r : ℕ} [Nonempty L],
+  0 < m →
+    2 ≤ T →
+      Fintype.card L = m * q + r →
+        ∀ (response : L → A → L) (a0 : A),
+          (∀ (i : L), response i a0 = i) →
+            ∃ M,
+              DegreeSix.GeneralCausal.measurableSeedWorstCaseError response M =
+                DegreeSix.GeneralCausal.measurableSeedMinimaxError response
+'DegreeSix.GeneralCausal.measurable_seed_minimax_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.exists_rational_machine_near_robust_optimum : ∀ {T m q r : ℕ} {L A : Type u_1}
+  [inst : Fintype L] [inst_1 : Fintype A] [inst_2 : MeasurableSpace A] [inst_3 : MeasurableSingletonClass A]
+  [Nonempty L],
+  0 < m →
+    2 ≤ T →
+      Fintype.card L = m * q + r →
+        ∀ (response : L → A → L) (a0 : A),
+          (∀ (i : L), response i a0 = i) →
+            ∀ (ε : ℝ),
+              0 < ε →
+                ∃ N,
+                  DegreeSix.GeneralCausal.RationalMachine N ∧
+                    DegreeSix.GeneralCausal.measurableSeedWorstCaseError response N ≤
+                        1 - 1 / DegreeSix.GeneralTensor.integerMinimum m T q r ^ T + ε ∧
+                      1 / DegreeSix.GeneralTensor.integerMinimum m T q r ^ T - ε ≤
+                          DegreeSix.GeneralCausal.worstConstantSuccess N a0 ∧
+                        ∀ {Ω : Type u_2} [inst_5 : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+                          [inst_6 : MeasureTheory.IsProbabilityMeasure μ]
+                          (τ : DegreeSix.GeneralCausal.MeasurableTester T Ω A L) (ρ : DegreeSix.Causal.Distribution L),
+                          DegreeSix.Causal.tv (DegreeSix.GeneralCausal.measurableSeedPreparationLaw N μ τ ρ)
+                              (DegreeSix.GeneralCausal.measurableSeedPreparationLaw
+                                (DegreeSix.GeneralCausal.idealMachine response) μ τ ρ) ≤
+                            1 - 1 / DegreeSix.GeneralTensor.integerMinimum m T q r ^ T + ε
+'DegreeSix.GeneralCausal.exists_rational_machine_near_robust_optimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.spectral_failure_le_measurable_budget_error : ∀ {T m q r : ℕ} {L A : Type u_1}
+  [inst : Fintype L] [inst_1 : Fintype A] [inst_2 : MeasurableSpace A] [inst_3 : MeasurableSingletonClass A]
+  [Nonempty L],
+  0 < m →
+    2 ≤ T →
+      Fintype.card L = m * q + r →
+        ∀ (response : L → A → L) (a0 : A),
+          (∀ (i : L), response i a0 = i) →
+            ∀ (B : DegreeSix.GeneralCausal.StateBudgetMachine T m L A L),
+              1 - 1 / DegreeSix.GeneralTensor.integerMinimum m T q r ^ T ≤
+                DegreeSix.GeneralCausal.measurableSeedWorstCaseError response B.snd
+'DegreeSix.GeneralCausal.spectral_failure_le_measurable_budget_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.robust_rational_budget_minimax_spectral_formula : ∀ {T m q r : ℕ} {L A : Type u_1}
+  [inst : Fintype L] [inst_1 : Fintype A] [inst_2 : MeasurableSpace A] [inst_3 : MeasurableSingletonClass A]
+  [Nonempty L],
+  0 < m →
+    2 ≤ T →
+      Fintype.card L = m * q + r →
+        ∀ (response : L → A → L) (a0 : A),
+          (∀ (i : L), response i a0 = i) →
+            DegreeSix.GeneralCausal.robustRationalBudgetMinimaxError response =
+              1 - 1 / DegreeSix.GeneralTensor.integerMinimum m T q r ^ T
+'DegreeSix.GeneralCausal.robust_rational_budget_minimax_spectral_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.robust_rational_budget_minimax_eq_real_budget : ∀ {T m q r : ℕ} {L A : Type u_1}
+  [inst : Fintype L] [inst_1 : Fintype A] [inst_2 : MeasurableSpace A] [inst_3 : MeasurableSingletonClass A]
+  [Nonempty L],
+  0 < m →
+    2 ≤ T →
+      Fintype.card L = m * q + r →
+        ∀ (response : L → A → L) (a0 : A),
+          (∀ (i : L), response i a0 = i) →
+            DegreeSix.GeneralCausal.robustRationalBudgetMinimaxError response =
+              DegreeSix.GeneralCausal.budgetPreparationMinimaxError response
+'DegreeSix.GeneralCausal.robust_rational_budget_minimax_eq_real_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.robust_rational_budget_minimax_eq_rational_exact : ∀ {T m q r : ℕ} {L A : Type u_1}
+  [inst : Fintype L] [inst_1 : Fintype A] [inst_2 : MeasurableSpace A] [inst_3 : MeasurableSingletonClass A]
+  [Nonempty L],
+  0 < m →
+    2 ≤ T →
+      Fintype.card L = m * q + r →
+        ∀ (response : L → A → L) (a0 : A),
+          (∀ (i : L), response i a0 = i) →
+            DegreeSix.GeneralCausal.robustRationalBudgetMinimaxError response =
+              DegreeSix.GeneralCausal.rationalMinimaxError response
+'DegreeSix.GeneralCausal.robust_rational_budget_minimax_eq_rational_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,67 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHBounds.lean:119:26: error: don't know how to synthesize implicit argument `T`
+  @scalarPotential m ?m.195 high z t i
+context:
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+high : Fin m → Bool
+z : ℝ
+A : RealTensor m T
+hhigh : highSize high = r
+hlow : lowSize high = GeneralPopulation.IG.lowSize m r
+hz : 1 < z
+left✝ :
+  ghStationarity T (finiteGHK m T r q) (GeneralPopulation.IG.lowSize m r) r (finiteGHA m T r q) (finiteGHB m T r q) z =
+    0
+hA : ∀ (e : Cell m T), 0 ≤ A e
+hs : ∀ (e : Cell m T), highCount high e ≠ finiteGHK m T r q → highCount high e ≠ finiteGHK m T r q + 1 → A e = 0
+ha : layerMass A high (finiteGHK m T r q) = ↑(finiteGHA m T r q)
+hb : layerMass A high (finiteGHK m T r q + 1) = ↑(finiteGHB m T r q)
+hmargin : ∀ (t : Fin T) (i : Fin m), margin A t i = if high i = true then ↑q + 1 else ↑q
+hnorm :
+  norm A =
+    (↑(finiteGHA m T r q) * z ^ finiteGHK m T r q + ↑(finiteGHB m T r q) * z ^ (finiteGHK m T r q + 1)) /
+      (↑(GeneralPopulation.IG.lowSize m r) + ↑r * z ^ T)
+hm0 : 0 < m
+hT0 : 0 < T
+hz0 : 0 < z
+hlowpos : 0 < lowSize high
+hXunit : scalarPotential high z ∈ unitDomain m T
+t : Fin ?m.195
+i : Fin m
+⊢ ℕ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHBounds.lean:119:17: error(lean.inferBinderTypeFailed): Failed to infer type of binder `t`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHBounds.lean:107:44: error: unsolved goals
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+high : Fin m → Bool
+z : ℝ
+A : RealTensor m T
+hhigh : highSize high = r
+hlow : lowSize high = GeneralPopulation.IG.lowSize m r
+hz : 1 < z
+left✝ :
+  ghStationarity T (finiteGHK m T r q) (GeneralPopulation.IG.lowSize m r) r (finiteGHA m T r q) (finiteGHB m T r q) z =
+    0
+hA : ∀ (e : Cell m T), 0 ≤ A e
+hs : ∀ (e : Cell m T), highCount high e ≠ finiteGHK m T r q → highCount high e ≠ finiteGHK m T r q + 1 → A e = 0
+ha : layerMass A high (finiteGHK m T r q) = ↑(finiteGHA m T r q)
+hb : layerMass A high (finiteGHK m T r q + 1) = ↑(finiteGHB m T r q)
+hmargin : ∀ (t : Fin T) (i : Fin m), margin A t i = if high i = true then ↑q + 1 else ↑q
+hnorm :
+  norm A =
+    (↑(finiteGHA m T r q) * z ^ finiteGHK m T r q + ↑(finiteGHB m T r q) * z ^ (finiteGHK m T r q + 1)) /
+      (↑(GeneralPopulation.IG.lowSize m r) + ↑r * z ^ T)
+hm0 : 0 < m
+hT0 : 0 < T
+hz0 : 0 < z
+hlowpos : 0 < lowSize high
+hXunit : scalarPotential high z ∈ unitDomain m T
+⊢ relaxedMinimum m T q r < ↑q + 1

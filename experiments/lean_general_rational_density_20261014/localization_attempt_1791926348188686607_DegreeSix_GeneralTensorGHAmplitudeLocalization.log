@@ -1,0 +1,26 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeLocalization.lean:190:4: error: unsolved goals
+case pos
+m T : ℕ
+σ : Fin T → Equiv.Perm (Fin m)
+high : Fin T → Fin m → Bool
+r : ℕ
+x y : Potential m T
+e : Cell m T
+hrem : GeneralPopulation.IG.layerRemainder m T r = 0
+⊢ e ∈ {e | rowHighCount high ((cellRelabel σ) e) = GeneralPopulation.IG.layerIndex m T r} ↔
+    rowHighCount high ((cellRelabel σ) e) = GeneralPopulation.IG.layerIndex m T r
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeLocalization.lean:192:4: error: unsolved goals
+case neg
+m T : ℕ
+σ : Fin T → Equiv.Perm (Fin m)
+high : Fin T → Fin m → Bool
+r : ℕ
+x y : Potential m T
+e : Cell m T
+hrem : ¬GeneralPopulation.IG.layerRemainder m T r = 0
+⊢ e ∈
+      {e |
+        rowHighCount high ((cellRelabel σ) e) = GeneralPopulation.IG.layerIndex m T r ∨
+          rowHighCount high ((cellRelabel σ) e) = GeneralPopulation.IG.layerIndex m T r + 1} ↔
+    rowHighCount high ((cellRelabel σ) e) = GeneralPopulation.IG.layerIndex m T r ∨
+      rowHighCount high ((cellRelabel σ) e) = GeneralPopulation.IG.layerIndex m T r + 1

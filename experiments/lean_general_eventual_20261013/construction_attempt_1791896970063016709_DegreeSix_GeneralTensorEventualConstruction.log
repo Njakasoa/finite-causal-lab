@@ -1,0 +1,48 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:821:4: error: linarith failed to find a contradiction
+case neg
+m T k a : ℕ
+high : Fin m → Bool
+hl : 0 < lowSize high
+hr : 0 < highSize high
+hk : k < T
+e : Cell m T
+he : highCount high e = k
+t : Fin T
+ht : ¬high (e t) = true
+hlt : highCount high e < T
+hrem : 0 < T - k
+hfac : 0 < highSize high * (T - k)
+a✝ : (if false = true then a * lowSize high * k else a * highSize high * (T - k)) < a
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:820:38: warning: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lowerLayerDegrees, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:837:4: error: linarith failed to find a contradiction
+case neg
+m T k b : ℕ
+high : Fin m → Bool
+hl : 0 < lowSize high
+hr : 0 < highSize high
+hk : k < T
+e : Cell m T
+he : highCount high e = k + 1
+t : Fin T
+ht : ¬high (e t) = true
+hlt : highCount high e < T
+hrem : 0 < T - (k + 1)
+hfac : 0 < highSize high * (T - (k + 1))
+a✝ : (if false = true then b * lowSize high * (k + 1) else b * highSize high * (T - (k + 1))) < b
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:836:38: warning: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [upperLayerDegrees, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

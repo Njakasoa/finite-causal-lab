@@ -1,0 +1,267 @@
+DegreeSix.FiniteAssignment.split_high_sum : ∀ (a : ℕ), ∑ t, DegreeSix.FiniteAssignment.splitHigh a t = a
+DegreeSix.FiniteAssignment.split_high_bounds : ∀ (a b H : ℕ),
+  3 * H = a + 2 * b →
+    ∀ (t : Fin 3),
+      DegreeSix.FiniteAssignment.splitHigh a t ≤ a ∧
+        DegreeSix.FiniteAssignment.splitHigh a t ≤ H ∧ H - DegreeSix.FiniteAssignment.splitHigh a t ≤ b
+DegreeSix.FiniteAssignment.exists_mixed_binary_schedule : ∀ (a b H : ℕ),
+  3 * H = a + 2 * b →
+    ∃ s,
+      (∀ (r : Fin a), ∑ t, ↑(s (Sum.inl r) t) = 1) ∧
+        (∀ (r : Fin b), ∑ t, ↑(s (Sum.inr r) t) = 2) ∧
+          ∀ (t : Fin 3), DegreeSix.FiniteAssignment.fiberCount (fun r => s r t) 1 = H
+@DegreeSix.FiniteAssignment.exists_mixed_typed_schedule : ∀ {C : Type u_1} [inst : Fintype C] [inst_1 : DecidableEq C]
+  (a b H : ℕ),
+  3 * H = a + 2 * b →
+    ∀ (side : Fin 3 → C → Fin 2) (d : Fin 3 → C → ℕ),
+      (∀ (t : Fin 3), ∑ c, d t c = a + b) →
+        (∀ (t : Fin 3), (∑ c, if side t c = 1 then d t c else 0) = H) →
+          ∃ v,
+            (∀ (r : Fin a), ∑ t, ↑(side t (v (Sum.inl r) t)) = 1) ∧
+              (∀ (r : Fin b), ∑ t, ↑(side t (v (Sum.inr r) t)) = 2) ∧
+                ∀ (t : Fin 3) (c : C), DegreeSix.FiniteAssignment.fiberCount (fun r => v r t) c = d t c
+@DegreeSix.Coupling.variable_schedule_margin : ∀ {I : Type u_1} [inst : Fintype I] (l : I → Fin 2)
+  (v : I → Fin 3 → DegreeSix.Coupling.Labels) (a : Fin 2) (t : Fin 3) (i : DegreeSix.Coupling.Labels),
+  DegreeSix.Coupling.integerMargin (DegreeSix.Coupling.variableSchedulePlan l v) a t i =
+    ∑ r, if l r = a ∧ v r t = i then 1 else 0
+@DegreeSix.Coupling.variable_schedule_total_margin : ∀ {I : Type u_1} [inst : Fintype I] (l : I → Fin 2)
+  (v : I → Fin 3 → DegreeSix.Coupling.Labels) (t : Fin 3) (i : DegreeSix.Coupling.Labels),
+  DegreeSix.Coupling.integerMargin (DegreeSix.Coupling.variableSchedulePlan l v) 0 t i +
+      DegreeSix.Coupling.integerMargin (DegreeSix.Coupling.variableSchedulePlan l v) 1 t i =
+    DegreeSix.FiniteAssignment.fiberCount (fun r => v r t) i
+@DegreeSix.Coupling.variable_schedule_central : ∀ {I : Type u_1} [inst : Fintype I] (l : I → Fin 2)
+  (v : I → Fin 3 → DegreeSix.Coupling.Labels),
+  (∀ (r : I), DegreeSix.Coupling.allowed (l r) (v r 0) (v r 1) (v r 2)) →
+    DegreeSix.Coupling.centralPlan (DegreeSix.Coupling.variableSchedulePlan l v)
+@DegreeSix.Coupling.natural_fiber_count_sum : ∀ {I : Type u_1} {C : Type u_2} [inst : Fintype I] [inst_1 : Fintype C]
+  [inst_2 : DecidableEq C] (v : I → C), ∑ c, DegreeSix.FiniteAssignment.fiberCount v c = Fintype.card I
+@DegreeSix.Coupling.variable_schedule_mass : ∀ {I : Type u_1} [inst : Fintype I] (l : I → Fin 2)
+  (v : I → Fin 3 → DegreeSix.Coupling.Labels),
+  DegreeSix.Tensor.mass
+      (DegreeSix.Tensor.mergedTensor (DegreeSix.Coupling.planTensor (DegreeSix.Coupling.variableSchedulePlan l v))) =
+    ↑(Fintype.card I)
+DegreeSix.Coupling.plan_cell_le_merged_mass : ∀ (A : DegreeSix.Coupling.IntegerPlan) (l : Fin 2)
+  (i j k : DegreeSix.Coupling.Labels),
+  DegreeSix.Coupling.planTensor A l i j k ≤
+    DegreeSix.Tensor.mass (DegreeSix.Tensor.mergedTensor (DegreeSix.Coupling.planTensor A))
+DegreeSix.Tensor.rounding_residue_bounds : ∀ (q : ℕ),
+  DegreeSix.Tensor.roundResidueLow q < 1080 ∧
+    DegreeSix.Tensor.roundResidueHigh q < 1800 ∧
+      DegreeSix.Tensor.roundResidueLow q + DegreeSix.Tensor.roundResidueHigh q < 2880
+DegreeSix.Tensor.rounding_degree_bounds : ∀ (q : ℕ),
+  5 ≤ q →
+    120 * DegreeSix.Tensor.roundFloorLow q + 100 * DegreeSix.Tensor.roundFloorHigh q ≤ q ∧
+      36 * DegreeSix.Tensor.roundFloorLow q + 120 * DegreeSix.Tensor.roundFloorHigh q ≤ q + 1
+DegreeSix.Tensor.rounding_deficit_identities : ∀ (q : ℕ),
+  5 ≤ q →
+    DegreeSix.Tensor.roundResidueLow q + 2 * DegreeSix.Tensor.roundResidueHigh q =
+        30 * DegreeSix.Tensor.roundDeficitHigh q ∧
+      6 * DegreeSix.Tensor.roundDeficitLow q + 10 * DegreeSix.Tensor.roundDeficitHigh q =
+        DegreeSix.Tensor.roundResidueLow q + DegreeSix.Tensor.roundResidueHigh q
+DegreeSix.Tensor.rounding_floor_mass_identity : ∀ (q : ℕ),
+  5 ≤ q →
+    1080 * DegreeSix.Tensor.roundFloorLow q + 1800 * DegreeSix.Tensor.roundFloorHigh q +
+        (DegreeSix.Tensor.roundResidueLow q + DegreeSix.Tensor.roundResidueHigh q) =
+      16 * q + 10
+DegreeSix.Tensor.rounding_floor_positive : ∀ (q : ℕ),
+  7200 ≤ q → q ≤ 7200 * DegreeSix.Tensor.roundFloorLow q ∧ q ≤ 7200 * DegreeSix.Tensor.roundFloorHigh q
+DegreeSix.Tensor.uniform_natural_degree_sum : ∀ (L H : ℕ) (t : Fin 3),
+  (∑ i, if DegreeSix.Balancing.physicalSide t i = 0 then L else H) = 6 * L + 10 * H
+DegreeSix.Tensor.uniform_natural_high_sum : ∀ (L H : ℕ) (t : Fin 3),
+  (∑ i,
+      if DegreeSix.Balancing.physicalSide t i = 1 then if DegreeSix.Balancing.physicalSide t i = 0 then L else H
+      else 0) =
+    10 * H
+DegreeSix.Tensor.floor_cast_tensor : ∀ (q : ℕ),
+  DegreeSix.Tensor.castTensor (DegreeSix.Tensor.floorTensor q) =
+    DegreeSix.Tensor.mergedTensor (DegreeSix.Tensor.floorWeights q)
+DegreeSix.Tensor.uniform_layer_value : ∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+  DegreeSix.Coupling.allowed l i j k → DegreeSix.Coupling.uniformCoupling l i j k = if l = 0 then 1 / 540 else 7 / 900
+DegreeSix.Tensor.floor_weights_scalar : ∀ (q : ℕ),
+  DegreeSix.Tensor.floorWeights q = fun l i j k =>
+    (if l = 0 then 540 * ↑(DegreeSix.Tensor.roundFloorLow q) else 900 / 7 * ↑(DegreeSix.Tensor.roundFloorHigh q)) *
+      DegreeSix.Coupling.uniformCoupling l i j k
+DegreeSix.Tensor.floor_layer_margin : ∀ (q : ℕ) (l : Fin 2) (t : Fin 3) (i : DegreeSix.Coupling.Labels),
+  DegreeSix.Coupling.margin (DegreeSix.Tensor.floorWeights q) l t i =
+    if DegreeSix.Balancing.physicalSide t i = 0 then
+      if l = 0 then 120 * ↑(DegreeSix.Tensor.roundFloorLow q) else 100 * ↑(DegreeSix.Tensor.roundFloorHigh q)
+    else if l = 0 then 36 * ↑(DegreeSix.Tensor.roundFloorLow q) else 120 * ↑(DegreeSix.Tensor.roundFloorHigh q)
+DegreeSix.Tensor.floor_total_margin : ∀ (q : ℕ) (t : Fin 3) (i : DegreeSix.Coupling.Labels),
+  DegreeSix.Tensor.margin (DegreeSix.Tensor.castTensor (DegreeSix.Tensor.floorTensor q)) t i =
+    ↑(if DegreeSix.Balancing.physicalSide t i = 0 then
+        120 * DegreeSix.Tensor.roundFloorLow q + 100 * DegreeSix.Tensor.roundFloorHigh q
+      else 36 * DegreeSix.Tensor.roundFloorLow q + 120 * DegreeSix.Tensor.roundFloorHigh q)
+DegreeSix.Tensor.floor_mass : ∀ (q : ℕ),
+  DegreeSix.Tensor.mass (DegreeSix.Tensor.castTensor (DegreeSix.Tensor.floorTensor q)) =
+    ↑(1080 * DegreeSix.Tensor.roundFloorLow q + 1800 * DegreeSix.Tensor.roundFloorHigh q)
+DegreeSix.Tensor.floor_weights_nonnegative : ∀ (q : ℕ) (l : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+  0 ≤ DegreeSix.Tensor.floorWeights q l i j k
+DegreeSix.Tensor.floor_weights_supported : ∀ (q : ℕ) (l : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+  ¬DegreeSix.Coupling.allowed l i j k → DegreeSix.Tensor.floorWeights q l i j k = 0
+DegreeSix.Tensor.floor_below_reference : ∀ (q : ℕ),
+  5 ≤ q →
+    ∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+      DegreeSix.Tensor.floorWeights q l i j k ≤ DegreeSix.Tensor.referenceLayers (↑q) l i j k
+DegreeSix.Tensor.floor_central_lower : ∀ (q : ℕ),
+  7200 ≤ q →
+    ∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+      DegreeSix.Coupling.allowed l i j k → ↑q / 7200 ≤ DegreeSix.Tensor.floorWeights q l i j k
+DegreeSix.Tensor.exists_uniform_residual_repair : ∀ (q : ℕ),
+  5 ≤ q →
+    ∃ D,
+      DegreeSix.Coupling.centralPlan D ∧
+        (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels),
+            DegreeSix.Coupling.integerMargin D 0 t i + DegreeSix.Coupling.integerMargin D 1 t i =
+              DegreeSix.Tensor.residualDegree q t i) ∧
+          DegreeSix.Tensor.mass (DegreeSix.Tensor.mergedTensor (DegreeSix.Coupling.planTensor D)) =
+              ↑(DegreeSix.Tensor.roundResidueLow q + DegreeSix.Tensor.roundResidueHigh q) ∧
+            ∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+              DegreeSix.Coupling.planTensor D l i j k ≤
+                ↑(DegreeSix.Tensor.roundResidueLow q + DegreeSix.Tensor.roundResidueHigh q)
+@DegreeSix.Tensor.merged_nonnegative : ∀ {B : DegreeSix.Coupling.Weights},
+  (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B l i j k) →
+    ∀ (e : DegreeSix.Tensor.Cell), 0 ≤ DegreeSix.Tensor.mergedTensor B e
+@DegreeSix.Tensor.weights_margin_nonnegative : ∀ {B : DegreeSix.Coupling.Weights},
+  (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B l i j k) →
+    ∀ (l : Fin 2) (t : Fin 3) (i : DegreeSix.Coupling.Labels), 0 ≤ DegreeSix.Coupling.margin B l t i
+@DegreeSix.Tensor.weights_cell_le_mass : ∀ {B : DegreeSix.Coupling.Weights},
+  (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B l i j k) →
+    ∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+      B l i j k ≤ DegreeSix.Tensor.mass (DegreeSix.Tensor.mergedTensor B)
+@DegreeSix.Tensor.weights_margin_le_mass : ∀ {B : DegreeSix.Coupling.Weights},
+  (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B l i j k) →
+    ∀ (l : Fin 2) (t : Fin 3) (i : DegreeSix.Coupling.Labels),
+      DegreeSix.Coupling.margin B l t i ≤ DegreeSix.Tensor.mass (DegreeSix.Tensor.mergedTensor B)
+DegreeSix.Tensor.reference_remainder_nonnegative : ∀ (q : ℕ),
+  5 ≤ q → ∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ DegreeSix.Tensor.referenceRemainder q l i j k
+DegreeSix.Tensor.reference_remainder_mass : ∀ (q : ℕ),
+  5 ≤ q →
+    DegreeSix.Tensor.mass (DegreeSix.Tensor.mergedTensor (DegreeSix.Tensor.referenceRemainder q)) =
+      ↑(DegreeSix.Tensor.roundResidueLow q + DegreeSix.Tensor.roundResidueHigh q)
+DegreeSix.Tensor.reference_remainder_bounds : ∀ (q : ℕ),
+  5 ≤ q →
+    ∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+      0 ≤ DegreeSix.Tensor.referenceRemainder q l i j k ∧
+        DegreeSix.Tensor.referenceRemainder q l i j k ≤
+          ↑(DegreeSix.Tensor.roundResidueLow q + DegreeSix.Tensor.roundResidueHigh q)
+DegreeSix.Tensor.rounded_cast_tensor : ∀ (q : ℕ) (D : DegreeSix.Coupling.IntegerPlan),
+  DegreeSix.Tensor.castTensor (DegreeSix.Tensor.roundedTensor q D) =
+    DegreeSix.Tensor.mergedTensor (DegreeSix.Tensor.roundedLayers q D)
+DegreeSix.Tensor.rounded_layers_integral : ∀ (q : ℕ) (D : DegreeSix.Coupling.IntegerPlan) (l : Fin 2)
+  (i j k : DegreeSix.Coupling.Labels), ∃ n, DegreeSix.Tensor.roundedLayers q D l i j k = ↑n
+DegreeSix.Tensor.rounded_layers_nonnegative : ∀ (q : ℕ) (D : DegreeSix.Coupling.IntegerPlan) (l : Fin 2)
+  (i j k : DegreeSix.Coupling.Labels), 0 ≤ DegreeSix.Tensor.roundedLayers q D l i j k
+DegreeSix.Tensor.rounded_layers_supported : ∀ (q : ℕ) (D : DegreeSix.Coupling.IntegerPlan),
+  DegreeSix.Coupling.centralPlan D →
+    ∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+      ¬DegreeSix.Coupling.allowed l i j k → DegreeSix.Tensor.roundedLayers q D l i j k = 0
+DegreeSix.Tensor.floor_deficit_total : ∀ (q : ℕ),
+  5 ≤ q →
+    ∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels),
+      (if DegreeSix.Balancing.physicalSide t i = 0 then
+            120 * DegreeSix.Tensor.roundFloorLow q + 100 * DegreeSix.Tensor.roundFloorHigh q
+          else 36 * DegreeSix.Tensor.roundFloorLow q + 120 * DegreeSix.Tensor.roundFloorHigh q) +
+          DegreeSix.Tensor.residualDegree q t i =
+        q + DegreeSix.Coupling.highIndicator t i
+DegreeSix.Tensor.rounded_total_margin : ∀ (q : ℕ),
+  5 ≤ q →
+    ∀ (D : DegreeSix.Coupling.IntegerPlan),
+      (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels),
+          DegreeSix.Coupling.integerMargin D 0 t i + DegreeSix.Coupling.integerMargin D 1 t i =
+            DegreeSix.Tensor.residualDegree q t i) →
+        ∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels),
+          DegreeSix.Coupling.margin (DegreeSix.Tensor.roundedLayers q D) 0 t i +
+              DegreeSix.Coupling.margin (DegreeSix.Tensor.roundedLayers q D) 1 t i =
+            ↑q + ↑(DegreeSix.Coupling.highIndicator t i)
+DegreeSix.Tensor.rounded_mem_integer_domain : ∀ (q : ℕ),
+  5 ≤ q →
+    ∀ (D : DegreeSix.Coupling.IntegerPlan),
+      (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels),
+          DegreeSix.Coupling.integerMargin D 0 t i + DegreeSix.Coupling.integerMargin D 1 t i =
+            DegreeSix.Tensor.residualDegree q t i) →
+        DegreeSix.Tensor.roundedTensor q D ∈ DegreeSix.Tensor.integerDomain q
+DegreeSix.Tensor.rounded_central_lower : ∀ (q : ℕ),
+  7200 ≤ q →
+    ∀ (D : DegreeSix.Coupling.IntegerPlan) (l : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+      DegreeSix.Coupling.allowed l i j k → ↑q / 7200 ≤ DegreeSix.Tensor.roundedLayers q D l i j k
+DegreeSix.Tensor.rounded_cell_error : ∀ (q : ℕ),
+  5 ≤ q →
+    ∀ (D : DegreeSix.Coupling.IntegerPlan),
+      DegreeSix.Tensor.mass (DegreeSix.Tensor.mergedTensor (DegreeSix.Coupling.planTensor D)) =
+          ↑(DegreeSix.Tensor.roundResidueLow q + DegreeSix.Tensor.roundResidueHigh q) →
+        ∀ (e : DegreeSix.Tensor.Cell),
+          |DegreeSix.Tensor.castTensor (DegreeSix.Tensor.roundedTensor q D) e -
+                DegreeSix.Tensor.referenceTensor (↑q) e| <
+            2880
+DegreeSix.Tensor.rounded_degree_error : ∀ (q : ℕ),
+  5 ≤ q →
+    ∀ (D : DegreeSix.Coupling.IntegerPlan),
+      DegreeSix.Tensor.mass (DegreeSix.Tensor.mergedTensor (DegreeSix.Coupling.planTensor D)) =
+          ↑(DegreeSix.Tensor.roundResidueLow q + DegreeSix.Tensor.roundResidueHigh q) →
+        ∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels),
+          |DegreeSix.Coupling.margin (DegreeSix.Tensor.roundedLayers q D) 0 t i -
+                DegreeSix.Coupling.relaxedDegree (↑q) t i| <
+            2880
+DegreeSix.Tensor.exists_uniform_rounded_tensor : ∀ (q : ℕ),
+  7200 ≤ q →
+    ∃ A ∈ DegreeSix.Tensor.integerDomain q,
+      ∃ B,
+        DegreeSix.Tensor.castTensor A = DegreeSix.Tensor.mergedTensor B ∧
+          (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), ∃ n, B l i j k = ↑n) ∧
+            (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B l i j k) ∧
+              (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), ¬DegreeSix.Coupling.allowed l i j k → B l i j k = 0) ∧
+                (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels),
+                    DegreeSix.Coupling.margin B 0 t i + DegreeSix.Coupling.margin B 1 t i =
+                      ↑q + ↑(DegreeSix.Coupling.highIndicator t i)) ∧
+                  (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+                      DegreeSix.Coupling.allowed l i j k → ↑q / 7200 ≤ B l i j k) ∧
+                    (∀ (e : DegreeSix.Tensor.Cell),
+                        |DegreeSix.Tensor.castTensor A e - DegreeSix.Tensor.referenceTensor (↑q) e| < 2880) ∧
+                      ∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels),
+                        |DegreeSix.Coupling.margin B 0 t i - DegreeSix.Coupling.relaxedDegree (↑q) t i| < 2880
+'DegreeSix.FiniteAssignment.split_high_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.FiniteAssignment.split_high_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.FiniteAssignment.exists_mixed_binary_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.FiniteAssignment.exists_mixed_typed_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.variable_schedule_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.variable_schedule_total_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.variable_schedule_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.natural_fiber_count_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.variable_schedule_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.plan_cell_le_merged_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.rounding_residue_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.rounding_degree_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.rounding_deficit_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.rounding_floor_mass_identity' depends on axioms: [propext, Quot.sound]
+'DegreeSix.Tensor.rounding_floor_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.uniform_natural_degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.uniform_natural_high_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.floor_cast_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.uniform_layer_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.floor_weights_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.floor_layer_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.floor_total_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.floor_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.floor_weights_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.floor_weights_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.floor_below_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.floor_central_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.exists_uniform_residual_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.merged_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.weights_margin_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.weights_cell_le_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.weights_margin_le_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.reference_remainder_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.reference_remainder_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.reference_remainder_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.rounded_cast_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.rounded_layers_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.rounded_layers_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.rounded_layers_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.floor_deficit_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.rounded_total_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.rounded_mem_integer_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.rounded_central_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.rounded_cell_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.rounded_degree_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.exists_uniform_rounded_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]

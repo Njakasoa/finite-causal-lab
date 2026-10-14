@@ -1,0 +1,39 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/D6PartitionCounts.lean:70:30: error(lean.unknownIdentifier): Unknown constant `Fin.one_ne_zero`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/D6PartitionCounts.lean:71:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {i ∈ Partitions.fiber (g ?t) 1 | D (?t, i) = 3 * k + 1}.card
+in the target expression
+  Partitions.count (degreePartition k g D t) (markedCategory 1 true) =
+    ↑{i ∈ Partitions.fiber (g t) 1 | D (t, i) = (if 1 = 0 then 10 * k else 3 * k) + 1}.card
+
+I : Type u_1
+inst✝ : Fintype I
+k s : ℕ
+g : Fin 3 → I → Fin 2
+D : Fin 3 × I → ℕ
+j : Fin 3 → ℕ
+hj : ∀ (t : Fin 3), 1 ≤ j t ∧ j t ≤ 2
+hL : ∀ (t : Fin 3), (Partitions.fiber (g t) 0).card = s * 6
+hH : ∀ (t : Fin 3), (Partitions.fiber (g t) 1).card = s * 10
+hLM : ∀ (t : Fin 3), {i ∈ Partitions.fiber (g t) 0 | D (t, i) = 10 * k + 1}.card = s * (4 - j t)
+hHM : ∀ (t : Fin 3), {i ∈ Partitions.fiber (g t) 1 | D (t, i) = 3 * k + 1}.card = s * j t
+t : Fin 3
+c : Fin 4
+hj4 : j t ≤ 4
+hj10 : j t ≤ 10
+h1 : Partitions.count (degreePartition k g D t) 1 = ↑s * (4 - ↑(j t))
+h :
+  Partitions.count (degreePartition k g D t) (markedCategory 1 true) =
+    ↑{i ∈ Partitions.fiber (g t) 1 | D (t, i) = (if 1 = 0 then 10 * k else 3 * k) + 1}.card
+⊢ Partitions.count (degreePartition k g D t) 3 = ↑s * ↑(j t)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fun a => instDecidableEqNat (D (t, a)) (baseDegree k 1 + 1)
+  has type
+    (a : I) → Decidable (D (t, a) = baseDegree k 1 + 1)
+  but is expected to have type
+    DecidablePred fun i => D (t, i) = (if 1 = 0 then 10 * k else 3 * k) + 1
+  in the application
+    @Finset.filter I (fun i => D (t, i) = (if 1 = 0 then 10 * k else 3 * k) + 1) fun a =>
+      instDecidableEqNat (D (t, a)) (baseDegree k 1 + 1)

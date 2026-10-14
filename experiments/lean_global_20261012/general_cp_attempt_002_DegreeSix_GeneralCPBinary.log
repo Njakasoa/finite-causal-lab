@@ -1,0 +1,6 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPBinary.lean:46:8: error: Type mismatch: After simplification, term
+  Finset.sum_le_card_nsmul positive H (N + 1) fun t x => hH t
+ has type
+  @LE.le ℕ Nat.instPreorder.toLE (positive.sum H) (↑positive.card * (N + 1))
+but is expected to have type
+  @LE.le ℕ instLENat (positive.sum H) (positive.card * (N + 1))

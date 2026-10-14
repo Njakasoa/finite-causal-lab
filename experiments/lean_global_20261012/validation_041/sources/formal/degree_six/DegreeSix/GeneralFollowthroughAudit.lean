@@ -1,0 +1,326 @@
+import DegreeSix.ArithmeticAffineRigidity
+import DegreeSix.ArithmeticCPCharges
+import DegreeSix.ArithmeticFiniteEnergy
+import DegreeSix.ArithmeticLinearDescent
+import DegreeSix.ArithmeticPolynomialSeparation
+import DegreeSix.GeneralTensorNorm
+import DegreeSix.HistoricalOrbitalCounterexample
+import DegreeSix.HistoricalVarianceCounterexample
+import DegreeSix.ArithmeticAffineRayStructure
+import DegreeSix.ArithmeticOptimalField
+import DegreeSix.GeneralTensorScalarReference
+
+set_option autoImplicit false
+
+#check @DegreeSix.Arithmetic.bounded_affine_slope_zero
+#print axioms DegreeSix.Arithmetic.bounded_affine_slope_zero
+#check @DegreeSix.Arithmetic.affine_zero_rigid
+#print axioms DegreeSix.Arithmetic.affine_zero_rigid
+#check @DegreeSix.Arithmetic.affine_unit_window_rigid
+#print axioms DegreeSix.Arithmetic.affine_unit_window_rigid
+#check @DegreeSix.Arithmetic.affine_nonnegative_slope
+#print axioms DegreeSix.Arithmetic.affine_nonnegative_slope
+#check @DegreeSix.Arithmetic.finite_lower_mass_rational
+#print axioms DegreeSix.Arithmetic.finite_lower_mass_rational
+#check @DegreeSix.Arithmetic.relaxed_low_degree_rational
+#print axioms DegreeSix.Arithmetic.relaxed_low_degree_rational
+#check @DegreeSix.Arithmetic.relaxed_high_degree_rational
+#print axioms DegreeSix.Arithmetic.relaxed_high_degree_rational
+#check @DegreeSix.Arithmetic.ig_relaxed_degree_rational
+#print axioms DegreeSix.Arithmetic.ig_relaxed_degree_rational
+#check @DegreeSix.Arithmetic.cp_seed_charge_rational
+#print axioms DegreeSix.Arithmetic.cp_seed_charge_rational
+#check @DegreeSix.Arithmetic.cp_seed_charge_mem
+#print axioms DegreeSix.Arithmetic.cp_seed_charge_mem
+#check @DegreeSix.Arithmetic.bounded_quadratic_annihilates_kernel
+#print axioms DegreeSix.Arithmetic.bounded_quadratic_annihilates_kernel
+#check @DegreeSix.Arithmetic.bounded_quadratic_compatible
+#print axioms DegreeSix.Arithmetic.bounded_quadratic_compatible
+#check @DegreeSix.Arithmetic.quadratic_dual_energy_nonneg
+#print axioms DegreeSix.Arithmetic.quadratic_dual_energy_nonneg
+#check @DegreeSix.Arithmetic.finite_quadratic_compatible
+#print axioms DegreeSix.Arithmetic.finite_quadratic_compatible
+#check @DegreeSix.Arithmetic.linear_system_descends
+#print axioms DegreeSix.Arithmetic.linear_system_descends
+#check @DegreeSix.Arithmetic.energy_integer_polynomial_root
+#print axioms DegreeSix.Arithmetic.energy_integer_polynomial_root
+#check @DegreeSix.Arithmetic.pencil_energy_uniform_rational_separation
+#print axioms DegreeSix.Arithmetic.pencil_energy_uniform_rational_separation
+#check @DegreeSix.Arithmetic.pencil_energy_height_separation
+#print axioms DegreeSix.Arithmetic.pencil_energy_height_separation
+#check @DegreeSix.GeneralTensor.basis_profile_mem
+#print axioms DegreeSix.GeneralTensor.basis_profile_mem
+#check @DegreeSix.GeneralTensor.unit_domain_nonempty
+#print axioms DegreeSix.GeneralTensor.unit_domain_nonempty
+#check @DegreeSix.GeneralTensor.unit_domain_closed
+#print axioms DegreeSix.GeneralTensor.unit_domain_closed
+#check @DegreeSix.GeneralTensor.unit_coordinate_bounds
+#print axioms DegreeSix.GeneralTensor.unit_coordinate_bounds
+#check @DegreeSix.GeneralTensor.unit_domain_compact
+#print axioms DegreeSix.GeneralTensor.unit_domain_compact
+#check @DegreeSix.GeneralTensor.probability_domain_closed
+#print axioms DegreeSix.GeneralTensor.probability_domain_closed
+#check @DegreeSix.GeneralTensor.probability_coordinate_bounds
+#print axioms DegreeSix.GeneralTensor.probability_coordinate_bounds
+#check @DegreeSix.GeneralTensor.probability_domain_compact
+#print axioms DegreeSix.GeneralTensor.probability_domain_compact
+#check @DegreeSix.GeneralTensor.evaluate_continuous
+#print axioms DegreeSix.GeneralTensor.evaluate_continuous
+#check @DegreeSix.GeneralTensor.norm_maximizer
+#print axioms DegreeSix.GeneralTensor.norm_maximizer
+#check @DegreeSix.GeneralTensor.evaluate_le_norm
+#print axioms DegreeSix.GeneralTensor.evaluate_le_norm
+#check @DegreeSix.GeneralTensor.root_power
+#print axioms DegreeSix.GeneralTensor.root_power
+#check @DegreeSix.GeneralTensor.power_root
+#print axioms DegreeSix.GeneralTensor.power_root
+#check @DegreeSix.GeneralTensor.power_coordinates_mem
+#print axioms DegreeSix.GeneralTensor.power_coordinates_mem
+#check @DegreeSix.GeneralTensor.root_coordinates_mem
+#print axioms DegreeSix.GeneralTensor.root_coordinates_mem
+#check @DegreeSix.GeneralTensor.root_power_coordinates
+#print axioms DegreeSix.GeneralTensor.root_power_coordinates
+#check @DegreeSix.GeneralTensor.power_root_coordinates
+#print axioms DegreeSix.GeneralTensor.power_root_coordinates
+#check @DegreeSix.GeneralTensor.probability_objective_eq_evaluate
+#print axioms DegreeSix.GeneralTensor.probability_objective_eq_evaluate
+#check @DegreeSix.GeneralTensor.probability_objective_on_powers
+#print axioms DegreeSix.GeneralTensor.probability_objective_on_powers
+#check @DegreeSix.GeneralTensor.probability_objective_le_norm
+#print axioms DegreeSix.GeneralTensor.probability_objective_le_norm
+#check @DegreeSix.GeneralTensor.probability_norm_attained
+#print axioms DegreeSix.GeneralTensor.probability_norm_attained
+#check @DegreeSix.GeneralTensor.probability_sup_eq_norm
+#print axioms DegreeSix.GeneralTensor.probability_sup_eq_norm
+#check @DegreeSix.GeneralTensor.integer_probability_sup_eq_norm
+#print axioms DegreeSix.GeneralTensor.integer_probability_sup_eq_norm
+#check @DegreeSix.HistoricalOrbitalCounterexample.side_count
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.side_count
+#check @DegreeSix.HistoricalOrbitalCounterexample.row_count
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.row_count
+#check @DegreeSix.HistoricalOrbitalCounterexample.high_count_total
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.high_count_total
+#check @DegreeSix.HistoricalOrbitalCounterexample.block_balanced
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.block_balanced
+#check @DegreeSix.HistoricalOrbitalCounterexample.profile_degree_nat
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.profile_degree_nat
+#check @DegreeSix.HistoricalOrbitalCounterexample.profile_centered
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.profile_centered
+#check @DegreeSix.HistoricalOrbitalCounterexample.profile_high_centered
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.profile_high_centered
+#check @DegreeSix.HistoricalOrbitalCounterexample.profile_quadratic_sum
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.profile_quadratic_sum
+#check @DegreeSix.HistoricalOrbitalCounterexample.norm_excess
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.norm_excess
+#check @DegreeSix.HistoricalOrbitalCounterexample.cp_feasible_at_29
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.cp_feasible_at_29
+#check @DegreeSix.HistoricalOrbitalCounterexample.slope_period_42
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.slope_period_42
+#check @DegreeSix.HistoricalOrbitalCounterexample.profile_eventually_feasible_mod_42
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.profile_eventually_feasible_mod_42
+#check @DegreeSix.HistoricalOrbitalCounterexample.mode_one_binary
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.mode_one_binary
+#check @DegreeSix.HistoricalOrbitalCounterexample.mode_one_high
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.mode_one_high
+#check @DegreeSix.HistoricalOrbitalCounterexample.moved_row
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.moved_row
+#check @DegreeSix.HistoricalOrbitalCounterexample.moved_mode_one_high
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.moved_mode_one_high
+#check @DegreeSix.HistoricalOrbitalCounterexample.no_minimal_shape_in_orbitope
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.no_minimal_shape_in_orbitope
+#check @DegreeSix.HistoricalOrbitalCounterexample.row_norm_identity
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.row_norm_identity
+#check @DegreeSix.HistoricalOrbitalCounterexample.integer_norm_identity
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.integer_norm_identity
+#check @DegreeSix.HistoricalOrbitalCounterexample.integer_square_gap_nonnegative
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.integer_square_gap_nonnegative
+#check @DegreeSix.HistoricalOrbitalCounterexample.integer_minimum_has_minimal_shape
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.integer_minimum_has_minimal_shape
+#check @DegreeSix.HistoricalOrbitalCounterexample.moved_profile_eq_permutation
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.moved_profile_eq_permutation
+#check @DegreeSix.HistoricalOrbitalCounterexample.profile_hull_implies_count_hull
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.profile_hull_implies_count_hull
+#check @DegreeSix.HistoricalOrbitalCounterexample.no_integer_minimal_profile_in_orbitope
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.no_integer_minimal_profile_in_orbitope
+#check @DegreeSix.HistoricalOrbitalCounterexample.relaxed_degree_at_29
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.relaxed_degree_at_29
+#check @DegreeSix.HistoricalOrbitalCounterexample.fractional_row_sum
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.fractional_row_sum
+#check @DegreeSix.HistoricalOrbitalCounterexample.fractional_high_total
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.fractional_high_total
+#check @DegreeSix.HistoricalOrbitalCounterexample.integer_data_of_cp_mod_42
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.integer_data_of_cp_mod_42
+#check @DegreeSix.HistoricalOrbitalCounterexample.integer_data_of_cp_at_29
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.integer_data_of_cp_at_29
+#check @DegreeSix.HistoricalOrbitalCounterexample.no_cp_minimal_profile_in_orbitope_mod_42
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.no_cp_minimal_profile_in_orbitope_mod_42
+#check @DegreeSix.HistoricalOrbitalCounterexample.no_cp_minimal_profile_in_orbitope_at_29
+#print axioms DegreeSix.HistoricalOrbitalCounterexample.no_cp_minimal_profile_in_orbitope_at_29
+#check @DegreeSix.HistoricalVarianceCounterexample.weights_positive
+#print axioms DegreeSix.HistoricalVarianceCounterexample.weights_positive
+#check @DegreeSix.HistoricalVarianceCounterexample.lower_mass
+#print axioms DegreeSix.HistoricalVarianceCounterexample.lower_mass
+#check @DegreeSix.HistoricalVarianceCounterexample.sign_sq
+#print axioms DegreeSix.HistoricalVarianceCounterexample.sign_sq
+#check @DegreeSix.HistoricalVarianceCounterexample.quadratic_nonneg
+#print axioms DegreeSix.HistoricalVarianceCounterexample.quadratic_nonneg
+#check @DegreeSix.HistoricalVarianceCounterexample.pair_cardinality
+#print axioms DegreeSix.HistoricalVarianceCounterexample.pair_cardinality
+#check @DegreeSix.HistoricalVarianceCounterexample.pair_margins
+#print axioms DegreeSix.HistoricalVarianceCounterexample.pair_margins
+#check @DegreeSix.HistoricalVarianceCounterexample.cells_allowed
+#print axioms DegreeSix.HistoricalVarianceCounterexample.cells_allowed
+#check @DegreeSix.HistoricalVarianceCounterexample.coupling_feasible
+#print axioms DegreeSix.HistoricalVarianceCounterexample.coupling_feasible
+#check @DegreeSix.HistoricalVarianceCounterexample.marked_first_moment
+#print axioms DegreeSix.HistoricalVarianceCounterexample.marked_first_moment
+#check @DegreeSix.HistoricalVarianceCounterexample.marked_second_moment
+#print axioms DegreeSix.HistoricalVarianceCounterexample.marked_second_moment
+#check @DegreeSix.HistoricalVarianceCounterexample.marked_variance
+#print axioms DegreeSix.HistoricalVarianceCounterexample.marked_variance
+#check @DegreeSix.HistoricalVarianceCounterexample.integer_variance_lower
+#print axioms DegreeSix.HistoricalVarianceCounterexample.integer_variance_lower
+#check @DegreeSix.HistoricalVarianceCounterexample.marked_support
+#print axioms DegreeSix.HistoricalVarianceCounterexample.marked_support
+#check @DegreeSix.HistoricalVarianceCounterexample.centered_charge
+#print axioms DegreeSix.HistoricalVarianceCounterexample.centered_charge
+#check @DegreeSix.HistoricalVarianceCounterexample.laplace_charge
+#print axioms DegreeSix.HistoricalVarianceCounterexample.laplace_charge
+#check @DegreeSix.HistoricalVarianceCounterexample.not_stationary
+#print axioms DegreeSix.HistoricalVarianceCounterexample.not_stationary
+#check @DegreeSix.HistoricalVarianceCounterexample.rayleigh_quotient
+#print axioms DegreeSix.HistoricalVarianceCounterexample.rayleigh_quotient
+#check @DegreeSix.HistoricalVarianceCounterexample.inverse_equation
+#print axioms DegreeSix.HistoricalVarianceCounterexample.inverse_equation
+#check @DegreeSix.HistoricalVarianceCounterexample.inverse_energy
+#print axioms DegreeSix.HistoricalVarianceCounterexample.inverse_energy
+#check @DegreeSix.HistoricalVarianceCounterexample.energy_strictly_larger
+#print axioms DegreeSix.HistoricalVarianceCounterexample.energy_strictly_larger
+#check @DegreeSix.HistoricalVarianceCounterexample.tagged_coupling_feasible
+#print axioms DegreeSix.HistoricalVarianceCounterexample.tagged_coupling_feasible
+#check @DegreeSix.HistoricalVarianceCounterexample.objective_completion
+#print axioms DegreeSix.HistoricalVarianceCounterexample.objective_completion
+#check @DegreeSix.HistoricalVarianceCounterexample.rayleigh_objective
+#print axioms DegreeSix.HistoricalVarianceCounterexample.rayleigh_objective
+#check @DegreeSix.HistoricalVarianceCounterexample.objective_witness
+#print axioms DegreeSix.HistoricalVarianceCounterexample.objective_witness
+#check @DegreeSix.HistoricalVarianceCounterexample.objective_upper
+#print axioms DegreeSix.HistoricalVarianceCounterexample.objective_upper
+#check @DegreeSix.HistoricalVarianceCounterexample.energy_exact
+#print axioms DegreeSix.HistoricalVarianceCounterexample.energy_exact
+#check @DegreeSix.HistoricalVarianceCounterexample.variational_energy_exceeds_symmetric_value
+#print axioms DegreeSix.HistoricalVarianceCounterexample.variational_energy_exceeds_symmetric_value
+#check @DegreeSix.HistoricalVarianceCounterexample.variance_and_rayleigh_do_not_determine_optimal_potential
+#print axioms DegreeSix.HistoricalVarianceCounterexample.variance_and_rayleigh_do_not_determine_optimal_potential
+#check @DegreeSix.Tensor.margin_affine_tensor
+#print axioms DegreeSix.Tensor.margin_affine_tensor
+#check @DegreeSix.Tensor.near_affine_ray_fixed_structure
+#print axioms DegreeSix.Tensor.near_affine_ray_fixed_structure
+#check @DegreeSix.Arithmetic.finite_energy_has_stationary_potential
+#print axioms DegreeSix.Arithmetic.finite_energy_has_stationary_potential
+#check @DegreeSix.Arithmetic.stationary_potential_descends
+#print axioms DegreeSix.Arithmetic.stationary_potential_descends
+#check @DegreeSix.Arithmetic.stationary_energy_mem_field
+#print axioms DegreeSix.Arithmetic.stationary_energy_mem_field
+#check @DegreeSix.Arithmetic.pencil_energy_mem_field_of_stationary
+#print axioms DegreeSix.Arithmetic.pencil_energy_mem_field_of_stationary
+#check @DegreeSix.Arithmetic.degree_six_dvd_optimal_field_of_stationary
+#print axioms DegreeSix.Arithmetic.degree_six_dvd_optimal_field_of_stationary
+#check @DegreeSix.Arithmetic.pencil_energy_mem_field_of_finite_optimal
+#print axioms DegreeSix.Arithmetic.pencil_energy_mem_field_of_finite_optimal
+#check @DegreeSix.Arithmetic.degree_six_dvd_optimal_coupling_field
+#print axioms DegreeSix.Arithmetic.degree_six_dvd_optimal_coupling_field
+#check @DegreeSix.Arithmetic.optimal_coupling_has_irrational_cell
+#print axioms DegreeSix.Arithmetic.optimal_coupling_has_irrational_cell
+#check @DegreeSix.Arithmetic.pencil_energy_mem_field_of_cp_seed
+#print axioms DegreeSix.Arithmetic.pencil_energy_mem_field_of_cp_seed
+#check @DegreeSix.Arithmetic.coupling_cell_mem_field
+#print axioms DegreeSix.Arithmetic.coupling_cell_mem_field
+#check @DegreeSix.Arithmetic.coupling_cell_field_finite
+#print axioms DegreeSix.Arithmetic.coupling_cell_field_finite
+#check @DegreeSix.Arithmetic.degree_six_dvd_optimal_coupling_cell_field
+#print axioms DegreeSix.Arithmetic.degree_six_dvd_optimal_coupling_cell_field
+#check @DegreeSix.Arithmetic.degree_six_dvd_optimal_cp_coupling_cell_field
+#print axioms DegreeSix.Arithmetic.degree_six_dvd_optimal_cp_coupling_cell_field
+#check @DegreeSix.Arithmetic.spatial_cell_mem_field
+#print axioms DegreeSix.Arithmetic.spatial_cell_mem_field
+#check @DegreeSix.Arithmetic.coupling_cell_mem_spatial_field
+#print axioms DegreeSix.Arithmetic.coupling_cell_mem_spatial_field
+#check @DegreeSix.Arithmetic.coupling_cell_field_eq_spatial_cell_field
+#print axioms DegreeSix.Arithmetic.coupling_cell_field_eq_spatial_cell_field
+#check @DegreeSix.Arithmetic.layer_cell_algebraic_of_spatial
+#print axioms DegreeSix.Arithmetic.layer_cell_algebraic_of_spatial
+#check @DegreeSix.Arithmetic.pencil_energy_field_le_optimal_spatial_cell_field
+#print axioms DegreeSix.Arithmetic.pencil_energy_field_le_optimal_spatial_cell_field
+#check @DegreeSix.Arithmetic.degree_six_dvd_optimal_spatial_cell_field
+#print axioms DegreeSix.Arithmetic.degree_six_dvd_optimal_spatial_cell_field
+#check @DegreeSix.Arithmetic.degree_six_dvd_optimal_cp_spatial_cell_field
+#print axioms DegreeSix.Arithmetic.degree_six_dvd_optimal_cp_spatial_cell_field
+#check @DegreeSix.Arithmetic.optimal_coupling_has_irrational_spatial_cell
+#print axioms DegreeSix.Arithmetic.optimal_coupling_has_irrational_spatial_cell
+#check @DegreeSix.Arithmetic.eventual_cp_optimal_spatial_field
+#print axioms DegreeSix.Arithmetic.eventual_cp_optimal_spatial_field
+#check @DegreeSix.GeneralTensor.weighted_tensor_nonnegative
+#print axioms DegreeSix.GeneralTensor.weighted_tensor_nonnegative
+#check @DegreeSix.GeneralTensor.weighted_evaluate
+#print axioms DegreeSix.GeneralTensor.weighted_evaluate
+#check @DegreeSix.GeneralTensor.product_le_average_powers
+#print axioms DegreeSix.GeneralTensor.product_le_average_powers
+#check @DegreeSix.GeneralTensor.margin_power_test
+#print axioms DegreeSix.GeneralTensor.margin_power_test
+#check @DegreeSix.GeneralTensor.weighted_norm_le
+#print axioms DegreeSix.GeneralTensor.weighted_norm_le
+#check @DegreeSix.GeneralTensor.weighted_norm_eq
+#print axioms DegreeSix.GeneralTensor.weighted_norm_eq
+#check @DegreeSix.GeneralTensor.scalar_denominator_pos
+#print axioms DegreeSix.GeneralTensor.scalar_denominator_pos
+#check @DegreeSix.GeneralTensor.scalar_root_pos
+#print axioms DegreeSix.GeneralTensor.scalar_root_pos
+#check @DegreeSix.GeneralTensor.scalar_root_pow
+#print axioms DegreeSix.GeneralTensor.scalar_root_pow
+#check @DegreeSix.GeneralTensor.scalar_potential_mem
+#print axioms DegreeSix.GeneralTensor.scalar_potential_mem
+#check @DegreeSix.GeneralTensor.scalar_product
+#print axioms DegreeSix.GeneralTensor.scalar_product
+#check @DegreeSix.GeneralTensor.scalar_test_le_norm
+#print axioms DegreeSix.GeneralTensor.scalar_test_le_norm
+#check @DegreeSix.GeneralTensor.low_high_sizes
+#print axioms DegreeSix.GeneralTensor.low_high_sizes
+#check @DegreeSix.GeneralTensor.scalar_denominator_counts
+#print axioms DegreeSix.GeneralTensor.scalar_denominator_counts
+#check @DegreeSix.GeneralTensor.two_layer_scalar_numerator
+#print axioms DegreeSix.GeneralTensor.two_layer_scalar_numerator
+#check @DegreeSix.GeneralTensor.two_layer_scalar_lower
+#print axioms DegreeSix.GeneralTensor.two_layer_scalar_lower
+#check @DegreeSix.GeneralTensor.weighted_margin_two_layers
+#print axioms DegreeSix.GeneralTensor.weighted_margin_two_layers
+#check @DegreeSix.GeneralTensor.scalar_potential_pow
+#print axioms DegreeSix.GeneralTensor.scalar_potential_pow
+#check @DegreeSix.GeneralTensor.two_layer_norm_eq_scalar
+#print axioms DegreeSix.GeneralTensor.two_layer_norm_eq_scalar
+#check @DegreeSix.GeneralTensor.high_weight_eq_count
+#print axioms DegreeSix.GeneralTensor.high_weight_eq_count
+#check @DegreeSix.GeneralTensor.sum_high_low
+#print axioms DegreeSix.GeneralTensor.sum_high_low
+#check @DegreeSix.GeneralTensor.high_moment_constant
+#print axioms DegreeSix.GeneralTensor.high_moment_constant
+#check @DegreeSix.GeneralTensor.exists_scaled_two_layers
+#print axioms DegreeSix.GeneralTensor.exists_scaled_two_layers
+#check @DegreeSix.GeneralTensor.cp_supported_high_count
+#print axioms DegreeSix.GeneralTensor.cp_supported_high_count
+#check @DegreeSix.GeneralTensor.layer_mass_add
+#print axioms DegreeSix.GeneralTensor.layer_mass_add
+#check @DegreeSix.GeneralTensor.layer_mass_scaled_natural
+#print axioms DegreeSix.GeneralTensor.layer_mass_scaled_natural
+#check @DegreeSix.GeneralTensor.layer_mass_scaled_natural_other
+#print axioms DegreeSix.GeneralTensor.layer_mass_scaled_natural_other
+#check @DegreeSix.GeneralTensor.layer_margin_add
+#print axioms DegreeSix.GeneralTensor.layer_margin_add
+#check @DegreeSix.GeneralTensor.layer_margin_scaled_natural
+#print axioms DegreeSix.GeneralTensor.layer_margin_scaled_natural
+#check @DegreeSix.GeneralTensor.layer_margin_scaled_natural_other
+#print axioms DegreeSix.GeneralTensor.layer_margin_scaled_natural_other
+#check @DegreeSix.GeneralTensor.exists_real_two_layer_gh
+#print axioms DegreeSix.GeneralTensor.exists_real_two_layer_gh
+#check @DegreeSix.GeneralTensor.exists_gh_reference_norm
+#print axioms DegreeSix.GeneralTensor.exists_gh_reference_norm

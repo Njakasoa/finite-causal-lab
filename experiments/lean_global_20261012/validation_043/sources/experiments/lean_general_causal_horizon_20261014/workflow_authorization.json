@@ -1,0 +1,35 @@
+{
+  "status": "ROOT_AUTHORIZED_G041_FREEZE_AND_REPLAY_AFTER_INDEPENDENT_REVIEW",
+  "workflow_review_sha256": "5bb4accea677976b26c26507b4ce9f9a5392fb6b8d40496f8aa112ba6e023189",
+  "scripts": {
+    "experiments/lean_general_causal_horizon_20261014/generate_audit.py": {
+      "reviewed_sha256": "7cbdca6bc24072596ee0fac4a7c5722e7bc6466a00476208c395a729d43d6f0e",
+      "authorized_sha256": "7cbdca6bc24072596ee0fac4a7c5722e7bc6466a00476208c395a729d43d6f0e",
+      "only_changed_boolean_flags": [],
+      "reviewed_source_reconstructed_exactly": true
+    },
+    "experiments/lean_general_causal_horizon_20261014/prepare_scope.py": {
+      "reviewed_sha256": "90935038386953e3f7503a57455fd1ab73071fca59653bf80f7d9d487dc97ebc",
+      "authorized_sha256": "ff97292744f89ec2dfafa5421c973fbb4368a0aef6654c80364380dd84634f97",
+      "only_changed_boolean_flags": [
+        "SCOPE_FREEZE_AUTHORIZED",
+        "FINAL_SCOPE_CLAIMS_CONFIRMED"
+      ],
+      "reviewed_source_reconstructed_exactly": true
+    },
+    "experiments/lean_general_causal_horizon_20261014/verify.py": {
+      "reviewed_sha256": "acf2f378a6acc080eabf405f3aa8d1cd84496924a139742aca8c644652e034fd",
+      "authorized_sha256": "e41a2e13bde2b24f964d5f56e3b4d7534d4fdfba028d1d2485f92a822be8dc2e",
+      "only_changed_boolean_flags": [
+        "FREEZE_AUTHORIZED",
+        "REPLAY_AUTHORIZED",
+        "FINAL_SCOPE_CLAIMS_CONFIRMED"
+      ],
+      "reviewed_source_reconstructed_exactly": true
+    }
+  },
+  "boolean_changes": 5,
+  "scope_claims_confirmed": true,
+  "goal_complete": false,
+  "external_publication": false
+}

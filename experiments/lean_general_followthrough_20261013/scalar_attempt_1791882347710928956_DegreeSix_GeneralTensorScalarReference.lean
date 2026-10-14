@@ -1,0 +1,459 @@
+import DegreeSix.GeneralTensorNorm
+import DegreeSix.GeneralCPLayers
+import Mathlib.Analysis.MeanInequalities
+
+set_option autoImplicit false
+noncomputable section
+set_option maxHeartbeats 4000000
+
+namespace DegreeSix.GeneralTensor
+open scoped BigOperators
+
+/-- Incidence marginal of a real tensor at mode `t` and state `i`. -/
+def margin {m T : ℕ} (A : RealTensor m T) (t : Fin T) (i : Fin m) : ℝ :=
+  ∑ e, if e t = i then A e else 0
+
+def weightedTensor {m T : ℕ} (A : RealTensor m T)
+    (v : Potential m T) : RealTensor m T :=
+  fun e => A e * ∏ t, v t (e t)
+
+def dividePotential {m T : ℕ} (x v : Potential m T) : Potential m T :=
+  fun t i => x t i / v t i
+
+theorem weighted_tensor_nonnegative {m T : ℕ} {A : RealTensor m T}
+    (hA : ∀ e, 0 ≤ A e) {v : Potential m T}
+    (hv : ∀ t i, 0 ≤ v t i) :
+    ∀ e, 0 ≤ weightedTensor A v e := by
+  intro e
+  exact mul_nonneg (hA e) (Finset.prod_nonneg (fun t _ => hv t (e t)))
+
+theorem weighted_evaluate {m T : ℕ} (A : RealTensor m T)
+    (v x : Potential m T) (hv : ∀ t i, 0 < v t i) :
+    evaluate (weightedTensor A v) (dividePotential x v) = evaluate A x := by
+  unfold evaluate weightedTensor dividePotential
+  apply Finset.sum_congr rfl
+  intro e _
+  have hp : (∏ t : Fin T, v t (e t)) *
+      (∏ t : Fin T, x t (e t) / v t (e t)) =
+      (∏ t : Fin T, x t (e t)) := by
+    rw [← Finset.prod_mul_distrib]
+    apply Finset.prod_congr rfl
+    intro t _
+    exact mul_div_cancel₀ _ (ne_of_gt (hv t (e t)))
+  rw [mul_assoc, hp]
+
+/-- The `T`-variable AM–GM inequality in the precise GH normalization. -/
+theorem product_le_average_powers {T : ℕ} (hT : 0 < T)
+    (w : Fin T → ℝ) (hw : ∀ t, 0 ≤ w t) :
+    (T : ℝ) * (∏ t, w t) ≤ ∑ t, (w t) ^ T := by
+  have hTreal : 0 < (T : ℝ) := by exact_mod_cast hT
+  have hTne : (T : ℝ) ≠ 0 := ne_of_gt hTreal
+  have hweight : (∑ _t : Fin T, (T : ℝ)⁻¹) = 1 := by
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    exact mul_inv_cancel₀ hTne
+  have h := Real.geom_mean_le_arith_mean_weighted (Finset.univ : Finset (Fin T))
+    (fun _ => (T : ℝ)⁻¹) (fun t => (w t) ^ T)
+    (fun _ _ => inv_nonneg.mpr hTreal.le) (by simpa using hweight)
+    (fun t _ => pow_nonneg (hw t) T)
+  have hleft : (∏ t : Fin T, ((w t) ^ T) ^ ((T : ℝ)⁻¹)) = ∏ t, w t := by
+    apply Finset.prod_congr rfl
+    intro t _
+    exact root_power hT (hw t)
+  rw [hleft, ← Finset.mul_sum] at h
+  have hm := mul_le_mul_of_nonneg_left h hTreal.le
+  simpa only [← mul_assoc, mul_inv_cancel₀ hTne, one_mul] using hm
+
+/-- Expanding all coordinate margins counts each cell once in each mode. -/
+theorem margin_power_test {m T : ℕ} (C : RealTensor m T)
+    (w : Potential m T) :
+    (∑ t, ∑ i, margin C t i * (w t i) ^ T) =
+      ∑ e, C e * (∑ t, (w t (e t)) ^ T) := by
+  simp only [margin, Finset.sum_mul]
+  calc
+    (∑ t, ∑ i, ∑ e, (if e t = i then C e else 0) * (w t i) ^ T) =
+        ∑ t, ∑ e, ∑ i, (if e t = i then C e else 0) * (w t i) ^ T := by
+          apply Finset.sum_congr rfl
+          intro t _
+          rw [Finset.sum_comm]
+    _ = ∑ e, ∑ t, ∑ i, (if e t = i then C e else 0) * (w t i) ^ T := by
+          rw [Finset.sum_comm]
+    _ = ∑ e, C e * (∑ t, (w t (e t)) ^ T) := by
+          apply Finset.sum_congr rfl
+          intro e _
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro t _
+          simp
+
+/-- A positive vector with bounded weighted margins certifies the actual
+multilinear supremum against all independent boundary competitors. -/
+theorem weighted_norm_le {m T : ℕ} (hm : 0 < m) (hT : 0 < T)
+    {A : RealTensor m T} (hA : ∀ e, 0 ≤ A e)
+    (v : Potential m T) (hv : ∀ t i, 0 < v t i) (R : ℝ)
+    (hR : ∀ t i,
+      margin (weightedTensor A v) t i ≤ R * (v t i) ^ T) :
+    norm A ≤ R := by
+  obtain ⟨x, hx, _, he⟩ := norm_maximizer hm hT A
+  let C := weightedTensor A v
+  let w := dividePotential x v
+  have hC : ∀ e, 0 ≤ C e := weighted_tensor_nonnegative hA (fun t i => (hv t i).le)
+  have hw : ∀ t i, 0 ≤ w t i := fun t i => div_nonneg (hx.1 t i) (hv t i).le
+  have h1 : (T : ℝ) * evaluate C w ≤
+      ∑ e, C e * (∑ t, (w t (e t)) ^ T) := by
+    unfold evaluate
+    rw [Finset.mul_sum]
+    apply Finset.sum_le_sum
+    intro e _
+    have h := product_le_average_powers hT (fun t => w t (e t)) (fun t => hw t (e t))
+    have hh := mul_le_mul_of_nonneg_left h (hC e)
+    simpa only [mul_left_comm, mul_assoc] using hh
+  rw [← margin_power_test] at h1
+  have h2 : (∑ t, ∑ i, margin C t i * (w t i) ^ T) ≤ (T : ℝ) * R := by
+    calc
+      _ ≤ ∑ t, ∑ i, (R * (v t i) ^ T) * (w t i) ^ T :=
+        Finset.sum_le_sum (fun t _ => Finset.sum_le_sum (fun i _ =>
+          mul_le_mul_of_nonneg_right (hR t i) (pow_nonneg (hw t i) T)))
+      _ = ∑ t, ∑ i, R * (x t i) ^ T := by
+        apply Finset.sum_congr rfl
+        intro t _
+        apply Finset.sum_congr rfl
+        intro i _
+        dsimp [w, dividePotential]
+        rw [div_pow]
+        field_simp [ne_of_gt (hv t i)]
+      _ = (T : ℝ) * R := by
+        simp only [← Finset.mul_sum, hx.2, mul_one, Finset.sum_const,
+          Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  have hE : evaluate C w = evaluate A x := weighted_evaluate A v x hv
+  rw [hE] at h1
+  rw [he]
+  have hTreal : 0 < (T : ℝ) := by exact_mod_cast hT
+  nlinarith
+
+/-- A stationary weighted-margin identity is an exact certificate for the
+genuine multilinear norm, provided the candidate itself is admissible. -/
+theorem weighted_norm_eq {m T : ℕ} (hm : 0 < m) (hT : 0 < T)
+    {A : RealTensor m T} (hA : ∀ e, 0 ≤ A e)
+    (v : Potential m T) (hv : ∀ t i, 0 < v t i)
+    (hunit : v ∈ unitDomain m T) (R : ℝ)
+    (hR : ∀ t i,
+      margin (weightedTensor A v) t i ≤ R * (v t i) ^ T)
+    (hvalue : evaluate A v = R) : norm A = R := by
+  exact le_antisymm (weighted_norm_le hm hT hA v hv R hR)
+    (hvalue ▸ evaluate_le_norm hm hT A hunit)
+
+/-- Number of high coordinates of a cell; the time coordinate is `Fin T`. -/
+def highCount {m T : ℕ} (high : Fin m → Bool) (e : Cell m T) : ℕ :=
+  (Finset.univ.filter (fun t : Fin T => high (e t) = true)).card
+
+def scalarDenominator {m T : ℕ} (high : Fin m → Bool) (z : ℝ) : ℝ :=
+  ∑ i : Fin m, if high i = true then z ^ T else 1
+
+def scalarRoot {m T : ℕ} (high : Fin m → Bool) (z : ℝ) : ℝ :=
+  (scalarDenominator (T := T) high z) ^ ((T : ℝ)⁻¹)
+
+/-- The same low/high amplitudes are used in every mode. -/
+def scalarPotential {m T : ℕ} (high : Fin m → Bool) (z : ℝ) :
+    Potential m T :=
+  fun _ i => (if high i = true then z else 1) / scalarRoot (T := T) high z
+
+theorem scalar_denominator_pos {m T : ℕ} (hm : 0 < m)
+    (high : Fin m → Bool) {z : ℝ} (hz : 0 < z) :
+    0 < scalarDenominator (T := T) high z := by
+  unfold scalarDenominator
+  apply Finset.sum_pos
+  · intro i _
+    split_ifs <;> positivity
+  · exact ⟨⟨0, hm⟩, Finset.mem_univ _⟩
+
+theorem scalar_root_pos {m T : ℕ} (hm : 0 < m)
+    (high : Fin m → Bool) {z : ℝ} (hz : 0 < z) :
+    0 < scalarRoot (T := T) high z :=
+  Real.rpow_pos_of_pos (scalar_denominator_pos (T := T) hm high hz) _
+
+theorem scalar_root_pow {m T : ℕ} (hm : 0 < m) (hT : 0 < T)
+    (high : Fin m → Bool) {z : ℝ} (hz : 0 < z) :
+    (scalarRoot (T := T) high z) ^ T = scalarDenominator (T := T) high z := by
+  exact power_root hT (scalar_denominator_pos (T := T) hm high hz).le
+
+theorem scalar_potential_mem {m T : ℕ} (hm : 0 < m) (hT : 0 < T)
+    (high : Fin m → Bool) {z : ℝ} (hz : 0 < z) :
+    scalarPotential high z ∈ unitDomain m T := by
+  have hs := scalar_root_pos (T := T) hm high hz
+  constructor
+  · intro t i
+    unfold scalarPotential
+    exact div_nonneg (by split_ifs <;> positivity) hs.le
+  · intro t
+    have hterm (i : Fin m) :
+        ((if high i = true then z else 1) / scalarRoot (T := T) high z) ^ T =
+          (if high i = true then z ^ T else 1) / scalarDenominator (T := T) high z := by
+      rw [div_pow, scalar_root_pow hm hT high hz]
+      split_ifs <;> simp
+    simp only [scalarPotential, hterm, ← Finset.sum_div]
+    exact div_self (ne_of_gt (scalar_denominator_pos (T := T) hm high hz))
+
+theorem scalar_product {m T : ℕ} (hm : 0 < m) (hT : 0 < T)
+    (high : Fin m → Bool) {z : ℝ} (hz : 0 < z) (e : Cell m T) :
+    (∏ t, scalarPotential high z t (e t)) =
+      z ^ (highCount high e) / scalarDenominator (T := T) high z := by
+  have hnum : (∏ t : Fin T, if high (e t) = true then z else 1) =
+      z ^ (highCount high e) := by
+    rw [Finset.prod_ite]
+    simp [highCount]
+  unfold scalarPotential
+  rw [Finset.prod_div_distrib]
+  simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+  rw [hnum, scalar_root_pow hm hT high hz]
+
+/-- The scalar quotient is a *genuine* feasible value for every real tensor;
+the sum keeps the exact GH cell order and multiplicities. -/
+theorem scalar_test_le_norm {m T : ℕ} (hm : 0 < m) (hT : 0 < T)
+    (A : RealTensor m T) (high : Fin m → Bool)
+    {z : ℝ} (hz : 0 < z) :
+    (∑ e, A e * z ^ (highCount high e)) /
+        scalarDenominator (T := T) high z ≤ norm A := by
+  have he : evaluate A (scalarPotential high z) =
+      (∑ e, A e * z ^ (highCount high e)) / scalarDenominator (T := T) high z := by
+    unfold evaluate
+    simp_rw [scalar_product hm hT high hz]
+    calc
+      (∑ e, A e * (z ^ (highCount high e) / scalarDenominator (T := T) high z)) =
+          ∑ e, (A e * z ^ (highCount high e)) /
+            scalarDenominator (T := T) high z := by
+              apply Finset.sum_congr rfl
+              intro e _
+              ring
+      _ = _ := by rw [Finset.sum_div]
+  rw [← he]
+  exact evaluate_le_norm hm hT A (scalar_potential_mem hm hT high hz)
+
+def lowSize {m : ℕ} (high : Fin m → Bool) : ℕ :=
+  (Finset.univ.filter (fun i : Fin m => high i ≠ true)).card
+
+def highSize {m : ℕ} (high : Fin m → Bool) : ℕ :=
+  (Finset.univ.filter (fun i : Fin m => high i = true)).card
+
+theorem low_high_sizes {m : ℕ} (high : Fin m → Bool) :
+    lowSize high + highSize high = m := by
+  have h := Finset.card_filter_add_card_filter_not
+    (s := (Finset.univ : Finset (Fin m))) (fun i => high i = true)
+  simpa only [lowSize, highSize, Finset.card_univ, Fintype.card_fin,
+    add_comm] using h
+
+/-- The GH denominator is exactly `l + r z^T`, with `l` and `r` the
+actual cardinalities of the low and high state sets. -/
+theorem scalar_denominator_counts {m T : ℕ}
+    (high : Fin m → Bool) (z : ℝ) :
+    scalarDenominator (T := T) high z =
+      (lowSize high : ℝ) + (highSize high : ℝ) * z ^ T := by
+  simp [scalarDenominator, lowSize, highSize, Finset.sum_ite,
+    Finset.sum_const, nsmul_eq_mul, add_comm]
+
+def layerMass {m T : ℕ} (A : RealTensor m T)
+    (high : Fin m → Bool) (j : ℕ) : ℝ :=
+  (Finset.univ.filter (fun e : Cell m T => highCount high e = j)).sum A
+
+theorem two_layer_scalar_numerator {m T : ℕ} (A : RealTensor m T)
+    (high : Fin m → Bool) (k : ℕ)
+    (hsupport : ∀ e, highCount high e ≠ k →
+      highCount high e ≠ k + 1 → A e = 0) (z : ℝ) :
+    (∑ e, A e * z ^ (highCount high e)) =
+      layerMass A high k * z ^ k + layerMass A high (k+1) * z ^ (k+1) := by
+  have hpoint (e : Cell m T) : A e * z ^ (highCount high e) =
+      (if highCount high e = k then A e * z ^ k else 0) +
+      (if highCount high e = k+1 then A e * z ^ (k+1) else 0) := by
+    by_cases hk : highCount high e = k
+    · have hk1 : highCount high e ≠ k+1 := by omega
+      simp [hk]
+    · by_cases hk1 : highCount high e = k+1
+      · simp [hk1]
+      · simp [hk, hk1, hsupport e hk hk1]
+  calc
+    _ = ∑ e, ((if highCount high e = k then A e * z ^ k else 0) +
+        (if highCount high e = k+1 then A e * z ^ (k+1) else 0)) :=
+      Finset.sum_congr rfl (fun e _ => hpoint e)
+    _ = (∑ e, if highCount high e = k then A e * z ^ k else 0) +
+        (∑ e, if highCount high e = k+1 then A e * z ^ (k+1) else 0) := by
+      rw [Finset.sum_add_distrib]
+    _ = _ := by
+      simp only [Finset.sum_ite, Finset.sum_const_zero, add_zero, layerMass,
+        ← Finset.sum_mul]
+
+/-- The exact GH.3 scalar quotient is an admissible lower bound for any
+two-layer tensor with the stated masses. No optimizer symmetry is assumed. -/
+theorem two_layer_scalar_lower {m T : ℕ} (hm : 0 < m) (hT : 0 < T)
+    (A : RealTensor m T) (high : Fin m → Bool) (k : ℕ)
+    (hsupport : ∀ e, highCount high e ≠ k →
+      highCount high e ≠ k + 1 → A e = 0)
+    (a b : ℝ) (ha : layerMass A high k = a)
+    (hb : layerMass A high (k+1) = b)
+    {z : ℝ} (hz : 0 < z) :
+    (a * z ^ k + b * z ^ (k+1)) /
+      ((lowSize high : ℝ) + (highSize high : ℝ) * z ^ T) ≤ norm A := by
+  have h := scalar_test_le_norm hm hT A high hz
+  rw [two_layer_scalar_numerator A high k hsupport z, ha, hb,
+    scalar_denominator_counts] at h
+  exact h
+
+def layerMargin {m T : ℕ} (A : RealTensor m T)
+    (high : Fin m → Bool) (j : ℕ) (t : Fin T) (i : Fin m) : ℝ :=
+  layerMass (fun e => if e t = i then A e else 0) high j
+
+theorem weighted_margin_two_layers {m T : ℕ} (hm : 0 < m) (hT : 0 < T)
+    (A : RealTensor m T) (high : Fin m → Bool) (k : ℕ)
+    (hsupport : ∀ e, highCount high e ≠ k →
+      highCount high e ≠ k + 1 → A e = 0)
+    {z : ℝ} (hz : 0 < z) (t : Fin T) (i : Fin m) :
+    margin (weightedTensor A (scalarPotential high z)) t i =
+      (layerMargin A high k t i * z ^ k +
+        layerMargin A high (k+1) t i * z ^ (k+1)) /
+          scalarDenominator (T := T) high z := by
+  let B : RealTensor m T := fun e => if e t = i then A e else 0
+  have hB : ∀ e, highCount high e ≠ k →
+      highCount high e ≠ k + 1 → B e = 0 := by
+    intro e hk hk1
+    simp [B, hsupport e hk hk1]
+  have hpoint (e : Cell m T) :
+      (if e t = i then weightedTensor A (scalarPotential high z) e else 0) =
+        B e * (∏ s, scalarPotential high z s (e s)) := by
+    by_cases he : e t = i <;> simp [B, weightedTensor, he]
+  calc
+    margin (weightedTensor A (scalarPotential high z)) t i =
+        ∑ e, B e * (∏ s, scalarPotential high z s (e s)) := by
+          unfold margin
+          exact Finset.sum_congr rfl (fun e _ => hpoint e)
+    _ = (∑ e, B e * z ^ (highCount high e)) /
+          scalarDenominator (T := T) high z := by
+          simp_rw [scalar_product hm hT high hz]
+          calc
+            (∑ e, B e * (z ^ (highCount high e) /
+                scalarDenominator (T := T) high z)) =
+              ∑ e, (B e * z ^ (highCount high e)) /
+                scalarDenominator (T := T) high z := by
+                  apply Finset.sum_congr rfl
+                  intro e _
+                  ring
+            _ = _ := by rw [Finset.sum_div]
+    _ = _ := by
+      rw [two_layer_scalar_numerator B high k hB z]
+      rfl
+
+theorem scalar_potential_pow {m T : ℕ} (hm : 0 < m) (hT : 0 < T)
+    (high : Fin m → Bool) {z : ℝ} (hz : 0 < z) (t : Fin T) (i : Fin m) :
+    (scalarPotential high z t i) ^ T =
+      (if high i = true then z ^ T else 1) /
+        scalarDenominator (T := T) high z := by
+  unfold scalarPotential
+  rw [div_pow, scalar_root_pow hm hT high hz]
+  split_ifs <;> simp
+
+private theorem gh_low_algebra (TT K L H a b z u w : ℝ)
+    (hTT : TT ≠ 0) (hL : L ≠ 0) (hD : L + H * w ≠ 0)
+    (hstationary : L * (K * a + (K+1) * b * z) =
+      H * w * ((TT-K) * a + (TT-K-1) * b * z)) :
+    (((TT-K)*a/(TT*L))*u + ((TT-K-1)*b/(TT*L))*(u*z)) / (L+H*w) =
+      ((a*u+b*(u*z))/(L+H*w)) * (1/(L+H*w)) := by
+  have hs := congrArg (fun v : ℝ => u * v) hstationary
+  field_simp [hTT, hL, hD]
+  nlinarith [hs]
+
+private theorem gh_high_algebra (TT K L H a b z u w : ℝ)
+    (hTT : TT ≠ 0) (hH : H ≠ 0) (hD : L + H * w ≠ 0)
+    (hstationary : L * (K * a + (K+1) * b * z) =
+      H * w * ((TT-K) * a + (TT-K-1) * b * z)) :
+    ((K*a/(TT*H))*u + ((K+1)*b/(TT*H))*(u*z)) / (L+H*w) =
+      ((a*u+b*(u*z))/(L+H*w)) * (w/(L+H*w)) := by
+  have hs := congrArg (fun v : ℝ => u * v) hstationary
+  field_simp [hTT, hH, hD]
+  nlinarith [hs]
+
+/-- GH.4 and the four exact per-layer degrees certify the *actual* norm of
+every nonnegative two-layer tensor with those degrees, even when its cells
+are not symmetric. The existence/uniqueness of `z` is a separate obligation. -/
+theorem two_layer_norm_eq_scalar {m T : ℕ}
+    (hm : 0 < m) (hT : 0 < T)
+    (A : RealTensor m T) (hA : ∀ e, 0 ≤ A e)
+    (high : Fin m → Bool) (hl : 0 < lowSize high) (hr : 0 < highSize high)
+    (k : ℕ)
+    (hsupport : ∀ e, highCount high e ≠ k →
+      highCount high e ≠ k + 1 → A e = 0)
+    (a b : ℝ) (ha : layerMass A high k = a)
+    (hb : layerMass A high (k+1) = b)
+    (hlo0 : ∀ t i, high i ≠ true →
+      layerMargin A high k t i =
+        ((T : ℝ)-(k : ℝ))*a/((T : ℝ)*(lowSize high : ℝ)))
+    (hlo1 : ∀ t i, high i ≠ true →
+      layerMargin A high (k+1) t i =
+        ((T : ℝ)-(k : ℝ)-1)*b/((T : ℝ)*(lowSize high : ℝ)))
+    (hhi0 : ∀ t i, high i = true →
+      layerMargin A high k t i =
+        (k : ℝ)*a/((T : ℝ)*(highSize high : ℝ)))
+    (hhi1 : ∀ t i, high i = true →
+      layerMargin A high (k+1) t i =
+        ((k : ℝ)+1)*b/((T : ℝ)*(highSize high : ℝ)))
+    {z : ℝ} (hz : 0 < z)
+    (hstationary : (lowSize high : ℝ) *
+        ((k : ℝ)*a + ((k : ℝ)+1)*b*z) =
+      (highSize high : ℝ)*z^T *
+        (((T : ℝ)-(k : ℝ))*a + ((T : ℝ)-(k : ℝ)-1)*b*z)) :
+    norm A = (a*z^k+b*z^(k+1)) /
+      ((lowSize high : ℝ)+(highSize high : ℝ)*z^T) := by
+  let D : ℝ := (lowSize high : ℝ)+(highSize high : ℝ)*z^T
+  let R : ℝ := (a*z^k+b*z^(k+1))/D
+  have hDpos : 0 < D := by
+    dsimp [D]
+    rw [← scalar_denominator_counts]
+    exact scalar_denominator_pos hm high hz
+  have hTne : (T : ℝ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt hT
+  have hlne : (lowSize high : ℝ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt hl
+  have hrne : (highSize high : ℝ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt hr
+  have hzpow : z^(k+1) = z^k*z := pow_succ z k
+  have hupper : norm A ≤ R := by
+    apply weighted_norm_le hm hT hA (scalarPotential high z)
+      (fun t i => div_pos (by split_ifs <;> positivity)
+        (scalar_root_pos (T := T) hm high hz)) R
+    intro t i
+    rw [weighted_margin_two_layers hm hT A high k hsupport hz t i,
+      scalar_potential_pow hm hT high hz t i,
+      scalar_denominator_counts]
+    by_cases hi : high i = true
+    · rw [hhi0 t i hi, hhi1 t i hi, ite_eq_left hi]
+      have h := gh_high_algebra (T : ℝ) (k : ℝ)
+        (lowSize high : ℝ) (highSize high : ℝ) a b z (z^k) (z^T)
+        hTne hrne (ne_of_gt hDpos) hstationary
+      simpa only [R, D, hzpow] using h.le
+    · rw [hlo0 t i hi, hlo1 t i hi, ite_eq_right hi]
+      have h := gh_low_algebra (T : ℝ) (k : ℝ)
+        (lowSize high : ℝ) (highSize high : ℝ) a b z (z^k) (z^T)
+        hTne hlne (ne_of_gt hDpos) hstationary
+      simpa only [R, D, hzpow] using h.le
+  have hlower : R ≤ norm A :=
+    two_layer_scalar_lower hm hT A high k hsupport a b ha hb hz
+  exact le_antisymm hupper hlower
+
+/-- Binary side table used to import the compiled CP realization theorem. -/
+def sideOfHigh {m T : ℕ} (high : Fin m → Bool) : Fin T → Fin m → Fin 2 :=
+  fun _ i => if high i = true then 1 else 0
+
+theorem high_weight_eq_count {m T : ℕ} (high : Fin m → Bool)
+    (e : Cell m T) :
+    DegreeSix.GeneralCP.highWeight (sideOfHigh high) e = highCount high e := by
+  calc
+    DegreeSix.GeneralCP.highWeight (sideOfHigh high) e =
+        ∑ t : Fin T, if high (e t) = true then (1 : ℕ) else 0 := by
+          unfold DegreeSix.GeneralCP.highWeight
+          apply Finset.sum_congr rfl
+          intro t _
+          by_cases ht : high (e t) = true <;> simp [sideOfHigh, ht]
+    _ = highCount high e := by
+          simpa only [highCount] using
+            (Finset.card_filter (fun t : Fin T => high (e t) = true) Finset.univ).symm
+
+theorem sum_high_low {m : ℕ} (high : Fin m → Bool)
+    (xlow xhigh : ℕ) :
+    (∑ i : Fin m, if high i = true then xhigh else xlow) =
+      highSize high * xhigh + lowSize high * xlow := by
+  simp [highSize, lowSize, Finset.sum_ite, Finset.sum_const]
+
+end DegreeSix.GeneralTensor

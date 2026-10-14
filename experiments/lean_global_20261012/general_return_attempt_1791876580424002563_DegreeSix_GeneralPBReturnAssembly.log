@@ -1,0 +1,29 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:160:4: error: mod_cast has type
+  s * r c = (block (fun t i => side (g t i)) t c).card
+but is expected to have type
+  (block gs t c).card = s * r c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:166:4: error: mod_cast has type
+  s * Q t c = ∑ x ∈ block (fun t i => side (g t i)) t c, degree (g t x)
+but is expected to have type
+  ∑ i ∈ block gs t c, D (t, i) = s * Q t c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:158:15: warning: This simp argument is unused:
+  gs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hg] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:164:15: warning: This simp argument is unused:
+  gs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [D, hg] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:164:19: warning: This simp argument is unused:
+  D
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [gs, hg] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

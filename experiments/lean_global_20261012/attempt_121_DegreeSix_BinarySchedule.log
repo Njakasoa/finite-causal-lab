@@ -1,0 +1,53 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/BinarySchedule.lean:17:2: error: Unexpected syntax
+  fin_cases side c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/BinarySchedule.lean:28:6: error: Unexpected syntax
+  fin_cases f i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/BinarySchedule.lean:55:23: error(lean.unknownIdentifier): Unknown identifier `t`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/BinarySchedule.lean:66:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fiberCount (fun r => modePattern 0 (g r) t) 1
+in the target expression
+  fiberCount (fun r => (fun r t => modePattern ((fun i => i) ⟨0, ⋯⟩) (g r) t) r t) 1 = H t
+
+case «0»
+N : ℕ
+H : Fin 3 → ℕ
+hH : ∀ (t : Fin 3), H t ≤ N
+g : Fin N → Fin 3
+t : Fin 3
+hs : ∑ t, H t = (↑((fun i => i) ⟨0, ⋯⟩) + 1) * N
+k : Fin 3 → ℕ := fun t => if (fun i => i) ⟨0, ⋯⟩ = 0 then H t else N - H t
+hk : ∑ t, k t = N
+hg : ∀ (c : Fin 3), fiberCount g c = k c
+he : fiberCount (fun r => modePattern 0 (g r) t) 1 = fiberCount g t
+⊢ fiberCount (fun r => (fun r t => modePattern ((fun i => i) ⟨0, ⋯⟩) (g r) t) r t) 1 = H t
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/BinarySchedule.lean:78:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  d - e ≥ 1
+  c ≥ 0
+  c ≥ 0
+  c + d ≥ 0
+  b ≥ 0
+  a ≥ 0
+where
+ a := ↑(↑((fun i => i) ⟨1, ⋯⟩) + 1) * ↑N
+ b := ↑(fiberCount g t)
+ c := ↑(k t)
+ d := ↑(H t)
+ e := ↑(fiberCount (fun r => (fun r t => modePattern ((fun i => i) ⟨1, ⋯⟩) (g r) t) r t) 1)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/BinarySchedule.lean:108:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  g ≥ 0
+  f ≥ 0
+  f - g ≥ 1
+  e ≥ 0
+  c ≥ 0
+  c - e ≥ 0
+  a ≥ 0
+where
+ a := ↑(↑l + 1) * ↑N
+ c := ↑N
+ e := ↑(∑ c, if side t c = 0 then d t c else 0)
+ f := ↑(∑ c, if side t c = (fun i => i) ⟨0, ⋯⟩ then d t c else 0)
+ g := ↑(fiberCount (fun r => b r t) ((fun i => i) ⟨0, ⋯⟩))

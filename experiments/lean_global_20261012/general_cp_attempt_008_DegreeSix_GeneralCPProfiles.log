@@ -1,0 +1,59 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPProfiles.lean:121:25: error(lean.unknownIdentifier): Unknown identifier `i`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPProfiles.lean:118:44: error: unsolved goals
+m r : ℕ
+side : Fin m → Fin 2
+hside : ∑ i, ↑(side i) = r
+x0 x1 : ℝ
+hsideR : ∑ i, ↑↑(side i) = ↑r
+⊢ (∑ i, if side i = 1 then x1 else x0) = ↑m * x0 + ↑r * (x1 - x0)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPProfiles.lean:154:35: error: unexpected identifier; expected ':='
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPProfiles.lean:154:8: error: type expected, got
+  (relaxedHighDegree m T r q : ℝ)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPProfiles.lean:149:72: error: unsolved goals
+case pos
+m T r : ℕ
+hT : 0 < T
+hr : 0 < r
+q : ℕ
+side : Fin T → Fin m → Fin 2
+hside : ∀ (t : Fin T), ∑ i, ↑(side t i) = r
+t : Fin T
+i : Fin m
+a✝ : i ∈ Finset.univ
+hi : side t i = 1
+⊢ ?m.105 i = relaxedHighDegree m T r q
+
+case neg
+m T r : ℕ
+hT : 0 < T
+hr : 0 < r
+q : ℕ
+side : Fin T → Fin m → Fin 2
+hside : ∀ (t : Fin T), ∑ i, ↑(side t i) = r
+t : Fin T
+i : Fin m
+a✝ : i ∈ Finset.univ
+hi : ¬side t i = 1
+⊢ ?m.105 i = 0
+
+m T r : ℕ
+hT : 0 < T
+hr : 0 < r
+q : ℕ
+side : Fin T → Fin m → Fin 2
+hside : ∀ (t : Fin T), ∑ i, ↑(side t i) = r
+t : Fin T
+⊢ Fin m → ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPProfiles.lean:144:58: error: unsolved goals
+m T r : ℕ
+hT : 0 < T
+hr : 0 < r
+q : ℕ
+side : Fin T → Fin m → Fin 2
+hside : ∀ (t : Fin T), ∑ i, ↑(side t i) = r
+ht : ∀ (t : Fin T), (∑ i, if side t i = 1 then igRelaxedDegree m T r q side t i else 0) = ↑r * relaxedHighDegree m T r q
+⊢ (∑ t, ∑ i, if side t i = 1 then igRelaxedDegree m T r q side t i else 0) =
+    ↑(layerIndex m T r) * finiteLowerMass m T r q
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPProfiles.lean:160:22: error(lean.unknownIdentifier): Unknown identifier `i`
+
+Note: It is not possible to treat `i` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.

@@ -1,0 +1,66 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorHessianLimit.lean:40:36: error: unsolved goals
+B : Weights
+z w : Potential
+he : ∀ (e : Cell), (cellProjection e) uniformProbability = uniformEdgeProbability
+⊢ ∑ x,
+      ∑ x_1,
+        ∑ x_2,
+          (B 0 x x_1 x_2 + B 1 x x_1 x_2) *
+            (16 / 9 *
+              ((z 0 x - z 1 x_1) * (w 0 x - w 1 x_1) + (z 0 x - z 2 x_2) * (w 0 x - w 2 x_2) +
+                (z 1 x_1 - z 2 x_2) * (w 1 x_1 - w 2 x_2))) =
+    16 / 9 *
+      (∑ x,
+          ∑ x_1,
+            ∑ x_2,
+              B 0 x x_1 x_2 *
+                ((z 0 x - z 1 x_1) * (w 0 x - w 1 x_1) + (z 0 x - z 2 x_2) * (w 0 x - w 2 x_2) +
+                  (z 1 x_1 - z 2 x_2) * (w 1 x_1 - w 2 x_2)) +
+        ∑ x,
+          ∑ x_1,
+            ∑ x_2,
+              B 1 x x_1 x_2 *
+                ((z 0 x - z 1 x_1) * (w 0 x - w 1 x_1) + (z 0 x - z 2 x_2) * (w 0 x - w 2 x_2) +
+                  (z 1 x_1 - z 2 x_2) * (w 1 x_1 - w 2 x_2)))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorHessianLimit.lean:45:4: warning: This simp argument is unused:
+  Finset.sum_add_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mergedTensor, bilinear, total, Fintype.sum_prod_type, Fin.sum_univ_two, Finset.mul_sum, Finset.sum_mul,
+    cell_projection_apply, coordinate]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorHessianLimit.lean:45:27: warning: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mergedTensor, bilinear, total, Fintype.sum_prod_type, Fin.sum_univ_two, Finset.sum_add_distrib,
+    Finset.sum_mul, cell_projection_apply, coordinate]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorHessianLimit.lean:45:42: warning: This simp argument is unused:
+  Finset.sum_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mergedTensor, bilinear, total, Fintype.sum_prod_type, Fin.sum_univ_two, Finset.sum_add_distrib,
+    Finset.mul_sum, cell_projection_apply, coordinate]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorHessianLimit.lean:74:10: warning: `tendsto_finset_sum` has been deprecated: Use `tendsto_finsetSum` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorHessianLimit.lean:92:81: error(lean.invalidField): Invalid field `clm_apply`: The environment does not contain `Function.clm_apply`, so it is not possible to project the field `clm_apply` from an expression
+  probability_normalized_hessian_limit q A (mergedTensor B) p hA hp
+of type
+  ?m.68 ∈ 𝓝 (probabilitySecond (mergedTensor B) uniformProbability) →
+    ?m.68 ∈ map (fun n => (q n)⁻¹ • fderiv ℝ (fderiv ℝ (probabilityObjective (A n))) (p n)) l
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorHessianLimit.lean:91:44: error: unsolved goals
+ι : Type u_1
+l : Filter ι
+q : ι → ℝ
+A : ι → RealTensor
+B : Weights
+p : ι → Potential
+hA : ∀ (e : Cell), Tendsto (fun n => A n e / q n) l (𝓝 (mergedTensor B e))
+hp : Tendsto p l (𝓝 uniformProbability)
+z w : Potential
+⊢ Tendsto (fun n => (q n)⁻¹ * ((fderiv ℝ (fderiv ℝ (probabilityObjective (A n))) (p n)) z) w) l
+    (𝓝 (-(16 / 9) * bilinear B z w))

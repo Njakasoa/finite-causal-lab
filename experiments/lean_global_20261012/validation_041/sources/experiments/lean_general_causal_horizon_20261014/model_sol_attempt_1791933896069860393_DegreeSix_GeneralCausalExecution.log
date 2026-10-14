@@ -1,0 +1,135 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalExecution.lean:37:6: error: Tactic `rfl` failed: The left-hand side
+  (List.ofFn fun j => ⟨↑j, ⋯⟩) ++ [⟨k, ⋯⟩]
+is not definitionally equal to the right-hand side
+  (List.ofFn fun i => ⟨↑i.castSucc, ⋯⟩).concat ⟨↑(Fin.last k), ⋯⟩
+
+case succ
+T k : ℕ
+ih : ∀ (hk : k ≤ T), prefixTimes k hk = List.ofFn fun j => ⟨↑j, ⋯⟩
+hk : k + 1 ≤ T
+⊢ (List.ofFn fun j => ⟨↑j, ⋯⟩) ++ [⟨k, ⋯⟩] = (List.ofFn fun i => ⟨↑i.castSucc, ⋯⟩).concat ⟨↑(Fin.last k), ⋯⟩
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalExecution.lean:63:65: error: unexpected token 'omit'; expected 'lemma'
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalExecution.lean:80:64: error: Ambiguous term
+  bind
+Possible interpretations:
+  Causal.bind : Distribution ?m.47 → (?m.47 → Distribution ?m.48) → Distribution ?m.48
+  
+  Bind.bind : ?m.47 ?m.49 → (?m.49 → ?m.47 ?m.50) → ?m.47 ?m.50
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalExecution.lean:80:69: error: Ambiguous term
+  pure
+Possible interpretations:
+  Causal.pure : ?m.47 → Distribution ?m.47
+  
+  Pure.pure : ?m.49 → ?m.47 ?m.49
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalExecution.lean:79:78: error: unsolved goals
+T : ℕ
+L : Type u_1
+S : Type u_2
+A : Type u_3
+O : Type u_4
+inst✝² : Fintype S
+inst✝¹ : Fintype A
+inst✝ : Fintype O
+M : Machine T L S A O
+a : A
+t : Fin T
+h k : History A O ↑t
+s s' : S
+y : O
+⊢ (if h = k then (M.transition t s a).weight (y, s') else 0) =
+    (Causal.bind (M.transition t s a) fun ys => Causal.pure (Fin.snoc h (a, ys.1), ys.2)).weight (Fin.snoc k (a, y), s')
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalExecution.lean:81:4: warning: This simp argument is unused:
+  Fintype.sum_prod_type_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [advance, deterministicPolicy, constantDeterministicPolicy, bind, pure, Fin.snoc_inj, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalExecution.lean:81:32: warning: This simp argument is unused:
+  Fin.snoc_inj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [advance, deterministicPolicy, constantDeterministicPolicy, bind, pure, Fintype.sum_prod_type_right,
+    eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalExecution.lean:84:53: error: unexpected token 'omit'; expected 'lemma'
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalExecution.lean:91:8: error: Ambiguous term
+  bind
+Possible interpretations:
+  Causal.bind : Distribution ?m.57 → (?m.57 → Distribution ?m.58) → Distribution ?m.58
+  
+  Bind.bind : ?m.57 ?m.59 → (?m.59 → ?m.57 ?m.60) → ?m.57 ?m.60
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalExecution.lean:91:2: error: `simp` made no progress
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalExecution.lean:94:70: error: unexpected token 'omit'; expected 'lemma'
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalExecution.lean:102:81: error: Ambiguous term
+  bind
+Possible interpretations:
+  Causal.bind : Distribution ?m.53 → (?m.53 → Distribution ?m.54) → Distribution ?m.54
+  
+  Bind.bind : ?m.53 ?m.55 → (?m.55 → ?m.53 ?m.56) → ?m.53 ?m.56
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalExecution.lean:102:86: error: Ambiguous term
+  pure
+Possible interpretations:
+  Causal.pure : ?m.53 → Distribution ?m.53
+  
+  Pure.pure : ?m.55 → ?m.53 ?m.55
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalExecution.lean:101:9: error: unsolved goals
+case zero
+T : ℕ
+L : Type u_1
+S : Type u_2
+A : Type u_3
+O : Type u_4
+inst✝² : Fintype S
+inst✝¹ : Fintype A
+inst✝ : Fintype O
+M : Machine T L S A O
+a : A
+i : L
+y : O
+hk : 0 ≤ T
+s : S
+⊢ (Causal.bind (M.encode i) fun a => Causal.pure (emptyHistory, a)).weight (emptyHistory, s) = (M.encode i).weight s
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalExecution.lean:105:56: error: Application type mismatch: The argument
+  (a, y)
+has type
+  A × O
+but is expected to have type
+  ?m.83 (Fin.last ?m.82)
+in the application
+  Fin.snoc ?m.87 (a, y)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalExecution.lean:115:26: error: Ambiguous term
+  bind
+Possible interpretations:
+  Causal.bind : Distribution ?m.35 → (?m.35 → Distribution ?m.36) → Distribution ?m.36
+  
+  Bind.bind : ?m.35 ?m.37 → (?m.37 → ?m.35 ?m.38) → ?m.35 ?m.38
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalExecution.lean:115:31: error: Ambiguous term
+  pure
+Possible interpretations:
+  Causal.pure : ?m.35 → Distribution ?m.35
+  
+  Pure.pure : ?m.37 → ?m.35 ?m.37
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalExecution.lean:114:65: error: unsolved goals
+T : ℕ
+L : Type u_1
+S : Type u_2
+A : Type u_3
+O : Type u_4
+inst✝² : Fintype S
+inst✝¹ : Fintype A
+inst✝ : Fintype O
+M : Machine T L S A O
+π : Policy T A O
+i : L
+h : History A O T
+⊢ (Causal.bind (prefixLaw M π i T ⋯) fun a => Causal.pure a.1).weight h = ∑ s, (prefixLaw M π i T ⋯).weight (h, s)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalExecution.lean:115:36: warning: This simp argument is unused:
+  Fintype.sum_prod_type_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [transcriptLaw, map, bind, pure]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalExecution.lean:118:67: error: unexpected token 'omit'; expected 'lemma'

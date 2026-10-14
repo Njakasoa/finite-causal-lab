@@ -1,0 +1,27 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationMinimum.lean:42:4: error: Type mismatch: After simplification, term
+  continuous_apply e
+ has type
+  @Continuous (Cell → ℝ) ℝ Pi.topologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun p => p e
+but is expected to have type
+  @Continuous (Weights Cell) ℝ Pi.topologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun a =>
+    if True ∧ True then a e else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationMinimum.lean:72:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.isCompact_feasible`:
+  [Fintype Mode]
+  [Fintype Category]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Mode] [Fintype Category] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationMinimum.lean:101:13: error: Application type mismatch: The argument
+  ↑γ
+has type
+  Weights Cell
+of sort `Type u_3` but is expected to have type
+  ?m.103 ∈ fun x =>
+    (∀ (t : Mode) (c : Category), 0 ≤ n t c) ∧
+      (∀ (e : Cell), 0 ≤ x e) ∧
+        (∀ (e : Cell), ¬allowed e → x e = 0) ∧
+          ∀ (l : Layer) (t : Mode) (c : Category), margin incidence layer x l t c = n t c * u l c
+of sort `Prop` in the application
+  hmin ↑γ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationMinimum.lean:117:81: error(lean.unknownIdentifier): Unknown identifier `hcert`

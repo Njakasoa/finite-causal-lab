@@ -1,0 +1,124 @@
+import DegreeSix.GeneralIGIntegralDegrees
+import DegreeSix.GeneralTensorGHRoot
+
+set_option autoImplicit false
+noncomputable section
+set_option maxHeartbeats 4000000
+
+namespace DegreeSix.GeneralTensor
+
+open DegreeSix.GeneralPopulation.IG
+
+/-- Both finite layer masses are strictly positive at the standard stable
+    IG threshold. This also covers a zero layer remainder and the outer
+    layer indices. -/
+theorem finite_layer_masses_positive {m T r q : ℕ}
+    (hm : 2 ≤ m) (hT : 2 ≤ T) (hr : 0 < r) (hrm : r < m)
+    (hq : 2 * m * T ≤ q) :
+    0 < finiteLowerMass m T r q ∧ 0 < finiteUpperMass m T r q := by
+  have hm0 : 0 < m := by omega
+  have hT0 : 0 < T := by omega
+  have hh : (layerRemainder m T r : ℝ) + 1 ≤ (m : ℝ) := by
+    exact_mod_cast Nat.succ_le_of_lt (layer_remainder_lt hm0)
+  have hk : (layerIndex m T r : ℝ) + 1 ≤ (T : ℝ) := by
+    exact_mod_cast Nat.succ_le_of_lt (layer_index_lt hm0 hT0 hrm)
+  have hq' : 2 * (m : ℝ) * (T : ℝ) ≤ (q : ℝ) := by exact_mod_cast hq
+  have hr' : (r : ℝ) ≤ (m : ℝ) := by exact_mod_cast hrm.le
+  have hm' : 0 < (m : ℝ) := by exact_mod_cast hm0
+  have hT' : 0 < (T : ℝ) := by exact_mod_cast hT0
+  have hr'' : 0 < (r : ℝ) := by exact_mod_cast hr
+  have hq0 : 0 ≤ (q : ℝ) := Nat.cast_nonneg _
+  have hmul : (q : ℝ) ≤ ((m : ℝ) - (layerRemainder m T r : ℝ)) * (q : ℝ) := by
+    nlinarith [mul_nonneg (by linarith : 0 ≤ (m : ℝ) - (layerRemainder m T r : ℝ) - 1) hq0]
+  have hoff : -((r : ℝ) * (T : ℝ)) ≤
+      (r : ℝ) * ((layerIndex m T r : ℝ) + 1 - (T : ℝ)) := by
+    nlinarith [mul_nonneg (le_of_lt hr'')
+      (by positivity : 0 ≤ (layerIndex m T r : ℝ) + 1)]
+  have hrt : (r : ℝ) * (T : ℝ) ≤ (m : ℝ) * (T : ℝ) :=
+    mul_le_mul_of_nonneg_right hr' (le_of_lt hT')
+  constructor
+  · unfold finiteLowerMass
+    nlinarith [mul_pos hm' hT']
+  · unfold finiteUpperMass
+    apply add_pos_of_nonneg_of_pos
+    · positivity
+    · exact mul_pos hr'' (by linarith)
+
+/-- Natural witnesses of the two strictly positive GH layer masses. -/
+theorem finite_layer_masses_positive_natural {m T r q : ℕ}
+    (hm : 2 ≤ m) (hT : 2 ≤ T) (hr : 0 < r) (hrm : r < m)
+    (hq : 2 * m * T ≤ q) :
+    ∃ a b : ℕ, 0 < a ∧ 0 < b ∧
+      (a : ℝ) = finiteLowerMass m T r q ∧
+      (b : ℝ) = finiteUpperMass m T r q ∧
+      (a : ℝ) + (b : ℝ) = (m : ℝ) * (q : ℝ) + (r : ℝ) ∧
+      (layerIndex m T r : ℝ) * (a : ℝ) +
+        ((layerIndex m T r : ℝ) + 1) * (b : ℝ) =
+          (T : ℝ) * (r : ℝ) * ((q : ℝ) + 1) := by
+  have hm0 : 0 < m := by omega
+  have hT0 : 0 < T := by omega
+  obtain ⟨a, b, ha, hb⟩ :=
+    finite_layer_masses_natural hm0 hT0 hr hrm hq
+  obtain ⟨ha0, hb0⟩ := finite_layer_masses_positive hm hT hr hrm hq
+  have ha0' : 0 < a := by exact_mod_cast (show (0 : ℝ) < (a : ℝ) by rw [ha]; exact ha0)
+  have hb0' : 0 < b := by exact_mod_cast (show (0 : ℝ) < (b : ℝ) by rw [hb]; exact hb0)
+  refine ⟨a, b, ha0', hb0', ha, hb, ?_, ?_⟩
+  · rw [ha, hb]
+    exact finite_layer_mass_sum m T r q
+  · rw [ha, hb]
+    exact finite_high_incidence_identity m T r q
+
+/-- The exact GH.4 value at the balanced amplitude is positive. The formula
+    uses the finite-q mass sum and high-incidence identity, rather than a
+    stationarity hypothesis or a limiting approximation. -/
+theorem finite_ig_gh_stationarity_one {m T r q a b : ℕ}
+    (hrm : r < m)
+    (ha : (a : ℝ) = finiteLowerMass m T r q)
+    (hb : (b : ℝ) = finiteUpperMass m T r q) :
+    ghStationarity T (layerIndex m T r) (lowSize m r) r a b 1 =
+      (T : ℝ) * (lowSize m r : ℝ) * (r : ℝ) := by
+  have hsum : (a : ℝ) + (b : ℝ) = (m : ℝ) * (q : ℝ) + (r : ℝ) := by
+    rw [ha, hb]
+    exact finite_layer_mass_sum m T r q
+  have hinc : (layerIndex m T r : ℝ) * (a : ℝ) +
+      ((layerIndex m T r : ℝ) + 1) * (b : ℝ) =
+        (T : ℝ) * (r : ℝ) * ((q : ℝ) + 1) := by
+    rw [ha, hb]
+    exact finite_high_incidence_identity m T r q
+  rw [low_size_real hrm]
+  unfold ghStationarity
+  simp only [one_pow, mul_one]
+  linear_combination (m : ℝ) * hinc - (T : ℝ) * (r : ℝ) * hsum
+
+/-- Finite stable IG data supply a genuine GH.4 root above one, with
+    strictly positive *natural* layer masses and their exact finite-q
+    identities. No positive root or GH stationarity is assumed. -/
+theorem finite_ig_gh_root {m T r q : ℕ}
+    (hm : 2 ≤ m) (hT : 2 ≤ T) (hr : 0 < r) (hrm : r < m)
+    (hq : 2 * m * T ≤ q) :
+    ∃ a b : ℕ, ∃ z : ℝ,
+      0 < a ∧ 0 < b ∧
+      (a : ℝ) = finiteLowerMass m T r q ∧
+      (b : ℝ) = finiteUpperMass m T r q ∧
+      1 < z ∧
+      ghStationarity T (layerIndex m T r) (lowSize m r) r a b z = 0 ∧
+      (a : ℝ) + (b : ℝ) = (m : ℝ) * (q : ℝ) + (r : ℝ) ∧
+      (layerIndex m T r : ℝ) * (a : ℝ) +
+        ((layerIndex m T r : ℝ) + 1) * (b : ℝ) =
+          (T : ℝ) * (r : ℝ) * ((q : ℝ) + 1) := by
+  obtain ⟨a, b, ha0, hb0, ha, hb, hsum, hinc⟩ :=
+    finite_layer_masses_positive_natural hm hT hr hrm hq
+  have hk : layerIndex m T r < T :=
+    layer_index_lt (by omega : 0 < m) (by omega : 0 < T) hrm
+  have hl : 0 < lowSize m r := low_size_pos hrm
+  have hOne : 0 < ghStationarity T (layerIndex m T r)
+      (lowSize m r) r a b 1 := by
+    rw [finite_ig_gh_stationarity_one hrm ha hb]
+    exact mul_pos (mul_pos (by exact_mod_cast (by omega : 0 < T))
+      (by exact_mod_cast hl)) (by exact_mod_cast hr)
+  obtain ⟨z, hz, hroot⟩ :=
+    gh_root_exists_gt_one T (layerIndex m T r) (lowSize m r) r a b
+      hT hk hl hr ha0 hOne
+  exact ⟨a, b, z, ha0, hb0, ha, hb, hz, hroot, hsum, hinc⟩
+
+end DegreeSix.GeneralTensor

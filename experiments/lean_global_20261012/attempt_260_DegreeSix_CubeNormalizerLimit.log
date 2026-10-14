@@ -1,0 +1,41 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CubeNormalizerLimit.lean:18:2: error: Type mismatch: After simplification, term
+  Tendsto.rpow_const hi
+    (Or.inl
+      (Mathlib.Meta.NormNum.isNat_eq_false
+        (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+          (Mathlib.Meta.NormNum.isNNRat_div
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+              (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+                (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                  (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))))
+                (Eq.refl 1)))))
+        (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl false)))
+ has type
+  @Tendsto ι ℝ (fun a => ((fun x => 1) / U) a ^ 3⁻¹) l (𝓝 1)
+but is expected to have type
+  @Tendsto ι ℝ (fun n => (1 / U n) ^ 3⁻¹) l (𝓝 1)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CubeNormalizerLimit.lean:38:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((1 / U n) ^ (↑3)⁻¹) ^ 3
+in the target expression
+  ((1 / U n) ^ 3⁻¹) ^ 3 * U n = 1
+
+ι : Type u_1
+l : Filter ι
+U k : ι → ℝ
+D : ℝ
+hU : Tendsto U l (𝓝 1)
+hD : Tendsto (fun n => k n * (U n - 1)) l (𝓝 D)
+N : ι → ℝ := fun n => (1 / U n) ^ 3⁻¹
+hN : Tendsto N l (𝓝 1)
+hden : Tendsto (fun n => N n ^ 2 + N n + 1) l (𝓝 3)
+hnum : Tendsto (fun n => -N n ^ 3 * (k n * (U n - 1))) l (𝓝 (-D))
+n : ι
+hn : 0 < U n
+⊢ ((1 / U n) ^ 3⁻¹) ^ 3 * U n = 1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.

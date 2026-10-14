@@ -1,0 +1,222 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnCentered.lean:38:15: error: don't know how to synthesize implicit argument `Mode`
+  @block (?m.205 g side degree offset charge hcharge r e H hside htotal hhigh L U hdegreeBounds u allowed ha hu hh K)
+    (Fin m) (Fin 2) (Fin.fintype m) (instDecidableEqFin 2) (quotientSide r e) t c
+context:
+Mode : Type u_1
+Category : Type u_2
+Layer : Type u_3
+inst✝⁵ : Fintype Mode
+inst✝⁴ : Fintype Category
+inst✝³ : Fintype Layer
+inst✝² : DecidableEq Mode
+inst✝¹ : DecidableEq Category
+inst✝ : DecidableEq Layer
+m a : ℕ
+g : Mode → Fin m → Category
+side : Category → Fin 2
+degree : Category → ℕ
+offset : Fin 2 → ℝ
+charge : Category → ℝ
+hcharge : ∀ (c : Category), charge c = ↑(degree c) - offset (side c)
+r : Fin 2 → ℕ
+e : (c : Fin 2) × Fin (r c) ≃ Fin m
+H : Mode → ℕ
+hside : ∀ (t : Mode) (c : Fin 2), (block (fun t i => side (g t i)) t c).card = r c
+htotal : ∀ (t : Mode), ∑ i, degree (g t i) = a
+hhigh : ∀ (t : Mode), ∑ i ∈ block (fun t i => side (g t i)) t 1, degree (g t i) = H t
+L U : Fin 2 → ℕ
+hdegreeBounds : ∀ (c : Category), L (side c) ≤ degree c ∧ degree c ≤ U (side c)
+u : Layer → Fin 2 → ℝ
+allowed : Layer × (Mode → Fin 2) → Prop
+ha : ∀ (π : Mode ≃ Mode) (z : Layer × (Mode → Fin 2)), allowed ((cellPermutation π) z) ↔ allowed z
+hu : ∀ (c : Fin 2), ∑ l, u l c = 1
+horizon : ℝ
+hh : 1 ≤ horizon
+K : Mode → ℕ
+t : ?m.205 g side degree offset charge hcharge r e H hside htotal hhigh L U hdegreeBounds u allowed ha hu hh K
+c : Fin 2
+⊢ Type ?u.178
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnCentered.lean:38:22: error: don't know how to synthesize implicit argument `Mode`
+  @quotientSide
+    (?m.205 g side degree offset charge hcharge r e H hside htotal hhigh L U hdegreeBounds u allowed ha hu hh K) (Fin 2)
+    m r e
+context:
+Mode : Type u_1
+Category : Type u_2
+Layer : Type u_3
+inst✝⁵ : Fintype Mode
+inst✝⁴ : Fintype Category
+inst✝³ : Fintype Layer
+inst✝² : DecidableEq Mode
+inst✝¹ : DecidableEq Category
+inst✝ : DecidableEq Layer
+m a : ℕ
+g : Mode → Fin m → Category
+side : Category → Fin 2
+degree : Category → ℕ
+offset : Fin 2 → ℝ
+charge : Category → ℝ
+hcharge : ∀ (c : Category), charge c = ↑(degree c) - offset (side c)
+r : Fin 2 → ℕ
+e : (c : Fin 2) × Fin (r c) ≃ Fin m
+H : Mode → ℕ
+hside : ∀ (t : Mode) (c : Fin 2), (block (fun t i => side (g t i)) t c).card = r c
+htotal : ∀ (t : Mode), ∑ i, degree (g t i) = a
+hhigh : ∀ (t : Mode), ∑ i ∈ block (fun t i => side (g t i)) t 1, degree (g t i) = H t
+L U : Fin 2 → ℕ
+hdegreeBounds : ∀ (c : Category), L (side c) ≤ degree c ∧ degree c ≤ U (side c)
+u : Layer → Fin 2 → ℝ
+allowed : Layer × (Mode → Fin 2) → Prop
+ha : ∀ (π : Mode ≃ Mode) (z : Layer × (Mode → Fin 2)), allowed ((cellPermutation π) z) ↔ allowed z
+hu : ∀ (c : Fin 2), ∑ l, u l c = 1
+horizon : ℝ
+hh : 1 ≤ horizon
+K : Mode → ℕ
+t : ?m.205 g side degree offset charge hcharge r e H hside htotal hhigh L U hdegreeBounds u allowed ha hu hh K
+c : Fin 2
+⊢ Type ?u.178
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnCentered.lean:38:9: error(lean.inferBinderTypeFailed): Failed to infer type of binder `t`
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnCentered.lean:92:29: error: Application type mismatch: The argument
+  hEbounds
+has type
+  ∀ (r : Mode × Fin (s * m)),
+    L (BlockBalancing.blockKey (fun t i => side (gc t i)) r).2 ≤ E r ∧
+      E r ≤ U (BlockBalancing.blockKey (fun t i => side (gc t i)) r).2
+but is expected to have type
+  ∀ (t : Mode) (i : Fin (s * m)), L (gs t i) ≤ E (t, i) ∧ E (t, i) ≤ U (gs t i)
+in the application
+  quotient_profile_bounds hs gs E r (quotientBlockTotals a K) e hEbal hEcard hEsum L U hEbounds
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnCentered.lean:100:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 1
+  d ≥ 0
+  b ≥ 1
+where
+ b := ↑s
+ d := ↑(∑ t, H t)
+ f := ↑(quotientBlockTotals a K t c)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnCentered.lean:50:41: error: unsolved goals
+Mode : Type u_1
+Category : Type u_2
+Layer : Type u_3
+inst✝⁵ : Fintype Mode
+inst✝⁴ : Fintype Category
+inst✝³ : Fintype Layer
+inst✝² : DecidableEq Mode
+inst✝¹ : DecidableEq Category
+inst✝ : DecidableEq Layer
+m a : ℕ
+g : Mode → Fin m → Category
+side : Category → Fin 2
+degree : Category → ℕ
+offset : Fin 2 → ℝ
+charge : Category → ℝ
+hcharge : ∀ (c : Category), charge c = ↑(degree c) - offset (side c)
+r : Fin 2 → ℕ
+e : (c : Fin 2) × Fin (r c) ≃ Fin m
+H : Mode → ℕ
+hside : ∀ (t : Mode) (c : Fin 2), (block (fun t i => side (g t i)) t c).card = r c
+htotal : ∀ (t : Mode), ∑ i, degree (g t i) = a
+hhigh : ∀ (t : Mode), ∑ i ∈ block (fun t i => side (g t i)) t 1, degree (g t i) = H t
+L U : Fin 2 → ℕ
+hdegreeBounds : ∀ (c : Category), L (side c) ≤ degree c ∧ degree c ≤ U (side c)
+u : Layer → Fin 2 → ℝ
+allowed : Layer × (Mode → Fin 2) → Prop
+ha : ∀ (π : Mode ≃ Mode) (z : Layer × (Mode → Fin 2)), allowed ((cellPermutation π) z) ↔ allowed z
+hu : ∀ (c : Fin 2), ∑ l, u l c = 1
+horizon : ℝ
+hh : 1 ≤ horizon
+n : Population Mode Category := counts g
+hn : Dilation.Nonnegative n
+hr : Dilation.Rational n
+hrow : ∀ (t : Mode), ∑ c, n t c = ↑m
+hsideN : ∀ (t : Mode) (c : Fin 2), (∑ d, n t d * if side d = c then 1 else 0) = ↑(r c)
+htotalN : ∀ (t : Mode), ∑ c, n t c * ↑(degree c) = ↑a
+hhighN : ∀ (t : Mode), (∑ c, n t c * if side c = 1 then ↑(degree c) else 0) = ↑(H t)
+K : Mode → ℕ
+p : Population Mode Category
+s : ℕ
+k : Mode → Category → ℕ
+hs : 0 < s
+hKa : ∀ (t : Mode), K t ≤ a
+hbal : ∀ (t v : Mode), K t ≤ K v + 1
+hKsum : ∑ t, K t = ∑ t, H t
+hk : ∀ (t : Mode) (c : Category), ↑(k t c) = ↑s * p t c
+hcat : ∀ (c : Category), ∑ t, p t c = ∑ t, n t c
+hkrow : ∀ (t : Mode), ∑ c, k t c = s * m
+hkside : ∀ (t : Mode) (c : Fin 2), (∑ d, ↑(k t d) * if side d = c then 1 else 0) = ↑(s * r c)
+hkQ :
+  ∀ (t : Mode) (c : Fin 2), (∑ d, ↑(k t d) * if side d = c then ↑(degree d) else 0) = ↑(s * quotientBlockTotals a K t c)
+henergyK :
+  (partialEnergy Prod.snd Prod.fst (fun l c => u l (side c)) (fun z => allowed (z.1, fun t => side (z.2 t))) horizon
+      charge fun t c => ↑(k t c)) ≤
+    ↑s *
+      partialEnergy Prod.snd Prod.fst (fun l c => u l (side c)) (fun z => allowed (z.1, fun t => side (z.2 t))) horizon
+        charge n
+gc : Mode → Fin (s * m) → Category
+E : Mode × Fin (s * m) → ℕ
+hgc : ∀ (t : Mode) (c : Category), counts gc t c = ↑(k t c)
+hEbal : ∀ (t : Mode) (i j : Fin (s * m)), side (gc t i) = side (gc t j) → E (t, i) ≤ E (t, j) + 1
+hEmoves : Blocks.Moves (BlockBalancing.blockKey fun t i => side (gc t i)) (fun z => degree (gc z.1 z.2)) E
+hEcard : ∀ (t : Mode) (c : Fin 2), (block (fun t i => side (gc t i)) t c).card = s * r c
+hEsum : ∀ (t : Mode) (c : Fin 2), ∑ i ∈ block (fun t i => side (gc t i)) t c, E (t, i) = s * quotientBlockTotals a K t c
+hreturn :
+  ↑s *
+      labeledPartialEnergy (quotientSide r e) u allowed horizon
+        (BlockBalancing.degreeCharge offset (quotientSide r e) (quotientProfile r (quotientBlockTotals a K) e)) =
+    labeledPartialEnergy (fun t i => side (gc t i)) u allowed horizon
+      (BlockBalancing.degreeCharge offset (fun t i => side (gc t i)) E)
+henergyE :
+  labeledPartialEnergy (fun t i => side (gc t i)) u allowed horizon
+      (BlockBalancing.degreeCharge offset (fun t i => side (gc t i)) E) ≤
+    partialEnergy Prod.snd Prod.fst (fun l c => u l (side c)) (fun z => allowed (z.1, fun t => side (z.2 t))) horizon
+      charge fun t c => ↑(k t c)
+gs : Mode → Fin (s * m) → Fin 2 := fun t i => side (gc t i)
+hDbounds :
+  ∀ (z : Mode × Fin (s * m)),
+    L (BlockBalancing.blockKey gs z).2 ≤ degree (gc z.1 z.2) ∧ degree (gc z.1 z.2) ≤ U (BlockBalancing.blockKey gs z).2
+hEbounds :
+  ∀ (r : Mode × Fin (s * m)),
+    L (BlockBalancing.blockKey (fun t i => side (gc t i)) r).2 ≤ E r ∧
+      E r ≤ U (BlockBalancing.blockKey (fun t i => side (gc t i)) r).2
+hQbounds :
+  ∀ (t : Mode) (i : Fin m),
+    L (quotientSide r e t i) ≤ quotientProfile r (quotientBlockTotals a K) e (t, i) ∧
+      quotientProfile r (quotientBlockTotals a K) e (t, i) ≤ U (quotientSide r e t i)
+hzero : ∀ (t : Mode) (c : Fin 2), r c = 0 → quotientBlockTotals a K t c = 0
+hQsum :
+  ∀ (t : Mode) (c : Fin 2),
+    ∑ i ∈ block (quotientSide r e) t c, quotientProfile r (quotientBlockTotals a K) e (t, i) =
+      quotientBlockTotals a K t c
+⊢ ∃ K,
+    (∀ (t : Mode), K t ≤ a) ∧
+      (∀ (t v : Mode), K t ≤ K v + 1) ∧
+        ∑ t, K t = ∑ t, H t ∧
+          (∀
+              (t :
+                ?m.205 g side degree offset charge hcharge r e H hside htotal hhigh L U hdegreeBounds u allowed ha hu hh
+                  K)
+              (c : Fin 2), (block (quotientSide r e) t c).card = r c) ∧
+            (∀ (t : Mode) (c : Fin 2),
+                ∑ i ∈ block (quotientSide r e) t c, quotientProfile r (quotientBlockTotals a K) e (t, i) =
+                  quotientBlockTotals a K t c) ∧
+              (∀ (t : Mode) (i : Fin m),
+                  L (quotientSide r e t i) ≤ quotientProfile r (quotientBlockTotals a K) e (t, i) ∧
+                    quotientProfile r (quotientBlockTotals a K) e (t, i) ≤ U (quotientSide r e t i)) ∧
+                labeledPartialEnergy (quotientSide r e) u allowed horizon
+                    (BlockBalancing.degreeCharge offset (quotientSide r e)
+                      (quotientProfile r (quotientBlockTotals a K) e)) ≤
+                  labeledPartialEnergy (fun t i => side (g t i)) u allowed horizon fun t i => charge (g t i)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnCentered.lean:19:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.PBReturn.original_to_quotient`:
+  [Fintype Category]
+  [DecidableEq Layer]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Category] [DecidableEq Layer] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

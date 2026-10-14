@@ -1,0 +1,12 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHMasses.lean:254:6: error: Type mismatch: After simplification, term
+  hdegrees.left
+ has type
+  @Eq ℝ
+    ((↑T - ↑(layerIndex m T r)) * ↑a / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) +
+      (↑T - ↑(layerIndex m T r) - 1) * ↑b / (↑T * ↑(GeneralPopulation.IG.lowSize m r)))
+    ↑q
+but is expected to have type
+  @Eq ℝ
+    ((↑T - ↑(layerIndex m T r)) * ↑a / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) +
+      (↑T - ↑(layerIndex m T r) - 1) * ↑b / (↑T * ↑(GeneralPopulation.IG.lowSize m r)))
+    (if false = true then ↑q + 1 else ↑q)

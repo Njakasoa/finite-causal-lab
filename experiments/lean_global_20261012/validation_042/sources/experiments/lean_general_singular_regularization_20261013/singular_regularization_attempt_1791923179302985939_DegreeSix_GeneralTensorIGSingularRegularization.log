@@ -1,0 +1,6 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGSingularRegularization.lean:29:4: error: Type mismatch: After simplification, term
+  Tendsto.comp (ContinuousAt.tendsto hc) hη
+ has type
+  @Tendsto α ℝ ((fun u => L / (1 - u)) ∘ η) l (𝓝 L)
+but is expected to have type
+  @Tendsto α ℝ (fun n => L / (1 - η n)) l (𝓝 L)

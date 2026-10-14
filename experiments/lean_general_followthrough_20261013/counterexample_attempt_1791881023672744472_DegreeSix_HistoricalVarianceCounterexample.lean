@@ -1,0 +1,99 @@
+import DegreeSix.GeneralPopulationEnergy
+import Mathlib.Tactic
+
+set_option autoImplicit false
+noncomputable section
+set_option maxHeartbeats 4000000
+
+namespace DegreeSix.HistoricalVarianceCounterexample
+open scoped BigOperators
+attribute [local simp] Nat.testBit_eq_decide_div_mod_eq
+
+/-- The nine lower-layer pairs in the exact FCL-083 certificate. The upper
+    cells are their complements. Bit `i` records the high label at mode `i`. -/
+def pairMask : Fin 9 → ℕ := ![3, 5, 6, 9, 10, 12, 17, 18, 20]
+
+def pairWeight : Fin 9 → ℝ :=
+  ![1/10, 1/15, 1/30, 1/10, 2/15, 1/6, 2/15, 2/15, 2/15]
+
+def pairHigh (a : Fin 9) (t : Fin 5) : Fin 2 :=
+  if (pairMask a).testBit t.val then 1 else 0
+
+def cellHigh (z : Fin 2 × Fin 9) (t : Fin 5) : Fin 2 :=
+  if z.1 = 0 then pairHigh z.2 t else 1 - pairHigh z.2 t
+
+def pairMarked (a : Fin 9) : ℝ :=
+  ∑ t : Fin 3, (pairHigh a ⟨t.val, by omega⟩).val
+
+def charge (t : Fin 5) : ℝ := if t.val < 3 then 2/5 else -3/5
+
+def inverse (t : Fin 5) : ℝ :=
+  ![1004808/10284761, 926778/10284761, 836508/10284761,
+    -1387347/10284761, -1380747/10284761] t
+
+def sign (a : Fin 9) (t : Fin 5) : ℝ :=
+  2 * (pairHigh a t).val - 1
+
+/-- The five-dimensional Laplacian on antisymmetric high/low potentials. -/
+def laplace (v : Fin 5 → ℝ) (t : Fin 5) : ℝ :=
+  5 * v t - ∑ a : Fin 9, pairWeight a * sign a t *
+    (∑ s : Fin 5, sign a s * v s)
+
+theorem weights_positive (a : Fin 9) : 0 < pairWeight a := by
+  fin_cases a <;> norm_num [pairWeight]
+
+theorem lower_mass : (∑ a : Fin 9, pairWeight a) = 1 := by
+  norm_num [pairWeight, Fin.sum_univ_succ]
+
+theorem pair_cardinality (a : Fin 9) :
+    (∑ t : Fin 5, (pairHigh a t).val) = 2 := by
+  fin_cases a <;> norm_num [pairHigh, pairMask, Fin.sum_univ_succ]
+
+theorem pair_margins (t : Fin 5) :
+    (∑ a : Fin 9, pairWeight a * (pairHigh a t).val) = 2/5 := by
+  fin_cases t <;> norm_num [pairWeight, pairHigh, pairMask, Fin.sum_univ_succ]
+
+theorem marked_first_moment :
+    (∑ a : Fin 9, pairWeight a * pairMarked a) = 6/5 := by
+  norm_num [pairWeight, pairMarked, pairHigh, pairMask, Fin.sum_univ_succ]
+
+theorem marked_second_moment :
+    (∑ a : Fin 9, pairWeight a * (pairMarked a)^2) = 8/5 := by
+  norm_num [pairWeight, pairMarked, pairHigh, pairMask, Fin.sum_univ_succ]
+
+theorem marked_variance :
+    (∑ a : Fin 9, pairWeight a * (pairMarked a - 6/5)^2) = 4/25 := by
+  norm_num [pairWeight, pairMarked, pairHigh, pairMask, Fin.sum_univ_succ]
+
+theorem laplace_charge (t : Fin 5) :
+    laplace charge t - 67/15 * charge t =
+      ![-2/15, 0, 2/15, 0, 0] t := by
+  fin_cases t <;>
+    norm_num [laplace, charge, pairWeight, sign, pairHigh, pairMask,
+      Fin.sum_univ_succ]
+
+theorem not_stationary : laplace charge 0 ≠ 67/15 * charge 0 := by
+  have h := laplace_charge 0
+  norm_num at h ⊢
+  linarith
+
+theorem rayleigh_quotient :
+    (∑ t : Fin 5, charge t * laplace charge t) =
+      67/15 * (∑ t : Fin 5, (charge t)^2) := by
+  norm_num [laplace, charge, pairWeight, sign, pairHigh, pairMask,
+    Fin.sum_univ_succ]
+
+theorem inverse_equation (t : Fin 5) : laplace inverse t = charge t := by
+  fin_cases t <;>
+    norm_num [laplace, inverse, charge, pairWeight, sign, pairHigh,
+      pairMask, Fin.sum_univ_succ]
+
+theorem inverse_energy :
+    (5/24 : ℝ)^2 / 2 * (∑ t : Fin 5, charge t * inverse t) =
+      3844575/658224704 := by
+  norm_num [charge, inverse, Fin.sum_univ_succ]
+
+theorem energy_strictly_larger :
+    (3844575/658224704 : ℝ) > 25/4288 := by norm_num
+
+end DegreeSix.HistoricalVarianceCounterexample

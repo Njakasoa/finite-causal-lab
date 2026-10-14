@@ -1,0 +1,23 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHFiniteMasses.lean:44:13: error: don't know how to synthesize implicit argument `r`
+  @finite_gh_n_pos m ?m.20 q hm hq
+context:
+m T r q : ℕ
+hT : 0 < T
+hm : 0 < m
+hrm : r < m
+hq : 0 < q
+⊢ ℕ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHFiniteMasses.lean:44:7: error: failed to infer `have` declaration type
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHFiniteMasses.lean:43:29: error: unsolved goals
+m T r q : ℕ
+hT : 0 < T
+hm : 0 < m
+hrm : r < m
+hq : 0 < q
+⊢ finiteGHK m T r q < T
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHFiniteMasses.lean:69:4: error: Type mismatch
+  Eq.symm (Nat.div_add_mod (T * finiteGHH r q) (finiteGHN m r q))
+has type
+  T * finiteGHH r q = finiteGHN m r q * (T * finiteGHH r q / finiteGHN m r q) + T * finiteGHH r q % finiteGHN m r q
+but is expected to have type
+  T * finiteGHH r q = finiteGHK m T r q * finiteGHN m r q + finiteGHB m T r q

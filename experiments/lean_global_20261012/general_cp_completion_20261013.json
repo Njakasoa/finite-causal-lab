@@ -1,0 +1,181 @@
+{
+  "kind": "general_cp_compiled_milestone",
+  "date": "2026-10-13",
+  "accepted_base": "validation_026",
+  "accepted_base_verification_sha256": "f8f82fd6c8158e0990dc6e1b33e8e67f7af0412f388ee86870dbee8c1b57da82",
+  "scope": "CP.2 général, CP fini, CP éventuel et persistance de profils IG à m,T,r fixés",
+  "compilation_constraints": {
+    "lean_version": "4.34.1",
+    "offline": true,
+    "lean_threads": 2,
+    "max_simultaneous_lean_processes": 1,
+    "shared_lock": "/tmp/finite_causal_lab_lean.lock",
+    "lock_wait_timeout_seconds": 45,
+    "lean_timeout_seconds": 540
+  },
+  "modules": [
+    {
+      "module": "DegreeSix.GeneralCPBinary",
+      "source": "formal/degree_six/DegreeSix/GeneralCPBinary.lean",
+      "source_sha256": "014d113d57398faaba8d352880b071e0e7345dce9d8a8eb49b0b29ea0b70fac9",
+      "proof_declarations": [
+        "exists_first_column",
+        "exists_binary_schedule",
+        "exists_typed_schedule"
+      ],
+      "theorem_count": 3,
+      "definitions": [],
+      "final_compilation_record": "experiments/lean_global_20261012/general_cp_attempt_003_DegreeSix_GeneralCPBinary.json",
+      "final_compile_elapsed_seconds": 6.521630044999256,
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/GeneralCPBinary.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPBinary.lean"
+      ],
+      "warnings": 0,
+      "source_matches_compiled_snapshot": true
+    },
+    {
+      "module": "DegreeSix.GeneralCPLayers",
+      "source": "formal/degree_six/DegreeSix/GeneralCPLayers.lean",
+      "source_sha256": "dbf733564a2a7fd7a95b2d7d5146096ad58f0bb34f4e7d31a5ae87db438cc82e",
+      "proof_declarations": [
+        "sum_fiber_weight",
+        "tensor_margin_sum",
+        "high_moment_as_weighted",
+        "tensor_high_moment",
+        "supported_high_moment",
+        "schedule_tensor_mass",
+        "schedule_tensor_margin",
+        "schedule_tensor_supported",
+        "layer_realizable_iff",
+        "exists_two_layers",
+        "tensor_margin_add",
+        "complementary_high_moment",
+        "central_realizable_iff"
+      ],
+      "theorem_count": 13,
+      "definitions": [
+        "NaturalTensor",
+        "tensorMass",
+        "tensorMargin",
+        "highWeight",
+        "layerSupported",
+        "highMoment",
+        "scheduleTensor"
+      ],
+      "final_compilation_record": "experiments/lean_global_20261012/general_cp_attempt_006_DegreeSix_GeneralCPLayers.json",
+      "final_compile_elapsed_seconds": 3.3221464269990975,
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/GeneralCPLayers.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPLayers.lean"
+      ],
+      "warnings": 0,
+      "source_matches_compiled_snapshot": true
+    },
+    {
+      "module": "DegreeSix.GeneralCPProfiles",
+      "source": "formal/degree_six/DegreeSix/GeneralCPProfiles.lean",
+      "source_sha256": "d9d6e8110312bd338a342c9c0a8697abab22aa0dbce602c0304e2e0ed815897b",
+      "proof_declarations": [
+        "cast_high_moment",
+        "real_degrees_feasible_iff",
+        "typed_constant_sum",
+        "ig_relaxed_row_total",
+        "ig_relaxed_high_total",
+        "ig_total_row",
+        "ig_total_high",
+        "real_high_add",
+        "ig_profile_centering_iff",
+        "ig_profile_feasible_iff",
+        "ig_profile_feasible_iff_of_large",
+        "ig_profile_degree_affine",
+        "ig_vertex_slope_bounds",
+        "ig_persistent_bounds_from_feasible",
+        "ig_profile_eventually_realizable",
+        "exists_large_residue",
+        "ig_profile_eventually_realizable_iff",
+        "ig_vertex_sufficient_period",
+        "zero_remainder_vertex_slopes",
+        "zero_nonnegative_type_charges",
+        "zero_index_high_charges",
+        "binary_real_charge_total",
+        "last_index_low_charges",
+        "ig_profile_eventually_of_degree_seed",
+        "ig_profile_eventually_of_feasible_seed"
+      ],
+      "theorem_count": 25,
+      "definitions": [
+        "RealDegreeFeasible",
+        "igRelaxedDegree",
+        "igProfileDegree",
+        "IGProfileFeasible",
+        "igVertexSlope",
+        "igVertexIntercept"
+      ],
+      "final_compilation_record": "experiments/lean_global_20261012/general_cp_attempt_016_DegreeSix_GeneralCPProfiles.json",
+      "final_compile_elapsed_seconds": 4.021242880999125,
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/GeneralCPProfiles.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPProfiles.lean"
+      ],
+      "warnings": 0,
+      "source_matches_compiled_snapshot": true
+    }
+  ],
+  "closed_obligations": [
+    "Calendrier binaire et raffinement sur types finis arbitraires de modes et labels ; aucune réduction à Fin 3.",
+    "Nécessité et suffisance de réalisation par tenseur naturel supporté sur une couche, avec masse et marges individuelles exactes.",
+    "Critère naturel à deux couches k et k+1 sans compatibilité de labels supplémentaire.",
+    "CP fini pour les véritables degrés et masses IG, sous masses non négatives explicites.",
+    "CP éventuel si et seulement si centrage, intégralité résiduelle et bornes persistantes, sous période positive et représentant s<P.",
+    "Réalisation pour chaque grand q de toute la classe, sans graine de tenseur supposée ; corollaires depuis une graine de degrés ou un tenseur.",
+    "Cas h=0 : pentes inférieures égales à 1 sans conclusion erronée de charges nulles.",
+    "Cas k=0 et k=T−1 : annulation des charges de type absent démontrée depuis les contraintes exactes.",
+    "Masses nulles, degrés nuls, labels/catégories absents et fractions nulles admis par les signatures."
+  ],
+  "not_claimed": [
+    "PB global complet non conclu par ce seul composant : assemblage énergétique et identification canonique distincts.",
+    "Aucune nouveauté historique établie, aucun audit primaire supplémentaire effectué dans ce sous-travail.",
+    "La période suffisante T*(m−r)*T*r ne prétend pas être minimale.",
+    "Le calcul ne démontre pas l’intégralité de tous les sommets d’un polytope multidimensionnel."
+  ],
+  "source_policy": "Aucune source préexistante modifiée ; seuls trois nouveaux GeneralCP*.lean et archives de développement CP sont créés.",
+  "total_theorems": 41,
+  "total_definitions": 13,
+  "attempt_records": [
+    "experiments/lean_global_20261012/general_cp_attempt_001_DegreeSix_GeneralCPBinary.json",
+    "experiments/lean_global_20261012/general_cp_attempt_002_DegreeSix_GeneralCPBinary.json",
+    "experiments/lean_global_20261012/general_cp_attempt_003_DegreeSix_GeneralCPBinary.json",
+    "experiments/lean_global_20261012/general_cp_attempt_004_DegreeSix_GeneralCPLayers.json",
+    "experiments/lean_global_20261012/general_cp_attempt_005_DegreeSix_GeneralCPLayers.json",
+    "experiments/lean_global_20261012/general_cp_attempt_006_DegreeSix_GeneralCPLayers.json",
+    "experiments/lean_global_20261012/general_cp_attempt_007_DegreeSix_GeneralCPProfiles.json",
+    "experiments/lean_global_20261012/general_cp_attempt_008_DegreeSix_GeneralCPProfiles.json",
+    "experiments/lean_global_20261012/general_cp_attempt_009_DegreeSix_GeneralCPProfiles.json",
+    "experiments/lean_global_20261012/general_cp_attempt_010_DegreeSix_GeneralCPProfiles.json",
+    "experiments/lean_global_20261012/general_cp_attempt_011_DegreeSix_GeneralCPProfiles.json",
+    "experiments/lean_global_20261012/general_cp_attempt_012_DegreeSix_GeneralCPProfiles.json",
+    "experiments/lean_global_20261012/general_cp_attempt_013_DegreeSix_GeneralCPProfiles.json",
+    "experiments/lean_global_20261012/general_cp_attempt_014_DegreeSix_GeneralCPProfiles.json",
+    "experiments/lean_global_20261012/general_cp_attempt_015_DegreeSix_GeneralCPProfiles.json",
+    "experiments/lean_global_20261012/general_cp_attempt_016_DegreeSix_GeneralCPProfiles.json"
+  ]
+}

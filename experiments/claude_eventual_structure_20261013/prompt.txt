@@ -1,0 +1,25 @@
+Research collaboration on a finite tensor optimization theorem. Provide a rigorous mathematical proof strategy and explicit lemmas, not a numerical experiment. No tools, no repository access. All symbols and hypotheses are below.
+
+Fix integers m>=2, T>=2, 0<r<m. For q>=1 put n=m*q+r, H=r*(q+1), k=floor(T*H/n), b=T*H-n*k, a=n-b, l=m-r. A is a nonnegative natural-entry tensor on {1,...,m}^T of total mass n. Its true norm is nu(A)=max sum_e A_e product_t x_(t,e_t), over T independent nonnegative vectors with sum_i x_(t,i)^T=1.
+
+Established facts that may be used:
+(1) The relaxation with real nonnegative entries and natural one-index margins has value lambda=(a*z^k+b*z^(k+1))/(l+r*z^T), where z>1 is the unique positive stationary root:
+l*(k*a+(k+1)*b*z)=r*z^T*((T-k)*a+(T-k-1)*b*z).
+All relaxed minimizers have q/q+1 margins and exact adjacent-layer degrees. q<lambda<q+1. The natural-entry domain is finite and its minimum is attained.
+(2) An independent construction is being formalized to give M_q<=lambda+C/q^3 for all sufficiently large q, C depending only on fixed m,T,r. You may use that upper bound as input for the structural theorem; clearly mark it as the independently supplied construction theorem.
+(3) In any mode, natural margins summing mq+r admit a subset of r states whose total is at least H. Choose these subsets separately, represented by high(t,i). Let j(e) count high states in cell e, and D=l+r*z^T. Let G=z^(k+1)-z^k and defect_j=z^j-z^k-(j-k)*G. For all natural j, defect_j>=0, and if j is neither k nor k+1 then defect_j>0. A new Lean lemma establishes the stronger bound defect_j >= (z-1)^2.
+(4) If mass(A)=a+b and k*a+(k+1)*b=T*H, the exact scalar test gives the defect budget:
+D*(nu(A)-lambda) >= sum_e A_e*defect_(j(e)) + (sum_e A_e*j(e)-T*H)*G.
+All high-group excesses are nonnegative integers. The test uses amplitudes 1,z, normalized separately in every mode.
+
+Desired theorem: for every fixed m,T,r, for all sufficiently large q, EVERY natural-entry minimizer (indeed every tensor with nu(A)<=lambda+C/q^3) has all one-index margins q/q+1 and is supported on layers k,k+1; the layer masses are a,b. No initial balance, support, symmetry, connectedness or interiority of a maximizer may be assumed. This is eventual structure, not classification of all tensors within the two layers.
+
+Potential shortcut to audit carefully:
+- Derive 1<z<1+1/q from GH equations and q<lambda<q+1 (handle k=0 separately).
+- For z<=2, subtract the root equation at z from its value at 1. The low-degree coefficient sum is T*l*q; positivity may yield 1 <= q*((z^T-1)+z^T*(z-1)), and hence q*(z-1)>=1/((T+1)*2^T). Verify every algebraic inequality and all extreme indices.
+- Then the defect budget and integrality should force all high-group sums EXACTLY H and all off-layer cells zero at a sufficiently large explicit threshold, WITHOUT the traditional finite bistochastic smoothing/variance argument.
+- After that, the scalar test has evaluation EXACTLY lambda, but need not maximize A. Individual margin balance must not be inferred from stationarity at that test.
+
+The hardest missing lemma is a quantitative near-stationarity argument for that positive scalar test. In probability coordinates p=x^T, for a central tensor, with lower/upper layer degrees d0,d1 at a vertex, T times the partial derivative is z^k*(d0+z*d1) for a low state, z^(k-T)*(d0+z*d1) for a high state. Exact group sums and central support hold. A wrong low margin d>=q+1 or wrong high margin d<=q should create a fixed tangential gradient and a genuine gain at least c/q using an admissible one-mode perturbation of size 1/q; mass(A)=O(q), p* bounded inside the simplex. Need rigorous constants/remainder or an exact one-mode dual-norm inequality. Do not merely postulate the needed Hessian or gain bound. Prove it from the actual objective, including zero tensor cells. Handle negative directional derivatives as well as positive ones.
+
+Tasks: (i) audit whether this shortcut is valid or give a genuine counterexample; (ii) give a detailed proof of root bounds and the quantitative one-mode gain, with all hypotheses explicit; (iii) list a minimal Lean-friendly lemma decomposition with elementary algebra/calculus steps (do not claim code compiles); (iv) identify remaining assumptions or special cases, including T=2,r=m/2 and the stabilized case T*r/m integer with bounded upper-layer mass. Answer in French, with precise equations and no novelty claim. Prefer a complete proof of this hard lemma over broad speculation.

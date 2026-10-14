@@ -1,0 +1,8 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarCubicRemainder.lean:51:16: error: Type mismatch: After simplification, term
+  abs_add_le ((1 + d) * scalarCubicRemainder n d) (↑n * (↑n - 1) / 2 * d ^ 3)
+ has type
+  |(1 + d) * scalarCubicRemainder n d + ↑n * (↑n - 1) / 2 * d ^ 3| ≤
+    |1 + d| * |scalarCubicRemainder n d| + |↑n * (↑n - 1) / 2 * d ^ 3|
+but is expected to have type
+  |(1 + d) * scalarCubicRemainder n d + ↑n * (↑n - 1) / 2 * d ^ 3| ≤
+    |1 + d| * |scalarCubicRemainder n d| + |↑n * (↑n - 1) / 2| * |d| ^ 3

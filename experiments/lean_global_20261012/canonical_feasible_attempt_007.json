@@ -1,0 +1,25 @@
+{
+  "module": "DegreeSix.GeneralPBFeasible",
+  "returncode": 1,
+  "command": [
+    "flock",
+    "-w45",
+    "/tmp/finite_causal_lab_lean.lock",
+    "timeout",
+    "540s",
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-T4000000",
+    "-o",
+    "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/GeneralPBFeasible.olean",
+    "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBFeasible.lean"
+  ],
+  "cwd": "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six",
+  "elapsed_seconds": 3.3208621779995156,
+  "timeout_seconds": 540,
+  "lean_threads": 2,
+  "source_sha256": "05d8c9804a33a74bb330d2fd86aab0a2c50aa186569496484a70e31eff548438",
+  "log_sha256": "744b0dcaf4fb114d757fa7e13c886dd91a3e76ccab522e830697a9dba8721a74"
+}

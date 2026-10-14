@@ -1,0 +1,9 @@
+# Contre-vérification globale indépendante G044 — Luna Max
+
+**Statut : `PASS_G044_INDEPENDENT_GLOBAL_REVIEW`.** J’ai exécuté une seule fois, avant toute mutation du registre, `python3 -B experiments/lean_general_d6_class_bridge_20261014/verify.py --check`. Le processus a retourné `0` en 4,071 s, a écrit `PASS_G044_INDEPENDENT_OFFLINE_CHECK` sur stdout et rien sur stderr. Le reçu complet — commande, durée, sorties, empreinte du certificat et état du registre avant/après — est conservé dans `independent_check.json`.
+
+Le certificat contrôlé est `experiments/lean_global_20261012/validation_044/verification.json`, SHA-256 `3443bcc7bd2ea2a109035a1a2c6e7685c88d029624682d29d16293d4ac55644b`. Son statut est `PASS_LEAN_GENERAL_D6_CLASS_CONSTANT_BRIDGE`. Les comptes lus dans le certificat et recoupés par le contrôle indépendant sont exactement : 489 modules, 3144 déclarations théorématiques auditées, 7 nouvelles déclarations, 2 modules recompilés et 51 contrôles de génération.
+
+Le contrôle relit et compare les empreintes des sources figées, snapshots, objets compilés et journaux associés; il vérifie la conservation G043/G044 et les neuf dépendances épinglées. Les axiomes enregistrés restent dans l’ensemble admis par le vérificateur Lean. Le reçu cible de compilation G044 est propre; l’audit global repose sur le certificat et le `--check`, pas sur une compilation Luna.
+
+Le registre n’a pas été modifié avant ni pendant ce contre-contrôle : `reports/claims.json` conserve SHA-256 `89fbb942377bc012118f0e98eaf20c31c38d3babf71d5b1d74dcc899442c6c20`, avec 262 affirmations et 45 jalons formels. La revue globale ne valide donc aucune intégration documentaire ou mutation ultérieure. Aucun ancien `--check`, lancement Lean, rejeu global ou intégration n’a été exécuté dans cette étape. Aucun blocage n’a été trouvé dans le certificat G044 et son contrôle indépendant.

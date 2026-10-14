@@ -1,0 +1,59 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralIGLayerSlopes.lean:128:13: error: don't know how to synthesize implicit argument `m`
+  @high_slopes_sum ?m.86 T r hT hr
+context:
+m T r : ℕ
+hm : 0 < m
+hT : 0 < T
+hr : 0 < r
+hrm : r < m
+hl0 : 0 ≤ lowSlope0 m T r
+hh0 : 0 ≤ highSlope0 m T r
+hl1 : 0 ≤ lowSlope1 m T r
+hh1 : 0 ≤ highSlope1 m T r
+hl : lowSlope0 m T r + lowSlope1 m T r = 1
+⊢ ℕ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralIGLayerSlopes.lean:128:7: error: failed to infer `have` declaration type
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralIGLayerSlopes.lean:125:72: error: unsolved goals
+m T r : ℕ
+hm : 0 < m
+hT : 0 < T
+hr : 0 < r
+hrm : r < m
+hl0 : 0 ≤ lowSlope0 m T r
+hh0 : 0 ≤ highSlope0 m T r
+hl1 : 0 ≤ lowSlope1 m T r
+hh1 : 0 ≤ highSlope1 m T r
+hl : lowSlope0 m T r + lowSlope1 m T r = 1
+⊢ lowSlope0 m T r ∈ Set.Icc 0 1 ∧
+    highSlope0 m T r ∈ Set.Icc 0 1 ∧ lowSlope1 m T r ∈ Set.Icc 0 1 ∧ highSlope1 m T r ∈ Set.Icc 0 1
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralIGLayerSlopes.lean:141:14: error: don't know how to synthesize implicit argument `m`
+  @high_slopes_sum ?m.46 T r hT hr
+context:
+m T r : ℕ
+hT : 0 < T
+hr : 0 < r
+hrm : r < m
+hh : layerRemainder m T r = 0
+hl1 : lowSlope1 m T r = 0
+hh1 : highSlope1 m T r = 0
+hl0 : lowSlope0 m T r + lowSlope1 m T r = 1
+⊢ ℕ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralIGLayerSlopes.lean:141:7: error: failed to infer `have` declaration type
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralIGLayerSlopes.lean:137:52: error: unsolved goals
+m T r : ℕ
+hT : 0 < T
+hr : 0 < r
+hrm : r < m
+hh : layerRemainder m T r = 0
+hl1 : lowSlope1 m T r = 0
+hh1 : highSlope1 m T r = 0
+hl0 : lowSlope0 m T r + lowSlope1 m T r = 1
+⊢ lowSlope0 m T r = 1 ∧ highSlope0 m T r = 1 ∧ lowSlope1 m T r = 0 ∧ highSlope1 m T r = 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralIGLayerSlopes.lean:166:4: error: Type mismatch: After simplification, term
+  h.left
+ has type
+  @Membership.mem ℝ (Set ℝ) Set.instMembership (Set.Icc 0 1) (lowSlope0 m T r)
+but is expected to have type
+  @Membership.mem ℝ (Set ℝ) Set.instMembership (Set.Icc 0 1)
+    (if ⟨0, ⋯⟩ = 0 then if ⟨0, ⋯⟩ = 0 then lowSlope0 m T r else lowSlope1 m T r
+    else if ⟨0, ⋯⟩ = 0 then highSlope0 m T r else highSlope1 m T r)

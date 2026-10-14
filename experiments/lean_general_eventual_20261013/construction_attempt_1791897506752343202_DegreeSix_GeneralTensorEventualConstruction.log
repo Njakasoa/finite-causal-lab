@@ -1,0 +1,118 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:1176:40: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  highSize high
+in the target expression
+  layerMargin C high (finiteGHK m T r q) t i = ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r)
+
+case refine_7
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+high : Fin m → Bool
+hh : highSize high = r
+hlow : lowSize high = GeneralPopulation.IG.lowSize m r
+hl : 0 < lowSize high
+hhpos : 0 < highSize high
+hk : finiteGHK m T r q < T
+ha : 0 < finiteGHA m T r q
+C : RealTensor m T
+hC : ∀ (e : Cell m T), 0 ≤ C e
+hs : ∀ (e : Cell m T), highCount high e ≠ finiteGHK m T r q → highCount high e ≠ finiteGHK m T r q + 1 → C e = 0
+hma : layerMass C high (finiteGHK m T r q) = ↑(finiteGHA m T r q)
+hmb : layerMass C high (finiteGHK m T r q + 1) = ↑(finiteGHB m T r q)
+hlo0 :
+  ∀ (t : Fin T) (i : Fin m),
+    high i ≠ true →
+      layerMargin C high (finiteGHK m T r q) t i =
+        (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(lowSize high))
+hlo1 :
+  ∀ (t : Fin T) (i : Fin m),
+    high i ≠ true →
+      layerMargin C high (finiteGHK m T r q + 1) t i =
+        (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(lowSize high))
+hhi0 :
+  ∀ (t : Fin T) (i : Fin m),
+    high i = true →
+      layerMargin C high (finiteGHK m T r q) t i = ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑(highSize high))
+hhi1 :
+  ∀ (t : Fin T) (i : Fin m),
+    high i = true →
+      layerMargin C high (finiteGHK m T r q + 1) t i =
+        (↑(finiteGHK m T r q) + 1) * ↑(finiteGHB m T r q) / (↑T * ↑(highSize high))
+hcell :
+  ∀ (e : Cell m T),
+    highCount high e = finiteGHK m T r q →
+      ↑(finiteGHA m T r q) / (↑{e | highCount high e = finiteGHK m T r q}.card * ↑(cpScale T high)) ≤ C e
+hdegrees :
+  (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) +
+        (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) =
+      ↑q ∧
+    ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r) +
+        (↑(finiteGHK m T r q) + 1) * ↑(finiteGHB m T r q) / (↑T * ↑r) =
+      ↑q + 1
+hmargin : ∀ (t : Fin T) (i : Fin m), margin C t i = if high i = true then ↑q + 1 else ↑q
+t : Fin T
+i : Fin m
+hi : (fun x => high) t i = true
+⊢ layerMargin C high (finiteGHK m T r q) t i = ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:1179:40: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  highSize high
+in the target expression
+  layerMargin C high (finiteGHK m T r q + 1) t i = (↑(finiteGHK m T r q) + 1) * ↑(finiteGHB m T r q) / (↑T * ↑r)
+
+case refine_8
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+high : Fin m → Bool
+hh : highSize high = r
+hlow : lowSize high = GeneralPopulation.IG.lowSize m r
+hl : 0 < lowSize high
+hhpos : 0 < highSize high
+hk : finiteGHK m T r q < T
+ha : 0 < finiteGHA m T r q
+C : RealTensor m T
+hC : ∀ (e : Cell m T), 0 ≤ C e
+hs : ∀ (e : Cell m T), highCount high e ≠ finiteGHK m T r q → highCount high e ≠ finiteGHK m T r q + 1 → C e = 0
+hma : layerMass C high (finiteGHK m T r q) = ↑(finiteGHA m T r q)
+hmb : layerMass C high (finiteGHK m T r q + 1) = ↑(finiteGHB m T r q)
+hlo0 :
+  ∀ (t : Fin T) (i : Fin m),
+    high i ≠ true →
+      layerMargin C high (finiteGHK m T r q) t i =
+        (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(lowSize high))
+hlo1 :
+  ∀ (t : Fin T) (i : Fin m),
+    high i ≠ true →
+      layerMargin C high (finiteGHK m T r q + 1) t i =
+        (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(lowSize high))
+hhi0 :
+  ∀ (t : Fin T) (i : Fin m),
+    high i = true →
+      layerMargin C high (finiteGHK m T r q) t i = ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑(highSize high))
+hhi1 :
+  ∀ (t : Fin T) (i : Fin m),
+    high i = true →
+      layerMargin C high (finiteGHK m T r q + 1) t i =
+        (↑(finiteGHK m T r q) + 1) * ↑(finiteGHB m T r q) / (↑T * ↑(highSize high))
+hcell :
+  ∀ (e : Cell m T),
+    highCount high e = finiteGHK m T r q →
+      ↑(finiteGHA m T r q) / (↑{e | highCount high e = finiteGHK m T r q}.card * ↑(cpScale T high)) ≤ C e
+hdegrees :
+  (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) +
+        (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) =
+      ↑q ∧
+    ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r) +
+        (↑(finiteGHK m T r q) + 1) * ↑(finiteGHB m T r q) / (↑T * ↑r) =
+      ↑q + 1
+hmargin : ∀ (t : Fin T) (i : Fin m), margin C t i = if high i = true then ↑q + 1 else ↑q
+t : Fin T
+i : Fin m
+hi : (fun x => high) t i = true
+⊢ layerMargin C high (finiteGHK m T r q + 1) t i = (↑(finiteGHK m T r q) + 1) * ↑(finiteGHB m T r q) / (↑T * ↑r)

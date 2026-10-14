@@ -1,0 +1,3 @@
+# Autorisation complémentaire — 13 octobre 2026
+
+L’utilisateur vient de demander explicitement « mettre la limite Claude en 45 minutes ». Cette instruction est l’exception demandée à la borne générale de dix minutes pour les consultations Claude uniquement. Ce nouvel appel Opus5.5High sousWSL a un timeout2700sec et un seul prompt mathématique circonscrit, aucun outil/MCP ou accès au dépôt fourni. L’inférence utilise le serviceClaude explicitement demandé ; les fichiers, paramètres, réponses et évaluations restent archivés localement. Le premier appel expiré demeure intact. Aucune publication, contact, paiement ou licence nouvelle. Aucune proposition considérée comme preuve compilée avant validation Lean indépendante.

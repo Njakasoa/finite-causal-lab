@@ -1,0 +1,440 @@
+DegreeSix.ProbabilityCalculus.positive_orthant_open : IsOpen DegreeSix.ProbabilityCalculus.positiveOrthant
+'DegreeSix.ProbabilityCalculus.positive_orthant_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.positive_orthant_eventually {p : DegreeSix.ProbabilityCalculus.EdgePoint}
+  (hp : p ∈ DegreeSix.ProbabilityCalculus.positiveOrthant) :
+  ∀ᶠ (x : DegreeSix.ProbabilityCalculus.EdgePoint) in nhds p, x ∈ DegreeSix.ProbabilityCalculus.positiveOrthant
+'DegreeSix.ProbabilityCalculus.positive_orthant_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.power_product_positive (α : DegreeSix.ProbabilityCalculus.EdgePoint)
+  {p : DegreeSix.ProbabilityCalculus.EdgePoint} (hp : p ∈ DegreeSix.ProbabilityCalculus.positiveOrthant) :
+  0 < DegreeSix.ProbabilityCalculus.powerProduct α p
+'DegreeSix.ProbabilityCalculus.power_product_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.power_product_step (α : DegreeSix.ProbabilityCalculus.EdgePoint)
+  {p : DegreeSix.ProbabilityCalculus.EdgePoint} (hp : p ∈ DegreeSix.ProbabilityCalculus.positiveOrthant) (i : Fin 3) :
+  DegreeSix.ProbabilityCalculus.powerProduct (DegreeSix.ProbabilityCalculus.exponentStep α i) p =
+    DegreeSix.ProbabilityCalculus.powerProduct α p / p i
+'DegreeSix.ProbabilityCalculus.power_product_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.power_first_apply (α p z : DegreeSix.ProbabilityCalculus.EdgePoint) :
+  (DegreeSix.ProbabilityCalculus.powerFirst α p) z =
+    ∑ i, α i * DegreeSix.ProbabilityCalculus.powerProduct (DegreeSix.ProbabilityCalculus.exponentStep α i) p * z i
+'DegreeSix.ProbabilityCalculus.power_first_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.power_product_has_fderiv (α : DegreeSix.ProbabilityCalculus.EdgePoint)
+  {p : DegreeSix.ProbabilityCalculus.EdgePoint} (hp : p ∈ DegreeSix.ProbabilityCalculus.positiveOrthant) :
+  HasFDerivAt (DegreeSix.ProbabilityCalculus.powerProduct α) (DegreeSix.ProbabilityCalculus.powerFirst α p) p
+'DegreeSix.ProbabilityCalculus.power_product_has_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.power_product_fderiv (α : DegreeSix.ProbabilityCalculus.EdgePoint)
+  {p : DegreeSix.ProbabilityCalculus.EdgePoint} (hp : p ∈ DegreeSix.ProbabilityCalculus.positiveOrthant) :
+  fderiv ℝ (DegreeSix.ProbabilityCalculus.powerProduct α) p = DegreeSix.ProbabilityCalculus.powerFirst α p
+'DegreeSix.ProbabilityCalculus.power_product_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.power_first_has_fderiv (α : DegreeSix.ProbabilityCalculus.EdgePoint)
+  {p : DegreeSix.ProbabilityCalculus.EdgePoint} (hp : p ∈ DegreeSix.ProbabilityCalculus.positiveOrthant) :
+  HasFDerivAt (DegreeSix.ProbabilityCalculus.powerFirst α) (DegreeSix.ProbabilityCalculus.powerSecond α p) p
+'DegreeSix.ProbabilityCalculus.power_first_has_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.power_product_second_fderiv (α : DegreeSix.ProbabilityCalculus.EdgePoint)
+  {p : DegreeSix.ProbabilityCalculus.EdgePoint} (hp : p ∈ DegreeSix.ProbabilityCalculus.positiveOrthant) :
+  fderiv ℝ (fderiv ℝ (DegreeSix.ProbabilityCalculus.powerProduct α)) p = DegreeSix.ProbabilityCalculus.powerSecond α p
+'DegreeSix.ProbabilityCalculus.power_product_second_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.power_second_has_fderiv (α : DegreeSix.ProbabilityCalculus.EdgePoint)
+  {p : DegreeSix.ProbabilityCalculus.EdgePoint} (hp : p ∈ DegreeSix.ProbabilityCalculus.positiveOrthant) :
+  HasFDerivAt (DegreeSix.ProbabilityCalculus.powerSecond α) (DegreeSix.ProbabilityCalculus.powerThird α p) p
+'DegreeSix.ProbabilityCalculus.power_second_has_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.power_product_third_fderiv (α : DegreeSix.ProbabilityCalculus.EdgePoint)
+  {p : DegreeSix.ProbabilityCalculus.EdgePoint} (hp : p ∈ DegreeSix.ProbabilityCalculus.positiveOrthant) :
+  fderiv ℝ (fderiv ℝ (fderiv ℝ (DegreeSix.ProbabilityCalculus.powerProduct α))) p =
+    DegreeSix.ProbabilityCalculus.powerThird α p
+'DegreeSix.ProbabilityCalculus.power_product_third_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.power_second_apply (α p z w : DegreeSix.ProbabilityCalculus.EdgePoint) :
+  ((DegreeSix.ProbabilityCalculus.powerSecond α p) z) w =
+    ∑ i,
+      ∑ j,
+        α i * DegreeSix.ProbabilityCalculus.exponentStep α i j *
+              DegreeSix.ProbabilityCalculus.powerProduct
+                (DegreeSix.ProbabilityCalculus.exponentStep (DegreeSix.ProbabilityCalculus.exponentStep α i) j) p *
+            z j *
+          w i
+'DegreeSix.ProbabilityCalculus.power_second_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.power_third_apply (α p z w v : DegreeSix.ProbabilityCalculus.EdgePoint) :
+  (((DegreeSix.ProbabilityCalculus.powerThird α p) z) w) v =
+    ∑ i,
+      ∑ j,
+        ∑ k,
+          α i * DegreeSix.ProbabilityCalculus.exponentStep α i j *
+                    DegreeSix.ProbabilityCalculus.exponentStep (DegreeSix.ProbabilityCalculus.exponentStep α i) j k *
+                  DegreeSix.ProbabilityCalculus.powerProduct
+                    (DegreeSix.ProbabilityCalculus.exponentStep
+                      (DegreeSix.ProbabilityCalculus.exponentStep (DegreeSix.ProbabilityCalculus.exponentStep α i) j) k)
+                    p *
+                z k *
+              w j *
+            v i
+'DegreeSix.ProbabilityCalculus.power_third_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.cube_monomial_positive {p : DegreeSix.ProbabilityCalculus.EdgePoint}
+  (hp : p ∈ DegreeSix.ProbabilityCalculus.positiveOrthant) : 0 < DegreeSix.ProbabilityCalculus.cubeMonomial p
+'DegreeSix.ProbabilityCalculus.cube_monomial_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.cube_monomial_first_fderiv {p : DegreeSix.ProbabilityCalculus.EdgePoint}
+  (hp : p ∈ DegreeSix.ProbabilityCalculus.positiveOrthant) (z : DegreeSix.ProbabilityCalculus.EdgePoint) :
+  (fderiv ℝ DegreeSix.ProbabilityCalculus.cubeMonomial p) z =
+    ∑ i, DegreeSix.ProbabilityCalculus.cubeMonomial p / (3 * p i) * z i
+'DegreeSix.ProbabilityCalculus.cube_monomial_first_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.cube_second_coefficient {p : DegreeSix.ProbabilityCalculus.EdgePoint}
+  (hp : p ∈ DegreeSix.ProbabilityCalculus.positiveOrthant) (i j : Fin 3) :
+  DegreeSix.ProbabilityCalculus.cubeExponent i *
+        DegreeSix.ProbabilityCalculus.exponentStep DegreeSix.ProbabilityCalculus.cubeExponent i j *
+      DegreeSix.ProbabilityCalculus.powerProduct
+        (DegreeSix.ProbabilityCalculus.exponentStep
+          (DegreeSix.ProbabilityCalculus.exponentStep DegreeSix.ProbabilityCalculus.cubeExponent i) j)
+        p =
+    DegreeSix.ProbabilityCalculus.cubeSecondCoefficient p i j
+'DegreeSix.ProbabilityCalculus.cube_second_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.cube_third_coefficient {p : DegreeSix.ProbabilityCalculus.EdgePoint}
+  (hp : p ∈ DegreeSix.ProbabilityCalculus.positiveOrthant) (i j k : Fin 3) :
+  DegreeSix.ProbabilityCalculus.cubeExponent i *
+          DegreeSix.ProbabilityCalculus.exponentStep DegreeSix.ProbabilityCalculus.cubeExponent i j *
+        DegreeSix.ProbabilityCalculus.exponentStep
+          (DegreeSix.ProbabilityCalculus.exponentStep DegreeSix.ProbabilityCalculus.cubeExponent i) j k *
+      DegreeSix.ProbabilityCalculus.powerProduct
+        (DegreeSix.ProbabilityCalculus.exponentStep
+          (DegreeSix.ProbabilityCalculus.exponentStep
+            (DegreeSix.ProbabilityCalculus.exponentStep DegreeSix.ProbabilityCalculus.cubeExponent i) j)
+          k)
+        p =
+    DegreeSix.ProbabilityCalculus.cubeThirdCoefficient p i j k
+'DegreeSix.ProbabilityCalculus.cube_third_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.cube_monomial_second_fderiv {p : DegreeSix.ProbabilityCalculus.EdgePoint}
+  (hp : p ∈ DegreeSix.ProbabilityCalculus.positiveOrthant) (z w : DegreeSix.ProbabilityCalculus.EdgePoint) :
+  ((fderiv ℝ (fderiv ℝ DegreeSix.ProbabilityCalculus.cubeMonomial) p) z) w =
+    ∑ i, ∑ j, DegreeSix.ProbabilityCalculus.cubeSecondCoefficient p i j * z j * w i
+'DegreeSix.ProbabilityCalculus.cube_monomial_second_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.cube_monomial_third_fderiv {p : DegreeSix.ProbabilityCalculus.EdgePoint}
+  (hp : p ∈ DegreeSix.ProbabilityCalculus.positiveOrthant) (z w v : DegreeSix.ProbabilityCalculus.EdgePoint) :
+  (((fderiv ℝ (fderiv ℝ (fderiv ℝ DegreeSix.ProbabilityCalculus.cubeMonomial)) p) z) w) v =
+    ∑ i, ∑ j, ∑ k, DegreeSix.ProbabilityCalculus.cubeThirdCoefficient p i j k * z k * w j * v i
+'DegreeSix.ProbabilityCalculus.cube_monomial_third_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.cube_monomial_hessian {p : DegreeSix.ProbabilityCalculus.EdgePoint}
+  (hp : p ∈ DegreeSix.ProbabilityCalculus.positiveOrthant) (z w : DegreeSix.ProbabilityCalculus.EdgePoint) :
+  ((fderiv ℝ (fderiv ℝ DegreeSix.ProbabilityCalculus.cubeMonomial) p) z) w =
+    -(DegreeSix.ProbabilityCalculus.cubeMonomial p / 9) *
+      ((z 0 / p 0 - z 1 / p 1) * (w 0 / p 0 - w 1 / p 1) + (z 0 / p 0 - z 2 / p 2) * (w 0 / p 0 - w 2 / p 2) +
+        (z 1 / p 1 - z 2 / p 2) * (w 1 / p 1 - w 2 / p 2))
+'DegreeSix.ProbabilityCalculus.cube_monomial_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.cube_monomial_hessian_nonpositive {p : DegreeSix.ProbabilityCalculus.EdgePoint}
+  (hp : p ∈ DegreeSix.ProbabilityCalculus.positiveOrthant) (z : DegreeSix.ProbabilityCalculus.EdgePoint) :
+  ((fderiv ℝ (fderiv ℝ DegreeSix.ProbabilityCalculus.cubeMonomial) p) z) z ≤ 0
+'DegreeSix.ProbabilityCalculus.cube_monomial_hessian_nonpositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.ProbabilityCalculus.pull_one_apply.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  (P : V →L[ℝ] DegreeSix.ProbabilityCalculus.EdgePoint) (D : DegreeSix.ProbabilityCalculus.EdgePoint →L[ℝ] ℝ) (z : V) :
+  ((DegreeSix.ProbabilityCalculus.pullOne P) D) z = D (P z)
+'DegreeSix.ProbabilityCalculus.pull_one_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.pull_two_apply.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  (P : V →L[ℝ] DegreeSix.ProbabilityCalculus.EdgePoint)
+  (D : DegreeSix.ProbabilityCalculus.EdgePoint →L[ℝ] DegreeSix.ProbabilityCalculus.EdgePoint →L[ℝ] ℝ) (z w : V) :
+  (((DegreeSix.ProbabilityCalculus.pullTwo P) D) z) w = (D (P z)) (P w)
+'DegreeSix.ProbabilityCalculus.pull_two_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.pull_three_apply.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  (P : V →L[ℝ] DegreeSix.ProbabilityCalculus.EdgePoint)
+  (D :
+    DegreeSix.ProbabilityCalculus.EdgePoint →L[ℝ]
+      DegreeSix.ProbabilityCalculus.EdgePoint →L[ℝ] DegreeSix.ProbabilityCalculus.EdgePoint →L[ℝ] ℝ)
+  (z w v : V) : ((((DegreeSix.ProbabilityCalculus.pullThree P) D) z) w) v = ((D (P z)) (P w)) (P v)
+'DegreeSix.ProbabilityCalculus.pull_three_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.pulled_power_first.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  (P : V →L[ℝ] DegreeSix.ProbabilityCalculus.EdgePoint) (α : DegreeSix.ProbabilityCalculus.EdgePoint) {p : V}
+  (hp : P p ∈ DegreeSix.ProbabilityCalculus.positiveOrthant) :
+  fderiv ℝ (fun x => DegreeSix.ProbabilityCalculus.powerProduct α (P x)) p =
+    (DegreeSix.ProbabilityCalculus.pullOne P) (DegreeSix.ProbabilityCalculus.powerFirst α (P p))
+'DegreeSix.ProbabilityCalculus.pulled_power_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.pulled_power_second.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  (P : V →L[ℝ] DegreeSix.ProbabilityCalculus.EdgePoint) (α : DegreeSix.ProbabilityCalculus.EdgePoint) {p : V}
+  (hp : P p ∈ DegreeSix.ProbabilityCalculus.positiveOrthant) :
+  fderiv ℝ (fderiv ℝ fun x => DegreeSix.ProbabilityCalculus.powerProduct α (P x)) p =
+    (DegreeSix.ProbabilityCalculus.pullTwo P) (DegreeSix.ProbabilityCalculus.powerSecond α (P p))
+'DegreeSix.ProbabilityCalculus.pulled_power_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.pulled_power_third.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  (P : V →L[ℝ] DegreeSix.ProbabilityCalculus.EdgePoint) (α : DegreeSix.ProbabilityCalculus.EdgePoint) {p : V}
+  (hp : P p ∈ DegreeSix.ProbabilityCalculus.positiveOrthant) :
+  fderiv ℝ (fderiv ℝ (fderiv ℝ fun x => DegreeSix.ProbabilityCalculus.powerProduct α (P x))) p =
+    (DegreeSix.ProbabilityCalculus.pullThree P) (DegreeSix.ProbabilityCalculus.powerThird α (P p))
+'DegreeSix.ProbabilityCalculus.pulled_power_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.cell_projection_apply (e : DegreeSix.Tensor.Cell) (p : DegreeSix.Coupling.Potential) (r : Fin 3) :
+  (DegreeSix.Tensor.cellProjection e) p r = p r (DegreeSix.Tensor.coordinate e r)
+'DegreeSix.Tensor.cell_projection_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_positive_open : IsOpen DegreeSix.Tensor.probabilityPositive
+'DegreeSix.Tensor.probability_positive_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_positive_eventually {p : DegreeSix.Coupling.Potential}
+  (hp : p ∈ DegreeSix.Tensor.probabilityPositive) :
+  ∀ᶠ (x : DegreeSix.Coupling.Potential) in nhds p, x ∈ DegreeSix.Tensor.probabilityPositive
+'DegreeSix.Tensor.probability_positive_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.cell_projection_positive (e : DegreeSix.Tensor.Cell) {p : DegreeSix.Coupling.Potential}
+  (hp : p ∈ DegreeSix.Tensor.probabilityPositive) :
+  (DegreeSix.Tensor.cellProjection e) p ∈ DegreeSix.ProbabilityCalculus.positiveOrthant
+'DegreeSix.Tensor.cell_projection_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_objective_has_fderiv (A : DegreeSix.Tensor.RealTensor) {p : DegreeSix.Coupling.Potential}
+  (hp : p ∈ DegreeSix.Tensor.probabilityPositive) :
+  HasFDerivAt (DegreeSix.Tensor.probabilityObjective A) (DegreeSix.Tensor.probabilityFirst A p) p
+'DegreeSix.Tensor.probability_objective_has_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_objective_fderiv (A : DegreeSix.Tensor.RealTensor) {p : DegreeSix.Coupling.Potential}
+  (hp : p ∈ DegreeSix.Tensor.probabilityPositive) :
+  fderiv ℝ (DegreeSix.Tensor.probabilityObjective A) p = DegreeSix.Tensor.probabilityFirst A p
+'DegreeSix.Tensor.probability_objective_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_first_has_fderiv (A : DegreeSix.Tensor.RealTensor) {p : DegreeSix.Coupling.Potential}
+  (hp : p ∈ DegreeSix.Tensor.probabilityPositive) :
+  HasFDerivAt (DegreeSix.Tensor.probabilityFirst A) (DegreeSix.Tensor.probabilitySecond A p) p
+'DegreeSix.Tensor.probability_first_has_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_objective_second_fderiv (A : DegreeSix.Tensor.RealTensor)
+  {p : DegreeSix.Coupling.Potential} (hp : p ∈ DegreeSix.Tensor.probabilityPositive) :
+  fderiv ℝ (fderiv ℝ (DegreeSix.Tensor.probabilityObjective A)) p = DegreeSix.Tensor.probabilitySecond A p
+'DegreeSix.Tensor.probability_objective_second_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_second_has_fderiv (A : DegreeSix.Tensor.RealTensor) {p : DegreeSix.Coupling.Potential}
+  (hp : p ∈ DegreeSix.Tensor.probabilityPositive) :
+  HasFDerivAt (DegreeSix.Tensor.probabilitySecond A) (DegreeSix.Tensor.probabilityThird A p) p
+'DegreeSix.Tensor.probability_second_has_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_objective_third_fderiv (A : DegreeSix.Tensor.RealTensor) {p : DegreeSix.Coupling.Potential}
+  (hp : p ∈ DegreeSix.Tensor.probabilityPositive) :
+  fderiv ℝ (fderiv ℝ (fderiv ℝ (DegreeSix.Tensor.probabilityObjective A))) p = DegreeSix.Tensor.probabilityThird A p
+'DegreeSix.Tensor.probability_objective_third_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_objective_second_apply (A : DegreeSix.Tensor.RealTensor) {p : DegreeSix.Coupling.Potential}
+  (hp : p ∈ DegreeSix.Tensor.probabilityPositive) (z w : DegreeSix.Coupling.Potential) :
+  ((fderiv ℝ (fderiv ℝ (DegreeSix.Tensor.probabilityObjective A)) p) z) w =
+    ∑ e,
+      A e *
+        ((fderiv ℝ (fderiv ℝ DegreeSix.ProbabilityCalculus.cubeMonomial) ((DegreeSix.Tensor.cellProjection e) p))
+            ((DegreeSix.Tensor.cellProjection e) z))
+          ((DegreeSix.Tensor.cellProjection e) w)
+'DegreeSix.Tensor.probability_objective_second_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_objective_third_apply (A : DegreeSix.Tensor.RealTensor) {p : DegreeSix.Coupling.Potential}
+  (hp : p ∈ DegreeSix.Tensor.probabilityPositive) (z w v : DegreeSix.Coupling.Potential) :
+  (((fderiv ℝ (fderiv ℝ (fderiv ℝ (DegreeSix.Tensor.probabilityObjective A))) p) z) w) v =
+    ∑ e,
+      A e *
+        (((fderiv ℝ (fderiv ℝ (fderiv ℝ DegreeSix.ProbabilityCalculus.cubeMonomial))
+                ((DegreeSix.Tensor.cellProjection e) p))
+              ((DegreeSix.Tensor.cellProjection e) z))
+            ((DegreeSix.Tensor.cellProjection e) w))
+          ((DegreeSix.Tensor.cellProjection e) v)
+'DegreeSix.Tensor.probability_objective_third_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_hessian_nonpositive (A : DegreeSix.Tensor.RealTensor)
+  (hA : ∀ (e : DegreeSix.Tensor.Cell), 0 ≤ A e) {p : DegreeSix.Coupling.Potential}
+  (hp : p ∈ DegreeSix.Tensor.probabilityPositive) (z : DegreeSix.Coupling.Potential) :
+  ((fderiv ℝ (fderiv ℝ (DegreeSix.Tensor.probabilityObjective A)) p) z) z ≤ 0
+'DegreeSix.Tensor.probability_hessian_nonpositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.cube_monomial_le_one {p : DegreeSix.ProbabilityCalculus.EdgePoint}
+  (hp : p ∈ DegreeSix.ProbabilityCalculus.positiveOrthant) (hu : ∀ (i : Fin 3), p i ≤ 1) :
+  DegreeSix.ProbabilityCalculus.cubeMonomial p ≤ 1
+'DegreeSix.ProbabilityCalculus.cube_monomial_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.edge_projection_norm_le (i : Fin 3) : ‖DegreeSix.ProbabilityCalculus.edgeProjection i‖ ≤ 1
+'DegreeSix.ProbabilityCalculus.edge_projection_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.edge_second_basis_norm_le (i j : Fin 3) :
+  ‖DegreeSix.ProbabilityCalculus.edgeSecondBasis i j‖ ≤ 1
+'DegreeSix.ProbabilityCalculus.edge_second_basis_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.edge_third_basis_norm_le (i j k : Fin 3) :
+  ‖DegreeSix.ProbabilityCalculus.edgeThirdBasis i j k‖ ≤ 1
+'DegreeSix.ProbabilityCalculus.edge_third_basis_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.cube_second_coefficient_bound {a : ℝ} (ha : 0 < a)
+  {p : DegreeSix.ProbabilityCalculus.EdgePoint} (hl : ∀ (i : Fin 3), a ≤ p i) (hu : ∀ (i : Fin 3), p i ≤ 1)
+  (i j : Fin 3) : |DegreeSix.ProbabilityCalculus.cubeSecondCoefficient p i j| ≤ 2 / (9 * a ^ 2)
+'DegreeSix.ProbabilityCalculus.cube_second_coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.cube_third_coefficient_bound {a : ℝ} (ha : 0 < a)
+  {p : DegreeSix.ProbabilityCalculus.EdgePoint} (hl : ∀ (i : Fin 3), a ≤ p i) (hu : ∀ (i : Fin 3), p i ≤ 1)
+  (i j k : Fin 3) : |DegreeSix.ProbabilityCalculus.cubeThirdCoefficient p i j k| ≤ 10 / (27 * a ^ 3)
+'DegreeSix.ProbabilityCalculus.cube_third_coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.cube_second_fderiv_norm_bound {a : ℝ} (ha : 0 < a)
+  {p : DegreeSix.ProbabilityCalculus.EdgePoint} (hl : ∀ (i : Fin 3), a ≤ p i) (hu : ∀ (i : Fin 3), p i ≤ 1) :
+  ‖fderiv ℝ (fderiv ℝ DegreeSix.ProbabilityCalculus.cubeMonomial) p‖ ≤ 2 / a ^ 2
+'DegreeSix.ProbabilityCalculus.cube_second_fderiv_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.cube_third_fderiv_norm_bound {a : ℝ} (ha : 0 < a)
+  {p : DegreeSix.ProbabilityCalculus.EdgePoint} (hl : ∀ (i : Fin 3), a ≤ p i) (hu : ∀ (i : Fin 3), p i ≤ 1) :
+  ‖fderiv ℝ (fderiv ℝ (fderiv ℝ DegreeSix.ProbabilityCalculus.cubeMonomial)) p‖ ≤ 10 / a ^ 3
+'DegreeSix.ProbabilityCalculus.cube_third_fderiv_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.cube_root_cube {x : ℝ} (hx : 0 ≤ x) : (x ^ 3) ^ (1 / 3) = x
+'DegreeSix.Tensor.cube_root_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.cube_of_cube_root {x : ℝ} (hx : 0 ≤ x) : (x ^ (1 / 3)) ^ 3 = x
+'DegreeSix.Tensor.cube_of_cube_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.cube_coordinates_mem {x : DegreeSix.Coupling.Potential} (hx : x ∈ DegreeSix.Tensor.unitDomain) :
+  DegreeSix.Tensor.cubeCoordinates x ∈ DegreeSix.Tensor.probabilityDomain
+'DegreeSix.Tensor.cube_coordinates_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_amplitudes_mem {p : DegreeSix.Coupling.Potential}
+  (hp : p ∈ DegreeSix.Tensor.probabilityDomain) : DegreeSix.Tensor.probabilityAmplitudes p ∈ DegreeSix.Tensor.unitDomain
+'DegreeSix.Tensor.probability_amplitudes_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_amplitudes_cube {x : DegreeSix.Coupling.Potential}
+  (hx : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 0 ≤ x r i) :
+  DegreeSix.Tensor.probabilityAmplitudes (DegreeSix.Tensor.cubeCoordinates x) = x
+'DegreeSix.Tensor.probability_amplitudes_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.cube_coordinates_amplitudes {p : DegreeSix.Coupling.Potential}
+  (hp : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 0 ≤ p r i) :
+  DegreeSix.Tensor.cubeCoordinates (DegreeSix.Tensor.probabilityAmplitudes p) = p
+'DegreeSix.Tensor.cube_coordinates_amplitudes' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_objective_eq_evaluate (A : DegreeSix.Tensor.RealTensor)
+  (p : DegreeSix.Coupling.Potential) :
+  DegreeSix.Tensor.probabilityObjective A p = DegreeSix.Tensor.evaluate A (DegreeSix.Tensor.probabilityAmplitudes p)
+'DegreeSix.Tensor.probability_objective_eq_evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_objective_on_cubes (A : DegreeSix.Tensor.RealTensor) {x : DegreeSix.Coupling.Potential}
+  (hx : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 0 ≤ x r i) :
+  DegreeSix.Tensor.probabilityObjective A (DegreeSix.Tensor.cubeCoordinates x) = DegreeSix.Tensor.evaluate A x
+'DegreeSix.Tensor.probability_objective_on_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_objective_le_norm (A : DegreeSix.Tensor.RealTensor) {p : DegreeSix.Coupling.Potential}
+  (hp : p ∈ DegreeSix.Tensor.probabilityDomain) : DegreeSix.Tensor.probabilityObjective A p ≤ DegreeSix.Tensor.norm A
+'DegreeSix.Tensor.probability_objective_le_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_norm_attained (A : DegreeSix.Tensor.RealTensor) :
+  ∃ p ∈ DegreeSix.Tensor.probabilityDomain,
+    DegreeSix.Tensor.probabilityObjective A p = DegreeSix.Tensor.norm A ∧
+      ∀ z ∈ DegreeSix.Tensor.probabilityDomain,
+        DegreeSix.Tensor.probabilityObjective A z ≤ DegreeSix.Tensor.probabilityObjective A p
+'DegreeSix.Tensor.probability_norm_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.pull_one_norm_le.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  (P : V →L[ℝ] DegreeSix.ProbabilityCalculus.EdgePoint) (hP : ∀ (z : V), ‖P z‖ ≤ ‖z‖)
+  (D : DegreeSix.ProbabilityCalculus.EdgePoint →L[ℝ] ℝ) : ‖(DegreeSix.ProbabilityCalculus.pullOne P) D‖ ≤ ‖D‖
+'DegreeSix.ProbabilityCalculus.pull_one_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.pull_two_norm_le.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  (P : V →L[ℝ] DegreeSix.ProbabilityCalculus.EdgePoint) (hP : ∀ (z : V), ‖P z‖ ≤ ‖z‖)
+  (D : DegreeSix.ProbabilityCalculus.EdgePoint →L[ℝ] DegreeSix.ProbabilityCalculus.EdgePoint →L[ℝ] ℝ) :
+  ‖(DegreeSix.ProbabilityCalculus.pullTwo P) D‖ ≤ ‖D‖
+'DegreeSix.ProbabilityCalculus.pull_two_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.ProbabilityCalculus.pull_three_norm_le.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  (P : V →L[ℝ] DegreeSix.ProbabilityCalculus.EdgePoint) (hP : ∀ (z : V), ‖P z‖ ≤ ‖z‖)
+  (D :
+    DegreeSix.ProbabilityCalculus.EdgePoint →L[ℝ]
+      DegreeSix.ProbabilityCalculus.EdgePoint →L[ℝ] DegreeSix.ProbabilityCalculus.EdgePoint →L[ℝ] ℝ) :
+  ‖(DegreeSix.ProbabilityCalculus.pullThree P) D‖ ≤ ‖D‖
+'DegreeSix.ProbabilityCalculus.pull_three_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.cell_projection_contraction (e : DegreeSix.Tensor.Cell) (z : DegreeSix.Coupling.Potential) :
+  ‖(DegreeSix.Tensor.cellProjection e) z‖ ≤ ‖z‖
+'DegreeSix.Tensor.cell_projection_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_second_norm_bound (A : DegreeSix.Tensor.RealTensor)
+  (hA : ∀ (e : DegreeSix.Tensor.Cell), 0 ≤ A e) {a : ℝ} (ha : 0 < a) {p : DegreeSix.Coupling.Potential}
+  (hl : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), a ≤ p r i)
+  (hu : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), p r i ≤ 1) :
+  ‖fderiv ℝ (fderiv ℝ (DegreeSix.Tensor.probabilityObjective A)) p‖ ≤ 2 * DegreeSix.Tensor.mass A / a ^ 2
+'DegreeSix.Tensor.probability_second_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_third_norm_bound (A : DegreeSix.Tensor.RealTensor)
+  (hA : ∀ (e : DegreeSix.Tensor.Cell), 0 ≤ A e) {a : ℝ} (ha : 0 < a) {p : DegreeSix.Coupling.Potential}
+  (hl : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), a ≤ p r i)
+  (hu : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), p r i ≤ 1) :
+  ‖fderiv ℝ (fderiv ℝ (fderiv ℝ (DegreeSix.Tensor.probabilityObjective A))) p‖ ≤ 10 * DegreeSix.Tensor.mass A / a ^ 3
+'DegreeSix.Tensor.probability_third_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_second_mass_bound (q : ℕ) (A : DegreeSix.Tensor.RealTensor)
+  (hA : ∀ (e : DegreeSix.Tensor.Cell), 0 ≤ A e) (hm : DegreeSix.Tensor.mass A = 16 * ↑q + 10) {a : ℝ} (ha : 0 < a)
+  {p : DegreeSix.Coupling.Potential} (hl : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), a ≤ p r i)
+  (hu : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), p r i ≤ 1) :
+  ‖fderiv ℝ (fderiv ℝ (DegreeSix.Tensor.probabilityObjective A)) p‖ ≤ 2 * (16 * ↑q + 10) / a ^ 2
+'DegreeSix.Tensor.probability_second_mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_third_mass_bound (q : ℕ) (A : DegreeSix.Tensor.RealTensor)
+  (hA : ∀ (e : DegreeSix.Tensor.Cell), 0 ≤ A e) (hm : DegreeSix.Tensor.mass A = 16 * ↑q + 10) {a : ℝ} (ha : 0 < a)
+  {p : DegreeSix.Coupling.Potential} (hl : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), a ≤ p r i)
+  (hu : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), p r i ≤ 1) :
+  ‖fderiv ℝ (fderiv ℝ (fderiv ℝ (DegreeSix.Tensor.probabilityObjective A))) p‖ ≤ 10 * (16 * ↑q + 10) / a ^ 3
+'DegreeSix.Tensor.probability_third_mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.uniform_probability_positive :
+  DegreeSix.Tensor.uniformProbability ∈ DegreeSix.Tensor.probabilityPositive
+'DegreeSix.Tensor.uniform_probability_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.uniform_edge_positive :
+  DegreeSix.Tensor.uniformEdgeProbability ∈ DegreeSix.ProbabilityCalculus.positiveOrthant
+'DegreeSix.Tensor.uniform_edge_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.uniform_monomial_value :
+  DegreeSix.ProbabilityCalculus.cubeMonomial DegreeSix.Tensor.uniformEdgeProbability = 1 / 16
+'DegreeSix.Tensor.uniform_monomial_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.uniform_edge_hessian (z w : DegreeSix.ProbabilityCalculus.EdgePoint) :
+  ((fderiv ℝ (fderiv ℝ DegreeSix.ProbabilityCalculus.cubeMonomial) DegreeSix.Tensor.uniformEdgeProbability) z) w =
+    -(16 / 9) * ((z 0 - z 1) * (w 0 - w 1) + (z 0 - z 2) * (w 0 - w 2) + (z 1 - z 2) * (w 1 - w 2))
+'DegreeSix.Tensor.uniform_edge_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.merged_tensor_cell_sum (B : DegreeSix.Coupling.Weights) (f : DegreeSix.Tensor.Cell → ℝ) :
+  ∑ e, DegreeSix.Tensor.mergedTensor B e * f e = DegreeSix.Coupling.total fun l i j k => B l i j k * f (i, j, k)
+'DegreeSix.Tensor.merged_tensor_cell_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.uniform_probability_hessian (B : DegreeSix.Coupling.Weights) (z w : DegreeSix.Coupling.Potential) :
+  ((fderiv ℝ (fderiv ℝ (DegreeSix.Tensor.probabilityObjective (DegreeSix.Tensor.mergedTensor B)))
+          DegreeSix.Tensor.uniformProbability)
+        z)
+      w =
+    -(16 / 9) * DegreeSix.Coupling.bilinear B z w
+'DegreeSix.Tensor.uniform_probability_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.uniform_probability_hessian_laplace (B : DegreeSix.Coupling.Weights)
+  (z w : DegreeSix.Coupling.Potential) :
+  ((fderiv ℝ (fderiv ℝ (DegreeSix.Tensor.probabilityObjective (DegreeSix.Tensor.mergedTensor B)))
+          DegreeSix.Tensor.uniformProbability)
+        z)
+      w =
+    -(16 / 9) * DegreeSix.Coupling.dot (DegreeSix.Coupling.laplace B z) w
+'DegreeSix.Tensor.uniform_probability_hessian_laplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_second_div (q : ℝ) (A : DegreeSix.Tensor.RealTensor) (p : DegreeSix.Coupling.Potential) :
+  DegreeSix.Tensor.probabilitySecond (fun e => A e / q) p = q⁻¹ • DegreeSix.Tensor.probabilitySecond A p
+'DegreeSix.Tensor.probability_second_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_normalized_hessian_limit.{u_1} {ι : Type u_1} {l : Filter ι} (q : ι → ℝ)
+  (A : ι → DegreeSix.Tensor.RealTensor) (C : DegreeSix.Tensor.RealTensor) (p : ι → DegreeSix.Coupling.Potential)
+  (hA : ∀ (e : DegreeSix.Tensor.Cell), Filter.Tendsto (fun n => A n e / q n) l (nhds (C e)))
+  (hp : Filter.Tendsto p l (nhds DegreeSix.Tensor.uniformProbability)) :
+  Filter.Tendsto (fun n => (q n)⁻¹ • fderiv ℝ (fderiv ℝ (DegreeSix.Tensor.probabilityObjective (A n))) (p n)) l
+    (nhds (DegreeSix.Tensor.probabilitySecond C DegreeSix.Tensor.uniformProbability))
+'DegreeSix.Tensor.probability_normalized_hessian_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.probability_normalized_hessian_bilinear_limit.{u_1} {ι : Type u_1} {l : Filter ι} (q : ι → ℝ)
+  (A : ι → DegreeSix.Tensor.RealTensor) (B : DegreeSix.Coupling.Weights) (p : ι → DegreeSix.Coupling.Potential)
+  (hA :
+    ∀ (e : DegreeSix.Tensor.Cell), Filter.Tendsto (fun n => A n e / q n) l (nhds (DegreeSix.Tensor.mergedTensor B e)))
+  (hp : Filter.Tendsto p l (nhds DegreeSix.Tensor.uniformProbability)) (z w : DegreeSix.Coupling.Potential) :
+  Filter.Tendsto (fun n => (q n)⁻¹ * ((fderiv ℝ (fderiv ℝ (DegreeSix.Tensor.probabilityObjective (A n))) (p n)) z) w) l
+    (nhds (-(16 / 9) * DegreeSix.Coupling.bilinear B z w))
+'DegreeSix.Tensor.probability_normalized_hessian_bilinear_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.Tensor.reference_probability_mem (q : ℕ) (hq : 6 ≤ q) :
+  DegreeSix.Tensor.referenceProbability q ∈ DegreeSix.Tensor.probabilityDomain
+'DegreeSix.Tensor.reference_probability_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_probability_compact_bounds (q : ℕ) (hq : 6 ≤ q) (r : Fin 3) (i : DegreeSix.Coupling.Labels) :
+  1 / 32 ≤ DegreeSix.Tensor.referenceProbability q r i ∧ DegreeSix.Tensor.referenceProbability q r i ≤ 1
+'DegreeSix.Tensor.reference_probability_compact_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_probability_limit :
+  Filter.Tendsto DegreeSix.Tensor.referenceProbability Filter.atTop (nhds DegreeSix.Tensor.uniformProbability)
+'DegreeSix.Tensor.reference_probability_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_hessian_operator_limit.{u_1} {ι : Type u_1} {l : Filter ι} (q : ι → ℕ)
+  (hq : Filter.Tendsto q l Filter.atTop) (A : ι → DegreeSix.Tensor.RealTensor) (C : DegreeSix.Tensor.RealTensor)
+  (hA : ∀ (e : DegreeSix.Tensor.Cell), Filter.Tendsto (fun n => A n e / ↑(q n)) l (nhds (C e))) :
+  Filter.Tendsto
+    (fun n =>
+      (↑(q n))⁻¹ •
+        fderiv ℝ (fderiv ℝ (DegreeSix.Tensor.probabilityObjective (A n))) (DegreeSix.Tensor.referenceProbability (q n)))
+    l (nhds (DegreeSix.Tensor.probabilitySecond C DegreeSix.Tensor.uniformProbability))
+'DegreeSix.Tensor.reference_hessian_operator_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_hessian_bilinear_limit.{u_1} {ι : Type u_1} {l : Filter ι} (q : ι → ℕ)
+  (hq : Filter.Tendsto q l Filter.atTop) (A : ι → DegreeSix.Tensor.RealTensor) (B : DegreeSix.Coupling.Weights)
+  (hA :
+    ∀ (e : DegreeSix.Tensor.Cell),
+      Filter.Tendsto (fun n => A n e / ↑(q n)) l (nhds (DegreeSix.Tensor.mergedTensor B e)))
+  (z w : DegreeSix.Coupling.Potential) :
+  Filter.Tendsto
+    (fun n =>
+      (↑(q n))⁻¹ *
+        ((fderiv ℝ (fderiv ℝ (DegreeSix.Tensor.probabilityObjective (A n)))
+              (DegreeSix.Tensor.referenceProbability (q n)))
+            z)
+          w)
+    l (nhds (-(16 / 9) * DegreeSix.Coupling.bilinear B z w))
+'DegreeSix.Tensor.reference_hessian_bilinear_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_layer_hessian_bilinear_limit.{u_1} {ι : Type u_1} {l : Filter ι} (q : ι → ℕ)
+  (hq : Filter.Tendsto q l Filter.atTop) (A : ι → DegreeSix.Coupling.Weights) (B : DegreeSix.Coupling.Weights)
+  (hA :
+    ∀ (r : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+      Filter.Tendsto (fun n => A n r i j k / ↑(q n)) l (nhds (B r i j k)))
+  (z w : DegreeSix.Coupling.Potential) :
+  Filter.Tendsto
+    (fun n =>
+      (↑(q n))⁻¹ *
+        ((fderiv ℝ (fderiv ℝ (DegreeSix.Tensor.probabilityObjective (DegreeSix.Tensor.mergedTensor (A n))))
+              (DegreeSix.Tensor.referenceProbability (q n)))
+            z)
+          w)
+    l (nhds (-(16 / 9) * DegreeSix.Coupling.bilinear B z w))
+'DegreeSix.Tensor.reference_layer_hessian_bilinear_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.reference_hessian_laplace_limit.{u_1} {ι : Type u_1} {l : Filter ι} (q : ι → ℕ)
+  (hq : Filter.Tendsto q l Filter.atTop) (A : ι → DegreeSix.Tensor.RealTensor) (B : DegreeSix.Coupling.Weights)
+  (hA :
+    ∀ (e : DegreeSix.Tensor.Cell),
+      Filter.Tendsto (fun n => A n e / ↑(q n)) l (nhds (DegreeSix.Tensor.mergedTensor B e)))
+  (z w : DegreeSix.Coupling.Potential) :
+  Filter.Tendsto
+    (fun n =>
+      (↑(q n))⁻¹ *
+        ((fderiv ℝ (fderiv ℝ (DegreeSix.Tensor.probabilityObjective (A n)))
+              (DegreeSix.Tensor.referenceProbability (q n)))
+            z)
+          w)
+    l (nhds (-(16 / 9) * DegreeSix.Coupling.dot (DegreeSix.Coupling.laplace B z) w))
+'DegreeSix.Tensor.reference_hessian_laplace_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

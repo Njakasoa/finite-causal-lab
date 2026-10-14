@@ -1,0 +1,54 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerArithmetic.lean:146:4: error: Tactic `apply` failed: could not unify the conclusion of `(Nat.dvd_add_iff_right hcrit.left).mp`
+  T * r ∣ k * a + ?m.431
+with the goal
+  T * r ∣ (k + 1) * b
+
+Note: The full type of `(Nat.dvd_add_iff_right hcrit.left).mp` is
+  T * r ∣ ?m.431 → T * r ∣ k * a + ?m.431
+
+case left
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+hm0 : 0 < m
+hT0 : 0 < T
+hq0 : 0 < q
+k : ℕ := ⋯
+a : ℕ := ⋯
+b : ℕ := ⋯
+hk : k + 1 ≤ T
+hsum : a + b = m * q + r
+hinc : k * a + (k + 1) * b = T * r * (q + 1)
+hlow : (T - k) * a + (T - (k + 1)) * b = T * (m - r) * q
+hcrit : T * r ∣ k * a ∧ T * (m - r) ∣ (T - k) * a
+⊢ T * r ∣ (k + 1) * b
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerArithmetic.lean:149:4: error: Tactic `apply` failed: could not unify the conclusion of `(Nat.dvd_add_iff_right hcrit.right).mp`
+  T * (m - r) ∣ (T - k) * a + ?m.439
+with the goal
+  T * (m - r) ∣ (T - (k + 1)) * b
+
+Note: The full type of `(Nat.dvd_add_iff_right hcrit.right).mp` is
+  T * (m - r) ∣ ?m.439 → T * (m - r) ∣ (T - k) * a + ?m.439
+
+case right
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+hm0 : 0 < m
+hT0 : 0 < T
+hq0 : 0 < q
+k : ℕ := ⋯
+a : ℕ := ⋯
+b : ℕ := ⋯
+hk : k + 1 ≤ T
+hsum : a + b = m * q + r
+hinc : k * a + (k + 1) * b = T * r * (q + 1)
+hlow : (T - k) * a + (T - (k + 1)) * b = T * (m - r) * q
+hcrit : T * r ∣ k * a ∧ T * (m - r) ∣ (T - k) * a
+⊢ T * (m - r) ∣ (T - (k + 1)) * b

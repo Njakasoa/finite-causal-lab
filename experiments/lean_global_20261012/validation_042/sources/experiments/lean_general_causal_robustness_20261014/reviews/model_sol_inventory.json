@@ -1,0 +1,259 @@
+{
+  "baseline_sha256": "c0190ba3e80598193d72674fe0f0d2c9d73c1eb6f2cd403149a9fbfe4bb953cd",
+  "registry_before_sha256": "b8ae554bbbfdef0256acbd4a29b593f4e522c5a60ef119926fb6e20252548e31",
+  "scope": "Deux modules nouveaux ; aucun ancien module, registre, état, goal ou manuscrit modifié par cette reprise.",
+  "modules": [
+    {
+      "module": "DegreeSix.GeneralCausalStateEmbedding",
+      "source": "formal/degree_six/DegreeSix/GeneralCausalStateEmbedding.lean",
+      "source_sha256": "466a0a6d50e6352a3f7daa73a90d4c8545180d782cfec02bc955e5d248793415",
+      "declaration_count": 22,
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.distribution_state_nonempty",
+          "line": 18
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.machine_state_nonempty",
+          "line": 25
+        },
+        {
+          "kind": "def",
+          "name": "DegreeSix.GeneralCausal.stateEmbedding",
+          "line": 31
+        },
+        {
+          "kind": "def",
+          "name": "DegreeSix.GeneralCausal.finStateEmbedding",
+          "line": 38
+        },
+        {
+          "kind": "def",
+          "name": "DegreeSix.GeneralCausal.padMachine",
+          "line": 44
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.state_embedding_initial",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.state_embedding_advance",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.state_embedding_prefix",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.state_embedding_transcript",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.state_embedding_preparation_prefix",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.state_embedding_preparation",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.state_embedding_error",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.state_embedding_worst_case",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.state_embedding_preparation_error",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.state_embedding_preparation_worst_case",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.pad_machine_prefix",
+          "line": 141
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.pad_machine_preparation_prefix",
+          "line": 153
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.pad_machine_transcript",
+          "line": 165
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.pad_machine_preparation",
+          "line": 172
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.exists_pad_machine_all_laws",
+          "line": 180
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.pad_machine_worst_case",
+          "line": 196
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.pad_machine_preparation_worst_case",
+          "line": 204
+        }
+      ],
+      "forbidden_terms": [],
+      "final_compilations": [
+        {
+          "path": "experiments/lean_general_causal_robustness_20261014/budget_sol_attempt_1791939139165233980_DegreeSix_GeneralCausalStateEmbedding.json",
+          "returncode": 0,
+          "elapsed_seconds": 4.271385150990682,
+          "source_unchanged_during_compilation": true,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "module": "DegreeSix.GeneralCausalStateBudget",
+      "source": "formal/degree_six/DegreeSix/GeneralCausalStateBudget.lean",
+      "source_sha256": "8e5469c66706624980f4c5c55d083372cb7129ccf0c99c516faa3fa00879b9e3",
+      "declaration_count": 21,
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "DegreeSix.GeneralCausal.StateBudgetMachine",
+          "line": 14
+        },
+        {
+          "kind": "def",
+          "name": "DegreeSix.GeneralCausal.exactBudgetMachine",
+          "line": 17
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.budget_machine_state_count_pos",
+          "line": 24
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.zero_state_budget_isEmpty",
+          "line": 29
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.state_budget_nonempty_iff",
+          "line": 36
+        },
+        {
+          "kind": "def",
+          "name": "DegreeSix.GeneralCausal.budgetWorstCaseError",
+          "line": 49
+        },
+        {
+          "kind": "def",
+          "name": "DegreeSix.GeneralCausal.budgetPreparationWorstCaseError",
+          "line": 52
+        },
+        {
+          "kind": "def",
+          "name": "DegreeSix.GeneralCausal.budgetMinimaxError",
+          "line": 57
+        },
+        {
+          "kind": "def",
+          "name": "DegreeSix.GeneralCausal.budgetPreparationMinimaxError",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.budget_worst_case_range",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.budget_preparation_worst_case_range",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.budget_minimax_eq_exact",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.budget_preparation_minimax_eq_exact",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.budget_preparation_minimax_eq_point",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.finite_state_point_value_mem_budget_range",
+          "line": 113
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.finite_state_value_mem_budget_range",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.budget_minimax_spectral_formula",
+          "line": 129
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.budget_preparation_minimax_spectral_formula",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.budget_minimax_attained",
+          "line": 145
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.budget_preparation_minimax_attained",
+          "line": 157
+        },
+        {
+          "kind": "theorem",
+          "name": "DegreeSix.GeneralCausal.exists_budget_machine_spectral_worst",
+          "line": 170
+        }
+      ],
+      "forbidden_terms": [],
+      "final_compilations": [
+        {
+          "path": "experiments/lean_general_causal_robustness_20261014/budget_sol_attempt_1791939153867651611_DegreeSix_GeneralCausalStateBudget.json",
+          "returncode": 0,
+          "elapsed_seconds": 2.9187911479966715,
+          "source_unchanged_during_compilation": true,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "total_declarations": 43
+}

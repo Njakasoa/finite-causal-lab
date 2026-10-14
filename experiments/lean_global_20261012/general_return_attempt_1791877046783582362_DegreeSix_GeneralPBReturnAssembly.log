@@ -1,0 +1,81 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:289:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(a - K t)
+in the target expression
+  (∑ x, p t x * if side x = 0 then ↑(degree x) else 0) = ↑(if 0 = 1 then K t else a - K t)
+
+case «0»
+Mode : Type u_1
+Category : Type u_3
+Layer : Type u_5
+inst✝⁵ : Fintype Mode
+inst✝⁴ : Fintype Category
+inst✝³ : Fintype Layer
+inst✝² : DecidableEq Mode
+inst✝¹ : DecidableEq Category
+inst✝ : DecidableEq Layer
+m a : ℕ
+n : Population Mode Category
+side : Category → Fin 2
+degree : Category → ℕ
+r : Fin 2 → ℕ
+H : Mode → ℕ
+hn : Dilation.Nonnegative n
+hr : Dilation.Rational n
+hrow : ∀ (t : Mode), ∑ c, n t c = ↑m
+hside : ∀ (t : Mode) (c : Fin 2), (∑ d, n t d * if side d = c then 1 else 0) = ↑(r c)
+htotal : ∀ (t : Mode), ∑ c, n t c * ↑(degree c) = ↑a
+hhigh : ∀ (t : Mode), (∑ c, n t c * if side c = 1 then ↑(degree c) else 0) = ↑(H t)
+u : Layer → Fin 2 → ℝ
+allowed : Layer × (Mode → Fin 2) → Prop
+ha : ∀ (π : Mode ≃ Mode) (z : Layer × (Mode → Fin 2)), allowed ((cellPermutation π) z) ↔ allowed z
+horizon : ℝ
+charge : Category → ℝ
+uC : Layer → Category → ℝ := fun l c => u l (side c)
+allowedC : Layer × (Mode → Category) → Prop := fun z => allowed (z.1, fun t => side (z.2 t))
+haC : ∀ (π : Mode ≃ Mode) (z : Layer × (Mode → Category)), allowedC ((cellPermutation π) z) ↔ allowedC z
+hmhigh : ∀ (t : Mode), Balancing.moment (fun c => if side c = 1 then ↑(degree c) else 0) n t = ↑(H t)
+K : Mode → ℕ
+p : Balancing.Population Mode Category
+hmove : Balancing.Moves H n K p
+hbal : ∀ (s t : Mode), K s ≤ K t + 1
+hmK : ∀ (r : Mode), Balancing.moment (fun c => if side c = 1 then ↑(degree c) else 0) p r = ↑(K r)
+hsumK : ∑ r, K r = ∑ r, H r
+hrp : Dilation.Rational p
+hnp : Dilation.Nonnegative p
+hcat : ∀ (c : Category), ∑ r, p r c = ∑ r, n r c
+hcommon :
+  ∀ (v : Category → ℝ) (z : ℝ), (∀ (r : Mode), Balancing.moment v n r = z) → ∀ (r : Mode), Balancing.moment v p r = z
+henergy :
+  partialEnergy Prod.snd Prod.fst uC allowedC horizon charge p ≤
+    partialEnergy Prod.snd Prod.fst uC allowedC horizon charge n
+hrowp : ∀ (t : Mode), ∑ c, p t c = ↑m
+hsidep : ∀ (t : Mode) (c : Fin 2), (∑ d, p t d * if side d = c then 1 else 0) = ↑(r c)
+htotalp : ∀ (t : Mode), ∑ c, p t c * ↑(degree c) = ↑a
+hlow0 : ∀ (t : Mode), 0 ≤ ∑ c, p t c * if side c = 0 then ↑(degree c) else 0
+hKa : ∀ (t : Mode), K t ≤ a
+t : Mode
+hs :
+  ∑ c, p t c * ↑(degree c) =
+    (∑ c, p t c * if side c = 0 then ↑(degree c) else 0) + ∑ c, p t c * if side c = 1 then ↑(degree c) else 0
+hh : (∑ c, p t c * if side c = 1 then ↑(degree c) else 0) = ↑(K t)
+⊢ (∑ x, p t x * if side x = 0 then ↑(degree x) else 0) = ↑(if 0 = 1 then K t else a - K t)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:291:6: error: Type mismatch: After simplification, term
+  hmK t
+ has type
+  @Eq ℝ (∑ x, p t x * if side x = 1 then ↑(degree x) else 0) ↑(K t)
+but is expected to have type
+  @Eq ℝ (∑ x, p t x * if side x = ⟨1, ⋯⟩ then ↑(degree x) else 0) ↑(if ⟨1, ⋯⟩ = 1 then K t else a - K t)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:288:62: warning: This simp argument is unused:
+  reduceCtorEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [quotientBlockTotals, Fin.zero_eta, Fin.isValue, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:288:75: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [quotientBlockTotals, Fin.zero_eta, Fin.isValue, reduceCtorEq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

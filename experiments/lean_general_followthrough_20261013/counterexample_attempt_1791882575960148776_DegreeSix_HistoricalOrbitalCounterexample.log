@@ -1,0 +1,8 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalOrbitalCounterexample.lean:301:4: error: mod_cast has type
+  ∑ i, n t i = 5
+but is expected to have type
+  ∑ i, (fun t i => ↑(n t i)) t i = 5
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalOrbitalCounterexample.lean:302:4: error: mod_cast has type
+  (∑ x, ∑ x_1, if ↑x_1 < 4 then n x x_1 else 0) = 10
+but is expected to have type
+  ∑ t, highCount (fun t i => ↑(n t i)) t = 10

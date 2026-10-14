@@ -1,0 +1,23 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBGeneral.lean:91:6: error: Application type mismatch: The argument
+  gcan
+has type
+  Fin T → Fin m → Fin 4
+but is expected to have type
+  Fin T → Fin (IG.lowSize m r + r) → Fin 4
+in the application
+  PBCanonical.quotient_identification_energy (PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q))
+    (PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q)) (PBEncoding.igOffset m T r q) H
+    (PBCanonical.modeMark r (PBCanonical.degreeFloor (IG.relaxedHighDegree m T r q)) H) π gcan
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBGeneral.lean:92:39: error: Application type mismatch: The argument
+  hCP
+has type
+  (∀ (t : Fin T), ∑ i, ↑(PBCanonical.canonicalSide gcan t i) = r) ∧
+    GeneralCP.IGProfileFeasible m T r q (PBCanonical.canonicalSide gcan)
+      (PBCanonical.canonicalCharge (PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q))
+        (PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q)) gcan)
+but is expected to have type
+  GeneralCP.IGProfileFeasible m T r q (PBCanonical.canonicalSide gcan)
+    (PBCanonical.canonicalCharge (PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q))
+      (PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q)) gcan)
+in the application
+  And.intro hCP

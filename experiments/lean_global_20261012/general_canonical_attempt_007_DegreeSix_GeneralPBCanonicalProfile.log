@@ -1,0 +1,26 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBCanonicalProfile.lean:58:47: warning: `if_true` has been deprecated: Use `ite_true` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBCanonicalProfile.lean:58:56: warning: `if_false` has been deprecated: Use `ite_false` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBCanonicalProfile.lean:58:47: warning: `if_true` has been deprecated: Use `ite_true` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBCanonicalProfile.lean:58:56: warning: `if_false` has been deprecated: Use `ite_false` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBCanonicalProfile.lean:64:87: error: unsolved goals
+I : Type u_1
+J : Type u_2
+inst✝¹ : Fintype I
+inst✝ : Fintype J
+g : I → Fin 4
+h : J → Fin 4
+c : Fin 4
+⊢ ((∑ a₁, if g a₁ = c then 1 else 0) + ∑ a₂, if h a₂ = c then 1 else 0) =
+    (∑ i, if g i = c then 1 else 0) + ∑ i, if h i = c then 1 else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBCanonicalProfile.lean:115:74: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBCanonicalProfile.lean:118:74: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBCanonicalProfile.lean:115:74: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBCanonicalProfile.lean:118:74: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

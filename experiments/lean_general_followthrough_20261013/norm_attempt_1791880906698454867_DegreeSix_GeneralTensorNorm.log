@@ -1,0 +1,15 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorNorm.lean:35:42: error: Application type mismatch: The argument
+  hT
+has type
+  0 < T
+but is expected to have type
+  ?m.39 ≠ 0
+in the application
+  zero_pow hT
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorNorm.lean:34:2: error: unsolved goals
+case right
+m T : ℕ
+hT : 0 < T
+i₀ : Fin m
+t : Fin T
+⊢ (∑ i, if i = i₀ then 1 else 0 ^ T) = 1

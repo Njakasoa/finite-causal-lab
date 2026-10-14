@@ -1,0 +1,57 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHBounds.lean:53:12: error: linarith failed to find a contradiction
+case neg
+m T q : ℕ
+hT : 0 < T
+A : RealTensor m T
+hA : ∀ (e : Cell m T), 0 ≤ A e
+high : Fin m → Bool
+hlow : 0 < lowSize high
+hmargin : ∀ (t : Fin T) (i : Fin m), margin A t i = if high i = true then ↑q + 1 else ↑q
+x : Potential m T
+hxunit : x ∈ unitDomain m T
+hxpos : ∀ (t : Fin T) (i : Fin m), 0 < x t i
+hvalue : norm A = evaluate A x
+i₀ : Fin m
+hi₀ : high i₀ ≠ true
+t : Fin T
+i : Fin m
+a✝¹ : i ∈ Finset.univ
+hi : ¬high i = true
+hp : 0 ≤ x t i ^ T
+a✝ : (↑q + 1) * x t i ^ T < (if false = true then ↑q + 1 else ↑q) * x t i ^ T
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHBounds.lean:58:10: error: linarith failed to find a contradiction
+case hlt
+m T q : ℕ
+hT : 0 < T
+A : RealTensor m T
+hA : ∀ (e : Cell m T), 0 ≤ A e
+high : Fin m → Bool
+hlow : 0 < lowSize high
+hmargin : ∀ (t : Fin T) (i : Fin m), margin A t i = if high i = true then ↑q + 1 else ↑q
+x : Potential m T
+hxunit : x ∈ unitDomain m T
+hxpos : ∀ (t : Fin T) (i : Fin m), 0 < x t i
+hvalue : norm A = evaluate A x
+i₀ : Fin m
+hi₀ : high i₀ ≠ true
+t : Fin T
+hp : 0 < x t i₀ ^ T
+a✝ : (↑q + 1) * x t i₀ ^ T ≤ (if false = true then ↑q + 1 else ↑q) * x t i₀ ^ T
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHBounds.lean:51:27: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHBounds.lean:56:26: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hi₀]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

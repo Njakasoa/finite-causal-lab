@@ -1,0 +1,103 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:109:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:140:2: error: unsolved goals
+case pos
+m T : ℕ
+high : Fin m → Bool
+j : ℕ
+t : Fin T
+i : Fin m
+e : Cell m T
+a✝ : e ∈ Finset.univ
+hc : highCount high e = j
+ht : e t = i
+⊢ {x | high (e x) = true}.card = j
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:146:6: error: don't know how to synthesize implicit argument `α`
+  @Finset.card (Cell m (?m.11 high j)) (layerCells high j)
+context:
+m T : ℕ
+high : Fin m → Bool
+j : ℕ
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:146:7: error: don't know how to synthesize implicit argument `T`
+  @layerCells m (?m.11 high j) high j
+context:
+m T : ℕ
+high : Fin m → Bool
+j : ℕ
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:145:4: error: don't know how to synthesize implicit argument `T`
+  @rowLayerMass m (?m.10 high j) (layerIndicator high j) (fun x => high) j
+context:
+m T : ℕ
+high : Fin m → Bool
+j : ℕ
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:145:46: error(lean.inferBinderTypeFailed): Failed to infer binder type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:145:18: error: don't know how to synthesize implicit argument `T`
+  @layerIndicator m (?m.10 high j) high j
+context:
+m T : ℕ
+high : Fin m → Bool
+j : ℕ
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:146:34: error: unsolved goals
+case pos
+m T : ℕ
+high : Fin m → Bool
+j : ℕ
+e : Cell m (?m.11 high j)
+a✝ : e ∈ Finset.univ
+hc : highCount high e = j
+⊢ {x | high (e x) = true}.card = j
+
+⊢ {m : ℕ} → {T : ℕ} → (Fin m → Bool) → ℕ → ℕ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:159:16: error: don't know how to synthesize implicit argument `α`
+  @Finset.card (Cell m (?m.30 high hT hr j t i hi)) (layerCells high j)
+context:
+m T : ℕ
+high : Fin m → Bool
+hT : 0 < T
+hr : 0 < highSize high
+j : ℕ
+t : Fin T
+i : Fin m
+hi : high i = true
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:159:17: error: don't know how to synthesize implicit argument `T`
+  @layerCells m (?m.30 high hT hr j t i hi) high j
+context:
+m T : ℕ
+high : Fin m → Bool
+hT : 0 < T
+hr : 0 < highSize high
+j : ℕ
+t : Fin T
+i : Fin m
+hi : high i = true
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:160:43: error: unsolved goals
+m T : ℕ
+high : Fin m → Bool
+hT : 0 < T
+hr : 0 < highSize high
+j : ℕ
+t : Fin T
+i : Fin m
+hi : high i = true
+⊢ ↑(layerFiberCount high j t i) = ↑j * ↑(layerCells high j).card / (↑T * ↑(highSize high))

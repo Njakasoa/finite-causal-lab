@@ -1,0 +1,14 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/IntegerBlockBalancing.lean:17:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.Blocks.transfer_distinct`:
+  [Fintype J]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/IntegerBlockBalancing.lean:92:44: error: Function expected at
+  ih
+but this term has type
+  Moves γ D E✝
+
+Note: Expected a function because this term is being applied to the argument
+  h

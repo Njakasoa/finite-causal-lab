@@ -1,0 +1,136 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:73:2: error: unsolved goals
+case e'_12
+A : RealTensor
+p : Potential
+hp : p ∈ probabilityPositive
+he :
+  ∀ (e : Cell),
+    HasFDerivAt (A e • ⇑(pullOne (cellProjection e)) ∘ powerFirst cubeExponent ∘ ⇑(cellProjection e))
+      (A e • pullOne (cellProjection e) ∘SL powerSecond cubeExponent ((cellProjection e) p) ∘SL cellProjection e) p
+e_4✝ : Pi.addCommGroup = Pi.normedAddCommGroup.toAddCommGroup
+he✝¹ : Pi.Function.module (Fin 3) ℝ (Labels → ℝ) = Pi.normedSpace.toModule
+e_6✝ : Pi.topologicalSpace = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+e_8✝ : ContinuousLinearMap.addCommGroup = ContinuousLinearMap.toNormedAddCommGroup.toAddCommGroup
+he✝ : ContinuousLinearMap.module = ContinuousLinearMap.toNormedSpace.toModule
+e_10✝ : ContinuousLinearMap.topologicalSpace = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+z w : Potential
+⊢ ∑ i, A i * ((powerSecond cubeExponent ((cellProjection i) p)) ((cellProjection i) z)) ((cellProjection i) w) =
+    ∑ x,
+      A x * ((pullOne (cellProjection x)) ((powerSecond cubeExponent ((cellProjection x) p)) ((cellProjection x) z))) w
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:91:2: error: unsolved goals
+case e'_12
+A : RealTensor
+p : Potential
+hp : p ∈ probabilityPositive
+he :
+  ∀ (e : Cell),
+    HasFDerivAt (A e • ⇑(pullTwo (cellProjection e)) ∘ powerSecond cubeExponent ∘ ⇑(cellProjection e))
+      (A e • pullTwo (cellProjection e) ∘SL powerThird cubeExponent ((cellProjection e) p) ∘SL cellProjection e) p
+e_4✝ : Pi.addCommGroup = Pi.normedAddCommGroup.toAddCommGroup
+he✝¹ : Pi.Function.module (Fin 3) ℝ (Labels → ℝ) = Pi.normedSpace.toModule
+e_6✝ : Pi.topologicalSpace = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+e_8✝ : ContinuousLinearMap.addCommGroup = ContinuousLinearMap.toNormedAddCommGroup.toAddCommGroup
+he✝ : ContinuousLinearMap.module = ContinuousLinearMap.toNormedSpace.toModule
+e_10✝ : ContinuousLinearMap.topologicalSpace = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+z w v : Potential
+⊢ ∑ i,
+      A i *
+        (((powerThird cubeExponent ((cellProjection i) p)) ((cellProjection i) z)) ((cellProjection i) w))
+          ((cellProjection i) v) =
+    ∑ x,
+      A x *
+        (((pullTwo (cellProjection x)) ((powerThird cubeExponent ((cellProjection x) p)) ((cellProjection x) z))) w) v
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:109:2: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.70 ?m.67 = Finset.sum ?m.70 ?m.68
+with the goal
+  ((∑ e, A e • (pullTwo (cellProjection e)) (powerSecond cubeExponent ((cellProjection e) p))) z) w =
+    ∑ e, A e * ((fderiv ℝ (fderiv ℝ cubeMonomial) ((cellProjection e) p)) ((cellProjection e) z)) ((cellProjection e) w)
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.70, ?m.67 x = ?m.68 x) → Finset.sum ?m.70 ?m.67 = Finset.sum ?m.70 ?m.68
+
+A : RealTensor
+p : Potential
+hp : p ∈ probabilityPositive
+z w : Potential
+⊢ ((∑ e, A e • (pullTwo (cellProjection e)) (powerSecond cubeExponent ((cellProjection e) p))) z) w =
+    ∑ e, A e * ((fderiv ℝ (fderiv ℝ cubeMonomial) ((cellProjection e) p)) ((cellProjection e) z)) ((cellProjection e) w)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:108:31: warning: This simp argument is unused:
+  map_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [probabilitySecond, map_smul, smul_eq_mul, pull_two_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:108:39: warning: This simp argument is unused:
+  map_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [probabilitySecond, map_sum, smul_eq_mul, pull_two_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:108:48: warning: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [probabilitySecond, map_sum, map_smul, pull_two_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:108:60: warning: This simp argument is unused:
+  pull_two_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [probabilitySecond, map_sum, map_smul, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:121:2: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.91 ?m.88 = Finset.sum ?m.91 ?m.89
+with the goal
+  (((∑ e, A e • (pullThree (cellProjection e)) (powerThird cubeExponent ((cellProjection e) p))) z) w) v =
+    ∑ e,
+      A e *
+        (((fderiv ℝ (fderiv ℝ (fderiv ℝ cubeMonomial)) ((cellProjection e) p)) ((cellProjection e) z))
+            ((cellProjection e) w))
+          ((cellProjection e) v)
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.91, ?m.88 x = ?m.89 x) → Finset.sum ?m.91 ?m.88 = Finset.sum ?m.91 ?m.89
+
+A : RealTensor
+p : Potential
+hp : p ∈ probabilityPositive
+z w v : Potential
+⊢ (((∑ e, A e • (pullThree (cellProjection e)) (powerThird cubeExponent ((cellProjection e) p))) z) w) v =
+    ∑ e,
+      A e *
+        (((fderiv ℝ (fderiv ℝ (fderiv ℝ cubeMonomial)) ((cellProjection e) p)) ((cellProjection e) z))
+            ((cellProjection e) w))
+          ((cellProjection e) v)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:120:30: warning: This simp argument is unused:
+  map_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [probabilityThird, map_smul, smul_eq_mul, pull_three_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:120:38: warning: This simp argument is unused:
+  map_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [probabilityThird, map_sum, smul_eq_mul, pull_three_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:120:47: warning: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [probabilityThird, map_sum, map_smul, pull_three_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:120:59: warning: This simp argument is unused:
+  pull_three_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [probabilityThird, map_sum, map_smul, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -1,0 +1,1588 @@
+{
+  "status": "PASS_FROZEN_REPLAY_PHASE1",
+  "lean": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "dependencies": {
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "plausible": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+    "LeanSearchClient": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+    "importGraph": "e928b72544873815af278d38681b31c0293588e3",
+    "proofwidgets": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+    "aesop": "355695d523e41d0554926416cba2a2b3544fbbc9",
+    "Qq": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+    "batteries": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+    "Cli": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+  },
+  "source_sha256": {
+    "formal/degree_six/DegreeSix/CausalIncidenceCompletion.lean": "c14a33bdc370bd19edcc6448d0f122ae454b7afad52fb1756f448e5f46aeee80",
+    "formal/degree_six/DegreeSix/CausalNormalForm.lean": "212b1cd233ceca8ae88d21002fdcf07ee62921128745fb336710d8565381f0e1",
+    "formal/degree_six/DegreeSix/CausalCalendarSpectralAttainment.lean": "c2e776a78efa4a38b13a688ea4a211b9d4b1fe34ad05dc31698455fd684994e0",
+    "formal/degree_six/DegreeSix/PhysicalGlobalPB.lean": "62c21449aa729b3f5fd5f2e0481d265167a309688eb5642e4b18a8060396ca3c",
+    "formal/degree_six/DegreeSix/LabelGlobalPB.lean": "5710f5eeb89413b40d33fca2061480dff79b8cdc1ce370bda66d9f57309dfd6e",
+    "formal/degree_six/DegreeSix/IntegerBlockBalancing.lean": "7d749450e64904a81cafb26443f84ab5c66e0012e19e63d558857a83180a24de",
+    "formal/degree_six/DegreeSix/TensorReferenceCoordinates.lean": "a544d67b0f4764bcb7093a0c77243b6a7f8d8dd84803a6e9440cafd8c1030628",
+    "formal/degree_six/DegreeSix/CouplingLift.lean": "a73b16c670f4fcf406133340547e41c5156f9db0f9f6e527ff06915ffdd30b07",
+    "formal/degree_six/DegreeSix/TensorGlobalCurvature.lean": "ce0eec52cc3385914600a5ea3903b1b820a8a49aa470f5a09de0151a7ded75e9",
+    "formal/degree_six/DegreeSix/Main.lean": "c46613e8a9ed27ae2b664fa1dbdc6c68cc71e1ca7ce6c382b81b129774a37570",
+    "formal/degree_six/DegreeSix/PopulationCentering.lean": "db906dc53c17f248ca8636968b9a52710034ba8a0863f2db505165aee281db54",
+    "formal/degree_six/DegreeSix/ScalarParameter.lean": "fb97d70f466ae291310a254e8c71a87c761c687186fa20f27e482052a81ca515",
+    "formal/degree_six/DegreeSix/TensorIntegerNormUpper.lean": "fbff9b4e184f82298d39e1b334e276c4da48e3552e5b272ef2914fcc557b331c",
+    "formal/degree_six/DegreeSix/TensorDomains.lean": "f06eff3623cb40bf319d6c56dde72eeb445f401ea561d297d84e8a96b4bedbfc",
+    "formal/degree_six/DegreeSix/CanonicalMinimizerSequence.lean": "11e488ce1e2b36558699aeae5870d22c79306a58ed79bd72395aedc1573cc65c",
+    "formal/degree_six/DegreeSix/TensorMarginVariance.lean": "279c2d94074394a27f83d03f3f7cd745819772ea92929d991f8224c0a6c68cc7",
+    "formal/degree_six/DegreeSix/PopulationBalancingAudit.lean": "e414b51458026c3605ac86a9d62ff1095ea8f146eba8e59ad34bbcf0472c25f4",
+    "formal/degree_six/DegreeSix/CentralFiniteEnergyLimit.lean": "4b319bb802707ea297d2bd87eb1b6cca615d2d6b0e82a51bf06c12f038b83c98",
+    "formal/degree_six/DegreeSix/PopulationLift.lean": "a3ec8a911bec69686130d4a7d9bc3d7e7821c84d698501589ab5f011f20f2cbf",
+    "formal/degree_six/DegreeSix/AsymptoticBridge.lean": "48d4f176a05eaf63023681b9eac61c862a2c3e1d29e527d9cc9b98ce5ba359b9",
+    "formal/degree_six/DegreeSix/ProfileSymmetry.lean": "b1c2494a8a3b8e19bbfad33c86c2e23f474381d16c32d33330106b1e98e1e033",
+    "formal/degree_six/DegreeSix/CentralGraphEnergy.lean": "4fbe0e246e8eefd99130121737ca290da8c43ad220a69fbb487c6e39053c350c",
+    "formal/degree_six/DegreeSix/CausalD6OptimalMachine.lean": "d2bb989f4a9bb549de30f712250ebbaaf2ff500dffc74890f5d671ee4a9e13a2",
+    "formal/degree_six/DegreeSix/CausalThreeRoundModel.lean": "85485e51c4fb36953dbd4d3d6f091bf51a34df88852da9979b07b5754476a0fd",
+    "formal/degree_six/DegreeSix/PopulationAggregation.lean": "f265e718fede6d2f67cfba7681d62f7278af29bca1d9c9291584568df429bdb6",
+    "formal/degree_six/DegreeSix/ReferenceAmplitudeLimits.lean": "61331084fd47475a13a96802af88f480b32e0b25fda81358f7fd36dcca7cf78d",
+    "formal/degree_six/DegreeSix/CentralMaximizerValueLimit.lean": "957f4acd98c2281708ac52139822247e1f7c85bfd31ee701f15cccd7f0f8036f",
+    "formal/degree_six/DegreeSix/FirstLayerStability.lean": "2b7ad18562f8cf2403f686ecde7d084b0de7e8dd0ccf007945eb57d594daeeaa",
+    "formal/degree_six/DegreeSix/UniformRoundedTensor.lean": "b8df2c0f452691124899e0f4158c108b70380efe36a3fd2695dfe1913b4e5b9f",
+    "formal/degree_six/DegreeSix/TensorWeightedNorm.lean": "a54c571c29358d8f2d9e768329adf87e5d8d778187359fbbfc7aefadec58e349",
+    "formal/degree_six/DegreeSix/InverseCubeAlgebra.lean": "1e965d4ac27ca0ad59dc35ff242e68f17f6d691e52c846d619917a82d79e5d77",
+    "formal/degree_six/DegreeSix/D6PartitionCounts.lean": "9186cc9bc3a1aa36cd7911956cdeda7d278014458a8420912e8924081f6317a6",
+    "formal/degree_six/DegreeSix/RationalPositiveApproximation.lean": "df1e5009c0c95c85fe6d3ccd12ed7acd425d7d378464fa0271fff8bef3ed17a4",
+    "formal/degree_six/DegreeSix/TensorModePerturbation.lean": "384fdc6e6cdc167e84fe4abc77830ed08e2863f96f5b5002d4da18f921d8420e",
+    "formal/degree_six/DegreeSix/InverseCubeCausalAudit.lean": "fb2d971b764604db2060099e15de6f44f4b07fdb4fcf54908ca85b73b1d731a3",
+    "formal/degree_six/DegreeSix/TensorMinima.lean": "280627484ef68ba8a5c6f15c6a7ce3d75a0e487e3a5cb5e6159e7d8f347a17c6",
+    "formal/degree_six/DegreeSix/BinarySchedule.lean": "6e7a0a6c07baad57c764f98a51ada222d5dd0a9d4395eea16426b343287f0b72",
+    "formal/degree_six/DegreeSix/CubicNormGapExclusion.lean": "b44ca19f7680881b29178f4acecf606b665d1f9b51f45e5aba359abca1f7e09d",
+    "formal/degree_six/DegreeSix/PositiveCentralLimitAudit.lean": "52e631aa82bbf1e562104ffca196c4d6aa48280b691ad9adbc5b7857066dbd26",
+    "formal/degree_six/DegreeSix/CausalNormalFormAudit.lean": "dfc74846c596c1ccdbc5c2d8933a8d1ba079f28eecaa45ad52334a3da0cb5b3d",
+    "formal/degree_six/DegreeSix/TensorOneModeTest.lean": "c2706bfd59ce5b3efd002a3504945c5e21fd72e0d7e3efd1cf301cc429598bdc",
+    "formal/degree_six/DegreeSix/SmoothingMarginMatrix.lean": "99d92bbaa01c7fa80126dea7a145288592646bb952290ba6dc62acbd62c30706",
+    "formal/degree_six/DegreeSix/PopulationInvariants.lean": "36670f9d80f4d2b31a916e91a268b558280c8894ec467785d4365cb06dfcfdcd",
+    "formal/degree_six/DegreeSix/MarginPerturbation.lean": "d232b6eb5a68d4b2edc5c2616f01b8762dca69e92b53a1ea4e035a14a576f2ad",
+    "formal/degree_six/DegreeSix/SeparatedGroupMargins.lean": "4b53325d7682bd9852fb4fa327f98e911ba47cc87342e43d819e3ebb6665a235",
+    "formal/degree_six/DegreeSix/ProfilesMain.lean": "b793acf159343077ede3f75b0ee3630e9a305504c2d5ee5521c6ec0d33083d3a",
+    "formal/degree_six/DegreeSix/PlanProfileConditions.lean": "78e5e06c315131b79f1be77005efbe5da164c66aa0b4ca8df9f196faa47b7224",
+    "formal/degree_six/DegreeSix/CanonicalGroupAlignment.lean": "a1f5f1879df9118784683cfa9c0a1b9a3539677a5bf1800322129aba8b830a8c",
+    "formal/degree_six/DegreeSix/MeasurableSeededTester.lean": "cc7a16827af65cf3ed6cba6cdd0dda43738a6e29beb1786db61ee0145634af04",
+    "formal/degree_six/DegreeSix/WeightedCubicDefect.lean": "6163ac9020ecfcb48b00e9e4388304aca29fb64da6e407a4fc119e7c1a2a9c36",
+    "formal/degree_six/DegreeSix/CouplingStationarity.lean": "c6a22e26a3439a002a9d52ca4fe309d0d4c1b1fbabef7f9d56efef9f1fe89a80",
+    "formal/degree_six/DegreeSix/NearIndividualBalance.lean": "eeae7402f35087d60f09b24efb77bbcd7f1aaf9ee9df2ba526d3c80d78fcdafb",
+    "formal/degree_six/DegreeSix/CausalFiniteProbability.lean": "82cee036144930a40ad60abb58ae0d81c48ed2dcbdb6ec3b2f205efc04f4ae62",
+    "formal/degree_six/DegreeSix/D6BlockArithmetic.lean": "c7c507c93b9a983657f1b0beb5f03aed74439657f558c846626b101b60993a4b",
+    "formal/degree_six/DegreeSix/TensorNorm.lean": "af750f313a24c37518163684d156268c035d50130716bbf175a5347aa39bb456",
+    "formal/degree_six/DegreeSix/StochasticLevelLoss.lean": "6fdcffbd19a9c314eb4b03ac6e8d5fa052abacea776fd946c36d8d5b92b8e2df",
+    "formal/degree_six/DegreeSix/GlobalCurvatureAudit.lean": "ca38667a31308e8c443e1c70254ce13e4742d8743e0b515334d9813d5776ab47",
+    "formal/degree_six/DegreeSix/TensorBounds.lean": "1a3076befcc7a23d8779d1a8c50ea56c2a18c8e26cdd99ab9ee1f644a3684b4a",
+    "formal/degree_six/DegreeSix/WeightedPerturbationAlgebra.lean": "ce9bab57dd7175eebf8cdefc506454a107891c6b1e68fa00adfe444d201ef238",
+    "formal/degree_six/DegreeSix/CubeNormalizerLimit.lean": "efa94a7b5ad7f0aded0843f975ee0d790ba2780e9918b41668d47598ce9e6d33",
+    "formal/degree_six/DegreeSix/ProfileBalancing.lean": "371c52d37c53556b2f6c88bdfc1e54ce8a41eb99728e9d6085903905829c4d8a",
+    "formal/degree_six/DegreeSix/ProfileRegularization.lean": "3f03313e543971fc08f3ca6bbab7e4bf643f46fd554e8052a9c645e4c92db17b",
+    "formal/degree_six/DegreeSix/CausalCalendarRealization.lean": "9ebe90ee04c440681fb9ac6e8ff14d128161e24a6b8a824acaabad8f0089e12e",
+    "formal/degree_six/DegreeSix/NoncentralNormGap.lean": "4fc484a6aa0ad863b376b87819680d637f94717c233927e2b21d61992e076f4f",
+    "formal/degree_six/DegreeSix/TensorContinuity.lean": "377e28acf80aeb2e1b043d6ae9eccbca8e7188bac52b0da91c941c5349c58134",
+    "formal/degree_six/DegreeSix/IndividualBalanceAudit.lean": "3e2e12a948f693f0101e098590967d262f376ee4f8e4707c47f747f8453e5009",
+    "formal/degree_six/DegreeSix/TensorSmoothingRealization.lean": "3b9460ce3139c851bafb081c416b63a3dd3a904b4b3c5420fdcdfe4e966e5ce1",
+    "formal/degree_six/DegreeSix/TensorCentralWeighted.lean": "eaf4f80af7ad7f835a6aaf765afe3a1f1613865234a9bb92fff88a995333d3b4",
+    "formal/degree_six/DegreeSix/CausalPolicyMixture.lean": "5191cd894fb5e84cd8456fa50db238ecc57fdfef7b4bb2c3b5328c54d98d7564",
+    "formal/degree_six/DegreeSix/CentralLayerCompactness.lean": "c684c416023bc955639f22dfe39188ad82e9c188b2047c9e4e401126d7b25319",
+    "formal/degree_six/DegreeSix/CausalD6PreparationMinimax.lean": "cbe682f281e1921d230bbf3f63be1f9d88fc5cc9a82e88cd7865e7fef2844f4e",
+    "formal/degree_six/DegreeSix/PopulationDenominators.lean": "db18d731b8f7a06377a93a636937ec800685103b4db74d6c464b7a608b1ae8cc",
+    "formal/degree_six/DegreeSix/UniformFloorTensor.lean": "4b63448151fb6b92c06fbab6fdd0f76d63dfbef1f5b2163d7b74964b82dfd5e2",
+    "formal/degree_six/DegreeSix/CPConstructionAudit.lean": "635af0a675a9b638aabb3c207c789ff42578f1d23d19a582295edeb2527439b6",
+    "formal/degree_six/DegreeSix/FiniteSmoothingAudit.lean": "fe1353c01970f5a8f8adb2860520d0e2458320f924cfebb0f04936887c523019",
+    "formal/degree_six/DegreeSix/IntegerGapGlobalLower.lean": "d755e5a4d766468bc8f2e6df733cf9583b02d15bc63df7ca9c6f338c9dd2aa95",
+    "formal/degree_six/DegreeSix/PopulationD6.lean": "e072e8afff10e7e131aa43f2245f216ff10d4c9b077dad071f7d101faeba7eda",
+    "formal/degree_six/DegreeSix/LayerChordDefect.lean": "883152d26626cd5f83e9e2866f6d1c56664edad4f4d9cea3d96e5449fde3c15c",
+    "formal/degree_six/DegreeSix/CausalControlledCalendar.lean": "05e9a621e6de06d54056116ea3408aa6e8dbfd5e526b22993aa88178f82a37d0",
+    "formal/degree_six/DegreeSix/TensorScalarLower.lean": "0dc03e94aabd7b14a6dc408392aa8b26e2e6ebf65ed92ab4ceffd7b2037d7f6f",
+    "formal/degree_six/DegreeSix/IntegerGapClusterLower.lean": "0901d95009686066544df0025ceb7936eb4206c2bb2616539e59b16b21e06f7a",
+    "formal/degree_six/DegreeSix/GlobalPBAudit.lean": "ab3fdd0664aff10861974de41ac6303ae2026e953f0a12de81ed511f691b0967",
+    "formal/degree_six/DegreeSix/DerivedCentralityAudit.lean": "d67a5379a8a947395d1870e4dc813881f3519c9f627dc0da502eb7e52ef2ebd5",
+    "formal/degree_six/DegreeSix/ProfileComparison.lean": "84fc24f1696942b66dc10a0cabdd9aef6caa7d09d912bea02a6bcad647009909",
+    "formal/degree_six/DegreeSix/TensorPositiveRegularization.lean": "7b0339ee38ed0634ff737dd9d42b9609e80f276f794bc656e23c5b8322210073",
+    "formal/degree_six/DegreeSix/TensorInverseCubeLimits.lean": "e3a658b1f41b582d9edef0d9f721c037180828fbbee9840312373b8fa9a410ba",
+    "formal/degree_six/DegreeSix/ProfileConstruction.lean": "d7640312addfc256c9069c7f0611e9d4434704d96b92dc8ae74effe308dd17f1",
+    "formal/degree_six/DegreeSix/LabelComparison.lean": "439c5fe3a99009baad6b2e680e33eaf34fd1968509fd356f93a734121651b66c",
+    "formal/degree_six/DegreeSix/NoCrossLevelMixing.lean": "44ced229ff92a9d9bc97873b81e12f449d0cf10e5958e789ac96bf7fcef13a77",
+    "formal/degree_six/DegreeSix/VariableIntegerSchedule.lean": "eeed4706483926e97f6521e0b8799abeb67141b1a64d82f438d571f31f98a2ee",
+    "formal/degree_six/DegreeSix/CausalD6OperationalMinimax.lean": "a0ac03fb844f4075c2456ed598d830067e7cfc97d39a42cd58320b59bf56b403",
+    "formal/degree_six/DegreeSix/PopulationComparison.lean": "804f16f9c9daec4847ee7aeb66375e0cd34c0400054deb0431ea6941410666f0",
+    "formal/degree_six/DegreeSix/CausalBlockPruning.lean": "b29de11c36fd9230ce49bcd4f4c87c60ea337522331603a3da93979bed5f0418",
+    "formal/degree_six/DegreeSix/CouplingModel.lean": "489cbb573bf7f218832fa66e89c412a1dee297a211dad1d4ee42d60a847d6779",
+    "formal/degree_six/DegreeSix/FiniteProfileSubsequence.lean": "6890384a7269629c758b08441e912b7b775988ffb3b155741e05100c1dda818b",
+    "formal/degree_six/DegreeSix/UnitAmplitudeRescaling.lean": "bf21975102421c74f15ad1ecdf510c6f31217ed526713244b16e8d8d09b29c0c",
+    "formal/degree_six/DegreeSix/NearNoCrossSmoothing.lean": "f80aa7ad26887086f14be66541b5dbe9d5bd25e20c9903ed76b695572dd23fbe",
+    "formal/degree_six/DegreeSix/ScalarLevelGap.lean": "3419c39a802e1fa3956353cee67fe35494b9efe0f1deb5a77e3583e3205d3b24",
+    "formal/degree_six/DegreeSix/FiniteSeededTester.lean": "9aa2057ee9bfe8a94a4843ed38d3aa69f9fc1ce188d5feb295cefc4ee7d2d9c0",
+    "formal/degree_six/DegreeSix/PolicyMixtureAudit.lean": "5f066a37e9a77785bd66a4b0a78178f3c281ce97d422c11493dbd36e9aca1a95",
+    "formal/degree_six/DegreeSix/ExactProfileRecoveryLimits.lean": "fc485b969c2cb7de4e6229355884465f47fe430be4a5038b9acca09fc5b25c37",
+    "formal/degree_six/DegreeSix/PopulationEnergy.lean": "2cf48d4c9dd07ff604577dd634f4f1ba78a8c32343cb00621349d082e0488961",
+    "formal/degree_six/DegreeSix/PopulationEquivalence.lean": "3caa3d657fba0d8ecdccc5cf9af4868cf64ffe557e4f3d96fbccb4889cbcad47",
+    "formal/degree_six/DegreeSix/CausalD6NormalForm.lean": "28b0a6ecc490510d2f2e544a280cf549e7828d744eb13a51ae4e475e4b4a0588",
+    "formal/degree_six/DegreeSix/NearSeparatedGroups.lean": "3b69bed967e29dedaf0c42e8ebe14f45aa189210fe7ed046ea43e7bd1e2ce808",
+    "formal/degree_six/DegreeSix/FiniteDistributionCalculus.lean": "719f263a9a22faaae0d0722c5c79a2e7f7a42cbb082bd062b79faceabbe96bd2",
+    "formal/degree_six/DegreeSix/LabelBlockBalancing.lean": "b76bcd5c0ece68c3c043dd914fa9d645a4c5b9f64c39f9f4a8ba6b482159f8e3",
+    "formal/degree_six/DegreeSix/IntegerSchedule.lean": "17c1a16106cb6da43af9dcfef4e77a12f8a346f09774181c4ea583ff73af96ee",
+    "formal/degree_six/DegreeSix/NearModeResidualBound.lean": "eacd28b499c7786878ddfe99d85b77a9a0dcb7b5745f23acd356dc582a87bed2",
+    "formal/degree_six/DegreeSix/PositiveCentralEnergy.lean": "106dbb97754318d8c738aeb196e75417c4a3f79cc2e17af8efeacdc051fec0d0",
+    "formal/degree_six/DegreeSix/TensorObjectsAudit.lean": "140839ec0f2ef4da87e328ee4150ff11d15671f0ca4657cdc3bca4fafeceebf2",
+    "formal/degree_six/DegreeSix/StochasticLevelPartition.lean": "ed4a8d67428605c6034952379476e4a7d7828c62fc6ea50ff702d50df75967f9",
+    "formal/degree_six/DegreeSix/IntegerPlan.lean": "ebfd5ff251d578b76c6748e38e98356ad1387b4b16b79b6b40cd3b15e36a050d",
+    "formal/degree_six/DegreeSix/TensorNearMarginOffsets.lean": "912ef0ac946cdc3a82fe0278ab4e9ebd885ef9ac8c25cb265a197ed773ff23c7",
+    "formal/degree_six/DegreeSix/RationalCouplingIncrement.lean": "adda3bc1a34d553ec42e92397ef94f4ebbee6aac2be80b315bfb44f8cfb7d672",
+    "formal/degree_six/DegreeSix/IntegerMinimumLimitAudit.lean": "046c50004df6ee409f2d07d95e681bc1ce8d66ff316016c983deaaff0ee890d5",
+    "formal/degree_six/DegreeSix/FiniteCertificates.lean": "475888b732c94f0e1130344ef54bdc42c3de92facc8512c4589b649814167a6b",
+    "formal/degree_six/DegreeSix/CanonicalCentralLayers.lean": "b6722095fd20849eba0be2abeabce58d0e4dfe038bffae60889f32c9317ce980",
+    "formal/degree_six/DegreeSix/RealRoot.lean": "d034c4574b5258f81f0ad2a3d7828575e3f631c86d047ee0ecd38df8f84799d8",
+    "formal/degree_six/DegreeSix/IntegerData.lean": "d3efe9f5709c155f570e0abfc65ca336859d51d9924cdbb4784f234e3f7fce07",
+    "formal/degree_six/DegreeSix/TensorMinimumFirstOrder.lean": "4d81250c95d6ecee4c4506feeaa26d7efab8d9b628ace0241befce80cd8bde3f",
+    "formal/degree_six/DegreeSix/MaximizerAmplitudes.lean": "7b7a7f6e4dc2dec4c1538bb66ace129c9bff28516a443ef511ff304bce6eb4b9",
+    "formal/degree_six/DegreeSix/AmplitudeTestsAudit.lean": "0d7e4fcf725062b528f2b80f7bb585e73acabd287d8a2959ade1e6978914f5ee",
+    "formal/degree_six/DegreeSix/CausalSpectralAudit.lean": "050da5d252e53b638ad88f3e9e6f3dff8a48be35a469d230aa950dc68e52f899",
+    "formal/degree_six/DegreeSix/CausalCalendarSpectralBound.lean": "5b10ecb4e1e730b5eb04f0627a337f2fbe5df648a7754bb34430c16bc45bdd83",
+    "formal/degree_six/DegreeSix/TensorPositiveSequence.lean": "87a6fe8315b89731bcd6bab33876402ec3e64760a5e1e060bf8110883fbe6c3f",
+    "formal/degree_six/DegreeSix/SmoothingScalarTest.lean": "f276265074b7e70647a3bae09fb3a43054a53f60c6704746b717eb479a94b519",
+    "formal/degree_six/DegreeSix/TensorSmoothingHistory.lean": "9678ae3fc70fc43c6050171237d64a60c817c50562f24166c617c5ea97f87868",
+    "formal/degree_six/DegreeSix/BlockMoments.lean": "d0dc57d8f8a1828fbb65a85b5363e3d34a437372f6c6f43d2b1ff103e800edd0",
+    "formal/degree_six/DegreeSix/IntegerMinimumLimit.lean": "7fa9e1f07d8565616df5a4c2351425ddf47174e904bab9ece9d48808b5603c41",
+    "formal/degree_six/DegreeSix/UniformResidualRepair.lean": "346d67c86a7514f4bbde285860c1e327e95d1d5a32ae556108d9df21c8856542",
+    "formal/degree_six/DegreeSix/CentralIntegerConstruction.lean": "c87895f1e996ae180338d6e9a274e8469695919e6f7e914ed51772e89263f27d",
+    "formal/degree_six/DegreeSix/PopulationModes.lean": "95ba5e4e486b29d8418f958cfaec1a9ec147ef1416d5a92817ae01fc85331b62",
+    "formal/degree_six/DegreeSix/CausalEmissionBounds.lean": "198081943527b35d926c55587b37a7ce0c3aa8cf723aa3652f585aa5548c1b47",
+    "formal/degree_six/DegreeSix/MixedBinarySchedule.lean": "b56705d475d42903e11c4dcbac513e7614024a21a1d1a5a147edea38bdb6de47",
+    "formal/degree_six/DegreeSix/Criteria.lean": "1770a1b89b79ebd96b84f3cd5b506fb59b14c24bbad3a54233192b563f61c11a",
+    "formal/degree_six/DegreeSix/PopulationFirstPhase.lean": "5f271f92747c8dc142264c28dc2d7b76d0c24e326a2a52b4f8d1770e7bd10194",
+    "formal/degree_six/DegreeSix/TensorSmoothingMatrices.lean": "e47afb18fa325c381a3c4f8ab9a82ca40adf1e4ffb55cf1c9493c64c9095fdd5",
+    "formal/degree_six/DegreeSix/UnitAmplitudeLimits.lean": "7711025108e2359e58cdc51e13d1416a21d4b1026a86fed2eb3e286890008cde",
+    "formal/degree_six/DegreeSix/CanonicalProfileFeasibility.lean": "8c0e1308c4685b705e51c45252703744c1d9122ea1f1388e15d01013645bc25b",
+    "formal/degree_six/DegreeSix/CentralTypeResidual.lean": "397666d54bf70a4ced3a629e56e4cfb88f69523d143c295368e9060046884151",
+    "formal/degree_six/DegreeSix/ExactProfileRecovery.lean": "0ac2ff71048fcfb8fd5124e2e1f7c861fee3f65782612582e4086280c434f5e8",
+    "formal/degree_six/DegreeSix/PopulationReplication.lean": "41290c71d067242e860d04055b1f99e425a0285ed6347999342dcdb41c462c95",
+    "formal/degree_six/DegreeSix/GlobalPBMain.lean": "0c77b25e73b15346eca47781bf3b4ff2e1e28f4add0e54b5e3ca49d023ec7270",
+    "formal/degree_six/DegreeSix/UniformRoundingArithmetic.lean": "5a58a752274a43f636fca7ce9059011a00f188e12a3b4b315228f84bd1912d4b",
+    "formal/degree_six/DegreeSix/CausalTableExecution.lean": "cad9b6cbf5936b2d3f2b63171dcb814509bd16b05223e9262d45a584fac0b1b2",
+    "formal/degree_six/DegreeSix/CausalCalendarTensor.lean": "93535d4b69ff07d57184631e14879b723de58a459991f9f1c6adb79ec5c8a8ee",
+    "formal/degree_six/DegreeSix/ProfilesAudit.lean": "3c130e88c213376d20887093b806306573cfc0197864165df752c7aba8afacbb",
+    "formal/degree_six/DegreeSix/D6CanonicalQuotient.lean": "463f90b98bf5387c1a7ae8a7e995078f679a360528b240f3a3284dc1c4a39a6c",
+    "formal/degree_six/DegreeSix/StochasticCubicDefect.lean": "db51760c04c6b5c840c8cafa1ac75e2a191b00dcadb01aa648a07976ce139dcf",
+    "formal/degree_six/DegreeSix/CausalCalendarSpectralOptimality.lean": "e6a3b9de1556719da92ceb8517330d02b1e67a05ecefd427c8066d436c4958cd",
+    "formal/degree_six/DegreeSix/TensorReference.lean": "80953e42da22bb24adf23e6cf147aafbe1aa220fc40ed9ca6d60907856236a2f",
+    "formal/degree_six/DegreeSix/PopulationRealization.lean": "f3a82277ad602e9119297c05f3958e099974d3c6aceb0a04961ed9d4970bdff7",
+    "formal/degree_six/DegreeSix/PositiveMaximizerCompactness.lean": "8e976e7fe82be52cd7226a8aa71223d7c69c33a7f40112149d7d4b987b4c5acb",
+    "formal/degree_six/DegreeSix/FiniteTableLaw.lean": "18304833021ac2b8b5f70ae813a644db97a9da9b4b59a1fceceaf950b91c56e2",
+    "formal/degree_six/DegreeSix/CausalControlledHistory.lean": "ffebc5c63f53f5231119c31ced4af20974c65b800ee361ae3ae7b83303d89c34",
+    "formal/degree_six/DegreeSix/NearIntegerSmoothing.lean": "56185d3c9add8cfd04b61ec1cd66e959c1fd6dc40a5d30fa254aad3aa70988ef",
+    "formal/degree_six/DegreeSix/IntegerMinimizerExtraction.lean": "41be4c53385f9e3f244ac0d4ba7f1f2b341f0cbd33e26c2da44e0374ed27c20f",
+    "formal/degree_six/DegreeSix/CausalConstantExecution.lean": "8acac6c773638498b23fb1a0b8bbb009ca885d7bf0cf7612f18e64436d812d64",
+    "formal/degree_six/DegreeSix/TensorRelaxationScalar.lean": "59cf64570c82906aca1ac0d53767745d5cddfd5c4b62388d5758e930f01a3c5e",
+    "formal/degree_six/DegreeSix/NearIntegerCentrality.lean": "9d082ab5b39242753b107e68b0213f95067cafde3ad3f9949221fab528f9513a",
+    "formal/degree_six/DegreeSix/Audit.lean": "fe33070be359d35829a503d2eca22a9eeea52ab555c1da887db23c06a26753d1",
+    "formal/degree_six/DegreeSix/TensorProfileNormalization.lean": "fd2b86c06111772c80e1da1e42c8691a5f65a4621448305c6d812f76fc37e1c1",
+    "formal/degree_six/DegreeSix/TensorAmplitudeTestNormalization.lean": "6b3bc495b44425538e16c948795c88b0b5dc77e4614478786f5846cbe8c196c6",
+    "formal/degree_six/DegreeSix/TensorTwoLevelTest.lean": "0ab677be14989f5fae8331b1f91848c73b1436e44708159bb3a440a542389100",
+    "formal/degree_six/DegreeSix/TensorMaximizerLocalization.lean": "4fe3d0dca443a5ad8875cc252a6be4e8e0c8c1385d085d6ac50c4cd8a4f8272e",
+    "formal/degree_six/DegreeSix/CausalCalendarMachine.lean": "6d38f0a705bf36a62976be1e760c9074a412f1537726de448063ef3727ea6d3b",
+    "formal/degree_six/DegreeSix/ScalarReferenceExpansion.lean": "5a75c8a8a25565d37e611205adf6fe3d2747114a36657bb6a45fc79170bae704",
+    "formal/degree_six/DegreeSix/TensorPositiveStationarity.lean": "5a5562272502cc12bf9484271076c38410de77955418bcc25bb2ce0aaf1820e1",
+    "formal/degree_six/DegreeSix/TensorBalancingAudit.lean": "42803a33913dc3e68486ac3790ffbd8b396a4457b99a8e8065b8bef7e7e3f008",
+    "formal/degree_six/DegreeSix/CentralAmplitudeLowerTests.lean": "ae84c49349af3ad2d0454e02782bee8b3956d11a25e45d370cb621ad0a5dac2a",
+    "formal/degree_six/DegreeSix/CloneBlocks.lean": "f72255d9c1eff5446e2c571fc71a3f3d658cfcf4d364191da1ddf60f0b05035d",
+    "formal/degree_six/DegreeSix/TensorCubicDisplacements.lean": "88741d0b76e562fed469c4702c1e36b5c5992208714fe5011611038dbc6b9738",
+    "formal/degree_six/DegreeSix/TensorReferenceWeighted.lean": "c17dc9b240bfb596e5db7f724c4f33cc4717c1b91a2ec2564f2bed5b2c605e42",
+    "formal/degree_six/DegreeSix/CausalD6OperationalLimits.lean": "c4a85ffd910470514b1742b7d2330547b36c1f1b0bf396f1533ebc33e941009c",
+    "formal/degree_six/DegreeSix/TensorSmoothingAdjoint.lean": "42f4edc4f35b3f79338d5679e239a930af1129d3e9f83a8c228629bfd51ae3b6",
+    "formal/degree_six/DegreeSix/TensorAmplitudePolynomial.lean": "d2d73aead9b35110f245dbc52ff1b84bbfed989f11954e98fc0f95717a0d04b9",
+    "formal/degree_six/DegreeSix/FiniteAssignment.lean": "2cc7657dabe1d551080d2ccf0d1420771bb414d612760059c63031a3f1402e2c",
+    "formal/degree_six/DegreeSix/TensorMarginBalancing.lean": "66070a95056e7131b4f51e4a1f166a1e7ccc05d2a9431d3f7f7bebc53242d090",
+    "formal/degree_six/DegreeSix/FiniteSmoothingWords.lean": "a5ab0464551359d29b5d48d98f418de5e1dabbcc6c17def5ed1f0abc77472c2a",
+    "formal/degree_six/DegreeSix/UniformRoundingAudit.lean": "d8946524cf48396817dc7930ed076167db239dc2a6d457e8ad7f1bafc6691f17",
+    "formal/degree_six/DegreeSix/TensorBalancedDegrees.lean": "555dc4f013f7c4be857c42b58f721d448903f119b2910d8974c06ea77f108c2a",
+    "formal/degree_six/DegreeSix/CausalD6Contract.lean": "67e7fb4cd57b142ac678207e8c9611df9f9812a1aaca12c3435b0dbf3a7a1baf",
+    "formal/degree_six/DegreeSix/LayerMoments.lean": "33620257f8710dbfa655fa42dcd12ca4d2a9cf2c8bb9430467810a9819db71b8",
+    "formal/degree_six/DegreeSix/TransferWindowEnergy.lean": "4f32474dd08cff18c98d26681a9d88b8b13aeae42f073bf0fd42740646d02a49",
+    "formal/degree_six/DegreeSix/LayerLimitFeasibility.lean": "97f615271628f59c71127495a5cb85f144f6d12718f35f3df1d4ef8ea395e88a",
+    "formal/degree_six/DegreeSix/CausalTransportAudit.lean": "f0e49010b0a60490afa43685fe8fa20405f8108d0fe3fedb937f9dc0125c1d3c",
+    "formal/degree_six/DegreeSix/IntegerGapGlobalUpper.lean": "84f9afeb1688f6dfe03312ab544694296e38e94c6430c47e3e4370cb678d8e76",
+    "formal/degree_six/DegreeSix/CouplingAudit.lean": "cfc24d78d3d26592cd625d655b9c094bde1e2dfbc9dc3cde054bf1a01ffc8aa8",
+    "formal/degree_six/DegreeSix/TensorPermutation.lean": "ca3bf9d1e909e9546a25315658fa2f895baa2d8c141b902a9f4025ef09fc5326",
+    "formal/degree_six/DegreeSix/CouplingMain.lean": "d5bf65cf6b605d31294b5e2685823bac0bf8abc24be982a904c6780818f5e0fd",
+    "formal/degree_six/DegreeSix/FiniteMeasureProjection.lean": "58a5e1af00bcc996644926a27adda238ac1dbd362a09e70cbf24cc6993b19975",
+    "formal/degree_six/DegreeSix/IntegerProfiles.lean": "dddf1ded840cbda5601b287b0bdffc81e37fb92ceb2c5e5d565e093407b8e0f8",
+    "formal/degree_six/DegreeSix/PopulationTermination.lean": "5354b5bcb42a13c60c8722b859ea0f8187f6628d436dbdf8f1ee3b98ee44f624",
+    "formal/degree_six/DegreeSix/CouplingDual.lean": "f8a3cdf5d3d6e5aa826e9187b8fcd5c1d6f0e58a453c910c814608626813a72b",
+    "formal/degree_six/DegreeSix/FiniteFirstLayerProfiles.lean": "b8e46ca937fec9bb264e5c891ac412fed67c18015c074bc8a7de8e16e884abe4",
+    "formal/degree_six/DegreeSix/RationalCouplingData.lean": "80142197f0f68f4a8718d15d00831c8a71c2166d77921734d6deb9ed31260b52",
+    "formal/degree_six/DegreeSix/AmplitudeEnergyPolynomial.lean": "e55fec8d5687ce1dab2bb734490f8714933123c8741275f66beba085c8b9f795",
+    "formal/degree_six/DegreeSix/CentralGraphCoercivity.lean": "069d40f93155aee325808175b5972d95fa52ef8f78b2036eb1807cb5e3faa3f7",
+    "formal/degree_six/DegreeSix/CausalD6SpectralLowerBound.lean": "537d6edab2ab0e571b9d3ce6defba5d454603e5ab5d1d5745b04cde30a354f46",
+    "formal/degree_six/DegreeSix/Algebra.lean": "4111c4570b1ea2ae684e088def1a6bdecc7b6d37aaa780844938b06435c642e9",
+    "formal/degree_six/DegreeSix/CausalEmissionCompactness.lean": "503472db7259b08d618624b2de6687682f538351a00c02141f669b7690affd83",
+    "formal/degree_six/DegreeSix/TensorAMGMTangent.lean": "e8f86a0796fb5412d2b2c04090e2ff718525d768f5f034c5d0d4ac00002b25f6",
+    "formal/degree_six/DegreeSix/TensorAmplitudeTestLimit.lean": "f125c09973116870e6ced640b80577e69ae8a14418d7e49581c5290c8cfddc84",
+    "formal/degree_six/DegreeSix/D6Reencoding.lean": "1aa89783f908e4c44416dfadad2b05921264dab2977cd24b4b0b3d558b320452",
+    "formal/degree_six/DegreeSix/TensorAmplitudeCentering.lean": "bb3d31c467eda23475fff5b03a5d1908a76cda0e470868db03ffecfc2649004c",
+    "formal/degree_six/DegreeSix/MinimizerExtractionAudit.lean": "730d7b63ddbd862ab0b7911857631d67e7db669a498fb25c73149fe0fac108e0",
+    "formal/degree_six/DegreeSix/QuantitativeAMGM.lean": "ab8d2c18e5e9d8b66526680ad6e767164a0841185bf86a88dadf47613cbdc592",
+    "formal/degree_six/DegreeSix/CausalDeterministicReduction.lean": "590248444f4616a3816c4e633833c5debc7ce54751bc9f8d9ac80d9cb9e18990",
+    "formal/degree_six/DegreeSix/TensorPlanBridge.lean": "3b8c50cc8c7a2d981938edf40b9b177ce2cbbcd21127e08dd387a6faf318a160",
+    "formal/degree_six/DegreeSix/UniformReferenceRemainder.lean": "2d4fb15a0cd3bb313ebca94c49ea6c1a02438ec9a66ca369e65609323300c0e4",
+    "formal/degree_six/DegreeSix/CouplingSigns.lean": "480f0269e0292db6293e23d2500455bc26e6bc0af4237e63a57b9453061fc8f9",
+    "formal/degree_six/DegreeSix/QuadraticEnvelope.lean": "33da6db222e57d3c27b4c17599f8cd460a97fa9923c1fc8d0a8594df05e37647",
+    "formal/degree_six/DegreeSix/ScalarAsymptotics.lean": "8022ae5a02ba3c064612b018fe627bc76052b46f4fcd770296452e07144ffab0",
+    "formal/degree_six/DegreeSix/PositiveCentralGapUpper.lean": "0f281a3c75e66375bc3a8b4b34f18a8940280f44fc0f6c8af4bfed78f8e5291f",
+    "formal/degree_six/DegreeSix/BalancedBlockCounts.lean": "142c783597dfade042f83e3e8e02c7b578c37792c969b20faf8a9ebf02a94fdf",
+    "formal/degree_six/DegreeSix/CausalPositiveSpectralCalendar.lean": "303086be438a6926aaba95db6bf66eb1d875cfc448b18f95820e5c7023e76596",
+    "formal/degree_six/DegreeSix/Pencil.lean": "08a556edbfe949edf0ab80b0612204472af2eb6fd4654e90e38ae2a6a51d0fa2",
+    "formal/degree_six/DegreeSix/TensorCentralResidual.lean": "d6bda25d9062b13aa783503b260561bb0c4e6665a1a10feef22b4af8c505a293",
+    "formal/degree_six/DegreeSix/PopulationGlobalPB.lean": "d0a68ca3a0f2d31f85166e3758f562b48267b388570502151b83f83beb5883c1",
+    "formal/degree_six/DegreeSix/TensorScalarAudit.lean": "bd947be8016d44e8297019ed782611947a8626e918b4e5054e5fd8da1247f74c",
+    "formal/degree_six/DegreeSix/TensorCellBasis.lean": "468254b7211c2aaf7d6662c509c979800de4b92ff01f08589b58da3e092c0f4b",
+    "formal/degree_six/DegreeSix/ScalarMaximum.lean": "68d8a30b17d1c31093b05776e4918fc5a9dff05e3e123877da1cb512db0a0180",
+    "formal/degree_six/DegreeSix/ScalarDegreeIntervals.lean": "a1bd222f986b3035eba08372a10768ba5dbbd2e35e55e7cd65daf13e46928379",
+    "formal/degree_six/DegreeSix/CubicMixing.lean": "7f40860e03816479e10dc213a3c0a09dc4e6fdc11538573ff710c1e0233a0e74",
+    "formal/degree_six/DegreeSix/CouplingData.lean": "ad4d99868f55a2f5b9cd3bc7238a902dfb0242c28691312ce1f9c1c6491c5c02",
+    "formal/degree_six/DegreeSix/TensorAdditiveVariation.lean": "dbbcc70a8df35c7d29f88cf210cac5d837e9b3c65b1c71438f28021151726d71",
+    "formal/degree_six/DegreeSix/LocalizationStabilityAudit.lean": "a0650dd2779767eb7cb03f2d930853158d791057407fb66fd699af8390002505",
+    "formal/degree_six/DegreeSix/NearMarginOffsetFamily.lean": "3b652cd0f98044681bd4457eab98e4be25241bd9e68c23e5594e00260b904c4c",
+    "formal/degree_six/DegreeSix/PopulationAudit.lean": "1171fc6e8c042117b38c0723d721e2ee741c2bb405fa8452355aa8412c22cb2a",
+    "formal/degree_six/DegreeSix/Witnesses.lean": "61c4239d18252da0960cfec32693dfeb0f73015ae3afc76edc43c5fccdad4dfd",
+    "formal/degree_six/DegreeSix/CausalD6ControlledCalendar.lean": "90570cd346952b31b4b86ff3521bd99b89ac67d37b94fafd8915a3f4345aa153",
+    "formal/degree_six/DegreeSix.lean": "7710a679222929c350451963d12945ba74e72e5bc7b8ec8b815a591174efe349",
+    "formal/degree_six/lakefile.toml": "384e3099c40eec181c51906d0ba60a163782a874b01cc3542dbd17fcba95296b",
+    "formal/degree_six/lake-manifest.json": "48c95f7009d352cec4d6f4600df21c643940fc317734fcc595f8631267a940a7",
+    "formal/degree_six/lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+    "experiments/lean_global_20261012/generate_positive_limit_audit.py": "6401490df22fc7c6b178ad62b78fe4e6e646ff106e875066ae0ff1dc26975daf",
+    "experiments/lean_global_20261012/generate_minimizer_extraction_audit.py": "56be2fdbf837dc71e98c2c2f009ffe07c97db077285ace04101b40f1ba0cbc30",
+    "experiments/lean_global_20261012/verify_stability.py": "ca19881652372c6c65a6417de29f7e872f873ebec6eb169bd3c40103b08f6a17",
+    "experiments/lean_global_20261012/generate_causal_normal_form_audit.py": "a1ad51055f8fe7c33bec1628f7d9c5a09deaab4423c45c1ffba76efcc0b80ef8",
+    "experiments/lean_global_20261012/verify_integer_minimum_limit.py": "c79e81175557794172ce10242e8ad98ddb95963eb400607278f31852c22bd680",
+    "experiments/lean_global_20261012/generate_audit.py": "b792e61762a1f51dcd9122e8aeb6d1eef47649cf1421d318f7d0a5c13186e99f",
+    "experiments/lean_global_20261012/verify_policy_mixture.py": "9d5c485aed2dea0d21a276d2724a2844e40f269514c61ba45a0572289cbfa883",
+    "experiments/lean_global_20261012/verify_cp.py": "dd782fcf6a2c141f5ebc2bea68e6ce79ebd23d75bb3aa7043d00ab265d28d3a5",
+    "experiments/lean_global_20261012/check_causal_spectral.py": "de7e35eb47233d18c7e4ed80ff6888e29cc03fef5d74943df00f9a06d7bdfc96",
+    "experiments/lean_global_20261012/generate_smoothing_audit.py": "4242dfae5f19a0de161b62b99763e65c8c2392b3313ead014d30f8ff5cf01430",
+    "experiments/lean_global_20261012/generate_centrality_audit.py": "be7b77f6584a87acd8aedd7d2f54281577d297343e8971a40e0d7a94a5b09ac7",
+    "experiments/lean_global_20261012/generate_tensor_balancing_audit.py": "8ab37215e9970ef3a434937865c21617e8a81f49657c8d2c1936b7871ebd6ff2",
+    "experiments/lean_global_20261012/finalize.py": "ebc5bc14421e9ac4fcdd5d9acc3f93f040790907d455bd2de105c609ba826db1",
+    "experiments/lean_global_20261012/finalize_integer_minimum_limit.py": "7098fca06f3010fd4227b15d11d02cffd85333cd9a874a9b81bbb6b3af06edef",
+    "experiments/lean_global_20261012/generate_balancing_audit.py": "24e11da33de0c935451f8de606ee1739f13af58d8928e81d7893cf24da92c1e8",
+    "experiments/lean_global_20261012/finalize_cp.py": "dfc01d3163b440ca91e2c72bde5f617852e8771538195104bffdeb65159653fb",
+    "experiments/lean_global_20261012/verify_global_pb.py": "34f0eab4271a879b84fa206992de300f6f94acd56bdac15fd5700339ea130856",
+    "experiments/lean_global_20261012/generate_amplitude_tests_audit.py": "9892b9f5904239fc62cd48a19c4000b314b994d176d89882db9ef63127bb5464",
+    "experiments/lean_global_20261012/verify_causal_normal_form.py": "a72602f9d8c9f7cfa317b7a8482844af92cc981e6ca8ca666fdbb9dd43e58704",
+    "experiments/lean_global_20261012/verify_inverse_cube_causal.py": "6e389bb744565571206143901367d8f4d7b0707bfe5f3631ecffd2af05e3e3c9",
+    "experiments/lean_global_20261012/verify_amplitude_tests.py": "c8cb396427127eb9e96910f69e7b67c1c1fe4f91dd6168efb8c4898a7c718559",
+    "experiments/lean_global_20261012/verify.py": "160b0738056fd00887795307ae2d95c3a326bc5e80fd96df9f1699fb5c9f8cda",
+    "experiments/lean_global_20261012/verify_centrality.py": "80b8430b679bc870eff8345d333c3489707eaf0c820e5b4e0e7f1dd27a57f994",
+    "experiments/lean_global_20261012/verify_curvature.py": "404118939ae13686e9c62a48ccd3947bd80c685a165500b08f04243dea31ddde",
+    "experiments/lean_global_20261012/generate_curvature_audit.py": "6ce7395a2927df9b3ec8ac51563414e3644f5d00d5dce880f5a56e483b0e784b",
+    "experiments/lean_global_20261012/compile.py": "8953ff32aa1418d6627f2b3e2fc73192f9adc186d70cf1f777e539723b4c7a76",
+    "experiments/lean_global_20261012/generate_individual_balance_audit.py": "606910ef1252c8faf226b5dc93c626c057f49f15cc4c38842a1e6a19fd0b0ba9",
+    "experiments/lean_global_20261012/verify_tensor_scalar.py": "d08559b8214d8a096f27dec98d7fccd849168a89148fda7ff3e27018beb1891c",
+    "experiments/lean_global_20261012/verify_causal_spectral.py": "4004c363d95791d35817ed5e9b4848030e7aa431332fbd4b4ba3ca191c6585bd",
+    "experiments/lean_global_20261012/finalize_curvature.py": "af68496862a9b03213cf6a3a74f76ae9084e778ac85ca96df4f1437855582efd",
+    "experiments/lean_global_20261012/generate_cp_audit.py": "eddb03cf0a77a48e593689f0ef1074456ecfc80ef7d3bcb6dc9e565f5622d659",
+    "experiments/lean_global_20261012/generate_rounding_audit.py": "e68ff17167baf355cdb7d403a1d06c76d6593c805452e9c71f78f9d6322da2ab",
+    "experiments/lean_global_20261012/generate_policy_mixture_audit.py": "b16ecb3df74de1d886c6f17645fd2222f65c2986e769a90a2d3aa2be521c61bd",
+    "experiments/lean_global_20261012/finalize_centrality.py": "6330d379814b737cd22ffd59039428b75e4896484bfd321efcf8ef02c74c08b5",
+    "experiments/lean_global_20261012/finalize_minimizer_extraction.py": "ec075975998fe34e66b4d16b75643940106216e2b6e34a4fdf5e59e86403d5a1",
+    "experiments/lean_global_20261012/finalize_inverse_cube_causal.py": "ee9941120d0d197413191b1a6188fe864b45b7bcacb03c1c1151badd55644923",
+    "experiments/lean_global_20261012/verify_rounding.py": "32a757677e98f190a9a4f3b4ce013257b4a735a6b1145d36722c22b92b682a95",
+    "experiments/lean_global_20261012/finalize_causal_normal_form.py": "eaf456e6388b5f1314c556a50c309d0db2bcb5bcdc16d1eb66bec8d66b2f99ad",
+    "experiments/lean_global_20261012/generate_global_pb_audit.py": "dc5cdf775021c356003b811916618c21d87d15f802ef5c2a7f17445af04f192c",
+    "experiments/lean_global_20261012/generate_integer_minimum_limit_audit.py": "ab14e3cd515c3ace0bd32d4805c26f2962dabfd8dcfaad7d22866430ec497295",
+    "experiments/lean_global_20261012/finalize_positive_limit.py": "5f8d44c6c939a4992414a6a651ffbde02e14356523d4c4748be6a5393d7b5bbb",
+    "experiments/lean_global_20261012/finalize_balancing.py": "07431c04fd42868efb78a57c865c2c084b9909783503c0df212e8627526cf9d9",
+    "experiments/lean_global_20261012/generate_causal_transport_audit.py": "683196c1feeb2f7693cf4922839e4cec55e565c171b2ff322950c180a17e0427",
+    "experiments/lean_global_20261012/finalize_global_pb.py": "0a70817cc638652519efa006424ad7519f75c92fdd7c3df3a4c682e07a599881",
+    "experiments/lean_global_20261012/finalize_individual_balance.py": "1c530f004526f620ce97044d5fab679f604b804d2ec74552388456b3023c5ec2",
+    "experiments/lean_global_20261012/verify_individual_balance.py": "4cec8a2ff3334a2575d98196e5221b91da3fb0213400a4c555ba03696897b247",
+    "experiments/lean_global_20261012/verify_minimizer_extraction.py": "f6a6bf4276885dadef5b75e41bd8254d7b9c8524357c39e8300d7ac09f55cfeb",
+    "experiments/lean_global_20261012/finalize_tensor_balancing.py": "ce0ca88b18d52fa3db6dc1862ca8ab707120bd88c560977ee6a770649990c78a",
+    "experiments/lean_global_20261012/verify_smoothing.py": "d2f7c2c3324991e238c9254912e68a952eb769e6cf54e58cf200a637c0033f05",
+    "experiments/lean_global_20261012/verify_tensor_balancing.py": "1081d3ec1179dd3e2c0ac4753412bdac7e5395bafacc6a39d43afc05cb25941c",
+    "experiments/lean_global_20261012/verify_causal_transport.py": "db73f4555cd769b82a82ebb7d7127f589ff00bea291ee14db223418620f5b6de",
+    "experiments/lean_global_20261012/finalize_causal_transport.py": "e8f5171fbd68346d31836dae3ffdf80ece32f4169c6fc7b96ab6aa5fb253793d",
+    "experiments/lean_global_20261012/finalize_tensor_objects.py": "a8c6a3508c26fa14cdc6b3ab84e260a59724961ef05ce318956653eda8c371bb",
+    "experiments/lean_global_20261012/finalize_tensor_scalar.py": "8d7ab6bd9e2b3621d248f60ff22ac6f9a575e755e8bf8361297fef6adb2c778a",
+    "experiments/lean_global_20261012/finalize_smoothing.py": "59f69caa2444795b4c836efba9f70788f7ae65368adf67508372e15a0add06f8",
+    "experiments/lean_global_20261012/generate_tensor_scalar_audit.py": "bd87d297018888e576d09863bc9b7daa30a710ae0dd10be56d3587966a667224",
+    "experiments/lean_global_20261012/check_causal_transport.py": "684032ad4be0cc1f641803d6d09d76b0a637e8b960a765baeb6834ae9198b9c9",
+    "experiments/lean_global_20261012/finalize_amplitude_tests.py": "3b6ef27ffe621c2524785c5f1433b94a2fd3a9bc79f48b0298c7917cc38bf86b",
+    "experiments/lean_global_20261012/generate_stability_audit.py": "711c76245e4819137e7b9628a08b53bab7166f83be52d3075ebfc755fc097892",
+    "experiments/lean_global_20261012/generate_causal_spectral_audit.py": "c9aa79f1e45293ce174ec9deebadc7f3476f115ba5a4373f4560d8cf815c35fc",
+    "experiments/lean_global_20261012/generate_tensor_objects_audit.py": "34eddf7bfaeeeb0d15f6773a294f1f6d218d2f8cf1a586ad4d086607ffd5d72b",
+    "experiments/lean_global_20261012/finalize_stability.py": "48bfb9ef5b7db09c5baeab3618a98f707ac8031f6b3fa78fca7a2cef6184ec09",
+    "experiments/lean_global_20261012/verify_positive_limit.py": "c8b8dd68030f5c6d02ff4ec6b597412e8479bf103d17e7fab86e54412cb57b84",
+    "experiments/lean_global_20261012/verify_tensor_objects.py": "d7778027fd1d8ee196ba98424c71258f0f45483517a49440f5af7173716678a8",
+    "experiments/lean_global_20261012/finalize_rounding.py": "a375736a7229151116be730f2f3d6215861c8c2988c8b014abf6f578d0aae4d5",
+    "experiments/lean_global_20261012/finalize_policy_mixture.py": "c3e51bf9429bae19eaad37d6a8aa29d5b2a4df1355c69249342e0aaac77003e0",
+    "experiments/lean_global_20261012/generate_inverse_cube_causal_audit.py": "db7677725d50daaa9a14dbeb41793fab2cd0c2ac2886b6696ffc7f794a583344",
+    "experiments/lean_global_20261012/complete_minimizer_extraction_20261013.py": "a61f01d68d2ae4a58a3638f3ecf5848bebc7106ab060a3bd8f1e6c329d407b9c",
+    "experiments/lean_global_20261012/finalize_causal_spectral.py": "0a6d2e78f1e7d75b89a291bb106316fc1168372a615687d3fbd1ed89d931386d",
+    "experiments/lean_global_20261012/verify_balancing.py": "45af4fcba8b44bb683cb3597b5c59871e397b1762f05cd0ce7cbdd8b265d2593",
+    "experiments/lean_global_20261012/baseline_sha256.json": "1d4aefccecacfdf81b69d12c8a192665443436fd60b1b2e5b1837e8b828a72d4",
+    "experiments/lean_global_20261012/balancing_baseline.json": "f3af52993acccf94b859f676d467daea1e124d44a91899f89ecb2e570eb37e2d",
+    "experiments/lean_global_20261012/global_pb_baseline.json": "7ad3b629d136941edf78294e8d3fde46dd88c9b122c95aecb3ad0b8236200c3d",
+    "experiments/lean_global_20261012/tensor_objects_baseline.json": "05e8fdc9899dfe4bf02745e336f7237e61bef3a84aae76f45a33f39c249f3f0c",
+    "experiments/lean_global_20261012/tensor_balancing_baseline.json": "d1a074d66a1aff6b35d8cf0f4221a054e3d7036e85b9f275d937bf45bf5b5f86",
+    "experiments/lean_global_20261012/tensor_scalar_baseline.json": "6c3af6d797d3632b9a3533af6be4f74d56451f70c84af2d87f16afd96b2e5e89",
+    "experiments/lean_global_20261012/cp_baseline.json": "34b06748b101be3e7f102e1aec7145ce36e39b19758adb3a68bb26fadc9b0f5d",
+    "experiments/lean_global_20261012/rounding_baseline.json": "5b20c9a8f08d60b7c4867e70f6a781c6c71446fddb525e78677d8bca5892212c",
+    "experiments/lean_global_20261012/curvature_baseline.json": "d4aa45f63905de93c76fb41d8c24c329cb207bbb9a83b48ea42761d6070f04c8",
+    "experiments/lean_global_20261012/stability_baseline.json": "cd6e2624a8d2cb62b431aae89e2729f6c3a9d77894c4fb0f771d0315a56c16bb",
+    "experiments/lean_global_20261012/smoothing_baseline.json": "84185ee3133777d9a467552df6b341b8b7c344bcb996fcc871953af6d28887eb",
+    "experiments/lean_global_20261012/centrality_baseline.json": "9a909d33214ba31a0eba3f57a0491bfbc80f3a1dc10f90bcd61cd77a60a70e2f",
+    "experiments/lean_global_20261012/individual_balance_baseline.json": "3f1be5752a5b18f5138fa36e9e5757953b0fd4cdc25cfa7c8b8d4da965bdbf28",
+    "experiments/lean_global_20261012/amplitude_tests_baseline.json": "a4d6b7f81a790aab6a5d74b6f821bf29c6e66f0fb9fa0288dbdf783c42ee1367",
+    "experiments/lean_global_20261012/minimizer_extraction_baseline.json": "d8a060b7787296839eade48a6b0c155d63b5c7b477959542f8cdc4c3df3cc831",
+    "experiments/lean_global_20261012/positive_limit_baseline.json": "65563a74689e9476b7b3bf0f29d66b7ae8d294df8929e7eddc5eb58c5a1b514c",
+    "experiments/lean_global_20261012/rational_recovery_baseline.json": "83af49326223e54edf4ee001d3af747a047629e000498315b4e266a7f8fb8fea",
+    "experiments/lean_global_20261012/curvature_upper_recheck_20261012.json": "f0088486bea8e6ff3f9ebc454454aa694e842af6afd33d59e9158fe20f954b27",
+    "experiments/lean_global_20261012/inverse_cube_causal_baseline.json": "98bbe0257a8b2de25a6ebc5a725f5e9576677fa722b2a8fcf2a5ef04ab6aed30",
+    "experiments/lean_global_20261012/curvature_upper_recheck_20261013.json": "e2cce13a66c13e67ebe88b812cf197c8ccd693619e06d70214dbff16013ac11a",
+    "experiments/lean_global_20261012/curvature_upper_recheck_baseline_20261013.json": "9871511cbde2c26f310ea2b74ea4f61af23194a8a5865e7883457d862cf1a70f",
+    "experiments/lean_global_20261012/policy_mixture_baseline.json": "c6153befc489610edca812fb0853d865898a32651908d807038f08e55f3896a3",
+    "experiments/lean_global_20261012/policy_mixture_registry_before.json": "cd8f4021a562cfe63603bd9dbf39632b58d0288ea8db9b3bd569c125ea9ba4e9",
+    "experiments/lean_global_20261012/causal_normal_form_baseline.json": "5002e276964b52227d9a69efa0b2bac812e27d0089583df02b96d59e77fc59ee",
+    "experiments/lean_global_20261012/causal_normal_form_registry_before.json": "8e01840f75fa67746a603cbf6f43217e4e5e4765308b7755c29d68e2210b1b23",
+    "experiments/lean_global_20261012/validation_001/verification.json": "22d8a69326e37b35590e304b1ea4b66804b69bcdd879a3ba11751622f8df8fbf",
+    "experiments/lean_global_20261012/validation_002/verification.json": "c16fa8b7b1add79789a0959800c0fd767277b84b5bb03595aa302c19210c50b5",
+    "experiments/lean_global_20261012/validation_003/verification.json": "cdd135ea8fd41e872fd9089b924a890bf647f11306db933aa417dc9656e39562",
+    "experiments/lean_global_20261012/validation_004/verification.json": "198db8eafb118b8ea468ef201bc435d0d7009a76dacc8d511c73cc92238462d1",
+    "experiments/lean_global_20261012/validation_005/verification.json": "72e5427c89c8fb8ac8fb4eddecc8929b378efa9bb98eef3d9cbc133f6a201cf0",
+    "experiments/lean_global_20261012/validation_006/verification.json": "84ece2120cae92899c0334d83d90ccee53f177f0426eb7bcd546916790b17822",
+    "experiments/lean_global_20261012/validation_007/verification.json": "70c1961741243361711ad03be12137de3b90c20adca06b968948cfe0a09245a1",
+    "experiments/lean_global_20261012/validation_008/verification.json": "766bc254901e2f0fbd8c39a1f18f3f96a893644e867d1bddca5a3f37ac7ff3b7",
+    "experiments/lean_global_20261012/validation_009/verification.json": "134990b8b855ae795b73979f99acf03df805cd55e1f222e247f05595d7f82f1d",
+    "experiments/lean_global_20261012/validation_010/verification.json": "fd7e214e72329223a6b16aef7c46dc8448350e96ae6839d0b18c383e70ef83a7",
+    "experiments/lean_global_20261012/validation_011/verification.json": "b03747928a76c20f1b5f05b932d33cc7aa892bfc7b8a40fa808d5908fb12a0dd",
+    "experiments/lean_global_20261012/validation_012/verification.json": "f187754b04a0713d185bda03cea3da4b521bdcd04e111c6deba4df6bb5d1789d",
+    "experiments/lean_global_20261012/validation_013/verification.json": "12bbec1489b7280d9003dcd0ae850f0198376f349a31afe9ae25452da1a93814",
+    "experiments/lean_global_20261012/validation_014/verification.json": "15be38388bae0c943969014e30579700820520dc962a4eb671cf62ddb846fddf",
+    "experiments/lean_global_20261012/validation_015/verification.json": "233fe98a3bfd69d2f2a0dbee6afb785f8ca865d35377c40d38ea103195947ec1",
+    "experiments/lean_global_20261012/validation_016/verification.json": "42a5139f518c369719617a4f520f5b570d24c52d1fba0a29e85463d3f6578ab1",
+    "experiments/lean_global_20261012/validation_017/verification.json": "3e915aa5002a730e308bcf404148458f0242547be9a4d3277e464da023c6ead6",
+    "experiments/lean_global_20261012/validation_018/verification.json": "55f7ca5cdc972a324ba92ebaf60ea43d9955f2ad01173316ed384600caf88514",
+    "experiments/lean_global_20261012/validation_019/verification.json": "7e486c60d649ec6955a611315bf0d4aad8770bd193ba2a7c190f02bd13851b59",
+    "experiments/lean_global_20261012/causal_spectral_baseline.json": "a885e5a70f97196bc6c160056245835054c09a012151520ad5f5fd4db189b325",
+    "experiments/lean_global_20261012/causal_spectral_registry_before.json": "cd26ba3066c1bb8b5c423991ca470d98fa1d7b651a00b560498c81c873e8c5c6",
+    "experiments/lean_global_20261012/validation_020/verification.json": "4ec742f5d8ae63b573b4fb1eb532f9163aa3b270aa328464bcd165c725f8087f",
+    "experiments/lean_global_20261012/causal_transport_baseline.json": "ae0039d317bb3d44512718991adae68c208ce077497b837ef0a815f99c017961",
+    "experiments/lean_global_20261012/causal_transport_registry_before.json": "c04945313e7a6c55f4e1beb1088afbf3802c9e55be06cf671e54594a4923bebe",
+    "experiments/lean_global_20261012/validation_021/verification.json": "81fec2c49b2d1ae58220bb36fc52a010ff49ae694cd977bbd83ce80c93a18e31"
+  },
+  "generation": {
+    "degree_six_generate_certificates": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/generate_certificates.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.06487161399854813,
+      "timeout_seconds": 540,
+      "log_sha256": "e37cbe7c31e502ba2e5354a6580e66e81abe654b258d6b84cad6a9951c7ba456"
+    },
+    "lean_coupling_20261012_generate_data": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_data.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.03298390899726655,
+      "timeout_seconds": 540,
+      "log_sha256": "bbd2df08095acb5bf92b951f4e1a6bf0504661021d7a1d73db42fc23aa15bbda"
+    },
+    "lean_coupling_20261012_generate_signs": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_signs.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.032928220000030706,
+      "timeout_seconds": 540,
+      "log_sha256": "cb199fe164b47e11c53025274d5b8e969e3bf2dd4f7766ffcc50ce39a1d76fd5"
+    },
+    "lean_coupling_20261012_generate_stationarity": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_stationarity.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.06505196699799853,
+      "timeout_seconds": 540,
+      "log_sha256": "4ea2d3eb1ff7878290bc5f89e064570e692bd3182f69893310141b1716dc74f2"
+    },
+    "lean_coupling_20261012_generate_dual": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_dual.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.032889199999772245,
+      "timeout_seconds": 540,
+      "log_sha256": "85a94efd184c828fa83874b171a11959aa66a8eae530d57fe76ed38b9c2799c2"
+    },
+    "lean_coupling_20261012_generate_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_coupling_20261012/generate_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.033055373998649884,
+      "timeout_seconds": 540,
+      "log_sha256": "be1a6c9111c6bd3466d66b8165ca0e993456aacdb3c3b5c45316b9ba0999b402"
+    },
+    "lean_profiles_20261012_generate_integer": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_profiles_20261012/generate_integer.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.06493986500208848,
+      "timeout_seconds": 540,
+      "log_sha256": "2816955b7506ef0e777267fa8799eba8313815f494f468c5b581ad8d0de1cbe0"
+    },
+    "lean_profiles_20261012_generate_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_profiles_20261012/generate_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0333140850016207,
+      "timeout_seconds": 540,
+      "log_sha256": "03eefb25307b03b5824ece1a198ceac0200e2f3ad3aab0659dee2193f991e08d"
+    },
+    "lean_global_20261012_generate_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0330131100017752,
+      "timeout_seconds": 540,
+      "log_sha256": "42ba849d50331602acbc615c97291fd89bacadc504c8c20e64bd0e68e48c3e9f"
+    },
+    "lean_global_20261012_generate_balancing_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_balancing_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.03335020600206917,
+      "timeout_seconds": 540,
+      "log_sha256": "c18626e89004606a3691037cde6eca2ca04f20fcb282d3a6b6bf55f331ffc47a"
+    },
+    "lean_global_20261012_generate_global_pb_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_global_pb_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.03291109900237643,
+      "timeout_seconds": 540,
+      "log_sha256": "b8a2bb6a801e489ebaa2d2e0f6bc6e87cb6a0cfe31bd0653900a4fdd87297491"
+    },
+    "lean_global_20261012_generate_tensor_objects_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_tensor_objects_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.03324267100106226,
+      "timeout_seconds": 540,
+      "log_sha256": "157d3630a400ce7e73a17bb49ac07800135c0deaa86f23c261acdfea23831612"
+    },
+    "lean_global_20261012_generate_tensor_balancing_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_tensor_balancing_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0328135059971828,
+      "timeout_seconds": 540,
+      "log_sha256": "506f75f8e07d974cc52c8d30a732e083c0157809887b42292a1e107abca0a592"
+    },
+    "lean_global_20261012_generate_tensor_scalar_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_tensor_scalar_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.03280314200310386,
+      "timeout_seconds": 540,
+      "log_sha256": "ce83fbc63524472eebaeb5eb524c67eb0042a6e5ce41c13479072a82656b665d"
+    },
+    "lean_global_20261012_generate_cp_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_cp_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.03290764000121271,
+      "timeout_seconds": 540,
+      "log_sha256": "ca79991f588fc2403c510e608ab1e3a2a8a9690831f154b809ea6463e2685b43"
+    },
+    "lean_global_20261012_generate_rounding_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_rounding_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.033046245996956713,
+      "timeout_seconds": 540,
+      "log_sha256": "ef1bb5e557162ecb3f4ff63e315497015f1c0155e57affb16057a30a31b763c7"
+    },
+    "lean_global_20261012_generate_curvature_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_curvature_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.03295813699878636,
+      "timeout_seconds": 540,
+      "log_sha256": "e50b20151ac77b7488345b773ee6af244d82e259d5b052f6fbe22e0d4e62604c"
+    },
+    "lean_global_20261012_generate_stability_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_stability_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.032990570998663316,
+      "timeout_seconds": 540,
+      "log_sha256": "3c1f2fabea000f8c2a70740d549221d1a45ac445770327ac8900a8c0c20e31cb"
+    },
+    "lean_global_20261012_generate_smoothing_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_smoothing_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.033040946000255644,
+      "timeout_seconds": 540,
+      "log_sha256": "6c7d7173b1ab4021cb0df4460e29cc1c780e412b953d0426dfea6208784e185d"
+    },
+    "lean_global_20261012_generate_centrality_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_centrality_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.03287792799892486,
+      "timeout_seconds": 540,
+      "log_sha256": "fb820c4b6ddb1ec711eeefe61c35e118506c5b3e0c183f2a7ef00bdd41e944fb"
+    },
+    "lean_global_20261012_generate_individual_balance_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_individual_balance_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.03297314699739218,
+      "timeout_seconds": 540,
+      "log_sha256": "bfd9d024382e5cc82822944012ce0f95c7c1657b79d7a137a291f5036f7a06c3"
+    },
+    "lean_global_20261012_generate_amplitude_tests_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_amplitude_tests_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.03303753699947265,
+      "timeout_seconds": 540,
+      "log_sha256": "4e5445529fef534ac75b84644481a3339a3f50a78f7850023b5f6a7f90d2cb64"
+    },
+    "lean_global_20261012_generate_minimizer_extraction_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_minimizer_extraction_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.032921358000749024,
+      "timeout_seconds": 540,
+      "log_sha256": "b9c8574de17268f4d1513149f606f325cea7eafcbc7be1433a6ceb3215983f27"
+    },
+    "lean_global_20261012_generate_positive_limit_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_positive_limit_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.032764479001343716,
+      "timeout_seconds": 540,
+      "log_sha256": "6d2993662256035a33223a7961da35d9d7b4bc050baa1b29a50cd0b112c311e9"
+    },
+    "lean_global_20261012_generate_integer_minimum_limit_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_integer_minimum_limit_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.032859197999641765,
+      "timeout_seconds": 540,
+      "log_sha256": "5c1796f0bbc320e09028191c85ec44fb6aabc652e48cb131b6a2efd93923fb6a"
+    },
+    "lean_global_20261012_generate_inverse_cube_causal_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_inverse_cube_causal_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.03294138699857285,
+      "timeout_seconds": 540,
+      "log_sha256": "99cb4c65966c5e3f8cbb06bbf11e3ea04c6975fe02f1a993178c77747f7dee91"
+    },
+    "lean_global_20261012_generate_policy_mixture_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_policy_mixture_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.03307106600186671,
+      "timeout_seconds": 540,
+      "log_sha256": "b0dd22123e3b7427fd5e5af822e7b16d376a3388f62faacfa5fd65c271f8c1e6"
+    },
+    "lean_global_20261012_generate_causal_normal_form_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_causal_normal_form_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.03296241799762356,
+      "timeout_seconds": 540,
+      "log_sha256": "639578c2d01809fb4409cffc45db68b193cc3f58f25991d14cf83a876b839bee"
+    },
+    "lean_global_20261012_generate_causal_spectral_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_causal_spectral_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.033022897001501406,
+      "timeout_seconds": 540,
+      "log_sha256": "e629bf050195330164dec9d307c9de9794613a0bc43f78c557d9214ede66d80f"
+    },
+    "lean_global_20261012_generate_causal_transport_audit": {
+      "command": [
+        "python3",
+        "-B",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/lean_global_20261012/generate_causal_transport_audit.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.03281697900092695,
+      "timeout_seconds": 540,
+      "log_sha256": "f69e68aaf2f1b3f158e17461ab1f9056d2fbe3b6becc1f12e4b47fa8fb29afb4"
+    }
+  },
+  "builds": {
+    "DegreeSix.Criteria": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/Criteria.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Criteria.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 11.337060599002143,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "7153bd7368153f24b4b3d6dea34d1d93a530fb3e30929693948df477b357f951"
+    },
+    "DegreeSix.FiniteCertificates": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/FiniteCertificates.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/FiniteCertificates.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 83.61022688799858,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "fbac247d100b7a4cbc5534390b2f23567ab1bf3389ef74e81631cd053589c16f"
+    },
+    "DegreeSix.Witnesses": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/Witnesses.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Witnesses.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.728643360998831,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "ad94c3df4978dba6e01d60881356500bf6483b77ca029b358fc1ecdf216b5559"
+    },
+    "DegreeSix.Algebra": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/Algebra.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Algebra.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.5221602149977116,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "bb976e4eed18b4c1cfaa17ef848f4e2541998d6d0a8dcc6d0234bdaa12b16705"
+    },
+    "DegreeSix.RealRoot": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/RealRoot.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/RealRoot.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.47373551200144,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "316f0c8dcb949b034770f999c93a5c0cfb533286512020d30b16075aaed2e43f"
+    },
+    "DegreeSix.Pencil": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/Pencil.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Pencil.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.123936430001777,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "20a20fb1fee7f15401782645a77104e47d34be8a78d434eafcce10fe1809cd59"
+    },
+    "DegreeSix.Main": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/Main.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Main.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.5201885780006705,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "63551ac2e8ff9d7f9cf47af651490f5bddd012a7fba3283915ca6977cafb6a48"
+    },
+    "DegreeSix": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.425689216997853,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "4f05bcfce58bb72f6d1e2e8db996257877e63b2085706198d4c778357167817a"
+    },
+    "DegreeSix.Audit": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/Audit.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/Audit.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.4191623299993807,
+      "timeout_seconds": 540,
+      "log_sha256": "64477e0425f90f108f9f78a192b808755e8699e4bf3cb5934c93a09a5248ea47",
+      "olean_sha256": "e2bc58c857120d5f7bea06086504f43267b02a575af25edf900a66065b1dbdcf"
+    },
+    "DegreeSix.CouplingModel": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/CouplingModel.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingModel.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 4.072813638998923,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "879106f76ad0f07a178e34137f0d497f5305c4461b7a102bac0c192ac9f4c75d"
+    },
+    "DegreeSix.CouplingData": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/CouplingData.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingData.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.520327828999143,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "6877843af839546e02bb8794d258613d8098ecb4a9d8ff9a48edac5020cfe089"
+    },
+    "DegreeSix.CouplingSigns": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/CouplingSigns.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingSigns.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.934678960002202,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "926716ba14e77616678cd51845c99ed8476ebaebc033701517eed17457bd1bbe"
+    },
+    "DegreeSix.CouplingLift": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/CouplingLift.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingLift.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 20.859500991999084,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "b091829bb26a667947cbe0fc12fc9b1ce1bf72e947fe097753b4061edd4212db"
+    },
+    "DegreeSix.CouplingStationarity": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/CouplingStationarity.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingStationarity.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 35.6456696919995,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "f1215cc507426ab7d843dea434293fc323c667a1c8527ea7db11d0e1e1bdd64e"
+    },
+    "DegreeSix.CouplingDual": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/CouplingDual.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingDual.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 68.41272484900037,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "db65128b3c249bf5852dad8f84d7b20303c6660c2600b7a34d9803bfb67b8136"
+    },
+    "DegreeSix.CouplingMain": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/CouplingMain.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingMain.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.5201271819969406,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "6f9a0fe0f13ebd11a19d1d57162c5ec2ebeafc325e537dd7068d1f04892a73be"
+    },
+    "DegreeSix.CouplingAudit": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/CouplingAudit.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CouplingAudit.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.419376810998074,
+      "timeout_seconds": 540,
+      "log_sha256": "530a879fb6e2190bf33de742484fa20d7219fa440acebdfb5b69c1a5d91537db",
+      "olean_sha256": "4e869c2da70d2b22e4359f3b5be34690d30d18759103e62a47dce0f3a166d40b"
+    },
+    "DegreeSix.ProfileComparison": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/ProfileComparison.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProfileComparison.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.271465629000886,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "8a84845392ef5949e0dc25a1d31bd909fbb300ccd10015f52906ab0fc47a83e3"
+    },
+    "DegreeSix.ProfileSymmetry": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/ProfileSymmetry.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProfileSymmetry.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.5703201450014603,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "e9a824c5dd11c3fe53ad6475090c16de43a09d52c463e4a9a9b967ecea7712ae"
+    },
+    "DegreeSix.ProfileBalancing": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/ProfileBalancing.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProfileBalancing.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.6699354920019687,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "ae4e8db015d2850896ae86c20e244fefbf322903a0ad710d9d31deac8892b933"
+    },
+    "DegreeSix.PopulationComparison": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/PopulationComparison.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationComparison.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.4725375149973843,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "55ded367fc24d9ae01b2a129f9e757aae39ae4aae4d4389861c261e4b39dde3d"
+    },
+    "DegreeSix.IntegerPlan": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/IntegerPlan.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/IntegerPlan.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.8705036350002047,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "5e7003a1b1b663dc477abcc5a50301b07d2a8c3e11d14aba18f89e1a473ff71c"
+    },
+    "DegreeSix.IntegerData": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/IntegerData.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/IntegerData.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 10.88852039899939,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "d29ffca2dd7a1b1a1224beed93423d53bb6acc0a369bf7559693280810cd2558"
+    },
+    "DegreeSix.IntegerProfiles": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/IntegerProfiles.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/IntegerProfiles.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.7702111930011597,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "e0a5b1e32b11c488e124104dd63625c2757df447c780d75cd869c42148d3c021"
+    },
+    "DegreeSix.AsymptoticBridge": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/AsymptoticBridge.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/AsymptoticBridge.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.670442136000929,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "14875f7c6619c3354f83052f8225db0768ffbec391dc4cf9b809f13b9c2eca47"
+    },
+    "DegreeSix.ProfileRegularization": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/ProfileRegularization.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProfileRegularization.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 15.650550639998983,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "867fe01847fe282fb4bbc6d9d433221369146180b44c58dc352582a27010e75e"
+    },
+    "DegreeSix.ScalarAsymptotics": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/ScalarAsymptotics.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ScalarAsymptotics.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.521989049997501,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "3b96df745c126057bafa5f96bafa3d002d33b1590e6770f70416f460a824d70c"
+    },
+    "DegreeSix.ProfilesMain": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/ProfilesMain.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProfilesMain.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.469520274000388,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "3279110cc0324da686ca9d48e00ab911321d6a0d50ca8fe9af2ceb9f84129f3d"
+    },
+    "DegreeSix.ProfilesAudit": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/ProfilesAudit.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProfilesAudit.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.4202420250003343,
+      "timeout_seconds": 540,
+      "log_sha256": "b28bf7e947d0e82c465d86ae6c47c0a25fe8531092b5db2e89bcc9f1b2c580e7",
+      "olean_sha256": "1128ca12aaee00366a7a837616b061353f86502775ff2723ebbbc28febe4f4d3"
+    },
+    "DegreeSix.PopulationAggregation": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/PopulationAggregation.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationAggregation.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.970703106999281,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "167693dfdbc0e6118079789ffe643cad49a6a6269c02968d517c45ab54c99faf"
+    },
+    "DegreeSix.PopulationLift": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/PopulationLift.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationLift.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.720248388002801,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "8da9d1e6ff755cd0296583195f5eda52d828b3cdf5b3eef1141fa78f95706526"
+    },
+    "DegreeSix.PopulationEnergy": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/PopulationEnergy.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.421553746000427,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "91f94484a6b715d820dfae39e8dee314da73b0ce336e1e9011642586ae078d8e"
+    },
+    "DegreeSix.PopulationEquivalence": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/PopulationEquivalence.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEquivalence.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.820087545998831,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "fa6d90dea54fbfe6158b9575f049fe3d00f716d126ab92309d8d9417b8b383ec"
+    },
+    "DegreeSix.PopulationReplication": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/PopulationReplication.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationReplication.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.5203303679991222,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "df7191159e3cadec41f524637f04f6346be5b633970559c52dfa9e2935c55871"
+    },
+    "DegreeSix.PopulationD6": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/PopulationD6.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationD6.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.7201110780006275,
+      "timeout_seconds": 540,
+      "log_sha256": "e345f8a3612ed06a1c3c49ade2cfb8ecbe9f17dc58767324d4c98e499bf6d164",
+      "olean_sha256": "6347a4a02989bb6352ef1022be55a38b345dbcd9ed8d44079a2b36e361504684"
+    },
+    "DegreeSix.PopulationAudit": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/PopulationAudit.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationAudit.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.3701433750029537,
+      "timeout_seconds": 540,
+      "log_sha256": "339dc0612b5ae90a21b325660f5c5c1cb4aeb829f9275081c7acbe93d2bcd6c7",
+      "olean_sha256": "492fce1577a8a53dcdcc9730921355cddfd28241d56ea6afcfe670eea5cd2a8c"
+    },
+    "DegreeSix.PopulationCentering": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/PopulationCentering.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationCentering.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.8215829619985016,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "57f11b507d7efe9a3420abe5208b8fe24cb81be6563cfe16d59ace92f887cce6"
+    },
+    "DegreeSix.PopulationModes": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/PopulationModes.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationModes.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.9210532999968564,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "22e0028bf684c223b05367ff02c575876a62098b94129025c6a633fd0af0f1a4"
+    },
+    "DegreeSix.PopulationTermination": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/PopulationTermination.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationTermination.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 5.278312903003098,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "e3b7df77a15bf288d8eec1f6d88dafa6cff457078d7c4a49aefc7f6e99f008a1"
+    },
+    "DegreeSix.PopulationInvariants": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/PopulationInvariants.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationInvariants.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.0223188780000783,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "58fbcb62effe51156cea2d50e09ecd55762d901f9666582eb14806bc26af6b8e"
+    },
+    "DegreeSix.PopulationDenominators": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/PopulationDenominators.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationDenominators.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.620430873997975,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "1069ade4824a9c9eb56474b12a0069eb4be7a6d930230640f917bb79c0a28eae"
+    },
+    "DegreeSix.PopulationRealization": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/PopulationRealization.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationRealization.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.6198519110002962,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "6671a8c152b4b39bd55905d9c2dd2729e68ad0fa231aab65d46362b317e4deff"
+    },
+    "DegreeSix.PopulationFirstPhase": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/PopulationFirstPhase.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationFirstPhase.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.469377131001238,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "1aab8537e1f271a128d600ce2465c751d737e3c109f21a755a2c0ab516a4c68d"
+    },
+    "DegreeSix.LabelComparison": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/LabelComparison.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LabelComparison.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.7703986070009705,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "febdcbdd8ee05cbf63e9665188ccd5a5b2f1547ffbb5b401235c41c72f2049cd"
+    },
+    "DegreeSix.IntegerBlockBalancing": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/IntegerBlockBalancing.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/IntegerBlockBalancing.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.820097170999361,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "ac4010cc697c1913f82d526d7bdd70ff45a99219ba72153e1081202b0de60cc1"
+    },
+    "DegreeSix.LabelBlockBalancing": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/LabelBlockBalancing.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LabelBlockBalancing.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.5718127230029495,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "24fd14e7d72a401d22753fa4ece650db909ef97e7dede1bda487ce1ac236449e"
+    },
+    "DegreeSix.CloneBlocks": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/CloneBlocks.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CloneBlocks.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.569768863002537,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "52a2cf3019b339ccdda9283373f982a6a5c4071c9c4ffc6ea97e1158c8a2691a"
+    },
+    "DegreeSix.BalancedBlockCounts": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/BalancedBlockCounts.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/BalancedBlockCounts.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.7699840940040303,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "d4783b9da7703e20c7225db8c31f8742dcb2e39528d50ca9b5dd31c54ff3d42d"
+    },
+    "DegreeSix.PopulationBalancingAudit": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/PopulationBalancingAudit.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationBalancingAudit.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.4195059389967355,
+      "timeout_seconds": 540,
+      "log_sha256": "ef2d0680df21936220ef78eac8ada2902f752bd4b7fbb8d25dff36ebd4eb90ee",
+      "olean_sha256": "62c907be8bcbc287eea9183726f4aa66140b9f06ed9daaaf215bf2e9935b9937"
+    },
+    "DegreeSix.D6BlockArithmetic": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/D6BlockArithmetic.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/D6BlockArithmetic.lean"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 3.2713224629987963,
+      "timeout_seconds": 540,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "1e0b2527b9e81a2cb84ffff36cb6a0c607901f7756f5a08794ee566f0e6ebb18"
+    }
+  },
+  "elapsed_seconds": 382.80761037200136
+}

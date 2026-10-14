@@ -1,0 +1,111 @@
+@DegreeSix.FiniteAssignment.sigma_fiber_count : ∀ {C : Type u_1} [inst : Fintype C] [inst_1 : DecidableEq C] (d : C → ℕ)
+  (c : C), DegreeSix.FiniteAssignment.fiberCount (fun x => x.fst) c = d c
+@DegreeSix.FiniteAssignment.exists_assignment : ∀ {I : Type u_1} {C : Type u_2} [inst : Fintype I] [inst_1 : Fintype C]
+  [inst_2 : DecidableEq C] (d : C → ℕ),
+  Fintype.card I = ∑ c, d c → ∃ f, ∀ (c : C), DegreeSix.FiniteAssignment.fiberCount f c = d c
+@DegreeSix.FiniteAssignment.exists_refined_assignment : ∀ {I : Type u_1} {C : Type u_2} {B : Type u_3}
+  [inst : Fintype I] [inst_1 : Fintype C] [inst_2 : DecidableEq C] [inst_3 : DecidableEq B] (pattern : I → B)
+  (side : C → B) (d : C → ℕ),
+  (∀ (b : B), DegreeSix.FiniteAssignment.fiberCount pattern b = ∑ c, if side c = b then d c else 0) →
+    ∃ f, (∀ (i : I), side (f i) = pattern i) ∧ ∀ (c : C), DegreeSix.FiniteAssignment.fiberCount f c = d c
+@DegreeSix.FiniteAssignment.binary_weight_total : ∀ {C : Type u_1} [inst : Fintype C] (side : C → Fin 2) (d : C → ℕ),
+  ((∑ c, if side c = 0 then d c else 0) + ∑ c, if side c = 1 then d c else 0) = ∑ c, d c
+@DegreeSix.FiniteAssignment.binary_fiber_total : ∀ {I : Type u_1} [inst : Fintype I] (f : I → Fin 2),
+  DegreeSix.FiniteAssignment.fiberCount f 0 + DegreeSix.FiniteAssignment.fiberCount f 1 = Fintype.card I
+DegreeSix.FiniteAssignment.mode_pattern_weight : ∀ (l : Fin 2) (a : Fin 3),
+  ∑ t, ↑(DegreeSix.FiniteAssignment.modePattern l a t) = ↑l + 1
+DegreeSix.FiniteAssignment.exists_binary_schedule : ∀ (l : Fin 2) (N : ℕ) (H : Fin 3 → ℕ),
+  (∀ (t : Fin 3), H t ≤ N) →
+    ∑ t, H t = (↑l + 1) * N →
+      ∃ b,
+        (∀ (r : Fin N), ∑ t, ↑(b r t) = ↑l + 1) ∧
+          ∀ (t : Fin 3), DegreeSix.FiniteAssignment.fiberCount (fun r => b r t) 1 = H t
+@DegreeSix.FiniteAssignment.exists_typed_schedule : ∀ {C : Type u_1} [inst : Fintype C] [inst_1 : DecidableEq C]
+  (l : Fin 2) (N : ℕ) (side : Fin 3 → C → Fin 2) (d : Fin 3 → C → ℕ),
+  (∀ (t : Fin 3), ∑ c, d t c = N) →
+    (∑ t, ∑ c, if side t c = 1 then d t c else 0) = (↑l + 1) * N →
+      ∃ v,
+        (∀ (r : Fin N), ∑ t, ↑(side t (v r t)) = ↑l + 1) ∧
+          ∀ (t : Fin 3) (c : C), DegreeSix.FiniteAssignment.fiberCount (fun r => v r t) c = d t c
+@DegreeSix.Coupling.schedule_plan_margin : ∀ {N : ℕ} (l l' : Fin 2) (v : Fin N → Fin 3 → DegreeSix.Coupling.Labels)
+  (t : Fin 3) (i : DegreeSix.Coupling.Labels),
+  DegreeSix.Coupling.integerMargin (DegreeSix.Coupling.schedulePlan l v) l' t i =
+    if l = l' then DegreeSix.FiniteAssignment.fiberCount (fun r => v r t) i else 0
+@DegreeSix.Coupling.schedule_plan_central : ∀ {N : ℕ} (l : Fin 2) (v : Fin N → Fin 3 → DegreeSix.Coupling.Labels),
+  (∀ (r : Fin N), DegreeSix.Coupling.allowed l (v r 0) (v r 1) (v r 2)) →
+    DegreeSix.Coupling.centralPlan (DegreeSix.Coupling.schedulePlan l v)
+@DegreeSix.Coupling.schedule_plan_fiber_counts : ∀ {N : ℕ} (l : Fin 2) (v : Fin N → Fin 3 → DegreeSix.Coupling.Labels)
+  (d : Fin 3 → DegreeSix.Coupling.Labels → ℕ),
+  (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), DegreeSix.FiniteAssignment.fiberCount (fun r => v r t) i = d t i) →
+    (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels),
+        DegreeSix.Coupling.integerMargin (DegreeSix.Coupling.schedulePlan l v) l t i = d t i) ∧
+      ∀ (l' : Fin 2),
+        l' ≠ l →
+          ∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels),
+            DegreeSix.Coupling.integerMargin (DegreeSix.Coupling.schedulePlan l v) l' t i = 0
+DegreeSix.Balancing.physical_allowed_iff : ∀ (l : Fin 2) (v : Fin 3 → DegreeSix.Coupling.Labels),
+  DegreeSix.Coupling.allowed l (v 0) (v 1) (v 2) ↔ ∑ t, ↑(DegreeSix.Balancing.physicalSide t (v t)) = ↑l + 1
+DegreeSix.Balancing.exists_central_layer_plan : ∀ (l : Fin 2) (N : ℕ) (d : Fin 3 → DegreeSix.Coupling.Labels → ℕ),
+  (∀ (t : Fin 3), ∑ i, d t i = N) →
+    (∑ t, ∑ i, if DegreeSix.Balancing.physicalSide t i = 1 then d t i else 0) = (↑l + 1) * N →
+      ∃ A,
+        DegreeSix.Coupling.centralPlan A ∧
+          ∀ (l' : Fin 2) (t : Fin 3) (i : DegreeSix.Coupling.Labels),
+            DegreeSix.Coupling.integerMargin A l' t i = if l' = l then d t i else 0
+DegreeSix.Balancing.exists_central_plan_with_margins : ∀ (N : Fin 2 → ℕ)
+  (d : Fin 2 → Fin 3 → DegreeSix.Coupling.Labels → ℕ),
+  (∀ (l : Fin 2) (t : Fin 3), ∑ i, d l t i = N l) →
+    (∀ (l : Fin 2), (∑ t, ∑ i, if DegreeSix.Balancing.physicalSide t i = 1 then d l t i else 0) = (↑l + 1) * N l) →
+      ∃ A,
+        DegreeSix.Coupling.centralPlan A ∧
+          ∀ (l : Fin 2) (t : Fin 3) (i : DegreeSix.Coupling.Labels), DegreeSix.Coupling.integerMargin A l t i = d l t i
+@DegreeSix.Balancing.sum_natural_complements : ∀ {C : Type u_1} [inst : Fintype C] (b d : C → ℕ),
+  (∀ (c : C), d c ≤ b c) → ∑ c, (b c - d c) + ∑ c, d c = ∑ c, b c
+DegreeSix.Balancing.physical_high_natural_count : ∀ (t : Fin 3),
+  (∑ i, if DegreeSix.Balancing.physicalSide t i = 1 then 1 else 0) = 10
+DegreeSix.Balancing.physical_total_degree_sum : ∀ (q : ℕ) (t : Fin 3),
+  ∑ i, (q + ↑(DegreeSix.Balancing.physicalSide t i)) = 16 * q + 10
+DegreeSix.Balancing.physical_high_degree_sum : ∀ (q : ℕ) (t : Fin 3),
+  (∑ i, if DegreeSix.Balancing.physicalSide t i = 1 then q + ↑(DegreeSix.Balancing.physicalSide t i) else 0) =
+    10 * (q + 1)
+DegreeSix.Balancing.profile_conditions_realizable : ∀ (k : ℕ) (δ : DegreeSix.Coupling.Potential),
+  DegreeSix.Balancing.ProfileConditions (45 * k + 7) δ → ∃ A, DegreeSix.Coupling.RealizesProfile (45 * k + 7) δ A
+DegreeSix.Balancing.profile_conditions_iff_realizable : ∀ (k : ℕ) (δ : DegreeSix.Coupling.Potential),
+  DegreeSix.Balancing.ProfileConditions (45 * k + 7) δ ↔ ∃ A, DegreeSix.Coupling.RealizesProfile (45 * k + 7) δ A
+DegreeSix.Balancing.profile_conditions_iff_realizable_congruence : ∀ (q : ℕ),
+  q % 45 = 7 →
+    ∀ (δ : DegreeSix.Coupling.Potential),
+      DegreeSix.Balancing.ProfileConditions q δ ↔ ∃ A, DegreeSix.Coupling.RealizesProfile q δ A
+DegreeSix.Balancing.profile_conditions_integer_competitor : ∀ (q : ℕ),
+  q % 45 = 7 →
+    ∀ (δ : DegreeSix.Coupling.Potential),
+      DegreeSix.Balancing.ProfileConditions q δ →
+        ∃ A,
+          DegreeSix.Coupling.RealizesProfile q δ A ∧
+            DegreeSix.Tensor.integerTensorOfPlan A ∈ DegreeSix.Tensor.integerDomain q ∧
+              DegreeSix.Tensor.integerMinimum q ≤
+                DegreeSix.Tensor.norm (DegreeSix.Tensor.mergedTensor (DegreeSix.Coupling.planTensor A))
+'DegreeSix.FiniteAssignment.sigma_fiber_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.FiniteAssignment.exists_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.FiniteAssignment.exists_refined_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.FiniteAssignment.binary_weight_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.FiniteAssignment.binary_fiber_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.FiniteAssignment.mode_pattern_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.FiniteAssignment.exists_binary_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.FiniteAssignment.exists_typed_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.schedule_plan_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.schedule_plan_central' depends on axioms: [propext]
+'DegreeSix.Coupling.schedule_plan_fiber_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.physical_allowed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.exists_central_layer_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.exists_central_plan_with_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.sum_natural_complements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.physical_high_natural_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.physical_total_degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.physical_high_degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.profile_conditions_realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.profile_conditions_iff_realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.profile_conditions_iff_realizable_congruence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DegreeSix.Balancing.profile_conditions_integer_competitor' depends on axioms: [propext, Classical.choice, Quot.sound]

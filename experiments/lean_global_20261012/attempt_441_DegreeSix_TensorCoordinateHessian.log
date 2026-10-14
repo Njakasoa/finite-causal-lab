@@ -1,0 +1,140 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorCoordinateHessian.lean:29:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    (if _a then B l a b c else 0) = if coordinate (a, b, c) s = j ∧ coordinate (a, b, c) r = i then B l a b c else 0
+Error: Application type mismatch: The argument
+  instDecidableAnd
+has type
+  Decidable (coordinate (a, b, c) r = i ∧ coordinate (a, b, c) s = j)
+but is expected to have type
+  Decidable _a
+in the application
+  @ite ℝ _a instDecidableAnd
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+B : Weights
+r s : Fin 3
+i j : Labels
+l : Fin 2
+a b c : Labels
+⊢ (if coordinate (a, b, c) r = i ∧ coordinate (a, b, c) s = j then B l a b c else 0) =
+    if coordinate (a, b, c) s = j ∧ coordinate (a, b, c) r = i then B l a b c else 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorCoordinateHessian.lean:33:80: error: unsolved goals
+case pos
+B : Weights
+i j : Labels
+hij : j = i
+⊢ ∑ x, ∑ x_1, B 0 i x x_1 * 2 + ∑ x, ∑ x_1, B 1 i x x_1 * 2 = (∑ j, ∑ k, B 0 i j k) * 2 + (∑ j, ∑ k, B 1 i j k) * 2
+
+case pos
+B : Weights
+i j : Labels
+hij : j = i
+⊢ ∑ x, ∑ x_1, B 0 x i x_1 * 2 + ∑ x, ∑ x_1, B 1 x i x_1 * 2 = (∑ j, ∑ k, B 0 j i k) * 2 + (∑ j, ∑ k, B 1 j i k) * 2
+
+case pos
+B : Weights
+i j : Labels
+hij : j = i
+⊢ ∑ x, ∑ x_1, B 0 x x_1 i * 2 + ∑ x, ∑ x_1, B 1 x x_1 i * 2 = (∑ j, ∑ k, B 0 j k i) * 2 + (∑ j, ∑ k, B 1 j k i) * 2
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorCoordinateHessian.lean:37:6: warning: This simp argument is unused:
+  Finset.sum_add_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [laplace, coordinateBasis, Coupling.margin, Fin.sum_univ_two, hij, Finset.sum_mul, Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorCoordinateHessian.lean:37:29: warning: This simp argument is unused:
+  Finset.sum_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [laplace, coordinateBasis, Coupling.margin, Fin.sum_univ_two, hij, Finset.sum_add_distrib,
+    Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorCoordinateHessian.lean:37:44: warning: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [laplace, coordinateBasis, Coupling.margin, Fin.sum_univ_two, hij, Finset.sum_add_distrib,
+    Finset.sum_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorCoordinateHessian.lean:40:68: error: unsolved goals
+case «0».«1»
+B : Weights
+i j : Labels
+⊢ -∑ x, B 1 i j x + -∑ x, B 0 i j x =
+    (-∑ i_1, ∑ j_1, ∑ k, if i_1 = i ∧ j_1 = j then B 1 i_1 j_1 k else 0) +
+      -∑ i_1, ∑ j_1, ∑ k, if i_1 = i ∧ j_1 = j then B 0 i_1 j_1 k else 0
+
+case «0».«2»
+B : Weights
+i j : Labels
+⊢ -∑ x, B 1 i x j + -∑ x, B 0 i x j =
+    (-∑ i_1, ∑ j_1, ∑ k, if i_1 = i ∧ k = j then B 1 i_1 j_1 k else 0) +
+      -∑ i_1, ∑ j_1, ∑ k, if i_1 = i ∧ k = j then B 0 i_1 j_1 k else 0
+
+case «1».«0»
+B : Weights
+i j : Labels
+⊢ -∑ x, B 1 j i x + -∑ x, B 0 j i x =
+    (-∑ i_1, ∑ j_1, ∑ k, if j_1 = i ∧ i_1 = j then B 1 i_1 j_1 k else 0) +
+      -∑ i_1, ∑ j_1, ∑ k, if j_1 = i ∧ i_1 = j then B 0 i_1 j_1 k else 0
+
+case «1».«2»
+B : Weights
+i j : Labels
+⊢ -∑ x, B 1 x i j + -∑ x, B 0 x i j =
+    (-∑ i_1, ∑ j_1, ∑ k, if j_1 = i ∧ k = j then B 1 i_1 j_1 k else 0) +
+      -∑ i_1, ∑ j_1, ∑ k, if j_1 = i ∧ k = j then B 0 i_1 j_1 k else 0
+
+case «2».«0»
+B : Weights
+i j : Labels
+⊢ -∑ x, B 1 j x i + -∑ x, B 0 j x i =
+    (-∑ i_1, ∑ j_1, ∑ k, if k = i ∧ i_1 = j then B 1 i_1 j_1 k else 0) +
+      -∑ i_1, ∑ j_1, ∑ k, if k = i ∧ i_1 = j then B 0 i_1 j_1 k else 0
+
+case «2».«1»
+B : Weights
+i j : Labels
+⊢ -∑ x, B 1 x j i + -∑ x, B 0 x j i =
+    (-∑ i_1, ∑ j_1, ∑ k, if k = i ∧ j_1 = j then B 1 i_1 j_1 k else 0) +
+      -∑ i_1, ∑ j_1, ∑ k, if k = i ∧ j_1 = j then B 0 i_1 j_1 k else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorCoordinateHessian.lean:44:6: warning: This simp argument is unused:
+  ite_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [laplace, coordinateBasis, pairedMargin, total, coordinate, Fin.sum_univ_two, Finset.sum_neg_distrib,
+    Finset.sum_add_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorCoordinateHessian.lean:44:37: warning: This simp argument is unused:
+  Finset.sum_add_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [laplace, coordinateBasis, pairedMargin, total, coordinate, Fin.sum_univ_two, ite_and,
+    Finset.sum_neg_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

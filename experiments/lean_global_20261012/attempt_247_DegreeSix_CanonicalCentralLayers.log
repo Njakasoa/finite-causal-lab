@@ -1,0 +1,188 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:12:17: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (allowed l i j k)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:15:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (allowed l e.1 e.2.1 e.2.2)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:21:2: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal
+
+Hint: Use `set_option trace.split.failure true` to display additional diagnostic information
+
+A : RealTensor
+hA : ∀ (e : Cell), 0 ≤ A e
+l : Fin 2
+i j k : Labels
+⊢ 0 ≤ sorry
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:24:68: error: unsolved goals
+A : RealTensor
+l : Fin 2
+i j k : Labels
+h : ¬allowed l i j k
+⊢ sorry = 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:26:13: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:26:32: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [splitCentralTensor, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:26:34: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [splitCentralTensor, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:37:2: error: unsolved goals
+case pos
+A : RealTensor
+hc : ∀ (e : Cell), ¬centralCell e → A e = 0
+e : Cell
+hd : ¬(allowed 0 e.1 e.2.1 e.2.2 ∧ allowed 1 e.1 e.2.1 e.2.2)
+hh : centralCell e ↔ allowed 0 e.1 e.2.1 e.2.2 ∨ allowed 1 e.1 e.2.1 e.2.2
+h0 : allowed 0 e.1 e.2.1 e.2.2
+h1 : ¬allowed 1 e.1 e.2.1 e.2.2
+⊢ sorry + sorry = A e
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:40:4: error: unsolved goals
+case pos
+A : RealTensor
+hc : ∀ (e : Cell), ¬centralCell e → A e = 0
+e : Cell
+hd : ¬(allowed 0 e.1 e.2.1 e.2.2 ∧ allowed 1 e.1 e.2.1 e.2.2)
+hh : centralCell e ↔ allowed 0 e.1 e.2.1 e.2.2 ∨ allowed 1 e.1 e.2.1 e.2.2
+h0 : ¬allowed 0 e.1 e.2.1 e.2.2
+h1 : allowed 1 e.1 e.2.1 e.2.2
+⊢ sorry + sorry = A e
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:41:4: error: unsolved goals
+case neg
+A : RealTensor
+hc : ∀ (e : Cell), ¬centralCell e → A e = 0
+e : Cell
+hd : ¬(allowed 0 e.1 e.2.1 e.2.2 ∧ allowed 1 e.1 e.2.1 e.2.2)
+hh : centralCell e ↔ allowed 0 e.1 e.2.1 e.2.2 ∨ allowed 1 e.1 e.2.1 e.2.2
+h0 : ¬allowed 0 e.1 e.2.1 e.2.2
+h1 : ¬allowed 1 e.1 e.2.1 e.2.2
+hz : A e = 0
+⊢ sorry + sorry = 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:38:45: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:38:64: warning: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mergedTensor, Fin.sum_univ_two, splitCentralTensor, h1, ite_true, ite_false, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:38:67: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mergedTensor, Fin.sum_univ_two, splitCentralTensor, h0, ite_true, ite_false, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:38:70: warning: This simp argument is unused:
+  ite_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mergedTensor, Fin.sum_univ_two, splitCentralTensor, h0, h1, ite_false, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:38:79: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mergedTensor, Fin.sum_univ_two, splitCentralTensor, h0, h1, ite_true, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:38:89: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mergedTensor, Fin.sum_univ_two, splitCentralTensor, h0, h1, ite_true, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:40:66: warning: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mergedTensor, Fin.sum_univ_two, splitCentralTensor, h1, ite_true, ite_false, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:40:69: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mergedTensor, Fin.sum_univ_two, splitCentralTensor, h0, ite_true, ite_false, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:40:72: warning: This simp argument is unused:
+  ite_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mergedTensor, Fin.sum_univ_two, splitCentralTensor, h0, h1, ite_false, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:40:81: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mergedTensor, Fin.sum_univ_two, splitCentralTensor, h0, h1, ite_true, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:40:91: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mergedTensor, Fin.sum_univ_two, splitCentralTensor, h0, h1, ite_true, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:42:66: warning: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mergedTensor, Fin.sum_univ_two, splitCentralTensor, h1, ite_false, zero_add, hz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:42:69: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mergedTensor, Fin.sum_univ_two, splitCentralTensor, h0, ite_false, zero_add, hz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:42:72: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mergedTensor, Fin.sum_univ_two, splitCentralTensor, h0, h1, zero_add, hz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:42:82: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mergedTensor, Fin.sum_univ_two, splitCentralTensor, h0, h1, ite_false, hz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:55:59: error: unsolved goals
+case «0»
+A : IntegerTensor
+l : Fin 2
+i : Labels
+⊢ sorry () = ↑(sorry ())
+
+case «1»
+A : IntegerTensor
+l : Fin 2
+i : Labels
+⊢ sorry () = ↑(sorry ())
+
+case «2»
+A : IntegerTensor
+l : Fin 2
+i : Labels
+⊢ sorry () = ↑(sorry ())
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:57:40: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CanonicalCentralLayers.lean:57:70: warning: declaration uses `sorry`

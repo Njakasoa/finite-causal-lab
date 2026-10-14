@@ -1,0 +1,31 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:188:46: warning: Variable name `hQ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hQ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:189:31: warning: Variable name `hLB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hLB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:324:6: error: linarith failed to find a contradiction
+z : ℝ
+hz1 : 1 ≤ z
+hz2 : z ≤ 2
+n : ℕ
+ih : z ^ n ≤ 1 + ↑n * (z - 1) + ↑n ^ 2 * 2 ^ n * (z - 1) ^ 2
+d : ℝ := z - 1
+C : ℝ := ↑n ^ 2 * 2 ^ n
+hd : 0 ≤ d
+hd1 : d ≤ 1
+hC : 0 ≤ C
+hn : 0 ≤ ↑n
+hp : 1 ≤ 2 ^ n
+hbern : 0 ≤ z ^ n - 1 - ↑n * d
+hrem : z ^ n - 1 - ↑n * d ≤ C * d ^ 2
+haux : 0 ≤ (4 * ↑n + 2) * (2 ^ n - 1)
+a✝ : (↑n + 1) ^ 2 * 2 ^ (n + 1) < 2 * (↑n ^ 1 * ↑n * 2 ^ n) + ↑n
+⊢ False
+failed

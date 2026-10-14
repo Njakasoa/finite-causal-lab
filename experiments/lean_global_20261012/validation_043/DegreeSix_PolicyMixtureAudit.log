@@ -1,0 +1,213 @@
+@DegreeSix.Causal.bind_congr : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β]
+  (d : DegreeSix.Causal.Distribution α) {k h : α → DegreeSix.Causal.Distribution β},
+  (∀ (a : α), k a = h a) → DegreeSix.Causal.bind d k = DegreeSix.Causal.bind d h
+@DegreeSix.Causal.bind_constant : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β]
+  (d : DegreeSix.Causal.Distribution α) (e : DegreeSix.Causal.Distribution β), (DegreeSix.Causal.bind d fun x => e) = e
+@DegreeSix.Causal.bind_map : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Fintype α] [inst_1 : Fintype β]
+  [inst_2 : Fintype γ] (f : α → β) (d : DegreeSix.Causal.Distribution α) (k : β → DegreeSix.Causal.Distribution γ),
+  DegreeSix.Causal.bind (DegreeSix.Causal.map f d) k = DegreeSix.Causal.bind d fun a => k (f a)
+@DegreeSix.Causal.map_bind : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Fintype α] [inst_1 : Fintype β]
+  [inst_2 : Fintype γ] (f : β → γ) (d : DegreeSix.Causal.Distribution α) (k : α → DegreeSix.Causal.Distribution β),
+  DegreeSix.Causal.map f (DegreeSix.Causal.bind d k) = DegreeSix.Causal.bind d fun a => DegreeSix.Causal.map f (k a)
+@DegreeSix.Causal.map_composition : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Fintype α]
+  [inst_1 : Fintype β] [inst_2 : Fintype γ] (f : α → β) (g : β → γ) (d : DegreeSix.Causal.Distribution α),
+  DegreeSix.Causal.map g (DegreeSix.Causal.map f d) = DegreeSix.Causal.map (g ∘ f) d
+@DegreeSix.Causal.map_identity : ∀ {α : Type u_1} [inst : Fintype α] (d : DegreeSix.Causal.Distribution α),
+  DegreeSix.Causal.map id d = d
+@DegreeSix.Causal.bind_commute : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Fintype α] [inst_1 : Fintype β]
+  [inst_2 : Fintype γ] (d : DegreeSix.Causal.Distribution α) (e : DegreeSix.Causal.Distribution β)
+  (k : α → β → DegreeSix.Causal.Distribution γ),
+  (DegreeSix.Causal.bind d fun a => DegreeSix.Causal.bind e fun b => k a b) =
+    DegreeSix.Causal.bind e fun b => DegreeSix.Causal.bind d fun a => k a b
+@DegreeSix.Causal.bind_evaluation_of_marginal : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Fintype α]
+  [inst_1 : Fintype β] [inst_2 : Fintype γ] (d : DegreeSix.Causal.Distribution α) (f : α → β)
+  (e : DegreeSix.Causal.Distribution β),
+  DegreeSix.Causal.map f d = e →
+    ∀ (k : β → DegreeSix.Causal.Distribution γ), (DegreeSix.Causal.bind d fun a => k (f a)) = DegreeSix.Causal.bind e k
+@DegreeSix.Causal.table_law_weight : ∀ {I : Type u_1} {A : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I]
+  [inst_2 : Fintype A] (d : I → DegreeSix.Causal.Distribution A) (f : I → A),
+  (DegreeSix.Causal.tableLaw d).weight f = ∏ i, (d i).weight (f i)
+@DegreeSix.Causal.table_law_marginal : ∀ {I : Type u_1} {A : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I]
+  [inst_2 : Fintype A] (d : I → DegreeSix.Causal.Distribution A) (i : I),
+  DegreeSix.Causal.map (fun f => f i) (DegreeSix.Causal.tableLaw d) = d i
+@DegreeSix.Causal.table_law_evaluation : ∀ {I : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype I]
+  [inst_1 : DecidableEq I] [inst_2 : Fintype A] [inst_3 : Fintype B] (d : I → DegreeSix.Causal.Distribution A) (i : I)
+  (k : A → DegreeSix.Causal.Distribution B),
+  (DegreeSix.Causal.bind (DegreeSix.Causal.tableLaw d) fun f => k (f i)) = DegreeSix.Causal.bind (d i) k
+@DegreeSix.Causal.advance_action_step : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4} [inst : Fintype S]
+  [inst_1 : Fintype A] [inst_2 : Fintype O] (M : DegreeSix.Causal.Machine L S A O) (π : DegreeSix.Causal.Policy A O)
+  (t : Fin 3) (hs : DegreeSix.Causal.History A O ↑t × S),
+  DegreeSix.Causal.advance M π t hs = DegreeSix.Causal.bind (π t hs.1) (DegreeSix.Causal.actionStep M t hs)
+@DegreeSix.Causal.deterministic_advance_action_step : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O] (M : DegreeSix.Causal.Machine L S A O)
+  (d : DegreeSix.Causal.DeterministicPolicy A O) (t : Fin 3) (hs : DegreeSix.Causal.History A O ↑t × S),
+  DegreeSix.Causal.advance M (DegreeSix.Causal.deterministicPolicy d) t hs =
+    DegreeSix.Causal.actionStep M t hs (d t hs.1)
+@DegreeSix.Causal.transcript_assembled_policy : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O] (M : DegreeSix.Causal.Machine L S A O) (i : L)
+  (f0 : DegreeSix.Causal.History A O 0 → A) (f1 : DegreeSix.Causal.History A O 1 → A)
+  (f2 : DegreeSix.Causal.History A O 2 → A),
+  DegreeSix.Causal.transcriptLaw M (DegreeSix.Causal.deterministicPolicy (DegreeSix.Causal.assemblePolicy f0 f1 f2)) i =
+    DegreeSix.Causal.runTables M i f0 f1 f2
+@DegreeSix.Causal.transcript_behavioral_expansion : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O] (M : DegreeSix.Causal.Machine L S A O)
+  (π : DegreeSix.Causal.Policy A O) (i : L),
+  DegreeSix.Causal.transcriptLaw M π i =
+    DegreeSix.Causal.bind (DegreeSix.Causal.initialLaw M i) fun h0 =>
+      DegreeSix.Causal.bind (π 0 h0.1) fun a0 =>
+        DegreeSix.Causal.bind (DegreeSix.Causal.actionStep M 0 h0 a0) fun h1 =>
+          DegreeSix.Causal.bind (π 1 h1.1) fun a1 =>
+            DegreeSix.Causal.bind (DegreeSix.Causal.actionStep M 1 h1 a1) fun h2 =>
+              DegreeSix.Causal.bind (π 2 h2.1) fun a2 =>
+                DegreeSix.Causal.map Prod.fst (DegreeSix.Causal.actionStep M 2 h2 a2)
+@DegreeSix.Causal.average_last_table : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4} [inst : Fintype S]
+  [inst_1 : Fintype A] [inst_2 : Fintype O] (M : DegreeSix.Causal.Machine L S A O) (π : DegreeSix.Causal.Policy A O)
+  (i : L) (f0 : DegreeSix.Causal.History A O 0 → A) (f1 : DegreeSix.Causal.History A O 1 → A),
+  (DegreeSix.Causal.bind (DegreeSix.Causal.tableLaw (π 2)) fun f2 => DegreeSix.Causal.runTables M i f0 f1 f2) =
+    DegreeSix.Causal.runLastRandom M π i f0 f1
+@DegreeSix.Causal.average_middle_table : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O] (M : DegreeSix.Causal.Machine L S A O)
+  (π : DegreeSix.Causal.Policy A O) (i : L) (f0 : DegreeSix.Causal.History A O 0 → A),
+  (DegreeSix.Causal.bind (DegreeSix.Causal.tableLaw (π 1)) fun f1 => DegreeSix.Causal.runLastRandom M π i f0 f1) =
+    DegreeSix.Causal.runLastTwoRandom M π i f0
+@DegreeSix.Causal.average_first_table : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4} [inst : Fintype S]
+  [inst_1 : Fintype A] [inst_2 : Fintype O] (M : DegreeSix.Causal.Machine L S A O) (π : DegreeSix.Causal.Policy A O)
+  (i : L),
+  (DegreeSix.Causal.bind (DegreeSix.Causal.tableLaw (π 0)) fun f0 => DegreeSix.Causal.runLastTwoRandom M π i f0) =
+    DegreeSix.Causal.transcriptLaw M π i
+@DegreeSix.Causal.transcript_policy_mixture : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O] (M : DegreeSix.Causal.Machine L S A O)
+  (π : DegreeSix.Causal.Policy A O) (i : L),
+  DegreeSix.Causal.transcriptLaw M π i =
+    DegreeSix.Causal.bind (DegreeSix.Causal.policyMixture π) fun d =>
+      DegreeSix.Causal.transcriptLaw M (DegreeSix.Causal.deterministicPolicy d) i
+@DegreeSix.Causal.behavioral_tv_bound_from_deterministic : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O] {S' : Type u_5} [inst_3 : Fintype S']
+  (M : DegreeSix.Causal.Machine L S A O) (N : DegreeSix.Causal.Machine L S' A O) (i : L) {R : ℝ},
+  (∀ (d : DegreeSix.Causal.DeterministicPolicy A O),
+      DegreeSix.Causal.tv (DegreeSix.Causal.transcriptLaw M (DegreeSix.Causal.deterministicPolicy d) i)
+          (DegreeSix.Causal.transcriptLaw N (DegreeSix.Causal.deterministicPolicy d) i) ≤
+        R) →
+    ∀ (π : DegreeSix.Causal.Policy A O),
+      DegreeSix.Causal.tv (DegreeSix.Causal.transcriptLaw M π i) (DegreeSix.Causal.transcriptLaw N π i) ≤ R
+@DegreeSix.Causal.seeded_transcript_mixture : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  {Ξ : Type u_5} [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O] [inst_3 : Fintype Ξ]
+  (M : DegreeSix.Causal.Machine L S A O) (ρ : DegreeSix.Causal.Distribution Ξ)
+  (d : Ξ → DegreeSix.Causal.DeterministicPolicy A O) (i : L),
+  DegreeSix.Causal.seededTranscriptLaw M ρ d i =
+    DegreeSix.Causal.bind ρ fun ξ => DegreeSix.Causal.transcriptLaw M (DegreeSix.Causal.deterministicPolicy (d ξ)) i
+@DegreeSix.Causal.finite_seeded_tv_bound : ∀ {L : Type u_1} {S : Type u_2} {S' : Type u_3} {A : Type u_4} {O : Type u_5}
+  {Ξ : Type u_6} [inst : Fintype S] [inst_1 : Fintype S'] [inst_2 : Fintype A] [inst_3 : Fintype O] [inst_4 : Fintype Ξ]
+  (M : DegreeSix.Causal.Machine L S A O) (N : DegreeSix.Causal.Machine L S' A O) (i : L) {R : ℝ},
+  (∀ (d : DegreeSix.Causal.DeterministicPolicy A O),
+      DegreeSix.Causal.tv (DegreeSix.Causal.transcriptLaw M (DegreeSix.Causal.deterministicPolicy d) i)
+          (DegreeSix.Causal.transcriptLaw N (DegreeSix.Causal.deterministicPolicy d) i) ≤
+        R) →
+    ∀ (ρ : DegreeSix.Causal.Distribution Ξ) (d : Ξ → DegreeSix.Causal.DeterministicPolicy A O),
+      DegreeSix.Causal.tv (DegreeSix.Causal.seededTranscriptLaw M ρ d i)
+          (DegreeSix.Causal.seededTranscriptLaw N ρ d i) ≤
+        R
+@DegreeSix.Causal.finite_measure_projection_weight : ∀ {Ξ : Type u_1} {D : Type u_2} [inst : MeasurableSpace Ξ]
+  [inst_1 : Fintype D] (μ : MeasureTheory.Measure Ξ) [inst_2 : MeasureTheory.IsProbabilityMeasure μ] (f : Ξ → D)
+  (hf : ∀ (d : D), MeasurableSet (f ⁻¹' {d})) (d : D),
+  (DegreeSix.Causal.finiteMeasureProjection μ f hf).weight d = μ.real (f ⁻¹' {d})
+@DegreeSix.Causal.finite_measure_projection_integral : ∀ {Ξ : Type u_1} {D : Type u_2} [inst : MeasurableSpace Ξ]
+  [inst_1 : Fintype D] (μ : MeasureTheory.Measure Ξ) [inst_2 : MeasureTheory.IsProbabilityMeasure μ] (f : Ξ → D)
+  (hf : ∀ (d : D), MeasurableSet (f ⁻¹' {d})) (g : D → ℝ),
+  ∫ (ξ : Ξ), g (f ξ) ∂μ = ∑ d, (DegreeSix.Causal.finiteMeasureProjection μ f hf).weight d * g d
+@DegreeSix.Causal.measurable_seeded_transcript_integral : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  {Ξ : Type u_5} [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O] [inst_3 : MeasurableSpace Ξ]
+  (M : DegreeSix.Causal.Machine L S A O) (μ : MeasureTheory.Measure Ξ) [inst_4 : MeasureTheory.IsProbabilityMeasure μ]
+  (d : Ξ → DegreeSix.Causal.DeterministicPolicy A O)
+  (hd : ∀ (e : DegreeSix.Causal.DeterministicPolicy A O), MeasurableSet (d ⁻¹' {e})) (i : L)
+  (h : DegreeSix.Causal.History A O 3),
+  (DegreeSix.Causal.measurableSeededTranscriptLaw M μ d hd i).weight h =
+    ∫ (ξ : Ξ), (DegreeSix.Causal.transcriptLaw M (DegreeSix.Causal.deterministicPolicy (d ξ)) i).weight h ∂μ
+@DegreeSix.Causal.measurable_seeded_tv_bound : ∀ {L : Type u_1} {S : Type u_2} {S' : Type u_3} {A : Type u_4}
+  {O : Type u_5} {Ξ : Type u_6} [inst : Fintype S] [inst_1 : Fintype S'] [inst_2 : Fintype A] [inst_3 : Fintype O]
+  [inst_4 : MeasurableSpace Ξ] (M : DegreeSix.Causal.Machine L S A O) (N : DegreeSix.Causal.Machine L S' A O) (i : L)
+  {R : ℝ},
+  (∀ (e : DegreeSix.Causal.DeterministicPolicy A O),
+      DegreeSix.Causal.tv (DegreeSix.Causal.transcriptLaw M (DegreeSix.Causal.deterministicPolicy e) i)
+          (DegreeSix.Causal.transcriptLaw N (DegreeSix.Causal.deterministicPolicy e) i) ≤
+        R) →
+    ∀ (μ : MeasureTheory.Measure Ξ) [inst_5 : MeasureTheory.IsProbabilityMeasure μ]
+      (d : Ξ → DegreeSix.Causal.DeterministicPolicy A O)
+      (hd : ∀ (e : DegreeSix.Causal.DeterministicPolicy A O), MeasurableSet (d ⁻¹' {e})),
+      DegreeSix.Causal.tv (DegreeSix.Causal.measurableSeededTranscriptLaw M μ d hd i)
+          (DegreeSix.Causal.measurableSeededTranscriptLaw N μ d hd i) ≤
+        R
+@DegreeSix.Causal.measurable_seeded_constant_transcript : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  {Ξ : Type u_5} [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O] [inst_3 : MeasurableSpace Ξ]
+  (M : DegreeSix.Causal.Machine L S A O) (μ : MeasureTheory.Measure Ξ) [inst_4 : MeasureTheory.IsProbabilityMeasure μ]
+  (e : DegreeSix.Causal.DeterministicPolicy A O)
+  (hd : ∀ (d : DegreeSix.Causal.DeterministicPolicy A O), MeasurableSet ((fun x => e) ⁻¹' {d})) (i : L),
+  DegreeSix.Causal.measurableSeededTranscriptLaw M μ (fun x => e) hd i =
+    DegreeSix.Causal.transcriptLaw M (DegreeSix.Causal.deterministicPolicy e) i
+DegreeSix.Causal.d6_deterministic_error_le_sup : ∀ (q : ℕ) (M : DegreeSix.Causal.D6Machine q)
+  (i : DegreeSix.Causal.D6Label q) (d : DegreeSix.Causal.D6DeterministicPolicy q),
+  DegreeSix.Causal.d6Error q M (DegreeSix.Causal.deterministicPolicy d) i ≤
+    DegreeSix.Causal.d6DeterministicWorstCaseError q M
+DegreeSix.Causal.d6_worst_case_equals_deterministic : ∀ (q : ℕ) (M : DegreeSix.Causal.D6Machine q),
+  DegreeSix.Causal.d6WorstCaseError q M = DegreeSix.Causal.d6DeterministicWorstCaseError q M
+DegreeSix.Causal.d6_worst_case_attained_deterministically : ∀ (q : ℕ) (M : DegreeSix.Causal.D6Machine q),
+  ∃ i d, DegreeSix.Causal.d6Error q M (DegreeSix.Causal.deterministicPolicy d) i = DegreeSix.Causal.d6WorstCaseError q M
+@DegreeSix.Causal.d6_finite_seeded_error_le_worst : ∀ {Ξ : Type u_1} [inst : Fintype Ξ] (q : ℕ)
+  (M : DegreeSix.Causal.D6Machine q) (i : DegreeSix.Causal.D6Label q) (ρ : DegreeSix.Causal.Distribution Ξ)
+  (d : Ξ → DegreeSix.Causal.D6DeterministicPolicy q),
+  DegreeSix.Causal.tv (DegreeSix.Causal.seededTranscriptLaw M ρ d i)
+      (DegreeSix.Causal.seededTranscriptLaw (DegreeSix.Causal.idealMachine (DegreeSix.Causal.d6Response q)) ρ d i) ≤
+    DegreeSix.Causal.d6WorstCaseError q M
+@DegreeSix.Causal.d6_measurable_seeded_error_le_worst : ∀ {Ξ : Type u_1} [inst : MeasurableSpace Ξ] (q : ℕ)
+  (M : DegreeSix.Causal.D6Machine q) (i : DegreeSix.Causal.D6Label q) (μ : MeasureTheory.Measure Ξ)
+  [inst_1 : MeasureTheory.IsProbabilityMeasure μ] (d : Ξ → DegreeSix.Causal.D6DeterministicPolicy q)
+  (hd : ∀ (e : DegreeSix.Causal.D6DeterministicPolicy q), MeasurableSet (d ⁻¹' {e})),
+  DegreeSix.Causal.tv (DegreeSix.Causal.measurableSeededTranscriptLaw M μ d hd i)
+      (DegreeSix.Causal.measurableSeededTranscriptLaw (DegreeSix.Causal.idealMachine (DegreeSix.Causal.d6Response q)) μ
+        d hd i) ≤
+    DegreeSix.Causal.d6WorstCaseError q M
+@DegreeSix.Causal.d6_measurable_seeded_worst_attained : ∀ {Ξ : Type u_1} [inst : MeasurableSpace Ξ] (q : ℕ)
+  (M : DegreeSix.Causal.D6Machine q) (μ : MeasureTheory.Measure Ξ) [inst_1 : MeasureTheory.IsProbabilityMeasure μ],
+  ∃ i d,
+    ∃ (hd : ∀ (e : DegreeSix.Causal.D6DeterministicPolicy q), MeasurableSet (d ⁻¹' {e})),
+      DegreeSix.Causal.tv (DegreeSix.Causal.measurableSeededTranscriptLaw M μ d hd i)
+          (DegreeSix.Causal.measurableSeededTranscriptLaw
+            (DegreeSix.Causal.idealMachine (DegreeSix.Causal.d6Response q)) μ d hd i) =
+        DegreeSix.Causal.d6WorstCaseError q M
+@DegreeSix.Causal.d6_seeded_worst_case_equals_behavioral : ∀ {Ξ : Type u_1} [inst : MeasurableSpace Ξ] (q : ℕ)
+  (M : DegreeSix.Causal.D6Machine q) (μ : MeasureTheory.Measure Ξ) [inst_1 : MeasureTheory.IsProbabilityMeasure μ],
+  DegreeSix.Causal.d6SeededWorstCaseError q M μ = DegreeSix.Causal.d6WorstCaseError q M
+'DegreeSix.Causal.bind_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.bind_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.bind_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.map_bind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.map_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.map_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.bind_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.bind_evaluation_of_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.table_law_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.table_law_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.table_law_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.advance_action_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.deterministic_advance_action_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.transcript_assembled_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.transcript_behavioral_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.average_last_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.average_middle_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.average_first_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.transcript_policy_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.behavioral_tv_bound_from_deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.seeded_transcript_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.finite_seeded_tv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.finite_measure_projection_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.finite_measure_projection_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.measurable_seeded_transcript_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.measurable_seeded_tv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.measurable_seeded_constant_transcript' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_deterministic_error_le_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_worst_case_equals_deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_worst_case_attained_deterministically' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_finite_seeded_error_le_worst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_measurable_seeded_error_le_worst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_measurable_seeded_worst_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_seeded_worst_case_equals_behavioral' depends on axioms: [propext, Classical.choice, Quot.sound]

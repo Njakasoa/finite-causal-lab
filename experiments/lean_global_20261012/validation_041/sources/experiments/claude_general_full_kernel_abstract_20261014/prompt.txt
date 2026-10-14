@@ -1,0 +1,55 @@
+This is one focused abstract mathematical consultation. No repository files,
+private source code, or unpublished manuscript are attached. Please reason
+from the following definitions alone. Do not use tools or external sources.
+Give a complete proof with explicit hypotheses, and identify false claims or
+normalization traps. We will independently review and formalize any retained
+result in Lean; your answer is not itself a formal certificate.
+
+Let m,T be positive integers. A cell e is an element of {1,...,m}^T, and B_e
+is any family of nonnegative real numbers, with zeros and disconnected support
+allowed. No margin, support pattern, rationality, or connectivity assumption
+is imposed. Let V=R^(T*m), with its standard inner product, and let
+H={x: sum_i x_(t,i)=0 for every mode t}. Fix delta in H and c>0. Set
+
+Q_B(x) = (1/2) sum_e B_e sum_(s=1)^T sum_(t=1)^T
+                         (x_(s,e_s)-x_(t,e_t))^2,
+J_B,delta,c(x) = -(c/T)<delta,x> - (m/(2*T^2))*Q_B(x),
+Phi(B,delta,c)=sup_(x in H) J_B,delta,c(x), in extended reals.
+
+We need the COMPLETE singular-kernel finiteness criterion and exact variational
+formula, rather than a criterion involving one coarse direction of a reference
+coupling. A disconnected feasible B may have extra kernel directions, and
+orthogonality to the kernel of a different reference B0 does not suffice.
+
+Please prove or correct all of these statements, keeping the distinction
+between a full-space Laplacian and its restriction/projection to H explicit:
+
+1. Q_B(x)=0 iff for every positive-weight cell e, all x_(t,e_t) coincide.
+   Describe its kernel as an actual vector subspace, including T=1, m=1,
+   zero B, and disconnected supports. What is the relevant restricted kernel?
+2. Phi is finite iff delta annihilates the ENTIRE restricted kernel. Otherwise
+   Phi=+infinity. Finite-dimensionality must be used to derive existence of a
+   normal-equation solution from the annihilation condition, not postulated.
+3. Define a self-adjoint positive-semidefinite operator L_H on H with
+   Q_B(x)=<x,L_H x>. Derive the correctly normalized finite value, all maximizing
+   potentials, and the Moore-Penrose formula. In particular verify or correct
+   Phi = c^2/(2*m) * <delta,L_H^+ delta>, and the location
+   x_* = -(c*T/m)*L_H^+ delta. Explain why the pseudoinverse of the full-space
+   operator can be incorrect without the projection/constraint H.
+4. Give a constructive algebraic proof route suitable for Lean, avoiding a
+   pre-existing pseudoinverse API if needed. We can define a finite weighted
+   incidence map R:H -> R^(cells*orderedpairs) whose squared norm is Q_B,
+   prove range/orthogonal-kernel identities, solve normal equations, and use
+   a completion-of-squares identity. Detail the minimal linear-algebra lemmas.
+   An equivalent formula in terms of ANY solution v in H of L_H v=delta is
+   acceptable, but the theorem must also construct such v from kernel
+   annihilation and prove that its value is independent of the choice.
+5. State exactly what fails if c=0, m=0, T=0, B has negative entries, or delta
+   is not centered. Distinguish an assumption needed for the formula from an
+   assumption needed merely for an interpretation. Show that for c>0 a
+   nonzero centered delta always has strictly positive energy, even if it is
+   infinite, and delta=0 has energy zero for B>=0.
+
+Keep this one problem focused. Do not claim an arithmetic classification of
+integer seeds, a causal/operational result, prior-art novelty, or universal
+finiteness. Return exact formulas and rigorous proofs in a structured answer.

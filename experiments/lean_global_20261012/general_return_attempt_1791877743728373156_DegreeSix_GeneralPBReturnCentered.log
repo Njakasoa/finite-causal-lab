@@ -1,0 +1,15 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnCentered.lean:95:23: error: unexpected token ':'; expected ')'
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnCentered.lean:86:6: error: Unexpected syntax
+  fin_cases side t i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnCentered.lean:92:4: error: Unexpected syntax
+  fin_cases side t i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnCentered.lean:79:62: error: unsolved goals
+T m r : ℕ
+side : Fin T → Fin m → Fin 2
+hside : ∀ (t : Fin T), ∑ i, ↑(side t i) = r
+t : Fin T
+c : Fin 2
+hhigh : (block side t 1).card = r
+hlowSet : block side t 0 = {i | ¬side t i = 1}
+htotal : (block side t 0).card + (block side t 1).card = m
+⊢ (block side t c).card = igSideCount (IG.lowSize m r) r c

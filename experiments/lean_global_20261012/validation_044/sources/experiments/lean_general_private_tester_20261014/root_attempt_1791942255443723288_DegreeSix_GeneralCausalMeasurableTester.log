@@ -1,0 +1,61 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:27:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralCausal.measurable_tester_table_measurable`:
+  [MeasurableSingletonClass A]
+  [Fintype A]
+  [Fintype O]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSingletonClass A] [Fintype A] [Fintype O] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:33:37: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (DeterministicPolicy T A O)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:34:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (DeterministicPolicy T A O)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:38:4: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:50:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (DeterministicPolicy T A O)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:56:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (DeterministicPolicy T A O)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:65:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (DeterministicPolicy T A O)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:72:6: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:68:8: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:73:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:73:2: warning: Unused tactic linter: `exact (prefixLaw_policyFromTables M (measurableSeedTableLaw μ τ) a0 i k hk).symm` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:79:6: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:75:8: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:80:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:80:2: warning: Unused tactic linter: `exact (transcriptLaw_policyFromTables M (measurableSeedTableLaw μ τ) a0 i).symm` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:99:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (DeterministicPolicy T A O)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:106:6: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:102:8: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:107:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:107:2: warning: Unused tactic linter: `exact (preparationLaw_policyFromTables M (measurableSeedTableLaw μ τ) a0 ρ).symm` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:138:69: error(lean.unknownIdentifier): Unknown identifier `worstCaseError`
+
+Note: It is not possible to treat `worstCaseError` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:141:8: error(lean.unknownIdentifier): Unknown identifier `preparation_error_le_worst`

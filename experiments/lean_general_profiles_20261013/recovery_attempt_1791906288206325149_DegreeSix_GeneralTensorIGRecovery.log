@@ -1,0 +1,76 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRecovery.lean:175:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRecovery.lean:238:4: error: linarith failed to find a contradiction
+case h1
+m T r q₀ P₀ M n : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr✝ : 0 < r
+hrm : r < m
+hq₀ : 2 * m * T ≤ q₀
+A₀ H K : IntegerTensor m T
+high : Fin T → Fin m → Bool
+hH :
+  ∀ (t : Fin T) (i : Fin m),
+    ↑(naturalRowLayerMargin H high (layerIndex m T r) t i) = ↑P₀ * igLowerDegreeSlope m T r high t i
+hK :
+  ∀ (t : Fin T) (i : Fin m),
+    ↑(naturalRowLayerMargin K high (layerIndex m T r) t i) = ↑P₀ * ↑M * igLowerDegreeSlope m T r high t i
+t : Fin T
+i : Fin m
+hqn : 2 * m * T ≤ igRecoveryIndex q₀ P₀ n
+hk₀ : finiteGHK m T r q₀ = layerIndex m T r
+hkn : finiteGHK m T r (igRecoveryIndex q₀ P₀ n) = layerIndex m T r
+hdegn :
+  naturalRowLayerMargin (igRecoveryTensor A₀ H K M n) high (layerIndex m T r) t i =
+    naturalRowLayerMargin A₀ high (layerIndex m T r) t i + n % M * naturalRowLayerMargin H high (layerIndex m T r) t i +
+      n / M * naturalRowLayerMargin K high (layerIndex m T r) t i
+hdegnr :
+  ↑(naturalRowLayerMargin (igRecoveryTensor A₀ H K M n) high (layerIndex m T r) t i) =
+    ↑(naturalRowLayerMargin A₀ high (layerIndex m T r) t i) + ↑(n % M) * (↑P₀ * igLowerDegreeSlope m T r high t i) +
+      ↑(n / M) * (↑P₀ * ↑M * igLowerDegreeSlope m T r high t i)
+h : n % M + M * (n / M) = n
+hr : ↑(n % M) + ↑M * ↑(n / M) = ↑n
+a✝ : ↑P₀ * ↑n < ↑n % ↑M * ↑P₀ + ↑n / ↑M * (↑P₀ * ↑M)
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRecovery.lean:246:2: error: linarith failed to find a contradiction
+case h1
+m T r q₀ P₀ M n : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+hq₀ : 2 * m * T ≤ q₀
+A₀ H K : IntegerTensor m T
+high : Fin T → Fin m → Bool
+hH :
+  ∀ (t : Fin T) (i : Fin m),
+    ↑(naturalRowLayerMargin H high (layerIndex m T r) t i) = ↑P₀ * igLowerDegreeSlope m T r high t i
+hK :
+  ∀ (t : Fin T) (i : Fin m),
+    ↑(naturalRowLayerMargin K high (layerIndex m T r) t i) = ↑P₀ * ↑M * igLowerDegreeSlope m T r high t i
+t : Fin T
+i : Fin m
+hqn : 2 * m * T ≤ igRecoveryIndex q₀ P₀ n
+hk₀ : finiteGHK m T r q₀ = layerIndex m T r
+hkn : finiteGHK m T r (igRecoveryIndex q₀ P₀ n) = layerIndex m T r
+hdegn :
+  naturalRowLayerMargin (igRecoveryTensor A₀ H K M n) high (layerIndex m T r) t i =
+    naturalRowLayerMargin A₀ high (layerIndex m T r) t i + n % M * naturalRowLayerMargin H high (layerIndex m T r) t i +
+      n / M * naturalRowLayerMargin K high (layerIndex m T r) t i
+hdegnr :
+  ↑(naturalRowLayerMargin (igRecoveryTensor A₀ H K M n) high (layerIndex m T r) t i) =
+    ↑(naturalRowLayerMargin A₀ high (layerIndex m T r) t i) + ↑(n % M) * (↑P₀ * igLowerDegreeSlope m T r high t i) +
+      ↑(n / M) * (↑P₀ * ↑M * igLowerDegreeSlope m T r high t i)
+hsplit : ↑P₀ * ↑n = ↑n % ↑M * ↑P₀ + ↑n / ↑M * (↑P₀ * ↑M)
+hgh :
+  ghLowerLayerDegree m T r (igRecoveryIndex q₀ P₀ n) high t i =
+    ghLowerLayerDegree m T r q₀ high t i + ↑P₀ * ↑n * igLowerDegreeSlope m T r high t i
+a✝ :
+  ↑(naturalRowLayerMargin (igRecoveryTensor A₀ H K M n) high (layerIndex m T r) t i) -
+      (ghLowerLayerDegree m T r q₀ high t i + ↑P₀ * ↑n * igLowerDegreeSlope m T r high t i) <
+    ↑(naturalRowLayerMargin A₀ high (layerIndex m T r) t i) - ghLowerLayerDegree m T r q₀ high t i
+⊢ False
+failed

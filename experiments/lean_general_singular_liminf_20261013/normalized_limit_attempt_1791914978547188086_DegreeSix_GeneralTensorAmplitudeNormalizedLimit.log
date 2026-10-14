@@ -1,0 +1,52 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeNormalizedLimit.lean:59:6: error: Tactic `rfl` failed: The left-hand side
+  𝓝 (amplitudeDotGeneral g u + amplitudePairGeneral D u - value * ((↑T - 1) / 2) * ∑ t, ∑ i, β t i * u t i ^ 2)
+is not definitionally equal to the right-hand side
+  𝓝 (1 * (amplitudeDotGeneral g u + amplitudePairGeneral D u) + (-((↑T - 1) / 2) * ∑ t, ∑ i, β t i * u t i ^ 2) * value)
+
+ι : Type u_1
+l : Filter ι
+inst✝ : l.NeBot
+m T : ℕ
+hT : 2 ≤ T
+q : ι → ℕ
+A : ι → RealTensor m T
+y w : ι → Potential m T
+D : RealTensor m T
+g u β : Potential m T
+value : ℝ
+hq : Tendsto q l atTop
+hA : ∀ᶠ (n : ι) in l, ∀ (e : Cell m T), 0 ≤ A n e
+hy : ∀ᶠ (n : ι) in l, y n ∈ unitDomain m T
+hcenter : ∀ᶠ (n : ι) in l, ∀ (t : Fin T), ∑ i, y n t i ^ T * w n t i = 0
+hβ : ∀ (t : Fin T) (i : Fin m), Tendsto (fun n => y n t i ^ T) l (𝓝 (β t i))
+hweighted : ∀ (e : Cell m T), Tendsto (fun n => weightedTensor (A n) (y n) e / ↑(q n)) l (𝓝 (D e))
+hres :
+  ∀ (t : Fin T) (i : Fin m),
+    Tendsto (fun n => ↑(q n) * amplitudeResidualGeneral (A n) (y n) (evaluate (A n) (y n)) t i) l (𝓝 (g t i))
+hw : ∀ (t : Fin T) (i : Fin m), Tendsto (fun n => w n t i) l (𝓝 (u t i))
+hvalue : Tendsto (fun n => evaluate (A n) (y n) / ↑(q n)) l (𝓝 value)
+N : ι → ℝ := fun n => amplitudeTestNormalizerGeneral (q n) (y n) (w n)
+R : ι → ℝ := fun n => evaluate (A n) (rawAmplitudeTestGeneral (q n) (y n) (w n))
+E : ι → ℝ := fun n => evaluate (A n) (y n)
+hraw :
+  Tendsto (fun n => ↑(q n) ^ 3 * (evaluate (A n) (rawAmplitudeTestGeneral (q n) (y n) (w n)) - evaluate (A n) (y n))) l
+    (𝓝 (amplitudeDotGeneral g u + amplitudePairGeneral D u))
+hN : Tendsto (fun n => amplitudeTestNormalizerGeneral (q n) (y n) (w n)) l (𝓝 1)
+hN4 :
+  Tendsto (fun n => ↑(q n) ^ 4 * (amplitudeTestNormalizerGeneral (q n) (y n) (w n) - 1)) l
+    (𝓝 (-((↑T - 1) / 2) * ∑ t, ∑ i, β t i * u t i ^ 2))
+hmain :
+  Tendsto
+    (fun x =>
+      amplitudeTestNormalizerGeneral (q x) (y x) (w x) *
+          (↑(q x) ^ 3 * (evaluate (A x) (rawAmplitudeTestGeneral (q x) (y x) (w x)) - evaluate (A x) (y x))) +
+        ↑(q x) ^ 4 * (amplitudeTestNormalizerGeneral (q x) (y x) (w x) - 1) * (evaluate (A x) (y x) / ↑(q x)))
+    l
+    (𝓝
+      (1 * (amplitudeDotGeneral g u + amplitudePairGeneral D u) +
+        (-((↑T - 1) / 2) * ∑ t, ∑ i, β t i * u t i ^ 2) * value))
+⊢ 𝓝 (amplitudeDotGeneral g u + amplitudePairGeneral D u - value * ((↑T - 1) / 2) * ∑ t, ∑ i, β t i * u t i ^ 2) =
+    𝓝
+      (1 * (amplitudeDotGeneral g u + amplitudePairGeneral D u) +
+        (-((↑T - 1) / 2) * ∑ t, ∑ i, β t i * u t i ^ 2) * value)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeNormalizedLimit.lean:60:4: error: No goals to be solved

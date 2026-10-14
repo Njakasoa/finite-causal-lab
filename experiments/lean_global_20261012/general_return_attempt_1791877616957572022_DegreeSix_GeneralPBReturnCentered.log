@@ -1,0 +1,64 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnCentered.lean:60:10: error: unsolved goals
+case inl
+Mode : Type u_1
+m r a : ℕ
+hr : r ≤ m
+H : Mode → ℕ
+t : Mode
+i : Fin (IG.lowSize m r)
+⊢ BlockQuotient.quotientDegree
+      (if
+          (((sigmaSideEquivSum (IG.lowSize m r) r).trans (finSumFinEquiv.trans (finCongr ⋯))).symm
+                ((finCongr ⋯) (Fin.castAdd r i))).fst =
+            1 then
+        r
+      else IG.lowSize m r)
+      (if
+          (((sigmaSideEquivSum (IG.lowSize m r) r).trans (finSumFinEquiv.trans (finCongr ⋯))).symm
+                (Fin.cast ⋯ (Fin.castAdd r i))).fst =
+            1 then
+        H t
+      else a - H t)
+      (((sigmaSideEquivSum (IG.lowSize m r) r).trans (finSumFinEquiv.trans (finCongr ⋯))).symm
+          ((finCongr ⋯) (Fin.castAdd r i))).snd =
+    BlockQuotient.quotientDegree (IG.lowSize m r) (a - H t) i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnCentered.lean:63:10: error: unsolved goals
+case inr
+Mode : Type u_1
+m r a : ℕ
+hr : r ≤ m
+H : Mode → ℕ
+t : Mode
+i : Fin r
+⊢ BlockQuotient.quotientDegree
+      (if
+          (((sigmaSideEquivSum (IG.lowSize m r) r).trans (finSumFinEquiv.trans (finCongr ⋯))).symm
+                ((finCongr ⋯) (Fin.natAdd (IG.lowSize m r) i))).fst =
+            1 then
+        r
+      else IG.lowSize m r)
+      (if
+          (((sigmaSideEquivSum (IG.lowSize m r) r).trans (finSumFinEquiv.trans (finCongr ⋯))).symm
+                (Fin.cast ⋯ (Fin.natAdd (IG.lowSize m r) i))).fst =
+            1 then
+        H t
+      else a - H t)
+      (((sigmaSideEquivSum (IG.lowSize m r) r).trans (finSumFinEquiv.trans (finCongr ⋯))).symm
+          ((finCongr ⋯) (Fin.natAdd (IG.lowSize m r) i))).snd =
+    BlockQuotient.quotientDegree r (H t) i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnCentered.lean:62:8: warning: This simp argument is unused:
+  sigmaSideEquivSum_symm_inl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [quotientProfile, quotientBlockTotals, igSideFinEquiv, sumSideFinEquiv, igSideCount,
+    PBCanonical.quotientProfileDegree]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnCentered.lean:65:8: warning: This simp argument is unused:
+  sigmaSideEquivSum_symm_inr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [quotientProfile, quotientBlockTotals, igSideFinEquiv, sumSideFinEquiv, igSideCount,
+    PBCanonical.quotientProfileDegree]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

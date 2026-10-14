@@ -1,0 +1,87 @@
+import DegreeSix.GeneralTensorGHIntegerArithmetic
+
+set_option autoImplicit false
+noncomputable section
+set_option maxHeartbeats 4000000
+
+namespace DegreeSix.GeneralTensor
+open scoped BigOperators
+
+/-- A fixed denominator for both low and high GH layer degrees. It depends
+only on the format, and need not be the least common denominator. -/
+def centeredLayerScale (m T r : ℕ) : ℕ := T * r * (m-r)
+
+/-- The actual lower-layer degree minus its GH value, for a separately
+oriented high set in each mode. -/
+def centeredLayerDeviation {m T : ℕ} (r q : ℕ)
+    (A : IntegerTensor m T) (high : Fin T → Fin m → Bool)
+    (t : Fin T) (i : Fin m) : ℝ :=
+  rowLayerMargin (integerToReal A) high (finiteGHK m T r q) t i -
+    if high t i = true then
+      (finiteGHK m T r q : ℝ) * (finiteGHA m T r q : ℝ) /
+        ((T : ℝ) * (r : ℝ))
+    else
+      ((T - finiteGHK m T r q : ℕ) : ℝ) * (finiteGHA m T r q : ℝ) /
+        ((T : ℝ) * ((m-r : ℕ) : ℝ))
+
+/-- The integer numerator of the centered lower-layer profile. All three
+terms are natural counts or GH finite-q masses. -/
+def centeredLayerNumerator {m T : ℕ} (r q : ℕ)
+    (A : IntegerTensor m T) (high : Fin T → Fin m → Bool) :
+    Fin T → Fin m → ℤ :=
+  fun t i =>
+    (centeredLayerScale m T r : ℤ) *
+      (naturalRowLayerMargin A high (finiteGHK m T r q) t i : ℤ) -
+    (if high t i = true then
+      ((m-r : ℕ) : ℤ) * (finiteGHK m T r q : ℤ) * (finiteGHA m T r q : ℤ)
+    else
+      (r : ℤ) * ((T-finiteGHK m T r q : ℕ) : ℤ) *
+        (finiteGHA m T r q : ℤ))
+
+theorem centered_layer_scale_pos {m T r : ℕ}
+    (hT : 0 < T) (hr : 0 < r) (hrm : r < m) :
+    0 < centeredLayerScale m T r := by
+  unfold centeredLayerScale
+  exact Nat.mul_pos (Nat.mul_pos hT hr) (Nat.sub_pos_of_lt hrm)
+
+/-- Exact fixed-denominator identity for genuine natural tensor degrees.
+The high set may vary independently with the mode. -/
+theorem centered_layer_numerator_cast {m T r q : ℕ}
+    (hT : 0 < T) (hr : 0 < r) (hrm : r < m)
+    (A : IntegerTensor m T) (high : Fin T → Fin m → Bool)
+    (t : Fin T) (i : Fin m) :
+    (centeredLayerNumerator r q A high t i : ℝ) =
+      (centeredLayerScale m T r : ℝ) *
+        centeredLayerDeviation r q A high t i := by
+  let k := finiteGHK m T r q
+  let a := finiteGHA m T r q
+  let d := naturalRowLayerMargin A high k t i
+  have hT0 : (T : ℝ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt hT
+  have hr0 : (r : ℝ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt hr
+  have hl0 : ((m-r : ℕ) : ℝ) ≠ 0 := by
+    exact_mod_cast Nat.ne_of_gt (Nat.sub_pos_of_lt hrm)
+  unfold centeredLayerDeviation
+  rw [integer_to_real_row_layer_margin]
+  by_cases hi : high t i = true
+  · simp only [centeredLayerNumerator, centeredLayerScale, hi, ite_true,
+      Int.cast_sub, Int.cast_mul, Int.cast_natCast, Nat.cast_mul]
+    field_simp <;> ring
+  · simp only [centeredLayerNumerator, centeredLayerScale, hi,
+      Int.cast_sub, Int.cast_mul, Int.cast_natCast, Nat.cast_mul]
+    simp only [Bool.false_eq_true, ite_false]
+    simp only [Int.cast_mul, Int.cast_natCast]
+    field_simp <;> ring
+
+theorem centered_layer_deviation_eq_div {m T r q : ℕ}
+    (hT : 0 < T) (hr : 0 < r) (hrm : r < m)
+    (A : IntegerTensor m T) (high : Fin T → Fin m → Bool)
+    (t : Fin T) (i : Fin m) :
+    centeredLayerDeviation r q A high t i =
+      (centeredLayerNumerator r q A high t i : ℝ) /
+        (centeredLayerScale m T r : ℝ) := by
+  have hL : (centeredLayerScale m T r : ℝ) ≠ 0 := by
+    exact_mod_cast Nat.ne_of_gt (centered_layer_scale_pos hT hr hrm)
+  rw [centered_layer_numerator_cast hT hr hrm]
+  field_simp
+
+end DegreeSix.GeneralTensor

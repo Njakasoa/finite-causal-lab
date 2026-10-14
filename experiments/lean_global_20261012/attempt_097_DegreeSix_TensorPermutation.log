@@ -1,0 +1,43 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorPermutation.lean:53:85: error: unsolved goals
+case «0»
+A : RealTensor
+i : Labels
+⊢ (∑ x, ∑ x_1, ∑ y, if x = i then A (x, x_1, y) else 0) = ∑ j, ∑ k, A (i, j, k)
+
+case «1»
+A : RealTensor
+i : Labels
+⊢ (∑ x, ∑ x_1, ∑ x_2, if x_1 = i then A (x, x_1, x_2) else 0) = ∑ j, ∑ k, A (j, i, k)
+
+case «2»
+A : RealTensor
+i : Labels
+⊢ (∑ x, ∑ x_1, ∑ x_2, if x_2 = i then A (x, x_1, x_2) else 0) = ∑ j, ∑ k, A (j, k, i)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorPermutation.lean:54:64: warning: This simp argument is unused:
+  Finset.sum_ite_irrel
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [margin, coordinate, Fintype.sum_prod_type]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorPermutation.lean:59:29: warning: This simp argument is unused:
+  Matrix.cons_val_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.cons_val_one, Matrix.cons_val_two, permuteTensor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorPermutation.lean:59:50: warning: This simp argument is unused:
+  Matrix.cons_val_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.cons_val_zero, Matrix.cons_val_two, permuteTensor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorPermutation.lean:59:70: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.cons_val_zero, Matrix.cons_val_one, permuteTensor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

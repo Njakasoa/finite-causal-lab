@@ -1,0 +1,58 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeRawLimit.lean:24:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (∏ x ∈ ?m.56, ?m.58 x) * ∏ x ∈ ?m.56, ?m.59 x
+in the target expression
+  A e * ∏ t, y t (e t) * (1 + (fun t i => amplitudeTestStep q * w t i) t (e t)) =
+    (A e * ∏ t, y t (e t)) * ∏ t, (1 + amplitudeTestStep q * w t (e t))
+
+m T q : ℕ
+A : RealTensor m T
+y w : Potential m T
+e : Cell m T
+a✝ : e ∈ Finset.univ
+⊢ A e * ∏ t, y t (e t) * (1 + (fun t i => amplitudeTestStep q * w t i) t (e t)) =
+    (A e * ∏ t, y t (e t)) * ∏ t, (1 + amplitudeTestStep q * w t (e t))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeRawLimit.lean:35:2: error: `simp` made no progress
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeRawLimit.lean:34:46: warning: This simp argument is unused:
+  ← Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_mul, Finset.sum_sub_distrib]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeRawLimit.lean:63:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ e, weightedTensor A y e * ∑ t, w t (e t)
+in the target expression
+  ((∑ i, weightedTensor A y i) * 1 + ∑ x, ∑ i, weightedTensor A y x * (amplitudeTestStep q * w i (x i)) +
+          ∑ x, weightedTensor A y x * (amplitudeTestStep q ^ 2 * amplitudeModePair fun t => w t (x t)) +
+        ∑ x, weightedTensor A y x * amplitudeProductRemainder fun t => amplitudeTestStep q * w t (x t)) -
+      ∑ i, weightedTensor A y i =
+    amplitudeTestStep q * amplitudeDotGeneral (amplitudeResidualGeneral A y (∑ i, weightedTensor A y i)) w +
+        amplitudeTestStep q ^ 2 * amplitudePairGeneral (weightedTensor A y) w +
+      amplitudeRawRemainderGeneral q A y w
+
+m T q : ℕ
+A : RealTensor m T
+y w : Potential m T
+hcenter : ∀ (t : Fin T), ∑ i, y t i ^ T * w t i = 0
+hmode :
+  ∀ (e : Cell m T),
+    ∏ t, (1 + amplitudeTestStep q * w t (e t)) =
+      (1 + amplitudeTestStep q * ∑ t, w t (e t) + amplitudeTestStep q ^ 2 * amplitudeModePair fun t => w t (e t)) +
+        amplitudeProductRemainder fun t => amplitudeTestStep q * w t (e t)
+hweighted : evaluate A y = ∑ e, weightedTensor A y e
+⊢ ((∑ i, weightedTensor A y i) * 1 + ∑ x, ∑ i, weightedTensor A y x * (amplitudeTestStep q * w i (x i)) +
+          ∑ x, weightedTensor A y x * (amplitudeTestStep q ^ 2 * amplitudeModePair fun t => w t (x t)) +
+        ∑ x, weightedTensor A y x * amplitudeProductRemainder fun t => amplitudeTestStep q * w t (x t)) -
+      ∑ i, weightedTensor A y i =
+    amplitudeTestStep q * amplitudeDotGeneral (amplitudeResidualGeneral A y (∑ i, weightedTensor A y i)) w +
+        amplitudeTestStep q ^ 2 * amplitudePairGeneral (weightedTensor A y) w +
+      amplitudeRawRemainderGeneral q A y w
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeRawLimit.lean:61:53: warning: This simp argument is unused:
+  Finset.sum_sub_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hmode, mul_add, Finset.sum_add_distrib, Finset.mul_sum, ← Finset.sum_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

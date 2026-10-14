@@ -1,0 +1,17 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/BlockMoments.lean:33:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x, ∑ y, ?f (x, y)
+in the target expression
+  (∑ r, ∑ c, n r c * ↑(d c) * if (r, side c) = (t, s) then 1 else 0) =
+    Populations.moment (fun c => if side c = s then ↑(d c) else 0) n t
+
+C : Type u_2
+S : Type u_3
+inst✝¹ : Fintype C
+inst✝ : DecidableEq S
+side : C → S
+d : C → ℕ
+n : Populations.Population C
+t : Fin 3
+s : S
+⊢ (∑ r, ∑ c, n r c * ↑(d c) * if (r, side c) = (t, s) then 1 else 0) =
+    Populations.moment (fun c => if side c = s then ↑(d c) else 0) n t

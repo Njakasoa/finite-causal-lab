@@ -1,0 +1,49 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPBinary.lean:36:70: error(lean.invalidField): Invalid field `mp`: The environment does not contain `Function.mp`, so it is not possible to project the field `mp` from an expression
+  Nat.mul_le_mul_right ?m.209
+of type
+  ?m.207 ≤ ?m.208 → ?m.207 * ?m.209 ≤ ?m.208 * ?m.209
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPBinary.lean:44:4: error: Type mismatch: After simplification, term
+  Finset.sum_le_card_nsmul positive H (N + 1) fun t x => hH t
+ has type
+  @LE.le ℕ Nat.instPreorder.toLE (positive.sum H) (↑positive.card * (N + 1))
+but is expected to have type
+  @LE.le ℕ instLENat (∑ t ∈ positive, H t) (positive.card * (N + 1))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPBinary.lean:47:38: error(lean.invalidField): Invalid field `mp`: The environment does not contain `Function.mp`, so it is not possible to project the field `mp` from an expression
+  Nat.mul_le_mul_right ?m.320
+of type
+  ?m.318 ≤ ?m.319 → ?m.318 * ?m.320 ≤ ?m.319 * ?m.320
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPBinary.lean:85:32: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPBinary.lean:91:36: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPBinary.lean:94:36: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPBinary.lean:103:8: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  b - c ≤ -1
+  a ≥ 0
+  a + b ≥ 0
+where
+ a := ↑(∑ t, indicator t)
+ b := ↑(∑ t, H' t)
+ c := ↑j * ↑N
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPBinary.lean:109:10: error: Type mismatch: After simplification, term
+  hindicator
+ has type
+  S.card = j
+but is expected to have type
+  ∑ t, ↑(if t ∈ S then 1 else 0) = j
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPBinary.lean:150:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  g ≥ 0
+  f ≥ 0
+  f - g ≥ 1
+  e ≥ 0
+  c ≥ 0
+  c - e ≥ 0
+  a ≥ 0
+where
+ a := ↑j * ↑N
+ c := ↑N
+ e := ↑(∑ c, if side t c = 0 then d t c else 0)
+ f := ↑(∑ c, if side t c = (fun i => i) ⟨0, ⋯⟩ then d t c else 0)
+ g := ↑(fiberCount (fun x => b x t) ((fun i => i) ⟨0, ⋯⟩))

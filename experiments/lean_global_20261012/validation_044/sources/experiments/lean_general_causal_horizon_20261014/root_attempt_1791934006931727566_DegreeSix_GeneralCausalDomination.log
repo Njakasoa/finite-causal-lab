@@ -1,0 +1,13 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalDomination.lean:15:5: warning: Variable name `hR0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hR0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalDomination.lean:35:13: error: Ambiguous term
+  bind
+Possible interpretations:
+  Causal.bind : Distribution ?m.31 → (?m.31 → Distribution ?m.32) → Distribution ?m.32
+  
+  Bind.bind : ?m.31 ?m.33 → (?m.33 → ?m.31 ?m.34) → ?m.31 ?m.34
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalDomination.lean:35:2: error: `simp` made no progress

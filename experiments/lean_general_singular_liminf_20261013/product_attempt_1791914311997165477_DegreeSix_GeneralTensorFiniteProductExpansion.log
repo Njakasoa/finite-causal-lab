@@ -1,0 +1,27 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorFiniteProductExpansion.lean:44:13: warning: Variable name `hη` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hη
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorFiniteProductExpansion.lean:69:12: error: unexpected token '|*'; expected '|' or '|ₘ'
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorFiniteProductExpansion.lean:68:6: error: Unexpected syntax
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorFiniteProductExpansion.lean:59:22: error: unsolved goals
+case insert
+ι : Type u_1
+inst✝ : DecidableEq ι
+v : ι → ℝ
+η : ℝ
+hη : 0 ≤ η
+a : ι
+s : Finset ι
+ha : a ∉ s
+ih : (∀ t ∈ s, |v t| ≤ η) → |amplitudeModePairOn s v| ≤ ↑s.card ^ 2 * η ^ 2
+hv : ∀ t ∈ insert a s, |v t| ≤ η
+hva : |v a| ≤ η
+hvs : ∀ t ∈ s, |v t| ≤ η
+hp : |amplitudeModePairOn s v| ≤ ↑s.card ^ 2 * η ^ 2
+hs : |∑ t ∈ s, v t| ≤ ↑s.card * η
+hcross : |v a * ∑ t ∈ s, v t| ≤ ↑s.card * η ^ 2
+⊢ |amplitudeModePairOn (insert a s) v| ≤ ↑(insert a s).card ^ 2 * η ^ 2

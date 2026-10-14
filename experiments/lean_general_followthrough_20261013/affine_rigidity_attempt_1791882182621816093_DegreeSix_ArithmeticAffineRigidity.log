@@ -1,0 +1,19 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticAffineRigidity.lean:29:4: error: linarith failed to find a contradiction
+a b C : ℝ
+q : ℕ → ℕ
+hq : Tendsto q atTop atTop
+hbound : ∀ᶠ (n : ℕ) in atTop, |a * ↑(q n) + b| ≤ C
+ha : ¬a = 0
+hapos : 0 < |a|
+N : ℕ
+hN : (C + |b|) / |a| < ↑N
+n : ℕ
+hn : |a * ↑(q n) + b| ≤ C
+hqn : N ≤ q n
+hlarge : C + |b| < |a| * ↑N
+hqnR : ↑N ≤ ↑(q n)
+h : ∀ (c : ℝ), |a * ↑(q n) + b - c| ≤ |a| * ↑(q n) + |b - c|
+he : a * ↑(q n) + b - b = a * ↑(q n)
+a✝ : C + |b| < |a| * ↑(q n)
+⊢ False
+failed

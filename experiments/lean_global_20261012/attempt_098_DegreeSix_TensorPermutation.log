@@ -1,0 +1,36 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorPermutation.lean:54:69: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    instDecidableEqFin 16 (coordinate (x✝, x, y) ((fun i => i) ⟨0, ⋯⟩)) i
+  has type
+    Decidable (coordinate (x✝, x, y) ((fun i => i) ⟨0, ⋯⟩) = i)
+  but is expected to have type
+    Decidable (x✝ = i)
+  in the application
+    @ite ℝ (x✝ = i) (instDecidableEqFin 16 (coordinate (x✝, x, y) ((fun i => i) ⟨0, ⋯⟩)) i)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorPermutation.lean:54:69: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    instDecidableEqFin 16 (coordinate (x✝¹, x✝, x) ((fun i => i) ⟨1, ⋯⟩)) i
+  has type
+    Decidable (coordinate (x✝¹, x✝, x) ((fun i => i) ⟨1, ⋯⟩) = i)
+  but is expected to have type
+    Decidable (x✝ = i)
+  in the application
+    @ite ℝ (x✝ = i) (instDecidableEqFin 16 (coordinate (x✝¹, x✝, x) ((fun i => i) ⟨1, ⋯⟩)) i)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorPermutation.lean:54:69: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    instDecidableEqFin 16 (coordinate (x✝¹, x✝, x) ((fun i => i) ⟨2, ⋯⟩)) i
+  has type
+    Decidable (coordinate (x✝¹, x✝, x) ((fun i => i) ⟨2, ⋯⟩) = i)
+  but is expected to have type
+    Decidable (x = i)
+  in the application
+    @ite ℝ (x = i) (instDecidableEqFin 16 (coordinate (x✝¹, x✝, x) ((fun i => i) ⟨2, ⋯⟩)) i)

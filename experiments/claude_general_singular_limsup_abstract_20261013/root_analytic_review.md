@@ -1,0 +1,31 @@
+# Contre-revue analytique root — proposition Claude pour le limsup IG
+
+La consultation est TERMINAL_OK : CLI WSL Opus5.5High, un tour,778.080987s sous2700s strictes,91662tokens de sortie déclarés dont77762thinking,plafond128000. Aucun outil, aucun fichier source privé joint ; prompt abstrait uniquement. La réponse n’est ni un certificat Lean ni un audit de priorité. G037 ne dépend pas de cette réponse.
+
+## Conventions GH et portée du profil
+
+L’alerte A1 est pertinente pour une mauvaise convention, mais ne révèle pas d’erreur dans nos définitions : `ghLowerLayerDegree` utilise exactement finiteGHK*finiteGHA/(T*r) du côté haut et (T-finiteGHK)*finiteGHA/(T*(m-r)) du côté bas ; `centeredLayerDeviation` soustrait ce degré fini complet, constantes comprises. `gh_amplitude_residual_exact` G036 prouve déjà la même identité exacte du résidu. Aucun remplacement de δ par q fois une pente ni projection corrective n’est autorisé.
+
+Attention : la famille finie G034 est une SUR-famille sur un réseau borné. On ne doit pas demander l’orthogonalité à tau à chaque point abstrait de cette grille. Elle doit être dérivée pour les profils de tenseurs structurés réellement semés. Le domaine de classe G037 exige justement une vraie graine naturelle GH, non nécessairement minimisante. D est fixé avant P,s.
+
+## Éléments mathématiques relus
+
+L’identité du défaut s’obtient en remplaçant le produit des rapports par la moyenne de leurs puissances T et en réarrangeant les marges pondérées. Elle est valable lorsque certains rapports sont nuls. L’inégalité par paire suit de la substitution de deux rapports par leur moyenne géométrique, produit inchangé, puis AM–GM. Pour un support connexe, la minoration des poids sur ce support, le télescopage par chemins et la normalisation par mode donnent une oscillation O(q^-2) à tout point de sur-niveau F>=lambda ; cela ne présuppose pas un maximum intérieur. L’argument est plausible et compatible avec nos preuves G033, mais toutes ses constantes et étapes doivent encore être formalisées. En particulier la contrainte exacte de centrage est pondérée par pi=y^T ; son passage au centrage uniforme exige une estimation, pas une identité supposée.
+
+Le calcul homogène de régularisation est exact : si Q_C>=a*Q_B avec a>0, J_C(x)<=J_B(a*x)/a. Pour C=(1-eta)B+eta B0, cela donne Phi(C)<=Phi(B)/(1-eta), puis la semi-continuité inférieure G037 et la continuité des tests donnent la convergence lorsque Phi(B) est finie. Aucun inverse de Hessien n’est nécessaire. Ce résultat doit être démontré dans EReal avec un majorant réel explicite, sans division ambiguë par l’infini.
+
+La densité doit porter sur le système AFFINE rationnel exact des marges, du support et des degrés, jamais sur un arrondi indépendant des cellules. La proposition3.2 choisit une approximation positive assez proche pour dominer cellule par cellule une fraction de B_eta ; c’est la domination quadratique qui assure le contrôle d’énergie. Une preuve d’élimination rationnelle réelle ou un théorème approprié de Mathlib reste nécessaire. La rationalité et la faisabilité de B0 ne sont pas à postuler dans le terminal.
+
+Le graphe du couplage constant sur les couches dominantes est connexe hors T=2,m=2r. Lorsque h=0, sa couche supérieure limite est nulle mais la couche inférieure seule est connexe pour T>=3 ; on ne supprime pas la masse supérieure FINIE r*(T-k)>0 du tenseur récupéré. Dans le format exceptionnel, le témoin exact M=lambda et le profil δ=0 déjà compilés permettent une branche séparée ; aucun argument de localisation coercive générale n’y est transféré pour un profil non nul.
+
+## Obligations avant une conclusion de limite
+
+La borne supérieure proposée requiert un offset borné A-qB, un profil exactement fixe, la même orientation pour la graine et les incréments, et un support principal connexe. La convergence A/q->B seule ne remplace pas l’offset borné. Le transport de toutes les orientations, la récupération H/K sur chaque classe à période SUFFISANTE, la densité/régularisation et le passage aux deux bornes restent à compiler. G037 permet P arbitraire positif pour le minorant ; cela ne rend pas toute telle période suffisante pour l’égalité de limite. Les assertions de période minimale, positivité, formule pseudo-inverse et conséquences causales/D6 ne sont pas acceptées sans preuve propre.
+
+Aucune erreur conceptuelle décisive n’est relevée dans le noyau du plan relu ; ses estimations détaillées, son extension entière et ses corollaires restent analytiques et ouverts. Prochain jalon conseillé : formaliser d’abord la linéarité de la forme de graphe et la domination/régularisation de l’énergie singulière, puis le transport des orientations et la densité affine rationnelle, pendant que la localisation globale du limsup fait l’objet d’une implémentation distincte.
+
+## Correction issue de la contre-revue Sol et du contrôle exact
+
+La phrase de Claude, dans le format exceptionnel, selon laquelle l’orthogonalité au seul noyau de B0 garantit Phi(B,delta)<infinity pour TOUT B admissible est fausse. Un B peut être plus déconnecté que B0. Sol a fourni le cas T=2,m=4,r=2 : B_HL=B_LH=I2, autres cellules nulles, profil haut(1,-1) dans chaque mode et profil bas0. Le test centré x vaut(-1,+1) sur le haut du mode0 et le bas du mode1,0 ailleurs. Q_B(x)=0 et delta dot x=-2 ; avec c=1/2, J_B(delta,n*x)=n/2. L’énergie est analytiquement infinie malgré l’orthogonalité au vecteur de noyau grossier tau. Les quatre témoins naturels q=16,17,100,1000000, leurs marges/supports/degrés exacts et l’identité sont vérifiés en fractions rationnelles par le script archivé `check_exceptional_kernel_counterexample.py`, résultat `exceptional_kernel_counterexample.json`. Cela n’est pas encore un théorème Lean universel.
+
+Le commentaire précédent « aucune erreur conceptuelle décisive » concernait le noyau du plan relu ; cette affirmation universelle de finitude est désormais expressément REJETÉE. La branche optimale exceptionnelle delta=0, M=lambda déjà compilée, n’en dépend pas. G037 accepte Phi=+infinity et n’est pas affecté. Ajouter la formalisation Lean de ce contre-exemple/noyau complet au prochain lot, sans généraliser depuis une poignée de q. Aucune fermeture de FCL-075 ou nouvelle formule pseudo-inverse n’est promue.

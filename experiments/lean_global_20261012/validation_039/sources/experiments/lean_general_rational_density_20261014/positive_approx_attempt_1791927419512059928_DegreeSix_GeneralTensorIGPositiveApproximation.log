@@ -1,0 +1,36 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGPositiveApproximation.lean:42:61: error: Tactic `rfl` failed: The left-hand side
+  e ∈ {e | rowHighCount high ((cellRelabel σ) e) = layerIndex m T r}
+is not definitionally equal to the right-hand side
+  rowHighCount high ((cellRelabel σ) e) = layerIndex m T r
+
+case pos
+m T : ℕ
+σ : Fin T → Equiv.Perm (Fin m)
+high : Fin T → Fin m → Bool
+r : ℕ
+e : Cell m T
+hrem : layerRemainder m T r = 0
+⊢ e ∈ {e | rowHighCount high ((cellRelabel σ) e) = layerIndex m T r} ↔
+    rowHighCount high ((cellRelabel σ) e) = layerIndex m T r
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGPositiveApproximation.lean:42:61: error: Tactic `rfl` failed: The left-hand side
+  e ∈
+    {e |
+      rowHighCount high ((cellRelabel σ) e) = layerIndex m T r ∨
+        rowHighCount high ((cellRelabel σ) e) = layerIndex m T r + 1}
+is not definitionally equal to the right-hand side
+  rowHighCount high ((cellRelabel σ) e) = layerIndex m T r ∨
+    rowHighCount high ((cellRelabel σ) e) = layerIndex m T r + 1
+
+case neg
+m T : ℕ
+σ : Fin T → Equiv.Perm (Fin m)
+high : Fin T → Fin m → Bool
+r : ℕ
+e : Cell m T
+hrem : ¬layerRemainder m T r = 0
+⊢ e ∈
+      {e |
+        rowHighCount high ((cellRelabel σ) e) = layerIndex m T r ∨
+          rowHighCount high ((cellRelabel σ) e) = layerIndex m T r + 1} ↔
+    rowHighCount high ((cellRelabel σ) e) = layerIndex m T r ∨
+      rowHighCount high ((cellRelabel σ) e) = layerIndex m T r + 1

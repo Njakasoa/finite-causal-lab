@@ -1,0 +1,8 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGSingularRegularization.lean:27:4: error: Type mismatch: After simplification, term
+  Tendsto.div tendsto_const_nhds hden
+    (Mathlib.Meta.NormNum.isNat_eq_false (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl false))
+ has type
+  @Tendsto α ℝ ((fun x => L) / fun n => 1 - η n) l (𝓝 L)
+but is expected to have type
+  @Tendsto α ℝ (fun n => L / (1 - η n)) l (𝓝 L)

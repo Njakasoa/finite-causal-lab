@@ -1,0 +1,124 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalRobustTerminal.lean:78:0: error: declaration `DegreeSix.GeneralCausal.robust_rational_budget_minimax_spectral_formula` contains universe level metavariables at the expression
+  ∀ {Ω : Type ?u.60} [inst : MeasurableSpace.{?u.60} Ω] (μ : Measure.{?u.60} Ω)
+    [inst_1 : IsProbabilityMeasure.{?u.60} μ] (τ : MeasurableTester.{?u.60, u, u} T Ω A L) (ρ : Distribution L),
+    tv (measurableSeedPreparationLaw.{?u.60, u, 0, u, u} N μ τ ρ)
+        (measurableSeedPreparationLaw.{?u.60, u, u, u, u} (idealMachine response) μ τ ρ) ≤
+      1 - 1 / GeneralTensor.integerMinimum m T q r ^ T + 1
+in the declaration body
+  fun {T m q r} {L A} [Fintype L] [Fintype A] [MeasurableSpace A] [MeasurableSingletonClass A] [Nonempty L] hm hT hcard
+      response a0 hzero =>
+    Exists.casesOn
+      (exists_rational_machine_near_robust_optimum.{u, ?u.60} hm hT hcard response a0 hzero 1
+        (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+          (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl false)))
+      fun N0
+        (h :
+          RationalMachine N0 ∧
+            measurableSeedWorstCaseError response N0 ≤ 1 - 1 / GeneralTensor.integerMinimum m T q r ^ T + 1 ∧
+              1 / GeneralTensor.integerMinimum m T q r ^ T - 1 ≤ worstConstantSuccess N0 a0 ∧
+                ∀ {Ω : Type ?u.60} [inst_5 : MeasurableSpace.{?u.60} Ω] (μ : Measure.{?u.60} Ω)
+                  [inst_6 : IsProbabilityMeasure.{?u.60} μ] (τ : MeasurableTester.{?u.60, u, u} T Ω A L)
+                  (ρ : Distribution L),
+                  tv (measurableSeedPreparationLaw.{?u.60, u, 0, u, u} N0 μ τ ρ)
+                      (measurableSeedPreparationLaw.{?u.60, u, u, u, u} (idealMachine response) μ τ ρ) ≤
+                    1 - 1 / GeneralTensor.integerMinimum m T q r ^ T + 1) =>
+      And.casesOn h
+        fun hN0
+          (right :
+            measurableSeedWorstCaseError response N0 ≤ 1 - 1 / GeneralTensor.integerMinimum m T q r ^ T + 1 ∧
+              1 / GeneralTensor.integerMinimum m T q r ^ T - 1 ≤ worstConstantSuccess N0 a0 ∧
+                ∀ {Ω : Type ?u.60} [inst_5 : MeasurableSpace.{?u.60} Ω] (μ : Measure.{?u.60} Ω)
+                  [inst_6 : IsProbabilityMeasure.{?u.60} μ] (τ : MeasurableTester.{?u.60, u, u} T Ω A L)
+                  (ρ : Distribution L),
+                  tv (measurableSeedPreparationLaw.{?u.60, u, 0, u, u} N0 μ τ ρ)
+                      (measurableSeedPreparationLaw.{?u.60, u, u, u, u} (idealMachine response) μ τ ρ) ≤
+                    1 - 1 / GeneralTensor.integerMinimum m T q r ^ T + 1) =>
+        And.casesOn right
+          fun left
+            (right :
+              1 / GeneralTensor.integerMinimum m T q r ^ T - 1 ≤ worstConstantSuccess N0 a0 ∧
+                ∀ {Ω : Type ?u.60} [inst_5 : MeasurableSpace.{?u.60} Ω] (μ : Measure.{?u.60} Ω)
+                  [inst_6 : IsProbabilityMeasure.{?u.60} μ] (τ : MeasurableTester.{?u.60, u, u} T Ω A L)
+                  (ρ : Distribution L),
+                  tv (measurableSeedPreparationLaw.{?u.60, u, 0, u, u} N0 μ τ ρ)
+                      (measurableSeedPreparationLaw.{?u.60, u, u, u, u} (idealMachine response) μ τ ρ) ≤
+                    1 - 1 / GeneralTensor.integerMinimum m T q r ^ T + 1) =>
+          And.casesOn right
+            fun left
+              (right :
+                ∀ {Ω : Type ?u.60} [inst_5 : MeasurableSpace.{?u.60} Ω] (μ : Measure.{?u.60} Ω)
+                  [inst_6 : IsProbabilityMeasure.{?u.60} μ] (τ : MeasurableTester.{?u.60, u, u} T Ω A L)
+                  (ρ : Distribution L),
+                  tv (measurableSeedPreparationLaw.{?u.60, u, 0, u, u} N0 μ τ ρ)
+                      (measurableSeedPreparationLaw.{?u.60, u, u, u, u} (idealMachine response) μ τ ρ) ≤
+                    1 - 1 / GeneralTensor.integerMinimum m T q r ^ T + 1) =>
+            have hne :=
+              Exists.intro (measurableSeedWorstCaseError response (↑⟨exactBudgetMachine N0, hN0⟩).snd)
+                (Set.mem_range_self ⟨exactBudgetMachine N0, hN0⟩);
+            have hb :=
+              Exists.intro 0 fun ⦃x⦄ a =>
+                Exists.casesOn a fun w h =>
+                  Subtype.casesOn (motive := fun x_1 =>
+                    (fun B => measurableSeedWorstCaseError response (↑B).snd) x_1 = x → 0 ≤ x) w
+                    (fun B hB h =>
+                      h ▸
+                        id
+                          (Eq.mpr
+                            (id
+                              (congrArg (fun _a => 0 ≤ _a)
+                                (measurable_seed_worst_case_eq_point response B.snd a0
+                                  (Classical.choice inferInstance))))
+                            (worst_case_error_bounds response B.snd a0 (Classical.choice inferInstance)).left))
+                    h;
+            le_antisymm
+              (le_of_forall_pos_le_add fun ε hε =>
+                Exists.casesOn
+                  (exists_rational_machine_near_robust_optimum.{u, ?u.116} hm hT hcard response a0 hzero ε hε)
+                  fun N
+                    (h :
+                      RationalMachine N ∧
+                        measurableSeedWorstCaseError response N ≤ 1 - 1 / GeneralTensor.integerMinimum m T q r ^ T + ε ∧
+                          1 / GeneralTensor.integerMinimum m T q r ^ T - ε ≤ worstConstantSuccess N a0 ∧
+                            ∀ {Ω : Type ?u.116} [inst_5 : MeasurableSpace.{?u.116} Ω] (μ : Measure.{?u.116} Ω)
+                              [inst_6 : IsProbabilityMeasure.{?u.116} μ] (τ : MeasurableTester.{?u.116, u, u} T Ω A L)
+                              (ρ : Distribution L),
+                              tv (measurableSeedPreparationLaw.{?u.116, u, 0, u, u} N μ τ ρ)
+                                  (measurableSeedPreparationLaw.{?u.116, u, u, u, u} (idealMachine response) μ τ ρ) ≤
+                                1 - 1 / GeneralTensor.integerMinimum m T q r ^ T + ε) =>
+                  And.casesOn h
+                    fun hN
+                      (right :
+                        measurableSeedWorstCaseError response N ≤ 1 - 1 / GeneralTensor.integerMinimum m T q r ^ T + ε ∧
+                          1 / GeneralTensor.integerMinimum m T q r ^ T - ε ≤ worstConstantSuccess N a0 ∧
+                            ∀ {Ω : Type ?u.116} [inst_5 : MeasurableSpace.{?u.116} Ω] (μ : Measure.{?u.116} Ω)
+                              [inst_6 : IsProbabilityMeasure.{?u.116} μ] (τ : MeasurableTester.{?u.116, u, u} T Ω A L)
+                              (ρ : Distribution L),
+                              tv (measurableSeedPreparationLaw.{?u.116, u, 0, u, u} N μ τ ρ)
+                                  (measurableSeedPreparationLaw.{?u.116, u, u, u, u} (idealMachine response) μ τ ρ) ≤
+                                1 - 1 / GeneralTensor.integerMinimum m T q r ^ T + ε) =>
+                    And.casesOn right
+                      fun hE
+                        (right :
+                          1 / GeneralTensor.integerMinimum m T q r ^ T - ε ≤ worstConstantSuccess N a0 ∧
+                            ∀ {Ω : Type ?u.116} [inst_5 : MeasurableSpace.{?u.116} Ω] (μ : Measure.{?u.116} Ω)
+                              [inst_6 : IsProbabilityMeasure.{?u.116} μ] (τ : MeasurableTester.{?u.116, u, u} T Ω A L)
+                              (ρ : Distribution L),
+                              tv (measurableSeedPreparationLaw.{?u.116, u, 0, u, u} N μ τ ρ)
+                                  (measurableSeedPreparationLaw.{?u.116, u, u, u, u} (idealMachine response) μ τ ρ) ≤
+                                1 - 1 / GeneralTensor.integerMinimum m T q r ^ T + ε) =>
+                      And.casesOn right
+                        fun left
+                          (right :
+                            ∀ {Ω : Type ?u.116} [inst_5 : MeasurableSpace.{?u.116} Ω] (μ : Measure.{?u.116} Ω)
+                              [inst_6 : IsProbabilityMeasure.{?u.116} μ] (τ : MeasurableTester.{?u.116, u, u} T Ω A L)
+                              (ρ : Distribution L),
+                              tv (measurableSeedPreparationLaw.{?u.116, u, 0, u, u} N μ τ ρ)
+                                  (measurableSeedPreparationLaw.{?u.116, u, u, u, u} (idealMachine response) μ τ ρ) ≤
+                                1 - 1 / GeneralTensor.integerMinimum m T q r ^ T + ε) =>
+                        LE.le.trans (csInf_le hb (Set.mem_range_self ⟨exactBudgetMachine N, hN⟩)) hE)
+              (le_csInf hne fun x a =>
+                Exists.casesOn a fun w h =>
+                  Subtype.casesOn (motive := fun x_1 =>
+                    (fun B => measurableSeedWorstCaseError response (↑B).snd) x_1 = x →
+                      1 - 1 / GeneralTensor.integerMinimum m T q r ^ T ≤ x)
+                    w (fun B hB h => h ▸ spectral_failure_le_measurable_budget_error hm hT hcard response a0 hzero B) h)

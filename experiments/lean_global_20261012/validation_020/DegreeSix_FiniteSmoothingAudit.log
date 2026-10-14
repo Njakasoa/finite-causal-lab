@@ -1,0 +1,376 @@
+@DegreeSix.Blocks.window_energy_nonnegative : ∀ {J : Type u_1} [inst : Fintype J] (q : ℝ) (D : J → ℕ),
+  0 ≤ DegreeSix.Blocks.windowEnergy q D
+@DegreeSix.Blocks.transfer_window_energy : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J] (q : ℝ)
+  {D : J → ℕ} {x y : J},
+  D y + 2 ≤ D x →
+    DegreeSix.Blocks.windowEnergy q (DegreeSix.Blocks.transfer D x y) =
+      DegreeSix.Blocks.windowEnergy q D - 2 * (↑(D x) - ↑(D y) - 1)
+@DegreeSix.Blocks.transfer_window_energy_drop : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J] (q : ℝ)
+  {D : J → ℕ} {x y : J},
+  D y + 2 ≤ D x →
+    DegreeSix.Blocks.windowEnergy q (DegreeSix.Blocks.transfer D x y) + 2 ≤ DegreeSix.Blocks.windowEnergy q D
+@DegreeSix.Blocks.moves_window_energy_le : ∀ {J : Type u_1} {B : Type u_2} [inst : Fintype J] [inst_1 : DecidableEq J]
+  {γ : J → B} {D E : J → ℕ},
+  DegreeSix.Blocks.Moves γ D E → ∀ (q : ℝ), DegreeSix.Blocks.windowEnergy q E ≤ DegreeSix.Blocks.windowEnergy q D
+@DegreeSix.Blocks.degree_window_gap_bound : ∀ {J : Type u_1} (q N : ℕ) (D : J → ℕ),
+  (∀ (r : J), q - N ≤ D r ∧ D r ≤ q + N) → ∀ (x y : J), D x - D y ≤ 2 * N
+@DegreeSix.Blocks.degree_window_coordinate_square : ∀ {J : Type u_1} (q N : ℕ) (D : J → ℕ),
+  (∀ (r : J), q - N ≤ D r ∧ D r ≤ q + N) → ∀ (r : J), (↑(D r) - ↑q) ^ 2 ≤ ↑N ^ 2
+@DegreeSix.Blocks.window_energy_window_bound : ∀ {J : Type u_1} [inst : Fintype J] (q N : ℕ) (D : J → ℕ),
+  (∀ (r : J), q - N ≤ D r ∧ D r ≤ q + N) → DegreeSix.Blocks.windowEnergy (↑q) D ≤ ↑(Fintype.card J) * ↑N ^ 2
+DegreeSix.Tensor.smooth_tensor_nil : ∀ (A : DegreeSix.Tensor.RealTensor), DegreeSix.Tensor.smoothTensor [] A = A
+DegreeSix.Tensor.smooth_tensor_append : ∀ (L K : List DegreeSix.Tensor.SmoothingStep) (A : DegreeSix.Tensor.RealTensor),
+  DegreeSix.Tensor.smoothTensor (L ++ K) A = DegreeSix.Tensor.smoothTensor K (DegreeSix.Tensor.smoothTensor L A)
+DegreeSix.Tensor.smooth_tensor_snoc : ∀ (L : List DegreeSix.Tensor.SmoothingStep) (s : DegreeSix.Tensor.SmoothingStep)
+  (A : DegreeSix.Tensor.RealTensor),
+  DegreeSix.Tensor.smoothTensor (L ++ [s]) A = DegreeSix.Tensor.applySmoothingStep s (DegreeSix.Tensor.smoothTensor L A)
+@DegreeSix.Tensor.smoothing_history_moves : ∀ {D E : DegreeSix.Tensor.DegreeTable}
+  {L : List DegreeSix.Tensor.SmoothingStep},
+  DegreeSix.Tensor.SmoothingHistory D L E → DegreeSix.Blocks.Moves (fun r => r.1) D E
+@DegreeSix.Tensor.smoothing_history_append_transfer : ∀ {D E : DegreeSix.Tensor.DegreeTable}
+  {L : List DegreeSix.Tensor.SmoothingStep},
+  DegreeSix.Tensor.SmoothingHistory D L E →
+    ∀ (t : Fin 3) (i j : DegreeSix.Coupling.Labels),
+      E (t, j) + 2 ≤ E (t, i) → ∃ K, DegreeSix.Tensor.SmoothingHistory D K (DegreeSix.Blocks.transfer E (t, i) (t, j))
+@DegreeSix.Tensor.moves_smoothing_history : ∀ {D E : DegreeSix.Tensor.DegreeTable},
+  DegreeSix.Blocks.Moves (fun r => r.1) D E → ∃ L, DegreeSix.Tensor.SmoothingHistory D L E
+@DegreeSix.Tensor.smoothing_history_length_energy : ∀ {D E : DegreeSix.Tensor.DegreeTable}
+  {L : List DegreeSix.Tensor.SmoothingStep},
+  DegreeSix.Tensor.SmoothingHistory D L E →
+    ∀ (q : ℝ), 2 * ↑L.length + DegreeSix.Blocks.windowEnergy q E ≤ DegreeSix.Blocks.windowEnergy q D
+@DegreeSix.Tensor.smoothing_history_letters_window : ∀ {D E : DegreeSix.Tensor.DegreeTable}
+  {L : List DegreeSix.Tensor.SmoothingStep},
+  DegreeSix.Tensor.SmoothingHistory D L E →
+    ∀ (q N : ℕ),
+      (∀ (r : Fin 3 × DegreeSix.Coupling.Labels), q - N ≤ D r ∧ D r ≤ q + N) → ∀ s ∈ L, 2 ≤ s.gap ∧ s.gap ≤ 2 * N
+@DegreeSix.Tensor.smoothing_history_length_window : ∀ {D E : DegreeSix.Tensor.DegreeTable}
+  {L : List DegreeSix.Tensor.SmoothingStep},
+  DegreeSix.Tensor.SmoothingHistory D L E →
+    ∀ (q N : ℕ), (∀ (r : Fin 3 × DegreeSix.Coupling.Labels), q - N ≤ D r ∧ D r ≤ q + N) → L.length ≤ 24 * N ^ 2
+DegreeSix.Tensor.exists_bounded_balanced_smoothing : ∀ (q N : ℕ) (D : DegreeSix.Tensor.DegreeTable),
+  (∀ (r : Fin 3 × DegreeSix.Coupling.Labels), q - N ≤ D r ∧ D r ≤ q + N) →
+    ∃ E L,
+      DegreeSix.Tensor.SmoothingHistory D L E ∧
+        DegreeSix.Tensor.BalancedDegrees E ∧ L.length ≤ 24 * N ^ 2 ∧ ∀ s ∈ L, 2 ≤ s.gap ∧ s.gap ≤ 2 * N
+DegreeSix.Tensor.smoothing_step_weight : ∀ (s : DegreeSix.Tensor.SmoothingStep),
+  2 ≤ s.gap → 0 ≤ 1 / ↑s.gap ∧ 1 / ↑s.gap ≤ 1
+DegreeSix.Tensor.smoothing_step_norm_le : ∀ (s : DegreeSix.Tensor.SmoothingStep),
+  2 ≤ s.gap →
+    ∀ (A : DegreeSix.Tensor.RealTensor),
+      DegreeSix.Tensor.norm (DegreeSix.Tensor.applySmoothingStep s A) ≤ DegreeSix.Tensor.norm A
+DegreeSix.Tensor.smoothing_step_margins : ∀ (s : DegreeSix.Tensor.SmoothingStep) {D : DegreeSix.Tensor.DegreeTable}
+  {A : DegreeSix.Tensor.RealTensor},
+  DegreeSix.Tensor.HasMargins D A →
+    s.gap = D (s.mode, s.source) - D (s.mode, s.target) →
+      D (s.mode, s.target) + 2 ≤ D (s.mode, s.source) →
+        DegreeSix.Tensor.HasMargins (DegreeSix.Blocks.transfer D (s.mode, s.source) (s.mode, s.target))
+          (DegreeSix.Tensor.applySmoothingStep s A)
+DegreeSix.Tensor.smoothing_step_feasible : ∀ (q : ℕ) (s : DegreeSix.Tensor.SmoothingStep)
+  {D : DegreeSix.Tensor.DegreeTable} {A : DegreeSix.Tensor.RealTensor},
+  A ∈ DegreeSix.Tensor.relaxedDomain q →
+    DegreeSix.Tensor.HasMargins D A →
+      s.gap = D (s.mode, s.source) - D (s.mode, s.target) →
+        D (s.mode, s.target) + 2 ≤ D (s.mode, s.source) →
+          DegreeSix.Tensor.applySmoothingStep s A ∈ DegreeSix.Tensor.relaxedDomain q ∧
+            DegreeSix.Tensor.HasMargins (DegreeSix.Blocks.transfer D (s.mode, s.source) (s.mode, s.target))
+                (DegreeSix.Tensor.applySmoothingStep s A) ∧
+              DegreeSix.Tensor.norm (DegreeSix.Tensor.applySmoothingStep s A) ≤ DegreeSix.Tensor.norm A
+@DegreeSix.Tensor.smoothing_history_realizes : ∀ {D E : DegreeSix.Tensor.DegreeTable}
+  {L : List DegreeSix.Tensor.SmoothingStep},
+  DegreeSix.Tensor.SmoothingHistory D L E →
+    ∀ (q : ℕ) {A : DegreeSix.Tensor.RealTensor},
+      A ∈ DegreeSix.Tensor.relaxedDomain q →
+        DegreeSix.Tensor.HasMargins D A →
+          DegreeSix.Tensor.smoothTensor L A ∈ DegreeSix.Tensor.relaxedDomain q ∧
+            DegreeSix.Tensor.HasMargins E (DegreeSix.Tensor.smoothTensor L A) ∧
+              DegreeSix.Tensor.norm (DegreeSix.Tensor.smoothTensor L A) ≤ DegreeSix.Tensor.norm A
+DegreeSix.Tensor.exists_bounded_two_level_smoothing : ∀ (q N : ℕ) {A : DegreeSix.Tensor.RealTensor}
+  {D : DegreeSix.Tensor.DegreeTable},
+  A ∈ DegreeSix.Tensor.relaxedDomain q →
+    DegreeSix.Tensor.HasMargins D A →
+      (∀ (r : Fin 3 × DegreeSix.Coupling.Labels), q - N ≤ D r ∧ D r ≤ q + N) →
+        ∃ E L,
+          DegreeSix.Tensor.SmoothingHistory D L E ∧
+            L.length ≤ 24 * N ^ 2 ∧
+              (∀ s ∈ L, 2 ≤ s.gap ∧ s.gap ≤ 2 * N) ∧
+                DegreeSix.Tensor.smoothTensor L A ∈ DegreeSix.Tensor.relaxedDomain q ∧
+                  DegreeSix.Tensor.HasMargins E (DegreeSix.Tensor.smoothTensor L A) ∧
+                    DegreeSix.Tensor.norm (DegreeSix.Tensor.smoothTensor L A) ≤ DegreeSix.Tensor.norm A ∧
+                      DegreeSix.Tensor.BalancedDegrees E ∧
+                        (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), q ≤ E (t, i) ∧ E (t, i) ≤ q + 1) ∧
+                          ∀ (t : Fin 3), {i | E (t, i) = q}.card = 6 ∧ {i | E (t, i) = q + 1}.card = 10
+DegreeSix.Tensor.boundedSmoothingStepFinite : ∀ (N : ℕ), Finite (DegreeSix.Tensor.BoundedSmoothingStep N)
+DegreeSix.Tensor.bounded_smoothing_words_finite : ∀ (N : ℕ), (DegreeSix.Tensor.boundedSmoothingWords N).Finite
+@DegreeSix.Tensor.smoothing_history_mem_words : ∀ {D E : DegreeSix.Tensor.DegreeTable}
+  {L : List DegreeSix.Tensor.SmoothingStep},
+  DegreeSix.Tensor.SmoothingHistory D L E →
+    ∀ (q N : ℕ),
+      (∀ (r : Fin 3 × DegreeSix.Coupling.Labels), q - N ≤ D r ∧ D r ≤ q + N) →
+        L ∈ DegreeSix.Tensor.boundedSmoothingWords N
+DegreeSix.Tensor.finite_smoothing_operators_finite : ∀ (N : ℕ), (DegreeSix.Tensor.finiteSmoothingOperators N).Finite
+@DegreeSix.Tensor.smoothing_history_operator_mem : ∀ {D E : DegreeSix.Tensor.DegreeTable}
+  {L : List DegreeSix.Tensor.SmoothingStep},
+  DegreeSix.Tensor.SmoothingHistory D L E →
+    ∀ (q N : ℕ),
+      (∀ (r : Fin 3 × DegreeSix.Coupling.Labels), q - N ≤ D r ∧ D r ≤ q + N) →
+        DegreeSix.Tensor.smoothTensor L ∈ DegreeSix.Tensor.finiteSmoothingOperators N
+DegreeSix.Tensor.degree_window_of_square_bound : ∀ (q N : ℕ) (D : DegreeSix.Tensor.DegreeTable),
+  ∀ C < ↑N,
+    (∀ (r : Fin 3 × DegreeSix.Coupling.Labels), (↑(D r) - ↑q) ^ 2 ≤ C) →
+      ∀ (r : Fin 3 × DegreeSix.Coupling.Labels), q - (N + 1) ≤ D r ∧ D r ≤ q + (N + 1)
+DegreeSix.Tensor.near_integer_finite_smoothing : ∀ (K : ℝ),
+  0 ≤ K →
+    ∃ N,
+      ∀ (q : ℕ),
+        6 ≤ q →
+          ∀ A ∈ DegreeSix.Tensor.integerDomain q,
+            DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor A) - DegreeSix.Tensor.relaxedMinimum q ≤ K / ↑q ^ 3 →
+              ∃ E,
+                ∃ L ∈ DegreeSix.Tensor.boundedSmoothingWords N,
+                  DegreeSix.Tensor.SmoothingHistory (fun r => DegreeSix.Tensor.naturalMargin A r.1 r.2) L E ∧
+                    DegreeSix.Tensor.smoothTensor L ∈ DegreeSix.Tensor.finiteSmoothingOperators N ∧
+                      DegreeSix.Tensor.smoothTensor L (DegreeSix.Tensor.castTensor A) ∈
+                          DegreeSix.Tensor.relaxedDomain q ∧
+                        DegreeSix.Tensor.HasMargins E
+                            (DegreeSix.Tensor.smoothTensor L (DegreeSix.Tensor.castTensor A)) ∧
+                          DegreeSix.Tensor.norm (DegreeSix.Tensor.smoothTensor L (DegreeSix.Tensor.castTensor A)) ≤
+                              DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor A) ∧
+                            DegreeSix.Tensor.BalancedDegrees E ∧
+                              (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), q ≤ E (t, i) ∧ E (t, i) ≤ q + 1) ∧
+                                ∀ (t : Fin 3), {i | E (t, i) = q}.card = 6 ∧ {i | E (t, i) = q + 1}.card = 10
+DegreeSix.Tensor.cubic_mix_defect : ∀ (a x y : ℝ),
+  (1 - a) * x ^ 3 + a * y ^ 3 - ((1 - a) * x + a * y) ^ 3 = a * (1 - a) * (x - y) ^ 2 * ((2 - a) * x + (1 + a) * y)
+@DegreeSix.Tensor.cubic_mix_le : ∀ {a x y : ℝ},
+  0 ≤ a → a ≤ 1 → 0 ≤ x → 0 ≤ y → ((1 - a) * x + a * y) ^ 3 ≤ (1 - a) * x ^ 3 + a * y ^ 3
+@DegreeSix.Tensor.cubic_mix_defect_lower : ∀ {a x y b : ℝ},
+  0 ≤ a →
+    a ≤ 1 → b ≤ x → b ≤ y → 3 * b * a * (1 - a) * (x - y) ^ 2 ≤ (1 - a) * x ^ 3 + a * y ^ 3 - ((1 - a) * x + a * y) ^ 3
+DegreeSix.Tensor.swap_relabel_involution : ∀ (t : Fin 3) (i j : DegreeSix.Coupling.Labels)
+  (p : DegreeSix.Coupling.Potential),
+  DegreeSix.Coupling.relabelProfile (DegreeSix.Partitions.swapLabels t i j)
+      (DegreeSix.Coupling.relabelProfile (DegreeSix.Partitions.swapLabels t i j) p) =
+    p
+DegreeSix.Tensor.evaluate_swapped : ∀ (t : Fin 3) (i j : DegreeSix.Coupling.Labels) (A : DegreeSix.Tensor.RealTensor)
+  (p : DegreeSix.Coupling.Potential),
+  DegreeSix.Tensor.evaluate (DegreeSix.Tensor.permuteTensor (DegreeSix.Partitions.swapLabels t i j) A) p =
+    DegreeSix.Tensor.evaluate A (DegreeSix.Coupling.relabelProfile (DegreeSix.Partitions.swapLabels t i j) p)
+DegreeSix.Tensor.evaluate_mix : ∀ (a : ℝ) (A B : DegreeSix.Tensor.RealTensor) (p : DegreeSix.Coupling.Potential),
+  DegreeSix.Tensor.evaluate (DegreeSix.Tensor.mixTensor a A B) p =
+    (1 - a) * DegreeSix.Tensor.evaluate A p + a * DegreeSix.Tensor.evaluate B p
+DegreeSix.Tensor.smoothing_profile_product : ∀ (s : DegreeSix.Tensor.SmoothingStep) (p : DegreeSix.Coupling.Potential)
+  (e : DegreeSix.Tensor.Cell),
+  DegreeSix.Tensor.applySmoothingProfile s p 0 e.1 * DegreeSix.Tensor.applySmoothingProfile s p 1 e.2.1 *
+      DegreeSix.Tensor.applySmoothingProfile s p 2 e.2.2 =
+    (1 - 1 / ↑s.gap) * (p 0 e.1 * p 1 e.2.1 * p 2 e.2.2) +
+      1 / ↑s.gap *
+        (DegreeSix.Coupling.relabelProfile (DegreeSix.Partitions.swapLabels s.mode s.source s.target) p 0 e.1 *
+            DegreeSix.Coupling.relabelProfile (DegreeSix.Partitions.swapLabels s.mode s.source s.target) p 1 e.2.1 *
+          DegreeSix.Coupling.relabelProfile (DegreeSix.Partitions.swapLabels s.mode s.source s.target) p 2 e.2.2)
+DegreeSix.Tensor.evaluate_smoothing_step : ∀ (s : DegreeSix.Tensor.SmoothingStep) (A : DegreeSix.Tensor.RealTensor)
+  (p : DegreeSix.Coupling.Potential),
+  DegreeSix.Tensor.evaluate (DegreeSix.Tensor.applySmoothingStep s A) p =
+    DegreeSix.Tensor.evaluate A (DegreeSix.Tensor.applySmoothingProfile s p)
+DegreeSix.Tensor.evaluate_smoothing_word : ∀ (L : List DegreeSix.Tensor.SmoothingStep) (A : DegreeSix.Tensor.RealTensor)
+  (p : DegreeSix.Coupling.Potential),
+  DegreeSix.Tensor.evaluate (DegreeSix.Tensor.smoothTensor L A) p =
+    DegreeSix.Tensor.evaluate A (DegreeSix.Tensor.smoothingProfile L p)
+DegreeSix.Tensor.smoothing_profile_step_nonnegative : ∀ (s : DegreeSix.Tensor.SmoothingStep),
+  2 ≤ s.gap →
+    ∀ {p : DegreeSix.Coupling.Potential},
+      (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), 0 ≤ p t i) →
+        ∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), 0 ≤ DegreeSix.Tensor.applySmoothingProfile s p t i
+DegreeSix.Tensor.smoothing_profile_step_cubes_le : ∀ (s : DegreeSix.Tensor.SmoothingStep),
+  2 ≤ s.gap →
+    ∀ {p : DegreeSix.Coupling.Potential},
+      (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), 0 ≤ p t i) →
+        ∀ (t : Fin 3), ∑ i, DegreeSix.Tensor.applySmoothingProfile s p t i ^ 3 ≤ ∑ i, p t i ^ 3
+DegreeSix.Tensor.smoothing_profile_contraction : ∀ (L : List DegreeSix.Tensor.SmoothingStep),
+  (∀ s ∈ L, 2 ≤ s.gap) →
+    ∀ {p : DegreeSix.Coupling.Potential},
+      (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), 0 ≤ p t i) →
+        (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), 0 ≤ DegreeSix.Tensor.smoothingProfile L p t i) ∧
+          ∀ (t : Fin 3), ∑ i, DegreeSix.Tensor.smoothingProfile L p t i ^ 3 ≤ ∑ i, p t i ^ 3
+DegreeSix.Tensor.smoothing_unit_profile_subunit : ∀ (L : List DegreeSix.Tensor.SmoothingStep),
+  (∀ s ∈ L, 2 ≤ s.gap) →
+    ∀ {p : DegreeSix.Coupling.Potential},
+      p ∈ DegreeSix.Tensor.unitDomain →
+        (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), 0 ≤ DegreeSix.Tensor.smoothingProfile L p t i) ∧
+          ∀ (t : Fin 3), ∑ i, DegreeSix.Tensor.smoothingProfile L p t i ^ 3 ≤ 1
+DegreeSix.Tensor.smoothing_step_matrix_nonnegative : ∀ (s : DegreeSix.Tensor.SmoothingStep),
+  2 ≤ s.gap → ∀ (r : Fin 3) (i j : DegreeSix.Coupling.Labels), 0 ≤ DegreeSix.Tensor.smoothingStepMatrix s r i j
+DegreeSix.Tensor.smoothing_step_matrix_rows : ∀ (s : DegreeSix.Tensor.SmoothingStep) (r : Fin 3)
+  (i : DegreeSix.Coupling.Labels), ∑ j, DegreeSix.Tensor.smoothingStepMatrix s r i j = 1
+DegreeSix.Tensor.smoothing_step_matrix_columns : ∀ (s : DegreeSix.Tensor.SmoothingStep) (r : Fin 3)
+  (j : DegreeSix.Coupling.Labels), ∑ i, DegreeSix.Tensor.smoothingStepMatrix s r i j = 1
+DegreeSix.Tensor.smoothing_step_matrix_action : ∀ (s : DegreeSix.Tensor.SmoothingStep)
+  (p : DegreeSix.Coupling.Potential) (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+  DegreeSix.Tensor.applySmoothingProfile s p r i = ∑ j, DegreeSix.Tensor.smoothingStepMatrix s r i j * p r j
+DegreeSix.Tensor.smoothing_matrices_bistochastic : ∀ (L : List DegreeSix.Tensor.SmoothingStep),
+  (∀ s ∈ L, 2 ≤ s.gap) → DegreeSix.Tensor.DoublyStochastic (DegreeSix.Tensor.smoothingMatrices L)
+DegreeSix.Tensor.smoothing_matrices_action : ∀ (L : List DegreeSix.Tensor.SmoothingStep)
+  (p : DegreeSix.Coupling.Potential) (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+  DegreeSix.Tensor.smoothingProfile L p r i = ∑ j, DegreeSix.Tensor.smoothingMatrices L r i j * p r j
+DegreeSix.Tensor.finite_smoothing_matrices_finite : ∀ (N : ℕ), (DegreeSix.Tensor.finiteSmoothingMatrices N).Finite
+@DegreeSix.Tensor.smoothing_history_matrices_mem : ∀ {D E : DegreeSix.Tensor.DegreeTable}
+  {L : List DegreeSix.Tensor.SmoothingStep},
+  DegreeSix.Tensor.SmoothingHistory D L E →
+    ∀ (q N : ℕ),
+      (∀ (r : Fin 3 × DegreeSix.Coupling.Labels), q - N ≤ D r ∧ D r ≤ q + N) →
+        DegreeSix.Tensor.smoothingMatrices L ∈ DegreeSix.Tensor.finiteSmoothingMatrices N
+DegreeSix.Tensor.finite_smoothing_matrix_positive_floor : ∀ (N : ℕ),
+  ∃ η,
+    0 < η ∧
+      ∀ P ∈ DegreeSix.Tensor.finiteSmoothingMatrices N,
+        ∀ (r : Fin 3) (i j : DegreeSix.Coupling.Labels), 0 < P r i j → η ≤ P r i j
+@DegreeSix.Tensor.weighted_mean_lower : ∀ {J : Type u_1} [inst : Fintype J] (w x : J → ℝ),
+  ∑ i, w i = 1 → (∀ (i : J), 0 ≤ w i) → ∀ {b : ℝ}, (∀ (i : J), b ≤ x i) → b ≤ DegreeSix.Tensor.weightedMean w x
+@DegreeSix.Tensor.weighted_variance_identity : ∀ {J : Type u_1} [inst : Fintype J] (w x : J → ℝ),
+  ∑ i, w i = 1 → DegreeSix.Tensor.weightedVariance w x = ∑ i, w i * x i ^ 2 - DegreeSix.Tensor.weightedMean w x ^ 2
+@DegreeSix.Tensor.weighted_cubic_defect : ∀ {J : Type u_1} [inst : Fintype J] (w x : J → ℝ),
+  ∑ i, w i = 1 →
+    ∑ i, w i * x i ^ 3 - DegreeSix.Tensor.weightedMean w x ^ 3 =
+      ∑ i, w i * (x i - DegreeSix.Tensor.weightedMean w x) ^ 2 * (x i + 2 * DegreeSix.Tensor.weightedMean w x)
+@DegreeSix.Tensor.weighted_cubic_defect_lower : ∀ {J : Type u_1} [inst : Fintype J] (w x : J → ℝ),
+  ∑ i, w i = 1 →
+    (∀ (i : J), 0 ≤ w i) →
+      ∀ {b : ℝ},
+        (∀ (i : J), b ≤ x i) →
+          3 * b * DegreeSix.Tensor.weightedVariance w x ≤ ∑ i, w i * x i ^ 3 - DegreeSix.Tensor.weightedMean w x ^ 3
+@DegreeSix.Tensor.pairwise_variance_identity : ∀ {J : Type u_1} [inst : Fintype J] (w x : J → ℝ),
+  ∑ i, w i = 1 → ∑ i, ∑ j, w i * w j * (x i - x j) ^ 2 = 2 * DegreeSix.Tensor.weightedVariance w x
+@DegreeSix.Tensor.weighted_cubic_pair_defect_lower : ∀ {J : Type u_1} [inst : Fintype J] (w x : J → ℝ),
+  ∑ i, w i = 1 →
+    (∀ (i : J), 0 ≤ w i) →
+      ∀ {b : ℝ},
+        0 ≤ b →
+          (∀ (i : J), b ≤ x i) →
+            ∀ (i j : J),
+              3 * b / 2 * w i * w j * (x i - x j) ^ 2 ≤ ∑ i, w i * x i ^ 3 - DegreeSix.Tensor.weightedMean w x ^ 3
+DegreeSix.Tensor.matrix_profile_smoothing : ∀ (L : List DegreeSix.Tensor.SmoothingStep)
+  (p : DegreeSix.Coupling.Potential),
+  DegreeSix.Tensor.matrixProfile (DegreeSix.Tensor.smoothingMatrices L) p = DegreeSix.Tensor.smoothingProfile L p
+DegreeSix.Tensor.stochastic_cubic_total_defect : ∀ (P : DegreeSix.Tensor.ProfileMatrices),
+  DegreeSix.Tensor.DoublyStochastic P →
+    ∀ (p : DegreeSix.Coupling.Potential) (r : Fin 3),
+      ∑ j, p r j ^ 3 - ∑ i, DegreeSix.Tensor.matrixProfile P p r i ^ 3 =
+        ∑ i, (∑ j, P r i j * p r j ^ 3 - DegreeSix.Tensor.weightedMean (P r i) (p r) ^ 3)
+DegreeSix.Tensor.stochastic_cubic_pair_defect_lower : ∀ (P : DegreeSix.Tensor.ProfileMatrices),
+  DegreeSix.Tensor.DoublyStochastic P →
+    ∀ (p : DegreeSix.Coupling.Potential) {b : ℝ},
+      0 ≤ b →
+        (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), b ≤ p t i) →
+          ∀ (r : Fin 3) (i j k : DegreeSix.Coupling.Labels),
+            3 * b / 2 * P r i j * P r i k * (p r j - p r k) ^ 2 ≤
+              ∑ j, p r j ^ 3 - ∑ i, DegreeSix.Tensor.matrixProfile P p r i ^ 3
+DegreeSix.Tensor.stochastic_cubic_positive_floor_defect : ∀ (P : DegreeSix.Tensor.ProfileMatrices),
+  DegreeSix.Tensor.DoublyStochastic P →
+    ∀ (p : DegreeSix.Coupling.Potential) {b η : ℝ},
+      0 ≤ b →
+        0 ≤ η →
+          (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), b ≤ p t i) →
+            ∀ (r : Fin 3) (i j k : DegreeSix.Coupling.Labels),
+              η ≤ P r i j →
+                η ≤ P r i k →
+                  3 * b / 2 * η ^ 2 * (p r j - p r k) ^ 2 ≤
+                    ∑ j, p r j ^ 3 - ∑ i, DegreeSix.Tensor.matrixProfile P p r i ^ 3
+DegreeSix.Tensor.balanced_scalar_evaluate_lower : ∀ (q : ℕ) {A : DegreeSix.Tensor.RealTensor},
+  A ∈ DegreeSix.Tensor.relaxedDomain q →
+    ∀ {D : DegreeSix.Tensor.DegreeTable},
+      DegreeSix.Tensor.HasMargins D A →
+        DegreeSix.Tensor.BalancedDegrees D →
+          ∀ {t : ℝ},
+            0 ≤ t →
+              DegreeSix.Tensor.scalarQuotient (↑q) t ≤
+                DegreeSix.Tensor.evaluate A (DegreeSix.Tensor.twoLevelProfile (DegreeSix.Tensor.degreeHigh q D) t)
+DegreeSix.Tensor.smoothing_scalar_test : ∀ (q : ℕ),
+  6 ≤ q →
+    ∀ {D E : DegreeSix.Tensor.DegreeTable} {L : List DegreeSix.Tensor.SmoothingStep},
+      DegreeSix.Tensor.SmoothingHistory D L E →
+        ∀ {A : DegreeSix.Tensor.RealTensor},
+          A ∈ DegreeSix.Tensor.relaxedDomain q →
+            DegreeSix.Tensor.HasMargins D A →
+              DegreeSix.Tensor.BalancedDegrees E →
+                DegreeSix.Tensor.relaxedMinimum q ≤
+                  DegreeSix.Tensor.evaluate A
+                    (DegreeSix.Tensor.smoothingProfile L
+                      (DegreeSix.Tensor.twoLevelProfile (DegreeSix.Tensor.degreeHigh q E)
+                        (DegreeSix.Tensor.scalarParameter q)))
+DegreeSix.Tensor.smoothing_scalar_test_matrix : ∀ (q : ℕ),
+  6 ≤ q →
+    ∀ {D E : DegreeSix.Tensor.DegreeTable} {L : List DegreeSix.Tensor.SmoothingStep},
+      DegreeSix.Tensor.SmoothingHistory D L E →
+        ∀ {A : DegreeSix.Tensor.RealTensor},
+          A ∈ DegreeSix.Tensor.relaxedDomain q →
+            DegreeSix.Tensor.HasMargins D A →
+              DegreeSix.Tensor.BalancedDegrees E →
+                DegreeSix.Tensor.relaxedMinimum q ≤
+                  DegreeSix.Tensor.evaluate A fun r i =>
+                    ∑ j,
+                      DegreeSix.Tensor.smoothingMatrices L r i j *
+                        DegreeSix.Tensor.twoLevelProfile (DegreeSix.Tensor.degreeHigh q E)
+                          (DegreeSix.Tensor.scalarParameter q) r j
+'DegreeSix.Blocks.window_energy_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Blocks.transfer_window_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Blocks.transfer_window_energy_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Blocks.moves_window_energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Blocks.degree_window_gap_bound' depends on axioms: [propext, Quot.sound]
+'DegreeSix.Blocks.degree_window_coordinate_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Blocks.window_energy_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smooth_tensor_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smooth_tensor_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smooth_tensor_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_history_moves' does not depend on any axioms
+'DegreeSix.Tensor.smoothing_history_append_transfer' does not depend on any axioms
+'DegreeSix.Tensor.moves_smoothing_history' does not depend on any axioms
+'DegreeSix.Tensor.smoothing_history_length_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_history_letters_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_history_length_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.exists_bounded_balanced_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_step_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_step_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_step_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_step_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_history_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.exists_bounded_two_level_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.boundedSmoothingStepFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.bounded_smoothing_words_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_history_mem_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.finite_smoothing_operators_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_history_operator_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.degree_window_of_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.near_integer_finite_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.cubic_mix_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.cubic_mix_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.cubic_mix_defect_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.swap_relabel_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.evaluate_swapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.evaluate_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_profile_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.evaluate_smoothing_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.evaluate_smoothing_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_profile_step_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_profile_step_cubes_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_profile_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_unit_profile_subunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_step_matrix_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_step_matrix_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_step_matrix_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_step_matrix_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_matrices_bistochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_matrices_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.finite_smoothing_matrices_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_history_matrices_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.finite_smoothing_matrix_positive_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.weighted_mean_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.weighted_variance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.weighted_cubic_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.weighted_cubic_defect_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.pairwise_variance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.weighted_cubic_pair_defect_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.matrix_profile_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.stochastic_cubic_total_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.stochastic_cubic_pair_defect_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.stochastic_cubic_positive_floor_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.balanced_scalar_evaluate_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_scalar_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_scalar_test_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,127 @@
+{
+  "date": "2026-10-13",
+  "status": "PARTIAL_CORRESPONDENCE_NOT_CLAIM_CLOSURE",
+  "registry_sha256_at_read": "f5d3f117e3c7403b1a832193213cda546626c0f6e7bae14731774f543fe23459",
+  "scientific_claims_unchanged": 262,
+  "external_primary_sources_newly_read": false,
+  "novelty_established": false,
+  "replay": "experiments/lean_global_20261012/validation_025/verification.json",
+  "replay_accepted": true,
+  "full_historical_claims_closed": false,
+  "goal_complete": false,
+  "items": [
+    {
+      "id": "FCL-073",
+      "original_claim": {
+        "id": "FCL-073",
+        "statement": "Dans FCL-072, les degrés de chaque couche de tous les minimiseurs diffèrent d'au plus une constante des degrés GH ; leurs profils CENTRES appartiennent à un ensemble fini indépendant de q. Pour le succès robuste optimal s_q=M_q^(-T), on a 0<=lambda_q^(-T)−s_q=O(q^(-(T+4))) et 0<=1−s_q/lambda_q^(-T)=O(q^(-4)). De plus M_q=q+r/m+g^2/(2Vq)+O(q^(-2)), avec p=r/m,beta=Tp−floor(Tp),g=Tp(1−p),V=T^2p(1−p)−beta(1−beta)>0.",
+        "hypotheses": "m,T,r fixés et q assez grand. UN encodeur et UN transducteur communs à TOUTES les préparations et politiques modulaires adaptatives, action avant observation, m états persistants avant/après émission, temps externe, aucune graine persistante extérieure. Les profils absolus croissent avec q ; la finitude des profils centrés ne borne pas le nombre de tenseurs par profil. Le succès concerne les probabilités optimisées, avec approximants rationnels possibles, sans atteinte rationnelle générale affirmée.",
+        "dependencies": [
+          "FCL-071",
+          "FCL-072",
+          "FCL-031",
+          "Gradient exact des écarts de degrés et perturbation de taille g_v/(Hq)",
+          "Réseau rationnel à dénominateur fixe",
+          "Taylor de GH et théorème des accroissements finis pour x^(-T)"
+        ],
+        "status": [
+          "démontré analytiquement",
+          "compléments relus indépendamment",
+          "constantes asymptotiques à paramètres fixés",
+          "aucune formalisation compilée"
+        ],
+        "evidence": [
+          "proofs/eventual_layer_counterexamples.md",
+          "proofs/eventual_integer_structure.md",
+          "proofs/eventual_layer_independent_notes.md",
+          "literature/round15.md"
+        ],
+        "novelty": "Conséquences analytiques du contrôle de l'écart entier ; aucune constante exacte universelle du terme q^(-3) ni priorité scientifique n'est annoncée. L'exemple à horizon croissant d'EL exclut une extrapolation uniforme."
+      },
+      "status": "PARTIAL_CORRESPONDENCE_NOT_CLAIM_CLOSURE",
+      "lean_theorems": [
+        "DegreeSix.Tensor.probability_objective_third_fderiv",
+        "DegreeSix.Tensor.probability_third_mass_bound",
+        "DegreeSix.Tensor.reference_hessian_laplace_limit"
+      ],
+      "compiled_scope": "D6 probability calculus at positive points, true third derivatives and compact-interior bounds, constructed-reference Hessian-Laplacian limit with singular cell limits admitted. The D6 true coordinate gradient, explicit Hessian matrix and their constructed-reference limits are accepted in the full frozen replay validation_024. Actual D6 admissible-segment Taylor, constructed trial/maximizer remainder decay and true fixed-trial energy limit are accepted in validation_025 and its verified compilation chain.",
+      "open_scope": [
+        "General m,T,r and all congruence classes.",
+        "General-parameter admissibility, derivative and Taylor correspondence beyond the D6 specialization.",
+        "Other historical rigidity, field and arithmetic conclusions; complete claim formalization."
+      ],
+      "coordinate_extension_theorems": [
+        "DegreeSix.Tensor.central_reference_residual_coordinate",
+        "DegreeSix.Tensor.reference_residual_coordinate_limit",
+        "DegreeSix.Tensor.probability_second_coordinate_formula",
+        "DegreeSix.Tensor.reference_hessian_coordinate_limit"
+      ],
+      "taylor_extension_theorems": [
+        "DegreeSix.Tensor.probability_simplex_taylor_bound",
+        "DegreeSix.Tensor.central_maximizer_taylor_remainder_limit",
+        "DegreeSix.Tensor.reference_trial_taylor_remainder_limit",
+        "DegreeSix.Tensor.reference_trial_value_limit",
+        "DegreeSix.Tensor.reference_trial_energy_limit"
+      ]
+    },
+    {
+      "id": "FCL-075",
+      "original_claim": {
+        "id": "FCL-075",
+        "statement": "Pour chaque m>=2,T>=2,0<r<m fixés, n=mq+r, il existe une période explicite suffisante P0 telle que q^3(M_q−lambda_q) converge dans chaque classe s modulo P0 vers C_s=min_delta min_B Phi(B,delta). Les profils delta appartiennent à une liste finie bornée explicitement et possèdent une graine entière dans la classe ; B fixe les degrés limites de chaque couche. Phi=sup_(x dans U){−c delta·x/T−m x^t L_B x/(2T^2)}, où U impose une somme nulle par mode et c=lim q(z_q−1). Elle vaut c^2 delta^t(L_B|U)^dagger delta/(2m) sous condition d'image, +infini sinon. C_s est nul dans les classes d'atteinte GH et strictement positif dans les autres. Pour le succès optimisé s_q=M_q^(-T), les déficits relatif et absolu, multipliés respectivement par q^4 et q^(T+4), convergent vers T C_s dans les classes obstructives.",
+        "hypotheses": "m,T,r sont fixés avant q ; norme multilinéaire lT et cellules entières non négatives avec multiplicité. EC, ES et EL imposent la structure aux minimiseurs globaux et bornent leurs profils. Aucune connexité initiale n'est supposée. La période n'est pas minimale et une limite unique sans restriction de classe n'est pas affirmée. UN encodeur et UN transducteur servent toutes préparations et politiques adaptatives, action avant observation, m états persistants, temps externe, aucune graine persistante extérieure ; probabilités optimisées réelles et approximants rationnels.",
+        "dependencies": [
+          "FCL-061",
+          "FCL-071",
+          "FCL-072",
+          "FCL-073",
+          "Taylor tangent, liminf universel et coercivité AM–GM sur supports connectés",
+          "Récupération entière par graine et incréments sur toute classe",
+          "Régularisation des Laplaciens singuliers et rationalisation intérieure"
+        ],
+        "status": [
+          "démontré analytiquement par classe arithmétique",
+          "relectures indépendantes",
+          "aucune formalisation compilée"
+        ],
+        "evidence": [
+          "proofs/integer_gap_limit.md",
+          "proofs/integer_gap_variational_construction.md",
+          "proofs/integer_gap_variational_counterexamples.md",
+          "proofs/integer_gap_limit_review.md",
+          "literature/round16.md"
+        ],
+        "novelty": "Faisabilité périodique déjà couverte par Ginsburg–Spanier ; programme continu à profil fixé couvert par la c-optimalité contrainte de Sagnol. L'identification à la limite entière reste une contribution candidate ; ni priorité ni importance majeure établies par l'audit borné."
+      },
+      "status": "PARTIAL_CORRESPONDENCE_NOT_CLAIM_CLOSURE",
+      "lean_theorems": [
+        "DegreeSix.Tensor.probability_objective_third_fderiv",
+        "DegreeSix.Tensor.probability_third_mass_bound",
+        "DegreeSix.Tensor.reference_hessian_laplace_limit"
+      ],
+      "compiled_scope": "D6 probability calculus at positive points, true third derivatives and compact-interior bounds, constructed-reference Hessian-Laplacian limit with singular cell limits admitted. The D6 true coordinate gradient, explicit Hessian matrix and their constructed-reference limits are accepted in the full frozen replay validation_024. Actual D6 admissible-segment Taylor, constructed trial/maximizer remainder decay and true fixed-trial energy limit are accepted in validation_025 and its verified compilation chain.",
+      "open_scope": [
+        "General m,T,r and all congruence classes.",
+        "General-parameter admissibility, derivative and Taylor correspondence beyond the D6 specialization.",
+        "Other historical rigidity, field and arithmetic conclusions; complete claim formalization."
+      ],
+      "coordinate_extension_theorems": [
+        "DegreeSix.Tensor.central_reference_residual_coordinate",
+        "DegreeSix.Tensor.reference_residual_coordinate_limit",
+        "DegreeSix.Tensor.probability_second_coordinate_formula",
+        "DegreeSix.Tensor.reference_hessian_coordinate_limit"
+      ],
+      "taylor_extension_theorems": [
+        "DegreeSix.Tensor.probability_simplex_taylor_bound",
+        "DegreeSix.Tensor.central_maximizer_taylor_remainder_limit",
+        "DegreeSix.Tensor.reference_trial_taylor_remainder_limit",
+        "DegreeSix.Tensor.reference_trial_value_limit",
+        "DegreeSix.Tensor.reference_trial_energy_limit"
+      ]
+    }
+  ],
+  "prior_correspondence": "experiments/lean_global_20261012/coordinate_historical_correspondence_20261013.json",
+  "prior_correspondence_sha256": "de159c30ca1e2965cf7548ac120ec7bd0cdbd0c9cc81c8186e67b0b1275cc161",
+  "replay_sha256": "7903349ef56fb1a85737765f8712d1a9f64f7c9d473a7b4d5609c79adc618b28",
+  "verification_kind": "PRESERVED_CERTIFIED_BASELINE_AND_FRESH_EXTENSION_REPLAY"
+}

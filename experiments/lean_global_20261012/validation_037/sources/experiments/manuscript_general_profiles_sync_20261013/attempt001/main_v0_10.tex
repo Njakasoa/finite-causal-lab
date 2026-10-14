@@ -1,0 +1,980 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{booktabs,longtable,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Théorème}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemme}
+\newtheorem{corollary}[theorem]{Corollaire}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remarque}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\dd}{\delta}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\Gm}{\frac{2025}{524288}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\lcm}{ppcm}
+\title{Une constante asymptotique de degré six\\pour des tenseurs entiers et la simulation à mémoire finie}
+\author{Version de travail locale 0.10-local}
+\date{13 octobre 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Nous étudions le minimum d'une norme multilinéaire sur les tenseurs entiers non négatifs de format $16^3$ et de masse $16q+10$. En le comparant à la relaxation réelle qui conserve des marges entières, nous obtenons, dans la classe $q\equiv7\pmod {45}$, un écart équivalent à $Cq^{-3}$, où $C$ est un nombre algébrique de degré exactement six. Un couplage et un potentiel explicites certifient la valeur du problème limite, y compris contre les concurrents non invariants. Le degré de la valeur est vérifié séparément de celui du paramètre du couplage. Nous en déduisons une obstruction aux couplages limites rationnels, une séparation quantitative à dénominateur fixé et l'absence de toute partie infinie semilinéaire du graphe des tenseurs exactement optimaux. Une réduction opérationnelle interprète ces résultats pour un simulateur à seize états et trois tours, commun à toutes les préparations et politiques adaptatives. Les méthodes spectrales, coniques et de degré algébrique employées ont des antécédents identifiés. L'antériorité de leur réalisation dans cette famille précise reste à établir au-delà de l'audit ciblé joint.
+\end{abstract}
+
+\paragraph{Statut de cette version.}
+Cette version 0.10-local conserve littéralement les quatorze énoncés, treize preuves et quinze références de 0.9. La carte Lean G034 ajoute, pour chaque format fixé, une borne uniforme des degrés GH de chaque couche pour tous les minimiseurs entiers assez grands et une famille finie de profils centrés indépendante de $q$, non une famille finie de tenseurs. Elle couvre aussi la limite $q(z_q-1)	o g/V$ pour les racines construites, $V>0$ et ses paramètres D6, les déficits tensoriels inverse-puissance et une récupération entière conditionnelle à une vraie graine et deux incréments. FCL-073 et FCL-075 restent partiels; les constantes historiques FCL-071, le pont causal général et l'antériorité restent ouverts. Cette carte n'ajoute aucun nouvel énoncé mathématique ni revendication de nouveauté ou de publication.
+
+\section{Problème entier et résultat principal}\label{sec:main}
+Pour $A\in\R_{\ge0}^{16\times16\times16}$, posons
+\begin{equation}\label{eq:norm}
+ \nu(A)=\max_{\substack{x,y,z\ge0\\ \sum_i x_i^3=\sum_i y_i^3=\sum_i z_i^3=1}}
+       \sum_{i,j,k=1}^{16}A_{ijk}x_i y_j z_k.
+\end{equation}
+Les trois vecteurs sont indépendants. Cette convention utilise la norme $\ell_3$ sur chaque mode. Pour un entier $q\ge1$, définir
+\[
+ \mathcal I_q=\{A\in\N^{16^3}:\textstyle\sum A_{ijk}=16q+10\},\qquad
+ M_q=\min_{A\in\mathcal I_q}\nu(A).
+\]
+La relaxation $\mathcal D_q$ permet des entrées réelles non négatives, mais impose encore des marges à un indice entières dans chacun des trois modes. Écrire $\lambda_q=\min_{A\in\mathcal D_q}\nu(A)$. Pour $q\ge6$, la relaxation à deux couches donne
+\begin{equation}\label{eq:lambda}
+ \lambda_q=\max_{t>0}\frac{(2q-10)t+(14q+20)t^2}{6+10t^3}.
+\end{equation}
+La restriction $q\ge6$ évite le changement de couches aux petites tailles; les résultats qui suivent sont asymptotiques. Les ensembles de tenseurs entiers sont finis, donc leurs minima existent.
+
+Pour situer la relaxation, mélanger deux tranches dont les marges entières diffèrent d'au moins deux transfère une unité de degré sans augmenter la norme: les matrices bistochastiques contractent $\ell_3$. Répéter donne six marges $q$ et dix marges $q+1$. Moyenner ensuite sur les permutations internes de ces groupes et sur les modes conserve les marges et ne peut augmenter $\nu$. En coordonnées probabilistes, la somme des moyennes géométriques est concave; le maximum du tenseur moyenné admet donc un vecteur commun à deux niveaux. Les masses $N_j$ de couches satisfont $\sum N_j=16q+10$ et $\sum jN_j=30(q+1)$. La sécante de la fonction convexe $j\mapsto t^j$ impose les deux entiers voisins de la moyenne, ici $1,2$, avec masses $a=2q-10$ et $b=14q+20$. C'est le principe classique des distributions extrémales à moyenne fixée~\cite{courtois}. Le tenseur uniforme dans ces deux couches réalise les marges et donne~\eqref{eq:lambda}.
+
+\begin{theorem}[Constante de degré six]\label{thm:main}
+Lorsque $q\to\infty$ avec $q\equiv7\pmod {45}$,
+\begin{equation}\label{eq:limit}
+ q^3(M_q-\lambda_q)\longrightarrow C=\Gamma E_*,\qquad
+ \Gamma=\Gm,\qquad [\Q(E_*):\Q]=[\Q(C):\Q]=6.
+\end{equation}
+La constante $E_*$ est l'énergie du certificat explicite des sections~\ref{sec:certificate} et~\ref{sec:degree}; elle vérifie
+\[
+ 3<E_*<4,\qquad E_*\simeq3.008137596435652,\qquad
+ C\simeq0.011618573442043676.
+\]
+Les valeurs décimales servent seulement à situer le résultat. Les isolations et les égalités utilisées dans la preuve sont exactes.
+\end{theorem}
+
+Le résultat porte sur cette instance et cette classe arithmétique. Il n'affirme pas que six borne le degré de toutes les instances du problème. Il ne classe pas les tenseurs optimaux à chaque taille finie.
+
+\subsection{Interprétation opérationnelle et quantificateurs}\label{sec:operational}
+Une préparation choisit un label $i\in\mathbb Z/n\mathbb Z$, avec $n=16q+10$. À chacun des trois tours, une action $u_t$ précède l'observation; la source idéale répond $i+u_t$ modulo $n$. Un encodeur $E(s\mid i)$ lit $i$ une seule fois, à l'initialisation. Ensuite, un transducteur reçoit seulement l'action courante, émet et met à jour son état suivant des noyaux $Q_t(y,s'\mid s,u)$. Les seize états comptent toute mémoire persistante avant et après chaque émission. Le temps est fourni par une horloge extérieure. Les tirages privés sont frais; aucune graine commune persistante, copie du label ou relecture de l'historique n'est offerte hors de ces états.
+
+Un seul encodeur et un seul ensemble de noyaux servent toutes les préparations et toutes les politiques adaptatives. L'ordre des quantificateurs pour l'erreur est
+\[
+ \varepsilon_q=\inf_{E,Q}\ \sup_{i,\pi}
+ d_{\rm TV}(\mathsf P^{i,\pi}_{E,Q},\mathsf P^{i,\pi}_{\rm ideal}).
+\]
+Le testeur peut garder le transcript et randomiser indépendamment. L'encodeur et les noyaux peuvent dépendre de $q$, mais ne sont pas choisis après $i$ ou $\pi$.
+
+\begin{proposition}[Réduction aux calendriers]\label{prop:normal}
+Dans ce contrat, le succès minimax vaut $s_q=M_q^{-3}$ et $\varepsilon_q=1-s_q$. Un calendrier est un triplet de partitions des $n$ labels en au plus seize blocs; $A_{ijk}$ compte leurs intersections, avec multiplicité.
+\end{proposition}
+\begin{proof}
+Commençons par les actions nulles. Pour des noyaux fixés, chaque probabilité de succès est affine en $E(\cdot\mid i)$: choisir un état initial déterministe maximisant le succès du label $i$ ne le diminue pas. En remontant les tours, après avoir émis le bon label $i$, rediriger l'état vers celui qui maximise le succès futur de $i$ ne diminue aucun succès. On obtient des fonctions $f_0,f_1,f_2$ et des émissions $b_{t,f_{t-1}(i)}(i)$; chaque $f_t$ définit une partition. Les émissions hors de leur bloc peuvent être redistribuées aux labels du bloc. Le succès de $i$ est alors le produit de ses trois poids d'incidence normalisés.
+
+Pour le calendrier fixé, considérer l'hypergraphe triparti dont les sommets sont les blocs et les arêtes les labels, y compris les arêtes parallèles. Si tous les produits de poids sont au moins $s$, l'inégalité arithmético-géométrique, sommée sur les arêtes, donne $\nu(A)\le s^{-1/3}$. Pour l'atteinte, sur chaque composante connexe, prendre un maximiseur positif du polynôme spectral. Avec la normalisation globale $\sum_v X_v^3=1$, poser $\Lambda=3\sum_e\prod_{v\in e}X_v$ et
+\[
+ b(v,e)=\frac{\prod_{w\in e}X_w}{\Lambda X_v^3}.
+\]
+La stationnarité donne $\sum_{e\ni v}b(v,e)=1$ et $\prod_{v\in e}b(v,e)=\Lambda^{-3}$. La positivité du maximiseur suit de la connexité: ajouter $\eta$ aux coordonnées nulles apporte un terme d'ordre $\eta^k$, $k<3$, contre un coût de normalisation $O(\eta^3)$. Dans le cas triparti, les masses de norme des trois parties au maximum sont égales à $1/3$, d'où $\Lambda=\nu(A)$. Pour plusieurs composantes, prendre la construction dans chacune; la valeur globale est le maximum des valeurs composantes. Ceci est l'argument des pondérations normales de Lu--Man~\cite{lu}, avec $\rho=2!\Lambda$ dans leur convention.
+
+Enfin, la politique nulle donne la borne nécessaire dans le modèle contrôlé. Pour l'atteindre, générer une proposition $z_t$ avec le transducteur précédent et répondre $z_t+u_t$, en mettant à jour l'état à partir de $z_t$. Pour une politique déterministe et une préparation fixées, cette transformation des transcripts est une bijection causale. Pour une politique randomisée, conditionner sur son aléa conserve la borne. Une cible déterministe a pour erreur TV un moins sa probabilité de succès. Les mélanges de préparations sont couverts par convexité de TV.
+\end{proof}
+
+\begin{corollary}[Perte de succès]\label{cor:success}
+Dans la même classe arithmétique,
+\[
+ q^4\bigl(1-s_q/\lambda_q^{-3}\bigr)\longrightarrow3C,
+ \qquad q^7(\lambda_q^{-3}-s_q)\longrightarrow3C.
+\]
+\end{corollary}
+\begin{proof}
+On a $\lambda_q/q\to1$. Appliquer le théorème des accroissements finis à $x\mapsto x^{-3}$ et utiliser~\eqref{eq:limit}.
+\end{proof}
+
+\section{De la relaxation au problème d'énergie}\label{sec:reduction}
+Fixer dans chaque mode six indices bas et dix indices hauts. Une cellule de couche $j$ a exactement $j$ indices hauts. Pour $q\ge6$, les deux couches pertinentes sont $1$ et $2$, de masses relaxées
+\[
+ a(q)=2q-10,\qquad b(q)=14q+20.
+\]
+Les marges relaxées de couche $1$ sont
+\begin{equation}\label{eq:degrees}
+ d_L^*(q)=\frac{2q-10}{9},\qquad d_H^*(q)=\frac{q-5}{15}.
+\end{equation}
+Leurs pentes sont $u_L=2/9$ et $u_H=1/15$. Les marges de couche $2$ sont les compléments aux degrés totaux $q$ ou $q+1$. Appeler central et équilibré un tenseur entier supporté sur ces deux couches, dont les marges totales sont $q$ sur les bas et $q+1$ sur les hauts. Son profil centré est
+\[
+ \dd_v=d_v^{(1)}(A)-d_v^*(q).
+\]
+Il a somme nulle dans chaque mode et somme haute nulle sur l'ensemble des trois modes. Un profil est dit réalisable éventuellement s'il provient de tels tenseurs pour tous les $q$ assez grands d'une classe de faisabilité. Nous gardons cette exigence entière; de simples égalités fractionnaires ne la remplacent pas.
+
+La faisabilité des profils peut ici être formulée sans solveur. Un tenseur central entier de degrés inférieurs $d_v^*(q)+\dd_v$ existe si et seulement si
+\begin{equation}\label{eq:CP}
+ d_v^*(q)+\dd_v\in\mathbb Z\cap[0,q+\sigma_v],\quad
+ \sum_{v\text{ dans mode }t}\dd_v=0,\quad
+ \sum_{v\text{ haut}}\dd_v=0.
+\end{equation}
+Pour la suffisance, traiter séparément chaque couche $j$ de masse $a_j$. Les sommes hautes par mode sont des entiers $H_t$ entre $0$ et $a_j$, de total $ja_j$. Former $a_j$ colonnes binaires de poids $j$ en décrémentant à chaque étape les $j$ plus grands résidus $H_t$. Avec $N$ colonnes restantes, tous les résidus sont entre $0$ et $N$ et leur somme vaut $jN$: il y en a au moins $j$ positifs et au plus $j$ égaux à $N$. L'invariant est préservé. Affecter ensuite les occurrences de chaque sommet aux slots de son type dans chaque mode; les modes se remplissent indépendamment. C'est la spécialisation de la construction classique de Gale~\cite{gale}. Dans notre instance, les pentes $2/9$ et $1/15$ sont strictement entre $0$ et $1$. Pour un profil fixé, les bornes finissent donc par être satisfaites; seules les congruences et les sommes de~\eqref{eq:CP} persistent.
+
+Le polytope compact rationnel du problème limite est
+\begin{equation}\label{eq:polytope}
+ \PP=\{B\ge0:\operatorname{supp}B\subset E_1\cup E_2,
+  \ d_v^{(1)}(B)=u_v,\ d_v^{(2)}(B)=1-u_v\ \text{pour tout }v\}.
+\end{equation}
+Chaque $B$ a masse $16$ et marges totales $1$. Il faut fixer les marges de chaque couche, séparément. L'espace tangent est
+\[
+ U=\{p\in\R^{48}:\sum_{i=1}^{16}p_{t,i}=0\ (t=1,2,3)\},\qquad\dim U=45.
+\]
+Pour $B\in\PP$, définir
+\begin{align}
+ p\tr L_Bp&=\sum_e B_e\sum_{v<w\text{ dans }e}(p_v-p_w)^2,
+       \label{eq:laplacian}\\
+ F(B,\dd)&=\sup_{p\in U}\{2\dd\tr p-p\tr L_Bp\}.\label{eq:energy}
+\end{align}
+Le Laplacien préserve $U$: les marges totales égales à $1$ donnent
+$\sum_i(L_Bp)_{t,i}=2\sum_i p_{t,i}-\sum_{s\ne t}\sum_i p_{s,i}$.
+Il vérifie $0\le L_B\le3I$ sur cet espace, par l'identité de Dirichlet utilisée ci-dessous. La valeur étendue $F$ vaut $+\infty$ si $\dd$ n'est pas dans l'image de la restriction. Sinon $F=\dd\tr(L_B|_U)^\dagger\dd$. La définition variationnelle est première et reste valable sur les faces singulières.
+
+\subsection{Point de référence et estimations différentielles}\label{sec:scalar}
+Dans cette section et les suivantes, les constantes sont indépendantes de $q$ et des tenseurs concurrents; les paramètres $16,3,10$ sont fixés. Poser $\mu_q=q+5/8$ et noter $t_q$ le maximiseur de~\eqref{eq:lambda}.
+\begin{lemma}[Paramètre scalaire]\label{lem:scalar}
+Le maximiseur $t_q$ est unique, $1<t_q\le1+1/q$, et
+\[
+ q(t_q-1)=c+O(q^{-1}),\qquad c=45/128,\qquad
+ \lambda_q=\mu_q+O(q^{-1}).
+\]
+Dans chaque mode, le point probabiliste de référence est
+\[
+ p_{q,L}^*=\frac1{6+10t_q^3},\qquad
+ p_{q,H}^*=\frac{t_q^3}{6+10t_q^3}.
+\]
+Toutes ses coordonnées sont au moins $1/32$ pour $q\ge6$ et tendent vers $1/16$.
+\end{lemma}
+\begin{proof}
+Écrire $a=2q-10$, $b=14q+20$. Le signe de la dérivée du quotient~\eqref{eq:lambda} est celui de
+\begin{equation}\label{eq:scalar_stationarity}
+ S_q(t)=6a+12bt-20at^3-10bt^4.
+\end{equation}
+La fonction $S_q(t)/t^3=6at^{-3}+12bt^{-2}-20a-10bt$ est strictement décroissante de $+\infty$ à $-\infty$. Il y a donc une seule racine positive, et elle est le maximum global. Comme $S_q(1)=180$, cette racine est supérieure à $1$. Le tenseur relaxé uniforme $C_q$ a marges totales $q$ et $q+1$. L'inégalité $xyz\le(x^3+y^3+z^3)/3$ donne $\lambda_q\le q+1$. La stationnarité sur un indice bas donne
+\[
+ \lambda_q=t_q\{a/9+t_q(q-a/9)\}\ge qt_q,
+\]
+d'où $t_q\le1+1/q$. En particulier $t_q^3<2$ pour $q\ge6$, ce qui prouve la borne sur $p_q^*$.
+
+On a $S'_q(1)=-512q+40$. Pour $h$ borné, le développement polynomial exact donne, uniformément en $h$,
+\[
+ S_q(1+h/q)=180-512h+O(q^{-1}).
+\]
+La racine est déjà dans $1+[0,1]/q$; substituer $h=q(t_q-1)$ donne $h=c+O(q^{-1})$. Le quotient de~\eqref{eq:lambda} vaut $\mu_q$ en $1$, sa dérivée en $1$ vaut $45/64$ et sa dérivée seconde est $O(q)$ sur $[1,1+1/q]$. Taylor donne donc $\lambda_q-\mu_q=O(q^{-1})$.
+\end{proof}
+
+Pour tout tenseur non négatif de masse $16q+10$, passer aux probabilités $p_{t,i}=(x_{t,i})^3$ et écrire
+\begin{equation}\label{eq:probability_objective}
+ G_A(p)=\sum_e A_e h_e(p),\qquad
+ h_e(p)=\prod_{v\in e}p_v^{1/3}.
+\end{equation}
+Alors $\nu(A)=\max_p G_A(p)$ sur le produit des trois simplexes. Chaque $h_e$ est concave, continue au bord, et, à l'intérieur,
+\begin{equation}\label{eq:monomial_derivatives}
+ \partial_v h_e=\frac{h_e}{3p_v},\quad
+ \partial_{vv}h_e=-\frac{2h_e}{9p_v^2},\quad
+ \partial_{vw}h_e=\frac{h_e}{9p_vp_w}\quad(v\ne w\text{ dans }e).
+\end{equation}
+La concavité suit aussi de
+$-D^2h_e(p)[z,z]=(h_e/9)\sum_{v<w\in e}(z_v/p_v-z_w/p_w)^2$.
+Sur tout compact intérieur fixé, les dérivées d'ordre deux et trois de $G_A$ sont $O(q)$, uniformément en $A$: celles d'un monôme sont bornées et $\sum_e A_e=16q+10$. Cette borne n'exige aucune connexion du support.
+
+Si $A$ est central et équilibré, $G_A(p_q^*)=\lambda_q$. Le gradient du tenseur relaxé $C_q$ vaut $\lambda_q/3$ à chaque coordonnée, par stationnarité. Les différences de degrés des deux couches valent $\dd_v$ et $-\dd_v$. Ainsi le gradient résiduel est exactement
+\begin{equation}\label{eq:gradient}
+ g_{q,v}:=\partial_vG_A(p_q^*)-\lambda_q/3
+       =\frac{1-t_q}{3}t_q^{1-3\sigma_v}\dd_v,
+ \qquad\sigma_v=\mathbf1_{v\text{ haut}}.
+\end{equation}
+Le terme constant s'annule contre toute direction de $U$. De plus
+\begin{equation}\label{eq:weighted_gradient}
+ \sum_{v\text{ dans mode }t}p_{q,v}^*g_{q,v}
+ =\frac{(1-t_q)t_q}{3(6+10t_q^3)}\sum_{v\text{ dans mode }t}\dd_v=0.
+\end{equation}
+
+\subsection{Courbure globale et majorant entier}\label{sec:curvature}
+Nous prouvons d'abord un majorant entier sans hypothèse sur les minimiseurs; il n'y a donc pas de dépendance circulaire avec leur stabilité.
+\begin{lemma}[Courbure sur tous les simplexes]\label{lem:curvature}
+Poser $m=16$, $T=3$, $N=48$. Si $A_e\ge\kappa q$ sur toutes les cellules de $E_1\cup E_2$, avec $\kappa>0$, alors, pour tout $p$ du produit des simplexes, y compris son bord,
+\begin{equation}\label{eq:global_curvature}
+ G_A(p)\le G_A(p_q^*)+\nabla G_A(p_q^*)\tr(p-p_q^*)
+       -\gamma(\kappa)q\|p-p_q^*\|^2,
+ \qquad \gamma(\kappa)=\frac{\kappa}{16m^2T^2N(N-1)}.
+\end{equation}
+Le tenseur $A$ peut avoir d'autres cellules; aucune positivité de son maximiseur n'est supposée.
+\end{lemma}
+\begin{proof}
+Pour $r_1,r_2,r_3\in[0,32]$, AM--GM appliquée aux racines carrées et l'identité de variance donnent
+\begin{align*}
+ \frac13\sum_i r_i-(r_1r_2r_3)^{1/3}
+ &\ge\frac19\sum_{i<j}(\sqrt{r_i}-\sqrt{r_j})^2\\
+ &\ge\frac1{9\cdot128}\sum_{i<j}(r_i-r_j)^2.
+\end{align*}
+La seconde inégalité utilise $(\sqrt{r_i}+\sqrt{r_j})^2\le128$; elle reste vraie si une variable est nulle. Poser $\Delta=p-p_q^*$ et $\alpha_v=\Delta_v/p_{q,v}^*$. Les rapports $r_v=p_v/p_{q,v}^*=1+\alpha_v$ appartiennent à $[0,32]$. Comme $h_e(p_q^*)\ge1/32$, le défaut de chaque monôme à sa tangente est au moins
+\[
+ \frac1{16m^2T^2}\sum_{v<w\in e}(\alpha_v-\alpha_w)^2.
+\]
+Les défauts des autres monômes sont non négatifs par concavité. Il suffit donc de minorer
+\[
+ Q(\alpha)=\sum_{e\in E_1\cup E_2}\sum_{v<w\in e}(\alpha_v-\alpha_w)^2.
+\]
+Le graphe d'incidence sur les $N$ sommets est connecté: toute paire dans deux modes distincts peut être complétée par un indice du troisième mode pour être dans $E_1$ ou $E_2$. Les deux types sont non vides. Un chemin d'au plus $N-1$ arêtes d'un minimum à un maximum donne
+\[
+ (\max\alpha-\min\alpha)^2\le(N-1)Q(\alpha).
+\]
+Or $\sum_v p_{q,v}^*\alpha_v=\sum_v\Delta_v=0$. Ainsi $\min\alpha\le0\le\max\alpha$, et
+\[
+ Q(\alpha)\ge\frac{\|\alpha\|^2}{N(N-1)}
+             \ge\frac{\|\Delta\|^2}{N(N-1)}.
+\]
+Multiplier par $\kappa q/(16m^2T^2)$ prouve~\eqref{eq:global_curvature}, globalement et jusqu'au bord.
+\end{proof}
+
+\begin{proposition}[Construction entière uniforme]\label{prop:upper}
+Poser $M_1=1080$, $M_2=1800$, $M=1800$, $R=M_1+M_2=2880$, $N=48$, et
+\[
+ C_0=64M\,16^2N^2(N-1)R^2.
+\]
+Pour tout $q\ge7200$, un tenseur entier central et équilibré $\widetilde A_q$ satisfait
+\begin{equation}\label{eq:integer_upper}
+ 0\le M_q-\lambda_q\le\nu(\widetilde A_q)-\lambda_q\le C_0q^{-3}.
+\end{equation}
+L'écart de chaque cellule de $\widetilde A_q$ au tenseur relaxé $C_q$ est inférieur à $R$. La constante et le seuil sont volontairement grossiers.
+\end{proposition}
+\begin{proof}
+Les couches complètes ont respectivement $3\cdot10\cdot6^2=M_1$ et $3\cdot10^2\cdot6=M_2$ cellules. Mettre $c_1=\lfloor a/M_1\rfloor$ et $c_2=\lfloor b/M_2\rfloor$ dans chaque cellule de la couche correspondante; appeler $J_q$ ce tenseur entier. On a $J_q\le C_q$ cellule par cellule. Ses déficits de degrés totaux jusqu'à $q,q+1$ sont donc des entiers non négatifs $d_L,d_H$, identiques dans les trois modes et uniformes dans chaque type.
+
+Noter $R_1=a-c_1M_1$, $R_2=b-c_2M_2$ et $n_0=R_1+R_2<R$. Les degrés totaux imposent
+\[
+ R_1+2R_2=30d_H,\qquad n_0-10d_H=6d_L.
+\]
+Former $R_1$ lignes avec un mode haut et $R_2$ lignes avec deux modes hauts. Pour choisir ces modes, parcourir les positions $0,\ldots,30d_H-1$ modulo $3$, puis les couper en $R_1$ segments de longueur $1$ et $R_2$ segments de longueur $2$. Le compteur continue au changement de couche. Chaque segment contient des modes distincts et chaque mode reçoit exactement $10d_H$ occurrences hautes et $6d_L$ occurrences basses. Dans chaque mode, attribuer cycliquement les premières aux dix états hauts et les secondes aux six états bas. Le tenseur $D_q$ des lignes ainsi obtenues, avec leurs multiplicités, répare exactement tous les déficits. Si $n_0=0$, prendre $D_q=0$.
+
+Poser $\widetilde A_q=J_q+D_q$. Les tenseurs $D_q$ et $C_q-J_q$ ont tous deux masse $n_0$. Leurs cellules et leurs degrés de couche sont dans $[0,n_0]$; d'où $|\widetilde A_{q,e}-C_{q,e}|<R$ et $|\dd_v|<R$. Par~\eqref{eq:gradient} et le lemme~\ref{lem:scalar},
+\[
+ |g_{q,v}|\le\frac{2R}{3q},\qquad \|g_q\|^2\le\frac{4NR^2}{9q^2}.
+\]
+Comme $a,b\ge q/2$ et $q\ge4M$, on a $c_j\ge q/(4M)$ dans les deux couches. Le lemme~\ref{lem:curvature} s'applique donc avec $\kappa=1/(4M)$ et $\gamma=1/(64M\,16^2\,9N(N-1))$. Pour tout $p$,
+\[
+ G_{\widetilde A_q}(p)\le\lambda_q+g_q\tr\Delta-\gamma q\|\Delta\|^2
+ \le\lambda_q+\frac{\|g_q\|^2}{4\gamma q}
+ \le\lambda_q+C_0q^{-3}.
+\]
+Maximiser donne le majorant, et $\mathcal I_q\subset\mathcal D_q$ donne le minorant. La construction n'utilise aucune intégralité des degrés relaxés de chaque couche séparée.
+\end{proof}
+
+\subsection{Stabilité de tous les tenseurs proches}\label{sec:stability}
+Nous isolons maintenant le lemme qui relie le certificat continu à tous les tenseurs entiers proches, sans restreindre leur support au départ.
+\begin{lemma}[Structure des suites proches]\label{lem:near}
+Pour tout $K_0<\infty$, il existe $q_0$ et $R_0<\infty$ tels que, si $q\ge q_0$ et $A\in\mathcal I_q$ vérifie $\nu(A)-\lambda_q\le K_0q^{-3}$, alors, après permutations indépendantes des indices, $A$ est central et équilibré et $\|\dd\|\le R_0$. Le lemme ne suppose pas l'optimalité de $A$ et s'applique aux sous-suites.
+\end{lemma}
+\begin{proof}
+\emph{Offsets des marges.} Fixer les deux autres vecteurs à leurs coordonnées uniformes et optimiser le troisième par dualité $\ell_3/\ell_{3/2}$. Pour les marges $d_i$ du mode restant, on obtient
+\[
+ \nu(A)\ge\left(\frac1{16}\sum_{i=1}^{16}d_i^{3/2}\right)^{2/3}.
+\]
+Poser $n=16q+10$ et $P=3/2$. Sur $[0,n]$, $f''(x)\ge P(P-1)n^{P-2}$ pour $f(x)=x^P$; la borne au bord suit par intégration. Taylor en $\mu_q=n/16$, puis $\sum_i(d_i-\mu_q)=0$, donnent
+\[
+ \frac1{16}\sum_i d_i^P\ge\mu_q^P+
+ \frac{P(P-1)}{32}n^{P-2}\sum_i(d_i-\mu_q)^2.
+\]
+Le lemme~\ref{lem:scalar} et l'hypothèse donnent $\nu(A)\le\mu_q+K_1/q$. Le membre gauche est donc au plus $(\mu_q+K_1/q)^P$, dont la différence à $\mu_q^P$ est $O(q^{P-2})$. Comme $n^{P-2}$ a le même ordre, $\sum_i(d_i-\mu_q)^2$ est bornée uniformément. Les offsets entiers $d_i-q$ appartiennent à un ensemble fini, même si certaines marges sont initialement nulles.
+
+\emph{Lissage fini et sommes des groupes.} Si $d_i-d_j=D\ge2$, appliquer aux deux tranches la matrice bistochastique de mélange $\alpha=1/D$. Elle remplace les degrés par $d_i-1,d_j+1$, conserve les autres marges et contracte $\ell_3$. Choisir les paires selon une règle fixe. La somme des carrés des offsets décroît strictement; son niveau initial est borné. Les offsets et les paramètres de mélange sont dans des ensembles finis, et le nombre d'étapes est borné. Les matrices finales $P_t$, incluant l'orientation des marges équilibrées, appartiennent donc à un ensemble fini indépendant de $q$ et de $A$.
+
+Le tenseur réel $A'=(P_1\otimes P_2\otimes P_3)A$ est équilibré. Poser $X_q=(u_q,\ldots,u_q,v_q,\ldots,v_q)$ avec $v_q=t_qu_q$ et $6u_q^3+10v_q^3=1$, et noter $\Phi_A$ la forme multilinéaire de~\eqref{eq:norm}. La sécante discrète utilisée pour~\eqref{eq:lambda} implique
+\[
+ \lambda_q\le\Phi_{A'}(X_q,X_q,X_q)
+ =\Phi_A(P_1\tr X_q,P_2\tr X_q,P_3\tr X_q)
+ \le\nu(A)\prod_{t=1}^3\|P_t\tr X_q\|_3.
+\]
+Tous les facteurs sont au plus $1$. Si une colonne d'un $P_t$ mélange les niveaux bas et hauts, ses deux poids sont minorés parmi l'ensemble fini des matrices. La dérivée seconde de $x^3$ est minorée sur un compact positif contenant les coordonnées de $X_q$. Jensen et l'identité de variance donnent alors
+\[
+ 1-\|P_t\tr X_q\|_3\ge c_1(u_q-v_q)^2\ge c_2/q^2.
+\]
+Pour passer du défaut cubique au défaut de norme, utiliser $1-r^3\le3(1-r)$ pour $r\in[0,1]$. Les constantes sont uniformes sur les matrices qui mélangent. On aurait donc
+$\lambda_q\le(\lambda_q+K_0q^{-3})(1-c_2/q^2)<\lambda_q$
+pour $q$ assez grand, contradiction.
+
+Aucune colonne ne mélange donc les niveaux. La bistochasticité force exactement six colonnes dirigées vers le groupe bas et dix vers le groupe haut. Orienter les indices originaux selon ces colonnes. Les sommes des degrés originaux valent alors $6q$ et $10(q+1)$ dans chaque mode. Cette conclusion ne dit pas que $P_t$ est l'identité, ni que les marges individuelles sont déjà équilibrées.
+
+\emph{Exclusion des couches extérieures.} Les masses $N_j$ des couches de $A$ satisfont maintenant $\sum_jN_j=n$ et $\sum_jjN_j=30(q+1)$. Le défaut à la sécante entre $1$ et $2$ est
+\[
+ D_j(t)=t^j-t-(j-1)(t^2-t),\qquad
+ D_0(t)=(t-1)^2,\quad D_3(t)=t(t-1)^2.
+\]
+Ainsi
+\[
+ \Phi_A(X_q,X_q,X_q)=\lambda_q+
+ \frac{N_0D_0(t_q)+N_3D_3(t_q)}{6+10t_q^3}.
+\]
+Une cellule entière extérieure ferait $N_0+N_3\ge1$ et coûterait au moins $c_3/q^2$, puisque $q(t_q-1)\to c>0$. Ceci contredit l'hypothèse. Le support est donc central, avant toute conclusion sur les marges individuelles. Ses masses sont nécessairement $a,b$, d'où $G_A(p_q^*)=\lambda_q$.
+
+\emph{Équilibre des marges individuelles.} Pour un sommet de degré $d=d^{(1)}+d^{(2)}$, les dérivées valent
+\[
+ 3\partial_vG_A(p_q^*)=
+ \begin{cases}
+ t_q(d^{(1)}+t_qd^{(2)}),&v\text{ bas},\\
+ t_q^{-2}(d^{(1)}+t_qd^{(2)}),&v\text{ haut}.
+ \end{cases}
+\]
+Un bas de degré au moins $q+1$ donne $3\partial_vG_A\ge q+1$, tandis qu'un haut de degré au plus $q$ donne $3\partial_vG_A\le q$. Dans son mode, l'identité d'Euler donne $3\sum_i p_{q,i}^*\partial_iG_A=\lambda_q$. La dérivée dans la direction $h_v=e_v-p_{q,t}^*$, étendue par zéro aux autres modes, est donc $\partial_vG_A-\lambda_q/3$. Comme $\lambda_q=q+5/8+O(q^{-1})$, sa valeur absolue est minorée par une constante positive dans chacun des deux cas incorrects.
+
+Les deux sens d'un segment de longueur fixe en $h_v$ restent dans un compact intérieur, uniformément en $q$. La borne de Hessienne~\eqref{eq:monomial_derivatives} est $Hq$ sur ce compact. Choisir le signe favorable puis un déplacement de taille constante fois $1/q$ apporte un gain au moins $c_4/q$. Ce gain est incompatible avec $K_0q^{-3}$. Tous les bas ont donc degré au plus $q$ et tous les hauts degré au moins $q+1$. Les sommes des groupes déjà établies forcent l'égalité à chaque sommet.
+
+\emph{Bornitude du profil.} On peut maintenant appliquer~\eqref{eq:gradient}. D'abord $|\dd_v|\le q+1$, donc $g_{q,v}=O(1)$, sans supposer la bornitude à démontrer. Par~\eqref{eq:weighted_gradient}, la dérivée en $h_v$ vaut exactement $g_{q,v}$. Avec $H$ assez grand, le déplacement signé $g_{q,v}/(Hq)$ est admissible dans le même compact; Taylor y donne un gain au moins $g_{q,v}^2/(2Hq)$. Par hypothèse ce gain est au plus $K_0q^{-3}$. Ainsi $g_{q,v}=O(q^{-1})$, puis $\dd_v=O(1)$ car $q(1-t_q)\to-c\ne0$. Les $48$ coordonnées appartiennent au réseau $(1/45)\mathbb Z$, par~\eqref{eq:degrees}; il n'y a qu'un nombre fini de profils bornés. Cela prouve le lemme pour tous les tenseurs proches, sans condition de connexion.
+\end{proof}
+
+\begin{proposition}[Identification variationnelle]\label{prop:IG}
+Sur chaque classe $s$ modulo la période suffisante $P_0=2700$, l'écart normalisé admet la limite
+\begin{equation}\label{eq:IG}
+ \lim_{\substack{q\to\infty\\q\equiv s\ (2700)}}q^3(M_q-\lambda_q)
+ =\Gamma\min_{\dd\in\mathcal D_s}\min_{B\in\PP}F(B,\dd),
+\end{equation}
+où, avec $C_0$ de la proposition~\ref{prop:upper} et $c=45/128$,
+\begin{equation}\label{eq:finite_profiles}
+ \mathcal D_s=\left\{\dd\in(1/90)\mathbb Z^{48}:
+ \begin{array}{l}
+ d_v^*(s)+\dd_v\in\mathbb Z,\quad
+ \sum_{v\text{ dans mode }t}\dd_v=0,\quad\sum_{v\text{ haut}}\dd_v=0,\\
+ \|\dd\|^2\le96(C_0+1)/c^2
+ \end{array}\right\}.
+\end{equation}
+Chaque profil de cet ensemble fini est éventuellement réalisable par~\eqref{eq:CP}. Le dénominateur $90=\lcm(18,30)$ est une commodité; les congruences écartent les points supplémentaires. Cette période n'est pas annoncée minimale.
+\end{proposition}
+\begin{proof}
+\emph{Développement local et borne inférieure.} Considérer une suite centrale équilibrée à profil fixe $\dd$ et telle que $A_q/q\to B$. Les marges de chaque couche divisées par $q$ tendent vers $u_v,1-u_v$, donc $B\in\PP$. Le gradient~\eqref{eq:gradient} donne $qg_q\to-c\dd/3$. En utilisant~\eqref{eq:monomial_derivatives}, $p_q^*\to(1/16)\mathbf1$ et les marges totales $d_v(B)=1$, on obtient
+\begin{equation}\label{eq:hessian_limit}
+ q^{-1}D^2G_{A_q}(p_q^*)\longrightarrow-\frac{16}{9}L_B.
+\end{equation}
+La diagonale limite vaut $-32/9$, les coefficients entre deux modes valent $(16/9)\sum_{e\ni v,w}B_e$, et les autres sont nuls. Ce sont précisément les coefficients de $-16L_B/9$. Les dérivées troisièmes sont $O(q)$ sur un compact intérieur commun. Pour $x\in U$ fixé, $p_q^*+x/q^2$ est admissible pour $q$ assez grand, et Taylor donne
+\[
+ q^3\{G_{A_q}(p_q^*+x/q^2)-\lambda_q\}
+ \longrightarrow-\frac{45}{384}\dd\tr x-\frac89 x\tr L_Bx.
+\]
+Le reste multiplié par $q^3$ est $O(q^{-2}\|x\|^3)$, uniformément pour $x$ borné. Le changement de variable $x=-(3c/16)p$ transforme le polynôme limite en $(c^2/32)(2\dd\tr p-p\tr L_Bp)$, et $c^2/32=\Gamma$. En maximisant seulement après la limite, on obtient
+\begin{equation}\label{eq:liminf}
+ \liminf q^3(\nu(A_q)-\lambda_q)\ge\Gamma F(B,\dd),
+\end{equation}
+y compris si le membre droit est infini: pour toute borne fixée, choisir d'abord un potentiel dont l'énergie la dépasse, puis faire tendre $q$. On n'utilise aucune égalité asymptotique sur une face déconnectée.
+
+\emph{Égalité pour une limite strictement positive.} Si $B_e>0$ dans les deux couches, poser $\kappa=\frac12\min_e B_e>0$. Alors $A_{q,e}\ge\kappa q$ pour $q$ assez grand. Pour tout maximiseur $p_q$, le lemme~\ref{lem:curvature} et $G_{A_q}(p_q)\ge G_{A_q}(p_q^*)=\lambda_q$ donnent
+\[
+ 0\le g_q\tr\Delta_q-\gamma(\kappa)q\|\Delta_q\|^2,
+ \qquad\Delta_q=p_q-p_q^*.
+\]
+Comme le profil est fixe, $\|g_q\|=O(q^{-1})$, d'où $\|\Delta_q\|\le\|g_q\|/(\gamma(\kappa)q)=O(q^{-2})$. Le développement précédent est donc uniforme sur tous les maximiseurs. Il fournit la borne supérieure par le supremum du polynôme limite; combinée à~\eqref{eq:liminf}, elle donne
+\begin{equation}\label{eq:positive_limit}
+ q^3(\nu(A_q)-\lambda_q)\longrightarrow\Gamma F(B,\dd).
+\end{equation}
+Ici $L_B|_U$ est défini positif: l'énergie de Dirichlet ne s'annule que sur les constantes du graphe connecté, et une constante appartenant à $U$ est nulle.
+
+\emph{Réalisation entière d'un couplage rationnel positif.} Le tenseur $B_0$ qui vaut $2/1080$ sur $E_1$ et $14/1800$ sur $E_2$ appartient à $\PP$. Ses marges de couche $1$ valent $2/9,1/15$ et celles de couche $2$ sont leurs compléments à $1$. Il est strictement positif, et $H_0=2700B_0$ est entier: ses cellules valent $5$ et $21$.
+
+Soit maintenant $B\in\PP$ rationnel et strictement positif sur les deux couches. Fixer une graine entière $A_0$ à $q_0$ réalisant $\dd$, et un multiple $D$ de $2700$ tel que $DB$ soit entier. Pour $q-q_0=jD+t2700$, $0\le t<D/2700$, poser
+\[
+ A_q=A_0+tH_0+jDB.
+\]
+Les pentes de~\eqref{eq:degrees} sont les marges de couche $1$ de $B$ et $B_0$. Les marges de chaque couche sont donc exactes, les marges totales sont $q,q+1$, $A_q/q\to B$ et le profil reste $\dd$ pour tous les $q\ge q_0$ de la classe, puisque $q_0\equiv s\pmod {2700}$. L'équation~\eqref{eq:positive_limit} s'applique. L'existence de la graine suit de~\eqref{eq:CP} pour chaque profil congruent fixé; elle n'est pas une hypothèse de proximité.
+
+\emph{Régularisation des faces singulières.} Pour un $B$ quelconque de valeur finie, poser $B_\eta=(1-\eta)B+\eta B_0$, $0<\eta<1$. Comme $L_{B_0}\ge0$, la définition variationnelle donne
+\[
+ F(B_\eta,\dd)\le\frac{F(B,\dd)}{1-\eta}.
+\]
+La semi-continuité inférieure de $F$ (supremum de fonctions continues de $B$) donne l'inégalité inverse à la limite, donc $F(B_\eta,\dd)\to F(B,\dd)$. À $\eta$ fixé, $L_{B_\eta}|_U$ est défini positif. Les points rationnels du polytope sont denses près de $B_\eta$: son espace affine est défini par des équations rationnelles et toutes les cellules permises y sont positives. La continuité de l'inverse permet donc d'approcher son énergie par des $B'$ rationnels positifs. Appliquer la construction précédente à chaque $B'$ fixé, puis approcher $B_\eta$ et enfin faire $\eta\to0$, donne la borne supérieure voulue. Aucun échange uniforme de ces limites ni continuité du pseudoinverse aux singularités n'est requis.
+
+\emph{Minimisation globale et ensemble fini.} La proposition~\ref{prop:upper} et le lemme~\ref{lem:near}, appliqué avec $K_0=C_0$, donnent initialement un ensemble fini de profils pour tous les minimiseurs assez grands. Après extraction d'un profil constant, les tenseurs $A_q/q$, de masses bornées, admettent une sous-suite convergente dans $\PP$. L'inégalité~\eqref{eq:liminf} s'applique à cette sous-suite.
+
+Pour préciser l'ensemble fini, l'identité
+\[
+ p\tr L_Bp=3\|p\|^2-\sum_eB_e\Bigl(\sum_{v\in e}p_v\Bigr)^2\le3\|p\|^2
+\]
+donne $F(B,\dd)\ge\|\dd\|^2/3$ en testant $p=\dd/3$. Tout profil extrait de minimiseurs vérifie donc $c^2\|\dd\|^2/96\le C_0$. Si des minimiseurs arbitrairement grands avaient un profil hors de~\eqref{eq:finite_profiles}, la finitude initiale et une nouvelle extraction contrediraient cette borne. Tous les minimiseurs éventuels ont donc leur profil dans $\mathcal D_s$. Cet ensemble est non vide par le même argument.
+
+Pour chaque profil de $\mathcal D_s$, $F(B_0,\dd)$ est fini. La semi-continuité et la compacité de $\PP$ assurent que le minimum en $B$ est atteint. La borne inférieure pour toute sous-suite de minimiseurs donne la borne inférieure de~\eqref{eq:IG}. La construction et la régularisation donnent, pour chaque profil de $\mathcal D_s$, la borne supérieure correspondante; prendre leur minimum prouve l'existence et la valeur de la limite. Enfin tout profil éventuellement réalisable hors de $\mathcal D_s$ a $\Gamma F\ge c^2\|\dd\|^2/96>C_0+1$, alors que le minimum obtenu est au plus $C_0$. La restriction finie n'omet donc aucun meilleur profil.
+\end{proof}
+
+\subsection{Pourquoi le profil certifié est global}\label{sec:PB}
+Dans la classe $q\equiv7\pmod {45}$, les parties fractionnaires de~\eqref{eq:degrees} sont
+\[
+ f_L=4/9,\qquad f_H=2/15,\qquad
+ K=6f_L+10f_H=4,\qquad J=3\cdot10f_H=4.
+\]
+Le profil canonique a deux modes $A$ et un mode $S$. Dans l'ordre (bas non marqué, bas marqué, haut non marqué, haut marqué), ses populations sont
+\begin{equation}\label{eq:populations}
+ n_A=(3,3,9,1),\qquad n_S=(4,2,8,2),
+ \qquad\dd=(-4/9,5/9,-2/15,13/15).
+\end{equation}
+Chaque catégorie porte la charge indiquée, répétée selon sa population.
+
+\begin{proposition}[Équilibrage global des populations]\label{prop:PB}
+Le minimum de $F(B,\dd)$ sur tous les profils éventuellement réalisables de la classe et tous les $B\in\PP$ est atteint pour le profil~\eqref{eq:populations}. L'affirmation compare tous ces profils, sans borne de recherche sur les populations.
+\end{proposition}
+\begin{proof}
+Voici l'argument d'équilibrage, incluant le retour au système à seize états. Pour un profil fixé, grouper les sommets par côté et charge $\dd_\tau$. Permettre provisoirement des populations rationnelles $n_{t,\tau}$, gardant les effectifs bas et hauts, les sommes de charges nulles par mode et la somme haute globale nulle. Si $\beta_e$ est un couplage de catégories dont les marges de chaque couche valent $n_{t,\tau}u_{\tau,j}$, son dual est
+\[
+ \Psi(\beta,n,x)=\sum_{t,\tau}n_{t,\tau}(2\dd_\tau x_{t,\tau}-3x_{t,\tau}^2)
+               +\sum_e\beta_e\Bigl(\sum_t x_{t,e_t}\Bigr)^2.
+\]
+Le supremum en $x$ est conjointement convexe en $(\beta,n)$, car $\Psi$ y est affine. Son infimum partiel sur les marges linéaires définit donc une fonction convexe $\widehat F(n)$, homogène de degré un et invariante par permutation des modes. Pour $n$ entière, elle égale exactement la valeur étiquetée: agréger donne un sens, désagréger uniformément et moyenner les potentiels dans chaque catégorie donne l'autre. Cet argument conserve les valeurs étendues.
+
+Soit $H_t$ la somme entière des degrés hauts de couche $1$ dans le mode $t$ d'un témoin entier; $\sum H_t=a(q)$. Si $H_s-H_t\ge2$, mélanger les deux lignes de populations avec poids $1/(H_s-H_t)$ transfère une unité de $H_s$ vers $H_t$. La convexité et la symétrie ne peuvent augmenter $\widehat F$. La somme des carrés des $H_t$ décroît strictement. Après un nombre fini d'étapes, les $H'_t$ sont les entiers voisins de $a(q)/3$. Les populations obtenues peuvent être fractionnaires et ne sont pas déclarées réalisables dans le système initial.
+
+Effacer leurs dénominateurs par un facteur entier $s$. Dans le problème mathématique à $(16s,10s)$, les populations deviennent entières et l'énergie est multipliée par $s$. Dans chaque bloc (mode, côté), la fonction $F_m(\dd)=\min_B F(B,\dd)$ est convexe en $\dd$ et invariante par permutation des étiquettes. Deux degrés qui diffèrent d'au moins deux peuvent donc être équilibrés par mélange avec leur permutation, sans augmenter la valeur. Les bornes de degrés et les sommes entières restent satisfaites. Après équilibrage, les nombres de degrés supérieurs de chaque bloc sont des multiples de $s$, parce que $H'_t$ et $a(q)-H'_t$ sont entiers. Le profil du clone est ainsi la répétition $J_s\eta$ d'un profil du système d'origine.
+
+L'identité exacte de réplication
+\[
+ F_{sm}(J_s\eta)=sF_m(\eta)
+\]
+se prouve dans un sens par levage uniforme sur les copies, dans l'autre en moyennant sur leurs permutations indépendantes et en quotientant. Elle justifie le retour au système initial. On a donc $F_{16}(\eta)\le F_{16}(\dd)$. Ici $\eta$ a un ou deux hauts marqués par mode, respectivement trois ou deux bas marqués. Comme leur total haut est $J=4$, il y a exactement deux modes du premier type et un du second: ce sont les populations~\eqref{eq:populations}. Les conditions entières de réalisation sont conservées par l'équilibrage et le retour; dans notre instance, la graine et l'incrément décrits ci-dessous les vérifient également directement. La dilation est un outil de comparaison, et n'ajoute aucune mémoire au simulateur final.
+\end{proof}
+
+Les congruences nécessaires aux fractions canoniques s'écrivent
+\[
+ 4q\equiv28\pmod {18},\qquad 2q\equiv14\pmod {30},
+\]
+soit $q\equiv7\pmod {45}$. Les sommes de charges de~\eqref{eq:populations} sont nulles par mode et sur les hauts globaux; les degrés sont entiers dans cette classe et les bornes de~\eqref{eq:CP} sont satisfaites pour $q$ assez grand. La preuve constructive de~\eqref{eq:CP} établit donc la réalisation éventuelle sans recours à un fichier de graines. En complément, le certificat exact reconstruit une graine à $q=97$ et un incrément entier de pas $45$, de masses respectives $(184,1378)$ et $(90,630)$ dans les deux couches. Les soixante classes modulo $2700$ incluses dans $7\pmod {45}$ ont les mêmes fractions et le même profil canonique. La proposition~\ref{prop:PB} leur donne la même valeur limite. Puisque leur nombre est fini, ces limites identiques donnent la limite sur toute la classe $7\pmod {45}$.
+
+\section{Certificat explicite du problème continu}\label{sec:certificate}
+\subsection{Paramètre, potentiel et masses}
+Soit $\theta$ l'unique racine dans
+\begin{equation}\label{eq:theta_interval}
+ I=\left(\frac{2651617505}{10^{11}},\frac{2651617507}{10^{11}}\right)
+\end{equation}
+du polynôme
+\begin{align}\label{eq:theta_polynomial}
+ f(X)={}&10530000000X^6-331003800000X^5+183178800000X^4\notag\\
+       &+14100771603000X^3-9071355500975X^2\notag\\
+       &-158980023885500X+4221657305331.
+\end{align}
+Dans l'ordre $v=(x,z,u,w)$, poser
+\begingroup
+\setlength{\arraycolsep}{2pt}
+\begin{equation}\label{eq:pencil}
+ P(X)=\begin{pmatrix}
+ 527/72&121/360&-47/108&17/12+2X/3\\
+ 121/360&6719/1800&263/540-2X/3&97/900\\
+ -47/108&263/540-2X/3&503/162&-71/270\\
+ 17/12+2X/3&97/900&-71/270&1511/450
+ \end{pmatrix},\;
+ b=\begin{pmatrix}10/3\\26/15\\10/9\\26/15\end{pmatrix}.
+\end{equation}
+\endgroup
+Définir $v=P(\theta)^{-1}b$ et $E=b\tr v$. Les vérifications rationnelles dans $\Q[X]/(f)$, complétées par isolation réelle, donnent
+\begin{equation}\label{eq:orders}
+ zu=xw,\qquad0<z,u,w<x<1/2,\qquad\det P(\theta)>0.
+\end{equation}
+Poser ensuite
+\[
+ \tau=\frac{(-371/180-2\theta/3)x+(239/180)z+(71/54)u-(71/90)w+2/3}{(14/3)z}.
+\]
+Les valeurs brutes du potentiel sont $(0,x,0,z)$ dans les modes $A$ et $(0,u,0,w)$ dans le mode $S$. Soustraire dans chaque mode sa moyenne pondérée par les populations, puis ajouter $\alpha(H-5/8)$, où $H$ indique le type haut et
+\[
+ \alpha=x/3-z/15+u/9-w/15.
+\]
+On obtient le potentiel physique $p\in U$; ce dernier terme de type est nécessaire. Le terme linéaire vaut exactement $\dd\tr p=E$.
+
+Une orbite désigne toutes les cellules obtenues par échange des deux modes $A$ et choix des étiquettes dans les catégories. En couche $1$, $C_1(I,J,K)$ utilise un $A$ bas marqué $I$, un $A$ haut marqué $J$, et $S$ bas marqué $K$. L'orbite $D_1(n,L)$ utilise deux $A$ bas dont $n$ marqués et $S$ haut marqué $L$. En couche $2$, $C_2(I,J,K)$ utilise $A$ bas marqué $J$, $A$ haut marqué $I$ et $S$ haut marqué $K$; $D_2(n,L)$ utilise deux $A$ hauts dont $n$ marqués et $S$ bas marqué $L$. Les indicatrices valent $0$ ou $1$; $n\in\{0,1,2\}$.
+
+Le tableau donne les masses d'orbites. Les répartir uniformément sur leurs cellules distinctes, en comptant chaque cellule une seule fois. Toutes les autres cellules ont masse nulle.
+\begin{center}
+\begin{tabular}{ll@{\qquad}ll}
+\toprule
+Couche $1$&Masse divisée par $2/3$&Couche $2$&Masse divisée par $14/3$\\
+\midrule
+$C_1(1,0,0)$&$17/15+\theta$&$C_2(0,0,0)$&$1/5+\tau$\\
+$C_1(0,1,0)$&$1/5-\theta$&$C_2(0,0,1)$&$2/5$\\
+$C_1(0,0,1)$&$2/3-\theta$&$C_2(0,1,0)$&$1$\\
+$C_1(0,1,1)$&$\theta$&$C_2(1,0,0)$&$2/5-\tau$\\
+$D_1(1,0)$&$4/5$&$D_2(0,0)$&$2/3-\tau$\\
+$D_1(0,1)$&$2/15+\theta$&$D_2(0,1)$&$1/3$\\
+$D_1(1,1)$&$1/15-\theta$&$D_2(1,0)$&$\tau$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Les quatorze masses sont strictement positives et les masses des couches sont $2$ et $14$. Le couplage ainsi défini, noté $B_*$, vérifie les $96$ marges étiquetées et les $48$ équations
+\begin{equation}\label{eq:stationarity}
+ L_{B_*}p=\dd.
+\end{equation}
+Son support positif compte $2136$ des $2880$ cellules autorisées et relie les $48$ sommets. Chaque terme du Laplacien est une somme de différences au carré. Son noyau est donc celui des constantes globales et sa restriction à $U$ est définie positive.
+
+\subsection{Dual cellule par cellule}\label{sec:dual}
+Les termes dépendant seulement des marges peuvent être retranchés du carré des sommes de potentiels. En couche $1$, les coûts réduits restants sont
+\[
+ f_1=xzIJ+xuIK+zuJK,\qquad
+ g_1=x^2\mathbf1_{n=2}+xw nL.
+\]
+Un minorant affine a pour prix commun $zu$, prix des indicatrices $J,K$ égaux à $zu$, constante cube $-zu$, et constantes ligne $-zu$ pour $L=0$, $0$ pour $L=1$. Il est tendu sur les sept orbites du tableau. Les sept écarts hors support sont
+\[
+ zu,\ z(x-u),\ u(x-z),\ x(z+u)-zu,\ zu,\ x(x-w),\ x^2.
+\]
+En couche $2$, les coûts sont
+\[
+ f_2=zxIJ+zwIK+xwJK,\qquad
+ g_2=z^2\mathbf1_{n=2}+zu nL.
+\]
+Le minorant nul est tendu sur les sept orbites retenues. Les autres écarts sont
+\[
+ zx,\ zw,\ xw,\ z(x+w)+xw,\ zu,\ z^2,\ z^2+2zu.
+\]
+Ils sont tous strictement positifs par~\eqref{eq:orders}. Les coûts complets et leurs prix sont aussi reconstruits indépendamment dans le contrôle étiqueté: la réduction n'omet pas le terme de type du potentiel.
+
+\begin{proposition}[Optimalité complète du certificat]\label{prop:saddle}
+Pour le profil~\eqref{eq:populations}, $B_*$ minimise $F$ sur tout $\PP$, y compris parmi les couplages non invariants et singuliers, et $F(B_*,\dd)=E$.
+\end{proposition}
+\begin{proof}
+Les minorants précédents sont valables sur chaque cellule, donc sur tout couplage ayant les mêmes marges de couche. Or
+\[
+ p\tr L_Bp=3\|p\|^2-\sum_e B_e\Bigl(\sum_{v\in e}p_v\Bigr)^2.
+\]
+Ils donnent $p\tr L_Bp\le p\tr L_{B_*}p$. En testant~\eqref{eq:energy} avec le potentiel construit et en utilisant~\eqref{eq:stationarity},
+\[
+ F(B,\dd)\ge2\dd\tr p-p\tr L_Bp\ge\dd\tr p=E=F(B_*,\dd).
+\]
+La dernière égalité découle de la stationnarité et de la positivité sur $U$. Aucun argument de symétrie n'est imposé au concurrent $B$.
+\end{proof}
+Les propositions~\ref{prop:IG}, \ref{prop:PB} et~\ref{prop:saddle} identifient $E_*=E$ dans~\eqref{eq:limit}. Il reste à établir le degré de cette valeur.
+
+\section{Degré exact de la valeur et corps des optima}\label{sec:degree}
+Une isolation de Sturm donne une seule racine de $f$ dans~\eqref{eq:theta_interval}. Modulo $53$, le coefficient dominant ne s'annule pas et
+\[
+ \gcd(\bar f,X^{53^2}-X)=\gcd(\bar f,X^{53^3}-X)=1,
+ \qquad X^{53^6}-X\equiv0\pmod {\bar f}.
+\]
+Le critère d'irréductibilité sur le corps fini donne $[\Q(\theta):\Q]=6$.
+
+Il faut vérifier séparément que l'énergie ne tombe pas dans un sous-corps. Écrire $D(X)=\det P(X)$ et $N(X)=b\tr\operatorname{adj}(P(X))b$. Dans $\Q[X]/(f)$, $E_*=N/D$. Une élimination rationnelle donne le rang six pour les colonnes $1,E_*,E_*^2,\ldots,E_*^5$. Le polynôme $P_E$ de l'annexe~\ref{app:algebra} annule $E_*$. Son degré six est donc minimal. Comme $\Gamma$ est rationnel non nul, $C$ a le même degré. Ceci achève la preuve du théorème~\ref{thm:main}. Le seul degré six n'autorise aucune conclusion sur le groupe de Galois ou l'expression par radicaux.
+
+\paragraph{Statut formel de la conséquence suivante.}
+Le noyau conditionnel du théorème~\ref{thm:field} est désormais formalisé pour tout profil réellement CP éventuel et tout couplage faisable dont l'énergie égale explicitement $E_*$. Lean prouve $\Q(E_*)\subseteq\Q(B_e:e\in[16]^3)$, l'irrationalité d'au moins une des $4096$ cellules spatiales et, si toutes sont algébriques, la divisibilité du degré du corps par six. Cette nécessité universelle est formalisée sous ces hypothèses; la réalisation du degré minimal par un témoin particulier reste ouverte dans ce module.
+
+\begin{theorem}[Corps nécessaire des couplages optimaux]\label{thm:field}
+Soit $\dd$ un profil éventuellement réalisable qui atteint l'énergie globale $E_*$. Pour tout couplage optimal $B$, le corps $K=\Q(B_e:e\in[16]^3)$ contient $\Q(E_*)$. Si toutes ses coordonnées sont algébriques, $6$ divise $[K:\Q]$. En particulier aucun couplage globalement optimal n'est entièrement rationnel. L'énoncé inclut les couplages singuliers et non invariants.
+\end{theorem}
+\begin{proof}
+Prendre la base rationnelle de $U$ constituée des $45$ colonnes $e_{t,i}-e_{t,16}$, et noter $R$ sa matrice. La matrice $A=R\tr L_BR$ est sur $K$ et $c=R\tr\dd$ est rationnel. La finitude de l'énergie signifie que $Ah=c$ est compatible. Le rang, déterminé par les mineurs, ne change pas en étendant $K$ à $\R$. Gauss fournit une solution sur $K$ même lorsque $A$ est singulière. Alors $E_*=c\tr h\in K$. Le théorème de la tour donne la divisibilité annoncée. Le témoin construit atteint le degré minimal: ses masses sont sur $\Q(\theta)=\Q(E_*)$ et la masse de $C_1(0,1,1)$ restitue $\theta$.
+\end{proof}
+L'énoncé concerne les coordonnées d'un couplage du problème limite. Il ne prétend pas exclure des noyaux rationnels optimaux à une taille finie.
+
+\section{Obstruction aux incréments fixes et séparation quantitative}\label{sec:nonperiodic}
+La périodicité considérée ici porte sur la construction des tenseurs lorsque $q$ varie. Le nombre de tours et les seize états du simulateur restent fixes.
+
+\paragraph{Statut formel des obstructions arithmétiques.}
+Les théorèmes~\ref{thm:ray} et~\ref{thm:height} restent analytiques dans leur signature complète. Lean prouve la structure d'un rayon affine sous l'hypothèse explicite de proximité et l'identité cellule par cellule, ainsi qu'une séparation de $E_*$ de tout rationnel à l'échelle du dénominateur réduit puissance $-6$. La conséquence en $N^{-270}$ suppose encore $\operatorname{den}(x)\le2025(4N)^{45}$; cette borne de hauteur pour les véritables énergies finies n'est pas démontrée ici. Le liminf strict et le corollaire Presburger restent ouverts en Lean.
+
+\begin{theorem}[Aucun incrément entier fixe n'est optimal au premier ordre]\label{thm:ray}
+Soit $q_j=q_0+jD$, où $q_0\equiv7\pmod {45}$ et $D\ge1$ est un multiple de $45$. Soit $A_j\in\mathcal I_{q_j}$ tel que, à partir d'un certain rang, $A_{j+1}=A_j+H$ pour un tenseur entier fixe $H$. Alors
+\[
+ \liminf_{j\to\infty}q_j^3\{\nu(A_j)-\lambda_{q_j}\}\ge C+\epsilon_D>C,
+\]
+où $\epsilon_D>0$ est défini au théorème~\ref{thm:height}.
+\end{theorem}
+\begin{proof}
+Retirer le préfixe fini et écrire $A_j=q_jB+K$, avec $B=H/D$ rationnel et $K$ constant rationnel. La nonnégativité pour $j\to\infty$ impose $H\ge0$; les masses imposent $\sum H=16D$.
+Si le liminf est fini, choisir une sous-suite sur laquelle l'écart normalisé est borné. Le lemme~\ref{lem:near} s'y applique. La marge de chaque sommet original est affine en $q_j$; son appartenance à $\{q_j,q_j+1\}$ sur une infinité de valeurs force sa pente à $1$ et son offset à $0$ ou $1$. Il existe donc une orientation fixe bas/haut. Chaque cellule hors des couches est affine et nulle sur une infinité de valeurs, donc identiquement nulle. Chaque charge est affine et bornée sur la sous-suite, donc constante. En prenant les pentes, $B\in\PP$; le profil obtenu est éventuellement réalisable dans la classe. L'inégalité~\eqref{eq:liminf} donne le minorant $\Gamma F(B,\dd)$. Si l'énergie est infinie, le cas est exclu par le liminf fini. Sinon elle est rationnelle par Gauss, tandis que $F(B,\dd)\ge E_*$ et $E_*$ est irrationnel. Le théorème suivant donne la séparation uniforme en $D$.
+\end{proof}
+
+\begin{theorem}[Séparation à dénominateur fixé]\label{thm:height}
+Écrire $P_E(X)=\sum_{i=0}^6 p_iX^i$ comme en annexe et poser
+\[
+ M=\sum_{i=1}^6 i|p_i|5^{i-1},\qquad
+ \epsilon_N=\frac{\Gamma}{M\,2025^6(4N)^{270}}.
+\]
+Pour $B\in\PP$ rationnel avec $NB$ entier, et tout profil éventuellement réalisable $\dd$ de la classe, soit $F(B,\dd)=+\infty$, soit
+\[
+ F(B,\dd)-E_*\ge\frac{1}{M\,2025^6(4N)^{270}}.
+\]
+\end{theorem}
+\begin{proof}
+Dans la base $R$ précédente, $A=K/N$ avec $K$ entier positif semi-défini de taille $45$, et $c=R\tr\dd\in(1/45)\mathbb Z^{45}$. En effet les fractions des degrés dans cette classe ont dénominateurs $9$ et $15$. Les diagonales de $L_B$ valent $2$ et ses entrées entre deux sommets distincts du même mode sont nulles. Les diagonales de $A$ valent donc $4$, celles de $K$, $4N$.
+
+Si $d=\rank K$, choisir un mineur principal défini positif $K_{II}$ de taille $d$. Ses colonnes engendrent l'image; la compatibilité permet de choisir $h$ nul hors de $I$. Avec $c_I=d_I/45$,
+\[
+ F=c_I\tr A_{II}^{-1}c_I
+   =\frac{N d_I\tr\operatorname{adj}(K_{II})d_I}{2025\det K_{II}}.
+\]
+Le dénominateur réduit $b$ de $F$ vérifie, par Hadamard,
+\[
+ b\le2025\det K_{II}\le2025(4N)^d\le2025(4N)^{45}.
+\]
+Le rang nul utilise le déterminant vide $1$. Si $F\le5$, l'irréductibilité de $P_E$ donne $P_E(F)\ne0$; $b^6P_E(F)$ est un entier non nul. Ainsi $|P_E(F)|\ge b^{-6}$. Sur $[0,5]$, $|P_E'|\le M$, et $3<E_*<4$. Le théorème des accroissements finis donne $F-E_*\ge1/(Mb^6)$. Si $F>5$, la conclusion est immédiate. Pour le rayon du théorème~\ref{thm:ray}, prendre $N=D$.
+\end{proof}
+La puissance $270$ est une borne de hauteur grossière; garder le rang donne $6d$. Ce résultat n'interdit pas des approximants rationnels dont le dénominateur croît. Il ne fournit pas de taux de précision pour les probabilités d'un noyau à taille finie. Un nombre fini de phases à incréments fixes contient encore un rayon de la forme exclue. Une bibliothèque de blocs employée selon des fréquences variables irrationnelles n'est pas exclue par cette preuve.
+
+\section{Conséquence pour les descriptions semilinéaires}\label{sec:presburger}
+Identifier les $4096$ entrées d'un tenseur à des coordonnées de $\N^{4096}$. Considérer le graphe
+\[
+ \mathcal G=\{(q,A)\in\N^{4097}:q\equiv7\ (45),\ A\in\mathcal I_q,\ \nu(A)=M_q\}.
+\]
+Un ensemble linéaire est de la forme $b+\sum_{h=1}^k\N v_h$; un ensemble semilinéaire est une union finie d'ensembles linéaires.
+\paragraph{Statut formel.}
+Le théorème~\ref{thm:presburger} et son raccord à la caractérisation classique de Presburger restent analytiques; ils ne figurent pas parmi les théorèmes Lean certifiés ci-dessous.
+
+\begin{theorem}\label{thm:presburger}
+Le graphe $\mathcal G$ est infini, mais ne contient aucune partie infinie semilinéaire. Il ne contient donc aucune sélection infinie définissable en arithmétique additive de Presburger.
+\end{theorem}
+\begin{proof}
+Chaque fibre entière est finie non vide, donc $\mathcal G$ est infini. Si une union semilinéaire infinie était contenue dans $\mathcal G$, une de ses composantes contiendrait un rayon non constant $(q_0,A_0)+j(D,H)$. La contrainte de masse impose $\sum H=16D$. Les coordonnées de la direction sont non négatives; si $D=0$, alors $H=0$, contradiction. Ainsi $D>0$, et la congruence impose $45\mid D$. Ce rayon exactement optimal contredit le théorème~\ref{thm:ray} et la limite~\eqref{eq:limit}. L'équivalence classique entre ensembles semilinéaires et ensembles de Presburger est le théorème~1.3 de Ginsburg--Spanier~\cite{ginsburg}.
+\end{proof}
+Il s'agit d'une limitation de la description additive du graphe des optima. Aucune indécidabilité à taille fixée, croissance de la mémoire du simulateur ou exclusion d'algorithmes généraux n'en découle.
+
+\section{Antériorité et périmètre de la contribution}\label{sec:prior}
+L'audit joint fixe les passages lus, les versions et les limites d'accès. Nous en retenons les comparaisons suivantes, sans conclure à une absence universelle d'antécédent.
+
+\paragraph{Réduction spectrale.}
+Les pondérations normales d'hypergraphes de Lu--Man~\cite{lu}, lemmes 3--4, couvrent la méthode du calendrier fixé. Les arêtes parallèles et le facteur de normalisation sont traités explicitement en proposition~\ref{prop:normal}. Ben-Shimon--Eisner--Hoory~\cite{bsh}, théorèmes~1.4--1.6 et~5.1, étudient une relaxation à sommes de lignes entières pour des matrices symétriques non négatives et sa réalisation par des graphes. Ce texte était déjà identifié dans l'audit du laboratoire sur la relaxation matricielle; sa relecture confirme qu'il faut attribuer le voisin matriciel. Ses objets, son nombre de modes et sa référence asymptotique diffèrent de l'écart $M_q-\lambda_q$ étudié ici. Cao--He--Li--Wang~\cite{cao}, équations~(1)--(2), emploient une norme spectrale euclidienne rapportée à la norme de Frobenius, alors que~\eqref{eq:norm} impose $\ell_3$ et une masse entière.
+
+\paragraph{Programme continu et symétrie.}
+Le théorème~4.3 de Sagnol~\cite{sagnol} couvre la $c$-optimalité sous contraintes linéaires, avec matrices singulières estimables. En posant $A_e\tr A_e=R\tr L_eR$ et $c=R\tr\dd$, notre minimum à profil fixé est une instance de ce cadre. Giovagnoli--Pukelsheim--Wynn~\cite{gpw}, théorèmes~4--5 et section~5, fournissent des antécédents de comparaison et symétrisation par groupes. Notre preuve d'équilibrage doit donc être évaluée sur ses contraintes propres, notamment le retour entier après dilation.
+
+\paragraph{Degré six.}
+L'exemple~1 de Nie--Ranestad--Sturmfels~\cite{nrs} donne déjà du degré six en programmation semi-définie; Nie--Ranestad~\cite{nr}, section~3.3, discutent les degrés de programmes coniques. Draisma et al.~\cite{ed}, exemple~7.2, donnent degré ED six à une quadrique déterminantale en coordonnées générales. La table~1 d'Ottaviani--Spaenlehauer--Sturmfels~\cite{oss} oppose les degrés deux et six pour les matrices $2\times2$ selon la métrique. La relation $zu=xw$ et le faisceau~\eqref{eq:pencil} s'inscrivent dans cette géométrie connue. Le point à établir ici est la réalisation arithmétique, l'optimalité complète et le degré exact de l'énergie globale; compter six points critiques complexes génériques ne suffirait pas à les démontrer.
+
+\paragraph{Poids irrationnels et plans exacts.}
+Zheng~\cite{zheng}, section~5, p.~16 du PDF, discute des proportions optimales irrationnelles empêchant un plan exact universellement optimal, et attribue des cas antérieurs à Kunert--Martin et Kunert--Mersmann. Le texte original de Kunert--Martin n'a pas été accessible lors de cet audit; cette attribution reste celle de Zheng, sans vérification directe du résultat original. L'irrationalité comme obstruction aux poids rationnels est donc une idée déjà présente dans la littérature. Pukelsheim--Rieder~\cite{rounding}, sections~2--3, analysent les pertes dues à l'arrondi; ils sont compatibles avec les approximants variables permis ici. Harman--Filová--Rosa~\cite{harman}, section~2.5, conditionnent la rationalité des sommets à une description rationnelle du polytope optimal: les seules données rationnelles d'entrée ne donnent pas cette hypothèse dans notre programme.
+
+\paragraph{Énoncé défendable à ce stade.}
+Le manuscrit présente un certificat précis pour l'écart entier de la famille~\eqref{eq:norm}, puis ses conséquences sur les corps, les incréments fixes et le graphe des optima. Il ne revendique ni la première irrationalité en optimisation, ni la découverte générale du degré six, ni une nouvelle caractérisation de Presburger. Aucun texte lu dans le périmètre ciblé n'a été identifié comme couvrant directement l'ensemble de~\eqref{eq:limit} et du théorème~\ref{thm:presburger}. Ce constat borné laisse la priorité historique non établie; les lacunes d'accès et les recherches complémentaires sont consignées dans l'audit.
+
+\section{Reproduction, provenance et relecture nécessaire}\label{sec:repro}
+La découverte a utilisé des recherches numériques; les égalités retenues ont ensuite été reconstruites dans des corps de nombres par arithmétique rationnelle exacte. Les replays du 12 octobre 2026 exécutent cinq contrôles pour le lot de degré six et deux pour ses conséquences. Ils passent, sans nouvel appel à un modèle extérieur. Les compteurs d'anciens appels présents dans les rapports sont de la provenance historique.
+
+Le contrôle indépendant reconstruit le levage à partir des populations et des potentiels physiques, sans importer le modèle du premier constructeur. Il vérifie $96$ marges, $48$ stationnarités, $14$ égalités duales, $14$ écarts stricts, la connexion du support, l'irréductibilité modulo $53$ et le degré de l'énergie. Des mutations sur la fréquence, la masse, la normalisation, la charge, la congruence et le polynôme d'énergie sont rejetées. Pour les conséquences, les exemples singuliers et non estimables sont contrôlés séparément. Ces calculs finis ne démontrent pas les quantificateurs universels des propositions~\ref{prop:IG}, \ref{prop:PB} et du lemme~\ref{lem:near}; ceux-ci reposent sur les preuves analytiques du présent texte. Les sections~\ref{sec:scalar}--\ref{sec:stability} développent le paramètre scalaire, la courbure sur tous les simplexes, une construction entière uniforme et la stabilité sans hypothèse de connexion. La preuve de la proposition~\ref{prop:IG} justifie séparément la localisation, la régularisation et les deux bornes de la limite.
+
+Le premier candidat numérique, aux populations de paramètres $(l,r,a,b,s)=\allowbreak(4,7,2,1,+1)$, échouait aux congruences de réalisation par parité. Son échec est conservé. De même, un contre-exemple à l'égalité asymptotique sur une limite déconnectée reste conservé et explique le sens unique de~\eqref{eq:liminf}.
+
+La version 0.2 a intégré les estimations analytiques de stabilité et de courbure; les pièces locales de l'annexe servent à leur provenance et à leur contrôle. Un contrôle rationnel supplémentaire vérifie les identités du développement, les constantes du majorant, les résidus d'arrondi et leur réalisation. Les versions 0.3-local et 0.4-local ont ajouté une carte formelle; 0.5-local la prolonge sous des hypothèses explicitement indiquées, sans attribuer aux contrôles finis la portée des théorèmes Lean.
+
+\subsection{Compagnon Lean accepté et carte de couverture}\label{sec:lean}
+Le certificat accepté le plus récent est G034: il couvre $373$ modules et $2414$ déclarations auditées, dont $66$ nouvelles depuis G033. Les $364$ modules et $638$ entrées gelées de G033 sont conservés; $9$ nouveaux modules sont fraîchement recompilés. Les $41$ commandes de génération et $9$ dépendances sont contrôlées. Le rapport contient les empreintes et axiomes des déclarations; les anciens modules ne sont pas présentés comme intégralement recompilés.
+
+L'audit G034 exclut les avertissements, \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} et tout nouvel axiome mathématique. Ses trois dépendances logiques déclarées sont \texttt{Classical.choice}, \texttt{Quot.sound} et \texttt{propext}. Lean 4.34.1 et les dépendances locales, dont mathlib, sont épinglés dans le certificat. Les anciennes lignes du tableau restent des repères de provenance et non des compteurs du rejeu G034.
+
+Les identifiants du tableau sont ceux des déclarations réellement auditées. Chaque ligne indique une portée précise; elle ne rend pas formel l'ensemble des énoncés du laboratoire. Les hypothèses complètes restent dans les signatures et leurs instantanés gelés.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.56\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}@{}}
+\toprule
+Résultat et portée & Théorèmes Lean & Validation locale\\
+\midrule
+\endfirsthead
+\toprule
+Résultat et portée & Théorèmes Lean & Validation locale\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Certificat algébrique et couplage du profil D6 fixé: racine isolée, faisabilité, optimalité contre tous les couplages admissibles, degré de la valeur.
+&
+\path{DegreeSix.physical_pencil_certificate}\par
+\path{DegreeSix.Coupling.physical_optimal_certificate}
+&
+ALG001;\par COUPL001.
+\\[1ex]
+PB D6: comparaison de tous les profils sous conditions CP explicites; minimum sur les profils réalisés atteint pour $q\ge97$, $q\equiv7\pmod{45}$.
+&
+\path{DegreeSix.Balancing.global_profile_minimum}\par
+\path{DegreeSix.Balancing.realized_global_profile_minimum}
+&
+G003.
+\\[1ex]
+Courbure sur le domaine fermé sous $A\ge0$, $A_e\ge a\ge0$ sur chaque cellule centrale, $1\le t\le7/6$; majorant des vrais minima pour tout $q\ge7200$.
+&
+\path{DegreeSix.Tensor.global_curvature_closed_domain}\par
+\path{DegreeSix.Tensor.global_curvature_manuscript_constant}\par
+\path{DegreeSix.Tensor.integer_norm_gap_upper}
+&
+G009.
+\\[1ex]
+Vraie limite de $q^3(M_q-\lambda_q)$ sur toute la classe $7\bmod45$, avec constante de degré exactement six, sans limite ou structure de minimiseur supposée dans l'énoncé final.
+&
+\path{DegreeSix.Tensor.d6_actual_minimum_degree_six_limit}\par
+\path{DegreeSix.Tensor.d6_integer_minimum_gap_global_convergence}
+&
+G017.
+\\[1ex]
+Minimax causal original atteint pour chaque $q\in\N$, y compris $0$; une machine commune aux préparations et testeurs; limites des deux pertes opérationnelles sur la classe.
+&
+\path{DegreeSix.Causal.d6_minimax_spectral_formula}\par
+\path{DegreeSix.Causal.d6_minimax_attained}\par
+\path{DegreeSix.Causal.d6_operational_deficit_full_class_limits}
+&
+G022.
+\\[1ex]
+Vraies dérivées de Fréchet d'ordres $1$--$3$ sur l'ouvert probabiliste positif; limite de la hessienne normalisée et raccord au Laplacien.
+&
+\path{DegreeSix.Tensor.probability_objective_fderiv}\par
+\path{DegreeSix.Tensor.probability_objective_second_fderiv}\par
+\path{DegreeSix.Tensor.probability_objective_third_fderiv}\par
+\path{DegreeSix.Tensor.reference_hessian_laplace_limit}
+&
+G023.
+\\[1ex]
+Gradient résiduel réel et coefficients de la hessienne dans les $48$ coordonnées; limites normalisées, limites de couplages singulières comprises.
+&
+\path{DegreeSix.Tensor.reference_residual_coordinate_limit}\par
+\path{DegreeSix.Tensor.reference_hessian_coordinate_limit}\par
+\path{DegreeSix.Tensor.probability_second_distinct_same_mode}
+&
+G024.
+\\[1ex]
+Taylor sur les segments admissibles, facteur $1/6$ et majorant du reste; essais centrés admissibles, $q^3R\to0$ et raccord du vrai gain à l'énergie variationnelle.
+&
+\path{DegreeSix.Tensor.probability_simplex_taylor_bound}\par
+\path{DegreeSix.Tensor.reference_trial_eventually_admissible}\par
+\path{DegreeSix.Tensor.probability_scaled_taylor_remainder_limit}\par
+\path{DegreeSix.Tensor.reference_trial_energy_limit}
+&
+G025.
+\\[1ex]
+Fondations PB pour des types finis quelconques: descente des populations, mélange d'un mode, équilibre entier des blocs, réplication des vrais infima et raccord centré sous hypothèses explicites. Le raccord général est complété dans G028 ci-dessous.
+&
+\path{DegreeSix.GeneralPopulation.Balancing.balanced_population_extended_value}\par
+\path{DegreeSix.GeneralPopulation.Labeled.BlockBalancing.exists_balanced_profile_energy}\par
+\path{DegreeSix.GeneralPopulation.Labeled.labeled_partial_energy_clone}\par
+\path{DegreeSix.GeneralPopulation.Labeled.Centering.centered_population_certificate_iff}\par
+\path{DegreeSix.GeneralPopulation.Labeled.population_certificate_realized}
+&
+G026.
+\\[1ex]
+Irrationalité de $E_*$ et $C$, degré des corps qu'ils engendrent; divisibilité des corps finis sous appartenance explicite; séparation du vrai écart normalisé à chaque rationnel fixé.
+&
+\path{DegreeSix.Arithmetic.pencil_energy_irrational}\par
+\path{DegreeSix.Arithmetic.pencil_energy_field_degree}\par
+\path{DegreeSix.Arithmetic.pencil_energy_containing_field_degree}\par
+\path{DegreeSix.Tensor.actual_gap_eventually_separated_from_rational}\par
+\path{DegreeSix.Tensor.actual_gap_sequence_no_rational_limit}
+&
+G026.
+\\[1ex]
+PB général: retour entier au même canonique sur une classe CP admissible non vide, réalisation CP éventuelle, somme quadratique historique $N_0$ et minimum des vrais infima centrés; couplage minimisant sous marges IG explicites.
+&
+\path{DegreeSix.GeneralPopulation.PBGeneral.canonical_isLeast_eventual_centered_class}\par
+\path{DegreeSix.GeneralPopulation.PBCanonical.ig_balanced_quotient_cp_eventually}\par
+\path{DegreeSix.GeneralPopulation.PBCanonical.canonical_energy_residue}\par
+\path{DegreeSix.GeneralPopulation.Labeled.Centering.exists_centered_minimizing_coupling}
+&
+G028.
+\\[1ex]
+Corps des $4096$ cellules spatiales d'un couplage D6 optimal: inclusion de $\Q(E_*)$, cellule irrationnelle, divisibilité du degré sous algébricité de toutes les cellules; CP éventuel et égalité énergétique explicites.
+&
+\path{DegreeSix.Arithmetic.eventual_cp_optimal_spatial_field}
+&
+G029.
+\\[1ex]
+Séparation uniforme de degré six en dénominateur réduit; borne en $N^{-270}$ sous hauteur explicite. Rigidité d'un rayon de tenseurs naturels sous hypothèse d'affinité cellule par cellule; liminf strict non conclu.
+&
+\path{DegreeSix.Arithmetic.pencil_energy_uniform_rational_separation}\par
+\path{DegreeSix.Arithmetic.pencil_energy_height_separation}\par
+\path{DegreeSix.Tensor.near_affine_ray_fixed_structure}
+&
+G029.
+\\[1ex]
+Norme GH sur des modes indépendants et simplexes fermés; témoin réel obtenu de tenseurs CP naturels divisés par $S=T\ell r$. L'égalité spectrale suppose une racine positive de GH.4; FCL-071/072 étaient encore ouverts au jalon G029.
+&
+\path{DegreeSix.GeneralTensor.probability_sup_eq_norm}\par
+\path{DegreeSix.GeneralTensor.exists_gh_reference_norm}
+&
+G029.
+\\[1ex]
+GH.1 général pour $m,T\ge2$, $0<r<m$, $q\ge1$: $n=mq+r$, $H=r(q+1)$, $k=\lfloor TH/n\rfloor$, $b=TH\bmod n$, $a=n-b$, y compris $b=0$. Racine GH.4 et unique maximum scalaire positif, témoin CP à marges $q/q+1$, borne contre tout tenseur réel non négatif à marges entières, vrai minimum relaxé et supremum scalaire; GH.5 entier restait ouvert au jalon G030.
+&
+\path{DegreeSix.GeneralTensor.finite_gh_cp_reference}\par
+\path{DegreeSix.GeneralTensor.integral_margins_scalar_lower}\par
+\path{DegreeSix.GeneralTensor.gh_root_exists_gt_one}\par
+\path{DegreeSix.GeneralTensor.gh_root_unique_positive}\par
+\path{DegreeSix.GeneralTensor.gh_scalar_maximizer_stationary}\par
+\path{DegreeSix.GeneralTensor.gh_scalar_unique_maximizer}\par
+\path{DegreeSix.GeneralTensor.finite_gh_unique_scalar_maximizer}\par
+\path{DegreeSix.GeneralTensor.finite_gh_relaxed_minimum}\par
+\path{DegreeSix.GeneralTensor.finite_gh_relaxed_minimum_eq_scalar_sup}\par
+\path{DegreeSix.GeneralTensor.relaxed_minimum_attained}\par
+\path{DegreeSix.GeneralTensor.balanced_relaxed_minimum_attained}
+&
+G030.
+\\[1ex]
+FCL-061, GH.1 pour $m,T\ge2$, $q\ge1$, $0<r<m$: classification si et seulement si de tous les minimiseurs réels à marges entières. Groupes hauts indépendants par mode, marges $q/q+1$, support $k/k+1$, masses $a,b$ et quatre degrés de couche sont déduits, puis suffisent; $q<\lambda<q+1$, stationnarité positive sur chaque coordonnée. Cas $b=0$, $k=0$, $k=T-1$ inclus; GH.5 entier restait ouvert au jalon G031.
+&
+\path{DegreeSix.GeneralTensor.positive_maximizer_weighted_margins}\par
+\path{DegreeSix.GeneralTensor.finite_gh_relaxed_minimum_between_margins}\par
+\path{DegreeSix.GeneralTensor.exists_row_high_groups}\par
+\path{DegreeSix.GeneralTensor.zero_chord_defect_forces_support}\par
+\path{DegreeSix.GeneralTensor.all_relaxed_minimizers_scalar_structure}\par
+\path{DegreeSix.GeneralTensor.finite_gh_minimizer_margin_rigidity}\par
+\path{DegreeSix.GeneralTensor.row_two_layer_degrees_of_stationary}\par
+\path{DegreeSix.GeneralTensor.finite_gh_row_layer_certificate}\par
+\path{DegreeSix.GeneralTensor.finite_gh_all_relaxed_minimizers_iff}
+&
+G031.
+\\[1ex]
+GH.5 tensoriel pour $m,T\ge2$, $q\ge1$, $0<r<m$: domaine naturel sans marges initiales imposées; atteinte de $\lambda$ et égalité des vrais minima si et seulement si $Tr\mid ka$ et $T(m-r)\mid(T-k)a$; sinon écart strict. Cas $b=0$, $k=0$, $k=T-1$ inclus. FCL-062 reste partiel pour le succès causal général.
+&
+\path{DegreeSix.GeneralTensor.integer_domain_finite}\par
+\path{DegreeSix.GeneralTensor.integer_minimum_attained}\par
+\path{DegreeSix.GeneralTensor.finite_gh_integer_minimizer_divisibilities}\par
+\path{DegreeSix.GeneralTensor.finite_gh_integer_attainment_necessary}\par
+\path{DegreeSix.GeneralTensor.finite_gh_integer_realization}\par
+\path{DegreeSix.GeneralTensor.finite_gh_integer_attainment_iff}\par
+\path{DegreeSix.GeneralTensor.finite_gh_integer_minimum_eq_iff}\par
+\path{DegreeSix.GeneralTensor.finite_gh_integer_gap_pos_iff}\par
+\path{DegreeSix.GeneralTensor.finite_gh_binary_integer_criterion_iff}
+&
+G032.
+\\[1ex]
+G033, portée tensorielle éventuelle pour chaque format fixé $m,T\ge2$, $0<r<m$: dans la branche régulière, une référence GH optimale C constante sur chaque couche et le même tenseur naturel arrondi A proche de C satisfont $\lambda_q\le\nu(A)\le\lambda_q+C_{m,T,r}/q^3$. Pour tout format, $0\le\lambda_q^{\mathrm{ent}}-\lambda_q\le C_{m,T,r}/q^3$ dès $q\ge Q_{m,T,r}$. Tout minimiseur naturel du domaine entier complet a alors marges $q/q+1$, support aux couches $k=\lfloor Tr/m\rfloor$ et $k+1$, et masses $mq+r-b,b$ avec $b=Tr(q+1)-k(mq+r)$. Le cas matriciel exceptionnel établit séparément l'égalité des minima; constantes historiques EC.1 de FCL-071 non reproduites.
+&
+\path{DegreeSix.GeneralTensor.finite_gh_quantitative_root}\par
+\path{DegreeSix.GeneralTensor.finite_gh_constant_integer_reference}\par
+\path{DegreeSix.GeneralTensor.finite_gh_index_stabilizes}\par
+\path{DegreeSix.GeneralTensor.finite_gh_weighted_hgraph}\par
+\path{DegreeSix.GeneralTensor.finite_gh_eventual_constant_upper_regular}\par
+\path{DegreeSix.GeneralTensor.finite_gh_matrix_integer_minimum_eq}\par
+\path{DegreeSix.GeneralTensor.finite_gh_eventual_integer_upper}\par
+\path{DegreeSix.GeneralTensor.finite_gh_eventual_near_minimizers}\par
+\path{DegreeSix.GeneralTensor.finite_gh_eventual_integer_minimizers}
+&
+G033.
+\\[1ex]
+G034, format fixé $m,T\ge2$, $0<r<m$: pour tout $C\ge0$, il existe $D,Q$ indépendants de $q$ et du tenseur; pour tout $q\ge Q$, tout tenseur entier du domaine complet à écart $\le C/q^3$ a, après orientation haute par mode, les degrés des deux couches GH à distance $\le D$. Ainsi tous les vrais minimiseurs éventuels ont une table de degrés centrés dans une même famille finie, de dénominateur fixe $Tr(m-r)$; cela ne borne ni les tenseurs ni les degrés absolus. Avec $h=Tr\bmod m$, $g=T(r/m)(1-r/m)$ et $V=T^2(r/m)(1-r/m)-(h/m)(1-h/m)>0$, les racines GH construites vérifient $q(z_q-1)\to g/V$; en D6, $V=2$, $g=45/64$. Pour les vrais minima tensoriels $\lambda_q\le M_q$, $1-(\lambda_q/M_q)^T=O(q^{-4})$ et $\lambda_q^{-T}-M_q^{-T}=O(q^{-(T+4)})$. Une graine entière et deux incréments naturels satisfaisant des prémisses explicites récupèrent conditionnellement la classe résiduelle à partir de la graine; la période canonique et la limite IG générale restent ouvertes.
+&
+\path{DegreeSix.GeneralTensor.tangent_residual_bound_from_inverse_cube}\par
+\path{DegreeSix.GeneralTensor.finite_gh_eventual_near_minimizer_layer_degree_bound}\par
+\path{DegreeSix.GeneralTensor.finite_gh_eventual_integer_minimizer_layer_profiles}\par
+\path{DegreeSix.GeneralTensor.centered_layer_deviation_eq_div}\par
+\path{DegreeSix.GeneralTensor.centered_layer_profile_family_finite}\par
+\path{DegreeSix.GeneralTensor.scalar_variance_pos}\par
+\path{DegreeSix.GeneralTensor.scalar_parameters_d6}\par
+\path{DegreeSix.GeneralTensor.finite_gh_positive_root_slope_limit}\par
+\path{DegreeSix.GeneralTensor.finite_gh_eventual_tensor_inverse_power_deficits}\par
+\path{DegreeSix.GeneralTensor.ig_recovery_full_residue_class}
+&
+G034.
+\\[1ex]
+FCL-083: variance entière minimale pour toute loi finie de moyenne $6/5$, mais vrai supremum variationnel du couplage à $18$ cellules strictement supérieur au test de Rayleigh.
+&
+\path{DegreeSix.HistoricalVarianceCounterexample.integer_variance_lower}\par
+\path{DegreeSix.HistoricalVarianceCounterexample.energy_exact}
+&
+G029.
+\\[1ex]
+FCL-135: témoin équilibré CP éventuel pour $q\equiv29\pmod{42}$, de norme $N_0+2$; aucun profil CP de norme $N_0$ de cette classe n'appartient à son orbitope complet.
+&
+\path{DegreeSix.HistoricalOrbitalCounterexample.profile_eventually_feasible_mod_42}\par
+\path{DegreeSix.HistoricalOrbitalCounterexample.no_cp_minimal_profile_in_orbitope_mod_42}
+&
+G029.
+\end{longtable}
+}
+
+FCL-061 caractérise tous les minimiseurs de la relaxation GH.1 à cellules réelles non négatives et marges naturelles. À partir d'un minimiseur arbitraire, la sélection des groupes hauts se fait indépendamment dans chaque mode; l'égalité dans la borne scalaire force leurs sommes et le support $k/k+1$. Les bornes strictes $q<\lambda<q+1$ et l'intégralité des marges imposent $q/q+1$ individuellement. La variation de la vraie norme en chaque coordonnée d'un maximiseur positif puis le double comptage donnent les quatre degrés. Le certificat réciproque prouve la vraie minimalité globale, même si $b=0$ ou $k=0$. Cette équivalence ne détermine ni la réalisation entière GH.5 ni le succès causal général.
+
+Le domaine entier GH.5 est celui des tenseurs naturels de masse $n=mq+r$, sans restriction initiale de marges ou de support. Son plongement réel appartient au domaine relaxé; le minimum entier existe par finitude. Le critère arithmétique découle de la classification de tous les minimiseurs relaxés et de la divisibilité des quatre degrés de couche. Une construction entière réalise les cas divisibles; hors de ces cas, la finitude donne un écart strict. Pour $m=2$ et $r=1$, le même critère se réduit à $T\mid nk(k+1)$, avec les paramètres finis ci-dessus. Cette conclusion est tensorielle : elle ne construit pas le transducteur causal ni le succès robuste général.
+
+Dans G033, pour tout format fixé $m,T\ge2$ et $0<r<m$, en notant $\lambda_q^{\mathrm{ent}}$ son vrai minimum entier, la construction donne un seuil et un coefficient dépendant du format tels que le vrai minimum entier dépasse le minimum relaxé d'au plus $C/q^3$ pour tout $q$ au-delà du seuil. Dans les formats réguliers, la même référence réelle est constante sur chaque couche GH et le même tenseur entier arrondi lui est proche cellule par cellule; l'activité, le contrôle de graphe pondéré et le résidu sont dérivés. Au cas $T=2$, $m=2r$, les minima sont égaux exactement. Le résultat de structure s'applique ensuite à tous les minimiseurs naturels du domaine entier complet, sans supposer au départ symétrie, marges équilibrées ni support central : leurs marges sont $q/q+1$, leur support est dans les couches $k=\lfloor Tr/m\rfloor,k+1$, et les masses de couche sont $mq+r-b,b$, avec $b=Tr(q+1)-k(mq+r)$. Le seuil global de structure inclut un témoin existentiel; les constantes historiques EC.1 et le seuil de FCL-071 ne sont pas identifiés à ces constantes grossières. Il ne s'agit ni d'une limite exacte de $q^3(\lambda_q^{\mathrm{ent}}-\lambda_q)$, ni d'une classification interne des tenseurs ayant cette structure.
+
+Dans G034, les quantificateurs de la borne de profil placent $m,T,r,C$ avant $D,Q$, puis $q$ et tout tenseur du domaine entier complet dans la bande $C/q^3$. Les orientations hautes sont choisies séparément dans les modes; les marges exactes, le support central et les masses de couches viennent de G033. La borne uniforme porte sur chaque degré GH inférieur et supérieur. Le numérateur entier des écarts inférieurs a l'échelle fixe $Tr(m-r)$, ce qui fournit une famille finie de profils centrés commune à tous les minimiseurs assez grands. Ce résultat ne classe pas les tenseurs internes de chaque profil. Les identités $V>0$ et D6 sont algébriques; la limite $q(z_q-1)\to g/V$ concerne les racines stationnaires GH choisies par Lean pour la vraie valeur relaxée. Les deux estimations inverse-puissance concernent $\lambda_q$ et $M_q$ tensoriels, sans identification à un succès minimax causal général. Le retour entier IG formalise une implication: une vraie graine, deux vrais incréments naturels, leurs masses, marges, supports, pentes et identités d'échelle sont fournis; alors toute la classe à partir de la graine est récupérée avec le profil centré constant et une limite cellule par cellule. Il ne construit ni période canonique, ni graine pour toute classe, ni optimum de la classe.
+
+La clé ALG001 renvoie à
+\path{experiments/lean_degree_six_20261012/validation_001/verification.json},
+COUPL001 à
+\path{experiments/lean_coupling_20261012/validation_001/verification.json}.
+Les clés G003, G009, G017, G022, G023, G024, G025, G026, G028, G029, G030, G031, G032, G033 et G034 renvoient respectivement aux dossiers \path{validation_003}, \path{validation_009}, \path{validation_017}, \path{validation_022}, \path{validation_023}, \path{validation_024}, \path{validation_025}, \path{validation_026}, \path{validation_028}, \path{validation_029}, \path{validation_030}, \path{validation_031}, \path{validation_032}, \path{validation_033} et \path{validation_034}, sous
+\path{experiments/lean_global_20261012/}; dans chacun, \path{verification.json} contient le statut, les commandes, les empreintes, les dépendances et l'audit des déclarations. Les sources se trouvent sous \path{formal/degree_six/DegreeSix/}.
+
+Le bord probabiliste est inclus dans la courbure par AM--GM, sans dérivée aux coordonnées nulles. Les identités différentielles de G023--G024 sont prises dans l'ouvert positif. Pour Taylor, les extrémités sont dans les simplexes avec coordonnées au moins $a>0$ et $A\ge0$; la borne est $5\,\mathrm{masse}(A)\|d\|^3/(3a^3)$. La norme de ce reste est celle du type Lean \texttt{Potential}, c'est-à-dire le maximum des valeurs absolues des coordonnées. Le terme de courbure utilise, lui, la somme explicite des $48$ carrés des déplacements probabilistes. Aucun changement de norme ou de normalisation n'est implicite. Pour localiser les vrais maximiseurs dans un intérieur commun, les signatures imposent un minorant $\kappa q$ sur chaque cellule centrale, $\kappa>0$, et une borne des erreurs de marges; cette hypothèse n'est pas ajoutée aux seuls tests à direction centrée fixe ni aux limites hessiennes singulières.
+
+La réduction opérationnelle conserve l'ordre action puis observation, la lecture initiale unique du label, les seize états pour toute mémoire persistante, le temps externe et une même machine choisie avant les préparations et les politiques adaptatives. Les variantes formelles couvrent aussi les graines privées indépendantes de testeurs avec fibres de tables mesurables. $\lambda_q^{-3}$ demeure une référence tensorielle; aucun simulateur causal relaxé distinct n'est introduit.
+
+\subsection{Frontière de la formalisation et antériorité}
+Le noyau conditionnel du théorème~\ref{thm:field} est compilé: sur tout profil D6 éventuellement CP de la classe et tout couplage faisable dont l'énergie est exactement $E_*$, le corps des $4096$ cellules spatiales contient $\Q(E_*)$; une cellule est irrationnelle, et l'algébricité de toutes les cellules entraîne une dimension multiple de six. L'égalité énergétique et la faisabilité restent des hypothèses de cette signature. La séparation uniforme $\kappa/\operatorname{den}(x)^6$ est prouvée avec une constante existentielle positive. La séparation à l'échelle $N^{-270}$ suppose encore $\operatorname{den}(x)\le2025(4N)^{45}$; sa preuve pour les vraies énergies de couplage et la constante explicite du théorème~\ref{thm:height} restent ouvertes. La rigidité affine formalisée n'établit ni le liminf strict du théorème~\ref{thm:ray}, ni l'absence semilinéaire du théorème~\ref{thm:presburger}. Pour GH.1, le vrai minimum relaxé, la racine GH.4, l'unique maximum scalaire positif, les bornes strictes $q<\lambda<q+1$, la stationnarité positive de toutes les coordonnées et la classification réciproque FCL-061 de tous les minimiseurs réels à marges entières sont compilés pour $m,T\ge2$, $q\ge1$, $0<r<m$, y compris $b=0$, $k=0$ et $k=T-1$. Les groupes hauts sont propres à chaque mode; ni balance, ni support, ni symétrie, ni connexité ne sont supposés pour un minimiseur initial. PB FCL-140 est clos seulement dans la portée G028 éventuellement CP et asymptotique. GH.5 est compilé pour l'atteinte de la valeur relaxée par un tenseur naturel et pour le critère de divisibilité, y compris l'écart strict hors critère. FCL-062 reste partiel : son succès robuste et sa réalisation causale générale ne sont pas formalisés. G033 formalise la borne éventuelle inverse-cubique du minimum entier tensoriel et la structure de tous ses minimiseurs naturels, pour chaque format fixé $m,T\ge2$, $0<r<m$, avec coefficient et seuil dépendant du format. La référence constante par couche et l'arrondi proche sont prouvés dans la branche régulière; le cas matriciel exceptionnel a un écart nul. Les constantes historiques EC.1 et le seuil original de FCL-071, la limite exacte de l'écart entier, le causal IG, NP53.3--6, le degré minimal du témoin, la hauteur, le rayon, Presburger et l'antériorité restent ouverts. G034 ajoute le contrôle uniforme des degrés GH de tous les minimiseurs entiers éventuels et la finitude des profils centrés, ainsi que la première limite des racines construites, la positivité des paramètres scalaires et les déficits inverse-puissance tensoriels. La récupération entière d'une classe est conditionnelle à une graine et à deux incréments vérifiant les prémisses du théorème Lean. FCL-073 reste partiel : les expansions de $\lambda_q$ et $M_q$ et le pont causal général ne sont pas formalisés. FCL-075 reste partiel : la limite entière générale par classe, les cas singuliers, la régularisation et la période canonique restent ouverts. Les contre-exemples historiques FCL-083 et FCL-135 sont formalisés dans leurs signatures de couplage et de profil CP, sans nouvelle conclusion de minimum opérationnel.
+
+G028 complète le théorème PB général de minimum sur les profils éventuellement CP d'une classe admissible non vide. Les hypothèses sont $m,T\ge2$, $0<r<m$, une période $P>0$ dont les produits avec les pentes sont entiers, un résidu $0\le s<P$ et une vraie graine CP à $q_0\ge2mT$, $q_0\equiv s\pmod P$. Le support IG impose exactement $k$ ou $k+1$ labels hauts selon la couche; ses marges et son invariance par permutation sont démontrées. Les charges des profils source et canonique sont centrées par mode; avec les marges totales unitaires et l'horizon $T$, les vrais infima centré et libre coïncident. Dans cet énoncé général, $\ell=m-r$ et $f_L,f_H$ désignent les parties fractionnaires des vrais degrés relaxés bas et haut à $q_0$, constantes sur la classe de résidus. Le même canonique, de somme quadratique $N_0=T[\ell f_L(1-f_L)+rf_H(1-f_H)]$, est CP éventuellement et minimise ces valeurs sur tous les concurrents éventuellement CP de la classe. Un vrai couplage minimisant est obtenu. Aucune unicité, finitude générale du minimum ni classification des optima à petit $q$ n'est ajoutée. La classification des optima PB généraux à petit $q$, les limites de l'écart entier et les résultats opérationnels généraux hors D6 restent ouverts. Les exigences pondérées et le rattrapage historique restent ouverts. Le clone est uniquement un outil de comparaison mathématique et ne fournit aucune mémoire persistante supplémentaire.
+
+L'audit d'antériorité est conservé sans élargissement: quinze textes primaires ont été lus par passages ciblés, et huit dossiers demeurent partiels ou non vérifiés. Ces nombres ne signifient ni lecture intégrale de quinze articles, ni recherche exhaustive. Les outils connus restent attribués et la priorité historique reste non établie. La compilation Lean prouve les propositions dans leurs signatures; elle ne prouve pas leur nouveauté.
+
+Avant une soumission, il reste une relecture scientifique indépendante de l'ensemble du manuscrit, la fermeture des lacunes d'accès bibliographique, la confirmation des versions finales et des corrigenda des sources, et les auteurs, affiliations et modalités de disponibilité des artefacts. Les problèmes de classification générale restant ouverts dans le laboratoire ne sont pas des hypothèses du théorème~\ref{thm:main}.
+
+\appendix
+\section{Données algébriques exactes}\label{app:algebra}
+Les coefficients de $D$ et de $N$ sont, par degrés croissants,
+\begin{align*}
+ D(X)={}&\frac{1031582362}{4100625}-\frac{174008}{32805}X
+         -\frac{897968}{54675}X^2+\frac{2008}{3645}X^3+\frac{16}{81}X^4,\\
+ N(X)={}&\frac{3103180786}{4100625}-\frac{13675472}{820125}X
+         -\frac{1961504}{54675}X^2+\frac{1664}{729}X^3.
+\end{align*}
+Le polynôme minimal primitif de $E_*$ est
+\begingroup\small
+\begin{align*}
+ P_E(Y)={}&73821674313221642562491608268800\\
+ &-471818937572760788107900984344576Y\\
+ &+418574427939738130337171260945920Y^2\\
+ &-147840623414847073728108325193408Y^3\\
+ &+24231561261935204053996864502853Y^4\\
+ &-1774771675370671945918090770162Y^5\\
+ &+47397302270585949821003906173Y^6.
+\end{align*}
+\endgroup
+Le contrôle indépendant isole exactement
+\[
+ \frac{3008137596435651957}{10^{18}}<E_*<
+ \frac{1504068798217825979}{5\cdot10^{17}}.
+\]
+Les numérateurs des quatre coordonnées de $v$ et de $\tau$, les identités de corps, un arbre couvrant et les empreintes des graines sont conservés dans les données exactes jointes. Les définitions~\eqref{eq:pencil} et celle de $\tau$ suffisent à les reconstruire, sans arrondi.
+
+\section{Carte des preuves et des artefacts locaux}\label{app:dependencies}
+Les noms ci-dessous identifient la provenance et les pièces de contrôle du dépôt joint; aucune inclusion de fichier n'est nécessaire pour compiler le présent document. En particulier, les preuves de stabilité, de courbure et d'identification variationnelle sont développées dans le texte. Cette carte ne donne pas aux notes locales le statut de sources publiées.
+\begin{longtable}{>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.66\textwidth}}
+\toprule
+Passage du manuscrit&Développement analytique ou certificat du laboratoire\\
+\midrule\endhead
+Calendriers, quantificateurs&\path{proofs/preparation_robust_encoding.md}; \path{proofs/partition_hypergraph_bridge.md}.\\
+Relaxation scalaire&\path{proofs/general_horizon_integer_margins.md}.\\
+Stabilité et majorant entier&\path{proofs/eventual_integer_structure.md}; \path{proofs/eventual_layer_construction.md}; \path{proofs/eventual_layer_independent_notes.md}.\\
+Identification de la limite&\path{proofs/integer_gap_limit.md}, sections 5--8; contre-exemple singulier dans \path{proofs/integer_gap_variational_construction.md}.\\
+Réalisation des profils&\path{proofs/variance_escape.md}, sections CP.1--CP.5; \path{proofs/canonical_profile_congruences.md}.\\
+Équilibrage global&\path{proofs/population_balancing_global.md}; \path{proofs/block_profile_reduction.md}; \path{proofs/replication_global_rationality.md}.\\
+Certificat de degré six&\path{proofs/degree_six_integer_gap.md}; \path{experiments/round52_candidate/algebra.json}; \path{experiments/round52_candidate/check_exact.py}.\\
+Reconstruction indépendante&\path{experiments/round52_candidate_review/check.py}; \path{experiments/round52_arithmetic/check.py}.\\
+Conséquences arithmétiques&\path{proofs/nonperiodic_sharp_integer_gap.md}; \path{experiments/round53_precision/check.py}; \path{experiments/round53_periodic/check.py}.\\
+Audit et replays initiaux&\path{manuscripts/degree_six/prior_art_audit.md}; \path{experiments/manuscript_degree_six_20261012/}.\\
+Stabilité et courbure, version 0.2&\path{experiments/manuscript_stability_20261012/}.\\
+\bottomrule
+\end{longtable}
+Les identifiants du registre correspondants sont FCL-218 pour le résultat principal, FCL-219 pour les congruences, FCL-220 pour le corps et les incréments, et FCL-221 pour la conséquence semilinéaire. Ce manuscrit réexpose ces résultats; il n'ajoute pas un nouveau théorème au registre.
+
+\begin{thebibliography}{99}
+\bibitem{gale} D. Gale, \emph{A theorem on flows in networks}, Pacific J. Math. 7 (1957), 1073--1082, section 3. \url{https://msp.org/pjm/1957/7-2/pjm-v7-n2-p04-p.pdf}.
+\bibitem{courtois} C. Courtois et M. Denuit, \emph{S-convex extremal distributions with arbitrary discrete support}, J. Math. Inequal. 2 (2008), 197--214, propositions 3.1 et 4.2. \url{https://files.ele-math.com/articles/jmi-02-18.pdf}.
+\bibitem{lu} L. Lu et S. Man, \emph{Connected Hypergraphs with Small Spectral Radius}, version arXiv:1402.5402v3, lemmes 3--4. \url{https://arxiv.org/pdf/1402.5402v3}.
+\bibitem{bsh} S. Ben-Shimon, I. Eisner et S. Hoory, \emph{A New Lower Bound on the Spectral Radius of Graphs with Prescribed Average Degree}, préprint arXiv:2607.17895v1, juillet 2026. \url{https://arxiv.org/pdf/2607.17895v1}.
+\bibitem{cao} S. Cao, S. He, Z. Li et S. Wang, \emph{Extreme ratio between spectral and Frobenius norms of nonnegative tensors}, arXiv:2206.07879. \url{https://arxiv.org/pdf/2206.07879v1}.
+\bibitem{sagnol} G. Sagnol, \emph{Computing optimal designs of multiresponse experiments reduces to second-order cone programming}, J. Statist. Plann. Inference 141 (2011), 1684--1708; copie consultée arXiv:0912.5467v3. \url{https://arxiv.org/pdf/0912.5467v3}.
+\bibitem{gpw} A. Giovagnoli, F. Pukelsheim et H. P. Wynn, \emph{Group invariant orderings and experimental designs}, J. Statist. Plann. Inference 17 (1987), 159--171. \url{https://d-nb.info/1275986579/34}.
+\bibitem{nrs} J. Nie, K. Ranestad et B. Sturmfels, \emph{The Algebraic Degree of Semidefinite Programming}, Mathematical Programming 122 (2010), 379--405; copie consultée arXiv:math/0611562v3. \url{https://arxiv.org/pdf/math/0611562v3}.
+\bibitem{nr} J. Nie et K. Ranestad, \emph{Algebraic Degree of Polynomial Optimization}, SIAM J. Optim. 20 (2009), 485--502; copie consultée arXiv:0802.1233v1. \url{https://arxiv.org/pdf/0802.1233v1}.
+\bibitem{ed} J. Draisma, E. Horobe\c{t}, G. Ottaviani, B. Sturmfels et R. R. Thomas, \emph{The Euclidean Distance Degree of an Algebraic Variety}, Foundations of Computational Mathematics 16 (2016), 99--149; copie consultée arXiv:1309.0049v3. \url{https://arxiv.org/pdf/1309.0049v3}.
+\bibitem{oss} G. Ottaviani, P.-J. Spaenlehauer et B. Sturmfels, \emph{Exact Solutions in Structured Low-Rank Approximation}, SIAM J. Matrix Anal. Appl. 35 (2014), 1521--1542. \url{https://members.loria.fr/PJSpaenlehauer/data/papers/OttSpaStu14.pdf}.
+\bibitem{zheng} W. Zheng, \emph{Universally optimal designs for two interference models}, Ann. Statist. 43 (2015), 501--518; copie consultée arXiv:1405.6257v2. \url{https://arxiv.org/pdf/1405.6257v2}.
+\bibitem{rounding} F. Pukelsheim et S. Rieder, \emph{Efficient Rounding of Approximate Designs}, Biometrika 79 (1992), 763--770. \url{https://www.math.uni-augsburg.de/htdocs/emeriti/pukelsheim/1992c.pdf}.
+\bibitem{harman} R. Harman, L. Filová et S. Rosa, \emph{The polytope of optimal approximate designs: extending the selection of informative experiments}, Statistics and Computing 34 (2024), article 211. \url{https://link.springer.com/article/10.1007/s11222-024-10527-0}.
+\bibitem{ginsburg} S. Ginsburg et E. H. Spanier, \emph{Semigroups, Presburger formulas, and languages}, Pacific J. Math. 16 (1966), 285--296, théorème 1.3. \url{https://msp.org/pjm/1966/16-2/pjm-v16-n2-p09-s.pdf}.
+\end{thebibliography}
+\end{document}

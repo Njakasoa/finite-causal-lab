@@ -1,0 +1,12 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProfileConstruction.lean:41:31: error: Application type mismatch: The argument
+  hD (t, i)
+has type
+  D (t, i) ≤ 45 * k + 7 + ↑(physicalSide (t, i).1 (t, i).2)
+but is expected to have type
+  D (t, i) ≤ 45 * k + 7 + ↑1
+in the application
+  Nat.sub_add_cancel (hD (t, i))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ProfileConstruction.lean:60:4: error: 'change' tactic failed, pattern
+  ↑(D (t, i)) = relaxedDegree (45 * ↑k + 7) t i + δ t i
+is not definitionally equal to target
+  ↑(d 0 t i) = relaxedDegree (↑(45 * k + 7)) t i + δ t i

@@ -1,0 +1,56 @@
+DegreeSix/GeneralPBCanonicalCP.lean:28:66: error: unsolved goals
+case «0»
+m T r q : ℕ
+g : Fin T → Fin m → Fin 4
+t : Fin T
+i : Fin m
+hc : g t i = (fun i => i) ⟨0, ⋯⟩
+⊢ (if ![0, 0, 1, 1] (g t i) = 1 then relaxedHighDegree m T r q else relaxedLowDegree m T r q) +
+      ![↑(degreeFloor (relaxedLowDegree m T r q)) - relaxedLowDegree m T r q,
+          1 - (relaxedLowDegree m T r q - ↑(degreeFloor (relaxedLowDegree m T r q))),
+          ↑(degreeFloor (relaxedHighDegree m T r q)) - relaxedHighDegree m T r q,
+          1 - (relaxedHighDegree m T r q - ↑(degreeFloor (relaxedHighDegree m T r q)))]
+        (g t i) =
+    ↑(degreeFloor (relaxedLowDegree m T r q))
+
+case «1»
+m T r q : ℕ
+g : Fin T → Fin m → Fin 4
+t : Fin T
+i : Fin m
+hc : g t i = (fun i => i) ⟨1, ⋯⟩
+⊢ (if ![0, 0, 1, 1] (g t i) = 1 then relaxedHighDegree m T r q else relaxedLowDegree m T r q) +
+      ![↑(degreeFloor (relaxedLowDegree m T r q)) - relaxedLowDegree m T r q,
+          1 - (relaxedLowDegree m T r q - ↑(degreeFloor (relaxedLowDegree m T r q))),
+          ↑(degreeFloor (relaxedHighDegree m T r q)) - relaxedHighDegree m T r q,
+          1 - (relaxedHighDegree m T r q - ↑(degreeFloor (relaxedHighDegree m T r q)))]
+        (g t i) =
+    ↑(degreeFloor (relaxedLowDegree m T r q)) + 1
+
+case «2»
+m T r q : ℕ
+g : Fin T → Fin m → Fin 4
+t : Fin T
+i : Fin m
+hc : g t i = (fun i => i) ⟨2, ⋯⟩
+⊢ (if ![0, 0, 1, 1] (g t i) = 1 then relaxedHighDegree m T r q else relaxedLowDegree m T r q) +
+      ![↑(degreeFloor (relaxedLowDegree m T r q)) - relaxedLowDegree m T r q,
+          1 - (relaxedLowDegree m T r q - ↑(degreeFloor (relaxedLowDegree m T r q))),
+          ↑(degreeFloor (relaxedHighDegree m T r q)) - relaxedHighDegree m T r q,
+          1 - (relaxedHighDegree m T r q - ↑(degreeFloor (relaxedHighDegree m T r q)))]
+        (g t i) =
+    ↑(degreeFloor (relaxedHighDegree m T r q))
+
+case «3»
+m T r q : ℕ
+g : Fin T → Fin m → Fin 4
+t : Fin T
+i : Fin m
+hc : g t i = (fun i => i) ⟨3, ⋯⟩
+⊢ (if ![0, 0, 1, 1] (g t i) = 1 then relaxedHighDegree m T r q else relaxedLowDegree m T r q) +
+      ![↑(degreeFloor (relaxedLowDegree m T r q)) - relaxedLowDegree m T r q,
+          1 - (relaxedLowDegree m T r q - ↑(degreeFloor (relaxedLowDegree m T r q))),
+          ↑(degreeFloor (relaxedHighDegree m T r q)) - relaxedHighDegree m T r q,
+          1 - (relaxedHighDegree m T r q - ↑(degreeFloor (relaxedHighDegree m T r q)))]
+        (g t i) =
+    ↑(degreeFloor (relaxedHighDegree m T r q)) + 1

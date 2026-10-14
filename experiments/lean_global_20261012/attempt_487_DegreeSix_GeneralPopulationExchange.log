@@ -1,0 +1,71 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationExchange.lean:18:37: error: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  (fun e => (e.1, fun t => e.2 (π.symm t))) ((fun e => (e.1, fun t => e.2 (π t))) (fst✝, snd✝)) = (fst✝, snd✝)
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.52} {β : α → Sort ?u.51} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+case mk
+M : Type u_1
+C : Type u_2
+L : Type u_3
+inst✝² : Fintype M
+inst✝¹ : Fintype C
+inst✝ : Fintype L
+π : M ≃ M
+fst✝ : L
+snd✝ : M → C
+⊢ (fun e => (e.1, fun t => e.2 (π.symm t))) ((fun e => (e.1, fun t => e.2 (π t))) (fst✝, snd✝)) = (fst✝, snd✝)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationExchange.lean:19:38: error: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  (fun e => (e.1, fun t => e.2 (π t))) ((fun e => (e.1, fun t => e.2 (π.symm t))) (fst✝, snd✝)) = (fst✝, snd✝)
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.57} {β : α → Sort ?u.56} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+case mk
+M : Type u_1
+C : Type u_2
+L : Type u_3
+inst✝² : Fintype M
+inst✝¹ : Fintype C
+inst✝ : Fintype L
+π : M ≃ M
+fst✝ : L
+snd✝ : M → C
+⊢ (fun e => (e.1, fun t => e.2 (π t))) ((fun e => (e.1, fun t => e.2 (π.symm t))) (fst✝, snd✝)) = (fst✝, snd✝)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationExchange.lean:26:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (L × (M → C))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationExchange.lean:27:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (L × (M → C))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationExchange.lean:41:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (L × (M → C))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationExchange.lean:42:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (L × (M → C))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationExchange.lean:68:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (L × (M → C))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationExchange.lean:70:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (L × (M → C))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationExchange.lean:72:2: error: No goals to be solved
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationExchange.lean:82:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (L × (M → C))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationExchange.lean:84:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (L × (M → C))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

@@ -1,0 +1,11 @@
+# Portée — récupération IG depuis un couplage rationnel
+
+Pour tout tenseur réel B non négatif, rationnel cellule par cellule et toute période P, le produit fini des dénominateurs construit M>0 et un vrai tenseur naturel K=(PM)B. Les dénominateurs ne sont ni fournis ni bornés en hypothèse. Si B a toutes marges1, support dans k/k+1 et vrais degrés bas IG, Lean dérive masse mPM, margesPM, support et degrés exacts deK. Aucun plancher positif ni connexité : supports singuliers admis.
+
+Le wrapper `ig_recovery_from_rational_reference` suppose explicitement m,T≥2,0<r<m,q₀≥2mT, un même groupe haut de cardinalr dans chaque mode, une vraie graine naturelle A₀ de masse mq₀+r, marges q₀/q₀+1 et support central, ainsi qu’un B rationnel faisable avec les pentes IG. Il construit P,H,M,K puis applique le théorème G034 de récupération à TOUS n∈ℕ. Domaine naturel, marges, support et profil centré restent exacts ; les cellules divisées par q₀+Pn convergent vers B sur la séquence entière. Les lemmes G034 de congruence couvrent tous les q≥q₀ dans ce résidu. La formulation d’une limite sur un filtre de congruence non énuméré reste distincte.
+
+B₀ canonique est lui-même rationnel. `ig_canonical_seed_ray` construit même directement Aₙ=A₀+nH et sa convergence vers B₀ sans prémisse de couplage rationnel supplémentaire. L’existence de la graine pour chaque profil de réseau n’est pas affirmée. Le transport des groupes hauts indépendants, la densité rationnelle sous contraintes, les limites énergétiques IG singulières, les bornes liminf/limsup du vrai minimum, l’atteinte générale et le pont causal restent ouverts. Ce module ne ferme donc pas FCL-075.
+
+Validation Lean locale avec instantané source, journal et JSON pour chaque essai. Aucune nouvelle source primaire ni antériorité établie ; aucune publication, push ou commit.
+
+Quand h=0, la couche supérieure GH à q fini garde la masse constante b₀=r(T−k), généralement positive. La nullité supérieure de B₀/H concerne la contribution proportionnelle à q ; cette masse finie reste dans A₀. Le résultat ne supprime donc pas la couche supérieure du support fini. La conservation correspondante est déjà explicite dans G034 `ig_recovery_zero_upper_layer`.

@@ -1,0 +1,67 @@
+import DegreeSix.PositiveCentralEnergy
+
+set_option autoImplicit false
+
+#check @DegreeSix.Tensor.amplitude_square_scaled
+#check @DegreeSix.Tensor.amplitude_cube_scaled
+#check @DegreeSix.Tensor.weighted_third_scaled
+#check @DegreeSix.Tensor.unit_scaled_amplitude_mean
+#check @DegreeSix.Tensor.scaled_unit_amplitude_value
+#check @DegreeSix.Tensor.relative_amplitude_cube_square_bound
+#check @DegreeSix.Tensor.relative_amplitude_displacement_bound
+#check @DegreeSix.Tensor.scaled_relative_amplitude_reconstruct
+#check @DegreeSix.Tensor.central_maximizer_amplitude_square_bound
+#check @DegreeSix.Tensor.amplitude_square_limit
+#check @DegreeSix.Tensor.amplitude_cube_limit
+#check @DegreeSix.Tensor.unit_amplitude_limit_mean_zero
+#check @DegreeSix.Tensor.unit_uniform_amplitude_limit_centered
+#check @DegreeSix.Tensor.unit_amplitude_value_limit
+#check @DegreeSix.Tensor.tensor_maximizer_sequence
+#check @DegreeSix.Tensor.positive_parameter_limit_central_lower
+#check @DegreeSix.Tensor.convergent_first_layer_profiles_bounded
+#check @DegreeSix.Tensor.bounded_potential_compact_subsequence
+#check @DegreeSix.Tensor.positive_maximizer_amplitude_subsequence
+#check @DegreeSix.Tensor.central_unit_amplitude_value_limit
+#check @DegreeSix.Tensor.centered_amplitude_energy_bound
+#check @DegreeSix.Tensor.actual_maximizer_gap_amplitude_limit
+#check @DegreeSix.Tensor.positive_central_gap_upper_cluster
+#check @DegreeSix.Tensor.positive_central_gap_eventual_upper
+#check @DegreeSix.Tensor.central_finite_energy_eventual_lower
+#check @DegreeSix.Tensor.positive_central_finite_energy_limit
+#check @DegreeSix.Tensor.positive_central_coefficient_floor
+#check @DegreeSix.Tensor.centered_potential_graph_coercivity
+#check @DegreeSix.Tensor.central_quadratic_graph_lower
+#check @DegreeSix.Tensor.positive_central_energy_finite
+#check @DegreeSix.Tensor.positive_central_norm_gap_limit
+
+#print axioms DegreeSix.Tensor.amplitude_square_scaled
+#print axioms DegreeSix.Tensor.amplitude_cube_scaled
+#print axioms DegreeSix.Tensor.weighted_third_scaled
+#print axioms DegreeSix.Tensor.unit_scaled_amplitude_mean
+#print axioms DegreeSix.Tensor.scaled_unit_amplitude_value
+#print axioms DegreeSix.Tensor.relative_amplitude_cube_square_bound
+#print axioms DegreeSix.Tensor.relative_amplitude_displacement_bound
+#print axioms DegreeSix.Tensor.scaled_relative_amplitude_reconstruct
+#print axioms DegreeSix.Tensor.central_maximizer_amplitude_square_bound
+#print axioms DegreeSix.Tensor.amplitude_square_limit
+#print axioms DegreeSix.Tensor.amplitude_cube_limit
+#print axioms DegreeSix.Tensor.unit_amplitude_limit_mean_zero
+#print axioms DegreeSix.Tensor.unit_uniform_amplitude_limit_centered
+#print axioms DegreeSix.Tensor.unit_amplitude_value_limit
+#print axioms DegreeSix.Tensor.tensor_maximizer_sequence
+#print axioms DegreeSix.Tensor.positive_parameter_limit_central_lower
+#print axioms DegreeSix.Tensor.convergent_first_layer_profiles_bounded
+#print axioms DegreeSix.Tensor.bounded_potential_compact_subsequence
+#print axioms DegreeSix.Tensor.positive_maximizer_amplitude_subsequence
+#print axioms DegreeSix.Tensor.central_unit_amplitude_value_limit
+#print axioms DegreeSix.Tensor.centered_amplitude_energy_bound
+#print axioms DegreeSix.Tensor.actual_maximizer_gap_amplitude_limit
+#print axioms DegreeSix.Tensor.positive_central_gap_upper_cluster
+#print axioms DegreeSix.Tensor.positive_central_gap_eventual_upper
+#print axioms DegreeSix.Tensor.central_finite_energy_eventual_lower
+#print axioms DegreeSix.Tensor.positive_central_finite_energy_limit
+#print axioms DegreeSix.Tensor.positive_central_coefficient_floor
+#print axioms DegreeSix.Tensor.centered_potential_graph_coercivity
+#print axioms DegreeSix.Tensor.central_quadratic_graph_lower
+#print axioms DegreeSix.Tensor.positive_central_energy_finite
+#print axioms DegreeSix.Tensor.positive_central_norm_gap_limit

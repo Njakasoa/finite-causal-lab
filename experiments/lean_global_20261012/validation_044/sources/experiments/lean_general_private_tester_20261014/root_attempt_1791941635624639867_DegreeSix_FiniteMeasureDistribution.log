@@ -1,0 +1,21 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/FiniteMeasureDistribution.lean:36:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |(K (f ω)).weight x|
+in the target expression
+  |((fun d => (K d).weight x) ∘ f) ω| ≤ 1
+
+Ω : Type u_1
+D : Type u_2
+X : Type u_3
+inst✝⁵ : MeasurableSpace Ω
+inst✝⁴ : MeasurableSpace D
+inst✝³ : Fintype D
+inst✝² : MeasurableSingletonClass D
+inst✝¹ : Fintype X
+μ : Measure Ω
+inst✝ : IsProbabilityMeasure μ
+f : Ω → D
+hf : Measurable f
+K : D → Distribution X
+x : X
+ω : Ω
+⊢ |((fun d => (K d).weight x) ∘ f) ω| ≤ 1

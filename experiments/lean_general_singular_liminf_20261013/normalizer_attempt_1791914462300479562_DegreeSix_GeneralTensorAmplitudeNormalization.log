@@ -1,0 +1,33 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeNormalization.lean:187:4: error: Type mismatch
+  (tendsto_order.mp (Tendsto.abs hd)).right 1 ?m.123
+has type
+  ∀ᶠ (b : ι) in l, |amplitudeTestStep (q b) * w b| < 1
+but is expected to have type
+  ∀ᶠ (n : ι) in l, |amplitudeTestStep (q n) * w n| ≤ 1
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeNormalization.lean:189:50: error: unsolved goals
+case e'_3
+ι : Type u_1
+l : Filter ι
+T : ℕ
+q : ι → ℕ
+hq : Tendsto q l atTop
+w : ι → ℝ
+u : ℝ
+hw : Tendsto w l (𝓝 u)
+hi : Tendsto (fun n => (↑(q n))⁻¹) l (𝓝 0)
+hd : Tendsto (fun n => amplitudeTestStep (q n) * w n) l (𝓝 0)
+hsmall : ∀ᶠ (n : ι) in l, |amplitudeTestStep (q n) * w n| ≤ 1
+⊢ (fun n => ↑T ^ 3 * 2 ^ T * (↑(q n) ^ 2)⁻¹ * |w n| ^ 3) = fun x => ?m.238 * ((↑(q x) ^ 2)⁻¹ * |w x| ^ 3)
+
+ι : Type u_1
+l : Filter ι
+T : ℕ
+q : ι → ℕ
+hq : Tendsto q l atTop
+w : ι → ℝ
+u : ℝ
+hw : Tendsto w l (𝓝 u)
+hi : Tendsto (fun n => (↑(q n))⁻¹) l (𝓝 0)
+hd : Tendsto (fun n => amplitudeTestStep (q n) * w n) l (𝓝 0)
+hsmall : ∀ᶠ (n : ι) in l, |amplitudeTestStep (q n) * w n| ≤ 1
+⊢ ℝ

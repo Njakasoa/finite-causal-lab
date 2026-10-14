@@ -1,0 +1,19 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralRationalAffineDensity.lean:20:11: error(lean.unknownIdentifier): Unknown identifier `Basis.ofVectorSpace`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralRationalAffineDensity.lean:18:61: error: unsolved goals
+⊢ ∃ f, ∀ (x : ℝ), Tendsto (fun n => ↑((f n) x)) atTop (𝓝 x)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralRationalAffineDensity.lean:50:22: error: Application type mismatch: The argument
+  gt_mem_nhds ?m.71
+has type
+  ∀ᶠ (x : ℝ) in 𝓝 0, x < 1
+but is expected to have type
+  ∀ᶠ (y : ℝ) in 𝓝 1, 0 < y
+in the application
+  Tendsto.eventually (hg 1) (gt_mem_nhds ?m.71)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralRationalAffineDensity.lean:64:4: error: Type mismatch: After simplification, term
+  hhx
+ has type
+  @Tendsto ℕ ℝ
+    (fun x_1 => (((fun n => ↑((g n) 1)) ∘ fun a => a + N) x_1)⁻¹ * ((fun n => ↑((g n) x)) ∘ fun a => a + N) x_1) atTop
+    (𝓝 x)
+but is expected to have type
+  @Tendsto ℕ ℝ (fun n => (↑((g (n + N)) 1))⁻¹ * ↑((g (n + N)) x)) atTop (𝓝 x)

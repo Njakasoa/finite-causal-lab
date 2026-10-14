@@ -1,0 +1,53 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGCanonicalIncrement.lean:116:4: error: unsolved goals
+case neg
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+high : Fin m → Bool
+hh : highSize high = r
+hl : 0 < lowSize high
+hlow : lowSize high = m - r
+hrem : layerRemainder m T r < m
+hsub : ↑(m - layerRemainder m T r) = ↑m - ↑(layerRemainder m T r)
+hk : layerIndex m T r < T
+hd :
+  have C := constantTwoLayer high (layerIndex m T r) ↑(m - layerRemainder m T r) ↑(layerRemainder m T r);
+  (∀ (e : Cell m T), 0 ≤ C e) ∧
+    (∀ (e : Cell m T), highCount high e ≠ layerIndex m T r → highCount high e ≠ layerIndex m T r + 1 → C e = 0) ∧
+      layerMass C high (layerIndex m T r) = ↑(m - layerRemainder m T r) ∧
+        layerMass C high (layerIndex m T r + 1) = ↑(layerRemainder m T r) ∧
+          (∀ (t : Fin T) (i : Fin m),
+              high i ≠ true →
+                layerMargin C high (layerIndex m T r) t i =
+                  (↑T - ↑(layerIndex m T r)) * ↑(m - layerRemainder m T r) / (↑T * ↑(lowSize high))) ∧
+            (∀ (t : Fin T) (i : Fin m),
+                high i ≠ true →
+                  layerMargin C high (layerIndex m T r + 1) t i =
+                    (↑T - ↑(layerIndex m T r) - 1) * ↑(layerRemainder m T r) / (↑T * ↑(lowSize high))) ∧
+              (∀ (t : Fin T) (i : Fin m),
+                  high i = true →
+                    layerMargin C high (layerIndex m T r) t i =
+                      ↑(layerIndex m T r) * ↑(m - layerRemainder m T r) / (↑T * ↑(highSize high))) ∧
+                ∀ (t : Fin T) (i : Fin m),
+                  high i = true →
+                    layerMargin C high (layerIndex m T r + 1) t i =
+                      (↑(layerIndex m T r) + 1) * ↑(layerRemainder m T r) / (↑T * ↑(highSize high))
+hs :
+  ∀ (e : Cell m T),
+    rowHighCount (fun x => high) e ≠ layerIndex m T r →
+      rowHighCount (fun x => high) e ≠ layerIndex m T r + 1 → igCanonicalReference r high e = 0
+t : Fin T
+i : Fin m
+hi : ¬high i = true
+⊢ (↑T - ↑(layerIndex m T r)) * (↑m - ↑(layerRemainder m T r)) / (↑T * ↑(m - r)) =
+    if false = true then ↑(layerIndex m T r) * (↑m - ↑(layerRemainder m T r)) / (↑T * ↑r)
+    else (↑T - ↑(layerIndex m T r)) * (↑m - ↑(layerRemainder m T r)) / (↑T * ↑(m - r))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGCanonicalIncrement.lean:117:41: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [igLowerDegreeSlope, hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

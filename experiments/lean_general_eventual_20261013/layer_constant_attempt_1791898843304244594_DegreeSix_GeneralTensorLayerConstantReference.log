@@ -1,0 +1,11 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:109:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:116:20: error: Application type mismatch: The argument
+  and_congr Iff.rfl (hcoord e)
+has type
+  ?m.124 ∧ (cellRelabel σ) e t = i ↔ ?m.124 ∧ e t = j
+but is expected to have type
+  (highCount high e = jlayer ∧ (cellRelabel σ) e t = i) = (highCount high e = jlayer ∧ e t = j)
+in the application
+  ite_congr (and_congr Iff.rfl (hcoord e))

@@ -1,0 +1,16 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalVarianceCounterexample.lean:187:6: error: Type mismatch: After simplification, term
+  hm
+ has type
+  ∑ e,
+      @ite ℝ (e.1 = l ∧ cellHigh e t = b)
+        (@instDecidableAnd (e.1 = l) (cellHigh e t = b) (Classical.propDecidable (e.1 = l))
+          (Classical.propDecidable (cellHigh e t = b)))
+        (cellWeight e) 0 =
+    expectedMargin l b
+but is expected to have type
+  ∑ x,
+      @ite ℝ (x.1 = l ∧ cellHigh x t = b)
+        (@instDecidableAnd (x.1 = l) (cellHigh x t = b) (instDecidableEqFin 2 x.1 l)
+          (instDecidableEqFin 2 (cellHigh x t) b))
+        (cellWeight x) 0 =
+    expectedMargin l b

@@ -1,0 +1,12 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationTermination.lean:64:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.Populations.exists_balanced_population_moves`:
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationTermination.lean:121:4: error: Type mismatch
+  Eq.symm (Nat.cast_sub (Decidable.byContradiction fun a => moment_transfer_degrees._proof_1_2 h a))
+has type
+  ↑(H s) - ↑1 = ↑(H s - 1)
+but is expected to have type
+  ↑(H s) - 1 = ↑(H s - 1)

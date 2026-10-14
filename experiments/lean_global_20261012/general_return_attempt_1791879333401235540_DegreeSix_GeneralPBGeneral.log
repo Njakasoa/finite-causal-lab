@@ -1,0 +1,78 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBGeneral.lean:606:37: error: unsolved goals
+m T r P s q0 : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+hP : 0 < P
+hs : s < P
+hPL : CP.IntegerValued (IG.lowSlope0 m T r * ↑P)
+hPH : CP.IntegerValued (IG.highSlope0 m T r * ↑P)
+hq0 : 2 * m * T ≤ q0
+hmod0 : q0 % P = s
+side0 : Fin T → Fin m → Fin 2
+δ0 : Fin T → Fin m → ℝ
+hside0 : ∀ (t : Fin T), ∑ i, ↑(side0 t i) = r
+hseed0 : GeneralCP.IGProfileFeasible m T r q0 side0 δ0
+hm0 : 0 < m
+hT0 : 0 < T
+this✝ : Nonempty (Fin T)
+this : Nonempty (Fin m)
+hu : ∀ (c : Fin 2), ∑ b, IG.sideSlope m T r b c = 1
+a : ℕ
+gcan : Fin T → Fin m → Fin 4
+ha : ↑a = IG.finiteLowerMass m T r q0
+hcount :
+  ∀ (t : Fin T) (c : Fin 4),
+    Partitions.count (gcan t) c =
+      ↑(Canonical.categoryCount T (IG.lowSize m r) r (PBCanonical.igTotalMark m T r q0 a)
+          (PBCanonical.igHighTotalMark m T r q0 a) t c)
+left✝² :
+  GeneralCP.IGProfileFeasible m T r q0 (PBCanonical.canonicalSide gcan)
+    (PBCanonical.canonicalCharge (PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q0))
+      (PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q0)) gcan)
+hside : ∀ (t : Fin T), ∑ i, ↑(PBCanonical.canonicalSide gcan t i) = r
+hcenter :
+  Centering.Centered
+    (PBCanonical.canonicalCharge (PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q0))
+      (PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q0)) gcan)
+hN0 :
+  ∑ t,
+      ∑ i,
+        PBCanonical.canonicalCharge (PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q0))
+            (PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q0)) gcan t i ^
+          2 =
+    ↑T *
+      (↑(IG.lowSize m r) * PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q0) *
+          (1 - PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q0)) +
+        ↑r * PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q0) *
+          (1 - PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q0)))
+left✝¹ :
+  ∀ (q' : ℕ),
+    2 * m * T ≤ q' →
+      q' % P = s →
+        ∃ a',
+          ↑a' = IG.finiteLowerMass m T r q' ∧
+            PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q0) =
+                PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q') ∧
+              PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q0) =
+                  PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q') ∧
+                ∀ (t : Fin T) (c : Fin 4),
+                  Partitions.count (gcan t) c =
+                    ↑(Canonical.categoryCount T (IG.lowSize m r) r (PBCanonical.igTotalMark m T r q' a')
+                        (PBCanonical.igHighTotalMark m T r q' a') t c)
+left✝ :
+  ∃ Q,
+    ∀ (q' : ℕ),
+      Q ≤ q' →
+        q' % P = s →
+          GeneralCP.IGProfileFeasible m T r q' (PBCanonical.canonicalSide gcan)
+            (PBCanonical.canonicalCharge (PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q0))
+              (PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q0)) gcan)
+hLeast :
+  IsLeast (eventualCenteredClassValues m T r P s (PBFeasible.igAllowed m T r) ↑T)
+    (Centering.centeredPartialEnergy (PBCanonical.canonicalSide gcan) (IG.sideSlope m T r) (PBFeasible.igAllowed m T r)
+      (↑T)
+      (PBCanonical.canonicalCharge (PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q0))
+        (PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q0)) gcan))
+⊢ ↑T ≤ ?m.391

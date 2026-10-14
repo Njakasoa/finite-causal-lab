@@ -1,0 +1,7 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalModularContract.lean:59:65: error: unsolved goals
+m T q r : ℕ
+hm : 0 < m
+hT : 2 ≤ T
+hn : 0 < m * q + r
+this : Nonempty (Fin (m * q + r)) := Nonempty.intro ⟨0, hn⟩
+⊢ m * q + r = m * ?m.129 + ?m.130

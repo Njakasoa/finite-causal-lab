@@ -1,0 +1,56 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerDegreeBound.lean:321:6: error: Tactic `apply` failed: could not unify the conclusion of `(le_div_iff₀ hq0).mpr`
+  ?m.848 ≤ ?m.849 / ↑q
+with the goal
+  1 / ↑q * (↑q + 1) ≤ 2
+
+Note: The full type of `(le_div_iff₀ hq0).mpr` is
+  ?m.848 * ↑q ≤ ?m.849 → ?m.848 ≤ ?m.849 / ↑q
+
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+A : RealTensor m T
+hA : ∀ (e : Cell m T), 0 ≤ A e
+high : Fin T → Fin m → Bool
+hh : ∀ (t : Fin T), highSize (high t) = r
+hsupport :
+  ∀ (e : Cell m T), rowHighCount high e ≠ finiteGHK m T r q → rowHighCount high e ≠ finiteGHK m T r q + 1 → A e = 0
+hmargin : ∀ (t : Fin T) (i : Fin m), margin A t i = if high t i = true then ↑q + 1 else ↑q
+z : ℝ
+hz : 1 < z
+hroot : ghStationarity T (finiteGHK m T r q) (m - r) r (finiteGHA m T r q) (finiteGHB m T r q) z = 0
+hvalue : finiteGHScalar m T r q z = relaxedMinimum m T q r
+heval : evaluate A (rowScalarPotential high z) = finiteGHScalar m T r q z
+t : Fin T
+i : Fin m
+x : Potential m T := rowScalarPotential high z
+D : ℝ := ↑(m - r) + ↑r * z ^ T
+B : ℝ := ↑m * 2 ^ T
+k : ℕ := finiteGHK m T r q
+δ : ℝ := rowLayerMargin A high (k + 1) t i - finiteGHUpperDegree m T r q (high t i)
+g : ℝ := modeSlope A x t i - evaluate A x * x t i ^ (T - 1)
+hq0 : 0 < ↑q
+hqreal : 1 ≤ ↑q
+hrootUpper : z < 1 + 1 / ↑q
+hz0 : 0 < z
+hzminus : 0 ≤ z - 1
+hzin : z ≤ 2
+hzd : z - 1 ≤ 1 / ↑q
+hD1 : 1 ≤ D
+hDpos : 0 < D
+hBpos : 0 < B
+hDle : D ≤ B
+hx : x ∈ unitDomain m T
+hxpos : 0 < x t i
+hxlo : 1 / B ≤ x t i
+hDx : 1 / B ≤ D * x t i
+hδ : |δ| ≤ ↑q + 1
+hδ0 : 0 ≤ |δ|
+hzkpos : 0 ≤ z ^ k
+hzk : z ^ k ≤ 2 ^ T
+h1 : (z - 1) * |δ| ≤ (z - 1) * (↑q + 1)
+h2 : (z - 1) * (↑q + 1) ≤ 1 / ↑q * (↑q + 1)
+⊢ 1 / ↑q * (↑q + 1) ≤ 2

@@ -1,0 +1,12 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:653:13: error: Invalid `←` modifier: `GeneralCP.tensorMass` is a declaration name to be unfolded
+
+Hint: The simplifier cannot "refold" definitions by name. Use `rw` for this instead,
+                      or use the `←` simp modifier with an equational lemma for `GeneralCP.tensorMass`.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:653:13: error: `simp` made no progress
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:668:13: error: `simp` made no progress
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:674:6: error: Type mismatch
+  Finset.single_le_sum (fun x x_1 => Nat.zero_le (?m.291 x)) (Finset.mem_univ e')
+has type
+  ?m.291 e' ≤ ∑ x, ?m.291 x
+but is expected to have type
+  W e' e ≤ ∑ x, W x e

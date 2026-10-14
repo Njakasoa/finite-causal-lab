@@ -1,0 +1,13 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorReference.lean:57:2: error: Tactic `apply` failed: could not unify the conclusion of `@Finset.sum_nonneg`
+  0 ≤ ∑ i ∈ ?s, ?f i
+with the goal
+  0 ≤ referenceTensor q e
+
+Note: The full type of `@Finset.sum_nonneg` is
+  ∀ {ι : Type ?u.13} {N : Type ?u.12} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+
+q : ℝ
+hq : 6 ≤ q
+e : Cell
+⊢ 0 ≤ referenceTensor q e

@@ -1,0 +1,20 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarRootLimit.lean:147:4: error: Type mismatch: After simplification, term
+  Tendsto.comp tendsto_inv_atTop_zero (Tendsto.comp tendsto_natCast_atTop_atTop hq)
+ has type
+  @Tendsto ι ℝ ((fun r => r⁻¹) ∘ fun n => ↑(q n)) l (𝓝 0)
+but is expected to have type
+  @Tendsto ι ℝ (fun n => (↑(q n))⁻¹) l (𝓝 0)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarRootLimit.lean:170:4: error: Type mismatch: After simplification, term
+  Tendsto.comp tendsto_inv_atTop_zero (Tendsto.comp tendsto_natCast_atTop_atTop hq)
+ has type
+  @Tendsto ι ℝ ((fun r => r⁻¹) ∘ fun n => ↑(q n)) l (𝓝 0)
+but is expected to have type
+  @Tendsto ι ℝ (fun n => (↑(q n))⁻¹) l (𝓝 0)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarRootLimit.lean:177:30: error: Application type mismatch: The argument
+  hi
+has type
+  Tendsto (fun n => 1 / ↑(q n)) l (𝓝 0)
+but is expected to have type
+  Tendsto (fun n => (↑(q n))⁻¹) l (𝓝 0)
+in the application
+  Tendsto.mul tendsto_const_nhds hi

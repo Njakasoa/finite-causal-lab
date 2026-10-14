@@ -1,0 +1,36 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCanonicalCounts.lean:51:4: error: linarith failed to find a contradiction
+T J K : ℕ
+hT : 0 < T
+hJK : J ≤ T * K
+t : Fin T
+hm : T * (J / T) + J % T = J
+hn : ¬J / T ≤ K
+hb : K + 1 ≤ J / T
+hp : T * (K + 1) ≤ T * (J / T)
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCanonicalCounts.lean:174:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  c ≥ 0
+  b ≥ 0
+  b - d ≥ 1
+  b - e ≤ 0
+  b ≥ 0
+  b + c ≥ 0
+  a ≥ 0
+  a + b - e ≥ 0
+where
+ a := ↑r
+ b := ↑(K - highMark T J t)
+ c := ↑(l - (K - highMark T J t))
+ d := ↑(![l - (K - highMark T J t), K - highMark T J t, r - highMark T J t, highMark T J t] 1)
+ e := ↑K
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCanonicalCounts.lean:173:50: warning: This simp argument is unused:
+  Matrix.cons_val_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [categoryCount, Matrix.cons_val_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

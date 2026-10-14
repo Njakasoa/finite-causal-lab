@@ -1,0 +1,20 @@
+{
+  "status": "PASS_G040_FINALIZATION_SCRIPTS_REVIEW",
+  "independent": true,
+  "reviewer": "Luna Max — revue indépendante locale",
+  "scripts_sha256": {
+    "experiments/general_class_positivity_finalization_20261014/finalize_registry.py": "f8765d5e21fdcaba188270bcfd499cd01cef512be9ba7b1ca809361128d62f74",
+    "experiments/general_class_positivity_finalization_20261014/update_state.py": "b08be2aa8d1c731bc767d609bbe52c809fdcff091a9cbadb3943cbb331dca2de",
+    "experiments/general_class_positivity_finalization_20261014/finalize_manuscript.py": "5153fce8811ab66e79114871665c467b014e46510f6f4036d31354dd7b2b78e3",
+    "experiments/general_class_positivity_finalization_20261014/verify_final.py": "f89f3ade17c12985404fc46139169a1cb7ce72b9341367559fdc5919b243e1ff"
+  },
+  "review_sha256": "0d134ff26b3eef2b3faaec531c902f153160af33195fad8734131bb40277eb8b",
+  "blocking_findings": [],
+  "non_blocking_observations": [
+    "Les écritures des finalisateurs sont directes et non transactionnelles ; une interruption peut laisser un état partiel, détecté par les gardes mais sans rollback automatique.",
+    "Le vérificateur final valide le SHA et le code retour du reçu global, mais ne contrôle pas son champ independent ni ses comptes ; le reçu Luna reste donc une pièce indépendante distincte."
+  ],
+  "target_scripts_executed": false,
+  "lean_compilation_or_generation_performed": false,
+  "review_scope": "Lecture statique des quatre scripts, contrôle des empreintes et comparaison en lecture seule des 434 enregistrements G039/G040."
+}

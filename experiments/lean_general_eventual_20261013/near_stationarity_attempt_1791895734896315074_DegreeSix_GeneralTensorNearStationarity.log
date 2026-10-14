@@ -1,0 +1,46 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorNearStationarity.lean:175:4: error: Type mismatch
+  mul_le_mul_of_nonneg_left hsmall' (le_of_lt hxi)
+has type
+  x t i * (α * δ + C * δ ^ 2) ≤ x t i * 1
+but is expected to have type
+  g * δ / 4 * (α * δ + C * δ ^ 2) ≤ g * δ / 4
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorNearStationarity.lean:181:4: error: linarith failed to find a contradiction
+m T : ℕ
+hm : 0 < m
+hT : 0 < T
+A : RealTensor m T
+hA : ∀ (e : Cell m T), 0 ≤ A e
+x : Potential m T
+hx : x ∈ unitDomain m T
+t : Fin T
+i : Fin m
+hxi : 0 < x t i
+g δ : ℝ
+hg : 0 < g
+hδ0 : 0 < δ
+hδ1 : δ ≤ 1
+hgradient : g ≤ modeSlope A x t i - evaluate A x * x t i ^ (T - 1)
+hsmall : x t i ^ (T - 1) * δ + 4 ^ (T + 1) * δ ^ 2 ≤ 1
+hcost : evaluate A x * 4 ^ (T + 1) * δ ≤ g / 4
+F : ℝ := evaluate A x
+S : ℝ := modeSlope A x t i
+α : ℝ := x t i ^ (T - 1)
+C : ℝ := 4 ^ (T + 1)
+R : ℝ := variationRoot x t i δ
+hF : 0 ≤ F
+hα : 0 ≤ α
+hC : 0 ≤ C
+hδ : 0 ≤ δ
+hRpos : 0 < R
+hR : R ≤ 1 + α * δ + C * δ ^ 2
+hsmall' : α * δ + C * δ ^ 2 ≤ 1
+hcost' : F * C * δ ≤ g / 4
+hgrad' : g ≤ S - F * α
+hcostδ : F * C * δ ^ 2 ≤ g * δ / 4
+hterm : g * δ / 4 * (α * δ + C * δ ^ 2) ≤ g * δ / 4
+hslope : F * α * δ + g * δ ≤ δ * S
+hFplus : 0 ≤ F + g * δ / 4
+hh : (F + g * δ / 4) * R ≤ (F + g * δ / 4) * (1 + α * δ + C * δ ^ 2)
+a✝ : F + δ * S < (F + g * δ / 4) * R
+⊢ False
+failed

@@ -1,0 +1,8 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBCanonicalProfile.lean:304:17: error: Application type mismatch: The argument
+  fun t => ∑ v, Canonical.categoryCharge fL fH (gcan t v) ^ 2
+has type
+  Fin T → ℝ
+but is expected to have type
+  Finset (Fin T)
+in the application
+  Equiv.Perm.sum_comp π fun t => ∑ v, Canonical.categoryCharge fL fH (gcan t v) ^ 2

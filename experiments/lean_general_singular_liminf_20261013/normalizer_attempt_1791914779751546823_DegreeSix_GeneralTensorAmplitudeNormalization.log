@@ -1,0 +1,20 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeNormalization.lean:352:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DecidableEq α
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeNormalization.lean:354:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DecidableEq α
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeNormalization.lean:335:25: error: unsolved goals
+case inst
+ι : Type u_1
+α : Type u_2
+l : Filter ι
+s : Finset α
+f : α → ι → ℝ
+k : ι → ℝ
+d : α → ℝ
+hf : ∀ (a : α), Tendsto (f a) l (𝓝 1)
+hd : ∀ (a : α), Tendsto (fun n => k n * (f a n - 1)) l (𝓝 (d a))
+⊢ DecidableEq α

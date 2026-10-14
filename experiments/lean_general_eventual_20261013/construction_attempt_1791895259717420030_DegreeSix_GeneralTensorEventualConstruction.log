@@ -1,0 +1,28 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:110:4: error: Type mismatch
+  GeneralCP.schedule_tensor_mass v
+has type
+  GeneralCP.tensorMass (GeneralCP.scheduleTensor v) = Fintype.card (Fin (R₀ + R₁))
+but is expected to have type
+  GeneralCP.tensorMass D = R₀ + R₁
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:121:16: error(lean.unknownIdentifier): Unknown identifier `h`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:113:2: error: unsolved goals
+case refine_3
+m T k R₀ R₁ : ℕ
+side : Fin T → Fin m → Fin 2
+d : Fin T → Fin m → ℕ
+hrow : ∀ (t : Fin T), ∑ i, d t i = R₀ + R₁
+hMoment : (∑ t, ∑ i, if side t i = 1 then d t i else 0) = k * R₀ + (k + 1) * R₁
+v : Fin (R₀ + R₁) → Fin T → Fin m
+layer : Fin (R₀ + R₁) → Fin 2
+hweight : ∀ (x : Fin (R₀ + R₁)), ∑ t, ↑(side t (v x t)) + ↑(layer x) = k + 1
+hdegree : ∀ (t : Fin T) (i : Fin m), fiberCount (fun x => v x t) i = d t i
+right✝ : fiberCount layer 1 = R₀
+D : IntegerTensor m T := GeneralCP.scheduleTensor v
+e : Fin T → Fin m
+hk : GeneralCP.highWeight side e ≠ k
+hk1 : GeneralCP.highWeight side e ≠ k + 1
+x : Fin (R₀ + R₁)
+a✝ : x ∈ Finset.univ
+hx : GeneralCP.highWeight side (v x) = k ∨ GeneralCP.highWeight side (v x) = k + 1
+⊢ (if v x = e then 1 else 0) = 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:121:18: error: unexpected token ':'; expected command

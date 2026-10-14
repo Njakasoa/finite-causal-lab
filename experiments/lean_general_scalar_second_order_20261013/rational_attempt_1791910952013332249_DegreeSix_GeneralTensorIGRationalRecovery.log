@@ -1,0 +1,61 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRationalRecovery.lean:189:72: error: unsolved goals
+m T r q₀ : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+hq₀ : 2 * m * T ≤ q₀
+high : Fin m → Bool
+hh : highSize high = r
+A₀ : IntegerTensor m T
+hA₀domain : A₀ ∈ integerDomain m T q₀ r
+hA₀margin : ∀ (t : Fin T) (i : Fin m), naturalMargin A₀ t i = if high i = true then q₀ + 1 else q₀
+hA₀support :
+  ∀ (e : Cell m T),
+    rowHighCount (fun x => high) e ≠ layerIndex m T r → rowHighCount (fun x => high) e ≠ layerIndex m T r + 1 → A₀ e = 0
+hP : 0 < igCanonicalPeriod r high
+hHmass : ∑ e, igCanonicalIncrement r high e = m * igCanonicalPeriod r high
+hHmargin : ∀ (t : Fin T) (i : Fin m), naturalMargin (igCanonicalIncrement r high) t i = igCanonicalPeriod r high
+hHsupport :
+  ∀ (e : Cell m T),
+    rowHighCount (fun x => high) e ≠ layerIndex m T r →
+      rowHighCount (fun x => high) e ≠ layerIndex m T r + 1 → igCanonicalIncrement r high e = 0
+hHdegree :
+  ∀ (t : Fin T) (i : Fin m),
+    ↑(naturalRowLayerMargin (igCanonicalIncrement r high) (fun x => high) (layerIndex m T r) t i) =
+      ↑(igCanonicalPeriod r high) * igLowerDegreeSlope m T r (fun x => high) t i
+hKmass : ∑ e, igCanonicalIncrement r high e = m * (igCanonicalPeriod r high * 1)
+hKmargin : ∀ (t : Fin T) (i : Fin m), naturalMargin (igCanonicalIncrement r high) t i = igCanonicalPeriod r high * 1
+hKdegree :
+  ∀ (t : Fin T) (i : Fin m),
+    ↑(naturalRowLayerMargin (igCanonicalIncrement r high) (fun x => high) (layerIndex m T r) t i) =
+      ↑(igCanonicalPeriod r high * 1) * igLowerDegreeSlope m T r (fun x => high) t i
+hKcast :
+  ∀ (e : Cell m T), ↑(igCanonicalIncrement r high e) = ↑(igCanonicalPeriod r high * 1) * igCanonicalReference r high e
+hall :
+  (∀ (t : Fin T), highSize high = r) ∧
+    (∀ (n : ℕ),
+        igRecoveryTensor A₀ (igCanonicalIncrement r high) (igCanonicalIncrement r high) 1 n ∈
+            integerDomain m T (igRecoveryIndex q₀ (igCanonicalPeriod r high) n) r ∧
+          (∀ (t : Fin T) (i : Fin m),
+              naturalMargin (igRecoveryTensor A₀ (igCanonicalIncrement r high) (igCanonicalIncrement r high) 1 n) t i =
+                if high i = true then igRecoveryIndex q₀ (igCanonicalPeriod r high) n + 1
+                else igRecoveryIndex q₀ (igCanonicalPeriod r high) n) ∧
+            (∀ (e : Cell m T),
+                rowHighCount (fun x => high) e ≠ layerIndex m T r →
+                  rowHighCount (fun x => high) e ≠ layerIndex m T r + 1 →
+                    igRecoveryTensor A₀ (igCanonicalIncrement r high) (igCanonicalIncrement r high) 1 n e = 0) ∧
+              ∀ (t : Fin T) (i : Fin m),
+                centeredLayerDeviation r (igRecoveryIndex q₀ (igCanonicalPeriod r high) n)
+                    (igRecoveryTensor A₀ (igCanonicalIncrement r high) (igCanonicalIncrement r high) 1 n)
+                    (fun x => high) t i =
+                  centeredLayerDeviation r q₀ A₀ (fun x => high) t i) ∧
+      ∀ (e : Cell m T),
+        Tendsto
+          (fun n =>
+            ↑(igRecoveryTensor A₀ (igCanonicalIncrement r high) (igCanonicalIncrement r high) 1 n e) /
+              ↑(igRecoveryIndex q₀ (igCanonicalPeriod r high) n))
+          atTop (𝓝 (igCanonicalReference r high e))
+n : ℕ
+e : Cell m T
+⊢ n % 1 = 0 ∨ igCanonicalIncrement r high e = 0

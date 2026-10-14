@@ -1,0 +1,41 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:100:4: error: 'change' tactic failed, pattern
+  (Equiv.swap i j) (e t) = i ↔ e t = j
+is not definitionally equal to target
+  (cellRelabel σ) e t = i ↔ e t = j
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:112:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    (if highCount high ((cellRelabel σ) e) = jlayer ∧ _a then 1 else 0) =
+      if highCount high e = jlayer ∧ e t = j then 1 else 0
+Error: Application type mismatch: The argument
+  instDecidableEqFin m ((cellRelabel σ) e t) i
+has type
+  Decidable ((cellRelabel σ) e t = i)
+but is expected to have type
+  Decidable _a
+in the application
+  @instDecidableAnd (highCount high ((cellRelabel σ) e) = jlayer) _a
+    (instDecidableEqNat (highCount high ((cellRelabel σ) e)) jlayer) (instDecidableEqFin m ((cellRelabel σ) e t) i)
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+m T : ℕ
+high : Fin m → Bool
+jlayer : ℕ
+t : Fin T
+i j : Fin m
+hij : high i = high j
+σ : Fin T → Equiv.Perm (Fin m) := swapLabels t i j
+F : Cell m T → ℕ := fun e => if highCount high e = jlayer ∧ e t = i then 1 else 0
+hcoord : ∀ (e : Cell m T), (cellRelabel σ) e t = i ↔ e t = j
+e : Cell m T
+⊢ (if highCount high ((cellRelabel σ) e) = jlayer ∧ (cellRelabel σ) e t = i then 1 else 0) =
+    if highCount high e = jlayer ∧ e t = j then 1 else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:111:18: warning: This simp argument is unused:
+  high_count_label_swap high t i j hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [F]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

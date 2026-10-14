@@ -1,0 +1,10 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHBounds.lean:135:4: error: Type mismatch: After simplification, term
+  Eq.symm hnorm
+ has type
+  (↑(finiteGHA m T r q) * z ^ finiteGHK m T r q + ↑(finiteGHB m T r q) * z ^ (finiteGHK m T r q + 1)) /
+      (↑(m - r) + ↑r * z ^ T) =
+    norm A
+but is expected to have type
+  norm A =
+    (↑(finiteGHA m T r q) * z ^ finiteGHK m T r q + ↑(finiteGHB m T r q) * z ^ (finiteGHK m T r q + 1)) /
+      (↑(m - r) + ↑r * z ^ T)

@@ -1,0 +1,182 @@
+@DegreeSix.Causal.three_history_eq_constant : ∀ {A : Type u_1} {O : Type u_2} (a : A) (y0 y1 y2 i : O),
+  DegreeSix.Causal.threeObservationHistory a y0 y1 y2 = DegreeSix.Causal.constantTranscript a i ↔
+    y0 = i ∧ y1 = i ∧ y2 = i
+@DegreeSix.Causal.constant_transcript_expansion : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O] (M : DegreeSix.Causal.Machine L S A O) (a : A) (i : L),
+  DegreeSix.Causal.transcriptLaw M
+      (DegreeSix.Causal.deterministicPolicy (DegreeSix.Causal.constantDeterministicPolicy a)) i =
+    DegreeSix.Causal.bind (M.encode i) fun s0 =>
+      DegreeSix.Causal.bind (M.transition 0 s0 a) fun ys0 =>
+        DegreeSix.Causal.bind (M.transition 1 ys0.2 a) fun ys1 =>
+          DegreeSix.Causal.map (fun ys2 => DegreeSix.Causal.threeObservationHistory a ys0.1 ys1.1 ys2.1)
+            (M.transition 2 ys1.2 a)
+@DegreeSix.Causal.constant_transcript_probability : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O] (M : DegreeSix.Causal.Machine L S A O) (a : A) (i : L)
+  (y : O),
+  (DegreeSix.Causal.transcriptLaw M
+          (DegreeSix.Causal.deterministicPolicy (DegreeSix.Causal.constantDeterministicPolicy a)) i).weight
+      (DegreeSix.Causal.constantTranscript a y) =
+    ∑ s0,
+      (M.encode i).weight s0 *
+        ∑ s1,
+          (M.transition 0 s0 a).weight (y, s1) *
+            ∑ s2, (M.transition 1 s1 a).weight (y, s2) * ∑ s3, (M.transition 2 s2 a).weight (y, s3)
+@DegreeSix.Causal.emission_law_weight : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4} [inst : Fintype S]
+  [inst_1 : Fintype O] (M : DegreeSix.Causal.Machine L S A O) (a : A) (t : Fin 3) (s : S) (y : O),
+  (DegreeSix.Causal.emissionLaw M a t s).weight y = ∑ s', (M.transition t s a).weight (y, s')
+@DegreeSix.Causal.emission_max_exists : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4} [inst : Fintype S]
+  [Nonempty S] [inst_2 : Fintype O] (M : DegreeSix.Causal.Machine L S A O) (a : A) (t : Fin 3) (y : O),
+  ∃ s, ∀ (s' : S), (DegreeSix.Causal.emissionLaw M a t s').weight y ≤ (DegreeSix.Causal.emissionLaw M a t s).weight y
+@DegreeSix.Causal.emission_le_best : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4} [inst : Fintype S]
+  [inst_1 : Nonempty S] [inst_2 : Fintype O] (M : DegreeSix.Causal.Machine L S A O) (a : A) (t : Fin 3) (s : S) (y : O),
+  (DegreeSix.Causal.emissionLaw M a t s).weight y ≤
+    (DegreeSix.Causal.emissionLaw M a t (DegreeSix.Causal.bestEmissionState M a t y)).weight y
+@DegreeSix.Causal.best_emission_bounds : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Nonempty S] [inst_2 : Fintype O] (M : DegreeSix.Causal.Machine L S A O) (a : A)
+  (t : Fin 3) (y : O), 0 ≤ DegreeSix.Causal.bestEmission M a t y ∧ DegreeSix.Causal.bestEmission M a t y ≤ 1
+@DegreeSix.Causal.constant_probability_le_emission_product : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype S] [inst_1 : Nonempty S] [inst_2 : Fintype O] [inst_3 : Fintype A]
+  (M : DegreeSix.Causal.Machine L S A O) (a : A) (i : L) (y : O),
+  (DegreeSix.Causal.transcriptLaw M
+          (DegreeSix.Causal.deterministicPolicy (DegreeSix.Causal.constantDeterministicPolicy a)) i).weight
+      (DegreeSix.Causal.constantTranscript a y) ≤
+    DegreeSix.Causal.bestEmission M a 0 y *
+      (DegreeSix.Causal.bestEmission M a 1 y * DegreeSix.Causal.bestEmission M a 2 y)
+@DegreeSix.Causal.calendar_transcript_expansion : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} [inst : Fintype L]
+  [inst_1 : Fintype S] [inst_2 : Fintype A] (f : DegreeSix.Causal.Calendar L S)
+  (b : DegreeSix.Causal.CalendarEmissions L S) (sFinal : S) (a : A) (i : L),
+  DegreeSix.Causal.transcriptLaw (DegreeSix.Causal.calendarMachine f b sFinal)
+      (DegreeSix.Causal.deterministicPolicy (DegreeSix.Causal.constantDeterministicPolicy a)) i =
+    DegreeSix.Causal.bind (b 0 (f 0 i)) fun y0 =>
+      DegreeSix.Causal.bind (b 1 (f 1 y0)) fun y1 =>
+        DegreeSix.Causal.map (DegreeSix.Causal.threeObservationHistory a y0 y1) (b 2 (f 2 y1))
+@DegreeSix.Causal.calendar_constant_probability : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} [inst : Fintype L]
+  [inst_1 : Fintype S] [inst_2 : Fintype A] (f : DegreeSix.Causal.Calendar L S)
+  (b : DegreeSix.Causal.CalendarEmissions L S) (sFinal : S) (a : A) (i : L),
+  (DegreeSix.Causal.transcriptLaw (DegreeSix.Causal.calendarMachine f b sFinal)
+          (DegreeSix.Causal.deterministicPolicy (DegreeSix.Causal.constantDeterministicPolicy a)) i).weight
+      (DegreeSix.Causal.constantTranscript a i) =
+    (b 0 (f 0 i)).weight i * ((b 1 (f 1 i)).weight i * (b 2 (f 2 i)).weight i)
+@DegreeSix.Causal.redirected_machine_dominates : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} [inst : Fintype L]
+  [inst_1 : Fintype S] [inst_2 : Fintype A] [inst_3 : Nonempty S] (M : DegreeSix.Causal.Machine L S A L) (a : A)
+  (sFinal : S) (i : L),
+  (DegreeSix.Causal.transcriptLaw M
+          (DegreeSix.Causal.deterministicPolicy (DegreeSix.Causal.constantDeterministicPolicy a)) i).weight
+      (DegreeSix.Causal.constantTranscript a i) ≤
+    (DegreeSix.Causal.transcriptLaw (DegreeSix.Causal.redirectedMachine M a sFinal)
+          (DegreeSix.Causal.deterministicPolicy (DegreeSix.Causal.constantDeterministicPolicy a)) i).weight
+      (DegreeSix.Causal.constantTranscript a i)
+@DegreeSix.Causal.map_weight_ge_of_fixed : ∀ {L : Type u_1} [inst : Fintype L] (d : DegreeSix.Causal.Distribution L)
+  (f : L → L) (i : L), f i = i → d.weight i ≤ (DegreeSix.Causal.map f d).weight i
+@DegreeSix.Causal.map_weight_zero_of_avoided : ∀ {L : Type u_1} [inst : Fintype L] (d : DegreeSix.Causal.Distribution L)
+  (f : L → L) (i : L), (∀ (j : L), f j ≠ i) → (DegreeSix.Causal.map f d).weight i = 0
+@DegreeSix.Causal.block_redirect_mem : ∀ {L : Type u_1} {S : Type u_2} (f : L → S) (s : S) (h : ∃ i, f i = s) (i : L),
+  f (DegreeSix.Causal.blockRedirect f s h i) = s
+@DegreeSix.Causal.pruned_emission_dominates : ∀ {L : Type u_1} {S : Type u_2} [inst : Fintype L] (f : L → S) (s : S)
+  (d : DegreeSix.Causal.Distribution L) (i : L), f i = s → d.weight i ≤ (DegreeSix.Causal.prunedEmission f s d).weight i
+@DegreeSix.Causal.pruned_emission_support : ∀ {L : Type u_1} {S : Type u_2} [inst : Fintype L] (f : L → S) (s : S)
+  (d : DegreeSix.Causal.Distribution L),
+  (∃ i, f i = s) → ∀ (j : L), f j ≠ s → (DegreeSix.Causal.prunedEmission f s d).weight j = 0
+@DegreeSix.Causal.pruned_calendar_support : ∀ {L : Type u_1} {S : Type u_2} [inst : Fintype L]
+  (f : DegreeSix.Causal.Calendar L S) (b : DegreeSix.Causal.CalendarEmissions L S) (t : Fin 3) (s : S),
+  (∃ i, f t i = s) → ∀ (j : L), f t j ≠ s → (DegreeSix.Causal.prunedCalendarEmissions f b t s).weight j = 0
+@DegreeSix.Causal.pruned_calendar_supported : ∀ {L : Type u_1} {S : Type u_2} [inst : Fintype L]
+  (f : DegreeSix.Causal.Calendar L S) (b : DegreeSix.Causal.CalendarEmissions L S),
+  DegreeSix.Causal.CalendarSupported f (DegreeSix.Causal.prunedCalendarEmissions f b)
+@DegreeSix.Causal.pruning_increases_calendar_probability : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] (f : DegreeSix.Causal.Calendar L S)
+  (b : DegreeSix.Causal.CalendarEmissions L S) (sFinal : S) (a : A) (i : L),
+  (DegreeSix.Causal.transcriptLaw (DegreeSix.Causal.calendarMachine f b sFinal)
+          (DegreeSix.Causal.deterministicPolicy (DegreeSix.Causal.constantDeterministicPolicy a)) i).weight
+      (DegreeSix.Causal.constantTranscript a i) ≤
+    (DegreeSix.Causal.transcriptLaw
+          (DegreeSix.Causal.calendarMachine f (DegreeSix.Causal.prunedCalendarEmissions f b) sFinal)
+          (DegreeSix.Causal.deterministicPolicy (DegreeSix.Causal.constantDeterministicPolicy a)) i).weight
+      (DegreeSix.Causal.constantTranscript a i)
+@DegreeSix.Causal.exists_calendar_normal_form : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} [inst : Fintype L]
+  [inst_1 : Fintype S] [inst_2 : Fintype A] [Nonempty S] (M : DegreeSix.Causal.Machine L S A L) (a : A) (sFinal : S),
+  ∃ f b,
+    DegreeSix.Causal.CalendarSupported f b ∧
+      ∀ (i : L),
+        (DegreeSix.Causal.transcriptLaw M
+                (DegreeSix.Causal.deterministicPolicy (DegreeSix.Causal.constantDeterministicPolicy a)) i).weight
+            (DegreeSix.Causal.constantTranscript a i) ≤
+          (DegreeSix.Causal.transcriptLaw (DegreeSix.Causal.calendarMachine f b sFinal)
+                (DegreeSix.Causal.deterministicPolicy (DegreeSix.Causal.constantDeterministicPolicy a)) i).weight
+            (DegreeSix.Causal.constantTranscript a i)
+DegreeSix.Causal.d6_response_zero : ∀ (q : ℕ) (i : DegreeSix.Causal.D6Label q),
+  DegreeSix.Causal.d6Response q i (DegreeSix.Causal.d6ZeroLabel q) = i
+DegreeSix.Causal.d6_ideal_zero_transcript : ∀ (q : ℕ) (i : DegreeSix.Causal.D6Label q),
+  DegreeSix.Causal.idealTranscript (DegreeSix.Causal.d6Response q)
+      (DegreeSix.Causal.constantDeterministicPolicy (DegreeSix.Causal.d6ZeroLabel q)) i =
+    DegreeSix.Causal.constantTranscript (DegreeSix.Causal.d6ZeroLabel q) i
+DegreeSix.Causal.d6_zero_policy_constant : ∀ (q : ℕ),
+  DegreeSix.Causal.d6ZeroPolicy q =
+    DegreeSix.Causal.deterministicPolicy (DegreeSix.Causal.constantDeterministicPolicy (DegreeSix.Causal.d6ZeroLabel q))
+DegreeSix.Causal.d6_zero_error_is_failure : ∀ (q : ℕ) (M : DegreeSix.Causal.D6Machine q)
+  (i : DegreeSix.Causal.D6Label q),
+  DegreeSix.Causal.d6Error q M (DegreeSix.Causal.d6ZeroPolicy q) i =
+    1 -
+      (DegreeSix.Causal.transcriptLaw M (DegreeSix.Causal.d6ZeroPolicy q) i).weight
+        (DegreeSix.Causal.constantTranscript (DegreeSix.Causal.d6ZeroLabel q) i)
+DegreeSix.Causal.d6_exists_calendar_normal_form : ∀ (q : ℕ) (M : DegreeSix.Causal.D6Machine q),
+  ∃ f b,
+    DegreeSix.Causal.CalendarSupported f b ∧
+      ∀ (i : DegreeSix.Causal.D6Label q),
+        DegreeSix.Causal.d6Error q (DegreeSix.Causal.calendarMachine f b 0) (DegreeSix.Causal.d6ZeroPolicy q) i ≤
+          DegreeSix.Causal.d6Error q M (DegreeSix.Causal.d6ZeroPolicy q) i
+DegreeSix.Causal.d6_calendar_success_from_worst : ∀ (q : ℕ) (M : DegreeSix.Causal.D6Machine q),
+  ∃ f b,
+    DegreeSix.Causal.CalendarSupported f b ∧
+      ∀ (i : DegreeSix.Causal.D6Label q),
+        1 - DegreeSix.Causal.d6WorstCaseError q M ≤
+          (b 0 (f 0 i)).weight i * ((b 1 (f 1 i)).weight i * (b 2 (f 2 i)).weight i)
+@DegreeSix.Causal.calendar_tensor_mass : ∀ {L : Type u_1} [inst : Fintype L]
+  (f : DegreeSix.Causal.Calendar L DegreeSix.Causal.D6State), ∑ e, DegreeSix.Causal.calendarTensor f e = Fintype.card L
+@DegreeSix.Causal.calendar_tensor_sum : ∀ {L : Type u_1} [inst : Fintype L]
+  (f : DegreeSix.Causal.Calendar L DegreeSix.Causal.D6State) (w : DegreeSix.Tensor.Cell → ℝ),
+  ∑ e, ↑(DegreeSix.Causal.calendarTensor f e) * w e = ∑ i, w (DegreeSix.Causal.calendarCell f i)
+DegreeSix.Causal.d6_calendar_tensor_mem : ∀ (q : ℕ)
+  (f : DegreeSix.Causal.Calendar (DegreeSix.Causal.D6Label q) DegreeSix.Causal.D6State),
+  DegreeSix.Causal.calendarTensor f ∈ DegreeSix.Tensor.integerDomain q
+DegreeSix.Causal.realized_calendar_cell : ∀ (q : ℕ) (A : DegreeSix.Tensor.IntegerTensor)
+  (hA : A ∈ DegreeSix.Tensor.integerDomain q) (i : DegreeSix.Causal.D6Label q),
+  DegreeSix.Causal.calendarCell (DegreeSix.Causal.realizedCalendar q A hA) i =
+    ((DegreeSix.Causal.calendarAllocation q A hA) i).fst
+DegreeSix.Causal.realized_calendar_tensor : ∀ (q : ℕ) (A : DegreeSix.Tensor.IntegerTensor)
+  (hA : A ∈ DegreeSix.Tensor.integerDomain q),
+  DegreeSix.Causal.calendarTensor (DegreeSix.Causal.realizedCalendar q A hA) = A
+DegreeSix.Causal.d6_tensor_iff_calendar : ∀ (q : ℕ) (A : DegreeSix.Tensor.IntegerTensor),
+  A ∈ DegreeSix.Tensor.integerDomain q ↔ ∃ f, DegreeSix.Causal.calendarTensor f = A
+'DegreeSix.Causal.three_history_eq_constant' depends on axioms: [propext, Quot.sound]
+'DegreeSix.Causal.constant_transcript_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.constant_transcript_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.emission_law_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.emission_max_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.emission_le_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.best_emission_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.constant_probability_le_emission_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.calendar_transcript_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.calendar_constant_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.redirected_machine_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.map_weight_ge_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.map_weight_zero_of_avoided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.block_redirect_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.pruned_emission_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.pruned_emission_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.pruned_calendar_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.pruned_calendar_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.pruning_increases_calendar_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.exists_calendar_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_response_zero' depends on axioms: [propext, Quot.sound]
+'DegreeSix.Causal.d6_ideal_zero_transcript' depends on axioms: [propext, Quot.sound]
+'DegreeSix.Causal.d6_zero_policy_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_zero_error_is_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_exists_calendar_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_calendar_success_from_worst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.calendar_tensor_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.calendar_tensor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_calendar_tensor_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.realized_calendar_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.realized_calendar_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_tensor_iff_calendar' depends on axioms: [propext, Classical.choice, Quot.sound]

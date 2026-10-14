@@ -1,0 +1,14 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorCellBasis.lean:18:90: error: unsolved goals
+A : RealTensor
+i j k : Labels
+⊢ ∑ x,
+      ∑ x_1,
+        ∑ x_2, A (x, x_1, x_2) * (((if x = i then 1 else 0) * if x_1 = j then 1 else 0) * if x_2 = k then 1 else 0) =
+    A (i, j, k)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorCellBasis.lean:31:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```

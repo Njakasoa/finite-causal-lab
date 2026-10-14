@@ -1,0 +1,7 @@
+# Construction des orientations canoniques — portée
+
+Le module GeneralTensorIGCanonicalOrientation construit les permutations, sans les supposer. Deux fonctions booléennes sur Fin m de même cardinal haut ont les mêmes cardinalités dans leurs fibres true et false ; la seconde égalité utilise les tailles complémentaires. Des équivalences entre fibres, puis Equiv.ofFiberEquiv, donnent highAlignmentPermutation. Appliquées indépendamment à chaque mode, elles donnent canonicalOrientationPermutation et l’égalité exacte relabelHigh sigma high = hcanon. L’inverse est également prouvé.
+
+Sept théorèmes publics sont compilés, avec source inchangée et journal vide. Cette construction couvre aussi les types finis vides dans ses seules signatures combinatoires. La récupération physique impose ensuite m,T≥2 et0<r<m. Aucun changement de groupe haut n’est interprété comme une symétrie imposée au tenseur original. Le choix du groupe commun est dérivé dans ig_high_set_exists, puis la période est fixée avant toutes les graines et orientations dans le terminal de récupération.
+
+Une déconnexion du sous-agent s’est produite après la compilation de ce module. Root a constaté le résultat rc0 et l’absence de processus Lean vivant ; cette preuve n’a pas été recommencée pour la déconnexion. La tâche de récupération non commencée a été reprise par root et l’auxiliaire d’incrément par Sol. Les échecs de service ne sont pas des blocages scientifiques.

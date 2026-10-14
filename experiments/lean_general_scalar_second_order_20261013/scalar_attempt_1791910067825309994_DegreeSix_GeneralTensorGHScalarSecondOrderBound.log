@@ -1,0 +1,34 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:77:25: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 1
+  b ≥ 2
+  a ≥ 2
+  a - c ≥ 1
+where
+ a := ↑m
+ b := ↑T
+ c := ↑r
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:86:47: error: unsolved goals
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+hq : 2 * m * T ≤ q
+d : ℝ
+k : ℕ := layerIndex m T r
+h : ℕ := layerRemainder m T r
+hq0 : 0 < q
+hm0 : 0 < m
+hklt : k < T
+hmass : ↑(finiteGHA m T r q) + ↑(finiteGHB m T r q) = ↑m * ↑q + ↑r
+⊢ ↑(layerRemainder m T r) * ↑q + ↑r * ↑(T - layerIndex m T r) = ↑h * ↑q + ↑r * ↑(T - k)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:103:51: error: Application type mismatch: The argument
+  Eq.symm hvar
+has type
+  ↑T ^ 2 * ↑r * (↑m - ↑r) - ↑h * (↑m - ↑h) = ↑(scalarVarianceNumerator m T r)
+but is expected to have type
+  ↑(scalarVarianceNumerator m T r) = ↑T ^ 2 * ↑r * (↑m - ↑r) - ↑h * (↑m - ↑h)
+in the application
+  scalar_centered_numerator_algebra (↑m) (↑r) (↑T) (↑k) (↑h) (↑(finiteGHA m T r q)) (↑(finiteGHB m T r q))
+    (↑(r * (T - k))) (↑(scalarVarianceNumerator m T r)) (↑q) d k T rfl rfl hmass hupper hdiv hcarry (Eq.symm hvar)

@@ -1,0 +1,42 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeLocalization.lean:186:4: error: Type mismatch: After simplification, term
+  support_power_pair_relabel_filter σ (fun e => rowHighCount high e = GeneralPopulation.IG.layerIndex m T r) x y
+ has type
+  @Eq ℝ
+    (supportPowerPairEnergy {e | rowHighCount high ((cellRelabel σ) e) = GeneralPopulation.IG.layerIndex m T r}
+      (dividePotential (relabelPotential σ x) (relabelPotential σ y)))
+    (supportPowerPairEnergy {e | rowHighCount high e = GeneralPopulation.IG.layerIndex m T r} (dividePotential x y))
+but is expected to have type
+  @Eq ℝ
+    (supportPowerPairEnergy {e | rowHighCount high ((cellRelabel σ) e) = GeneralPopulation.IG.layerIndex m T r}
+      (dividePotential (relabelPotential σ x) (relabelPotential σ y)))
+    (supportPowerPairEnergy {e | rowHighCount high e = GeneralPopulation.IG.layerIndex m T r} (dividePotential x y))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeLocalization.lean:191:4: error: Type mismatch: After simplification, term
+  support_power_pair_relabel_filter σ
+    (fun e =>
+      rowHighCount high e = GeneralPopulation.IG.layerIndex m T r ∨
+        rowHighCount high e = GeneralPopulation.IG.layerIndex m T r + 1)
+    x y
+ has type
+  @Eq ℝ
+    (supportPowerPairEnergy
+      {e |
+        rowHighCount high ((cellRelabel σ) e) = GeneralPopulation.IG.layerIndex m T r ∨
+          rowHighCount high ((cellRelabel σ) e) = GeneralPopulation.IG.layerIndex m T r + 1}
+      (dividePotential (relabelPotential σ x) (relabelPotential σ y)))
+    (supportPowerPairEnergy
+      {e |
+        rowHighCount high e = GeneralPopulation.IG.layerIndex m T r ∨
+          rowHighCount high e = GeneralPopulation.IG.layerIndex m T r + 1}
+      (dividePotential x y))
+but is expected to have type
+  @Eq ℝ
+    (supportPowerPairEnergy
+      {e |
+        rowHighCount high ((cellRelabel σ) e) = GeneralPopulation.IG.layerIndex m T r ∨
+          rowHighCount high ((cellRelabel σ) e) = GeneralPopulation.IG.layerIndex m T r + 1}
+      (dividePotential (relabelPotential σ x) (relabelPotential σ y)))
+    (supportPowerPairEnergy
+      {e |
+        rowHighCount high e = GeneralPopulation.IG.layerIndex m T r ∨
+          rowHighCount high e = GeneralPopulation.IG.layerIndex m T r + 1}
+      (dividePotential x y))

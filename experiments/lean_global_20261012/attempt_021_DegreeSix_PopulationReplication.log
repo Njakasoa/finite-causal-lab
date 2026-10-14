@@ -1,0 +1,75 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationReplication.lean:26:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i ∈ ?s, ?a * ?f i
+in the target expression
+  (∑ x, ∑ x_1, if g x = c then 1 else 0) = ↑s * count g c
+
+I : Type u_1
+C : Type u_2
+inst✝¹ : Fintype I
+inst✝ : DecidableEq C
+g : I → C
+s : ℕ
+c : C
+⊢ (∑ x, ∑ x_1, if g x = c then 1 else 0) = ↑s * count g c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationReplication.lean:25:13: warning: This simp argument is unused:
+  Finset.sum_const
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fintype.card_fin, nsmul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationReplication.lean:25:30: warning: This simp argument is unused:
+  Fintype.card_fin
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_const, nsmul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationReplication.lean:25:47: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_const, Fintype.card_fin]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationReplication.lean:28:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.Partitions.clone_population`:
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationReplication.lean:33:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.Partitions.certificate_smul_iff`:
+  [DecidableEq C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationReplication.lean:63:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∃ B,
+    LabeledFeasible u allowed (cloneMap g s) B ∧
+      ∀ (p : Populations.Population (I × Fin s)), labeledObjective B (fun t i => δ (cloneMap g s t i)) p ≤ ↑s * R
+in the target expression
+  (∃ B,
+      LabeledFeasible u allowed (cloneMap g s) B ∧
+        ∀ (p : Populations.Population (I × Fin s)), labeledObjective B (fun t i => δ (g t i.1)) p ≤ ↑s * R) ↔
+    ∃ B,
+      LabeledFeasible u allowed g B ∧ ∀ (p : Populations.Population I), labeledObjective B (fun t i => δ (g t i)) p ≤ R
+
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+u : Fin 2 → C → ℝ
+allowed : Fin 2 → C → C → C → Prop
+g : Fin 3 → I → C
+hu : ∀ (c : C), u 0 c + u 1 c = 1
+δ : C → ℝ
+R : ℝ
+s : ℕ
+hs : 0 < s
+⊢ (∃ B,
+      LabeledFeasible u allowed (cloneMap g s) B ∧
+        ∀ (p : Populations.Population (I × Fin s)), labeledObjective B (fun t i => δ (g t i.1)) p ≤ ↑s * R) ↔
+    ∃ B,
+      LabeledFeasible u allowed g B ∧ ∀ (p : Populations.Population I), labeledObjective B (fun t i => δ (g t i)) p ≤ R

@@ -1,0 +1,106 @@
+import DegreeSix.GeneralTensorScalarCubicRemainder
+
+set_option autoImplicit false
+noncomputable section
+set_option maxHeartbeats 4000000
+
+namespace DegreeSix.GeneralTensor
+
+/-- A real-algebra version of the centered finite GH numerator identity.
+It is valid at any increment, independently of stationarity. -/
+private theorem scalar_centered_numerator_algebra
+    (M R TT K H A B B0 V Q d : ℝ) (k T : ℕ)
+    (hk : K = (k : ℝ)) (hT : TT = (T : ℝ))
+    (hmass : A + B = M * Q + R)
+    (hupper : B = H * Q + B0)
+    (hdivision : TT * R = K * M + H)
+    (hcarry : B0 = R * (TT - K))
+    (hvariance : V = TT ^ 2 * R * (M - R) - H * (M - H)) :
+    M * (A * (1 + d) ^ k + B * (1 + d) ^ (k + 1)) -
+        (M * Q + R) * (M - R + R * (1 + d) ^ T) =
+      TT * R * (M - R) * d - V / 2 * Q * d ^ 2 +
+        (M * K * (K - 1) * R + 2 * M * K * B0 -
+          R ^ 2 * TT * (TT - 1)) / 2 * d ^ 2 +
+        M * (A * scalarCubicRemainder k d +
+          B * scalarCubicRemainder (k + 1) d) -
+        (M * Q + R) * R * scalarCubicRemainder T d := by
+  have ha : A = M * Q + R - B := by linarith
+  have hh : H = TT * R - K * M := by linarith
+  have hb0 : B0 = R * (TT - K) := hcarry
+  subst A
+  subst B
+  subst H
+  subst V
+  subst K
+  subst TT
+  subst B0
+  unfold scalarCubicRemainder
+  rw [Nat.cast_succ]
+  ring
+
+/-- Numerator after subtracting the natural baseline `q+r/m` from the
+stable finite GH scalar quotient. -/
+def scalarStableCenteredNumerator (m T r q : ℕ) (d : ℝ) : ℝ :=
+  (m : ℝ) * ((finiteGHA m T r q : ℝ) *
+      (1 + d) ^ (layerIndex m T r) +
+    (finiteGHB m T r q : ℝ) *
+      (1 + d) ^ (layerIndex m T r + 1)) -
+    ((m : ℝ) * (q : ℝ) + (r : ℝ)) *
+      (((m : ℝ) - (r : ℝ)) + (r : ℝ) * (1 + d) ^ T)
+
+def scalarCarryQuadratic (m T r : ℕ) : ℝ :=
+  ((m : ℝ) * (layerIndex m T r : ℝ) *
+      ((layerIndex m T r : ℝ) - 1) * (r : ℝ) +
+    2 * (m : ℝ) * (layerIndex m T r : ℝ) *
+      (r * (T - layerIndex m T r) : ℕ) -
+    (r : ℝ) ^ 2 * (T : ℝ) * ((T : ℝ) - 1)) / 2
+
+/-- Exact centered numerator with a cubic Taylor remainder. This is
+an algebraic identity for all real increments, not a root estimate. -/
+theorem finite_gh_centered_numerator_identity {m T r q : ℕ}
+    (hm : 2 ≤ m) (hT : 2 ≤ T) (hr : 0 < r) (hrm : r < m)
+    (hq : 2 * m * T ≤ q) (d : ℝ) :
+    scalarStableCenteredNumerator m T r q d =
+      (T : ℝ) * (r : ℝ) * ((m : ℝ) - (r : ℝ)) * d -
+      (scalarVarianceNumerator m T r : ℝ) / 2 * (q : ℝ) * d ^ 2 +
+      scalarCarryQuadratic m T r * d ^ 2 +
+      (m : ℝ) *
+        ((finiteGHA m T r q : ℝ) *
+            scalarCubicRemainder (layerIndex m T r) d +
+          (finiteGHB m T r q : ℝ) *
+            scalarCubicRemainder (layerIndex m T r + 1) d) -
+      ((m : ℝ) * (q : ℝ) + (r : ℝ)) * (r : ℝ) *
+        scalarCubicRemainder T d := by
+  let k := layerIndex m T r
+  let h := layerRemainder m T r
+  have hq0 : 0 < q := by omega
+  have hm0 : 0 < m := by omega
+  have hklt : k < T := layer_index_lt hm0 (by omega) hrm
+  have hmass : (finiteGHA m T r q : ℝ) + (finiteGHB m T r q : ℝ) =
+      (m : ℝ) * (q : ℝ) + (r : ℝ) := by
+    have hs := finite_gh_mass_sum (T := T) (r := r) hm0 hq0
+    unfold finiteGHN at hs
+    exact_mod_cast hs
+  have hupper : (finiteGHB m T r q : ℝ) =
+      (h : ℝ) * (q : ℝ) + (r * (T - k) : ℕ) := by
+    rw [finite_gh_upper_mass_stabilizes hm hT hr hrm hq]
+    simp only [Nat.cast_add, Nat.cast_mul]
+  have hcarry : (r * (T - k) : ℕ) =
+      (r : ℝ) * ((T : ℝ) - (k : ℝ)) := by
+    simp only [Nat.cast_mul, Nat.cast_sub hklt.le]
+  have hdiv : (T : ℝ) * (r : ℝ) =
+      (k : ℝ) * (m : ℝ) + (h : ℝ) :=
+    layer_division_real m T r
+  have hvar : (scalarVarianceNumerator m T r : ℝ) =
+      (T : ℝ) ^ 2 * (r : ℝ) * ((m : ℝ) - (r : ℝ)) -
+        (h : ℝ) * ((m : ℝ) - (h : ℝ)) :=
+    scalar_variance_numerator_formula hm0 (by omega) hrm
+  have hidentity := scalar_centered_numerator_algebra
+    (m : ℝ) (r : ℝ) (T : ℝ) (k : ℝ) (h : ℝ)
+    (finiteGHA m T r q : ℝ) (finiteGHB m T r q : ℝ)
+    (r * (T - k) : ℕ) (scalarVarianceNumerator m T r : ℝ)
+    (q : ℝ) d k T rfl rfl hmass hupper hdiv hcarry hvar.symm
+  simpa only [scalarStableCenteredNumerator, scalarCarryQuadratic,
+    k] using hidentity
+
+end DegreeSix.GeneralTensor

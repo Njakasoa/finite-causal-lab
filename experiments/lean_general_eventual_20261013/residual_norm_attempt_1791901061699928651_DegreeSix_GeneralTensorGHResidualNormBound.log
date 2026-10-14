@@ -1,0 +1,12 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHResidualNormBound.lean:580:6: error: Type mismatch: After simplification, term
+  hdegrees.left
+ has type
+  @Eq ℝ
+    ((↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) +
+      (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(GeneralPopulation.IG.lowSize m r)))
+    ↑q
+but is expected to have type
+  @Eq ℝ
+    ((↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(m - r)) +
+      (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(m - r)))
+    ↑q

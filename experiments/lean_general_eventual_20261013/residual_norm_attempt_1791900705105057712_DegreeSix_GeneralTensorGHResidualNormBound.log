@@ -1,0 +1,63 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHResidualNormBound.lean:380:23: error: don't know how to synthesize implicit argument `T`
+  @scalarPotential m ?m.251 high z t i
+context:
+m T q k : ℕ
+hm : 0 < m
+hT : 0 < T
+hq : 1 ≤ q
+hk : k ≤ T
+A C : RealTensor m T
+hA : ∀ (e : Cell m T), 0 ≤ A e
+hC : ∀ (e : Cell m T), 0 ≤ C e
+high : Fin m → Bool
+hsA : ∀ (e : Cell m T), highCount high e ≠ k → highCount high e ≠ k + 1 → A e = 0
+hsC : ∀ (e : Cell m T), highCount high e ≠ k → highCount high e ≠ k + 1 → C e = 0
+hmargin : ∀ (t : Fin T) (i : Fin m), margin A t i = margin C t i
+K : ℝ
+hK : 0 ≤ K
+hdist : ∀ (e : Cell m T), |A e - C e| ≤ K
+z : ℝ
+hz : 1 < z
+hzupper : z ≤ 1 + 1 / ↑q
+hCmax : evaluate C (scalarPotential high z) = norm C
+B gamma : ℝ
+hBpos : 0 < B
+hgamma : 0 < gamma
+hB : ∀ x ∈ unitDomain m T, ∀ (t : Fin T) (i : Fin m), dividePotential x (scalarPotential high z) t i ^ T ≤ B
+hgraph :
+  ∀ x ∈ unitDomain m T,
+    8 * B * ↑T ^ 2 * gamma * squaredDisplacement x (scalarPotential high z) ≤
+      weightedPowerPairEnergy A (scalarPotential high z) x
+t : Fin ?m.251
+i : Fin m
+⊢ ℕ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHResidualNormBound.lean:380:14: error(lean.inferBinderTypeFailed): Failed to infer type of binder `t`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHResidualNormBound.lean:379:39: error: unsolved goals
+m T q k : ℕ
+hm : 0 < m
+hT : 0 < T
+hq : 1 ≤ q
+hk : k ≤ T
+A C : RealTensor m T
+hA : ∀ (e : Cell m T), 0 ≤ A e
+hC : ∀ (e : Cell m T), 0 ≤ C e
+high : Fin m → Bool
+hsA : ∀ (e : Cell m T), highCount high e ≠ k → highCount high e ≠ k + 1 → A e = 0
+hsC : ∀ (e : Cell m T), highCount high e ≠ k → highCount high e ≠ k + 1 → C e = 0
+hmargin : ∀ (t : Fin T) (i : Fin m), margin A t i = margin C t i
+K : ℝ
+hK : 0 ≤ K
+hdist : ∀ (e : Cell m T), |A e - C e| ≤ K
+z : ℝ
+hz : 1 < z
+hzupper : z ≤ 1 + 1 / ↑q
+hCmax : evaluate C (scalarPotential high z) = norm C
+B gamma : ℝ
+hBpos : 0 < B
+hgamma : 0 < gamma
+hB : ∀ x ∈ unitDomain m T, ∀ (t : Fin T) (i : Fin m), dividePotential x (scalarPotential high z) t i ^ T ≤ B
+hgraph :
+  ∀ x ∈ unitDomain m T,
+    8 * B * ↑T ^ 2 * gamma * squaredDisplacement x (scalarPotential high z) ≤
+      weightedPowerPairEnergy A (scalarPotential high z) x
+⊢ norm A ≤ norm C + ↑(T * m) * (2 ^ T * ↑(Fintype.card (Cell m T)) * K / ↑q) ^ 2 / (4 * gamma)

@@ -1,0 +1,8 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/WeightedCubicDefect.lean:102:8: error: Type mismatch
+  Finset.single_le_sum
+    (fun r x => Finset.sum_nonneg fun s x => mul_nonneg (mul_nonneg (hw0 r) (hw0 s)) (sq_nonneg (?m.354 r s)))
+    (Finset.mem_univ i)
+has type
+  ∑ i_1 ∈ ?m.327 i, w i * w i_1 * ?m.354 i i_1 ^ 2 ≤ ∑ x, ∑ i ∈ ?m.327 x, w x * w i * ?m.354 x i ^ 2
+but is expected to have type
+  ∑ s, w i * w s * (x i - x s) ^ 2 ≤ ∑ r, ∑ s, w r * w s * (x r - x s) ^ 2

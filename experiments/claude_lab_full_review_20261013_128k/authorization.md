@@ -1,0 +1,3 @@
+# Autorisation — 13 octobre2026
+
+Demande humaine explicite : «je trouve que l’apport de Claude est conséquent, il faudrait qu’il fasse un avis complet de notre Lab aussi». Cette demande autorise une consultation de contre-expertise globale via le serviceClaude déjà demandé, Opus5.5High, avec les limites persistantes128000tokens et2700secondes. Le dossier mathématique sélectionné et son manifeste sont archivés localement. Le catalogue complet des262affirmations est fourni avec hypothèses et statuts, ainsi que les preuves centrales et le manuscrit ; le dépôt complet et les secrets ne sont pas transmis. Outils/MCP désactivés. Aucun push, aucune publication, contact à une personne, paiement ou licence nouvelle. L’avis est une proposition et n’ajoute aucun théorème compilé.

@@ -1,0 +1,225 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:109:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:149:10: warning: This simp argument is unused:
+  layerIndicator
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hc, row_high_count_constant_lc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:229:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:316:10: warning: This simp argument is unused:
+  constantLayer
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:381:6: error: don't know how to synthesize implicit argument `T`
+  @layerMargin m (?m.171 high hT hl hr k hk a b ha hb) C high (k + 1) t i
+context:
+m T : ℕ
+high : Fin m → Bool
+hT : 0 < T
+hl : 0 < lowSize high
+hr : 0 < highSize high
+k : ℕ
+hk : k < T
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+C : RealTensor m (?m.171 high hT hl hr k hk a b ha hb) := ⋯
+t : Fin (?m.171 high hT hl hr k hk a b ha hb)
+i : Fin m
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:380:7: error(lean.inferBinderTypeFailed): Failed to infer type of binder `t`
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:378:6: error: don't know how to synthesize implicit argument `T`
+  @layerMargin m (?m.171 high hT hl hr k hk a b ha hb) C high k t i
+context:
+m T : ℕ
+high : Fin m → Bool
+hT : 0 < T
+hl : 0 < lowSize high
+hr : 0 < highSize high
+k : ℕ
+hk : k < T
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+C : RealTensor m (?m.171 high hT hl hr k hk a b ha hb) := ⋯
+t : Fin (?m.171 high hT hl hr k hk a b ha hb)
+i : Fin m
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:377:7: error(lean.inferBinderTypeFailed): Failed to infer type of binder `t`
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:374:6: error: don't know how to synthesize implicit argument `T`
+  @layerMargin m (?m.171 high hT hl hr k hk a b ha hb) C high (k + 1) t i
+context:
+m T : ℕ
+high : Fin m → Bool
+hT : 0 < T
+hl : 0 < lowSize high
+hr : 0 < highSize high
+k : ℕ
+hk : k < T
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+C : RealTensor m (?m.171 high hT hl hr k hk a b ha hb) := ⋯
+t : Fin (?m.171 high hT hl hr k hk a b ha hb)
+i : Fin m
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:373:7: error(lean.inferBinderTypeFailed): Failed to infer type of binder `t`
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:370:6: error: don't know how to synthesize implicit argument `T`
+  @layerMargin m (?m.171 high hT hl hr k hk a b ha hb) C high k t i
+context:
+m T : ℕ
+high : Fin m → Bool
+hT : 0 < T
+hl : 0 < lowSize high
+hr : 0 < highSize high
+k : ℕ
+hk : k < T
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+C : RealTensor m (?m.171 high hT hl hr k hk a b ha hb) := ⋯
+t : Fin (?m.171 high hT hl hr k hk a b ha hb)
+i : Fin m
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:369:7: error(lean.inferBinderTypeFailed): Failed to infer type of binder `t`
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:368:4: error: don't know how to synthesize implicit argument `T`
+  @layerMass m (?m.171 high hT hl hr k hk a b ha hb) C high (k + 1)
+context:
+m T : ℕ
+high : Fin m → Bool
+hT : 0 < T
+hl : 0 < lowSize high
+hr : 0 < highSize high
+k : ℕ
+hk : k < T
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+C : RealTensor m (?m.171 high hT hl hr k hk a b ha hb) := ⋯
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:367:4: error: don't know how to synthesize implicit argument `T`
+  @layerMass m (?m.171 high hT hl hr k hk a b ha hb) C high k
+context:
+m T : ℕ
+high : Fin m → Bool
+hT : 0 < T
+hl : 0 < lowSize high
+hr : 0 < highSize high
+k : ℕ
+hk : k < T
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+C : RealTensor m (?m.171 high hT hl hr k hk a b ha hb) := ⋯
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:366:6: error: don't know how to synthesize implicit argument `T`
+  @highCount m (?m.171 high hT hl hr k hk a b ha hb) high e
+context:
+m T : ℕ
+high : Fin m → Bool
+hT : 0 < T
+hl : 0 < lowSize high
+hr : 0 < highSize high
+k : ℕ
+hk : k < T
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+C : RealTensor m (?m.171 high hT hl hr k hk a b ha hb) := ⋯
+e : Cell m (?m.171 high hT hl hr k hk a b ha hb)
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:365:10: error: don't know how to synthesize implicit argument `T`
+  @highCount m (?m.171 high hT hl hr k hk a b ha hb) high e
+context:
+m T : ℕ
+high : Fin m → Bool
+hT : 0 < T
+hl : 0 < lowSize high
+hr : 0 < highSize high
+k : ℕ
+hk : k < T
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+C : RealTensor m (?m.171 high hT hl hr k hk a b ha hb) := ⋯
+e : Cell m (?m.171 high hT hl hr k hk a b ha hb)
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:365:7: error(lean.inferBinderTypeFailed): Failed to infer type of binder `e`
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:364:7: error(lean.inferBinderTypeFailed): Failed to infer type of binder `e`
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:363:13: error: don't know how to synthesize implicit argument `T`
+  @constantTwoLayer m (?m.171 high hT hl hr k hk a b ha hb) high k a b
+context:
+m T : ℕ
+high : Fin m → Bool
+hT : 0 < T
+hl : 0 < lowSize high
+hr : 0 < highSize high
+k : ℕ
+hk : k < T
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:363:8: error: failed to infer `let` declaration type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:391:6: error: Type mismatch
+  div_nonneg hb (Nat.cast_nonneg ?m.267)
+has type
+  0 ≤ b / ↑?m.267
+but is expected to have type
+  0 ≤ 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:391:6: error: Type mismatch
+  div_nonneg hb (Nat.cast_nonneg ?m.279)
+has type
+  0 ≤ b / ↑?m.279
+but is expected to have type
+  0 ≤ 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:407:4: error: Type mismatch: After simplification, term
+  constant_layer_low_degree high hT hl (k + 1) b hMk1 t i hi
+ has type
+  layerMargin (constantLayer high (k + 1) b) high (k + 1) t i = (↑T - (↑k + 1)) * b / (↑T * ↑(lowSize high))
+but is expected to have type
+  layerMargin (constantLayer high (k + 1) b) high (k + 1) t i = (↑T - ↑k - 1) * b / (↑T * ↑(lowSize high))

@@ -1,0 +1,22 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalPreparationMinimax.lean:48:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  error response M π i
+in the target expression
+  (fun ip => error response M ip.2 ip.1) (i, π) ≤ preparationWorstCaseError response M
+
+case h₂
+T : ℕ
+L : Type u_1
+S : Type u_2
+A : Type u_3
+inst✝² : Fintype L
+inst✝¹ : Fintype S
+inst✝ : Fintype A
+response : L → A → L
+M : Machine T L S A L
+a₀ : A
+i₀ : L
+π₀ : Policy T A L := deterministicPolicy (constantDeterministicPolicy a₀)
+hb : BddAbove (Set.range fun rp => preparationError response M rp.2 rp.1)
+i : L
+π : Policy T A L
+⊢ (fun ip => error response M ip.2 ip.1) (i, π) ≤ preparationWorstCaseError response M

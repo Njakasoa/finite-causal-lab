@@ -1,0 +1,63 @@
+{
+  "status": "PASS_D6_CLASS_BRIDGE_BASELINE_READY",
+  "base_commit": "bc21ff368d744a3890b8d0074ed60391d2708aed",
+  "compile_script": {
+    "source": "experiments/lean_general_private_tester_20261014/compile.py",
+    "copy": "experiments/lean_general_d6_class_bridge_20261014/compile.py",
+    "sha256": "5d50e61b746e86f4caffaec7518e183650aa2446ce0fd4b2b4e378a0b98df2ac",
+    "byte_identical": true
+  },
+  "g043": {
+    "verification_path": "experiments/lean_global_20261012/validation_043/verification.json",
+    "verification_sha256": "f5325d9193a055f2aae879ae0ab45268dea98044f88cd6e46c447c21fe6633c9",
+    "status": "PASS_LEAN_GENERAL_PRIVATE_TESTER_REDUCTION",
+    "compiled_modules": 487,
+    "audited_declarations": 3137,
+    "frozen_source_inputs": 2117,
+    "generation_checks": 50,
+    "pinned_dependencies": {
+      "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+      "plausible": "118aa17ee84656b8bd727fef7c458ee8c833385c",
+      "LeanSearchClient": "ddf04cf3949fa556442341e87d47f9f6e6074707",
+      "importGraph": "e928b72544873815af278d38681b31c0293588e3",
+      "proofwidgets": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5",
+      "aesop": "355695d523e41d0554926416cba2a2b3544fbbc9",
+      "Qq": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259",
+      "batteries": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2",
+      "Cli": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+    }
+  },
+  "previous_final_integrity": {
+    "path": "experiments/lean_general_private_tester_20261014/final_integrity.json",
+    "sha256": "b794efda4795f649709a5aae9107a049350a96fb301f43f476581794ebc0e24e",
+    "status": "PASS_GENERAL_PRIVATE_TESTER_FINALIZATION",
+    "registry_claims": 262,
+    "registry_formal_verifications": 45,
+    "registry_sha256": "89fbb942377bc012118f0e98eaf20c31c38d3babf71d5b1d74dcc899442c6c20",
+    "session_notes": "experiments/lean_general_private_tester_20261014/notes/session.md",
+    "session_notes_sha256": "4f457992efb5ae7877f74baaddc81aefd6757490562a246173696fc3888029d9",
+    "state_documents_sha256": {
+      "README.md": "131da267141694f66ec862f454176dedd9f188bedae48f430142742417fa20ca",
+      "STATE.md": "89ca4c1d5cf528bd7eb39da93618a3ceca651a53d1a534ebd572ed9ad4e61e9a",
+      "RESEARCH_QUESTION.md": "b52d42dc1e7b4488a8d0d26c3b5f10f7a048aa0cfbe1cc51e0d55aab5b7bdd1d",
+      "formal/degree_six/README.md": "4324a257ce155fa98131c89555574a3b22cc141894cc40dc712e5bf4ea54f930",
+      "manuscripts/degree_six/README.md": "01331735ff3fe7fc8e6c4c868ab8f0ddcbc5e002c6766aa2fda9d571c3dc058e"
+    }
+  },
+  "registry_before": {
+    "path": "reports/claims.json",
+    "snapshot_file": "experiments/lean_general_d6_class_bridge_20261014/registry_before.json",
+    "sha256": "89fbb942377bc012118f0e98eaf20c31c38d3babf71d5b1d74dcc899442c6c20",
+    "claims": 262,
+    "formal_verifications": 45
+  },
+  "physical_preservation": {
+    "current_and_archived_oleans": 487,
+    "archived_sources": 2117,
+    "generation_logs": 50,
+    "state_documents": 5,
+    "post_validation_artifacts": 106,
+    "historical_chain_checked": true,
+    "preserved_prior_scopes": 34
+  }
+}

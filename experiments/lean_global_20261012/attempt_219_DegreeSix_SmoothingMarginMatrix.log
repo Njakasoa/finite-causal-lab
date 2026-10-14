@@ -1,0 +1,21 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/SmoothingMarginMatrix.lean:12:63: error: unsolved goals
+case pos
+s : SmoothingStep
+r : Fin 3
+i j : Labels
+hr : r = s.mode
+⊢ (if j = (Equiv.swap s.source s.target) i then (↑s.gap)⁻¹ else 0) =
+    if i = (Equiv.swap s.source s.target) j then (↑s.gap)⁻¹ else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/SmoothingMarginMatrix.lean:14:33: warning: This simp argument is unused:
+  Equiv.swap_apply_eq_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [smoothingStepMatrix, hr, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/SmoothingMarginMatrix.lean:56:16: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    smoothingMatrices L r i

@@ -1,0 +1,32 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralQuadraticEnergy.lean:44:63: error: unsolved goals
+V : Type u_1
+W : Type u_2
+inst✝⁵ : NormedAddCommGroup V
+inst✝⁴ : InnerProductSpace ℝ V
+inst✝³ : FiniteDimensional ℝ V
+inst✝² : NormedAddCommGroup W
+inst✝¹ : InnerProductSpace ℝ W
+inst✝ : FiniteDimensional ℝ W
+R : V →ₗ[ℝ] W
+δ v x : V
+a b : ℝ
+hb : b ≠ 0
+hv : (LinearMap.adjoint R) (R v) = δ
+hcross : inner ℝ (R v) (R x) = inner ℝ δ x
+hself : inner ℝ (R v) (R v) = inner ℝ δ v
+hcross' : inner ℝ (R x) (R v) = inner ℝ δ x
+⊢ -(b * a * inner ℝ δ x * 2) - b ^ 2 * inner ℝ (R x) (R x) =
+    -(b * a * inner ℝ δ x) - b * a * inner ℝ (R v) (R x) - b ^ 2 * inner ℝ (R x) (R x)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralQuadraticEnergy.lean:75:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.QuadraticEnergy.energy_top_of_kernel_witness`:
+  [FiniteDimensional ℝ V]
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

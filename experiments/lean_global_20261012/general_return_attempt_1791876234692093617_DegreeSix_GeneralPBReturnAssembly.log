@@ -1,0 +1,45 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:25:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ c_1, Partitions.count (g t) c_1 * if side c_1 = c then 1 else 0
+in the target expression
+  (∑ d, counts g t d * if side d = c then 1 else 0) = ↑(block (fun t i => side (g t i)) t c).card
+
+Mode : Type u_1
+Label : Type u_2
+Category : Type u_3
+Side : Type u_4
+inst✝³ : Fintype Label
+inst✝² : Fintype Category
+inst✝¹ : DecidableEq Category
+inst✝ : DecidableEq Side
+g : Mode → Label → Category
+side : Category → Side
+t : Mode
+c : Side
+⊢ (∑ d, counts g t d * if side d = c then 1 else 0) = ↑(block (fun t i => side (g t i)) t c).card
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:36:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ c_1, Partitions.count (g t) c_1 * if side c_1 = c then ↑(degree c_1) else 0
+in the target expression
+  (∑ d, counts g t d * if side d = c then ↑(degree d) else 0) =
+    ∑ i ∈ block (fun t i => side (g t i)) t c, ↑(degree (g t i))
+
+Mode : Type u_1
+Label : Type u_2
+Category : Type u_3
+Side : Type u_4
+inst✝³ : Fintype Label
+inst✝² : Fintype Category
+inst✝¹ : DecidableEq Category
+inst✝ : DecidableEq Side
+g : Mode → Label → Category
+side : Category → Side
+degree : Category → ℕ
+t : Mode
+c : Side
+⊢ (∑ d, counts g t d * if side d = c then ↑(degree d) else 0) =
+    ∑ i ∈ block (fun t i => side (g t i)) t c, ↑(degree (g t i))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:45:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq ℝ (∑ x, Partitions.count (g t) x) ↑(Fintype.card Label)
+but is expected to have type
+  @Eq ℝ (∑ c, counts g t c) ↑(Fintype.card Label)

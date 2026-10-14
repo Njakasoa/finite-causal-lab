@@ -1,0 +1,9 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnBlocks.lean:90:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.PBReturn.balanced_blocks_equiv`:
+  [Fintype Mode]
+  [Fintype Side]
+  [DecidableEq Mode]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Mode] [Fintype Side] [DecidableEq Mode] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

@@ -1,0 +1,12 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:93:4: error: Type mismatch: After simplification, term
+  total_laplace_one_of_feasible B hB p hp
+ has type
+  ∑ x, ∑ x_1, ∑ x_2, ∑ x_3, B x x_1 x_2 x_3 * (2 * p 1 x_2 - p 0 x_1 - p 2 x_3) = 0
+but is expected to have type
+  ∑ y, ∑ x, ∑ j, ∑ k, B y j x k * (2 * p 1 x - p 0 j - p 2 k) = 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:97:4: error: Type mismatch: After simplification, term
+  total_laplace_two_of_feasible B hB p hp
+ has type
+  ∑ x, ∑ x_1, ∑ x_2, ∑ x_3, B x x_1 x_2 x_3 * (2 * p 2 x_3 - p 0 x_1 - p 1 x_2) = 0
+but is expected to have type
+  ∑ y, ∑ x, ∑ j, ∑ k, B y j k x * (2 * p 2 x - p 0 j - p 1 k) = 0

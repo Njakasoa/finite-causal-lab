@@ -1,0 +1,139 @@
+{
+  "date": "2026-10-13",
+  "status": "ACCEPTED_HESSIAN_CORE_PARTIAL_REQUIREMENTS",
+  "requirements_source": "experiments/lean_global_20261012/hessian_formalization_requirements_20261013.md",
+  "requirements_source_sha256": "3be181b6a5c3d8d79d4245d786172a68c680a1ae06656b761cbf5b5c0e0759bf",
+  "new_theorems": 83,
+  "replay": "experiments/lean_global_20261012/validation_023/verification.json",
+  "replay_accepted": true,
+  "goal_complete": false,
+  "items": [
+    {
+      "requirement": "probability_simplexes_and_actual_norm",
+      "status": "COMPILED_ACCEPTED_REPLAY",
+      "lean_theorems": [
+        "DegreeSix.Tensor.probability_objective_eq_evaluate",
+        "DegreeSix.Tensor.probability_norm_attained"
+      ],
+      "scope": "Closed simplexes, three independent modes; exact cube and cube-root inverse maps include zero coordinates."
+    },
+    {
+      "requirement": "actual_first_second_third_frechet_derivatives",
+      "status": "COMPILED_ACCEPTED_REPLAY",
+      "lean_theorems": [
+        "DegreeSix.Tensor.probability_objective_fderiv",
+        "DegreeSix.Tensor.probability_objective_second_fderiv",
+        "DegreeSix.Tensor.probability_objective_third_fderiv"
+      ],
+      "scope": "Strictly positive ambient probability coordinates; real signed tensors allowed for identities."
+    },
+    {
+      "requirement": "monomial_first_second_third_coefficients",
+      "status": "COMPILED_ACCEPTED_REPLAY",
+      "lean_theorems": [
+        "DegreeSix.ProbabilityCalculus.cube_monomial_first_fderiv",
+        "DegreeSix.ProbabilityCalculus.cube_second_coefficient",
+        "DegreeSix.ProbabilityCalculus.cube_third_coefficient"
+      ],
+      "scope": "Derived from actual differentiation, including 10/27, -2/27, 1/27."
+    },
+    {
+      "requirement": "bilinear_hessian_and_nonpositivity",
+      "status": "COMPILED_ACCEPTED_REPLAY",
+      "lean_theorems": [
+        "DegreeSix.ProbabilityCalculus.cube_monomial_hessian",
+        "DegreeSix.Tensor.probability_hessian_nonpositive"
+      ],
+      "scope": "Positive evaluation point; nonnegative tensor required for the summed nonpositivity."
+    },
+    {
+      "requirement": "compact_interior_operator_norm_bounds",
+      "status": "COMPILED_ACCEPTED_REPLAY",
+      "lean_theorems": [
+        "DegreeSix.Tensor.probability_second_norm_bound",
+        "DegreeSix.Tensor.probability_third_norm_bound",
+        "DegreeSix.Tensor.probability_second_mass_bound",
+        "DegreeSix.Tensor.probability_third_mass_bound"
+      ],
+      "scope": "a>0, a<=p_ri<=1, A>=0; nested operator norms; no support connectivity or cell positivity."
+    },
+    {
+      "requirement": "uniform_hessian_laplacian_identification",
+      "status": "COMPILED_ACCEPTED_REPLAY",
+      "lean_theorems": [
+        "DegreeSix.Tensor.uniform_probability_hessian",
+        "DegreeSix.Tensor.uniform_probability_hessian_laplace"
+      ],
+      "scope": "Exact -16/9 bilinear and Laplacian-dot identities for arbitrary real two-layer weights."
+    },
+    {
+      "requirement": "normalized_hessian_operator_norm_convergence",
+      "status": "COMPILED_ACCEPTED_REPLAY",
+      "lean_theorems": [
+        "DegreeSix.Tensor.probability_normalized_hessian_limit"
+      ],
+      "scope": "Cellwise A/q convergence and probability points tending to 1/16; no positivity of tensor limits."
+    },
+    {
+      "requirement": "constructed_reference_probability",
+      "status": "COMPILED_ACCEPTED_REPLAY",
+      "lean_theorems": [
+        "DegreeSix.Tensor.reference_probability_mem",
+        "DegreeSix.Tensor.reference_probability_compact_bounds",
+        "DegreeSix.Tensor.reference_probability_limit"
+      ],
+      "scope": "Actual scalar parameter; for q>=6, coordinates in [1/32,1] and three simplex normalizations."
+    },
+    {
+      "requirement": "constructed_reference_hessian_limit",
+      "status": "COMPILED_ACCEPTED_REPLAY",
+      "lean_theorems": [
+        "DegreeSix.Tensor.reference_hessian_operator_limit",
+        "DegreeSix.Tensor.reference_hessian_bilinear_limit",
+        "DegreeSix.Tensor.reference_layer_hessian_bilinear_limit",
+        "DegreeSix.Tensor.reference_hessian_laplace_limit"
+      ],
+      "scope": "Every divergent natural parameter net; singular and disconnected limiting weights included."
+    },
+    {
+      "requirement": "explicit_coordinate_matrix_and_absent_entries",
+      "status": "PARTIAL_NOT_CLOSED",
+      "lean_theorems": [
+        "DegreeSix.Tensor.probability_objective_second_apply",
+        "DegreeSix.Tensor.uniform_probability_hessian"
+      ],
+      "scope": "General evaluated Hessian is compiled, but named 48-coordinate diagonal, cross-mode and absent-entry coefficient statements remain open."
+    },
+    {
+      "requirement": "coordinate_residual_gradient",
+      "status": "PARTIAL_NOT_CLOSED",
+      "lean_theorems": [
+        "DegreeSix.Tensor.probability_objective_fderiv"
+      ],
+      "scope": "General true derivative is compiled; identification with the particular degree-residual formula at the scalar reference remains open."
+    },
+    {
+      "requirement": "taylor_remainder_on_constructed_segments",
+      "status": "OPEN",
+      "lean_theorems": [
+        "DegreeSix.Tensor.probability_third_mass_bound"
+      ],
+      "scope": "The third-derivative bound is compiled; actual admissible segments, Taylor theorem and quantitative remainder are not yet formalized."
+    }
+  ],
+  "verification_sha256": "e76f73eb581b0a38902ec03fe9731ef392035b4bb2cb49034aec934ed3b2d45d",
+  "replay_batches": [
+    {
+      "modules": 100,
+      "elapsed_seconds": 515.008042968002
+    },
+    {
+      "modules": 90,
+      "elapsed_seconds": 272.6867551400064
+    },
+    {
+      "modules": 54,
+      "elapsed_seconds": 483.9475781220026
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBFeasible.lean:322:4: error: unsolved goals
+case refine_3.«0»
+m T r : ℕ
+hm : 0 < m
+hT : 0 < T
+hr : 0 < r
+hrm : r < m
+side : Fin T → Fin m → Fin 2
+hside : ∀ (t : Fin T), ∑ i, ↑(side t i) = r
+A0 A1 : NaturalTensor (Fin T) (Fin m)
+left✝¹ : tensorMass A0 = T * lowSize m r * T * r * (m - layerRemainder m T r)
+left✝ : tensorMass A1 = T * lowSize m r * T * r * layerRemainder m T r
+hs0 : layerSupported side (layerIndex m T r) A0
+hs1 : layerSupported side (layerIndex m T r + 1) A1
+hd0 : ∀ (t : Fin T) (i : Fin m), ↑(tensorMargin A0 t i) = ↑(T * lowSize m r * T * r) * sideSlope m T r 0 (side t i)
+hd1 : ∀ (t : Fin T) (i : Fin m), ↑(tensorMargin A1 t i) = ↑(T * lowSize m r * T * r) * sideSlope m T r 1 (side t i)
+P : ℕ := T * lowSize m r * T * r
+hP : 0 < P
+hPne : ↑P ≠ 0
+B : Fin 2 × (Fin T → Fin m) → ℝ := normalizedIGCoupling P A0 A1
+t : Fin T
+i : Fin m
+⊢ ↑T * ↑(lowSize m r) * ↑T * ↑r * sideSlope m T r 0 (side t i) / (↑T * ↑(lowSize m r) * ↑T * ↑r) =
+    sideSlope m T r 0 (side t i)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBFeasible.lean:323:4: error: unsolved goals
+case refine_3.«1»
+m T r : ℕ
+hm : 0 < m
+hT : 0 < T
+hr : 0 < r
+hrm : r < m
+side : Fin T → Fin m → Fin 2
+hside : ∀ (t : Fin T), ∑ i, ↑(side t i) = r
+A0 A1 : NaturalTensor (Fin T) (Fin m)
+left✝¹ : tensorMass A0 = T * lowSize m r * T * r * (m - layerRemainder m T r)
+left✝ : tensorMass A1 = T * lowSize m r * T * r * layerRemainder m T r
+hs0 : layerSupported side (layerIndex m T r) A0
+hs1 : layerSupported side (layerIndex m T r + 1) A1
+hd0 : ∀ (t : Fin T) (i : Fin m), ↑(tensorMargin A0 t i) = ↑(T * lowSize m r * T * r) * sideSlope m T r 0 (side t i)
+hd1 : ∀ (t : Fin T) (i : Fin m), ↑(tensorMargin A1 t i) = ↑(T * lowSize m r * T * r) * sideSlope m T r 1 (side t i)
+P : ℕ := T * lowSize m r * T * r
+hP : 0 < P
+hPne : ↑P ≠ 0
+B : Fin 2 × (Fin T → Fin m) → ℝ := normalizedIGCoupling P A0 A1
+t : Fin T
+i : Fin m
+⊢ ↑T * ↑(lowSize m r) * ↑T * ↑r * sideSlope m T r 1 (side t i) / (↑T * ↑(lowSize m r) * ↑T * ↑r) =
+    sideSlope m T r 1 (side t i)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBFeasible.lean:322:24: warning: This simp argument is unused:
+  hPne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [P, hd0 t i]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBFeasible.lean:323:24: warning: This simp argument is unused:
+  hPne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [P, hd1 t i]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

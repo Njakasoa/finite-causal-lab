@@ -1,0 +1,10 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRecovery.lean:464:22: error: Application type mismatch: The argument
+  hKdegree
+has type
+  ∀ (t : Fin T) (i : Fin m),
+    ↑(naturalRowLayerMargin K high (layerIndex m T r) t i) = ↑(P₀ * M) * igLowerDegreeSlope m T r high t i
+but is expected to have type
+  ∀ (t : Fin T) (i : Fin m),
+    ↑(naturalRowLayerMargin K high (layerIndex m T r) t i) = ↑P₀ * ↑M * igLowerDegreeSlope m T r high t i
+in the application
+  ig_recovery_centered_deviation hm hT hr hrm hq₀ A₀ H K high hHdegree hKdegree

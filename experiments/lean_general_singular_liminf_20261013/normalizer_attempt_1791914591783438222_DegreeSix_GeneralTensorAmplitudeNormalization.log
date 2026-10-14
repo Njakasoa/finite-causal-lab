@@ -1,0 +1,61 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeNormalization.lean:262:8: error: invalid 'calc' step, left-hand side is
+  ↑(q n) ^ 4 * (↑T * (↑T - 1) / 2 * amplitudeTestStep (q n) ^ 2 * ∑ i, y n t i ^ T * w n t i ^ 2) : ℝ
+but is expected to be
+  ↑(q n) ^ 4 * ∑ i, ↑T * (↑T - 1) / 2 * amplitudeTestStep (q n) ^ 2 * (y n t i ^ T * w n t i ^ 2) : ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeNormalization.lean:270:6: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.871 ?m.868 = Finset.sum ?m.871 ?m.869
+with the goal
+  ↑(q n) ^ 4 * ∑ i, y n t i ^ T * scalarCubicRemainder T (amplitudeTestStep (q n) * w n t i) =
+    ∑ i, y n t i ^ T * (↑(q n) ^ 4 * scalarCubicRemainder T (amplitudeTestStep (q n) * w n t i))
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.871, ?m.868 x = ?m.869 x) → Finset.sum ?m.871 ?m.868 = Finset.sum ?m.871 ?m.869
+
+case e_a
+ι : Type u_1
+l : Filter ι
+inst✝ : l.NeBot
+m T : ℕ
+q : ι → ℕ
+hq : Tendsto q l atTop
+y w : ι → Potential m T
+β u : Potential m T
+hy : ∀ᶠ (n : ι) in l, y n ∈ unitDomain m T
+hc : ∀ᶠ (n : ι) in l, ∀ (t : Fin T), ∑ i, y n t i ^ T * w n t i = 0
+hβ : ∀ (t : Fin T) (i : Fin m), Tendsto (fun n => y n t i ^ T) l (𝓝 (β t i))
+hw : ∀ (t : Fin T) (i : Fin m), Tendsto (fun n => w n t i) l (𝓝 (u t i))
+t : Fin T
+hσ : Tendsto (fun n => ∑ i, y n t i ^ T * w n t i ^ 2) l (𝓝 (∑ i, β t i * u t i ^ 2))
+hρ :
+  Tendsto (fun n => ∑ i, y n t i ^ T * (↑(q n) ^ 4 * scalarCubicRemainder T (amplitudeTestStep (q n) * w n t i))) l
+    (𝓝 0)
+hmain :
+  Tendsto
+    (fun x =>
+      ↑T * (↑T - 1) / 2 * ∑ i, y x t i ^ T * w x t i ^ 2 +
+        ∑ i, y x t i ^ T * (↑(q x) ^ 4 * scalarCubicRemainder T (amplitudeTestStep (q x) * w x t i)))
+    l (𝓝 (↑T * (↑T - 1) / 2 * ∑ i, β t i * u t i ^ 2 + 0))
+n : ι
+hyn : y n ∈ unitDomain m T
+hcn : ∀ (t : Fin T), ∑ i, y n t i ^ T * w n t i = 0
+hqn : 1 ≤ q n
+hqne : ↑(q n) ≠ 0
+hscale : ↑(q n) ^ 4 * amplitudeTestStep (q n) ^ 2 = 1
+⊢ ↑(q n) ^ 4 * ∑ i, y n t i ^ T * scalarCubicRemainder T (amplitudeTestStep (q n) * w n t i) =
+    ∑ i, y n t i ^ T * (↑(q n) ^ 4 * scalarCubicRemainder T (amplitudeTestStep (q n) * w n t i))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeNormalization.lean:273:32: error: Application type mismatch: The argument
+  hmain
+has type
+  Tendsto
+    (fun x =>
+      ↑T * (↑T - 1) / 2 * ∑ i, y x t i ^ T * w x t i ^ 2 +
+        ∑ i, y x t i ^ T * (↑(q x) ^ 4 * scalarCubicRemainder T (amplitudeTestStep (q x) * w x t i)))
+    l (𝓝 (↑T * (↑T - 1) / 2 * ∑ i, β t i * u t i ^ 2 + 0))
+but is expected to have type
+  Tendsto
+    (fun n =>
+      ↑T * (↑T - 1) / 2 * ∑ i, y n t i ^ T * w n t i ^ 2 +
+        ∑ i, y n t i ^ T * (↑(q n) ^ 4 * scalarCubicRemainder T (amplitudeTestStep (q n) * w n t i)))
+    l (𝓝 (↑T * (↑T - 1) / 2 * ∑ i, β t i * u t i ^ 2))
+in the application
+  (tendsto_congr' he).mpr hmain

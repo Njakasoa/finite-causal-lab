@@ -1,0 +1,23 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHResidualNormBound.lean:310:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  highCount high ?e
+in the target expression
+  ∑ e, A e * ↑(highCount high e) = ∑ e, C e * ↑(highCount high e)
+
+m T : ℕ
+hT : 0 < T
+A C : RealTensor m T
+high : Fin m → Bool
+k : ℕ
+hsA : ∀ (e : Cell m T), highCount high e ≠ k → highCount high e ≠ k + 1 → A e = 0
+hsC : ∀ (e : Cell m T), highCount high e ≠ k → highCount high e ≠ k + 1 → C e = 0
+hmargin : ∀ (t : Fin T) (i : Fin m), margin A t i = margin C t i
+hrowA : ∀ (e : Cell m T), rowHighCount (fun x => high) e ≠ k → rowHighCount (fun x => high) e ≠ k + 1 → A e = 0
+hrowC : ∀ (e : Cell m T), rowHighCount (fun x => high) e ≠ k → rowHighCount (fun x => high) e ≠ k + 1 → C e = 0
+htotalA : mass A = layerMass A high k + layerMass A high (k + 1)
+htotalC : mass C = layerMass C high k + layerMass C high (k + 1)
+t₀ : Fin T := ⟨0, hT⟩
+htotal : mass A = mass C
+hmass : layerMass A high k + layerMass A high (k + 1) = layerMass C high k + layerMass C high (k + 1)
+hmomentA : ∑ e, A e * ↑(highCount high e) = ↑k * layerMass A high k + (↑k + 1) * layerMass A high (k + 1)
+hmomentC : ∑ e, C e * ↑(highCount high e) = ↑k * layerMass C high k + (↑k + 1) * layerMass C high (k + 1)
+⊢ ∑ e, A e * ↑(highCount high e) = ∑ e, C e * ↑(highCount high e)

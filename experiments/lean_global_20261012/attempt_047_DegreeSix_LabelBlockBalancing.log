@@ -1,0 +1,56 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LabelBlockBalancing.lean:20:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.Partitions.swap_labels_preserves_categories`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LabelBlockBalancing.lean:37:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.Partitions.charge_transfer_mix`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LabelBlockBalancing.lean:88:25: error: don't know how to synthesize placeholder
+context:
+I : Type u_1
+C : Type u_2
+inst✝¹ : Fintype I
+inst✝ : DecidableEq I
+u : Fin 2 → C → ℝ
+allowed : Fin 2 → C → C → C → Prop
+g : Fin 3 → I → C
+a : C → ℝ
+D E : Fin 3 × I → ℕ
+R : ℝ
+hc : ProfileCertificate u allowed g (degreeCharge a g D) R
+E✝ : Fin 3 × I → ℕ
+prior : Blocks.Moves (blockKey g) D E✝
+ih : ProfileCertificate u allowed g (degreeCharge a g E✝) R
+t : Fin 3
+i j : I
+hγ : blockKey g (t, i) = blockKey g (t, j)
+hd : E✝ (t, j) + 2 ≤ E✝ (t, i)
+hg : g t i = g t j
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LabelBlockBalancing.lean:88:15: error: don't know how to synthesize placeholder
+context:
+I : Type u_1
+C : Type u_2
+inst✝¹ : Fintype I
+inst✝ : DecidableEq I
+u : Fin 2 → C → ℝ
+allowed : Fin 2 → C → C → C → Prop
+g : Fin 3 → I → C
+a : C → ℝ
+D E : Fin 3 × I → ℕ
+R : ℝ
+hc : ProfileCertificate u allowed g (degreeCharge a g D) R
+E✝ : Fin 3 × I → ℕ
+prior : Blocks.Moves (blockKey g) D E✝
+ih : ProfileCertificate u allowed g (degreeCharge a g E✝) R
+t : Fin 3
+i j : I
+hγ : blockKey g (t, i) = blockKey g (t, j)
+hd : E✝ (t, j) + 2 ≤ E✝ (t, i)
+hg : g t i = g t j
+⊢ ℝ

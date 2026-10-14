@@ -1,0 +1,14 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorFiniteProductExpansion.lean:31:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  amplitudeModePairOn (insert a s) v
+in the target expression
+  amplitudeProductRemainderOn (insert a s) v =
+    (1 + v a) * amplitudeProductRemainderOn s v + v a * amplitudeModePairOn s v
+
+ι : Type u_1
+inst✝ : DecidableEq ι
+s : Finset ι
+a : ι
+v : ι → ℝ
+ha : a ∉ s
+⊢ amplitudeProductRemainderOn (insert a s) v =
+    (1 + v a) * amplitudeProductRemainderOn s v + v a * amplitudeModePairOn s v

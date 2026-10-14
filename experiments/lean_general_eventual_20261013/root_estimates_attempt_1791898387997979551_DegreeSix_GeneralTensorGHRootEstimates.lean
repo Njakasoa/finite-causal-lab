@@ -1,0 +1,211 @@
+import DegreeSix.GeneralTensorGHMinimizers
+import DegreeSix.GeneralTensorGHBounds
+
+set_option autoImplicit false
+noncomputable section
+set_option maxHeartbeats 4000000
+
+namespace DegreeSix.GeneralTensor
+
+/-- The two coordinate stationarity identities obtained directly from GH.4.
+They remain valid at the empty upper layer and at the endpoint indices. -/
+private theorem gh_root_coordinate_identities
+    (T k l r a b : ℕ) (z : ℝ) (hl : 0 < l) (hr : 0 < r)
+    (hz : 0 < z)
+    (hroot : ghStationarity T k l r a b z = 0) :
+    let L : ℝ := ((T : ℝ) - (k : ℝ)) * (a : ℝ) +
+      ((T : ℝ) - (k : ℝ) - 1) * (b : ℝ) * z
+    let H : ℝ := (k : ℝ) * (a : ℝ) + ((k : ℝ) + 1) * (b : ℝ) * z
+    let R : ℝ := ((a : ℝ) * z ^ k + (b : ℝ) * z ^ (k + 1)) /
+      ((l : ℝ) + (r : ℝ) * z ^ T)
+    (T : ℝ) * (l : ℝ) * R = z ^ k * L ∧
+      (T : ℝ) * (r : ℝ) * z ^ T * R = z ^ k * H := by
+  dsimp
+  have hl0 : (0 : ℝ) < (l : ℝ) := by exact_mod_cast hl
+  have hr0 : (0 : ℝ) < (r : ℝ) := by exact_mod_cast hr
+  have hD : (0 : ℝ) < (l : ℝ) + (r : ℝ) * z ^ T := by positivity
+  have hpow : z ^ (k + 1) = z ^ k * z := pow_succ z k
+  have hs : (l : ℝ) * ((k : ℝ) * (a : ℝ) +
+      ((k : ℝ) + 1) * (b : ℝ) * z) =
+      (r : ℝ) * z ^ T *
+        (((T : ℝ) - (k : ℝ)) * (a : ℝ) +
+          ((T : ℝ) - (k : ℝ) - 1) * (b : ℝ) * z) := by
+    simpa only [ghStationarity, sub_eq_zero] using hroot
+  constructor
+  · rw [hpow]
+    field_simp [ne_of_gt hD]
+    nlinarith [congrArg (fun v : ℝ => z ^ k * v) hs]
+  · rw [hpow]
+    field_simp [ne_of_gt hD]
+    nlinarith [congrArg (fun v : ℝ => z ^ k * v) hs]
+
+/-- Exact incidence identities in the two complementary row groups. -/
+theorem finite_gh_incidence_sums {m T r q : ℕ}
+    (hm : 0 < m) (hq : 0 < q) (hrm : r < m) :
+    let k := finiteGHK m T r q
+    let a := finiteGHA m T r q
+    let b := finiteGHB m T r q
+    (((T : ℝ) - (k : ℝ)) * (a : ℝ) +
+      ((T : ℝ) - (k : ℝ) - 1) * (b : ℝ)) =
+        (T : ℝ) * ((m - r : ℕ) : ℝ) * (q : ℝ) ∧
+    ((k : ℝ) * (a : ℝ) + ((k : ℝ) + 1) * (b : ℝ)) =
+        (T : ℝ) * (r : ℝ) * ((q : ℝ) + 1) := by
+  dsimp
+  have hab : (finiteGHA m T r q : ℝ) + (finiteGHB m T r q : ℝ) =
+      (m : ℝ) * (q : ℝ) + (r : ℝ) := by
+    have h := finite_gh_mass_sum (T := T) (r := r) hm hq
+    unfold finiteGHN at h
+    exact_mod_cast h
+  have hinc : (finiteGHK m T r q : ℝ) * (finiteGHA m T r q : ℝ) +
+      ((finiteGHK m T r q : ℝ) + 1) * (finiteGHB m T r q : ℝ) =
+        (T : ℝ) * (r : ℝ) * ((q : ℝ) + 1) := by
+    have h := finite_gh_high_incidence (T := T) (r := r) hm hq
+    unfold finiteGHH at h
+    have h' : (finiteGHK m T r q : ℝ) * (finiteGHA m T r q : ℝ) +
+      ((finiteGHK m T r q : ℝ) + 1) * (finiteGHB m T r q : ℝ) =
+        (T : ℝ) * ((r : ℝ) * ((q : ℝ) + 1)) := by exact_mod_cast h
+    simpa only [mul_assoc] using h'
+  constructor
+  · rw [Nat.cast_sub hrm.le]
+    linear_combination (T : ℝ) * hab - hinc
+  · exact hinc
+
+/-- The positive GH root stays within one reciprocal margin of one.
+The proof uses the low row equation when `k>0` and the high row equation
+when `k=0`; both cases include `b=0`. -/
+theorem finite_gh_root_lt_one_add_inv {m T r q : ℕ}
+    (hm : 2 ≤ m) (hT : 2 ≤ T) (hq : 1 ≤ q)
+    (hr : 0 < r) (hrm : r < m) (z : ℝ) (hz : 1 < z)
+    (hroot : ghStationarity T (finiteGHK m T r q)
+      (m - r) r (finiteGHA m T r q) (finiteGHB m T r q) z = 0)
+    (hvalue : finiteGHScalar m T r q z = relaxedMinimum m T q r) :
+    z < 1 + 1 / (q : ℝ) := by
+  let k := finiteGHK m T r q
+  let a := finiteGHA m T r q
+  let b := finiteGHB m T r q
+  let l := m - r
+  let R := finiteGHScalar m T r q z
+  have hm0 : 0 < m := by omega
+  have hT0 : 0 < T := by omega
+  have hq0 : 0 < q := by omega
+  have hl : 0 < l := by dsimp [l]; omega
+  have hk : k < T := finite_gh_k_lt hT0 hm0 hrm hq0
+  have hz0 : 0 < z := by linarith
+  have hqR : (q : ℝ) < R := by
+    change (q : ℝ) < finiteGHScalar m T r q z
+    rw [hvalue]
+    exact finite_gh_relaxed_minimum_gt_q hm hT hq hr hrm
+  have hRq : R < (q : ℝ) + 1 := by
+    change finiteGHScalar m T r q z < (q : ℝ) + 1
+    rw [hvalue]
+    exact finite_gh_relaxed_minimum_lt_q_succ hm hT hq hr hrm
+  have hinc := finite_gh_incidence_sums (T := T) (r := r) hm0 hq0 hrm
+  have hcoord := gh_root_coordinate_identities T k l r a b z hl hr hz0 hroot
+  change (((T : ℝ) - (k : ℝ)) * (a : ℝ) +
+      ((T : ℝ) - (k : ℝ) - 1) * (b : ℝ)) =
+      (T : ℝ) * (l : ℝ) * (q : ℝ) ∧
+    ((k : ℝ) * (a : ℝ) + ((k : ℝ) + 1) * (b : ℝ)) =
+      (T : ℝ) * (r : ℝ) * ((q : ℝ) + 1) at hinc
+  change (T : ℝ) * (l : ℝ) * R = z ^ k *
+      (((T : ℝ) - (k : ℝ)) * (a : ℝ) +
+        ((T : ℝ) - (k : ℝ) - 1) * (b : ℝ) * z) ∧
+    (T : ℝ) * (r : ℝ) * z ^ T * R = z ^ k *
+      ((k : ℝ) * (a : ℝ) + ((k : ℝ) + 1) * (b : ℝ) * z) at hcoord
+  have hqreal : (0 : ℝ) < (q : ℝ) := by exact_mod_cast hq0
+  have hTr : (0 : ℝ) < (T : ℝ) * (r : ℝ) := by positivity
+  have hTl : (0 : ℝ) < (T : ℝ) * (l : ℝ) := by positivity
+  have hqz : (q : ℝ) * z < (q : ℝ) + 1 := by
+    by_cases hk0 : k = 0
+    · have hb : (b : ℝ) = (T : ℝ) * (r : ℝ) * ((q : ℝ) + 1) := by
+        simpa [hk0] using hinc.2
+      have hzT : z ^ T = z ^ (T - 1) * z := by
+        have he : T - 1 + 1 = T := by omega
+        calc
+          z ^ T = z ^ (T - 1 + 1) := by rw [he]
+          _ = z ^ (T - 1) * z := pow_succ z (T - 1)
+      have hhigh : z ^ (T - 1) * R = (q : ℝ) + 1 := by
+        have he : ((T : ℝ) * (r : ℝ) * z) * (z ^ (T - 1) * R) =
+            ((T : ℝ) * (r : ℝ) * z) * ((q : ℝ) + 1) := by
+          calc
+            _ = (T : ℝ) * (r : ℝ) * z ^ T * R := by rw [hzT]; ring
+            _ = (b : ℝ) * z := by simpa [hk0] using hcoord.2
+            _ = _ := by rw [hb]; ring
+        exact mul_left_cancel₀ (ne_of_gt (mul_pos hTr hz0)) he
+      have hpow : z ≤ z ^ (T - 1) :=
+        le_self_pow₀ hz.le (by omega : T - 1 ≠ 0)
+      have hpos : 0 < z ^ (T - 1) := pow_pos hz0 _
+      nlinarith [mul_pos (sub_pos.mpr hqR) hpos]
+    · have hkpos : 0 < k := Nat.pos_of_ne_zero hk0
+      have hcoeff : 0 ≤ (T : ℝ) - (k : ℝ) - 1 := by
+        have hle : (k : ℝ) + 1 ≤ (T : ℝ) := by
+          exact_mod_cast (Nat.succ_le_of_lt hk)
+        linarith
+      have hLle : (T : ℝ) * (l : ℝ) * (q : ℝ) ≤
+          ((T : ℝ) - (k : ℝ)) * (a : ℝ) +
+            ((T : ℝ) - (k : ℝ) - 1) * (b : ℝ) * z := by
+        rw [← hinc.1]
+        nlinarith [mul_nonneg hcoeff (Nat.cast_nonneg b),
+          mul_nonneg (sub_nonneg.mpr hz.le) (Nat.cast_nonneg b)]
+      have hpow0 : 0 ≤ z ^ k := pow_nonneg hz0.le _
+      have hRpow : (q : ℝ) * z ^ k ≤ R := by
+        have hprod : ((T : ℝ) * (l : ℝ)) * ((q : ℝ) * z ^ k) ≤
+            ((T : ℝ) * (l : ℝ)) * R := by
+          nlinarith [mul_le_mul_of_nonneg_left hLle hpow0, hcoord.1]
+        by_contra h
+        have hbad : 0 < ((T : ℝ) * (l : ℝ)) *
+            ((q : ℝ) * z ^ k - R) :=
+          mul_pos hTl (sub_pos.mpr (lt_of_not_ge h))
+        nlinarith
+      have hzpow : z ≤ z ^ k := le_self_pow₀ hz.le hkpos.ne'
+      nlinarith [mul_le_mul_of_nonneg_left hzpow hqreal.le]
+  have hqne : (q : ℝ) ≠ 0 := ne_of_gt hqreal
+  have hfrac : 1 + 1 / (q : ℝ) = ((q : ℝ) + 1) / (q : ℝ) := by
+    field_simp
+  rw [hfrac]
+  exact (lt_div_iff₀ hqreal).2 (by nlinarith [hqz])
+
+/-- A uniform geometric estimate on the interval `[1,2]`. -/
+private theorem gh_power_difference_bound (z : ℝ) (n : ℕ)
+    (hz1 : 1 ≤ z) (hz2 : z ≤ 2) :
+    z ^ n - 1 ≤ (n : ℝ) * (2 : ℝ) ^ n * (z - 1) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have hd : 0 ≤ z - 1 := by linarith
+    have hpow : 1 ≤ z ^ n := one_le_pow₀ hz1
+    have hp2 : 1 ≤ (2 : ℝ) ^ n := one_le_pow₀ (by norm_num)
+    have hm : z * (z ^ n - 1) ≤ 2 * (z ^ n - 1) := by
+      nlinarith [mul_nonneg (sub_nonneg.mpr hz2)
+        (sub_nonneg.mpr hpow)]
+    have hi : 2 * (z ^ n - 1) ≤
+        2 * ((n : ℝ) * (2 : ℝ) ^ n * (z - 1)) := by nlinarith [ih]
+    rw [pow_succ, pow_succ, Nat.cast_succ]
+    nlinarith [mul_nonneg (sub_nonneg.mpr hp2) hd]
+
+/-- The algebraic gap behind the positive GH root. Its assumptions are the
+two exact incidence sums, encoded in the shifted root equation. -/
+private theorem gh_root_gap_algebra (TT L H Q W D LB HB : ℝ)
+    (hTT : 0 < TT) (hL : 0 < L) (hH : 0 < H) (hQ : 0 < Q)
+    (hW : 1 ≤ W) (hD : 0 ≤ D) (hLB : 0 ≤ LB)
+    (hLBle : LB ≤ TT * L * Q) (hHB : 0 ≤ HB)
+    (hroot : L * (TT * H * (Q + 1) + HB * D) =
+      H * W * (TT * L * Q + LB * D)) :
+    1 ≤ Q * ((W - 1) + W * D) := by
+  have hC : 0 < TT * L * H := by positivity
+  have hR : 0 ≤ H * W := by positivity
+  have hsep : TT * L * H ≤
+      H * ((W - 1) * (TT * L * Q) + W * LB * D) := by
+    nlinarith [mul_nonneg hL.le (mul_nonneg hHB hD)]
+  have hterm : H * W * LB * D ≤ H * W * (TT * L * Q) * D := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hLBle)
+      (mul_nonneg hR hD)]
+  have hprod : TT * L * H ≤
+      (TT * L * H) * (Q * ((W - 1) + W * D)) := by
+    nlinarith [hsep, hterm]
+  by_contra h
+  have hbad : 0 < (TT * L * H) *
+      (1 - Q * ((W - 1) + W * D)) :=
+    mul_pos hC (sub_pos.mpr (lt_of_not_ge h))
+  nlinarith
+
+end DegreeSix.GeneralTensor

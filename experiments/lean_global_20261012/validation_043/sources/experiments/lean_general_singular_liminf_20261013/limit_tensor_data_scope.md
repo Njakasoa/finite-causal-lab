@@ -1,0 +1,5 @@
+# Données du tenseur limite — contraintes dérivées
+
+`GeneralTensorGHLimitTensorData` utilise un filtre non trivial, des cellules naturelles A_n(e), q_n→∞ et A_n(e)/q_n→B(e). Il en déduit B≥0, sans plancher sur ses cellules. Les marges naturelles q_n/q_n+1 donnent toutes les marges de B égales à1. Le support adjacent GH éventuel devient le support central fixe k/k+1, k=floor(Tr/m), par la stabilisation compilée G033. Les limites de marges et de degrés sont prouvées par des sommes finies masquées ; aucune compacité/extraction n'est supposée dans ces lemmes.
+
+Les groupes hauts peuvent être choisis indépendamment pour chaque mode. Le choix est fixé le long du filtre ; leur variation arbitraire sans extraction n'est pas un quantificateur de ce module. Le nombre fini d'orientations ne remplace pas automatiquement une preuve d'extraction. La limite de profils centrés est centrée sous l'annulation finie exacte ; la dérivation de cette annulation depuis les masses GH est fournie dans le module de couche suivant.

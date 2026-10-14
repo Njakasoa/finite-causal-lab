@@ -1,0 +1,141 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationProductVariance.lean:32:2: error: `simp` made no progress
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationProductVariance.lean:60:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x, uniformLift g β (l, x) * ((∏ x_1, if x_1 = s then f (x x_1) else 1) * ∏ x_1, if x_1 = t then h (x x_1) else 1)
+in the target expression
+  ∑ a, uniformLift g β (l, a) * (f (a s) * h (a t)) =
+    ∑ e, β (l, e) * (Partitions.average (g s) f (e s) * Partitions.average (g t) h (e t))
+
+Mode : Type u_1
+Label : Type u_2
+Category : Type u_3
+Layer : Type u_4
+inst✝⁴ : Fintype Mode
+inst✝³ : Fintype Label
+inst✝² : Fintype Category
+inst✝¹ : DecidableEq Mode
+inst✝ : DecidableEq Category
+g : Mode → Label → Category
+β : Layer × (Mode → Category) → ℝ
+hs : Supported g β
+l : Layer
+s t : Mode
+hst : s ≠ t
+f h : Label → ℝ
+hp :
+  ∑ x, uniformLift g β (l, x) * ((∏ x_1, if x_1 = s then f (x x_1) else 1) * ∏ x_1, if x_1 = t then h (x x_1) else 1) =
+    ∑ e,
+      β (l, e) *
+        ∏ t_1, Partitions.average (g t_1) (fun i => (if t_1 = s then f i else 1) * if t_1 = t then h i else 1) (e t_1)
+⊢ ∑ a, uniformLift g β (l, a) * (f (a s) * h (a t)) =
+    ∑ e, β (l, e) * (Partitions.average (g s) f (e s) * Partitions.average (g t) h (e t))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationProductVariance.lean:59:37: warning: This simp argument is unused:
+  Finset.prod_ite_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.prod_mul_distrib] at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationProductVariance.lean:92:4: error: Type mismatch: After simplification, term
+  uniform_single_test g hs l s fun i => p s i ^ 2
+ has type
+  ∑ a, uniformLift g β (l, a) * p s (a s) ^ 2 = ∑ e, β (l, e) * Partitions.average (g s) (fun i => p s i ^ 2) (e s)
+but is expected to have type
+  ∑ a, uniformLift g β (l, a) * (p s (a s) * p s (a s)) =
+    ∑ x, β (l, x) * Partitions.average (g s) (fun i => p s i * p s i) (x s)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationProductVariance.lean:109:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i ∈ ?s, ?a * ?f i
+in the target expression
+  (∑ x_1, ∑ x_2, x x_1 * x x_2 + ∑ x_1, ∑ x_2, if x_2 = x_1 then y x_1 - x x_1 ^ 2 else 0) =
+    (∑ t, x t) ^ 2 + ∑ t, (y t - x t ^ 2)
+
+Mode : Type u_1
+inst✝¹ : Fintype Mode
+inst✝ : DecidableEq Mode
+x y : Mode → ℝ
+hpoint : ∀ (s t : Mode), (if s = t then y s else x s * x t) = x s * x t + if t = s then y s - x s ^ 2 else 0
+⊢ (∑ x_1, ∑ x_2, x x_1 * x x_2 + ∑ x_1, ∑ x_2, if x_2 = x_1 then y x_1 - x x_1 ^ 2 else 0) =
+    (∑ t, x t) ^ 2 + ∑ t, (y t - x t ^ 2)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationProductVariance.lean:108:43: warning: This simp argument is unused:
+  Finset.sum_ite_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hpoint, Finset.sum_add_distrib, Finset.mem_univ, ite_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationProductVariance.lean:108:61: warning: This simp argument is unused:
+  Finset.mem_univ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hpoint, Finset.sum_add_distrib, Finset.sum_ite_eq, ite_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationProductVariance.lean:108:77: warning: This simp argument is unused:
+  ite_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hpoint, Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationProductVariance.lean:126:65: error: unsolved goals
+Mode : Type u_1
+Label : Type u_2
+Category : Type u_3
+Layer : Type u_4
+inst✝⁴ : Fintype Mode
+inst✝³ : Fintype Label
+inst✝² : Fintype Category
+inst✝¹ : DecidableEq Mode
+inst✝ : DecidableEq Category
+g : Mode → Label → Category
+β : Layer × (Mode → Category) → ℝ
+hs : Supported g β
+l : Layer
+p : Mode → Label → ℝ
+a : Mode → Label
+⊢ ∑ x, ∑ x_1, uniformLift g β (l, a) * p x_1 (a x_1) * p x (a x) =
+    ∑ x, ∑ x_1, uniformLift g β (l, a) * p x (a x) * p x_1 (a x_1)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationProductVariance.lean:139:2: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.254 ?m.251 = Finset.sum.{?u.180, ?u.179} ?m.254 ?m.252
+with the goal
+  (∑ e,
+      ∑ y,
+        ∑ x,
+          β (l, y) *
+            if x = e then Partitions.average (g x) (fun i => p x i ^ 2) (y x)
+            else Partitions.average (g x) (p x) (y x) * Partitions.average (g e) (p e) (y e)) =
+    Finset.sum.{max u_1 u_3, 0} Finset.univ fun e =>
+      β (l, e) * ((∑ t, Partitions.average (g t) (p t) (e t)) ^ 2 + ∑ t, Partitions.variance (g t) (p t) (e t))
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.254, ?m.251 x = ?m.252 x) → Finset.sum ?m.254 ?m.251 = Finset.sum ?m.254 ?m.252
+
+Mode : Type u_1
+Label : Type u_2
+Category : Type u_3
+Layer : Type u_4
+inst✝⁴ : Fintype Mode
+inst✝³ : Fintype Label
+inst✝² : Fintype Category
+inst✝¹ : DecidableEq Mode
+inst✝ : DecidableEq Category
+g : Mode → Label → Category
+β : Layer × (Mode → Category) → ℝ
+hs : Supported g β
+l : Layer
+p : Mode → Label → ℝ
+hcell :
+  ∀ (a : Mode → Label),
+    uniformLift g β (l, a) * (∑ t, p t (a t)) ^ 2 = ∑ s, ∑ t, uniformLift g β (l, a) * (p s (a s) * p t (a t))
+⊢ (∑ e,
+      ∑ y,
+        ∑ x,
+          β (l, y) *
+            if x = e then Partitions.average (g x) (fun i => p x i ^ 2) (y x)
+            else Partitions.average (g x) (p x) (y x) * Partitions.average (g e) (p e) (y e)) =
+    ∑ e, β (l, e) * ((∑ t, Partitions.average (g t) (p t) (e t)) ^ 2 + ∑ t, Partitions.variance (g t) (p t) (e t))

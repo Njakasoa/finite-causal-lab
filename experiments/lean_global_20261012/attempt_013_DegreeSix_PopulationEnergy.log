@@ -1,0 +1,484 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:25:2: error: linarith failed to find a contradiction
+case h1
+I : Type u_1
+C : Type u_2
+inst✝¹ : Fintype I
+inst✝ : DecidableEq C
+g : I → C
+p : I → ℝ
+c : C
+h1 : ↑(fiber g c).card * average g p c = ∑ i ∈ fiber g c, p i
+h2 : ↑(fiber g c).card * average g (fun i => p i ^ 2) c = ∑ i ∈ fiber g c, p i ^ 2
+a✝ :
+  ↑(fiber g c).card * (average g (fun i => p i ^ 2) c - average g p c ^ 2) <
+    ∑ x ∈ fiber g c, p x ^ 2 - (2 * ∑ i ∈ fiber g c, p i) * average g p c + ↑(fiber g c).card * average g p c ^ 2
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:75:5: error: unsolved goals
+case «1»
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+hs : Supported g β
+l : Fin 2
+p : Populations.Population I
+m : Populations.Population C := fun t => average (g t) (p t)
+v : Populations.Population C := fun t => average (g t) fun i => p t i ^ 2
+c : C
+hc : count (g ⟨1, ⋯⟩) c ≠ 0
+⊢ ¬count (g 1) c = 0
+
+case «2»
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+hs : Supported g β
+l : Fin 2
+p : Populations.Population I
+m : Populations.Population C := fun t => average (g t) (p t)
+v : Populations.Population C := fun t => average (g t) fun i => p t i ^ 2
+c : C
+hc : count (g ⟨2, ⋯⟩) c ≠ 0
+⊢ ¬count (g 2) c = 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:78:5: error: unsolved goals
+case «0»
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+hs : Supported g β
+l : Fin 2
+p : Populations.Population I
+m : Populations.Population C := fun t => average (g t) (p t)
+v : Populations.Population C := fun t => average (g t) fun i => p t i ^ 2
+h0 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 0 i *
+              ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 1 j *
+            ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![v 0, fun x => 1, fun x => 1] 0 a * ![v 0, fun x => 1, fun x => 1] 1 b *
+            ![v 0, fun x => 1, fun x => 1] 2 c
+c : C
+hc : count (g ⟨0, ⋯⟩) c ≠ 0
+⊢ ¬count (g 0) c = 0
+
+case «2»
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+hs : Supported g β
+l : Fin 2
+p : Populations.Population I
+m : Populations.Population C := fun t => average (g t) (p t)
+v : Populations.Population C := fun t => average (g t) fun i => p t i ^ 2
+h0 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 0 i *
+              ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 1 j *
+            ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![v 0, fun x => 1, fun x => 1] 0 a * ![v 0, fun x => 1, fun x => 1] 1 b *
+            ![v 0, fun x => 1, fun x => 1] 2 c
+c : C
+hc : count (g ⟨2, ⋯⟩) c ≠ 0
+⊢ ¬count (g 2) c = 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:81:5: error: unsolved goals
+case «0»
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+hs : Supported g β
+l : Fin 2
+p : Populations.Population I
+m : Populations.Population C := fun t => average (g t) (p t)
+v : Populations.Population C := fun t => average (g t) fun i => p t i ^ 2
+h0 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 0 i *
+              ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 1 j *
+            ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![v 0, fun x => 1, fun x => 1] 0 a * ![v 0, fun x => 1, fun x => 1] 1 b *
+            ![v 0, fun x => 1, fun x => 1] 2 c
+h1 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 0 i *
+              ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 1 j *
+            ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![fun x => 1, v 1, fun x => 1] 0 a * ![fun x => 1, v 1, fun x => 1] 1 b *
+            ![fun x => 1, v 1, fun x => 1] 2 c
+c : C
+hc : count (g ⟨0, ⋯⟩) c ≠ 0
+⊢ ¬count (g 0) c = 0
+
+case «1»
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+hs : Supported g β
+l : Fin 2
+p : Populations.Population I
+m : Populations.Population C := fun t => average (g t) (p t)
+v : Populations.Population C := fun t => average (g t) fun i => p t i ^ 2
+h0 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 0 i *
+              ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 1 j *
+            ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![v 0, fun x => 1, fun x => 1] 0 a * ![v 0, fun x => 1, fun x => 1] 1 b *
+            ![v 0, fun x => 1, fun x => 1] 2 c
+h1 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 0 i *
+              ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 1 j *
+            ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![fun x => 1, v 1, fun x => 1] 0 a * ![fun x => 1, v 1, fun x => 1] 1 b *
+            ![fun x => 1, v 1, fun x => 1] 2 c
+c : C
+hc : count (g ⟨1, ⋯⟩) c ≠ 0
+⊢ ¬count (g 1) c = 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:84:5: error: unsolved goals
+case «2»
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+hs : Supported g β
+l : Fin 2
+p : Populations.Population I
+m : Populations.Population C := fun t => average (g t) (p t)
+v : Populations.Population C := fun t => average (g t) fun i => p t i ^ 2
+h0 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 0 i *
+              ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 1 j *
+            ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![v 0, fun x => 1, fun x => 1] 0 a * ![v 0, fun x => 1, fun x => 1] 1 b *
+            ![v 0, fun x => 1, fun x => 1] 2 c
+h1 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 0 i *
+              ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 1 j *
+            ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![fun x => 1, v 1, fun x => 1] 0 a * ![fun x => 1, v 1, fun x => 1] 1 b *
+            ![fun x => 1, v 1, fun x => 1] 2 c
+h2 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun x => 1, fun x => 1, fun i => p 2 i ^ 2] 0 i *
+              ![fun x => 1, fun x => 1, fun i => p 2 i ^ 2] 1 j *
+            ![fun x => 1, fun x => 1, fun i => p 2 i ^ 2] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![fun x => 1, fun x => 1, v 2] 0 a * ![fun x => 1, fun x => 1, v 2] 1 b *
+            ![fun x => 1, fun x => 1, v 2] 2 c
+c : C
+hc : count (g ⟨2, ⋯⟩) c ≠ 0
+⊢ ¬count (g 2) c = 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:87:5: error: unsolved goals
+case «1»
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+hs : Supported g β
+l : Fin 2
+p : Populations.Population I
+m : Populations.Population C := fun t => average (g t) (p t)
+v : Populations.Population C := fun t => average (g t) fun i => p t i ^ 2
+h0 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 0 i *
+              ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 1 j *
+            ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![v 0, fun x => 1, fun x => 1] 0 a * ![v 0, fun x => 1, fun x => 1] 1 b *
+            ![v 0, fun x => 1, fun x => 1] 2 c
+h1 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 0 i *
+              ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 1 j *
+            ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![fun x => 1, v 1, fun x => 1] 0 a * ![fun x => 1, v 1, fun x => 1] 1 b *
+            ![fun x => 1, v 1, fun x => 1] 2 c
+h2 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun x => 1, fun x => 1, fun i => p 2 i ^ 2] 0 i *
+              ![fun x => 1, fun x => 1, fun i => p 2 i ^ 2] 1 j *
+            ![fun x => 1, fun x => 1, fun i => p 2 i ^ 2] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![fun x => 1, fun x => 1, v 2] 0 a * ![fun x => 1, fun x => 1, v 2] 1 b *
+            ![fun x => 1, fun x => 1, v 2] 2 c
+h01 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![p 0, p 1, fun x => 1] 0 i * ![p 0, p 1, fun x => 1] 1 j *
+            ![p 0, p 1, fun x => 1] 2 k =
+    ∑ a, ∑ b, ∑ c, β l a b c * ![m 0, m 1, fun x => 1] 0 a * ![m 0, m 1, fun x => 1] 1 b * ![m 0, m 1, fun x => 1] 2 c
+c : C
+hc : count (g ⟨1, ⋯⟩) c ≠ 0
+⊢ ¬count (g 1) c = 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:90:5: error: unsolved goals
+case «0»
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+hs : Supported g β
+l : Fin 2
+p : Populations.Population I
+m : Populations.Population C := fun t => average (g t) (p t)
+v : Populations.Population C := fun t => average (g t) fun i => p t i ^ 2
+h0 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 0 i *
+              ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 1 j *
+            ![fun i => p 0 i ^ 2, fun x => 1, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![v 0, fun x => 1, fun x => 1] 0 a * ![v 0, fun x => 1, fun x => 1] 1 b *
+            ![v 0, fun x => 1, fun x => 1] 2 c
+h1 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 0 i *
+              ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 1 j *
+            ![fun x => 1, fun i => p 1 i ^ 2, fun x => 1] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![fun x => 1, v 1, fun x => 1] 0 a * ![fun x => 1, v 1, fun x => 1] 1 b *
+            ![fun x => 1, v 1, fun x => 1] 2 c
+h2 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![fun x => 1, fun x => 1, fun i => p 2 i ^ 2] 0 i *
+              ![fun x => 1, fun x => 1, fun i => p 2 i ^ 2] 1 j *
+            ![fun x => 1, fun x => 1, fun i => p 2 i ^ 2] 2 k =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c * ![fun x => 1, fun x => 1, v 2] 0 a * ![fun x => 1, fun x => 1, v 2] 1 b *
+            ![fun x => 1, fun x => 1, v 2] 2 c
+h01 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![p 0, p 1, fun x => 1] 0 i * ![p 0, p 1, fun x => 1] 1 j *
+            ![p 0, p 1, fun x => 1] 2 k =
+    ∑ a, ∑ b, ∑ c, β l a b c * ![m 0, m 1, fun x => 1] 0 a * ![m 0, m 1, fun x => 1] 1 b * ![m 0, m 1, fun x => 1] 2 c
+h02 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * ![p 0, fun x => 1, p 2] 0 i * ![p 0, fun x => 1, p 2] 1 j *
+            ![p 0, fun x => 1, p 2] 2 k =
+    ∑ a, ∑ b, ∑ c, β l a b c * ![m 0, fun x => 1, m 2] 0 a * ![m 0, fun x => 1, m 2] 1 b * ![m 0, fun x => 1, m 2] 2 c
+c : C
+hc : count (g ⟨0, ⋯⟩) c ≠ 0
+⊢ ¬count (g 0) c = 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:101:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, ∑ j, ∑ k, uniformLift g β l i j k * p 0 i ^ 2 * 1 * Matrix.vecHead (Matrix.vecTail ![fun x => 1, fun x => 1]) k
+in the target expression
+  ∑ x, ∑ x_1, ∑ x_2, uniformLift g β l x x_1 x_2 * p 0 x ^ 2 * 1 * 1 +
+              ∑ x, ∑ x_1, ∑ x_2, uniformLift g β l x x_1 x_2 * 1 * p 1 x_1 ^ 2 * 1 +
+            ∑ x, ∑ x_1, ∑ x_2, uniformLift g β l x x_1 x_2 * 1 * 1 * p 2 x_2 ^ 2 +
+          2 * ∑ i, ∑ i_1, ∑ i_2, uniformLift g β l i i_1 i_2 * p 0 i * p 1 i_1 * 1 +
+        2 * ∑ i, ∑ i_1, ∑ i_2, uniformLift g β l i i_1 i_2 * p 0 i * 1 * p 2 i_2 +
+      2 * ∑ i, ∑ i_1, ∑ i_2, uniformLift g β l i i_1 i_2 * 1 * p 1 i_1 * p 2 i_2 =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c *
+            ((average (g 0) (p 0) a + average (g 1) (p 1) b + average (g 2) (p 2) c) ^ 2 + variance (g 0) (p 0) a +
+                variance (g 1) (p 1) b +
+              variance (g 2) (p 2) c)
+
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+hs : Supported g β
+l : Fin 2
+p : Populations.Population I
+m : Populations.Population C := fun t => average (g t) (p t)
+v : Populations.Population C := fun t => average (g t) fun i => p t i ^ 2
+h0 :
+  ∑ i, ∑ j, ∑ k, uniformLift g β l i j k * p 0 i ^ 2 * 1 * Matrix.vecHead (Matrix.vecTail ![fun x => 1, fun x => 1]) k =
+    ∑ a, ∑ b, ∑ c, β l a b c * v 0 a * 1 * Matrix.vecHead (Matrix.vecTail ![fun x => 1, fun x => 1]) c
+h1 :
+  ∑ i,
+      ∑ j,
+        ∑ k,
+          uniformLift g β l i j k * 1 * p 1 j ^ 2 *
+            Matrix.vecHead (Matrix.vecTail ![fun i => p 1 i ^ 2, fun x => 1]) k =
+    ∑ a, ∑ b, ∑ c, β l a b c * 1 * v 1 b * Matrix.vecHead (Matrix.vecTail ![v 1, fun x => 1]) c
+h2 :
+  ∑ i, ∑ j, ∑ k, uniformLift g β l i j k * 1 * 1 * Matrix.vecHead (Matrix.vecTail ![fun x => 1, fun i => p 2 i ^ 2]) k =
+    ∑ a, ∑ b, ∑ c, β l a b c * 1 * 1 * Matrix.vecHead (Matrix.vecTail ![fun x => 1, v 2]) c
+h01 :
+  ∑ i, ∑ j, ∑ k, uniformLift g β l i j k * p 0 i * p 1 j * Matrix.vecHead (Matrix.vecTail ![p 1, fun x => 1]) k =
+    ∑ a, ∑ b, ∑ c, β l a b c * m 0 a * m 1 b * Matrix.vecHead (Matrix.vecTail ![m 1, fun x => 1]) c
+h02 :
+  ∑ i, ∑ j, ∑ k, uniformLift g β l i j k * p 0 i * 1 * Matrix.vecHead (Matrix.vecTail ![fun x => 1, p 2]) k =
+    ∑ a, ∑ b, ∑ c, β l a b c * m 0 a * 1 * Matrix.vecHead (Matrix.vecTail ![fun x => 1, m 2]) c
+h12 :
+  ∑ i, ∑ j, ∑ k, uniformLift g β l i j k * 1 * p 1 j * Matrix.vecHead (Matrix.vecTail ![p 1, p 2]) k =
+    ∑ a, ∑ b, ∑ c, β l a b c * 1 * m 1 b * Matrix.vecHead (Matrix.vecTail ![m 1, m 2]) c
+split :
+  ∀ (i j k : I),
+    uniformLift g β l i j k * (p 0 i + p 1 j + p 2 k) ^ 2 =
+      uniformLift g β l i j k * p 0 i ^ 2 * 1 * 1 + uniformLift g β l i j k * 1 * p 1 j ^ 2 * 1 +
+              uniformLift g β l i j k * 1 * 1 * p 2 k ^ 2 +
+            2 * (uniformLift g β l i j k * p 0 i * p 1 j * 1) +
+          2 * (uniformLift g β l i j k * p 0 i * 1 * p 2 k) +
+        2 * (uniformLift g β l i j k * 1 * p 1 j * p 2 k)
+⊢ ∑ x, ∑ x_1, ∑ x_2, uniformLift g β l x x_1 x_2 * p 0 x ^ 2 * 1 * 1 +
+              ∑ x, ∑ x_1, ∑ x_2, uniformLift g β l x x_1 x_2 * 1 * p 1 x_1 ^ 2 * 1 +
+            ∑ x, ∑ x_1, ∑ x_2, uniformLift g β l x x_1 x_2 * 1 * 1 * p 2 x_2 ^ 2 +
+          2 * ∑ i, ∑ i_1, ∑ i_2, uniformLift g β l i i_1 i_2 * p 0 i * p 1 i_1 * 1 +
+        2 * ∑ i, ∑ i_1, ∑ i_2, uniformLift g β l i i_1 i_2 * p 0 i * 1 * p 2 i_2 +
+      2 * ∑ i, ∑ i_1, ∑ i_2, uniformLift g β l i i_1 i_2 * 1 * p 1 i_1 * p 2 i_2 =
+    ∑ a,
+      ∑ b,
+        ∑ c,
+          β l a b c *
+            ((average (g 0) (p 0) a + average (g 1) (p 1) b + average (g 2) (p 2) c) ^ 2 + variance (g 0) (p 0) a +
+                variance (g 1) (p 1) b +
+              variance (g 2) (p 2) c)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:75:91: warning: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [average_one, present]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:78:91: warning: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [average_one, present]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:81:91: warning: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [average_one, present]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:84:91: warning: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [average_one, present]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:87:91: warning: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [average_one, present]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationEnergy.lean:90:91: warning: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [average_one, present]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

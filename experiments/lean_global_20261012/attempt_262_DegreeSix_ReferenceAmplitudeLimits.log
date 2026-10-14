@@ -1,0 +1,135 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ReferenceAmplitudeLimits.lean:14:87: error: unsolved goals
+case e'_3
+⊢ (fun q => 6 + 10 * scalarParameter q ^ 3) = fun x => ?convert_1 + ?convert_2 * scalarParameter x ^ 3
+
+case e'_5
+⊢ 16 = ?convert_1 + ?convert_2
+
+case convert_1
+⊢ ℝ
+
+case convert_2
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ReferenceAmplitudeLimits.lean:41:2: error: Type mismatch: After simplification, term
+  Tendsto.div (Tendsto.pow scalar_parameter_tends_to_one (cellHigh highIndicator e)) reference_denominator_limit
+    (Mathlib.Meta.NormNum.isNat_eq_false (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 16))
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl false))
+ has type
+  @Tendsto ℕ ℝ
+    ((fun x => scalarParameter x ^ cellHigh highIndicator e) / fun q => scalarDenominator (scalarParameter q)) atTop
+    (𝓝 (1 / 16))
+but is expected to have type
+  @Tendsto ℕ ℝ (fun q => scalarParameter q ^ cellHigh highIndicator e / scalarDenominator (scalarParameter q)) atTop
+    (𝓝 (1 / 16))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ReferenceAmplitudeLimits.lean:46:76: error: unsolved goals
+hn : Tendsto (fun q => -scalarParameter q * (↑q * (scalarParameter q - 1))) atTop (𝓝 (-scalarSlope))
+q : ℕ
+⊢ ↑q * scalarParameter q * (scalarDenominator (scalarParameter q))⁻¹ -
+      ↑q * scalarParameter q ^ 2 * (scalarDenominator (scalarParameter q))⁻¹ =
+    ((fun q => scalarParameter q * ↑q - scalarParameter q ^ 2 * ↑q) / fun q => scalarDenominator (scalarParameter q)) q
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ReferenceAmplitudeLimits.lean:63:2: error: unsolved goals
+case e'_3
+ι : Type u_1
+l : Filter ι
+q : ι → ℕ
+hq : Tendsto q l atTop
+A : ι → RealTensor
+C : RealTensor
+hA : ∀ (e : Cell), Tendsto (fun n => A n e / ↑(q n)) l (𝓝 (C e))
+e : Cell
+h :
+  Tendsto
+    (fun x =>
+      A x e / ↑(q x) *
+        ((fun q =>
+              normalizedReference (scalarParameter q) 0 e.1 * normalizedReference (scalarParameter q) 1 e.2.1 *
+                normalizedReference (scalarParameter q) 2 e.2.2) ∘
+            q)
+          x)
+    l (𝓝 (C e * (1 / 16)))
+n : ι
+⊢ A n e * normalizedReference (scalarParameter (q n)) 0 e.1 * normalizedReference (scalarParameter (q n)) 1 e.2.1 *
+        normalizedReference (scalarParameter (q n)) 2 e.2.2 *
+      (↑(q n))⁻¹ =
+    A n e * (↑(q n))⁻¹ *
+      ((fun q =>
+            normalizedReference (scalarParameter q) 0 e.1 * normalizedReference (scalarParameter q) 1 e.2.1 *
+              normalizedReference (scalarParameter q) 2 e.2.2) ∘
+          q)
+        n
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ReferenceAmplitudeLimits.lean:79:41: error: unsolved goals
+case e'_3
+ι : Type u_1
+l : Filter ι
+q : ι → ℕ
+hq : Tendsto q l atTop
+B : ι → Weights
+δ : Potential
+hs : ∀ᶠ (n : ι) in l, ∀ (a : Fin 2) (i j k : Labels), ¬allowed a i j k → B n a i j k = 0
+hm :
+  ∀ᶠ (n : ι) in l,
+    ∀ (r : Fin 3) (i : Labels),
+      Coupling.margin (B n) 0 r i + Coupling.margin (B n) 1 r i = ↑(q n) + ↑(highIndicator r i)
+hδ :
+  ∀ (r : Fin 3) (i : Labels), Tendsto (fun n => Coupling.margin (B n) 0 r i - relaxedDegree (↑(q n)) r i) l (𝓝 (δ r i))
+r : Fin 3
+i : Labels
+he :
+  (fun n =>
+      ↑(q n) *
+        amplitudeResidual (mergedTensor (B n)) (normalizedReference (scalarParameter (q n))) (relaxedMinimum (q n)) r
+          i) =ᶠ[l]
+    fun n =>
+    ↑(q n) * (scalarParameter (q n) - scalarParameter (q n) ^ 2) / scalarDenominator (scalarParameter (q n)) *
+      (Coupling.margin (B n) 0 r i - relaxedDegree (↑(q n)) r i)
+⊢ (fun n =>
+      ↑(q n) * scalarParameter (q n) * (scalarDenominator (scalarParameter (q n)))⁻¹ * Coupling.margin (B n) 0 r i -
+            ↑(q n) * scalarParameter (q n) * (scalarDenominator (scalarParameter (q n)))⁻¹ *
+              relaxedDegree (↑(q n)) r i -
+          ↑(q n) * scalarParameter (q n) ^ 2 * (scalarDenominator (scalarParameter (q n)))⁻¹ *
+            Coupling.margin (B n) 0 r i +
+        ↑(q n) * scalarParameter (q n) ^ 2 * (scalarDenominator (scalarParameter (q n)))⁻¹ *
+          relaxedDegree (↑(q n)) r i) =
+    fun x =>
+    ((fun q =>
+              ↑q * scalarParameter q * (scalarDenominator (scalarParameter q))⁻¹ -
+                ↑q * scalarParameter q ^ 2 * (scalarDenominator (scalarParameter q))⁻¹) ∘
+            q)
+          x *
+        Coupling.margin (B x) 0 r i -
+      ((fun q =>
+              ↑q * scalarParameter q * (scalarDenominator (scalarParameter q))⁻¹ -
+                ↑q * scalarParameter q ^ 2 * (scalarDenominator (scalarParameter q))⁻¹) ∘
+            q)
+          x *
+        relaxedDegree (↑(q x)) r i

@@ -1,0 +1,33 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnBlocks.lean:23:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.PBReturn.labeled_partial_energy_refine`:
+  [DecidableEq A]
+  [DecidableEq Layer]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] [DecidableEq Layer] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnBlocks.lean:35:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.PBReturn.labeled_partial_energy_reindex`:
+  [Fintype Side]
+  [DecidableEq Side]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Side] [DecidableEq Side] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnBlocks.lean:60:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.PBReturn.labeled_partial_energy_replication`:
+  [Fintype Side]
+  [DecidableEq Side]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Side] [DecidableEq Side] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnBlocks.lean:130:4: error: Type mismatch: After simplification, term
+  hbD t (g t i)
+    ⟨i,
+      of_eq_true
+        (Eq.trans Finset.mem_filter._simp_1
+          (Eq.trans (congr (congrArg And (Finset.mem_univ._simp_1 i)) (eq_self (g t i))) (and_self True)))⟩
+ has type
+  BlockQuotient.quotientDegree (r (g t i)) (Q t (g t i)) ((b t (g t i)) ⟨i, ⋯⟩).1 = D (t, i)
+but is expected to have type
+  BlockQuotient.quotientDegree (r (e.symm (e ⟨g t i, ((b t (g t i)) ⟨i, ⋯⟩).1⟩)).fst) (Q t (g t i))
+      (e.symm (e ⟨g t i, ((b t (g t i)) ⟨i, ⋯⟩).1⟩)).snd =
+    D (t, i)

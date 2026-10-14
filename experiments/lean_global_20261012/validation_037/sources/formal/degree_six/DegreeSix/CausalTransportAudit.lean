@@ -1,0 +1,81 @@
+import DegreeSix.CausalD6OperationalLimits
+
+set_option autoImplicit false
+
+#check @DegreeSix.Causal.controlled_history_step_eq
+#check @DegreeSix.Causal.controlled_history_one_eq
+#check @DegreeSix.Causal.controlled_history_two_eq
+#check @DegreeSix.Causal.ideal_transcript_eq_controlled
+#check @DegreeSix.Causal.controlled_history_three_eq_ideal
+#check @DegreeSix.Causal.controlled_calendar_transcript_expansion
+#check @DegreeSix.Causal.controlled_calendar_ideal_probability
+#check @DegreeSix.Causal.controlled_calendar_error_is_product_failure
+#check @DegreeSix.Causal.d6_response_eq_add
+#check @DegreeSix.Causal.d6_response_injective
+#check @DegreeSix.Causal.d6_controlled_deterministic_error
+#check @DegreeSix.Causal.d6_controlled_worst_case_upper
+#check @DegreeSix.Causal.d6_controlled_behavioral_error_upper
+#check @DegreeSix.Causal.d6_exists_machine_spectral_worst
+#check @DegreeSix.Causal.d6_minimax_spectral_formula
+#check @DegreeSix.Causal.d6_minimax_attained
+#check @DegreeSix.Causal.d6_optimal_machine_worst
+#check @DegreeSix.Causal.d6_optimal_machine_behavioral_bound
+#check @DegreeSix.Causal.d6_optimal_machine_preparation_bound
+#check @DegreeSix.Causal.d6_optimal_machine_finite_seed_bound
+#check @DegreeSix.Causal.d6_optimal_machine_measurable_seed_bound
+#check @DegreeSix.Causal.d6_optimal_machine_finite_seed_preparation_bound
+#check @DegreeSix.Causal.d6_optimal_machine_measurable_seed_preparation_bound
+#check @DegreeSix.Causal.d6_preparation_error_le_sup
+#check @DegreeSix.Causal.d6_point_error_le_preparation_worst
+#check @DegreeSix.Causal.d6_preparation_worst_equals_original
+#check @DegreeSix.Causal.d6_preparation_minimax_equals_original
+#check @DegreeSix.Causal.d6_preparation_minimax_spectral_formula
+#check @DegreeSix.Causal.d6_optimal_success_inverse_cube
+#check @DegreeSix.Causal.d6_optimal_success_bounds
+#check @DegreeSix.Causal.d6_normalized_operational_success_limit
+#check @DegreeSix.Causal.d6_normalized_operational_success_sequence_limit
+#check @DegreeSix.Causal.d6_relative_benchmark_deficit_eq_tensor
+#check @DegreeSix.Causal.d6_absolute_benchmark_deficit_eq_tensor
+#check @DegreeSix.Causal.d6_operational_deficit_limits
+#check @DegreeSix.Causal.d6_operational_deficit_sequence_limits
+#check @DegreeSix.Causal.d6_operational_deficit_full_class_limits
+#check @DegreeSix.Causal.d6_operational_deficit_global_convergence
+
+#print axioms DegreeSix.Causal.controlled_history_step_eq
+#print axioms DegreeSix.Causal.controlled_history_one_eq
+#print axioms DegreeSix.Causal.controlled_history_two_eq
+#print axioms DegreeSix.Causal.ideal_transcript_eq_controlled
+#print axioms DegreeSix.Causal.controlled_history_three_eq_ideal
+#print axioms DegreeSix.Causal.controlled_calendar_transcript_expansion
+#print axioms DegreeSix.Causal.controlled_calendar_ideal_probability
+#print axioms DegreeSix.Causal.controlled_calendar_error_is_product_failure
+#print axioms DegreeSix.Causal.d6_response_eq_add
+#print axioms DegreeSix.Causal.d6_response_injective
+#print axioms DegreeSix.Causal.d6_controlled_deterministic_error
+#print axioms DegreeSix.Causal.d6_controlled_worst_case_upper
+#print axioms DegreeSix.Causal.d6_controlled_behavioral_error_upper
+#print axioms DegreeSix.Causal.d6_exists_machine_spectral_worst
+#print axioms DegreeSix.Causal.d6_minimax_spectral_formula
+#print axioms DegreeSix.Causal.d6_minimax_attained
+#print axioms DegreeSix.Causal.d6_optimal_machine_worst
+#print axioms DegreeSix.Causal.d6_optimal_machine_behavioral_bound
+#print axioms DegreeSix.Causal.d6_optimal_machine_preparation_bound
+#print axioms DegreeSix.Causal.d6_optimal_machine_finite_seed_bound
+#print axioms DegreeSix.Causal.d6_optimal_machine_measurable_seed_bound
+#print axioms DegreeSix.Causal.d6_optimal_machine_finite_seed_preparation_bound
+#print axioms DegreeSix.Causal.d6_optimal_machine_measurable_seed_preparation_bound
+#print axioms DegreeSix.Causal.d6_preparation_error_le_sup
+#print axioms DegreeSix.Causal.d6_point_error_le_preparation_worst
+#print axioms DegreeSix.Causal.d6_preparation_worst_equals_original
+#print axioms DegreeSix.Causal.d6_preparation_minimax_equals_original
+#print axioms DegreeSix.Causal.d6_preparation_minimax_spectral_formula
+#print axioms DegreeSix.Causal.d6_optimal_success_inverse_cube
+#print axioms DegreeSix.Causal.d6_optimal_success_bounds
+#print axioms DegreeSix.Causal.d6_normalized_operational_success_limit
+#print axioms DegreeSix.Causal.d6_normalized_operational_success_sequence_limit
+#print axioms DegreeSix.Causal.d6_relative_benchmark_deficit_eq_tensor
+#print axioms DegreeSix.Causal.d6_absolute_benchmark_deficit_eq_tensor
+#print axioms DegreeSix.Causal.d6_operational_deficit_limits
+#print axioms DegreeSix.Causal.d6_operational_deficit_sequence_limits
+#print axioms DegreeSix.Causal.d6_operational_deficit_full_class_limits
+#print axioms DegreeSix.Causal.d6_operational_deficit_global_convergence

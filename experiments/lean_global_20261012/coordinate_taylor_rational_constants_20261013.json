@@ -1,0 +1,18 @@
+{
+  "status": "PASS_EXACT_RATIONAL_PLANNING_IDENTITIES",
+  "verification_kind": "Python standard exact rational arithmetic; not a compiled Taylor theorem",
+  "gradient_coefficient": "-15/128=-45/384",
+  "direction_scale": "-135/2048",
+  "energy_scale": "2025/524288",
+  "linear_identity": "(-15/128)*(-135/2048)=2*(2025/524288)",
+  "quadratic_identity": "(8/9)*(-135/2048)^2=2025/524288",
+  "taylor_compiled": false,
+  "goal_complete": false,
+  "arithmetic_command": [
+    "python3",
+    "-B",
+    "-c",
+    "from fractions import Fraction as F\nassert F(45,384)==F(15,128)\nassert -F(15,128)*-F(135,2048)==2*F(2025,524288)\nassert F(8,9)*F(135,2048)**2==F(2025,524288)\n"
+  ],
+  "arithmetic_source_sha256": "6b3dd97add8d182211f5444c23a2d0f676db90a81741463a2d9fa660fb6253ac"
+}

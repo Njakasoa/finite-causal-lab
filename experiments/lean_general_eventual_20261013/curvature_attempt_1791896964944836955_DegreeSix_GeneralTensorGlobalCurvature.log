@@ -1,0 +1,35 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGlobalCurvature.lean:330:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGlobalCurvature.lean:341:37: warning: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGlobalCurvature.lean:385:24: error: Tactic `unfold` failed to unfold `squaredDisplacement` in
+  ∑ t, ∑ i, residualGradient A y R t i * powerDisplacement x y t i - gamma * ∑ t, ∑ i, powerDisplacement x y t i ^ 2 ≤
+    (∑ t, ∑ i, residualGradient A y R t i ^ 2) / (4 * gamma)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGlobalCurvature.lean:404:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  evaluate A x
+in the target expression
+  norm A ≤ evaluate A y + residualSquare A y R / (4 * gamma)
+
+m T : ℕ
+hm : 0 < m
+hT : 0 < T
+A : RealTensor m T
+hA : ∀ (e : Cell m T), 0 ≤ A e
+y : Potential m T
+hy : ∀ (t : Fin T) (i : Fin m), 0 < y t i
+hyunit : y ∈ unitDomain m T
+R B gamma : ℝ
+hBpos : 0 < B
+hgamma : 0 < gamma
+hB : ∀ x ∈ unitDomain m T, ∀ (t : Fin T) (i : Fin m), dividePotential x y t i ^ T ≤ B
+hgraph : ∀ x ∈ unitDomain m T, 8 * B * ↑T ^ 2 * gamma * squaredDisplacement x y ≤ weightedPowerPairEnergy A y x
+x : Potential m T
+hx : x ∈ unitDomain m T
+left✝ : IsMaxOn (evaluate A) (unitDomain m T) x
+he : norm A = evaluate A x
+⊢ norm A ≤ evaluate A y + residualSquare A y R / (4 * gamma)

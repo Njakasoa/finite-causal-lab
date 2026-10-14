@@ -1,0 +1,265 @@
+import DegreeSix.GeneralTensorEventualConstruction
+import DegreeSix.GeneralTensorMarginBalancing
+
+set_option autoImplicit false
+noncomputable section
+set_option maxHeartbeats 4000000
+
+namespace DegreeSix.GeneralTensor
+open scoped BigOperators
+
+/-- Cells whose number of high coordinates is exactly `j`. -/
+def layerCells {m T : ℕ} (high : Fin m → Bool) (j : ℕ) :
+    Finset (Cell m T) :=
+  Finset.univ.filter (fun e => highCount high e = j)
+
+/-- Number of cells in one layer containing label `i` in mode `t`. -/
+def layerFiberCount {m T : ℕ} (high : Fin m → Bool)
+    (j : ℕ) (t : Fin T) (i : Fin m) : ℕ :=
+  (Finset.univ.filter
+    (fun e : Cell m T => highCount high e = j ∧ e t = i)).card
+
+/-- Exchange two modes of every cell. -/
+def modeSwapCell {m T : ℕ} (s t : Fin T) : Cell m T ≃ Cell m T where
+  toFun e := fun u => e (Equiv.swap s t u)
+  invFun e := fun u => e (Equiv.swap s t u)
+  left_inv e := by
+    funext u
+    simp [Equiv.swap_apply_self]
+  right_inv e := by
+    funext u
+    simp [Equiv.swap_apply_self]
+
+theorem high_count_mode_swap {m T : ℕ} (high : Fin m → Bool)
+    (s t : Fin T) (e : Cell m T) :
+    highCount high (modeSwapCell s t e) = highCount high e := by
+  calc
+    highCount high (modeSwapCell s t e) =
+        ∑ u : Fin T, if high (e (Equiv.swap s t u)) = true then (1 : ℕ) else 0 := by
+          rw [highCount, Finset.card_filter]
+          rfl
+    _ = ∑ u : Fin T, if high (e u) = true then (1 : ℕ) else 0 :=
+      Equiv.sum_comp (Equiv.swap s t)
+        (fun u : Fin T => if high (e u) = true then (1 : ℕ) else 0)
+    _ = highCount high e := by
+      rw [highCount, Finset.card_filter]
+
+theorem layer_fiber_count_mode_independent {m T : ℕ}
+    (high : Fin m → Bool) (j : ℕ) (s t : Fin T) (i : Fin m) :
+    layerFiberCount high j s i = layerFiberCount high j t i := by
+  let F : Cell m T → ℕ := fun e =>
+    if highCount high e = j ∧ e s = i then 1 else 0
+  have hchange : ∀ e, F (modeSwapCell s t e) =
+      (if highCount high e = j ∧ e t = i then 1 else 0) := by
+    intro e
+    simp only [F, high_count_mode_swap]
+    simp [modeSwapCell, Equiv.swap_apply_left]
+  have hsum := Equiv.sum_comp (modeSwapCell s t) F
+  simp only [hchange] at hsum
+  unfold layerFiberCount
+  rw [Finset.card_filter, Finset.card_filter]
+  exact hsum.symm
+
+private theorem high_swap_same_side {m : ℕ} (high : Fin m → Bool)
+    (i j x : Fin m) (hij : high i = high j) :
+    high (Equiv.swap i j x) = high x := by
+  by_cases hx : x = i
+  · subst x
+    simpa only [Equiv.swap_apply_left] using hij.symm
+  by_cases hy : x = j
+  · subst x
+    simpa only [Equiv.swap_apply_right] using hij
+  simp only [Equiv.swap_apply_of_ne_of_ne hx hy]
+
+private theorem high_count_label_swap {m T : ℕ} (high : Fin m → Bool)
+    (t : Fin T) (i j : Fin m) (hij : high i = high j)
+    (e : Cell m T) :
+    highCount high (cellRelabel (swapLabels t i j) e) = highCount high e := by
+  have hclass (u : Fin T) :
+      high ((cellRelabel (swapLabels t i j) e) u) = high (e u) := by
+    by_cases hu : u = t
+    · subst u
+      simpa [cellRelabel, swapLabels] using
+        high_swap_same_side high i j (e t) hij
+    · simp [cellRelabel, swapLabels, hu]
+  unfold highCount
+  congr 1
+  ext u
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  rw [hclass u]
+
+theorem layer_fiber_count_label_independent {m T : ℕ}
+    (high : Fin m → Bool) (jlayer : ℕ) (t : Fin T)
+    (i j : Fin m) (hij : high i = high j) :
+    layerFiberCount high jlayer t i = layerFiberCount high jlayer t j := by
+  let σ := swapLabels t i j
+  let F : Cell m T → ℕ := fun e =>
+    if highCount high e = jlayer ∧ e t = i then 1 else 0
+  have hcoord (e : Cell m T) :
+      (cellRelabel σ e) t = i ↔ e t = j := by
+    change σ t (e t) = i ↔ e t = j
+    have hσ : σ t = Equiv.swap i j := by simp [σ, swapLabels]
+    rw [hσ]
+    constructor
+    · intro he
+      have hh : Equiv.swap i j (e t) = Equiv.swap i j j := by
+        simpa only [Equiv.swap_apply_right] using he
+      exact (Equiv.swap i j).injective hh
+    · intro he
+      simpa [he] using (Equiv.swap_apply_right i j)
+  have hchange : ∀ e, F (cellRelabel σ e) =
+      (if highCount high e = jlayer ∧ e t = j then 1 else 0) := by
+    intro e
+    have hc : highCount high (cellRelabel σ e) = highCount high e :=
+      high_count_label_swap high t i j hij e
+    simp only [F, hc]
+    by_cases h : highCount high e = jlayer
+    · simp [h, hcoord e]
+    · simp [h]
+  have hsum := Equiv.sum_comp (cellRelabel σ) F
+  simp only [hchange] at hsum
+  unfold layerFiberCount
+  rw [Finset.card_filter, Finset.card_filter]
+  exact hsum.symm
+
+/-- A unit on every cell of one high-count layer. -/
+def layerIndicator {m T : ℕ} (high : Fin m → Bool) (j : ℕ) :
+    RealTensor m T :=
+  fun e => if highCount high e = j then 1 else 0
+
+private theorem row_high_count_constant_lc {m T : ℕ}
+    (high : Fin m → Bool) (e : Cell m T) :
+    rowHighCount (fun _ => high) e = highCount high e := by
+  simp only [rowHighCount, highCount]
+  exact (Finset.card_filter
+    (fun t : Fin T => high (e t) = true) Finset.univ).symm
+
+private theorem indicator_row_layer_margin {m T : ℕ}
+    (high : Fin m → Bool) (j : ℕ) (t : Fin T) (i : Fin m) :
+    rowLayerMargin (layerIndicator high j) (fun _ => high) j t i =
+      (layerFiberCount high j t i : ℝ) := by
+  classical
+  rw [rowLayerMargin, layerFiberCount, Finset.card_filter]
+  simp only [Nat.cast_sum, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
+  apply Finset.sum_congr rfl
+  intro e _
+  by_cases hc : highCount high e = j
+  · by_cases ht : e t = i <;>
+      simp [layerIndicator, hc, ht, row_high_count_constant_lc]
+  · simp [layerIndicator, hc, row_high_count_constant_lc]
+
+private theorem indicator_row_layer_mass {m T : ℕ}
+    (high : Fin m → Bool) (j : ℕ) :
+    rowLayerMass (layerIndicator (T := T) high j) (fun _ => high) j =
+      (layerCells (T := T) high j).card := by
+  classical
+  rw [rowLayerMass, layerCells, Finset.card_filter]
+  simp only [Nat.cast_sum, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
+  apply Finset.sum_congr rfl
+  intro e _
+  by_cases hc : highCount high e = j <;>
+    simp [layerIndicator, hc, row_high_count_constant_lc]
+
+theorem layer_fiber_high_formula {m T : ℕ}
+    (high : Fin m → Bool) (hT : 0 < T) (hr : 0 < highSize high)
+    (j : ℕ) (t : Fin T) (i : Fin m)
+    (hi : high i = true) :
+    (layerFiberCount high j t i : ℝ) =
+      (j : ℝ) * (layerCells (T := T) high j).card /
+        ((T : ℝ) * (highSize high : ℝ)) := by
+  have hconst : ∀ (s : Fin T) (v : Fin m), high v = true →
+      rowLayerMargin (layerIndicator (T := T) high j) (fun _ => high) j s v =
+        rowLayerMargin (layerIndicator (T := T) high j) (fun _ => high) j t i := by
+    intro s v hv
+    rw [indicator_row_layer_margin, indicator_row_layer_margin]
+    congr 1
+    calc
+      layerFiberCount high j s v = layerFiberCount high j t v :=
+        layer_fiber_count_mode_independent high j s t v
+      _ = layerFiberCount high j t i :=
+        layer_fiber_count_label_independent high j t v i (by rw [hv, hi])
+  have hh : ∀ s : Fin T, highSize ((fun _ : Fin T => high) s) =
+      highSize high := fun _ => rfl
+  have h := row_layer_high_degree_of_constant hT hr
+    (layerIndicator (T := T) high j) (fun _ => high) hh j t i hi hconst
+  rw [indicator_row_layer_margin, indicator_row_layer_mass] at h
+  exact h
+
+theorem layer_fiber_low_formula {m T : ℕ}
+    (high : Fin m → Bool) (hT : 0 < T) (hl : 0 < lowSize high)
+    (j : ℕ) (t : Fin T) (i : Fin m)
+    (hi : high i ≠ true) :
+    (layerFiberCount high j t i : ℝ) =
+      ((T : ℝ) - (j : ℝ)) * (layerCells (T := T) high j).card /
+        ((T : ℝ) * (lowSize high : ℝ)) := by
+  have hconst : ∀ (s : Fin T) (v : Fin m), high v ≠ true →
+      rowLayerMargin (layerIndicator (T := T) high j) (fun _ => high) j s v =
+        rowLayerMargin (layerIndicator (T := T) high j) (fun _ => high) j t i := by
+    intro s v hv
+    rw [indicator_row_layer_margin, indicator_row_layer_margin]
+    congr 1
+    calc
+      layerFiberCount high j s v = layerFiberCount high j t v :=
+        layer_fiber_count_mode_independent high j s t v
+      _ = layerFiberCount high j t i :=
+        layer_fiber_count_label_independent high j t v i
+          (by cases hv' : high v <;> cases hi' : high i <;> simp_all)
+  have hh : ∀ s : Fin T,
+      highSize ((fun _ : Fin T => high) s) = highSize high := fun _ => rfl
+  have hrm : highSize high < m := by
+    have hs := low_high_sizes high
+    omega
+  have h := row_layer_low_degree_of_constant hT hrm
+    (layerIndicator (T := T) high j) (fun _ => high) hh j t i hi hconst
+  rw [indicator_row_layer_margin, indicator_row_layer_mass] at h
+  have hlow : lowSize high = m - highSize high := by
+    have hs := low_high_sizes high
+    omega
+  simpa only [hlow] using h
+
+private theorem layer_cells_card_pos_of_natural {m T : ℕ}
+    (high : Fin m → Bool) (j : ℕ)
+    (A : DegreeSix.GeneralCP.NaturalTensor (Fin T) (Fin m))
+    (hmass : 0 < DegreeSix.GeneralCP.tensorMass A)
+    (hsupport : ∀ e, highCount high e ≠ j → A e = 0) :
+    0 < (layerCells (T := T) high j).card := by
+  classical
+  have hex : ∃ e : Cell m T, 0 < A e := by
+    by_contra hn
+    push_neg at hn
+    have hzero : ∀ e : Cell m T, A e = 0 := by
+      intro e
+      omega
+    simp [DegreeSix.GeneralCP.tensorMass, hzero] at hmass
+  obtain ⟨e, he⟩ := hex
+  have hj : highCount high e = j := by
+    by_contra hne
+    have hz := hsupport e hne
+    omega
+  exact Finset.card_pos.mpr ⟨e, by simp [layerCells, hj]⟩
+
+/-- Every layer from zero through `T` contains cells when both sides are nonempty. -/
+theorem adjacent_layer_cells_card_pos {m T : ℕ}
+    (high : Fin m → Bool) (hT : 0 < T)
+    (hl : 0 < lowSize high) (hr : 0 < highSize high)
+    (k : ℕ) (hk : k < T) :
+    0 < (layerCells (T := T) high k).card ∧
+      0 < (layerCells (T := T) high (k + 1)).card := by
+  let S := cpScale T high
+  have hS : 0 < S := by dsimp [S, cpScale]; positivity
+  obtain ⟨A0, A1, hm0, hm1, hs0, hs1, _, _⟩ :=
+    exists_scaled_two_layers high k hk 1 1
+  have hm0' : 0 < DegreeSix.GeneralCP.tensorMass A0 := by
+    change DegreeSix.GeneralCP.tensorMass A0 = S * 1 at hm0
+    rw [hm0]
+    simpa using hS
+  have hm1' : 0 < DegreeSix.GeneralCP.tensorMass A1 := by
+    change DegreeSix.GeneralCP.tensorMass A1 = S * 1 at hm1
+    rw [hm1]
+    simpa using hS
+  exact ⟨layer_cells_card_pos_of_natural high k A0 hm0'
+      (cp_supported_high_count high k A0 hs0),
+    layer_cells_card_pos_of_natural high (k + 1) A1 hm1'
+      (cp_supported_high_count high (k + 1) A1 hs1)⟩
+
+end DegreeSix.GeneralTensor

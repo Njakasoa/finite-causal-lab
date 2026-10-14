@@ -1,0 +1,126 @@
+{
+  "date": "2026-10-13",
+  "status": "PARTIAL_CORRESPONDENCE_NOT_CLAIM_CLOSURE",
+  "registry_sha256_at_read": "553744ca16d577b2962a8526dd516bfcd968361caee8e7a0f6caa59c2af4b192",
+  "scientific_claims_unchanged": 262,
+  "external_primary_sources_newly_read": false,
+  "novelty_established": false,
+  "replay": "experiments/lean_global_20261012/validation_024/verification.json",
+  "replay_accepted": true,
+  "full_historical_claims_closed": false,
+  "goal_complete": false,
+  "items": [
+    {
+      "id": "FCL-073",
+      "original_claim": {
+        "id": "FCL-073",
+        "statement": "Dans FCL-072, les degrés de chaque couche de tous les minimiseurs diffèrent d'au plus une constante des degrés GH ; leurs profils CENTRES appartiennent à un ensemble fini indépendant de q. Pour le succès robuste optimal s_q=M_q^(-T), on a 0<=lambda_q^(-T)−s_q=O(q^(-(T+4))) et 0<=1−s_q/lambda_q^(-T)=O(q^(-4)). De plus M_q=q+r/m+g^2/(2Vq)+O(q^(-2)), avec p=r/m,beta=Tp−floor(Tp),g=Tp(1−p),V=T^2p(1−p)−beta(1−beta)>0.",
+        "hypotheses": "m,T,r fixés et q assez grand. UN encodeur et UN transducteur communs à TOUTES les préparations et politiques modulaires adaptatives, action avant observation, m états persistants avant/après émission, temps externe, aucune graine persistante extérieure. Les profils absolus croissent avec q ; la finitude des profils centrés ne borne pas le nombre de tenseurs par profil. Le succès concerne les probabilités optimisées, avec approximants rationnels possibles, sans atteinte rationnelle générale affirmée.",
+        "dependencies": [
+          "FCL-071",
+          "FCL-072",
+          "FCL-031",
+          "Gradient exact des écarts de degrés et perturbation de taille g_v/(Hq)",
+          "Réseau rationnel à dénominateur fixe",
+          "Taylor de GH et théorème des accroissements finis pour x^(-T)"
+        ],
+        "status": [
+          "démontré analytiquement",
+          "compléments relus indépendamment",
+          "constantes asymptotiques à paramètres fixés",
+          "aucune formalisation compilée"
+        ],
+        "evidence": [
+          "proofs/eventual_layer_counterexamples.md",
+          "proofs/eventual_integer_structure.md",
+          "proofs/eventual_layer_independent_notes.md",
+          "literature/round15.md"
+        ],
+        "novelty": "Conséquences analytiques du contrôle de l'écart entier ; aucune constante exacte universelle du terme q^(-3) ni priorité scientifique n'est annoncée. L'exemple à horizon croissant d'EL exclut une extrapolation uniforme."
+      },
+      "status": "PARTIAL_CORRESPONDENCE_NOT_CLAIM_CLOSURE",
+      "lean_theorems": [
+        "DegreeSix.Tensor.probability_objective_third_fderiv",
+        "DegreeSix.Tensor.probability_third_mass_bound",
+        "DegreeSix.Tensor.reference_hessian_laplace_limit"
+      ],
+      "compiled_scope": "D6 probability calculus at positive points, true third derivatives and compact-interior bounds, constructed-reference Hessian-Laplacian limit with singular cell limits admitted. The D6 true coordinate gradient, explicit Hessian matrix and their constructed-reference limits are accepted in the full frozen replay validation_024.",
+      "open_scope": [
+        "General m,T,r and all congruence classes.",
+        "Actual-segment Taylor remainder and its general-parameter correspondence.",
+        "Other historical rigidity, field and arithmetic conclusions; complete claim formalization."
+      ],
+      "coordinate_extension_theorems": [
+        "DegreeSix.Tensor.central_reference_residual_coordinate",
+        "DegreeSix.Tensor.reference_residual_coordinate_limit",
+        "DegreeSix.Tensor.probability_second_coordinate_formula",
+        "DegreeSix.Tensor.reference_hessian_coordinate_limit"
+      ]
+    },
+    {
+      "id": "FCL-075",
+      "original_claim": {
+        "id": "FCL-075",
+        "statement": "Pour chaque m>=2,T>=2,0<r<m fixés, n=mq+r, il existe une période explicite suffisante P0 telle que q^3(M_q−lambda_q) converge dans chaque classe s modulo P0 vers C_s=min_delta min_B Phi(B,delta). Les profils delta appartiennent à une liste finie bornée explicitement et possèdent une graine entière dans la classe ; B fixe les degrés limites de chaque couche. Phi=sup_(x dans U){−c delta·x/T−m x^t L_B x/(2T^2)}, où U impose une somme nulle par mode et c=lim q(z_q−1). Elle vaut c^2 delta^t(L_B|U)^dagger delta/(2m) sous condition d'image, +infini sinon. C_s est nul dans les classes d'atteinte GH et strictement positif dans les autres. Pour le succès optimisé s_q=M_q^(-T), les déficits relatif et absolu, multipliés respectivement par q^4 et q^(T+4), convergent vers T C_s dans les classes obstructives.",
+        "hypotheses": "m,T,r sont fixés avant q ; norme multilinéaire lT et cellules entières non négatives avec multiplicité. EC, ES et EL imposent la structure aux minimiseurs globaux et bornent leurs profils. Aucune connexité initiale n'est supposée. La période n'est pas minimale et une limite unique sans restriction de classe n'est pas affirmée. UN encodeur et UN transducteur servent toutes préparations et politiques adaptatives, action avant observation, m états persistants, temps externe, aucune graine persistante extérieure ; probabilités optimisées réelles et approximants rationnels.",
+        "dependencies": [
+          "FCL-061",
+          "FCL-071",
+          "FCL-072",
+          "FCL-073",
+          "Taylor tangent, liminf universel et coercivité AM–GM sur supports connectés",
+          "Récupération entière par graine et incréments sur toute classe",
+          "Régularisation des Laplaciens singuliers et rationalisation intérieure"
+        ],
+        "status": [
+          "démontré analytiquement par classe arithmétique",
+          "relectures indépendantes",
+          "aucune formalisation compilée"
+        ],
+        "evidence": [
+          "proofs/integer_gap_limit.md",
+          "proofs/integer_gap_variational_construction.md",
+          "proofs/integer_gap_variational_counterexamples.md",
+          "proofs/integer_gap_limit_review.md",
+          "literature/round16.md"
+        ],
+        "novelty": "Faisabilité périodique déjà couverte par Ginsburg–Spanier ; programme continu à profil fixé couvert par la c-optimalité contrainte de Sagnol. L'identification à la limite entière reste une contribution candidate ; ni priorité ni importance majeure établies par l'audit borné."
+      },
+      "status": "PARTIAL_CORRESPONDENCE_NOT_CLAIM_CLOSURE",
+      "lean_theorems": [
+        "DegreeSix.Tensor.probability_objective_third_fderiv",
+        "DegreeSix.Tensor.probability_third_mass_bound",
+        "DegreeSix.Tensor.reference_hessian_laplace_limit"
+      ],
+      "compiled_scope": "D6 probability calculus at positive points, true third derivatives and compact-interior bounds, constructed-reference Hessian-Laplacian limit with singular cell limits admitted. The D6 true coordinate gradient, explicit Hessian matrix and their constructed-reference limits are accepted in the full frozen replay validation_024.",
+      "open_scope": [
+        "General m,T,r and all congruence classes.",
+        "Actual-segment Taylor remainder and its general-parameter correspondence.",
+        "Other historical rigidity, field and arithmetic conclusions; complete claim formalization."
+      ],
+      "coordinate_extension_theorems": [
+        "DegreeSix.Tensor.central_reference_residual_coordinate",
+        "DegreeSix.Tensor.reference_residual_coordinate_limit",
+        "DegreeSix.Tensor.probability_second_coordinate_formula",
+        "DegreeSix.Tensor.reference_hessian_coordinate_limit"
+      ]
+    }
+  ],
+  "prior_correspondence": "experiments/lean_global_20261012/hessian_historical_correspondence_20261013.json",
+  "prior_correspondence_sha256": "bfbcdf87f5503766d5c6f822eac4e7a643fbc7339802736a159f721f38854aa2",
+  "replay_sha256": "cc88cddd75b03581ca6055fefdc27f576c48074433d464ad478c174af1890c68",
+  "replay_batches": [
+    {
+      "modules": 100,
+      "elapsed_seconds": 526.794608244003
+    },
+    {
+      "modules": 90,
+      "elapsed_seconds": 273.282366773994
+    },
+    {
+      "modules": 60,
+      "elapsed_seconds": 517.9091045620007
+    }
+  ]
+}

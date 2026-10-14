@@ -1,0 +1,20 @@
+{
+  "status": "PASS_G041_FINALIZATION_SCRIPTS_REVIEW",
+  "independent": true,
+  "reviewer": "Luna Max — revue indépendante locale",
+  "scripts_sha256": {
+    "experiments/general_causal_horizon_finalization_20261014/finalize_registry.py": "b849d452aa0e2b4753a99efafaa105f35b5a6b23787feb47871af6204b45b4e4",
+    "experiments/general_causal_horizon_finalization_20261014/update_state.py": "82e8927d488675828a43ff0ca6a3d3f34fe93432f567a56a44eaad61db28da69",
+    "experiments/general_causal_horizon_finalization_20261014/finalize_manuscript.py": "8ba00a30f026a635098523ceeacee306a407253aaf5554ca6415ce310be971d2",
+    "experiments/general_causal_horizon_finalization_20261014/verify_final.py": "3718a7886c3de25d3be97af7c6235ca5f2bbf1bca93d3a9d778c4b15c926bb50"
+  },
+  "review_sha256": "8ecb72090578a524ef3cf7a17e0128f4032e7316af875fa84adc4b3c06d8596d",
+  "blocking_findings": [],
+  "non_blocking_observations": [
+    "Les écritures sont directes et séquentielles, sans transaction ni rollback automatique en cas d’interruption.",
+    "check_script_review() ne valide pas les champs target_scripts_executed et lean_compilation_or_generation_performed; la présente revue les atteste false."
+  ],
+  "target_scripts_executed": false,
+  "lean_compilation_or_generation_performed": false,
+  "review_scope": "Revue statique indépendante des quatre scripts, contrôle de leur syntaxe Python et de leurs empreintes exactes; aucun script de finalisation, rejeu Lean, génération d’audit ou compilation manuscrit n’a été exécuté."
+}

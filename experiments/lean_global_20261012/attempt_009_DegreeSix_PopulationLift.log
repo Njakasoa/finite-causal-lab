@@ -1,0 +1,147 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationLift.lean:92:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.Partitions.cell_le_margin`:
+  [DecidableEq C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationLift.lean:114:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  count (g t) (![a, b, c] t)
+in the target expression
+  β l a b c ≤ (fun t => count (g t)) t (![a, b, c] t) * u l (![a, b, c] t)
+
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+u : Fin 2 → C → ℝ
+allowed : Fin 2 → C → C → C → Prop
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+hβ : Populations.Feasible u allowed (fun t => count (g t)) β
+l : Fin 2
+a b c : C
+t : Fin 3
+hc : count (g t) (![a, b, c] t) = 0
+h : β l a b c ≤ (fun t => count (g t)) t (![a, b, c] t) * u l (![a, b, c] t)
+⊢ β l a b c = 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationLift.lean:117:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.Partitions.aggregate_uniform`:
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationLift.lean:137:65: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g ((fun i => i) ⟨0, ⋯⟩) i
+in the target expression
+  ![∑ j, ∑ k, β l (g 0 i) (g 1 j) (g 2 k) / count (g 0) (g 0 i) / count (g 1) (g 1 j) / count (g 2) (g 2 k),
+        ∑ i_1, ∑ k, β l (g 0 i_1) (g 1 i) (g 2 k) / count (g 0) (g 0 i_1) / count (g 1) (g 1 i) / count (g 2) (g 2 k),
+        ∑ i_1, ∑ j, β l (g 0 i_1) (g 1 j) (g 2 i) / count (g 0) (g 0 i_1) / count (g 1) (g 1 j) / count (g 2) (g 2 i)]
+      ⟨0, ⋯⟩ =
+    ![∑ j_1, ∑ k, β l (g 0 j) (g 1 j_1) (g 2 k) / count (g 0) (g 0 j) / count (g 1) (g 1 j_1) / count (g 2) (g 2 k),
+        ∑ i, ∑ k, β l (g 0 i) (g 1 j) (g 2 k) / count (g 0) (g 0 i) / count (g 1) (g 1 j) / count (g 2) (g 2 k),
+        ∑ i, ∑ j_1, β l (g 0 i) (g 1 j_1) (g 2 j) / count (g 0) (g 0 i) / count (g 1) (g 1 j_1) / count (g 2) (g 2 j)]
+      ⟨0, ⋯⟩
+
+case «0»
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+l : Fin 2
+i j : I
+h : g ((fun i => i) ⟨0, ⋯⟩) i = g ((fun i => i) ⟨0, ⋯⟩) j
+⊢ ![∑ j, ∑ k, β l (g 0 i) (g 1 j) (g 2 k) / count (g 0) (g 0 i) / count (g 1) (g 1 j) / count (g 2) (g 2 k),
+        ∑ i_1, ∑ k, β l (g 0 i_1) (g 1 i) (g 2 k) / count (g 0) (g 0 i_1) / count (g 1) (g 1 i) / count (g 2) (g 2 k),
+        ∑ i_1, ∑ j, β l (g 0 i_1) (g 1 j) (g 2 i) / count (g 0) (g 0 i_1) / count (g 1) (g 1 j) / count (g 2) (g 2 i)]
+      ⟨0, ⋯⟩ =
+    ![∑ j_1, ∑ k, β l (g 0 j) (g 1 j_1) (g 2 k) / count (g 0) (g 0 j) / count (g 1) (g 1 j_1) / count (g 2) (g 2 k),
+        ∑ i, ∑ k, β l (g 0 i) (g 1 j) (g 2 k) / count (g 0) (g 0 i) / count (g 1) (g 1 j) / count (g 2) (g 2 k),
+        ∑ i, ∑ j_1, β l (g 0 i) (g 1 j_1) (g 2 j) / count (g 0) (g 0 i) / count (g 1) (g 1 j_1) / count (g 2) (g 2 j)]
+      ⟨0, ⋯⟩
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationLift.lean:137:65: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g ((fun i => i) ⟨1, ⋯⟩) i
+in the target expression
+  ![∑ j, ∑ k, β l (g 0 i) (g 1 j) (g 2 k) / count (g 0) (g 0 i) / count (g 1) (g 1 j) / count (g 2) (g 2 k),
+        ∑ i_1, ∑ k, β l (g 0 i_1) (g 1 i) (g 2 k) / count (g 0) (g 0 i_1) / count (g 1) (g 1 i) / count (g 2) (g 2 k),
+        ∑ i_1, ∑ j, β l (g 0 i_1) (g 1 j) (g 2 i) / count (g 0) (g 0 i_1) / count (g 1) (g 1 j) / count (g 2) (g 2 i)]
+      ⟨1, ⋯⟩ =
+    ![∑ j_1, ∑ k, β l (g 0 j) (g 1 j_1) (g 2 k) / count (g 0) (g 0 j) / count (g 1) (g 1 j_1) / count (g 2) (g 2 k),
+        ∑ i, ∑ k, β l (g 0 i) (g 1 j) (g 2 k) / count (g 0) (g 0 i) / count (g 1) (g 1 j) / count (g 2) (g 2 k),
+        ∑ i, ∑ j_1, β l (g 0 i) (g 1 j_1) (g 2 j) / count (g 0) (g 0 i) / count (g 1) (g 1 j_1) / count (g 2) (g 2 j)]
+      ⟨1, ⋯⟩
+
+case «1»
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+l : Fin 2
+i j : I
+h : g ((fun i => i) ⟨1, ⋯⟩) i = g ((fun i => i) ⟨1, ⋯⟩) j
+⊢ ![∑ j, ∑ k, β l (g 0 i) (g 1 j) (g 2 k) / count (g 0) (g 0 i) / count (g 1) (g 1 j) / count (g 2) (g 2 k),
+        ∑ i_1, ∑ k, β l (g 0 i_1) (g 1 i) (g 2 k) / count (g 0) (g 0 i_1) / count (g 1) (g 1 i) / count (g 2) (g 2 k),
+        ∑ i_1, ∑ j, β l (g 0 i_1) (g 1 j) (g 2 i) / count (g 0) (g 0 i_1) / count (g 1) (g 1 j) / count (g 2) (g 2 i)]
+      ⟨1, ⋯⟩ =
+    ![∑ j_1, ∑ k, β l (g 0 j) (g 1 j_1) (g 2 k) / count (g 0) (g 0 j) / count (g 1) (g 1 j_1) / count (g 2) (g 2 k),
+        ∑ i, ∑ k, β l (g 0 i) (g 1 j) (g 2 k) / count (g 0) (g 0 i) / count (g 1) (g 1 j) / count (g 2) (g 2 k),
+        ∑ i, ∑ j_1, β l (g 0 i) (g 1 j_1) (g 2 j) / count (g 0) (g 0 i) / count (g 1) (g 1 j_1) / count (g 2) (g 2 j)]
+      ⟨1, ⋯⟩
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationLift.lean:137:65: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g ((fun i => i) ⟨2, ⋯⟩) i
+in the target expression
+  ![∑ j, ∑ k, β l (g 0 i) (g 1 j) (g 2 k) / count (g 0) (g 0 i) / count (g 1) (g 1 j) / count (g 2) (g 2 k),
+        ∑ i_1, ∑ k, β l (g 0 i_1) (g 1 i) (g 2 k) / count (g 0) (g 0 i_1) / count (g 1) (g 1 i) / count (g 2) (g 2 k),
+        ∑ i_1, ∑ j, β l (g 0 i_1) (g 1 j) (g 2 i) / count (g 0) (g 0 i_1) / count (g 1) (g 1 j) / count (g 2) (g 2 i)]
+      ⟨2, ⋯⟩ =
+    ![∑ j_1, ∑ k, β l (g 0 j) (g 1 j_1) (g 2 k) / count (g 0) (g 0 j) / count (g 1) (g 1 j_1) / count (g 2) (g 2 k),
+        ∑ i, ∑ k, β l (g 0 i) (g 1 j) (g 2 k) / count (g 0) (g 0 i) / count (g 1) (g 1 j) / count (g 2) (g 2 k),
+        ∑ i, ∑ j_1, β l (g 0 i) (g 1 j_1) (g 2 j) / count (g 0) (g 0 i) / count (g 1) (g 1 j_1) / count (g 2) (g 2 j)]
+      ⟨2, ⋯⟩
+
+case «2»
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+l : Fin 2
+i j : I
+h : g ((fun i => i) ⟨2, ⋯⟩) i = g ((fun i => i) ⟨2, ⋯⟩) j
+⊢ ![∑ j, ∑ k, β l (g 0 i) (g 1 j) (g 2 k) / count (g 0) (g 0 i) / count (g 1) (g 1 j) / count (g 2) (g 2 k),
+        ∑ i_1, ∑ k, β l (g 0 i_1) (g 1 i) (g 2 k) / count (g 0) (g 0 i_1) / count (g 1) (g 1 i) / count (g 2) (g 2 k),
+        ∑ i_1, ∑ j, β l (g 0 i_1) (g 1 j) (g 2 i) / count (g 0) (g 0 i_1) / count (g 1) (g 1 j) / count (g 2) (g 2 i)]
+      ⟨2, ⋯⟩ =
+    ![∑ j_1, ∑ k, β l (g 0 j) (g 1 j_1) (g 2 k) / count (g 0) (g 0 j) / count (g 1) (g 1 j_1) / count (g 2) (g 2 k),
+        ∑ i, ∑ k, β l (g 0 i) (g 1 j) (g 2 k) / count (g 0) (g 0 i) / count (g 1) (g 1 j) / count (g 2) (g 2 k),
+        ∑ i, ∑ j_1, β l (g 0 i) (g 1 j_1) (g 2 j) / count (g 0) (g 0 i) / count (g 1) (g 1 j_1) / count (g 2) (g 2 j)]
+      ⟨2, ⋯⟩
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationLift.lean:136:56: warning: This simp argument is unused:
+  Matrix.cons_val_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Populations.categoryMargin, Matrix.cons_val_one, Matrix.cons_val_two, uniformLift]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationLift.lean:137:4: warning: This simp argument is unused:
+  Matrix.cons_val_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Populations.categoryMargin, Matrix.cons_val_zero, Matrix.cons_val_two, uniformLift]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationLift.lean:137:24: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Populations.categoryMargin, Matrix.cons_val_zero, Matrix.cons_val_one, uniformLift]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

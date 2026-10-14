@@ -1,0 +1,163 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationModes.lean:30:4: error: 'change' tactic failed, pattern
+  ∑ b, ∑ c', β l c b c' = ∑ b, ∑ c', β l c c' b
+is not definitionally equal to target
+  categoryMargin (swap12Weights β) l ((fun i => i) ⟨0, ⋯⟩) c =
+    swap12Population (fun t => categoryMargin β l t) ((fun i => i) ⟨0, ⋯⟩) c
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationModes.lean:38:46: error: unsolved goals
+C : Type u_1
+inst✝ : Fintype C
+δ : C → ℝ
+n : Population C
+β : CategoryWeights C
+x : Population C
+hc :
+  ∀ (l : Fin 2),
+    ∑ a, ∑ b, ∑ c, swap01Weights β l a b c * (x 0 a + x 1 b + x 2 c) ^ 2 =
+      ∑ a, ∑ b, ∑ c, β l a b c * (x 1 a + x 0 b + x 2 c) ^ 2
+⊢ ∑ x_1, (n 1 x_1 * δ x_1 * x 0 x_1 * 2 - n 1 x_1 * x 0 x_1 ^ 2 * 3) +
+          ∑ x_1, (n 0 x_1 * δ x_1 * x 1 x_1 * 2 - n 0 x_1 * x 1 x_1 ^ 2 * 3) +
+        ∑ x_1,
+          (Matrix.vecHead (Matrix.vecTail ![n 0, n 2]) x_1 * δ x_1 * x 2 x_1 * 2 -
+            Matrix.vecHead (Matrix.vecTail ![n 0, n 2]) x_1 * x 2 x_1 ^ 2 * 3) +
+      ∑ x_1,
+        ∑ x_2,
+          ∑ x_3,
+            ∑ x_4,
+              (β x_1 x_2 x_3 x_4 * x 1 x_2 * x 0 x_3 * 2 + β x_1 x_2 x_3 x_4 * x 1 x_2 * x 2 x_4 * 2 +
+                      β x_1 x_2 x_3 x_4 * x 1 x_2 ^ 2 +
+                    β x_1 x_2 x_3 x_4 * x 0 x_3 * x 2 x_4 * 2 +
+                  β x_1 x_2 x_3 x_4 * x 0 x_3 ^ 2 +
+                β x_1 x_2 x_3 x_4 * x 2 x_4 ^ 2) =
+    ∑ x_1, (n 1 x_1 * δ x_1 * x 0 x_1 * 2 - n 1 x_1 * x 0 x_1 ^ 2 * 3) +
+          ∑ x_1, (n 0 x_1 * δ x_1 * x 1 x_1 * 2 - n 0 x_1 * x 1 x_1 ^ 2 * 3) +
+        ∑ x_1,
+          (n 2 x_1 * δ x_1 * Matrix.vecHead (Matrix.vecTail ![x 0, x 2]) x_1 * 2 -
+            n 2 x_1 * Matrix.vecHead (Matrix.vecTail ![x 0, x 2]) x_1 ^ 2 * 3) +
+      ∑ x_1,
+        ∑ x_2,
+          ∑ x_3,
+            ∑ x_4,
+              (β x_1 x_2 x_3 x_4 * x 1 x_2 * x 0 x_3 * 2 +
+                        β x_1 x_2 x_3 x_4 * x 1 x_2 * Matrix.vecHead (Matrix.vecTail ![x 0, x 2]) x_4 * 2 +
+                      β x_1 x_2 x_3 x_4 * x 1 x_2 ^ 2 +
+                    β x_1 x_2 x_3 x_4 * x 0 x_3 * Matrix.vecHead (Matrix.vecTail ![x 0, x 2]) x_4 * 2 +
+                  β x_1 x_2 x_3 x_4 * x 0 x_3 ^ 2 +
+                β x_1 x_2 x_3 x_4 * Matrix.vecHead (Matrix.vecTail ![x 0, x 2]) x_4 ^ 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationModes.lean:62:46: error: unsolved goals
+C : Type u_1
+inst✝ : Fintype C
+δ : C → ℝ
+n : Population C
+β : CategoryWeights C
+x : Population C
+hc :
+  ∀ (l : Fin 2),
+    ∑ a, ∑ b, ∑ c, swap12Weights β l a b c * (x 0 a + x 1 b + x 2 c) ^ 2 =
+      ∑ a, ∑ b, ∑ c, β l a b c * (x 0 a + x 2 b + x 1 c) ^ 2
+⊢ ∑ x_1, (n 0 x_1 * δ x_1 * x 0 x_1 * 2 - n 0 x_1 * x 0 x_1 ^ 2 * 3) +
+          ∑ x_1, (n 2 x_1 * δ x_1 * x 1 x_1 * 2 - n 2 x_1 * x 1 x_1 ^ 2 * 3) +
+        ∑ x_1,
+          (Matrix.vecHead (Matrix.vecTail ![n 2, n 1]) x_1 * δ x_1 * x 2 x_1 * 2 -
+            Matrix.vecHead (Matrix.vecTail ![n 2, n 1]) x_1 * x 2 x_1 ^ 2 * 3) +
+      ∑ x_1,
+        ∑ x_2,
+          ∑ x_3,
+            ∑ x_4,
+              (β x_1 x_2 x_3 x_4 * x 0 x_2 * x 2 x_3 * 2 + β x_1 x_2 x_3 x_4 * x 0 x_2 * x 1 x_4 * 2 +
+                      β x_1 x_2 x_3 x_4 * x 0 x_2 ^ 2 +
+                    β x_1 x_2 x_3 x_4 * x 2 x_3 * x 1 x_4 * 2 +
+                  β x_1 x_2 x_3 x_4 * x 2 x_3 ^ 2 +
+                β x_1 x_2 x_3 x_4 * x 1 x_4 ^ 2) =
+    ∑ x_1, (n 0 x_1 * δ x_1 * x 0 x_1 * 2 - n 0 x_1 * x 0 x_1 ^ 2 * 3) +
+          ∑ x_1, (n 1 x_1 * δ x_1 * x 2 x_1 * 2 - n 1 x_1 * x 2 x_1 ^ 2 * 3) +
+        ∑ x_1,
+          (n 2 x_1 * δ x_1 * Matrix.vecHead (Matrix.vecTail ![x 2, x 1]) x_1 * 2 -
+            n 2 x_1 * Matrix.vecHead (Matrix.vecTail ![x 2, x 1]) x_1 ^ 2 * 3) +
+      ∑ x_1,
+        ∑ x_2,
+          ∑ x_3,
+            ∑ x_4,
+              (β x_1 x_2 x_3 x_4 * x 0 x_2 * x 2 x_3 * 2 +
+                        β x_1 x_2 x_3 x_4 * x 0 x_2 * Matrix.vecHead (Matrix.vecTail ![x 2, x 1]) x_4 * 2 +
+                      β x_1 x_2 x_3 x_4 * x 0 x_2 ^ 2 +
+                    β x_1 x_2 x_3 x_4 * x 2 x_3 * Matrix.vecHead (Matrix.vecTail ![x 2, x 1]) x_4 * 2 +
+                  β x_1 x_2 x_3 x_4 * x 2 x_3 ^ 2 +
+                β x_1 x_2 x_3 x_4 * Matrix.vecHead (Matrix.vecTail ![x 2, x 1]) x_4 ^ 2)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationModes.lean:94:20: error: Type mismatch
+  hβ.right.right l ?m.439 c
+has type
+  categoryMargin β l ?m.439 c = n ?m.439 c * u l c
+but is expected to have type
+  swap01Population (fun t => categoryMargin β l t) ((fun i => i) ⟨0, ⋯⟩) c =
+    swap01Population n ((fun i => i) ⟨0, ⋯⟩) c * u l c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationModes.lean:94:20: error: Type mismatch
+  hβ.right.right l ?m.439 c
+has type
+  categoryMargin β l ?m.439 c = n ?m.439 c * u l c
+but is expected to have type
+  swap01Population (fun t => categoryMargin β l t) ((fun i => i) ⟨1, ⋯⟩) c =
+    swap01Population n ((fun i => i) ⟨1, ⋯⟩) c * u l c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationModes.lean:94:20: error: Type mismatch
+  hβ.right.right l ?m.439 c
+has type
+  categoryMargin β l ?m.439 c = n ?m.439 c * u l c
+but is expected to have type
+  swap01Population (fun t => categoryMargin β l t) ((fun i => i) ⟨2, ⋯⟩) c =
+    swap01Population n ((fun i => i) ⟨2, ⋯⟩) c * u l c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationModes.lean:110:20: error: Type mismatch
+  hβ.right.right l ?m.439 c
+has type
+  categoryMargin β l ?m.439 c = n ?m.439 c * u l c
+but is expected to have type
+  swap12Population (fun t => categoryMargin β l t) ((fun i => i) ⟨0, ⋯⟩) c =
+    swap12Population n ((fun i => i) ⟨0, ⋯⟩) c * u l c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationModes.lean:110:20: error: Type mismatch
+  hβ.right.right l ?m.439 c
+has type
+  categoryMargin β l ?m.439 c = n ?m.439 c * u l c
+but is expected to have type
+  swap12Population (fun t => categoryMargin β l t) ((fun i => i) ⟨1, ⋯⟩) c =
+    swap12Population n ((fun i => i) ⟨1, ⋯⟩) c * u l c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationModes.lean:110:20: error: Type mismatch
+  hβ.right.right l ?m.439 c
+has type
+  categoryMargin β l ?m.439 c = n ?m.439 c * u l c
+but is expected to have type
+  swap12Population (fun t => categoryMargin β l t) ((fun i => i) ⟨2, ⋯⟩) c =
+    swap12Population n ((fun i => i) ⟨2, ⋯⟩) c * u l c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationModes.lean:131:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationModes.lean:132:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationModes.lean:133:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationModes.lean:134:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationModes.lean:131:29: warning: Unused tactic linter: `congr 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationModes.lean:132:31: warning: Unused tactic linter: `congr 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationModes.lean:133:31: warning: Unused tactic linter: `congr 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationModes.lean:134:31: warning: Unused tactic linter: `congr 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

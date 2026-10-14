@@ -1,0 +1,6 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeNormalization.lean:191:4: error: Type mismatch: After simplification, term
+  Tendsto.const_mul (↑T ^ 3 * 2 ^ T) (Tendsto.mul (Tendsto.pow hi 2) (Tendsto.pow (Tendsto.abs hw) 3))
+ has type
+  Tendsto (fun x => ↑T ^ 3 * 2 ^ T * ((↑(q x))⁻¹ ^ 2 * |w x| ^ 3)) l (𝓝 0)
+but is expected to have type
+  Tendsto (fun n => ↑T ^ 3 * (2 ^ T * ((↑(q n))⁻¹ ^ 2 * |w n| ^ 3))) l (𝓝 0)

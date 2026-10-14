@@ -1,0 +1,217 @@
+{
+  "status": "PASS_HISTORICAL_EVIDENCE_SELECTORS_RESOLVED",
+  "checked_at_utc": "2026-10-12T22:49:34.917052+00:00",
+  "scope": "Reference resolution only, not validation of mathematical contents or Lean coverage",
+  "prior_inventory": "experiments/lean_global_20261012/historical_evidence_inventory_20261013.json",
+  "prior_inventory_sha256": "b8617f452095826f6e78e878e42ee3a22a631bfc60502324a7bd95ef8fe99958",
+  "references_checked": 11,
+  "markdown_references": 9,
+  "json_references": 2,
+  "resolved": [
+    {
+      "claim": "FCL-003",
+      "reference": "proofs/memory_minimax.md#4-rationnels-et-témoin-exact-réfutant-la-borne-12",
+      "base_file": "proofs/memory_minimax.md",
+      "status": "RESOLVED_MARKDOWN_SECTION",
+      "base_sha256": "86c5f3618890b9c3fcb9a10462e7075d5dfb4b1149acedf0c7c5a4cb7a1b5c44",
+      "targets": [
+        {
+          "line": 118,
+          "heading": "4. Rationnels et témoin exact réfutant la borne 1/2",
+          "anchor": "4-rationnels-et-témoin-exact-réfutant-la-borne-12"
+        }
+      ]
+    },
+    {
+      "claim": "FCL-003",
+      "reference": "experiments/results/certificate.json : rational_refutation_half",
+      "base_file": "experiments/results/certificate.json",
+      "status": "RESOLVED_JSON_CASE_NAME_SELECTOR",
+      "base_sha256": "6a1554f070c2943bc418e12132cfe2033f980423bf3b252345b1a32e6feb171e",
+      "selector_semantics": "Pattern applies to the name field of records in cases; not to a top-level JSON key",
+      "targets": [
+        {
+          "json_path": [
+            "cases",
+            3
+          ],
+          "name": "rational_refutation_half",
+          "record_sha256": "16b90d30ee8aac99e3079869a656d8f8c5b238cd1d2720390130e1f2ff25b3e5"
+        }
+      ]
+    },
+    {
+      "claim": "FCL-004",
+      "reference": "proofs/memory_minimax.md#7-famille-à-lectures-répétées--optimum-pour-tout-horizon",
+      "base_file": "proofs/memory_minimax.md",
+      "status": "RESOLVED_MARKDOWN_SECTION",
+      "base_sha256": "86c5f3618890b9c3fcb9a10462e7075d5dfb4b1149acedf0c7c5a4cb7a1b5c44",
+      "targets": [
+        {
+          "line": 187,
+          "heading": "7. Famille à lectures répétées : optimum pour tout horizon",
+          "anchor": "7-famille-à-lectures-répétées--optimum-pour-tout-horizon"
+        }
+      ]
+    },
+    {
+      "claim": "FCL-006",
+      "reference": "experiments/results/certificate.json : challenge_*",
+      "base_file": "experiments/results/certificate.json",
+      "status": "RESOLVED_JSON_CASE_NAME_SELECTOR",
+      "base_sha256": "6a1554f070c2943bc418e12132cfe2033f980423bf3b252345b1a32e6feb171e",
+      "selector_semantics": "Pattern applies to the name field of records in cases; not to a top-level JSON key",
+      "targets": [
+        {
+          "json_path": [
+            "cases",
+            9
+          ],
+          "name": "challenge_d1_T2",
+          "record_sha256": "eb8f3c9a8dfbc60e484e87091a96118fd37b606b36950896c3ee0739a88d6510"
+        },
+        {
+          "json_path": [
+            "cases",
+            10
+          ],
+          "name": "challenge_d2_T2",
+          "record_sha256": "59f749833a6892ba7e2cb438c2bb0b027c0fcd9f6e3dc4974431cae19a77f894"
+        },
+        {
+          "json_path": [
+            "cases",
+            11
+          ],
+          "name": "challenge_d2_T3",
+          "record_sha256": "87f4b762905f31faad974b01c3b385818580394840904a384808fe5961d613a3"
+        },
+        {
+          "json_path": [
+            "cases",
+            12
+          ],
+          "name": "challenge_d2_T5",
+          "record_sha256": "f62b31f50142dea83e94f678bc3fc7509d055f39cedf4c02c8ab1fd37900f951"
+        },
+        {
+          "json_path": [
+            "cases",
+            13
+          ],
+          "name": "challenge_d3_T3",
+          "record_sha256": "2bcf790c4d1d90ff6211a90704c99a9d280073a738a50339f110809489ed945b"
+        }
+      ]
+    },
+    {
+      "claim": "FCL-007",
+      "reference": "proofs/adaptivity.md#4-composition--règle-corrigée-et-échec-en-boucle-ouverte",
+      "base_file": "proofs/adaptivity.md",
+      "status": "RESOLVED_MARKDOWN_SECTION",
+      "base_sha256": "8e07ef34d336bd34d99ee14a30c3d1847ae9ef2cdb6d31b21bfa61caedefe173",
+      "targets": [
+        {
+          "line": 127,
+          "heading": "4. Composition : règle corrigée et échec en boucle ouverte",
+          "anchor": "4-composition--règle-corrigée-et-échec-en-boucle-ouverte"
+        }
+      ]
+    },
+    {
+      "claim": "FCL-011",
+      "reference": "proofs/round2_candidates.md#2-théorème--une-partition-suffit-pour-approcher-une-cible-diagonale",
+      "base_file": "proofs/round2_candidates.md",
+      "status": "RESOLVED_MARKDOWN_SECTION",
+      "base_sha256": "08b82700ea9444e068495a1ffb36026669e9388547f8e8c58a39753b0ace94d1",
+      "targets": [
+        {
+          "line": 36,
+          "heading": "2. Théorème : une partition suffit pour approcher une cible diagonale",
+          "anchor": "2-théorème--une-partition-suffit-pour-approcher-une-cible-diagonale"
+        }
+      ]
+    },
+    {
+      "claim": "FCL-012",
+      "reference": "proofs/round2_candidates.md#3-formule-explicite-pour-la-cible-uniforme",
+      "base_file": "proofs/round2_candidates.md",
+      "status": "RESOLVED_MARKDOWN_SECTION",
+      "base_sha256": "08b82700ea9444e068495a1ffb36026669e9388547f8e8c58a39753b0ace94d1",
+      "targets": [
+        {
+          "line": 102,
+          "heading": "3. Formule explicite pour la cible uniforme",
+          "anchor": "3-formule-explicite-pour-la-cible-uniforme"
+        }
+      ]
+    },
+    {
+      "claim": "FCL-015",
+      "reference": "proofs/partition_refresh.md#6-retour-aux-interventions-adaptatives--égalité-minimax-exacte",
+      "base_file": "proofs/partition_refresh.md",
+      "status": "RESOLVED_MARKDOWN_SECTION",
+      "base_sha256": "a33ee73541ad74c7b6ade319ebfbee47796a3921492e5b8bdc3564f39b141184",
+      "targets": [
+        {
+          "line": 148,
+          "heading": "6. Retour aux interventions adaptatives : égalité minimax exacte",
+          "anchor": "6-retour-aux-interventions-adaptatives--égalité-minimax-exacte"
+        }
+      ]
+    },
+    {
+      "claim": "FCL-017",
+      "reference": "proofs/one_missing_state.md#8-avantage-strict-de-la-mise-à-jour-dès-deux-états-et-trois-tours",
+      "base_file": "proofs/one_missing_state.md",
+      "status": "RESOLVED_MARKDOWN_SECTION",
+      "base_sha256": "ef4fecf67b4ad38842ca07a365c34b63f34d78b146ad8500a9e64878d1e1a326",
+      "targets": [
+        {
+          "line": 292,
+          "heading": "8. Avantage strict de la mise à jour dès deux états et trois tours",
+          "anchor": "8-avantage-strict-de-la-mise-à-jour-dès-deux-états-et-trois-tours"
+        }
+      ]
+    },
+    {
+      "claim": "FCL-050",
+      "reference": "proofs/sharp_integer_gap_asymptotics.md#6-sous-degrés-équilibrés-pour-tous-les-minimiseurs-éventuels",
+      "base_file": "proofs/sharp_integer_gap_asymptotics.md",
+      "status": "RESOLVED_MARKDOWN_SECTION",
+      "base_sha256": "0be6e97decab7bfee0b2ae9d6f17c2fba07214692412e8094ecb36099df5c912",
+      "targets": [
+        {
+          "line": 262,
+          "heading": "6. Sous-degrés équilibrés pour tous les minimiseurs éventuels",
+          "anchor": "6-sous-degrés-équilibrés-pour-tous-les-minimiseurs-éventuels"
+        }
+      ]
+    },
+    {
+      "claim": "FCL-052",
+      "reference": "proofs/sparse_memory_threshold.md#6-réduction-auxiliaire-valable-au-delà-du-seuil",
+      "base_file": "proofs/sparse_memory_threshold.md",
+      "status": "RESOLVED_MARKDOWN_SECTION",
+      "base_sha256": "c11fefe343338d8054cdddc7f50ef6c5b36c713c0c8fdc494a3f74a8f1473f70",
+      "targets": [
+        {
+          "line": 184,
+          "heading": "6. Réduction auxiliaire valable au-delà du seuil",
+          "anchor": "6-réduction-auxiliaire-valable-au-delà-du-seuil"
+        }
+      ]
+    }
+  ],
+  "unresolved": [],
+  "new_scientific_claims": 0,
+  "new_lean_declarations": 0,
+  "original_inventory_unchanged": true,
+  "registry_unchanged_sha256": "05d672252b548b8ce11f3f5fad2a2267d1cbf85a4051fa5e6b90dd330befdf31",
+  "procedure": [
+    "Read the eleven original references from the hash-identified inventory",
+    "For a Markdown heading, remove ATX prefix, lowercase, retain Unicode word characters, spaces and hyphens, then replace every space by a hyphen; require exactly one matching heading",
+    "For JSON selectors, parse JSON and match the exact or wildcard selector against cases[i].name; retain each full record hash",
+    "Record the original reference, base-file SHA256, line or JSON path and target identification; make no assertion about the target proof"
+  ]
+}

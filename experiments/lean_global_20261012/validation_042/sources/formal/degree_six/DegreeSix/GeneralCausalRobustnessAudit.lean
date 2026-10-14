@@ -1,0 +1,150 @@
+import DegreeSix.GeneralCausalStateEmbedding
+import DegreeSix.GeneralCausalStateBudget
+import DegreeSix.GeneralCausalStability
+import DegreeSix.GeneralCausalRationalApproximation
+import DegreeSix.GeneralCausalRationalMinimax
+import DegreeSix.GeneralCausalFiniteSeed
+import DegreeSix.GeneralCausalFiniteSeedMinimax
+
+set_option autoImplicit false
+
+#check @DegreeSix.GeneralCausal.distribution_state_nonempty
+#print axioms DegreeSix.GeneralCausal.distribution_state_nonempty
+#check @DegreeSix.GeneralCausal.machine_state_nonempty
+#print axioms DegreeSix.GeneralCausal.machine_state_nonempty
+#check @DegreeSix.GeneralCausal.state_embedding_initial
+#print axioms DegreeSix.GeneralCausal.state_embedding_initial
+#check @DegreeSix.GeneralCausal.state_embedding_advance
+#print axioms DegreeSix.GeneralCausal.state_embedding_advance
+#check @DegreeSix.GeneralCausal.state_embedding_prefix
+#print axioms DegreeSix.GeneralCausal.state_embedding_prefix
+#check @DegreeSix.GeneralCausal.state_embedding_transcript
+#print axioms DegreeSix.GeneralCausal.state_embedding_transcript
+#check @DegreeSix.GeneralCausal.state_embedding_preparation_prefix
+#print axioms DegreeSix.GeneralCausal.state_embedding_preparation_prefix
+#check @DegreeSix.GeneralCausal.state_embedding_preparation
+#print axioms DegreeSix.GeneralCausal.state_embedding_preparation
+#check @DegreeSix.GeneralCausal.state_embedding_error
+#print axioms DegreeSix.GeneralCausal.state_embedding_error
+#check @DegreeSix.GeneralCausal.state_embedding_worst_case
+#print axioms DegreeSix.GeneralCausal.state_embedding_worst_case
+#check @DegreeSix.GeneralCausal.state_embedding_preparation_error
+#print axioms DegreeSix.GeneralCausal.state_embedding_preparation_error
+#check @DegreeSix.GeneralCausal.state_embedding_preparation_worst_case
+#print axioms DegreeSix.GeneralCausal.state_embedding_preparation_worst_case
+#check @DegreeSix.GeneralCausal.pad_machine_prefix
+#print axioms DegreeSix.GeneralCausal.pad_machine_prefix
+#check @DegreeSix.GeneralCausal.pad_machine_preparation_prefix
+#print axioms DegreeSix.GeneralCausal.pad_machine_preparation_prefix
+#check @DegreeSix.GeneralCausal.pad_machine_transcript
+#print axioms DegreeSix.GeneralCausal.pad_machine_transcript
+#check @DegreeSix.GeneralCausal.pad_machine_preparation
+#print axioms DegreeSix.GeneralCausal.pad_machine_preparation
+#check @DegreeSix.GeneralCausal.exists_pad_machine_all_laws
+#print axioms DegreeSix.GeneralCausal.exists_pad_machine_all_laws
+#check @DegreeSix.GeneralCausal.pad_machine_worst_case
+#print axioms DegreeSix.GeneralCausal.pad_machine_worst_case
+#check @DegreeSix.GeneralCausal.pad_machine_preparation_worst_case
+#print axioms DegreeSix.GeneralCausal.pad_machine_preparation_worst_case
+#check @DegreeSix.GeneralCausal.budget_machine_state_count_pos
+#print axioms DegreeSix.GeneralCausal.budget_machine_state_count_pos
+#check @DegreeSix.GeneralCausal.zero_state_budget_isEmpty
+#print axioms DegreeSix.GeneralCausal.zero_state_budget_isEmpty
+#check @DegreeSix.GeneralCausal.state_budget_nonempty_iff
+#print axioms DegreeSix.GeneralCausal.state_budget_nonempty_iff
+#check @DegreeSix.GeneralCausal.budget_worst_case_range
+#print axioms DegreeSix.GeneralCausal.budget_worst_case_range
+#check @DegreeSix.GeneralCausal.budget_preparation_worst_case_range
+#print axioms DegreeSix.GeneralCausal.budget_preparation_worst_case_range
+#check @DegreeSix.GeneralCausal.budget_minimax_eq_exact
+#print axioms DegreeSix.GeneralCausal.budget_minimax_eq_exact
+#check @DegreeSix.GeneralCausal.budget_preparation_minimax_eq_exact
+#print axioms DegreeSix.GeneralCausal.budget_preparation_minimax_eq_exact
+#check @DegreeSix.GeneralCausal.budget_preparation_minimax_eq_point
+#print axioms DegreeSix.GeneralCausal.budget_preparation_minimax_eq_point
+#check @DegreeSix.GeneralCausal.finite_state_point_value_mem_budget_range
+#print axioms DegreeSix.GeneralCausal.finite_state_point_value_mem_budget_range
+#check @DegreeSix.GeneralCausal.finite_state_value_mem_budget_range
+#print axioms DegreeSix.GeneralCausal.finite_state_value_mem_budget_range
+#check @DegreeSix.GeneralCausal.budget_minimax_spectral_formula
+#print axioms DegreeSix.GeneralCausal.budget_minimax_spectral_formula
+#check @DegreeSix.GeneralCausal.budget_preparation_minimax_spectral_formula
+#print axioms DegreeSix.GeneralCausal.budget_preparation_minimax_spectral_formula
+#check @DegreeSix.GeneralCausal.budget_minimax_attained
+#print axioms DegreeSix.GeneralCausal.budget_minimax_attained
+#check @DegreeSix.GeneralCausal.budget_preparation_minimax_attained
+#print axioms DegreeSix.GeneralCausal.budget_preparation_minimax_attained
+#check @DegreeSix.GeneralCausal.exists_budget_machine_spectral_worst
+#print axioms DegreeSix.GeneralCausal.exists_budget_machine_spectral_worst
+#check @DegreeSix.GeneralCausal.tv_symm
+#print axioms DegreeSix.GeneralCausal.tv_symm
+#check @DegreeSix.GeneralCausal.tv_triangle
+#print axioms DegreeSix.GeneralCausal.tv_triangle
+#check @DegreeSix.GeneralCausal.tv_bind_common_kernel_le
+#print axioms DegreeSix.GeneralCausal.tv_bind_common_kernel_le
+#check @DegreeSix.GeneralCausal.tv_bind_perturbation_le
+#print axioms DegreeSix.GeneralCausal.tv_bind_perturbation_le
+#check @DegreeSix.GeneralCausal.tv_map_le
+#print axioms DegreeSix.GeneralCausal.tv_map_le
+#check @DegreeSix.GeneralCausal.tv_abs_difference_le
+#print axioms DegreeSix.GeneralCausal.tv_abs_difference_le
+#check @DegreeSix.GeneralCausal.tv_coordinate_difference_le
+#print axioms DegreeSix.GeneralCausal.tv_coordinate_difference_le
+#check @DegreeSix.GeneralCausal.advance_tv_le
+#print axioms DegreeSix.GeneralCausal.advance_tv_le
+#check @DegreeSix.GeneralCausal.prefix_tv_le
+#print axioms DegreeSix.GeneralCausal.prefix_tv_le
+#check @DegreeSix.GeneralCausal.transcript_tv_le
+#print axioms DegreeSix.GeneralCausal.transcript_tv_le
+#check @DegreeSix.GeneralCausal.preparation_tv_le
+#print axioms DegreeSix.GeneralCausal.preparation_tv_le
+#check @DegreeSix.GeneralCausal.worst_case_error_le_add_of_transcript_tv
+#print axioms DegreeSix.GeneralCausal.worst_case_error_le_add_of_transcript_tv
+#check @DegreeSix.GeneralCausal.preparation_worst_case_error_le_add_of_transcript_tv
+#print axioms DegreeSix.GeneralCausal.preparation_worst_case_error_le_add_of_transcript_tv
+#check @DegreeSix.GeneralCausal.worst_constant_success_sub_le_of_transcript_tv
+#print axioms DegreeSix.GeneralCausal.worst_constant_success_sub_le_of_transcript_tv
+#check @DegreeSix.GeneralCausal.exists_rational_distribution_approx
+#print axioms DegreeSix.GeneralCausal.exists_rational_distribution_approx
+#check @DegreeSix.GeneralCausal.exists_rational_machine_row_approx
+#print axioms DegreeSix.GeneralCausal.exists_rational_machine_row_approx
+#check @DegreeSix.GeneralCausal.exists_rational_machine_uniform_approx
+#print axioms DegreeSix.GeneralCausal.exists_rational_machine_uniform_approx
+#check @DegreeSix.GeneralCausal.exists_rational_machine_near_spectral_optimum
+#print axioms DegreeSix.GeneralCausal.exists_rational_machine_near_spectral_optimum
+#check @DegreeSix.GeneralCausal.rational_minimax_spectral_formula
+#print axioms DegreeSix.GeneralCausal.rational_minimax_spectral_formula
+#check @DegreeSix.GeneralCausal.rational_minimax_eq_real
+#print axioms DegreeSix.GeneralCausal.rational_minimax_eq_real
+#check @DegreeSix.GeneralCausal.rational_optimal_constant_success_spectral_formula
+#print axioms DegreeSix.GeneralCausal.rational_optimal_constant_success_spectral_formula
+#check @DegreeSix.GeneralCausal.rational_optimal_constant_success_eq_real
+#print axioms DegreeSix.GeneralCausal.rational_optimal_constant_success_eq_real
+#check @DegreeSix.GeneralCausal.rational_minimax_eq_one_sub_rational_optimal_success
+#print axioms DegreeSix.GeneralCausal.rational_minimax_eq_one_sub_rational_optimal_success
+#check @DegreeSix.GeneralCausal.finite_seed_prefix_mixture
+#print axioms DegreeSix.GeneralCausal.finite_seed_prefix_mixture
+#check @DegreeSix.GeneralCausal.finite_seed_marginal
+#print axioms DegreeSix.GeneralCausal.finite_seed_marginal
+#check @DegreeSix.GeneralCausal.finite_seed_transcript_mixture
+#print axioms DegreeSix.GeneralCausal.finite_seed_transcript_mixture
+#check @DegreeSix.GeneralCausal.finite_seed_preparation_mixture
+#print axioms DegreeSix.GeneralCausal.finite_seed_preparation_mixture
+#check @DegreeSix.GeneralCausal.finite_seed_preparation_error_bound
+#print axioms DegreeSix.GeneralCausal.finite_seed_preparation_error_bound
+#check @DegreeSix.GeneralCausal.finite_seed_pure_preparation
+#print axioms DegreeSix.GeneralCausal.finite_seed_pure_preparation
+#check @DegreeSix.GeneralCausal.finite_seed_error_le_worst
+#print axioms DegreeSix.GeneralCausal.finite_seed_error_le_worst
+#check @DegreeSix.GeneralCausal.finite_seed_error_pure
+#print axioms DegreeSix.GeneralCausal.finite_seed_error_pure
+#check @DegreeSix.GeneralCausal.finite_seed_worst_case_eq_point
+#print axioms DegreeSix.GeneralCausal.finite_seed_worst_case_eq_point
+#check @DegreeSix.GeneralCausal.finite_seed_worst_case_eq_preparation
+#print axioms DegreeSix.GeneralCausal.finite_seed_worst_case_eq_preparation
+#check @DegreeSix.GeneralCausal.finite_seed_minimax_eq_point
+#print axioms DegreeSix.GeneralCausal.finite_seed_minimax_eq_point
+#check @DegreeSix.GeneralCausal.finite_seed_minimax_spectral_formula
+#print axioms DegreeSix.GeneralCausal.finite_seed_minimax_spectral_formula
+#check @DegreeSix.GeneralCausal.finite_seed_minimax_attained
+#print axioms DegreeSix.GeneralCausal.finite_seed_minimax_attained

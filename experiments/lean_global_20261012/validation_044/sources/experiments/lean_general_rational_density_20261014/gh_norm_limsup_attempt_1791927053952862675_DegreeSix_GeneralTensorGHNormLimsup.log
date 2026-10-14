@@ -1,0 +1,6 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHNormLimsup.lean:30:10: error: Type mismatch
+  Finset.single_le_sum (fun s x => Finset.sum_nonneg fun j x_1 => sq_nonneg (?m.321 s j)) (Finset.mem_univ t)
+has type
+  ∑ i ∈ ?m.306 t, ?m.321 t i ^ 2 ≤ ∑ x, ∑ i ∈ ?m.306 x, ?m.321 x i ^ 2
+but is expected to have type
+  ∑ j, (x t j ^ T - y t j ^ T) ^ 2 ≤ ∑ s, ∑ j, (x s j ^ T - y s j ^ T) ^ 2

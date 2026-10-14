@@ -1,0 +1,39 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:275:2: error: Type mismatch
+  scalar_weighted_cubic_error_bound (↑m) (↑r) (↑q) (↑T ^ 3 * 2 ^ T) (↑(finiteGHA m T r q)) (↑(finiteGHB m T r q))
+    (scalarCubicRemainder (layerIndex m T r) d) (scalarCubicRemainder (layerIndex m T r + 1) d)
+    (scalarCubicRemainder T d) d
+    (le_of_lt
+      (Nat.cast_pos'.mpr
+        (lt_of_lt_of_le
+          (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+            (Eq.refl (Nat.ble 1 2)))
+          hm)))
+    (le_of_lt (Nat.cast_pos'.mpr hr)) hrM hqone
+    (le_of_lt
+      (mul_pos
+        (pow_pos
+          (Nat.cast_pos'.mpr
+            (lt_of_lt_of_le
+              (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                (Eq.refl (Nat.ble 1 2)))
+              hT))
+          3)
+        (pow_pos
+          (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))
+            (Eq.refl (Nat.ble 1 2)))
+          T)))
+    hd hqd (Nat.cast_nonneg' (finiteGHA m T r q)) (Nat.cast_nonneg' (finiteGHB m T r q)) hmass
+    (hrem (layerIndex m T r) (Decidable.byContradiction fun a => finite_gh_centered_cubic_error_bound._proof_1_4 hk a))
+    (hrem (layerIndex m T r + 1) hk) (hrem T le_rfl)
+has type
+  |↑m *
+          (↑(finiteGHA m T r q) * scalarCubicRemainder (layerIndex m T r) d +
+            ↑(finiteGHB m T r q) * scalarCubicRemainder (layerIndex m T r + 1) d) -
+        (↑m * ↑q + ↑r) * ↑r * scalarCubicRemainder T d| ≤
+    4 * ↑m ^ 2 * (↑T ^ 3 * 2 ^ T) / ↑q ^ 2
+but is expected to have type
+  |↑m *
+          (↑(finiteGHA m T r q) * scalarCubicRemainder (layerIndex m T r) d +
+            ↑(finiteGHB m T r q) * scalarCubicRemainder (layerIndex m T r + 1) d) -
+        (↑m * ↑q + ↑r) * ↑r * scalarCubicRemainder T d| ≤
+    4 * ↑m ^ 2 * ↑T ^ 3 * 2 ^ T / ↑q ^ 2

@@ -1,0 +1,43 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ExactProfileRecovery.lean:29:4: error: mod_cast has type
+  k = k % m + m * (k / m)
+but is expected to have type
+  ↑k = ↑k % ↑m + ↑m * (↑k / ↑m)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ExactProfileRecovery.lean:27:32: error: unsolved goals
+m k : ℕ
+hk : ↑k = ↑k % ↑m + ↑m * (↑k / ↑m)
+⊢ 97 + ↑k % ↑m * 45 + ↑m * ↑k * (↑m)⁻¹ * 45 =
+    97 + ↑k % ↑m * ↑m * (↑m)⁻¹ * 45 + ↑m ^ 2 * ↑k * (↑m)⁻¹ ^ 2 * 45 + ↑(k % m) * 45
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ExactProfileRecovery.lean:38:42: error: unsolved goals
+C : Weights
+m : ℕ
+H : NaturalLayers
+hH : ∀ (l : Fin 2) (i j s : Labels), castLayers H l i j s = 45 * ↑m * C l i j s
+k : ℕ
+l : Fin 2
+i j s : Labels
+⊢ planTensor (canonicalPlan (k % m)) l i j s + ↑(k / m) * ↑m * C l i j s * 45 =
+    planTensor (canonicalPlan (k % m)) l i j s + ↑m * C l i j s * ↑k * (↑m)⁻¹ * 45
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ExactProfileRecovery.lean:80:31: error(lean.unknownIdentifier): Unknown identifier `relaxed_degree_factor`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ExactProfileRecovery.lean:78:60: error: unsolved goals
+C : Weights
+hC : Feasible C
+m : ℕ
+H : NaturalLayers
+hH : ∀ (l : Fin 2) (i j s : Labels), castLayers H l i j s = 45 * ↑m * C l i j s
+k : ℕ
+r : Fin 3
+i : Labels
+⊢ relaxedDegree (97 + 45 * ↑(k % m)) r i + charge r i + ↑k / ↑m * (45 * ↑m) * target 0 r i =
+    relaxedDegree (↑(recoveryParameter k)) r i + charge r i

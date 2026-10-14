@@ -1,0 +1,29 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CubeMonomialCalculus.lean:27:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (powerProduct cubeExponent) p
+in the target expression
+  (fderiv ℝ cubeMonomial p) z = ∑ i, cubeMonomial p / (3 * p i) * z i
+
+p : EdgePoint
+hp : p ∈ positiveOrthant
+z : EdgePoint
+⊢ (fderiv ℝ cubeMonomial p) z = ∑ i, cubeMonomial p / (3 * p i) * z i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CubeMonomialCalculus.lean:52:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (fderiv ℝ (powerProduct cubeExponent)) p
+in the target expression
+  ((fderiv ℝ (fderiv ℝ cubeMonomial) p) z) w = ∑ i, ∑ j, cubeSecondCoefficient p i j * z j * w i
+
+p : EdgePoint
+hp : p ∈ positiveOrthant
+z w : EdgePoint
+⊢ ((fderiv ℝ (fderiv ℝ cubeMonomial) p) z) w = ∑ i, ∑ j, cubeSecondCoefficient p i j * z j * w i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CubeMonomialCalculus.lean:58:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (fderiv ℝ (fderiv ℝ (powerProduct cubeExponent))) p
+in the target expression
+  (((fderiv ℝ (fderiv ℝ (fderiv ℝ cubeMonomial)) p) z) w) v =
+    ∑ i, ∑ j, ∑ k, cubeThirdCoefficient p i j k * z k * w j * v i
+
+p : EdgePoint
+hp : p ∈ positiveOrthant
+z w v : EdgePoint
+⊢ (((fderiv ℝ (fderiv ℝ (fderiv ℝ cubeMonomial)) p) z) w) v =
+    ∑ i, ∑ j, ∑ k, cubeThirdCoefficient p i j k * z k * w j * v i

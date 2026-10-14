@@ -1,0 +1,39 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHResidualNormBound.lean:31:11: error: don't know how to synthesize implicit argument `T`
+  @scalarPotential m ?m.132 high z
+context:
+m T : ℕ
+hm : 0 < m
+hT : 0 < T
+A C : RealTensor m T
+hC : ∀ (e : Cell m T), 0 ≤ C e
+high : Fin m → Bool
+k : ℕ
+hsA : ∀ (e : Cell m T), highCount high e ≠ k → highCount high e ≠ k + 1 → A e = 0
+hsC : ∀ (e : Cell m T), highCount high e ≠ k → highCount high e ≠ k + 1 → C e = 0
+hmargin : ∀ (t : Fin T) (i : Fin m), margin A t i = margin C t i
+z : ℝ
+hz : 0 < z
+hCmax : evaluate C (scalarPotential high z) = norm C
+t : Fin T
+i : Fin m
+⊢ ℕ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHResidualNormBound.lean:31:6: error: failed to infer `let` declaration type
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHResidualNormBound.lean:30:60: error: unsolved goals
+m T : ℕ
+hm : 0 < m
+hT : 0 < T
+A C : RealTensor m T
+hC : ∀ (e : Cell m T), 0 ≤ C e
+high : Fin m → Bool
+k : ℕ
+hsA : ∀ (e : Cell m T), highCount high e ≠ k → highCount high e ≠ k + 1 → A e = 0
+hsC : ∀ (e : Cell m T), highCount high e ≠ k → highCount high e ≠ k + 1 → C e = 0
+hmargin : ∀ (t : Fin T) (i : Fin m), margin A t i = margin C t i
+z : ℝ
+hz : 0 < z
+hCmax : evaluate C (scalarPotential high z) = norm C
+t : Fin T
+i : Fin m
+⊢ residualGradient A (scalarPotential high z) (norm C) t i =
+    z ^ k * (z - 1) * (layerMargin A high (k + 1) t i - layerMargin C high (k + 1) t i) /
+      (↑T * if high i = true then z ^ T else 1)

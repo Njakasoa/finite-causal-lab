@@ -1,0 +1,157 @@
+@DegreeSix.GeneralTensor.integer_to_real_row_layer_margin : ∀ {m T : ℕ} (A : DegreeSix.GeneralTensor.IntegerTensor m T)
+  (high : Fin T → Fin m → Bool) (j : ℕ) (t : Fin T) (i : Fin m),
+  DegreeSix.GeneralTensor.rowLayerMargin (DegreeSix.GeneralTensor.integerToReal A) high j t i =
+    ↑(DegreeSix.GeneralTensor.naturalRowLayerMargin A high j t i)
+'DegreeSix.GeneralTensor.integer_to_real_row_layer_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.finite_gh_integer_minimizer_divisibilities : ∀ {m T r q : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      1 ≤ q →
+        0 < r →
+          r < m →
+            ∀ (A : DegreeSix.GeneralTensor.IntegerTensor m T),
+              DegreeSix.GeneralTensor.integerToReal A ∈ DegreeSix.GeneralTensor.relaxedDomain m T q r →
+                DegreeSix.GeneralTensor.norm (DegreeSix.GeneralTensor.integerToReal A) =
+                    DegreeSix.GeneralTensor.relaxedMinimum m T q r →
+                  DegreeSix.GeneralTensor.finiteGHIntegerCriterion m T r q
+'DegreeSix.GeneralTensor.finite_gh_integer_minimizer_divisibilities' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.finite_gh_integer_attainment_necessary : ∀ {m T r q : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      1 ≤ q →
+        0 < r →
+          r < m →
+            ∀ A ∈ DegreeSix.GeneralTensor.integerDomain m T q r,
+              DegreeSix.GeneralTensor.norm (DegreeSix.GeneralTensor.integerToReal A) =
+                  DegreeSix.GeneralTensor.relaxedMinimum m T q r →
+                DegreeSix.GeneralTensor.finiteGHIntegerCriterion m T r q
+'DegreeSix.GeneralTensor.finite_gh_integer_attainment_necessary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.finite_gh_integer_criterion_complementary : ∀ {m T r q : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      1 ≤ q →
+        0 < r →
+          r < m →
+            DegreeSix.GeneralTensor.finiteGHIntegerCriterion m T r q →
+              T * r ∣ (DegreeSix.GeneralTensor.finiteGHK m T r q + 1) * DegreeSix.GeneralTensor.finiteGHB m T r q ∧
+                T * (m - r) ∣
+                  (T - (DegreeSix.GeneralTensor.finiteGHK m T r q + 1)) * DegreeSix.GeneralTensor.finiteGHB m T r q
+'DegreeSix.GeneralTensor.finite_gh_integer_criterion_complementary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.finite_gh_binary_integer_criterion_iff : ∀ {T q : ℕ},
+  2 ≤ T →
+    1 ≤ q →
+      (DegreeSix.GeneralTensor.finiteGHIntegerCriterion 2 T 1 q ↔
+        T ∣
+          DegreeSix.GeneralTensor.finiteGHN 2 1 q * DegreeSix.GeneralTensor.finiteGHK 2 T 1 q *
+            (DegreeSix.GeneralTensor.finiteGHK 2 T 1 q + 1))
+'DegreeSix.GeneralTensor.finite_gh_binary_integer_criterion_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.integer_entry_le : ∀ {m T q r : ℕ} {A : DegreeSix.GeneralTensor.IntegerTensor m T},
+  A ∈ DegreeSix.GeneralTensor.integerDomain m T q r → ∀ (e : DegreeSix.GeneralTensor.Cell m T), A e ≤ m * q + r
+'DegreeSix.GeneralTensor.integer_entry_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.integer_domain_finite : ∀ (m T q r : ℕ), (DegreeSix.GeneralTensor.integerDomain m T q r).Finite
+'DegreeSix.GeneralTensor.integer_domain_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.integer_domain_nonempty : ∀ {m T q r : ℕ},
+  0 < m → (DegreeSix.GeneralTensor.integerDomain m T q r).Nonempty
+'DegreeSix.GeneralTensor.integer_domain_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.integer_minimum_attained : ∀ {m T q r : ℕ},
+  0 < m →
+    ∃ A ∈ DegreeSix.GeneralTensor.integerDomain m T q r,
+      (∀ B ∈ DegreeSix.GeneralTensor.integerDomain m T q r,
+          DegreeSix.GeneralTensor.norm (DegreeSix.GeneralTensor.integerToReal A) ≤
+            DegreeSix.GeneralTensor.norm (DegreeSix.GeneralTensor.integerToReal B)) ∧
+        DegreeSix.GeneralTensor.integerMinimum m T q r =
+          DegreeSix.GeneralTensor.norm (DegreeSix.GeneralTensor.integerToReal A)
+'DegreeSix.GeneralTensor.integer_minimum_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.integer_minimum_le : ∀ {m T q r : ℕ},
+  0 < m →
+    ∀ {A : DegreeSix.GeneralTensor.IntegerTensor m T},
+      A ∈ DegreeSix.GeneralTensor.integerDomain m T q r →
+        DegreeSix.GeneralTensor.integerMinimum m T q r ≤
+          DegreeSix.GeneralTensor.norm (DegreeSix.GeneralTensor.integerToReal A)
+'DegreeSix.GeneralTensor.integer_minimum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.relaxed_le_integer : ∀ {m T q r : ℕ},
+  0 < m → 0 < T → DegreeSix.GeneralTensor.relaxedMinimum m T q r ≤ DegreeSix.GeneralTensor.integerMinimum m T q r
+'DegreeSix.GeneralTensor.relaxed_le_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.integer_gap_nonnegative : ∀ {m T q r : ℕ},
+  0 < m → 0 < T → 0 ≤ DegreeSix.GeneralTensor.integerMinimum m T q r - DegreeSix.GeneralTensor.relaxedMinimum m T q r
+'DegreeSix.GeneralTensor.integer_gap_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.integer_minimum_eq_relaxed_iff : ∀ {m T q r : ℕ},
+  0 < m →
+    0 < T →
+      (DegreeSix.GeneralTensor.integerMinimum m T q r = DegreeSix.GeneralTensor.relaxedMinimum m T q r ↔
+        ∃ A ∈ DegreeSix.GeneralTensor.integerDomain m T q r,
+          DegreeSix.GeneralTensor.norm (DegreeSix.GeneralTensor.integerToReal A) =
+            DegreeSix.GeneralTensor.relaxedMinimum m T q r)
+'DegreeSix.GeneralTensor.integer_minimum_eq_relaxed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.integer_gap_pos_of_no_relaxed_equality : ∀ {m T q r : ℕ},
+  0 < m →
+    0 < T →
+      (∀ A ∈ DegreeSix.GeneralTensor.integerDomain m T q r,
+          DegreeSix.GeneralTensor.norm (DegreeSix.GeneralTensor.integerToReal A) ≠
+            DegreeSix.GeneralTensor.relaxedMinimum m T q r) →
+        0 < DegreeSix.GeneralTensor.integerMinimum m T q r - DegreeSix.GeneralTensor.relaxedMinimum m T q r
+'DegreeSix.GeneralTensor.integer_gap_pos_of_no_relaxed_equality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.finite_gh_integer_construct_profile : ∀ {m T r q : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      1 ≤ q →
+        0 < r →
+          r < m →
+            T * r ∣ DegreeSix.GeneralTensor.finiteGHK m T r q * DegreeSix.GeneralTensor.finiteGHA m T r q →
+              T * (m - r) ∣
+                  (T - DegreeSix.GeneralTensor.finiteGHK m T r q) * DegreeSix.GeneralTensor.finiteGHA m T r q →
+                ∃ A ∈ DegreeSix.GeneralTensor.integerDomain m T q r,
+                  DegreeSix.GeneralTensor.finiteGHRowLayerProfile m T r q (DegreeSix.GeneralTensor.integerToReal A)
+'DegreeSix.GeneralTensor.finite_gh_integer_construct_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.finite_gh_integer_realization : ∀ {m T r q : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      1 ≤ q →
+        0 < r →
+          r < m →
+            T * r ∣ DegreeSix.GeneralTensor.finiteGHK m T r q * DegreeSix.GeneralTensor.finiteGHA m T r q →
+              T * (m - r) ∣
+                  (T - DegreeSix.GeneralTensor.finiteGHK m T r q) * DegreeSix.GeneralTensor.finiteGHA m T r q →
+                ∃ A ∈ DegreeSix.GeneralTensor.integerDomain m T q r,
+                  DegreeSix.GeneralTensor.norm (DegreeSix.GeneralTensor.integerToReal A) =
+                    DegreeSix.GeneralTensor.relaxedMinimum m T q r
+'DegreeSix.GeneralTensor.finite_gh_integer_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.finite_gh_integer_attainment_iff : ∀ {m T r q : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      1 ≤ q →
+        0 < r →
+          r < m →
+            ((∃ A ∈ DegreeSix.GeneralTensor.integerDomain m T q r,
+                DegreeSix.GeneralTensor.norm (DegreeSix.GeneralTensor.integerToReal A) =
+                  DegreeSix.GeneralTensor.relaxedMinimum m T q r) ↔
+              DegreeSix.GeneralTensor.finiteGHIntegerCriterion m T r q)
+'DegreeSix.GeneralTensor.finite_gh_integer_attainment_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.finite_gh_integer_minimum_eq_iff : ∀ {m T r q : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      1 ≤ q →
+        0 < r →
+          r < m →
+            (DegreeSix.GeneralTensor.integerMinimum m T q r = DegreeSix.GeneralTensor.relaxedMinimum m T q r ↔
+              DegreeSix.GeneralTensor.finiteGHIntegerCriterion m T r q)
+'DegreeSix.GeneralTensor.finite_gh_integer_minimum_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.finite_gh_integer_gap_pos_iff : ∀ {m T r q : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      1 ≤ q →
+        0 < r →
+          r < m →
+            (0 < DegreeSix.GeneralTensor.integerMinimum m T q r - DegreeSix.GeneralTensor.relaxedMinimum m T q r ↔
+              ¬DegreeSix.GeneralTensor.finiteGHIntegerCriterion m T r q)
+'DegreeSix.GeneralTensor.finite_gh_integer_gap_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

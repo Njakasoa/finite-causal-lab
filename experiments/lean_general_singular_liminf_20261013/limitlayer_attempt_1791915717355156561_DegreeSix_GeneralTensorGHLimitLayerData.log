@@ -1,0 +1,116 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHLimitLayerData.lean:21:15: error: don't know how to synthesize implicit argument `a`
+  @Tendsto.sub ℝ ι PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instSub
+    IsTopologicalAddGroup.to_continuousSub (fun x => ?m.93 + ↑r * (↑(q x))⁻¹)
+    (fun n => ↑(finiteGHB m T r (q n)) / ↑(q n)) l (?m.93 + 0) (↑(layerRemainder m T r))
+    (Tendsto.add tendsto_const_nhds hrzero) hu
+context:
+ι : Type u_1
+l : Filter ι
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+q : ι → ℕ
+hq : Tendsto q l atTop
+hi : Tendsto (fun n => (↑(q n))⁻¹) l (𝓝 0)
+hu : Tendsto (fun n => ↑(finiteGHB m T r (q n)) / ↑(q n)) l (𝓝 ↑(layerRemainder m T r))
+hrzero : Tendsto (fun n => ↑r * (↑(q n))⁻¹) l (𝓝 0)
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHLimitLayerData.lean:21:15: error: don't know how to synthesize implicit argument `f`
+  @Tendsto.sub ℝ ι PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instSub
+    IsTopologicalAddGroup.to_continuousSub (fun x => ?m.93 + ↑r * (↑(q x))⁻¹)
+    (fun n => ↑(finiteGHB m T r (q n)) / ↑(q n)) l (?m.93 + 0) (↑(layerRemainder m T r))
+    (Tendsto.add tendsto_const_nhds hrzero) hu
+context:
+ι : Type u_1
+l : Filter ι
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+q : ι → ℕ
+hq : Tendsto q l atTop
+hi : Tendsto (fun n => (↑(q n))⁻¹) l (𝓝 0)
+hu : Tendsto (fun n => ↑(finiteGHB m T r (q n)) / ↑(q n)) l (𝓝 ↑(layerRemainder m T r))
+hrzero : Tendsto (fun n => ↑r * (↑(q n))⁻¹) l (𝓝 0)
+⊢ ι → ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHLimitLayerData.lean:21:16: error: don't know how to synthesize implicit argument `a`
+  @Tendsto.add ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instAdd
+    (IsTopologicalRing.toIsSemitopologicalRing ℝ).toContinuousAdd ι (fun x => ?m.93) (fun n => ↑r * (↑(q n))⁻¹) l ?m.93
+    0 tendsto_const_nhds hrzero
+context:
+ι : Type u_1
+l : Filter ι
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+q : ι → ℕ
+hq : Tendsto q l atTop
+hi : Tendsto (fun n => (↑(q n))⁻¹) l (𝓝 0)
+hu : Tendsto (fun n => ↑(finiteGHB m T r (q n)) / ↑(q n)) l (𝓝 ↑(layerRemainder m T r))
+hrzero : Tendsto (fun n => ↑r * (↑(q n))⁻¹) l (𝓝 0)
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHLimitLayerData.lean:21:16: error: don't know how to synthesize implicit argument `f`
+  @Tendsto.add ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instAdd
+    (IsTopologicalRing.toIsSemitopologicalRing ℝ).toContinuousAdd ι (fun x => ?m.93) (fun n => ↑r * (↑(q n))⁻¹) l ?m.93
+    0 tendsto_const_nhds hrzero
+context:
+ι : Type u_1
+l : Filter ι
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+q : ι → ℕ
+hq : Tendsto q l atTop
+hi : Tendsto (fun n => (↑(q n))⁻¹) l (𝓝 0)
+hu : Tendsto (fun n => ↑(finiteGHB m T r (q n)) / ↑(q n)) l (𝓝 ↑(layerRemainder m T r))
+hrzero : Tendsto (fun n => ↑r * (↑(q n))⁻¹) l (𝓝 0)
+⊢ ι → ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHLimitLayerData.lean:21:35: error: don't know how to synthesize placeholder
+context:
+ι : Type u_1
+l : Filter ι
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+q : ι → ℕ
+hq : Tendsto q l atTop
+hi : Tendsto (fun n => (↑(q n))⁻¹) l (𝓝 0)
+hu : Tendsto (fun n => ↑(finiteGHB m T r (q n)) / ↑(q n)) l (𝓝 ↑(layerRemainder m T r))
+hrzero : Tendsto (fun n => ↑r * (↑(q n))⁻¹) l (𝓝 0)
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHLimitLayerData.lean:21:7: error: failed to infer `have` declaration type
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHLimitLayerData.lean:16:50: error: unsolved goals
+ι : Type u_1
+l : Filter ι
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+q : ι → ℕ
+hq : Tendsto q l atTop
+hi : Tendsto (fun n => (↑(q n))⁻¹) l (𝓝 0)
+hu : Tendsto (fun n => ↑(finiteGHB m T r (q n)) / ↑(q n)) l (𝓝 ↑(layerRemainder m T r))
+hrzero : Tendsto (fun n => ↑r * (↑(q n))⁻¹) l (𝓝 0)
+⊢ Tendsto (fun n => ↑(finiteGHA m T r (q n)) / ↑(q n)) l (𝓝 (↑m - ↑(layerRemainder m T r)))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.

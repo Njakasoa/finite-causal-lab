@@ -1,0 +1,67 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHResidualNormBound.lean:405:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  relaxedMinimum m T q r
+in the target expression
+  finiteGHScalar m T r q z = norm C
+
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+high : Fin m → Bool
+hh : highSize high = r
+C : RealTensor m T
+hCeq : C = constantTwoLayer high (finiteGHK m T r q) ↑(finiteGHA m T r q) ↑(finiteGHB m T r q)
+hCmin : norm C = relaxedMinimum m T q r
+z : ℝ
+hz : 1 < z
+hvalue : relaxedMinimum m T q r = finiteGHScalar m T r q z
+hm0 : 0 < m
+hT0 : 0 < T
+hk : finiteGHK m T r q < T
+hlow : lowSize high = m - r
+hl : 0 < lowSize high
+hhpos : 0 < highSize high
+left✝³ : ∀ (e : Cell m T), 0 ≤ constantTwoLayer high (finiteGHK m T r q) (↑(finiteGHA m T r q)) (↑(finiteGHB m T r q)) e
+hma :
+  layerMass (constantTwoLayer high (finiteGHK m T r q) ↑(finiteGHA m T r q) ↑(finiteGHB m T r q)) high
+      (finiteGHK m T r q) =
+    ↑(finiteGHA m T r q)
+hmb :
+  layerMass (constantTwoLayer high (finiteGHK m T r q) ↑(finiteGHA m T r q) ↑(finiteGHB m T r q)) high
+      (finiteGHK m T r q + 1) =
+    ↑(finiteGHB m T r q)
+left✝² :
+  ∀ (t : Fin T) (i : Fin m),
+    high i ≠ true →
+      layerMargin (constantTwoLayer high (finiteGHK m T r q) ↑(finiteGHA m T r q) ↑(finiteGHB m T r q)) high
+          (finiteGHK m T r q) t i =
+        (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(lowSize high))
+left✝¹ :
+  ∀ (t : Fin T) (i : Fin m),
+    high i ≠ true →
+      layerMargin (constantTwoLayer high (finiteGHK m T r q) ↑(finiteGHA m T r q) ↑(finiteGHB m T r q)) high
+          (finiteGHK m T r q + 1) t i =
+        (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(lowSize high))
+left✝ :
+  ∀ (t : Fin T) (i : Fin m),
+    high i = true →
+      layerMargin (constantTwoLayer high (finiteGHK m T r q) ↑(finiteGHA m T r q) ↑(finiteGHB m T r q)) high
+          (finiteGHK m T r q) t i =
+        ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑(highSize high))
+right✝ :
+  ∀ (t : Fin T) (i : Fin m),
+    high i = true →
+      layerMargin (constantTwoLayer high (finiteGHK m T r q) ↑(finiteGHA m T r q) ↑(finiteGHB m T r q)) high
+          (finiteGHK m T r q + 1) t i =
+        (↑(finiteGHK m T r q) + 1) * ↑(finiteGHB m T r q) / (↑T * ↑(highSize high))
+hs :
+  ∀ (e : Cell m T),
+    highCount high e ≠ finiteGHK m T r q →
+      highCount high e ≠ finiteGHK m T r q + 1 →
+        constantTwoLayer high (finiteGHK m T r q) (↑(finiteGHA m T r q)) (↑(finiteGHB m T r q)) e = 0
+hsC : ∀ (e : Cell m T), highCount high e ≠ finiteGHK m T r q → highCount high e ≠ finiteGHK m T r q + 1 → C e = 0
+hmaC : layerMass C high (finiteGHK m T r q) = ↑(finiteGHA m T r q)
+hmbC : layerMass C high (finiteGHK m T r q + 1) = ↑(finiteGHB m T r q)
+⊢ finiteGHScalar m T r q z = norm C

@@ -1,0 +1,27 @@
+DegreeSix/GeneralPBCanonicalCP.lean:42:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, ↑↑(categorySide (g t i))
+in the target expression
+  ∑ i, ↑↑(canonicalSide g t i) = ↑r
+
+m T l r K J : ℕ
+g : Fin T → Fin m → Fin 4
+hg : ∀ (t : Fin T) (c : Fin 4), Partitions.count (g t) c = ↑(Canonical.categoryCount T l r K J t c)
+hj : ∀ (t : Fin T), Canonical.highMark T J t ≤ r
+t : Fin T
+⊢ ∑ i, ↑↑(canonicalSide g t i) = ↑r
+DegreeSix/GeneralPBCanonicalCP.lean:62:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, Canonical.categoryCharge fL fH (g t i)
+in the target expression
+  ∑ i, canonicalCharge fL fH g t i = 0
+
+m T l r K J : ℕ
+fL fH : ℝ
+hT : 0 < T
+hfL : 0 ≤ fL ∧ fL < 1
+hfH : 0 ≤ fH ∧ fH < 1
+hK : ↑K = ↑l * fL + ↑r * fH
+hJ : ↑J = ↑T * ↑r * fH
+g : Fin T → Fin m → Fin 4
+hg : ∀ (t : Fin T) (c : Fin 4), Partitions.count (g t) c = ↑(Canonical.categoryCount T l r K J t c)
+t : Fin T
+⊢ ∑ i, canonicalCharge fL fH g t i = 0

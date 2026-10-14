@@ -1,0 +1,148 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeBridge.lean:41:12: error: don't know how to synthesize implicit argument `b`
+  @Tendsto.add ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instAdd
+    (IsTopologicalRing.toIsSemitopologicalRing ℝ).toContinuousAdd ι (fun x => ?m.85)
+    (fun x => ?m.100 * ghAmplitudeRoot hm hT hr hrm (q x) ^ T) l ?m.85 (?m.100 * 1 ^ T) tendsto_const_nhds
+    (Tendsto.mul tendsto_const_nhds (Tendsto.pow hz T))
+context:
+ι : Type u_1
+l : Filter ι
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+q : ι → ℕ
+hq : Tendsto q l atTop
+hz : Tendsto (fun n => ghAmplitudeRoot hm hT hr hrm (q n)) l (𝓝 1)
+hmr : ↑(m - r) + ↑r = ↑m
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeBridge.lean:41:12: error: don't know how to synthesize implicit argument `a`
+  @Tendsto.add ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instAdd
+    (IsTopologicalRing.toIsSemitopologicalRing ℝ).toContinuousAdd ι (fun x => ?m.85)
+    (fun x => ?m.100 * ghAmplitudeRoot hm hT hr hrm (q x) ^ T) l ?m.85 (?m.100 * 1 ^ T) tendsto_const_nhds
+    (Tendsto.mul tendsto_const_nhds (Tendsto.pow hz T))
+context:
+ι : Type u_1
+l : Filter ι
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+q : ι → ℕ
+hq : Tendsto q l atTop
+hz : Tendsto (fun n => ghAmplitudeRoot hm hT hr hrm (q n)) l (𝓝 1)
+hmr : ↑(m - r) + ↑r = ↑m
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeBridge.lean:41:12: error: don't know how to synthesize implicit argument `g`
+  @Tendsto.add ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instAdd
+    (IsTopologicalRing.toIsSemitopologicalRing ℝ).toContinuousAdd ι (fun x => ?m.85)
+    (fun x => ?m.100 * ghAmplitudeRoot hm hT hr hrm (q x) ^ T) l ?m.85 (?m.100 * 1 ^ T) tendsto_const_nhds
+    (Tendsto.mul tendsto_const_nhds (Tendsto.pow hz T))
+context:
+ι : Type u_1
+l : Filter ι
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+q : ι → ℕ
+hq : Tendsto q l atTop
+hz : Tendsto (fun n => ghAmplitudeRoot hm hT hr hrm (q n)) l (𝓝 1)
+hmr : ↑(m - r) + ↑r = ↑m
+⊢ ι → ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeBridge.lean:41:12: error: don't know how to synthesize implicit argument `f`
+  @Tendsto.add ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instAdd
+    (IsTopologicalRing.toIsSemitopologicalRing ℝ).toContinuousAdd ι (fun x => ?m.85)
+    (fun x => ?m.100 * ghAmplitudeRoot hm hT hr hrm (q x) ^ T) l ?m.85 (?m.100 * 1 ^ T) tendsto_const_nhds
+    (Tendsto.mul tendsto_const_nhds (Tendsto.pow hz T))
+context:
+ι : Type u_1
+l : Filter ι
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+q : ι → ℕ
+hq : Tendsto q l atTop
+hz : Tendsto (fun n => ghAmplitudeRoot hm hT hr hrm (q n)) l (𝓝 1)
+hmr : ↑(m - r) + ↑r = ↑m
+⊢ ι → ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeBridge.lean:42:5: error: don't know how to synthesize implicit argument `a`
+  @Tendsto.mul ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instMul
+    instIsTopologicalRingReal.toContinuousMul ι (fun x => ?m.100) (fun x => ghAmplitudeRoot hm hT hr hrm (q x) ^ T) l
+    ?m.100 (1 ^ T) tendsto_const_nhds (Tendsto.pow hz T)
+context:
+ι : Type u_1
+l : Filter ι
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+q : ι → ℕ
+hq : Tendsto q l atTop
+hz : Tendsto (fun n => ghAmplitudeRoot hm hT hr hrm (q n)) l (𝓝 1)
+hmr : ↑(m - r) + ↑r = ↑m
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeBridge.lean:42:5: error: don't know how to synthesize implicit argument `f`
+  @Tendsto.mul ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.instMul
+    instIsTopologicalRingReal.toContinuousMul ι (fun x => ?m.100) (fun x => ghAmplitudeRoot hm hT hr hrm (q x) ^ T) l
+    ?m.100 (1 ^ T) tendsto_const_nhds (Tendsto.pow hz T)
+context:
+ι : Type u_1
+l : Filter ι
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+q : ι → ℕ
+hq : Tendsto q l atTop
+hz : Tendsto (fun n => ghAmplitudeRoot hm hT hr hrm (q n)) l (𝓝 1)
+hmr : ↑(m - r) + ↑r = ↑m
+⊢ ι → ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeBridge.lean:42:24: error: don't know how to synthesize placeholder
+context:
+ι : Type u_1
+l : Filter ι
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+q : ι → ℕ
+hq : Tendsto q l atTop
+hz : Tendsto (fun n => ghAmplitudeRoot hm hT hr hrm (q n)) l (𝓝 1)
+hmr : ↑(m - r) + ↑r = ↑m
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeBridge.lean:41:31: error: don't know how to synthesize placeholder
+context:
+ι : Type u_1
+l : Filter ι
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+q : ι → ℕ
+hq : Tendsto q l atTop
+hz : Tendsto (fun n => ghAmplitudeRoot hm hT hr hrm (q n)) l (𝓝 1)
+hmr : ↑(m - r) + ↑r = ↑m
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeBridge.lean:41:7: error: failed to infer `have` declaration type
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeBridge.lean:37:63: error: unsolved goals
+ι : Type u_1
+l : Filter ι
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+q : ι → ℕ
+hq : Tendsto q l atTop
+hz : Tendsto (fun n => ghAmplitudeRoot hm hT hr hrm (q n)) l (𝓝 1)
+hmr : ↑(m - r) + ↑r = ↑m
+⊢ Tendsto (fun n => ↑(m - r) + ↑r * ghAmplitudeRoot hm hT hr hrm (q n) ^ T) l (𝓝 ↑m)

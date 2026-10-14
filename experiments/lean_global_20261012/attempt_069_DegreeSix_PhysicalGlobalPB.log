@@ -1,0 +1,47 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PhysicalGlobalPB.lean:15:27: error(lean.unknownIdentifier): Unknown identifier `highIndicator`
+
+Note: It is not possible to treat `highIndicator` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PhysicalGlobalPB.lean:16:22: error(lean.unknownIdentifier): Unknown identifier `highIndicator`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PhysicalGlobalPB.lean:21:25: error(lean.unknownIdentifier): Unknown identifier `highIndicator`
+
+Note: It is not possible to treat `highIndicator` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PhysicalGlobalPB.lean:30:12: error: mod_cast has type
+  (fiber (physicalSide t) 0).card = 6
+but is expected to have type
+  count (physicalSide t) 0 = 6
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PhysicalGlobalPB.lean:30:34: error: mod_cast has type
+  (fiber (physicalSide t) 1).card = 10
+but is expected to have type
+  count (physicalSide t) 1 = 10
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PhysicalGlobalPB.lean:35:2: error: Tactic `generalize` failed: result is not type correct
+  ∀ (c : Fin 4), sideTarget l ⟨↑c / 2, ⋯⟩ = categoryTarget l c
+
+l : Fin 2
+t : Fin 3
+i : Labels
+⊢ sideTarget l ⟨↑(category t i) / 2, ⋯⟩ = categoryTarget l (category t i)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PhysicalGlobalPB.lean:45:41: error(lean.unknownIdentifier): Unknown identifier `relaxedDegree`
+
+Note: It is not possible to treat `relaxedDegree` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PhysicalGlobalPB.lean:46:22: error(lean.unknownIdentifier): Unknown identifier `relaxedDegree`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PhysicalGlobalPB.lean:70:23: error(lean.unknownIdentifier): Unknown identifier `highIndicator`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PhysicalGlobalPB.lean:71:12: error(lean.unknownIdentifier): Unknown identifier `relaxedDegree`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PhysicalGlobalPB.lean:72:29: error(lean.unknownIdentifier): Unknown identifier `highIndicator`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PhysicalGlobalPB.lean:99:18: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PhysicalGlobalPB.lean:74:8: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PhysicalGlobalPB.lean:123:52: error: unsolved goals
+θ : ℝ
+hθ : θ ∈ Set.Ioo lower upper
+hf : (Polynomial.aeval θ) thetaPoly = 0
+k : ℕ
+δ : Potential
+hδ : ProfileConditions (45 * k + 7) δ
+B : Weights
+hB : Feasible B
+D : Fin 3 × Labels → ℕ
+hd : ∀ (r : Fin 3 × Labels), D r ≤ 45 * k + 7 + ↑(physicalSide r.1 r.2)
+hrow : ∀ (t : Fin 3), ∑ i, D (t, i) = 90 * k + 4
+hhigh : (∑ t, ∑ i, if physicalSide t i = 1 then D (t, i) else 0) = 90 * k + 4
+hcharge : degreeCharge (referenceDegree k) physicalSide D = δ
+he : ↑(pencilEnergy θ) ≤ labeledEnergy B δ
+⊢ ↑(pencilEnergy θ) ≤ Coupling.energy B δ

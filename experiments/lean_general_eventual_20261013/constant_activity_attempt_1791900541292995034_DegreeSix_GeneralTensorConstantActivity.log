@@ -1,0 +1,23 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorConstantActivity.lean:42:47: warning: This simp argument is unused:
+  hne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [constantTwoLayer, constantLayer, he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorConstantActivity.lean:57:43: error: mod_cast has type
+  (0 : ℕ) < (layerCells high k).card
+but is expected to have type
+  (0 : ℝ) < ?m.96
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorConstantActivity.lean:58:8: error: mod_cast has type
+  (layerCells high k).card ≤ Fintype.card (Cell m T)
+but is expected to have type
+  ?m.96 ≤ ↑(Fintype.card (Cell m T))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorConstantActivity.lean:75:43: error: mod_cast has type
+  (0 : ℕ) < (layerCells high (k + 1)).card
+but is expected to have type
+  (0 : ℝ) < ?m.120
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorConstantActivity.lean:76:8: error: mod_cast has type
+  (layerCells high (k + 1)).card ≤ Fintype.card (Cell m T)
+but is expected to have type
+  ?m.120 ≤ ↑(Fintype.card (Cell m T))

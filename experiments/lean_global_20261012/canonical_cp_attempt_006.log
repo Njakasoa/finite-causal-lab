@@ -1,0 +1,27 @@
+DegreeSix/GeneralPBCanonicalCP.lean:82:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, if categorySide (g t i) = 1 then Canonical.categoryCharge fL fH (g t i) else 0
+in the target expression
+  (∑ i, if categorySide (g t i) = 1 then Canonical.categoryCharge fL fH (g t i) else 0) =
+    ↑(Canonical.highMark T J t) - ↑r * fH
+
+m T l r K J : ℕ
+fL fH : ℝ
+hT : 0 < T
+hJ : ↑J = ↑T * ↑r * fH
+hj : ∀ (t : Fin T), Canonical.highMark T J t ≤ r
+g : Fin T → Fin m → Fin 4
+hg : ∀ (t : Fin T) (c : Fin 4), Partitions.count (g t) c = ↑(Canonical.categoryCount T l r K J t c)
+t : Fin T
+⊢ (∑ i, if categorySide (g t i) = 1 then Canonical.categoryCharge fL fH (g t i) else 0) =
+    ↑(Canonical.highMark T J t) - ↑r * fH
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    instDecidableEqFin 2 (canonicalSide g t i) 1
+  has type
+    Decidable (canonicalSide g t i = 1)
+  but is expected to have type
+    Decidable (categorySide (g t i) = 1)
+  in the application
+    @ite ℝ (categorySide (g t i) = 1) (instDecidableEqFin 2 (canonicalSide g t i) 1)

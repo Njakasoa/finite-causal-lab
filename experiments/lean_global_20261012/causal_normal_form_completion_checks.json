@@ -1,0 +1,93 @@
+{
+  "status": "PASS_CURRENT_MILESTONE_INTEGRITY_GOAL_STILL_OPEN",
+  "verification": "experiments/lean_global_20261012/validation_020/verification.json",
+  "verification_sha256": "4ec742f5d8ae63b573b4fb1eb532f9163aa3b270aa328464bcd165c725f8087f",
+  "modules": 213,
+  "audited_declarations": 1157,
+  "new_theorems": 32,
+  "frozen_inputs": 322,
+  "previous_frozen_inputs": 307,
+  "protected_historical_files": 4976,
+  "referenced_evidence_files_unchanged": 869,
+  "resolved_historical_selectors": 11,
+  "scientific_claims_preserved": 262,
+  "old_formal_entries_preserved": 22,
+  "formal_entries_now": 23,
+  "manuscript_sha256_unchanged": "dc6887f4039cf09717bef408256824a7448a8dd63c74e3f31f52385af5dba2dd",
+  "pdf_sha256_unchanged": "fc20b411668baed787fb9f7f1685e5a433efdc2bb27287ee4cc767b8d06f3b12",
+  "base_commit_unchanged": "bc21ff368d744a3890b8d0074ed60391d2708aed",
+  "replay_batches": [
+    {
+      "modules": 50,
+      "elapsed_seconds": 375.42473867399895
+    },
+    {
+      "modules": 163,
+      "elapsed_seconds": 485.6030054319999
+    }
+  ],
+  "requirements_audit": [
+    {
+      "requirement": "PB global D6 against all explicit CP profiles",
+      "status": "COMPILED",
+      "evidence": "GlobalPBMain and PlanProfileConditions, replay020"
+    },
+    {
+      "requirement": "Global closed-domain curvature and universal integer norm gap C0/q^3",
+      "status": "COMPILED",
+      "evidence": "TensorGlobalCurvature and TensorIntegerNormUpper, replay020"
+    },
+    {
+      "requirement": "Actual D6 minimum limit on the whole class q=7 mod45 and degree six",
+      "status": "COMPILED",
+      "evidence": "IntegerMinimumLimit, replay020"
+    },
+    {
+      "requirement": "Tensor inverse-cube limits and causal semantic foundation",
+      "status": "COMPILED",
+      "evidence": "TensorInverseCubeLimits and CausalD6Contract, replay020"
+    },
+    {
+      "requirement": "Common behavioral table mixture, arbitrary independent measurable seed and deterministic worst-case attainment",
+      "status": "COMPILED",
+      "evidence": "CausalPolicyMixture through CausalDeterministicReduction, replay020"
+    },
+    {
+      "requirement": "Simultaneous causal constant-action normal form, zero-mass/empty-block pruning and necessary D6 calendar success guarantee",
+      "status": "COMPILED",
+      "evidence": "CausalConstantExecution through CausalD6NormalForm, replay020"
+    },
+    {
+      "requirement": "Natural calendar tensors of exact mass and realization of every D6 integer tensor with full label multiplicity",
+      "status": "COMPILED",
+      "evidence": "CausalCalendarTensor and CausalCalendarRealization, replay020"
+    },
+    {
+      "requirement": "Spectral success including singular supports, controlled action transport and equality with actual tensor minimum",
+      "status": "OPEN",
+      "evidence": "No equality theorem; explicit false coverage flags retained"
+    },
+    {
+      "requirement": "Explicit derivatives/Hessian, third-derivative bounds and other arithmetic/rigidity consequences",
+      "status": "OPEN",
+      "evidence": "hessian_formalization_requirements_20261013.md; exact polynomial limits do not establish derivative identities"
+    },
+    {
+      "requirement": "All 262 historical claims, general IG formats and archived counterexamples",
+      "status": "OPEN",
+      "evidence": "Historical inventories are references, not exhaustive compiled proof coverage"
+    }
+  ],
+  "goal_complete": false,
+  "causal_constant_action_normal_form_formalized": true,
+  "every_d6_integer_tensor_calendar_realization_formalized": true,
+  "causal_operational_spectral_reduction_formalized": false,
+  "no_commit": true,
+  "no_publication": true,
+  "additional_evidence_sha256": {
+    "experiments/lean_global_20261012/causal_normal_form_preflight.json": "7f93768ae160cf81d1a0424e31c71ca4094b08e33be960d129cfa169f5043cf0",
+    "experiments/lean_global_20261012/causal_normal_form_construction_review.md": "b993d7a0377ef4e496bb5f9cdb64aa825d1f94b128b7783f11c7ecf42b0d6f5b",
+    "experiments/lean_global_20261012/causal_normal_form_next_steps.md": "a8c5418e6695bf1df358d3ec8c23c15314a55ae5bbcd62d41bd7df1aa3150706",
+    "experiments/lean_global_20261012/causal_spectral_requirements_20261013.md": "d01559f894d0678ac3ca0472c7eed04d051d9c395cceccc33e4f294fb64f583c"
+  }
+}

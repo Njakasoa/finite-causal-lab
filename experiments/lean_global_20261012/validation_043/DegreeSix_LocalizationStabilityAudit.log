@@ -1,0 +1,249 @@
+DegreeSix.Tensor.curved_tangent_localization : ∀ (y g p : DegreeSix.Coupling.Potential) (L G c : ℝ),
+  0 < c →
+    (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), |g r i| ≤ G) →
+      ∀ {v : ℝ},
+        L ≤ v →
+          v + c * DegreeSix.Tensor.squaredDisplacement p y ≤
+              L + ∑ r, ∑ i, g r i * DegreeSix.Tensor.cubicDisplacement p y r i →
+            DegreeSix.Tensor.squaredDisplacement p y ≤ 48 * G ^ 2 / c ^ 2
+DegreeSix.Tensor.displacement_coordinate_le : ∀ (p y : DegreeSix.Coupling.Potential) (r : Fin 3)
+  (i : DegreeSix.Coupling.Labels),
+  DegreeSix.Tensor.cubicDisplacement p y r i ^ 2 ≤ DegreeSix.Tensor.squaredDisplacement p y
+@DegreeSix.Tensor.displacement_forces_interior : ∀ {t : ℝ},
+  1 ≤ t →
+    t ≤ 7 / 6 →
+      ∀ (p : DegreeSix.Coupling.Potential),
+        DegreeSix.Tensor.squaredDisplacement p (DegreeSix.Tensor.normalizedReference t) < 1 / 4096 →
+          ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 1 / 64 < p r i ^ 3
+DegreeSix.Tensor.central_reference_localization : ∀ (q : ℕ),
+  6 ≤ q →
+    ∀ (B : DegreeSix.Coupling.Weights),
+      (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B l i j k) →
+        (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), ¬DegreeSix.Coupling.allowed l i j k → B l i j k = 0) →
+          (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+              DegreeSix.Coupling.margin B 0 r i + DegreeSix.Coupling.margin B 1 r i =
+                ↑q + ↑(DegreeSix.Coupling.highIndicator r i)) →
+            ∀ {κ R : ℝ},
+              0 < κ →
+                0 ≤ R →
+                  (∀ (e : DegreeSix.Tensor.Cell),
+                      DegreeSix.Tensor.centralCell e → κ * ↑q ≤ DegreeSix.Tensor.mergedTensor B e) →
+                    (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                        |DegreeSix.Coupling.margin B 0 r i - DegreeSix.Coupling.relaxedDegree (↑q) r i| ≤ R) →
+                      ∀ {p : DegreeSix.Coupling.Potential},
+                        p ∈ DegreeSix.Tensor.unitDomain →
+                          DegreeSix.Tensor.relaxedMinimum q ≤
+                              DegreeSix.Tensor.evaluate (DegreeSix.Tensor.mergedTensor B) p →
+                            DegreeSix.Tensor.squaredDisplacement p
+                                (DegreeSix.Tensor.normalizedReference (DegreeSix.Tensor.scalarParameter q)) ≤
+                              DegreeSix.Tensor.localizationConstant κ R / ↑q ^ 4
+DegreeSix.Tensor.central_maximizer_localization : ∀ (q : ℕ),
+  6 ≤ q →
+    ∀ (B : DegreeSix.Coupling.Weights),
+      (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B l i j k) →
+        (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), ¬DegreeSix.Coupling.allowed l i j k → B l i j k = 0) →
+          (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+              DegreeSix.Coupling.margin B 0 r i + DegreeSix.Coupling.margin B 1 r i =
+                ↑q + ↑(DegreeSix.Coupling.highIndicator r i)) →
+            ∀ {κ R : ℝ},
+              0 < κ →
+                0 ≤ R →
+                  (∀ (e : DegreeSix.Tensor.Cell),
+                      DegreeSix.Tensor.centralCell e → κ * ↑q ≤ DegreeSix.Tensor.mergedTensor B e) →
+                    (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                        |DegreeSix.Coupling.margin B 0 r i - DegreeSix.Coupling.relaxedDegree (↑q) r i| ≤ R) →
+                      ∀ {p : DegreeSix.Coupling.Potential},
+                        p ∈ DegreeSix.Tensor.unitDomain →
+                          DegreeSix.Tensor.evaluate (DegreeSix.Tensor.mergedTensor B) p =
+                              DegreeSix.Tensor.norm (DegreeSix.Tensor.mergedTensor B) →
+                            DegreeSix.Tensor.squaredDisplacement p
+                                (DegreeSix.Tensor.normalizedReference (DegreeSix.Tensor.scalarParameter q)) ≤
+                              DegreeSix.Tensor.localizationConstant κ R / ↑q ^ 4
+DegreeSix.Tensor.scalar_reference_offset_identity : ∀ (q t : ℝ),
+  DegreeSix.Tensor.scalarNumerator q t - (q + 5 / 8) * DegreeSix.Tensor.scalarDenominator t =
+    -2 * q * (t - 1) ^ 2 * (5 * t + 3) + (t - 1) * (-25 * t ^ 2 + 55 * t + 15) / 4
+@DegreeSix.Tensor.scalar_quotient_mean_upper : ∀ {q t : ℝ},
+  0 ≤ q → 1 ≤ t → t ≤ 2 → DegreeSix.Tensor.scalarQuotient q t ≤ q + 5 / 8 + 2 * (t - 1)
+DegreeSix.Tensor.relaxed_minimum_mean_bounds : ∀ (q : ℕ),
+  6 ≤ q →
+    0 ≤ DegreeSix.Tensor.relaxedMinimum q - (↑q + 5 / 8) ∧ DegreeSix.Tensor.relaxedMinimum q - (↑q + 5 / 8) ≤ 2 / ↑q
+DegreeSix.Tensor.scalar_parameter_tends_to_one : Filter.Tendsto DegreeSix.Tensor.scalarParameter Filter.atTop (nhds 1)
+DegreeSix.Tensor.scalar_scaled_mean_offset_identity : ∀ (q t : ℝ),
+  0 ≤ t →
+    q * (DegreeSix.Tensor.scalarQuotient q t - (q + 5 / 8)) =
+      (-2 * (q * (t - 1)) ^ 2 * (5 * t + 3) + q * (t - 1) * (-25 * t ^ 2 + 55 * t + 15) / 4) /
+        DegreeSix.Tensor.scalarDenominator t
+DegreeSix.Tensor.relaxed_minimum_scaled_mean_limit : Filter.Tendsto
+  (fun q => ↑q * (DegreeSix.Tensor.relaxedMinimum q - (↑q + 5 / 8))) Filter.atTop (nhds (2025 / 16384))
+DegreeSix.Tensor.unit_mass_coordinate_bounds : ∀ (u : DegreeSix.Coupling.Labels → ℝ),
+  (∀ (i : DegreeSix.Coupling.Labels), 0 ≤ u i) → ∑ i, u i = 1 → ∀ (i : DegreeSix.Coupling.Labels), 0 ≤ u i ∧ u i ≤ 1
+DegreeSix.Tensor.margin_deviation_sum : ∀ (u : DegreeSix.Coupling.Labels → ℝ),
+  ∑ i, u i = 1 → ∑ i, DegreeSix.Tensor.marginDeviation u i = 0
+DegreeSix.Tensor.margin_variance_bounds : ∀ (u : DegreeSix.Coupling.Labels → ℝ),
+  (∀ (i : DegreeSix.Coupling.Labels), 0 ≤ u i) →
+    ∑ i, u i = 1 → 0 ≤ DegreeSix.Tensor.marginVariance u ∧ DegreeSix.Tensor.marginVariance u ≤ 16
+DegreeSix.Tensor.margin_trial_positive : ∀ (u : DegreeSix.Coupling.Labels → ℝ),
+  (∀ (i : DegreeSix.Coupling.Labels), 0 ≤ u i) → ∀ (i : DegreeSix.Coupling.Labels), 0 < DegreeSix.Tensor.marginTrial u i
+DegreeSix.Tensor.margin_trial_cube_sum : ∀ (u : DegreeSix.Coupling.Labels → ℝ),
+  ∑ i, u i = 1 →
+    ∑ i, DegreeSix.Tensor.marginTrial u i ^ 3 =
+      16 + 3 * DegreeSix.Tensor.marginVariance u + ∑ i, DegreeSix.Tensor.marginDeviation u i ^ 3
+DegreeSix.Tensor.margin_trial_cube_upper : ∀ (u : DegreeSix.Coupling.Labels → ℝ),
+  (∀ (i : DegreeSix.Coupling.Labels), 0 ≤ u i) →
+    ∑ i, u i = 1 → ∑ i, DegreeSix.Tensor.marginTrial u i ^ 3 ≤ 16 + 4 * DegreeSix.Tensor.marginVariance u
+DegreeSix.Tensor.margin_trial_weighted_sum : ∀ (u : DegreeSix.Coupling.Labels → ℝ),
+  ∑ i, u i = 1 → ∑ i, u i * DegreeSix.Tensor.marginTrial u i = 1 + DegreeSix.Tensor.marginVariance u
+DegreeSix.Tensor.margin_trial_polynomial_bound : ∀ (u : DegreeSix.Coupling.Labels → ℝ),
+  (∀ (i : DegreeSix.Coupling.Labels), 0 ≤ u i) →
+    ∑ i, u i = 1 →
+      (1 / 16 + DegreeSix.Tensor.marginVariance u / 32) ^ 3 * 256 * ∑ i, DegreeSix.Tensor.marginTrial u i ^ 3 ≤
+        (1 + DegreeSix.Tensor.marginVariance u) ^ 3
+DegreeSix.Tensor.vector_cube_mass_positive : ∀ (v : DegreeSix.Coupling.Labels → ℝ),
+  (∀ (i : DegreeSix.Coupling.Labels), 0 < v i) → 0 < DegreeSix.Tensor.vectorCubeMass v
+DegreeSix.Tensor.vector_cube_normalizer_positive : ∀ (v : DegreeSix.Coupling.Labels → ℝ),
+  (∀ (i : DegreeSix.Coupling.Labels), 0 < v i) → 0 < DegreeSix.Tensor.vectorCubeNormalizer v
+DegreeSix.Tensor.vector_cube_normalizer_cube : ∀ (v : DegreeSix.Coupling.Labels → ℝ),
+  (∀ (i : DegreeSix.Coupling.Labels), 0 < v i) →
+    DegreeSix.Tensor.vectorCubeNormalizer v ^ 3 = 1 / DegreeSix.Tensor.vectorCubeMass v
+DegreeSix.Tensor.uniform_cube_normalizer_cube : DegreeSix.Tensor.cubeNormalizer 1 ^ 3 = 1 / 16
+DegreeSix.Tensor.one_mode_profile_mem : ∀ (r : Fin 3) (v : DegreeSix.Coupling.Labels → ℝ),
+  (∀ (i : DegreeSix.Coupling.Labels), 0 < v i) → DegreeSix.Tensor.oneModeProfile r v ∈ DegreeSix.Tensor.unitDomain
+DegreeSix.Tensor.one_mode_cell_product : ∀ (r : Fin 3) (v : DegreeSix.Coupling.Labels → ℝ) (e : DegreeSix.Tensor.Cell),
+  DegreeSix.Tensor.oneModeProfile r v 0 e.1 * DegreeSix.Tensor.oneModeProfile r v 1 e.2.1 *
+      DegreeSix.Tensor.oneModeProfile r v 2 e.2.2 =
+    DegreeSix.Tensor.cubeNormalizer 1 ^ 2 * DegreeSix.Tensor.vectorCubeNormalizer v *
+      v (DegreeSix.Tensor.coordinate e r)
+DegreeSix.Tensor.evaluate_one_mode : ∀ (A : DegreeSix.Tensor.RealTensor) (r : Fin 3)
+  (v : DegreeSix.Coupling.Labels → ℝ),
+  DegreeSix.Tensor.evaluate A (DegreeSix.Tensor.oneModeProfile r v) =
+    DegreeSix.Tensor.cubeNormalizer 1 ^ 2 * DegreeSix.Tensor.vectorCubeNormalizer v *
+      ∑ i, DegreeSix.Tensor.margin A r i * v i
+DegreeSix.Tensor.evaluate_one_mode_cube : ∀ (A : DegreeSix.Tensor.RealTensor) (r : Fin 3)
+  (v : DegreeSix.Coupling.Labels → ℝ),
+  (∀ (i : DegreeSix.Coupling.Labels), 0 < v i) →
+    DegreeSix.Tensor.evaluate A (DegreeSix.Tensor.oneModeProfile r v) ^ 3 =
+      (∑ i, DegreeSix.Tensor.margin A r i * v i) ^ 3 / (256 * DegreeSix.Tensor.vectorCubeMass v)
+@DegreeSix.Tensor.norm_margin_variance_lower : ∀ {A : DegreeSix.Tensor.RealTensor},
+  (∀ (e : DegreeSix.Tensor.Cell), 0 ≤ A e) →
+    ∀ {n : ℝ},
+      0 < n →
+        DegreeSix.Tensor.mass A = n →
+          ∀ (r : Fin 3),
+            n / 16 + (n * DegreeSix.Tensor.marginVariance fun i => DegreeSix.Tensor.margin A r i / n) / 32 ≤
+              DegreeSix.Tensor.norm A
+DegreeSix.Tensor.margin_variance_rescaling : ∀ (A : DegreeSix.Tensor.RealTensor) {n : ℝ},
+  n ≠ 0 →
+    ∀ (r : Fin 3),
+      ∑ i, (DegreeSix.Tensor.margin A r i - n / 16) ^ 2 =
+        n ^ 2 * DegreeSix.Tensor.marginVariance fun i => DegreeSix.Tensor.margin A r i / n
+@DegreeSix.Tensor.margin_variance_norm_control : ∀ {A : DegreeSix.Tensor.RealTensor},
+  (∀ (e : DegreeSix.Tensor.Cell), 0 ≤ A e) →
+    ∀ {n : ℝ},
+      0 < n →
+        DegreeSix.Tensor.mass A = n →
+          ∀ (r : Fin 3), ∑ i, (DegreeSix.Tensor.margin A r i - n / 16) ^ 2 ≤ 32 * n * (DegreeSix.Tensor.norm A - n / 16)
+DegreeSix.Tensor.integer_mass_real : ∀ (q : ℕ) {A : DegreeSix.Tensor.IntegerTensor},
+  A ∈ DegreeSix.Tensor.integerDomain q → DegreeSix.Tensor.mass (DegreeSix.Tensor.castTensor A) = 16 * ↑q + 10
+DegreeSix.Tensor.degree_offset_variance_identity : ∀ (d : DegreeSix.Coupling.Labels → ℝ) (q : ℝ),
+  ∑ i, d i = 16 * q + 10 → ∑ i, (d i - q) ^ 2 = ∑ i, (d i - (q + 5 / 8)) ^ 2 + 25 / 4
+DegreeSix.Tensor.near_integer_margin_offsets : ∀ (K : ℝ),
+  0 ≤ K →
+    ∀ (q : ℕ),
+      6 ≤ q →
+        ∀ {A : DegreeSix.Tensor.IntegerTensor},
+          A ∈ DegreeSix.Tensor.integerDomain q →
+            DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor A) - DegreeSix.Tensor.relaxedMinimum q ≤ K / ↑q ^ 3 →
+              ∀ (r : Fin 3),
+                ∑ i, (↑(DegreeSix.Tensor.naturalMargin A r i) - ↑q) ^ 2 ≤ DegreeSix.Tensor.marginOffsetSquareBound K
+DegreeSix.Tensor.integer_minimizer_margin_offsets : ∀ (q : ℕ),
+  7200 ≤ q →
+    ∀ {A : DegreeSix.Tensor.IntegerTensor},
+      A ∈ DegreeSix.Tensor.integerDomain q →
+        DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor A) = DegreeSix.Tensor.integerMinimum q →
+          ∀ (r : Fin 3),
+            ∑ i, (↑(DegreeSix.Tensor.naturalMargin A r i) - ↑q) ^ 2 ≤
+              DegreeSix.Tensor.marginOffsetSquareBound DegreeSix.Tensor.integerGapConstant
+DegreeSix.Tensor.near_margin_offset_family_finite : ∀ (K : ℝ), (DegreeSix.Tensor.nearMarginOffsetFamily K).Finite
+DegreeSix.Tensor.near_integer_margin_offsets_mem : ∀ (K : ℝ),
+  0 ≤ K →
+    ∀ (q : ℕ),
+      6 ≤ q →
+        ∀ {A : DegreeSix.Tensor.IntegerTensor},
+          A ∈ DegreeSix.Tensor.integerDomain q →
+            DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor A) - DegreeSix.Tensor.relaxedMinimum q ≤ K / ↑q ^ 3 →
+              DegreeSix.Tensor.integerMarginOffsets q A ∈ DegreeSix.Tensor.nearMarginOffsetFamily K
+DegreeSix.Tensor.integer_minimizer_margin_offsets_mem : ∀ (q : ℕ),
+  7200 ≤ q →
+    ∀ {A : DegreeSix.Tensor.IntegerTensor},
+      A ∈ DegreeSix.Tensor.integerDomain q →
+        DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor A) = DegreeSix.Tensor.integerMinimum q →
+          DegreeSix.Tensor.integerMarginOffsets q A ∈
+            DegreeSix.Tensor.nearMarginOffsetFamily DegreeSix.Tensor.integerGapConstant
+DegreeSix.Tensor.positive_limit_central_lower : ∀ (A : ℕ → DegreeSix.Tensor.RealTensor)
+  (B : DegreeSix.Tensor.RealTensor),
+  (∀ (e : DegreeSix.Tensor.Cell), Filter.Tendsto (fun q => A q e / ↑q) Filter.atTop (nhds (B e))) →
+    (∀ (e : DegreeSix.Tensor.Cell), DegreeSix.Tensor.centralCell e → 0 < B e) →
+      ∃ κ,
+        0 < κ ∧
+          ∀ᶠ (q : ℕ) in Filter.atTop, ∀ (e : DegreeSix.Tensor.Cell), DegreeSix.Tensor.centralCell e → κ * ↑q ≤ A q e
+DegreeSix.Tensor.positive_sequence_maximizers_interior : ∀ (B : ℕ → DegreeSix.Coupling.Weights)
+  (Ainf : DegreeSix.Tensor.RealTensor),
+  (∀ (e : DegreeSix.Tensor.Cell),
+      Filter.Tendsto (fun q => DegreeSix.Tensor.mergedTensor (B q) e / ↑q) Filter.atTop (nhds (Ainf e))) →
+    (∀ (e : DegreeSix.Tensor.Cell), DegreeSix.Tensor.centralCell e → 0 < Ainf e) →
+      (∀ᶠ (q : ℕ) in Filter.atTop, ∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B q l i j k) →
+        (∀ᶠ (q : ℕ) in Filter.atTop,
+            ∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels), ¬DegreeSix.Coupling.allowed l i j k → B q l i j k = 0) →
+          (∀ᶠ (q : ℕ) in Filter.atTop,
+              ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                DegreeSix.Coupling.margin (B q) 0 r i + DegreeSix.Coupling.margin (B q) 1 r i =
+                  ↑q + ↑(DegreeSix.Coupling.highIndicator r i)) →
+            ∀ {R : ℝ},
+              0 ≤ R →
+                (∀ᶠ (q : ℕ) in Filter.atTop,
+                    ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                      |DegreeSix.Coupling.margin (B q) 0 r i - DegreeSix.Coupling.relaxedDegree (↑q) r i| ≤ R) →
+                  ∀ᶠ (q : ℕ) in Filter.atTop,
+                    ∀ p ∈ DegreeSix.Tensor.unitDomain,
+                      DegreeSix.Tensor.evaluate (DegreeSix.Tensor.mergedTensor (B q)) p =
+                          DegreeSix.Tensor.norm (DegreeSix.Tensor.mergedTensor (B q)) →
+                        ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 1 / 64 < p r i ^ 3 ∧ p r i ^ 3 ≤ 1
+'DegreeSix.Tensor.curved_tangent_localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.displacement_coordinate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.displacement_forces_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.central_reference_localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.central_maximizer_localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_reference_offset_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_quotient_mean_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.relaxed_minimum_mean_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_parameter_tends_to_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_scaled_mean_offset_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.relaxed_minimum_scaled_mean_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.unit_mass_coordinate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.margin_deviation_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.margin_variance_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.margin_trial_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.margin_trial_cube_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.margin_trial_cube_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.margin_trial_weighted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.margin_trial_polynomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.vector_cube_mass_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.vector_cube_normalizer_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.vector_cube_normalizer_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.uniform_cube_normalizer_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.one_mode_profile_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.one_mode_cell_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.evaluate_one_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.evaluate_one_mode_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.norm_margin_variance_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.margin_variance_rescaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.margin_variance_norm_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.integer_mass_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.degree_offset_variance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.near_integer_margin_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.integer_minimizer_margin_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.near_margin_offset_family_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.near_integer_margin_offsets_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.integer_minimizer_margin_offsets_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.positive_limit_central_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.positive_sequence_maximizers_interior' depends on axioms: [propext, Classical.choice, Quot.sound]

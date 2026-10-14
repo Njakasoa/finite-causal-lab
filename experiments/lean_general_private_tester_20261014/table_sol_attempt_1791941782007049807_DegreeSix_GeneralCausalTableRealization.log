@@ -1,0 +1,22 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableRealization.lean:24:25: error: Application type mismatch: The argument
+  h
+has type
+  History A O k
+but is expected to have type
+  (i : Fin k) → ?m.21 i.castSucc
+in the application
+  Fin.snoc_castSucc ?m.22 h
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableRealization.lean:30:51: error: Application type mismatch: The argument
+  h
+has type
+  History A O k
+but is expected to have type
+  (i : Fin ↑(Fin.last k)) → ?m.17 i.castSucc
+in the application
+  Fin.snoc_castSucc ?m.18 h
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableRealization.lean:164:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralCausal.realizationWeight_deterministic_eq_indicator`:
+  [Fintype O]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype O] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

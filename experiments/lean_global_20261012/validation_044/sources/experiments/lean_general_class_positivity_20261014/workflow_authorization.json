@@ -1,0 +1,38 @@
+{
+  "status": "ROOT_ACCEPTED_REVIEWED_LOCAL_GENERATION_SCOPE_AND_REPLAY",
+  "basis": [
+    "final_research_review.md",
+    "workflow_scripts_independent_review.md",
+    "class_zero_recovery_independent_review.md",
+    "kernel_pseudoinverse_independent_review.md",
+    "class_positivity_inverse_power_independent_review.md"
+  ],
+  "workflow_files": {
+    "generate_audit.py": {
+      "independently_reviewed_closed_gate_sha256": "5e750c83f3efc9c12a25e28df7c56e414e442b8e26f88affc7be3adc57ab5772",
+      "authorized_sha256": "633bbc2c37e109cd0ce11492e50808f7092e77f7640972eef4cee41a4b965dc4",
+      "only_changed_fields": [
+        "GENERATION_AUTHORIZED"
+      ]
+    },
+    "prepare_scope.py": {
+      "independently_reviewed_closed_gate_sha256": "24c7bf8c9008a915c85ae02287abadb81fc6e2b852b78c27dd934440f2860902",
+      "authorized_sha256": "448198fb0780a178bcf76fb7a1b1d6c1f16c09b441ef4810f18534eb3ef3b4e7",
+      "only_changed_fields": [
+        "SCOPE_FREEZE_AUTHORIZED"
+      ]
+    },
+    "verify.py": {
+      "independently_reviewed_closed_gate_sha256": "234bd933a8e2817c1df604c43c12e441e206c511e89b78babff65185afddec00",
+      "authorized_sha256": "5a00ac0148515bad0fb48e4f2e591d1147d32bb2cd5f9030206ef390393b5af7",
+      "only_changed_fields": [
+        "FREEZE_AUTHORIZED",
+        "REPLAY_AUTHORIZED",
+        "FINAL_SCOPE_CLAIMS_CONFIRMED"
+      ]
+    }
+  },
+  "goal_complete": false,
+  "registry_mutation_authorized_only_after_global_replay_and_check": true,
+  "external_publication": false
+}

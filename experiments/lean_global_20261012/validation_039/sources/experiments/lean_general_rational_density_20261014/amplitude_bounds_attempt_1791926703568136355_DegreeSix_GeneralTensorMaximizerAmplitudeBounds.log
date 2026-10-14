@@ -1,0 +1,30 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorMaximizerAmplitudeBounds.lean:57:59: error: Application type mismatch: The argument
+  hm
+has type
+  |x / y - 1| * y ^ T ≤ |x ^ T - y ^ T|
+but is expected to have type
+  y ^ T * |x / y - 1| ≤ ?m.251
+in the application
+  LE.le.trans hfloor' hm
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorMaximizerAmplitudeBounds.lean:111:4: error: linarith failed to find a contradiction
+m T q : ℕ
+hq : 0 < q
+x y : Potential m T
+hyunit : y ∈ unitDomain m T
+D : ℝ
+hD : 0 ≤ D
+hsmall : 2 * D ≤ ↑q ^ 2
+hclose : ∀ (t : Fin T) (i : Fin m), ↑q ^ 2 * |x t i / y t i - 1| ≤ D
+hq0 : 0 < ↑q
+hq2 : 0 < ↑q ^ 2
+hr : ∀ (t : Fin T) (i : Fin m), |x t i / y t i - 1| ≤ D / ↑q ^ 2
+havg : ∀ (t : Fin T), |amplitudeModeAverage x y t - 1| ≤ D / ↑q ^ 2
+hhalf : D / ↑q ^ 2 ≤ 1 / 2
+hs : ∀ (t : Fin T), 1 / 2 ≤ amplitudeModeAverage x y t
+t : Fin T
+i : Fin m
+hspos : 0 < amplitudeModeAverage x y t
+ht : |x t i / y t i - amplitudeModeAverage x y t| ≤ |x t i / y t i - 1| + |amplitudeModeAverage x y t - 1|
+a✝ : 2 * D / ↑q ^ 2 < |x t i / y t i - amplitudeModeAverage x y t|
+⊢ False
+failed

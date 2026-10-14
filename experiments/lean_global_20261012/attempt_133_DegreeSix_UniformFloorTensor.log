@@ -1,0 +1,132 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:17:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (allowed l i j k)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:20:15: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (allowed l e.1 e.2.1 e.2.2)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:39:96: error: unsolved goals
+q : ℕ
+e : Cell
+⊢ ∑ x, ↑sorry = ∑ l, sorry
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:41:24: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:41:49: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:42:4: warning: This simp argument is unused:
+  Nat.cast_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [castTensor, floorTensor, mergedTensor, floorWeights, Nat.cast_sum, Nat.cast_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:42:17: warning: This simp argument is unused:
+  Nat.cast_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [castTensor, floorTensor, mergedTensor, floorWeights, Nat.cast_sum, Nat.cast_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:48:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (allowed l i j k)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:50:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (allowed l i j k)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:84:2: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal
+
+Hint: Use `set_option trace.split.failure true` to display additional diagnostic information
+
+q : ℕ
+l : Fin 2
+i j k : Labels
+⊢ 0 ≤ sorry
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:87:58: error: unsolved goals
+q : ℕ
+l : Fin 2
+i j k : Labels
+ha : ¬allowed l i j k
+⊢ sorry = 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:88:13: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:88:26: warning: This simp argument is unused:
+  ha
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [floorWeights, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:88:29: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [floorWeights, ha]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:92:8: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:101:4: warning: Unused tactic linter: `rw [ite_eq_left ha]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:102:4: warning: Unused tactic linter: `fin_cases l` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:103:4: warning: Unused tactic linter: `·
+  norm_num only [Fin.zero_eta, Fin.isValue, ite_true] at hu ⊢
+  have he : uniformCoupling 0 i j k = 1 / 540 := by linarith
+  rw [he]
+  norm_num only [floorCounts, ite_true]
+  linarith` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:108:4: warning: Unused tactic linter: `·
+  norm_num only [Fin.isValue, Fin.reduceEq, ite_false] at hu ⊢
+  have he : uniformCoupling 1 i j k = 7 / 900 := by linarith
+  rw [he]
+  norm_num only [floorCounts, Fin.reduceEq, ite_false]
+  linarith` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:102:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:103:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:108:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:117:8: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:118:34: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:122:2: warning: Unused tactic linter: `rw [ite_eq_left ha, div_le_iff₀ (by norm_num : (0 : ℝ) < 7200)]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:123:2: warning: Unused tactic linter: `fin_cases l` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:124:2: warning: Unused tactic linter: `·
+  norm_num only [floorCounts, ite_true]
+  exact_mod_cast hp.1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:126:2: warning: Unused tactic linter: `·
+  norm_num only [floorCounts, Fin.reduceEq, ite_false]
+  exact_mod_cast hp.2` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:122:37: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:123:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:124:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:126:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`

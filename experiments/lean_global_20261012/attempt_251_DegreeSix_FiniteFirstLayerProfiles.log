@@ -1,0 +1,27 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/FiniteFirstLayerProfiles.lean:30:4: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/FiniteFirstLayerProfiles.lean:33:4: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/FiniteFirstLayerProfiles.lean:62:4: error: Type mismatch
+  h
+has type
+  2025 * firstLayerProfile q A v.1 v.2 ^ 2 ≤ 2025 * firstLayerSquareBound K
+but is expected to have type
+  firstLayerProfile q A v.1 v.2 ^ 2 ≤ firstLayerSquareBound K
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/FiniteFirstLayerProfiles.lean:64:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(scaledFirstLayerProfile ?q ?A (?r, ?i))
+in the target expression
+  (fun z r i => ↑(z (r, i)) / 45) (scaledFirstLayerProfile q A) r i = firstLayerProfile q A r i
+
+case refine_2
+K : ℝ
+q : ℕ
+A : IntegerTensor
+hbound : ∀ (r : Fin 3) (i : Labels), firstLayerProfile q A r i ^ 2 ≤ firstLayerSquareBound K
+r : Fin 3
+i : Labels
+⊢ (fun z r i => ↑(z (r, i)) / 45) (scaledFirstLayerProfile q A) r i = firstLayerProfile q A r i

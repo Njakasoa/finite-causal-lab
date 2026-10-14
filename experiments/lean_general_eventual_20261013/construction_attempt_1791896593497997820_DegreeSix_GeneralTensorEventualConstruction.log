@@ -1,0 +1,54 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:706:51: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 1
+  b ≥ 1
+  a ≥ 0
+where
+ a := ↑j * ↑N
+ b := ↑(GeneralCP.tensorMass A)
+ c := ↑s.card
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:748:2: error: unsolved goals
+case refine_2
+m T N j L : ℕ
+side : Fin T → Fin m → Fin 2
+d : Fin T → Fin m → ℕ
+hN : 0 < N
+hrow : ∀ (t : Fin T), ∑ i, d t i = N
+hMoment : GeneralCP.highMoment side d = j * N
+hL : L ≤ N
+hdegree : ∀ (e : Cell m T), GeneralCP.highWeight side e = j → ∀ (t : Fin T), L ≤ d t (e t)
+s : Finset (Cell m T) := {e | GeneralCP.highWeight side e = j}
+hM : 0 < s.card
+hMreal : ↑s.card ≠ 0
+P : IntegerTensor m T
+hPmass : GeneralCP.tensorMass P = {e | GeneralCP.highWeight side e = j}.card * N
+hPsupport : GeneralCP.layerSupported side j P
+hPmargin : ∀ (t : Fin T) (i : Fin m), GeneralCP.tensorMargin P t i = {e | GeneralCP.highWeight side e = j}.card * d t i
+hPcell : ∀ e ∈ {e | GeneralCP.highWeight side e = j}, L ≤ P e
+C : RealTensor m T := fun e => ↑(P e) / ↑s.card
+hcast : ∑ e, ↑(P e) = ↑(GeneralCP.tensorMass P)
+⊢ ↑{e | GeneralCP.highWeight side e = j}.card = ↑s.card
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:756:2: error: unsolved goals
+case refine_3
+m T N j L : ℕ
+side : Fin T → Fin m → Fin 2
+d : Fin T → Fin m → ℕ
+hN : 0 < N
+hrow : ∀ (t : Fin T), ∑ i, d t i = N
+hMoment : GeneralCP.highMoment side d = j * N
+hL : L ≤ N
+hdegree : ∀ (e : Cell m T), GeneralCP.highWeight side e = j → ∀ (t : Fin T), L ≤ d t (e t)
+s : Finset (Cell m T) := {e | GeneralCP.highWeight side e = j}
+hM : 0 < s.card
+hMreal : ↑s.card ≠ 0
+P : IntegerTensor m T
+hPmass : GeneralCP.tensorMass P = {e | GeneralCP.highWeight side e = j}.card * N
+hPsupport : GeneralCP.layerSupported side j P
+hPmargin : ∀ (t : Fin T) (i : Fin m), GeneralCP.tensorMargin P t i = {e | GeneralCP.highWeight side e = j}.card * d t i
+hPcell : ∀ e ∈ {e | GeneralCP.highWeight side e = j}, L ≤ P e
+C : RealTensor m T := fun e => ↑(P e) / ↑s.card
+t : Fin T
+i : Fin m
+hsum : (∑ e, if e t = i then ↑(P e) / ↑s.card else 0) = (∑ e, if e t = i then ↑(P e) else 0) / ↑s.card
+hcast : (∑ e, if e t = i then ↑(P e) else 0) = ↑(GeneralCP.tensorMargin P t i)
+⊢ ↑{e | GeneralCP.highWeight side e = j}.card * ↑(d t i) = ↑(d t i) * ↑s.card

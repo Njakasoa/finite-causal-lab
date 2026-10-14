@@ -1,0 +1,1132 @@
+@DegreeSix.GeneralCausal.calendar_success_nonnegative : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} [inst : Fintype L]
+  (f : DegreeSix.GeneralCausal.Calendar T L S) (b : DegreeSix.GeneralCausal.CalendarEmissions T L S) (i : L),
+  0 ≤ DegreeSix.GeneralCausal.calendarSuccess f b i
+'DegreeSix.GeneralCausal.calendar_success_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.tv_le_one_sub_of_domination : ∀ {α : Type u_1} [inst : Fintype α]
+  (d e : DegreeSix.Causal.Distribution α) (R : ℝ),
+  0 ≤ R → R ≤ 1 → (∀ (x : α), R * e.weight x ≤ d.weight x) → DegreeSix.Causal.tv d e ≤ 1 - R
+'DegreeSix.GeneralCausal.tv_le_one_sub_of_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.common_mixture_domination : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α]
+  [inst_1 : Fintype β] (ρ : DegreeSix.Causal.Distribution α) (F G : α → DegreeSix.Causal.Distribution β) (R : ℝ),
+  (∀ (i : α) (x : β), R * (G i).weight x ≤ (F i).weight x) →
+    ∀ (x : β), R * (DegreeSix.Causal.bind ρ G).weight x ≤ (DegreeSix.Causal.bind ρ F).weight x
+'DegreeSix.GeneralCausal.common_mixture_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.common_action_domination : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α]
+  [inst_1 : Fintype β] (π : DegreeSix.Causal.Distribution α) (K J : α → DegreeSix.Causal.Distribution β) (R : ℝ),
+  (∀ (a : α) (x : β), R * (J a).weight x ≤ (K a).weight x) →
+    ∀ (x : β), R * (DegreeSix.Causal.bind π J).weight x ≤ (DegreeSix.Causal.bind π K).weight x
+'DegreeSix.GeneralCausal.common_action_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.prefixLaw_zero : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O] (M : DegreeSix.GeneralCausal.Machine T L S A O)
+  (π : DegreeSix.GeneralCausal.Policy T A O) (i : L) (hk : 0 ≤ T),
+  DegreeSix.GeneralCausal.prefixLaw M π i 0 hk = DegreeSix.GeneralCausal.initialLaw M i
+'DegreeSix.GeneralCausal.prefixLaw_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.prefixLaw_succ : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O] (M : DegreeSix.GeneralCausal.Machine T L S A O)
+  (π : DegreeSix.GeneralCausal.Policy T A O) (i : L) (k : ℕ) (hk : k + 1 ≤ T),
+  DegreeSix.GeneralCausal.prefixLaw M π i (k + 1) hk =
+    DegreeSix.Causal.bind (DegreeSix.GeneralCausal.prefixLaw M π i k ⋯) (DegreeSix.GeneralCausal.advance M π ⟨k, ⋯⟩)
+'DegreeSix.GeneralCausal.prefixLaw_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.ideal_deterministic_prefix : ∀ {T : ℕ} {L : Type u_1} {A : Type u_2} {O : Type u_3}
+  [inst : Fintype L] [inst_1 : Fintype A] [inst_2 : Fintype O] (response : L → A → O)
+  (π : DegreeSix.GeneralCausal.DeterministicPolicy T A O) (i : L) (k : ℕ) (hk : k ≤ T),
+  DegreeSix.GeneralCausal.prefixLaw (DegreeSix.GeneralCausal.idealMachine response)
+      (DegreeSix.GeneralCausal.deterministicPolicy π) i k hk =
+    DegreeSix.Causal.pure (DegreeSix.GeneralCausal.idealHistory response π i k hk, i)
+'DegreeSix.GeneralCausal.ideal_deterministic_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.ideal_deterministic_transcript : ∀ {T : ℕ} {L : Type u_1} {A : Type u_2} {O : Type u_3}
+  [inst : Fintype L] [inst_1 : Fintype A] [inst_2 : Fintype O] (response : L → A → O)
+  (π : DegreeSix.GeneralCausal.DeterministicPolicy T A O) (i : L),
+  DegreeSix.GeneralCausal.transcriptLaw (DegreeSix.GeneralCausal.idealMachine response)
+      (DegreeSix.GeneralCausal.deterministicPolicy π) i =
+    DegreeSix.Causal.pure (DegreeSix.GeneralCausal.idealTranscript response π i)
+'DegreeSix.GeneralCausal.ideal_deterministic_transcript' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.transcript_law_normalized : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O]
+  (M : DegreeSix.GeneralCausal.Machine T L S A O) (π : DegreeSix.GeneralCausal.Policy T A O) (i : L),
+  ∑ h, (DegreeSix.GeneralCausal.transcriptLaw M π i).weight h = 1
+'DegreeSix.GeneralCausal.transcript_law_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.transcript_law_nonnegative : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O]
+  (M : DegreeSix.GeneralCausal.Machine T L S A O) (π : DegreeSix.GeneralCausal.Policy T A O) (i : L)
+  (h : DegreeSix.GeneralCausal.History A O T), 0 ≤ (DegreeSix.GeneralCausal.transcriptLaw M π i).weight h
+'DegreeSix.GeneralCausal.transcript_law_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.deterministic_error_is_failure : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] [inst_3 : Fintype O]
+  (M : DegreeSix.GeneralCausal.Machine T L S A O) (response : L → A → O)
+  (π : DegreeSix.GeneralCausal.DeterministicPolicy T A O) (i : L),
+  DegreeSix.Causal.tv (DegreeSix.GeneralCausal.transcriptLaw M (DegreeSix.GeneralCausal.deterministicPolicy π) i)
+      (DegreeSix.GeneralCausal.transcriptLaw (DegreeSix.GeneralCausal.idealMachine response)
+        (DegreeSix.GeneralCausal.deterministicPolicy π) i) =
+    1 -
+      (DegreeSix.GeneralCausal.transcriptLaw M (DegreeSix.GeneralCausal.deterministicPolicy π) i).weight
+        (DegreeSix.GeneralCausal.idealTranscript response π i)
+'DegreeSix.GeneralCausal.deterministic_error_is_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.preparation_error_bound : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] [inst_3 : Fintype O]
+  (M : DegreeSix.GeneralCausal.Machine T L S A O) (response : L → A → O) (π : DegreeSix.GeneralCausal.Policy T A O)
+  {R : ℝ},
+  (∀ (i : L),
+      DegreeSix.Causal.tv (DegreeSix.GeneralCausal.transcriptLaw M π i)
+          (DegreeSix.GeneralCausal.transcriptLaw (DegreeSix.GeneralCausal.idealMachine response) π i) ≤
+        R) →
+    ∀ (ρ : DegreeSix.Causal.Distribution L),
+      DegreeSix.Causal.tv (DegreeSix.GeneralCausal.preparationLaw M π ρ)
+          (DegreeSix.GeneralCausal.preparationLaw (DegreeSix.GeneralCausal.idealMachine response) π ρ) ≤
+        R
+'DegreeSix.GeneralCausal.preparation_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.to_from_d6_tensor : ∀ {R : Type u_1} (A : DegreeSix.Tensor.Cell → R),
+  DegreeSix.GeneralTensor.toD6Tensor (DegreeSix.GeneralTensor.fromD6Tensor A) = A
+'DegreeSix.GeneralTensor.to_from_d6_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.from_to_d6_tensor : ∀ {R : Type u_1} (A : DegreeSix.GeneralTensor.Cell 16 3 → R),
+  DegreeSix.GeneralTensor.fromD6Tensor (DegreeSix.GeneralTensor.toD6Tensor A) = A
+'DegreeSix.GeneralTensor.from_to_d6_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.d6_sum_identification : ∀ {R : Type u_1} [inst : AddCommMonoid R]
+  (A : DegreeSix.GeneralTensor.Cell 16 3 → R), ∑ e, A e = ∑ e, DegreeSix.GeneralTensor.toD6Tensor A e
+'DegreeSix.GeneralTensor.d6_sum_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.d6_unit_domain_identification : DegreeSix.GeneralTensor.unitDomain 16 3 =
+  DegreeSix.Tensor.unitDomain
+'DegreeSix.GeneralTensor.d6_unit_domain_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.d6_evaluate_identification : ∀ (A : DegreeSix.GeneralTensor.RealTensor 16 3)
+  (p : DegreeSix.GeneralTensor.Potential 16 3),
+  DegreeSix.GeneralTensor.evaluate A p = DegreeSix.Tensor.evaluate (DegreeSix.GeneralTensor.toD6Tensor A) p
+'DegreeSix.GeneralTensor.d6_evaluate_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.d6_norm_identification : ∀ (A : DegreeSix.GeneralTensor.RealTensor 16 3),
+  DegreeSix.GeneralTensor.norm A = DegreeSix.Tensor.norm (DegreeSix.GeneralTensor.toD6Tensor A)
+'DegreeSix.GeneralTensor.d6_norm_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.d6_integer_to_real_identification : ∀ (A : DegreeSix.GeneralTensor.IntegerTensor 16 3),
+  DegreeSix.GeneralTensor.toD6Tensor (DegreeSix.GeneralTensor.integerToReal A) =
+    DegreeSix.Tensor.castTensor (DegreeSix.GeneralTensor.toD6Tensor A)
+'DegreeSix.GeneralTensor.d6_integer_to_real_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.d6_integer_norm_identification : ∀ (A : DegreeSix.GeneralTensor.IntegerTensor 16 3),
+  DegreeSix.GeneralTensor.norm (DegreeSix.GeneralTensor.integerToReal A) =
+    DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor (DegreeSix.GeneralTensor.toD6Tensor A))
+'DegreeSix.GeneralTensor.d6_integer_norm_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.d6_integer_domain_identification : ∀ (q : ℕ) (A : DegreeSix.GeneralTensor.IntegerTensor 16 3),
+  A ∈ DegreeSix.GeneralTensor.integerDomain 16 3 q 10 ↔
+    DegreeSix.GeneralTensor.toD6Tensor A ∈ DegreeSix.Tensor.integerDomain q
+'DegreeSix.GeneralTensor.d6_integer_domain_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.d6_integer_value_set_identification : ∀ (q : ℕ),
+  (fun A => DegreeSix.GeneralTensor.norm (DegreeSix.GeneralTensor.integerToReal A)) ''
+      DegreeSix.GeneralTensor.integerDomain 16 3 q 10 =
+    (fun A => DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor A)) '' DegreeSix.Tensor.integerDomain q
+'DegreeSix.GeneralTensor.d6_integer_value_set_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.d6_integer_minimum_identification : ∀ (q : ℕ),
+  DegreeSix.GeneralTensor.integerMinimum 16 3 q 10 = DegreeSix.Tensor.integerMinimum q
+'DegreeSix.GeneralTensor.d6_integer_minimum_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.d6_mass_identification : ∀ (A : DegreeSix.GeneralTensor.RealTensor 16 3),
+  DegreeSix.GeneralTensor.mass A = DegreeSix.Tensor.mass (DegreeSix.GeneralTensor.toD6Tensor A)
+'DegreeSix.GeneralTensor.d6_mass_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.d6_margin_identification : ∀ (A : DegreeSix.GeneralTensor.RealTensor 16 3) (t : Fin 3)
+  (i : Fin 16),
+  DegreeSix.GeneralTensor.margin A t i = DegreeSix.Tensor.margin (DegreeSix.GeneralTensor.toD6Tensor A) t i
+'DegreeSix.GeneralTensor.d6_margin_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.d6_tensor_nonnegative_identification : ∀ (A : DegreeSix.GeneralTensor.RealTensor 16 3),
+  (∀ (e : DegreeSix.GeneralTensor.Cell 16 3), 0 ≤ A e) ↔
+    ∀ (e : DegreeSix.Tensor.Cell), 0 ≤ DegreeSix.GeneralTensor.toD6Tensor A e
+'DegreeSix.GeneralTensor.d6_tensor_nonnegative_identification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.GeneralTensor.d6_relaxed_domain_identification : ∀ (q : ℕ) (A : DegreeSix.GeneralTensor.RealTensor 16 3),
+  A ∈ DegreeSix.GeneralTensor.relaxedDomain 16 3 q 10 ↔
+    DegreeSix.GeneralTensor.toD6Tensor A ∈ DegreeSix.Tensor.relaxedDomain q
+'DegreeSix.GeneralTensor.d6_relaxed_domain_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.d6_relaxed_value_set_identification : ∀ (q : ℕ),
+  DegreeSix.GeneralTensor.norm '' DegreeSix.GeneralTensor.relaxedDomain 16 3 q 10 =
+    DegreeSix.Tensor.norm '' DegreeSix.Tensor.relaxedDomain q
+'DegreeSix.GeneralTensor.d6_relaxed_value_set_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.d6_relaxed_minimum_identification : ∀ (q : ℕ),
+  DegreeSix.GeneralTensor.relaxedMinimum 16 3 q 10 = DegreeSix.Tensor.relaxedMinimum q
+'DegreeSix.GeneralTensor.d6_relaxed_minimum_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.d6_relaxed_minimum_eq_scalar_reference : ∀ (q : ℕ),
+  6 ≤ q → DegreeSix.GeneralTensor.relaxedMinimum 16 3 q 10 = DegreeSix.Tensor.scalarReference q
+'DegreeSix.GeneralTensor.d6_relaxed_minimum_eq_scalar_reference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.GeneralTensor.d6_finite_gh_masses : ∀ (q : ℕ),
+  6 ≤ q →
+    DegreeSix.GeneralTensor.finiteGHK 16 3 10 q = 1 ∧
+      DegreeSix.GeneralTensor.finiteGHA 16 3 10 q = 2 * q - 10 ∧
+        DegreeSix.GeneralTensor.finiteGHB 16 3 10 q = 14 * q + 20
+'DegreeSix.GeneralTensor.d6_finite_gh_masses' depends on axioms: [propext, Quot.sound]
+DegreeSix.GeneralTensor.d6_finite_gh_scalar_identification : ∀ (q : ℕ),
+  6 ≤ q → ∀ (z : ℝ), DegreeSix.GeneralTensor.finiteGHScalar 16 3 10 q z = DegreeSix.Tensor.scalarQuotient (↑q) z
+'DegreeSix.GeneralTensor.d6_finite_gh_scalar_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.d6_scalar_slope_identification : DegreeSix.GeneralTensor.scalarRootSlope 16 3 10 =
+  DegreeSix.Coupling.scalarSlope
+'DegreeSix.GeneralTensor.d6_scalar_slope_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.d6_energy_gamma_normalization : DegreeSix.GeneralTensor.scalarRootSlope 16 3 10 ^ 2 / 32 =
+  DegreeSix.Coupling.gamma
+'DegreeSix.GeneralTensor.d6_energy_gamma_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.tensor_mass : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L]
+  (f : DegreeSix.GeneralCausal.Calendar T L (Fin m)), ∑ e, DegreeSix.GeneralCausal.tensorNat f e = Fintype.card L
+'DegreeSix.GeneralCausal.tensor_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.tensor_sum : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L]
+  (f : DegreeSix.GeneralCausal.Calendar T L (Fin m)) (w : DegreeSix.GeneralTensor.Cell m T → ℝ),
+  ∑ e, DegreeSix.GeneralCausal.tensor f e * w e = ∑ i, w (DegreeSix.GeneralCausal.calendarCell f i)
+'DegreeSix.GeneralCausal.tensor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.tensor_real_mass : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L]
+  (f : DegreeSix.GeneralCausal.Calendar T L (Fin m)), ∑ e, DegreeSix.GeneralCausal.tensor f e = ↑(Fintype.card L)
+'DegreeSix.GeneralCausal.tensor_real_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.tensor_nonnegative : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L]
+  (f : DegreeSix.GeneralCausal.Calendar T L (Fin m)) (e : DegreeSix.GeneralTensor.Cell m T),
+  0 ≤ DegreeSix.GeneralCausal.tensor f e
+'DegreeSix.GeneralCausal.tensor_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.calendar_evaluate : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L]
+  (f : DegreeSix.GeneralCausal.Calendar T L (Fin m)) (p : DegreeSix.GeneralTensor.Potential m T),
+  DegreeSix.GeneralTensor.evaluate (DegreeSix.GeneralCausal.tensor f) p = ∑ i, ∏ t, p t (f t i)
+'DegreeSix.GeneralCausal.calendar_evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.cell_profile_mem : ∀ {m T : ℕ},
+  0 < T →
+    ∀ (e : DegreeSix.GeneralTensor.Cell m T),
+      DegreeSix.GeneralCausal.cellProfile e ∈ DegreeSix.GeneralTensor.unitDomain m T
+'DegreeSix.GeneralCausal.cell_profile_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.evaluate_cell_profile : ∀ {m T : ℕ} (A : DegreeSix.GeneralTensor.RealTensor m T)
+  (e : DegreeSix.GeneralTensor.Cell m T),
+  DegreeSix.GeneralTensor.evaluate A (DegreeSix.GeneralCausal.cellProfile e) = A e
+'DegreeSix.GeneralCausal.evaluate_cell_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.cell_le_tensor_norm : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (A : DegreeSix.GeneralTensor.RealTensor m T) (e : DegreeSix.GeneralTensor.Cell m T),
+        A e ≤ DegreeSix.GeneralTensor.norm A
+'DegreeSix.GeneralCausal.cell_le_tensor_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.tensor_norm_positive_of_cell : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (A : DegreeSix.GeneralTensor.RealTensor m T) (e : DegreeSix.GeneralTensor.Cell m T),
+        0 < A e → 0 < DegreeSix.GeneralTensor.norm A
+'DegreeSix.GeneralCausal.tensor_norm_positive_of_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.calendar_tensor_occupied_cell_positive : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L]
+  (f : DegreeSix.GeneralCausal.Calendar T L (Fin m)) (i : L),
+  0 < DegreeSix.GeneralCausal.tensor f (DegreeSix.GeneralCausal.calendarCell f i)
+'DegreeSix.GeneralCausal.calendar_tensor_occupied_cell_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.calendar_tensor_norm_positive : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L] [Nonempty L],
+  0 < m →
+    0 < T →
+      ∀ (f : DegreeSix.GeneralCausal.Calendar T L (Fin m)),
+        0 < DegreeSix.GeneralTensor.norm (DegreeSix.GeneralCausal.tensor f)
+'DegreeSix.GeneralCausal.calendar_tensor_norm_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.emission_law_weight : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype O] (M : DegreeSix.GeneralCausal.Machine T L S A O) (a : A) (t : Fin T) (s : S)
+  (y : O), (DegreeSix.GeneralCausal.emissionLaw M a t s).weight y = ∑ s', (M.transition t s a).weight (y, s')
+'DegreeSix.GeneralCausal.emission_law_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.constant_suffix_nonnegative : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype S] [inst_1 : Fintype O] (M : DegreeSix.GeneralCausal.Machine T L S A O) (a : A) (y : O)
+  (ts : List (Fin T)) (s : S), 0 ≤ DegreeSix.GeneralCausal.constantSuffix M a y ts s
+'DegreeSix.GeneralCausal.constant_suffix_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.constant_success_nonnegative : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype S] [inst_1 : Fintype O] (M : DegreeSix.GeneralCausal.Machine T L S A O) (a : A) (i : L)
+  (y : O), 0 ≤ DegreeSix.GeneralCausal.constantSuccessProbability M a i y
+'DegreeSix.GeneralCausal.constant_success_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.constant_suffix_le_product : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype S] [inst_1 : Fintype O] (M : DegreeSix.GeneralCausal.Machine T L S A O) (a : A) (y : O)
+  (B : Fin T → ℝ),
+  (∀ (t : Fin T), 0 ≤ B t) →
+    (∀ (t : Fin T) (s : S), (DegreeSix.GeneralCausal.emissionLaw M a t s).weight y ≤ B t) →
+      ∀ (ts : List (Fin T)) (s : S), DegreeSix.GeneralCausal.constantSuffix M a y ts s ≤ (List.map B ts).prod
+'DegreeSix.GeneralCausal.constant_suffix_le_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.constant_success_le_product : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype S] [inst_1 : Fintype O] (M : DegreeSix.GeneralCausal.Machine T L S A O) (a : A) (i : L)
+  (y : O) (B : Fin T → ℝ),
+  (∀ (t : Fin T), 0 ≤ B t) →
+    (∀ (t : Fin T) (s : S), (DegreeSix.GeneralCausal.emissionLaw M a t s).weight y ≤ B t) →
+      DegreeSix.GeneralCausal.constantSuccessProbability M a i y ≤ ∏ t, B t
+'DegreeSix.GeneralCausal.constant_success_le_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.emission_max_exists : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype O] [Nonempty S] (M : DegreeSix.GeneralCausal.Machine T L S A O) (a : A)
+  (t : Fin T) (y : O),
+  ∃ s,
+    ∀ (s' : S),
+      (DegreeSix.GeneralCausal.emissionLaw M a t s').weight y ≤ (DegreeSix.GeneralCausal.emissionLaw M a t s).weight y
+'DegreeSix.GeneralCausal.emission_max_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.emission_le_best : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype O] [inst_2 : Nonempty S] (M : DegreeSix.GeneralCausal.Machine T L S A O) (a : A)
+  (t : Fin T) (s : S) (y : O),
+  (DegreeSix.GeneralCausal.emissionLaw M a t s).weight y ≤
+    (DegreeSix.GeneralCausal.emissionLaw M a t (DegreeSix.GeneralCausal.bestEmissionState M a t y)).weight y
+'DegreeSix.GeneralCausal.emission_le_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.best_emission_bounds : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype O] [inst_2 : Nonempty S] (M : DegreeSix.GeneralCausal.Machine T L S A O) (a : A)
+  (t : Fin T) (y : O),
+  0 ≤ DegreeSix.GeneralCausal.bestEmission M a t y ∧ DegreeSix.GeneralCausal.bestEmission M a t y ≤ 1
+'DegreeSix.GeneralCausal.best_emission_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.constant_probability_le_emission_product : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2}
+  {A : Type u_3} {O : Type u_4} [inst : Fintype S] [inst_1 : Fintype O] [inst_2 : Nonempty S]
+  (M : DegreeSix.GeneralCausal.Machine T L S A O) (a : A) (i : L) (y : O),
+  DegreeSix.GeneralCausal.constantSuccessProbability M a i y ≤ ∏ t, DegreeSix.GeneralCausal.bestEmission M a t y
+'DegreeSix.GeneralCausal.constant_probability_le_emission_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.error_bounds : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3} [inst : Fintype L]
+  [inst_1 : Fintype S] [inst_2 : Fintype A] (response : L → A → L) (M : DegreeSix.GeneralCausal.Machine T L S A L)
+  (π : DegreeSix.GeneralCausal.Policy T A L) (i : L),
+  0 ≤ DegreeSix.GeneralCausal.error response M π i ∧ DegreeSix.GeneralCausal.error response M π i ≤ 1
+'DegreeSix.GeneralCausal.error_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.error_le_worst_case : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3} [inst : Fintype L]
+  [inst_1 : Fintype S] [inst_2 : Fintype A] (response : L → A → L) (M : DegreeSix.GeneralCausal.Machine T L S A L)
+  (π : DegreeSix.GeneralCausal.Policy T A L) (i : L),
+  DegreeSix.GeneralCausal.error response M π i ≤ DegreeSix.GeneralCausal.worstCaseError response M
+'DegreeSix.GeneralCausal.error_le_worst_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.worst_case_error_bounds : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] (response : L → A → L)
+  (M : DegreeSix.GeneralCausal.Machine T L S A L) (a₀ : A) (i₀ : L),
+  0 ≤ DegreeSix.GeneralCausal.worstCaseError response M ∧ DegreeSix.GeneralCausal.worstCaseError response M ≤ 1
+'DegreeSix.GeneralCausal.worst_case_error_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.minimax_error_bounds : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] (response : L → A → L) (a₀ : A) (i₀ : L) (s₀ : S),
+  0 ≤ DegreeSix.GeneralCausal.minimaxError response ∧ DegreeSix.GeneralCausal.minimaxError response ≤ 1
+'DegreeSix.GeneralCausal.minimax_error_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.preparation_error_le_worst : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] (response : L → A → L)
+  (M : DegreeSix.GeneralCausal.Machine T L S A L) (π : DegreeSix.GeneralCausal.Policy T A L)
+  (ρ : DegreeSix.Causal.Distribution L),
+  DegreeSix.Causal.tv (DegreeSix.GeneralCausal.preparationLaw M π ρ)
+      (DegreeSix.GeneralCausal.preparationLaw (DegreeSix.GeneralCausal.idealMachine response) π ρ) ≤
+    DegreeSix.GeneralCausal.worstCaseError response M
+'DegreeSix.GeneralCausal.preparation_error_le_worst' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.realized_calendar_cell : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L]
+  (A : DegreeSix.GeneralTensor.IntegerTensor m T) (hA : ∑ e, A e = Fintype.card L) (i : L),
+  DegreeSix.GeneralCausal.calendarCell (DegreeSix.GeneralCausal.realizedCalendar A hA) i =
+    ((DegreeSix.GeneralCausal.calendarAllocation A hA) i).fst
+'DegreeSix.GeneralCausal.realized_calendar_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.realized_calendar_tensorNat : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L]
+  (A : DegreeSix.GeneralTensor.IntegerTensor m T) (hA : ∑ e, A e = Fintype.card L),
+  DegreeSix.GeneralCausal.tensorNat (DegreeSix.GeneralCausal.realizedCalendar A hA) = A
+'DegreeSix.GeneralCausal.realized_calendar_tensorNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.realized_calendar_tensor : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L]
+  (A : DegreeSix.GeneralTensor.IntegerTensor m T) (hA : ∑ e, A e = Fintype.card L),
+  DegreeSix.GeneralCausal.tensor (DegreeSix.GeneralCausal.realizedCalendar A hA) =
+    DegreeSix.GeneralTensor.integerToReal A
+'DegreeSix.GeneralCausal.realized_calendar_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.tensor_iff_calendar : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L]
+  (A : DegreeSix.GeneralTensor.IntegerTensor m T),
+  ∑ e, A e = Fintype.card L ↔ ∃ f, DegreeSix.GeneralCausal.tensorNat f = A
+'DegreeSix.GeneralCausal.tensor_iff_calendar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.tensor_mass_n_iff_calendar : ∀ {m T : ℕ} (n : ℕ)
+  (A : DegreeSix.GeneralTensor.IntegerTensor m T), ∑ e, A e = n ↔ ∃ f, DegreeSix.GeneralCausal.tensorNat f = A
+'DegreeSix.GeneralCausal.tensor_mass_n_iff_calendar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.calendar_tensor_mem_integerDomain : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L] {q r : ℕ}
+  (f : DegreeSix.GeneralCausal.Calendar T L (Fin m)),
+  Fintype.card L = m * q + r → DegreeSix.GeneralCausal.tensorNat f ∈ DegreeSix.GeneralTensor.integerDomain m T q r
+'DegreeSix.GeneralCausal.calendar_tensor_mem_integerDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.integer_domain_iff_calendar : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L] {q r : ℕ}
+  (A : DegreeSix.GeneralTensor.IntegerTensor m T),
+  Fintype.card L = m * q + r →
+    (A ∈ DegreeSix.GeneralTensor.integerDomain m T q r ↔ ∃ f, DegreeSix.GeneralCausal.tensorNat f = A)
+'DegreeSix.GeneralCausal.integer_domain_iff_calendar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.calendar_incidence_amgm : ∀ {T : ℕ},
+  0 < T →
+    ∀ (u x : Fin T → ℝ),
+      (∀ (t : Fin T), 0 ≤ u t) →
+        (∀ (t : Fin T), 0 ≤ x t) → ∀ (r : ℝ), 0 ≤ r → r ^ T ≤ ∏ t, u t → ↑T * r * ∏ t, x t ≤ ∑ t, u t * x t ^ T
+'DegreeSix.GeneralCausal.calendar_incidence_amgm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.calendar_mode_weighted_sum_le_one : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L]
+  (f : DegreeSix.GeneralCausal.Calendar T L (Fin m)) (b : DegreeSix.GeneralCausal.CalendarEmissions T L (Fin m)),
+  ∀ p ∈ DegreeSix.GeneralTensor.unitDomain m T, ∀ (t : Fin T), ∑ i, (b t (f t i)).weight i * p t (f t i) ^ T ≤ 1
+'DegreeSix.GeneralCausal.calendar_mode_weighted_sum_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.calendar_spectral_bound : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L],
+  0 < m →
+    0 < T →
+      ∀ (f : DegreeSix.GeneralCausal.Calendar T L (Fin m)) (b : DegreeSix.GeneralCausal.CalendarEmissions T L (Fin m))
+        (r : ℝ),
+        0 ≤ r →
+          (∀ (i : L), r ^ T ≤ DegreeSix.GeneralCausal.calendarSuccess f b i) →
+            r * DegreeSix.GeneralTensor.norm (DegreeSix.GeneralCausal.tensor f) ≤ 1
+'DegreeSix.GeneralCausal.calendar_spectral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.calendar_success_le_inverse_norm_power : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L]
+  [Nonempty L],
+  0 < m →
+    0 < T →
+      ∀ (f : DegreeSix.GeneralCausal.Calendar T L (Fin m)) (b : DegreeSix.GeneralCausal.CalendarEmissions T L (Fin m))
+        (s : ℝ),
+        0 ≤ s →
+          (∀ (i : L), s ≤ DegreeSix.GeneralCausal.calendarSuccess f b i) →
+            s ≤ 1 / DegreeSix.GeneralTensor.norm (DegreeSix.GeneralCausal.tensor f) ^ T
+'DegreeSix.GeneralCausal.calendar_success_le_inverse_norm_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.prefix_times_ofFn : ∀ {T : ℕ} (k : ℕ) (hk : k ≤ T),
+  DegreeSix.GeneralCausal.prefixTimes k hk = List.ofFn fun j => ⟨↑j, ⋯⟩
+'DegreeSix.GeneralCausal.prefix_times_ofFn' depends on axioms: [propext, Quot.sound]
+@DegreeSix.GeneralCausal.prefix_times_full : ∀ {T : ℕ}, DegreeSix.GeneralCausal.prefixTimes T ⋯ = List.finRange T
+'DegreeSix.GeneralCausal.prefix_times_full' depends on axioms: [propext, Quot.sound]
+@DegreeSix.GeneralCausal.constant_forward_append : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype O] (M : DegreeSix.GeneralCausal.Machine T L S A O) (a : A) (y : O)
+  (xs ys : List (Fin T)) (p : S → ℝ),
+  DegreeSix.GeneralCausal.constantForward M a y (xs ++ ys) p =
+    DegreeSix.GeneralCausal.constantForward M a y ys (DegreeSix.GeneralCausal.constantForward M a y xs p)
+'DegreeSix.GeneralCausal.constant_forward_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.constant_forward_total : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype O] (M : DegreeSix.GeneralCausal.Machine T L S A O) (a : A) (y : O)
+  (ts : List (Fin T)) (p : S → ℝ),
+  ∑ s, DegreeSix.GeneralCausal.constantForward M a y ts p s =
+    ∑ s, p s * DegreeSix.GeneralCausal.constantSuffix M a y ts s
+'DegreeSix.GeneralCausal.constant_forward_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.constant_advance_weight : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O] (M : DegreeSix.GeneralCausal.Machine T L S A O) (a : A)
+  (t : Fin T) (h k : DegreeSix.GeneralCausal.History A O ↑t) (s s' : S) (y : O),
+  (DegreeSix.GeneralCausal.advance M
+          (DegreeSix.GeneralCausal.deterministicPolicy (DegreeSix.GeneralCausal.constantDeterministicPolicy a)) t
+          (h, s)).weight
+      (Fin.snoc k (a, y), s') =
+    if h = k then (M.transition t s a).weight (y, s') else 0
+'DegreeSix.GeneralCausal.constant_advance_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.bind_constant_advance_weight : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O]
+  (M : DegreeSix.GeneralCausal.Machine T L S A O) (a : A) (t : Fin T)
+  (d : DegreeSix.Causal.Distribution (DegreeSix.GeneralCausal.History A O ↑t × S))
+  (h : DegreeSix.GeneralCausal.History A O ↑t) (y : O) (s' : S),
+  (DegreeSix.Causal.bind d
+          (DegreeSix.GeneralCausal.advance M
+            (DegreeSix.GeneralCausal.deterministicPolicy (DegreeSix.GeneralCausal.constantDeterministicPolicy a))
+            t)).weight
+      (Fin.snoc h (a, y), s') =
+    ∑ s, d.weight (h, s) * (M.transition t s a).weight (y, s')
+'DegreeSix.GeneralCausal.bind_constant_advance_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.constant_prefix_weight : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O] (M : DegreeSix.GeneralCausal.Machine T L S A O) (a : A)
+  (i : L) (y : O) (k : ℕ) (hk : k ≤ T) (s : S),
+  (DegreeSix.GeneralCausal.prefixLaw M
+          (DegreeSix.GeneralCausal.deterministicPolicy (DegreeSix.GeneralCausal.constantDeterministicPolicy a)) i k
+          hk).weight
+      (DegreeSix.GeneralCausal.constantHistory a y k, s) =
+    DegreeSix.GeneralCausal.constantForward M a y (DegreeSix.GeneralCausal.prefixTimes k hk) (M.encode i).weight s
+'DegreeSix.GeneralCausal.constant_prefix_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.transcript_law_weight : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O] (M : DegreeSix.GeneralCausal.Machine T L S A O)
+  (π : DegreeSix.GeneralCausal.Policy T A O) (i : L) (h : DegreeSix.GeneralCausal.History A O T),
+  (DegreeSix.GeneralCausal.transcriptLaw M π i).weight h =
+    ∑ s, (DegreeSix.GeneralCausal.prefixLaw M π i T ⋯).weight (h, s)
+'DegreeSix.GeneralCausal.transcript_law_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.constant_transcript_probability : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O]
+  (M : DegreeSix.GeneralCausal.Machine T L S A O) (a : A) (i : L) (y : O),
+  (DegreeSix.GeneralCausal.transcriptLaw M
+          (DegreeSix.GeneralCausal.deterministicPolicy (DegreeSix.GeneralCausal.constantDeterministicPolicy a))
+          i).weight
+      (DegreeSix.GeneralCausal.constantTranscript a y) =
+    DegreeSix.GeneralCausal.constantSuccessProbability M a i y
+'DegreeSix.GeneralCausal.constant_transcript_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.three_round_transcript_law : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O] (M : DegreeSix.GeneralCausal.Machine 3 L S A O)
+  (π : DegreeSix.GeneralCausal.Policy 3 A O) (i : L),
+  DegreeSix.GeneralCausal.transcriptLaw M π i =
+    DegreeSix.Causal.transcriptLaw (DegreeSix.GeneralCausal.toThreeRound M) π i
+'DegreeSix.GeneralCausal.three_round_transcript_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.three_round_preparation_law : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] [inst_3 : Fintype O]
+  (M : DegreeSix.GeneralCausal.Machine 3 L S A O) (π : DegreeSix.GeneralCausal.Policy 3 A O)
+  (ρ : DegreeSix.Causal.Distribution L),
+  DegreeSix.GeneralCausal.preparationLaw M π ρ =
+    DegreeSix.Causal.preparationLaw (DegreeSix.GeneralCausal.toThreeRound M) π ρ
+'DegreeSix.GeneralCausal.three_round_preparation_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.pruned_calendar_supported : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} [inst : Fintype L]
+  (f : DegreeSix.GeneralCausal.Calendar T L S) (b : DegreeSix.GeneralCausal.CalendarEmissions T L S),
+  DegreeSix.GeneralCausal.CalendarSupported f (DegreeSix.GeneralCausal.prunedCalendarEmissions f b)
+'DegreeSix.GeneralCausal.pruned_calendar_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.pruning_increases_calendar_probability : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2}
+  [inst : Fintype L] (f : DegreeSix.GeneralCausal.Calendar T L S) (b : DegreeSix.GeneralCausal.CalendarEmissions T L S)
+  (i : L),
+  DegreeSix.GeneralCausal.calendarSuccess f b i ≤
+    DegreeSix.GeneralCausal.calendarSuccess f (DegreeSix.GeneralCausal.prunedCalendarEmissions f b) i
+'DegreeSix.GeneralCausal.pruning_increases_calendar_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.exists_calendar_normal_form : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  [inst : Fintype L] [inst_1 : Fintype S] [Nonempty S] (M : DegreeSix.GeneralCausal.Machine T L S A L) (a : A),
+  ∃ f b,
+    DegreeSix.GeneralCausal.CalendarSupported f b ∧
+      ∀ (i : L),
+        DegreeSix.GeneralCausal.constantSuccessProbability M a i i ≤ DegreeSix.GeneralCausal.calendarSuccess f b i
+'DegreeSix.GeneralCausal.exists_calendar_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.unit_mode_positive_coordinate : ∀ {m T : ℕ},
+  0 < T → ∀ p ∈ DegreeSix.GeneralTensor.unitDomain m T, ∀ (t : Fin T), ∃ i, 0 < p t i
+'DegreeSix.GeneralCausal.unit_mode_positive_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.other_mode_product_nonnegative : ∀ {m T : ℕ},
+  ∀ p ∈ DegreeSix.GeneralTensor.unitDomain m T,
+    ∀ (t : Fin T) (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ DegreeSix.GeneralTensor.otherModeProduct p t e
+'DegreeSix.GeneralCausal.other_mode_product_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.mode_slope_positive : ∀ {m T : ℕ},
+  0 < T →
+    ∀ (A : DegreeSix.GeneralTensor.RealTensor m T),
+      (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 < A e) →
+        ∀ p ∈ DegreeSix.GeneralTensor.unitDomain m T,
+          ∀ (t : Fin T) (i : Fin m), 0 < DegreeSix.GeneralTensor.modeSlope A p t i
+'DegreeSix.GeneralCausal.mode_slope_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.maximizer_zero_coordinate_slope_nonpos : ∀ {m T : ℕ},
+  0 < m →
+    2 ≤ T →
+      ∀ (A : DegreeSix.GeneralTensor.RealTensor m T),
+        ∀ p ∈ DegreeSix.GeneralTensor.unitDomain m T,
+          DegreeSix.GeneralTensor.evaluate A p = DegreeSix.GeneralTensor.norm A →
+            ∀ (t : Fin T) (i : Fin m), p t i = 0 → DegreeSix.GeneralTensor.modeSlope A p t i ≤ 0
+'DegreeSix.GeneralCausal.maximizer_zero_coordinate_slope_nonpos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.positive_tensor_maximizer_positive : ∀ {m T : ℕ},
+  0 < m →
+    2 ≤ T →
+      ∀ (A : DegreeSix.GeneralTensor.RealTensor m T),
+        (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 < A e) →
+          ∀ p ∈ DegreeSix.GeneralTensor.unitDomain m T,
+            DegreeSix.GeneralTensor.evaluate A p = DegreeSix.GeneralTensor.norm A → ∀ (t : Fin T) (i : Fin m), 0 < p t i
+'DegreeSix.GeneralCausal.positive_tensor_maximizer_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.positive_tensor_spectral_certificate : ∀ {m T : ℕ},
+  0 < m →
+    2 ≤ T →
+      ∀ (A : DegreeSix.GeneralTensor.RealTensor m T),
+        (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 < A e) →
+          ∃ p ∈ DegreeSix.GeneralTensor.unitDomain m T,
+            (∀ (t : Fin T) (i : Fin m), 0 < p t i) ∧
+              DegreeSix.GeneralTensor.evaluate A p = DegreeSix.GeneralTensor.norm A ∧
+                ∀ (t : Fin T) (i : Fin m),
+                  DegreeSix.GeneralTensor.margin (DegreeSix.GeneralTensor.weightedTensor A p) t i =
+                    DegreeSix.GeneralTensor.norm A * p t i ^ T
+'DegreeSix.GeneralCausal.positive_tensor_spectral_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.completed_calendar_dominates : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} [inst : Fintype L]
+  [inst_1 : Nonempty L] (f : DegreeSix.GeneralCausal.Calendar T L S) (w : Fin T → S → L → ℝ)
+  (hw : ∀ (t : Fin T) (s : S) (i : L), 0 ≤ w t s i) (hs : ∀ (t : Fin T) (s : S), ∑ i, w t s i ≤ 1) (t : Fin T) (s : S)
+  (i : L), w t s i ≤ (DegreeSix.GeneralCausal.completedCalendarEmissions f w hw hs t s).weight i
+'DegreeSix.GeneralCausal.completed_calendar_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.completed_calendar_supported : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} [inst : Fintype L]
+  [inst_1 : Nonempty L] (f : DegreeSix.GeneralCausal.Calendar T L S) (w : Fin T → S → L → ℝ)
+  (hw : ∀ (t : Fin T) (s : S) (i : L), 0 ≤ w t s i) (hs : ∀ (t : Fin T) (s : S), ∑ i, w t s i ≤ 1),
+  (∀ (t : Fin T) (s : S) (i : L), f t i ≠ s → w t s i = 0) →
+    DegreeSix.GeneralCausal.CalendarSupported f (DegreeSix.GeneralCausal.completedCalendarEmissions f w hw hs)
+'DegreeSix.GeneralCausal.completed_calendar_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.calendar_weighted_margin : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L]
+  (f : DegreeSix.GeneralCausal.Calendar T L (Fin m)) (p : DegreeSix.GeneralTensor.Potential m T) (t : Fin T)
+  (s : Fin m),
+  DegreeSix.GeneralTensor.margin (DegreeSix.GeneralTensor.weightedTensor (DegreeSix.GeneralCausal.tensor f) p) t s =
+    ∑ i, if f t i = s then DegreeSix.GeneralCausal.calendarProfileProduct f p i else 0
+'DegreeSix.GeneralCausal.calendar_weighted_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.calendar_weighted_margin_le : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L]
+  (f : DegreeSix.GeneralCausal.Calendar T L (Fin m)) (B : DegreeSix.GeneralTensor.RealTensor m T),
+  (∀ (e : DegreeSix.GeneralTensor.Cell m T), DegreeSix.GeneralCausal.tensor f e ≤ B e) →
+    ∀ p ∈ DegreeSix.GeneralTensor.unitDomain m T,
+      ∀ (t : Fin T) (s : Fin m),
+        DegreeSix.GeneralTensor.margin (DegreeSix.GeneralTensor.weightedTensor (DegreeSix.GeneralCausal.tensor f) p) t
+            s ≤
+          DegreeSix.GeneralTensor.margin (DegreeSix.GeneralTensor.weightedTensor B p) t s
+'DegreeSix.GeneralCausal.calendar_weighted_margin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.spectral_proposal_nonnegative : ∀ {m T : ℕ} {L : Type u_1}
+  (f : DegreeSix.GeneralCausal.Calendar T L (Fin m)) (p : DegreeSix.GeneralTensor.Potential m T),
+  (∀ (t : Fin T) (i : Fin m), 0 < p t i) →
+    ∀ (v : ℝ), 0 < v → ∀ (t : Fin T) (s : Fin m) (i : L), 0 ≤ DegreeSix.GeneralCausal.spectralProposal f p v t s i
+'DegreeSix.GeneralCausal.spectral_proposal_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.spectral_proposal_row_sum : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L]
+  (f : DegreeSix.GeneralCausal.Calendar T L (Fin m)) (p : DegreeSix.GeneralTensor.Potential m T) (v : ℝ) (t : Fin T)
+  (s : Fin m),
+  ∑ i, DegreeSix.GeneralCausal.spectralProposal f p v t s i =
+    DegreeSix.GeneralTensor.margin (DegreeSix.GeneralTensor.weightedTensor (DegreeSix.GeneralCausal.tensor f) p) t s /
+      (v * p t s ^ T)
+'DegreeSix.GeneralCausal.spectral_proposal_row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.spectral_proposal_product : ∀ {m T : ℕ} {L : Type u_1}
+  (f : DegreeSix.GeneralCausal.Calendar T L (Fin m)) (p : DegreeSix.GeneralTensor.Potential m T),
+  (∀ (t : Fin T) (i : Fin m), 0 < p t i) →
+    ∀ (v : ℝ), 0 < v → ∀ (i : L), ∏ t, DegreeSix.GeneralCausal.spectralProposal f p v t (f t i) i = 1 / v ^ T
+'DegreeSix.GeneralCausal.spectral_proposal_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.positive_majorant_calendar : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L] [Nonempty L],
+  0 < m →
+    2 ≤ T →
+      ∀ (f : DegreeSix.GeneralCausal.Calendar T L (Fin m)) (B : DegreeSix.GeneralTensor.RealTensor m T),
+        (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 < B e) →
+          (∀ (e : DegreeSix.GeneralTensor.Cell m T), DegreeSix.GeneralCausal.tensor f e ≤ B e) →
+            ∃ b,
+              DegreeSix.GeneralCausal.CalendarSupported f b ∧
+                ∀ (i : L), 1 / DegreeSix.GeneralTensor.norm B ^ T ≤ DegreeSix.GeneralCausal.calendarSuccess f b i
+'DegreeSix.GeneralCausal.positive_majorant_calendar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.positive_regularization_positive : ∀ {m T : ℕ} (A : DegreeSix.GeneralTensor.RealTensor m T),
+  (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ A e) →
+    ∀ (n : ℕ) (e : DegreeSix.GeneralTensor.Cell m T), 0 < DegreeSix.GeneralCausal.positiveRegularization A n e
+'DegreeSix.GeneralCausal.positive_regularization_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.positive_regularization_majorizes : ∀ {m T : ℕ} (A : DegreeSix.GeneralTensor.RealTensor m T)
+  (n : ℕ) (e : DegreeSix.GeneralTensor.Cell m T), A e ≤ DegreeSix.GeneralCausal.positiveRegularization A n e
+'DegreeSix.GeneralCausal.positive_regularization_majorizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.positive_regularization_tendsto : ∀ {m T : ℕ} (A : DegreeSix.GeneralTensor.RealTensor m T),
+  Filter.Tendsto (DegreeSix.GeneralCausal.positiveRegularization A) Filter.atTop (nhds A)
+'DegreeSix.GeneralCausal.positive_regularization_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.positive_regularization_norm_tendsto : ∀ {m T : ℕ},
+  0 < m →
+    0 < T →
+      ∀ (A : DegreeSix.GeneralTensor.RealTensor m T),
+        Filter.Tendsto (fun n => DegreeSix.GeneralTensor.norm (DegreeSix.GeneralCausal.positiveRegularization A n))
+          Filter.atTop (nhds (DegreeSix.GeneralTensor.norm A))
+'DegreeSix.GeneralCausal.positive_regularization_norm_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.array_of_emissions_mem : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} [inst : Fintype L]
+  (b : DegreeSix.GeneralCausal.CalendarEmissions T L S),
+  DegreeSix.GeneralCausal.arrayOfEmissions b ∈ DegreeSix.GeneralCausal.emissionArrayDomain
+'DegreeSix.GeneralCausal.array_of_emissions_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.emission_array_domain_closed : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} [inst : Fintype L],
+  IsClosed DegreeSix.GeneralCausal.emissionArrayDomain
+'DegreeSix.GeneralCausal.emission_array_domain_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.emission_array_domain_compact : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} [inst : Fintype L]
+  [Fintype S], IsCompact DegreeSix.GeneralCausal.emissionArrayDomain
+'DegreeSix.GeneralCausal.emission_array_domain_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.calendar_emissions_compact_subsequence : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2}
+  [inst : Fintype L] [Fintype S] (b : ℕ → DegreeSix.GeneralCausal.CalendarEmissions T L S),
+  ∃ c φ,
+    StrictMono φ ∧
+      ∀ (t : Fin T) (s : S) (i : L),
+        Filter.Tendsto (fun n => (b (φ n) t s).weight i) Filter.atTop (nhds ((c t s).weight i))
+'DegreeSix.GeneralCausal.calendar_emissions_compact_subsequence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.calendar_supported_limit : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} [inst : Fintype L]
+  (f : DegreeSix.GeneralCausal.Calendar T L S) (b : ℕ → DegreeSix.GeneralCausal.CalendarEmissions T L S)
+  (c : DegreeSix.GeneralCausal.CalendarEmissions T L S),
+  (∀ (n : ℕ), DegreeSix.GeneralCausal.CalendarSupported f (b n)) →
+    (∀ (t : Fin T) (s : S) (i : L),
+        Filter.Tendsto (fun n => (b n t s).weight i) Filter.atTop (nhds ((c t s).weight i))) →
+      DegreeSix.GeneralCausal.CalendarSupported f c
+'DegreeSix.GeneralCausal.calendar_supported_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.calendar_spectral_attainment : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L] [Nonempty L],
+  0 < m →
+    2 ≤ T →
+      ∀ (f : DegreeSix.GeneralCausal.Calendar T L (Fin m)),
+        ∃ b,
+          DegreeSix.GeneralCausal.CalendarSupported f b ∧
+            ∀ (i : L),
+              1 / DegreeSix.GeneralTensor.norm (DegreeSix.GeneralCausal.tensor f) ^ T ≤
+                DegreeSix.GeneralCausal.calendarSuccess f b i
+'DegreeSix.GeneralCausal.calendar_spectral_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.calendar_spectral_threshold_iff : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L] [Nonempty L],
+  0 < m →
+    2 ≤ T →
+      ∀ (f : DegreeSix.GeneralCausal.Calendar T L (Fin m)) (s : ℝ),
+        0 ≤ s →
+          ((∃ b,
+              DegreeSix.GeneralCausal.CalendarSupported f b ∧
+                ∀ (i : L), s ≤ DegreeSix.GeneralCausal.calendarSuccess f b i) ↔
+            s ≤ 1 / DegreeSix.GeneralTensor.norm (DegreeSix.GeneralCausal.tensor f) ^ T)
+'DegreeSix.GeneralCausal.calendar_spectral_threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.calendar_state_at_round : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2}
+  (f : DegreeSix.GeneralCausal.Calendar T L S) (sFinal : S) (t : Fin T) (i : L),
+  DegreeSix.GeneralCausal.calendarState f sFinal (↑t) i = f t i
+'DegreeSix.GeneralCausal.calendar_state_at_round' depends on axioms: [propext]
+@DegreeSix.GeneralCausal.calendar_state_final : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2}
+  (f : DegreeSix.GeneralCausal.Calendar T L S) (sFinal : S) (i : L),
+  DegreeSix.GeneralCausal.calendarState f sFinal T i = sFinal
+'DegreeSix.GeneralCausal.calendar_state_final' depends on axioms: [propext]
+@DegreeSix.GeneralCausal.prefix_calendar_success_zero : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} [inst : Fintype L]
+  (f : DegreeSix.GeneralCausal.Calendar T L S) (b : DegreeSix.GeneralCausal.CalendarEmissions T L S) (i : L)
+  (hk : 0 ≤ T), DegreeSix.GeneralCausal.prefixCalendarSuccess f b i 0 hk = 1
+'DegreeSix.GeneralCausal.prefix_calendar_success_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.prefix_calendar_success_succ : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} [inst : Fintype L]
+  (f : DegreeSix.GeneralCausal.Calendar T L S) (b : DegreeSix.GeneralCausal.CalendarEmissions T L S) (i : L) (k : ℕ)
+  (hk : k + 1 ≤ T),
+  DegreeSix.GeneralCausal.prefixCalendarSuccess f b i (k + 1) hk =
+    DegreeSix.GeneralCausal.prefixCalendarSuccess f b i k ⋯ * (b ⟨k, ⋯⟩ (f ⟨k, ⋯⟩ i)).weight i
+'DegreeSix.GeneralCausal.prefix_calendar_success_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.prefix_calendar_success_full : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} [inst : Fintype L]
+  (f : DegreeSix.GeneralCausal.Calendar T L S) (b : DegreeSix.GeneralCausal.CalendarEmissions T L S) (i : L),
+  DegreeSix.GeneralCausal.prefixCalendarSuccess f b i T ⋯ = DegreeSix.GeneralCausal.calendarSuccess f b i
+'DegreeSix.GeneralCausal.prefix_calendar_success_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.calendar_success_le_one : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} [inst : Fintype L]
+  (f : DegreeSix.GeneralCausal.Calendar T L S) (b : DegreeSix.GeneralCausal.CalendarEmissions T L S) (i : L),
+  DegreeSix.GeneralCausal.calendarSuccess f b i ≤ 1
+'DegreeSix.GeneralCausal.calendar_success_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.bind_advance_weight : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O] (M : DegreeSix.GeneralCausal.Machine T L S A O)
+  (π : DegreeSix.GeneralCausal.Policy T A O) (t : Fin T)
+  (d : DegreeSix.Causal.Distribution (DegreeSix.GeneralCausal.History A O ↑t × S))
+  (h : DegreeSix.GeneralCausal.History A O ↑t) (a : A) (y : O) (s' : S),
+  (DegreeSix.Causal.bind d (DegreeSix.GeneralCausal.advance M π t)).weight (Fin.snoc h (a, y), s') =
+    (π t h).weight a * ∑ s, d.weight (h, s) * (M.transition t s a).weight (y, s')
+'DegreeSix.GeneralCausal.bind_advance_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.ideal_prefix_succ_weight : ∀ {T : ℕ} {L : Type u_1} {A : Type u_2} {O : Type u_3}
+  [inst : Fintype L] [inst_1 : Fintype A] [inst_2 : Fintype O] (response : L → A → O)
+  (π : DegreeSix.GeneralCausal.Policy T A O) (i : L) (k : ℕ) (hk : k + 1 ≤ T)
+  (h : DegreeSix.GeneralCausal.History A O k) (a : A) (y : O) (s : L),
+  (DegreeSix.GeneralCausal.prefixLaw (DegreeSix.GeneralCausal.idealMachine response) π i (k + 1) hk).weight
+      (Fin.snoc h (a, y), s) =
+    if y = response s a then
+      (π ⟨k, ⋯⟩ h).weight a *
+        (DegreeSix.GeneralCausal.prefixLaw (DegreeSix.GeneralCausal.idealMachine response) π i k ⋯).weight (h, s)
+    else 0
+'DegreeSix.GeneralCausal.ideal_prefix_succ_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.history_snoc_cases : ∀ {A : Type u_1} {O : Type u_2} {k : ℕ}
+  (h : DegreeSix.GeneralCausal.History A O (k + 1)), ∃ h0 a y, h = Fin.snoc h0 (a, y)
+'DegreeSix.GeneralCausal.history_snoc_cases' depends on axioms: [propext, Quot.sound]
+@DegreeSix.GeneralCausal.ideal_prefix_other_state : ∀ {T : ℕ} {L : Type u_1} {A : Type u_2} {O : Type u_3}
+  [inst : Fintype L] [inst_1 : Fintype A] [inst_2 : Fintype O] (response : L → A → O)
+  (π : DegreeSix.GeneralCausal.Policy T A O) (i : L) (k : ℕ) (hk : k ≤ T) (h : DegreeSix.GeneralCausal.History A O k)
+  (s : L),
+  s ≠ i → (DegreeSix.GeneralCausal.prefixLaw (DegreeSix.GeneralCausal.idealMachine response) π i k hk).weight (h, s) = 0
+'DegreeSix.GeneralCausal.ideal_prefix_other_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.ideal_transcript_weight : ∀ {T : ℕ} {L : Type u_1} {A : Type u_2} {O : Type u_3}
+  [inst : Fintype L] [inst_1 : Fintype A] [inst_2 : Fintype O] (response : L → A → O)
+  (π : DegreeSix.GeneralCausal.Policy T A O) (i : L) (h : DegreeSix.GeneralCausal.History A O T),
+  (DegreeSix.GeneralCausal.transcriptLaw (DegreeSix.GeneralCausal.idealMachine response) π i).weight h =
+    (DegreeSix.GeneralCausal.prefixLaw (DegreeSix.GeneralCausal.idealMachine response) π i T ⋯).weight (h, i)
+'DegreeSix.GeneralCausal.ideal_transcript_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.map_weight_ge_preimage : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α]
+  [inst_1 : Fintype β] (d : DegreeSix.Causal.Distribution α) (g : α → β) (z : α),
+  d.weight z ≤ (DegreeSix.Causal.map g d).weight (g z)
+'DegreeSix.GeneralCausal.map_weight_ge_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.controlled_transition_branch : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype O] (response : L → A → O) (hT : 0 < T)
+  (f : DegreeSix.GeneralCausal.Calendar T L S) (b : DegreeSix.GeneralCausal.CalendarEmissions T L S) (sFinal : S)
+  (t : Fin T) (s : S) (a : A) (i : L),
+  (b t s).weight i ≤
+    ((DegreeSix.GeneralCausal.controlledCalendarMachine response hT f b sFinal).transition t s a).weight
+      (response i a, DegreeSix.GeneralCausal.calendarState f sFinal (↑t + 1) i)
+'DegreeSix.GeneralCausal.controlled_transition_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.controlled_prefix_domination : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] [inst_3 : Fintype O]
+  (response : L → A → O) (hT : 0 < T) (f : DegreeSix.GeneralCausal.Calendar T L S)
+  (b : DegreeSix.GeneralCausal.CalendarEmissions T L S) (sFinal : S) (π : DegreeSix.GeneralCausal.Policy T A O) (i : L)
+  (k : ℕ) (hk : k ≤ T) (h : DegreeSix.GeneralCausal.History A O k),
+  DegreeSix.GeneralCausal.prefixCalendarSuccess f b i k hk *
+      (DegreeSix.GeneralCausal.prefixLaw (DegreeSix.GeneralCausal.idealMachine response) π i k hk).weight (h, i) ≤
+    (DegreeSix.GeneralCausal.prefixLaw (DegreeSix.GeneralCausal.controlledCalendarMachine response hT f b sFinal) π i k
+          hk).weight
+      (h, DegreeSix.GeneralCausal.calendarState f sFinal k i)
+'DegreeSix.GeneralCausal.controlled_prefix_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.controlled_transcript_domination : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] [inst_3 : Fintype O]
+  (response : L → A → O) (hT : 0 < T) (f : DegreeSix.GeneralCausal.Calendar T L S)
+  (b : DegreeSix.GeneralCausal.CalendarEmissions T L S) (sFinal : S) (π : DegreeSix.GeneralCausal.Policy T A O) (i : L)
+  (h : DegreeSix.GeneralCausal.History A O T),
+  DegreeSix.GeneralCausal.calendarSuccess f b i *
+      (DegreeSix.GeneralCausal.transcriptLaw (DegreeSix.GeneralCausal.idealMachine response) π i).weight h ≤
+    (DegreeSix.GeneralCausal.transcriptLaw (DegreeSix.GeneralCausal.controlledCalendarMachine response hT f b sFinal) π
+          i).weight
+      h
+'DegreeSix.GeneralCausal.controlled_transcript_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.controlled_calendar_error_le : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] [inst_3 : Fintype O]
+  (response : L → A → O) (hT : 0 < T) (f : DegreeSix.GeneralCausal.Calendar T L S)
+  (b : DegreeSix.GeneralCausal.CalendarEmissions T L S) (sFinal : S) (π : DegreeSix.GeneralCausal.Policy T A O) (i : L),
+  DegreeSix.Causal.tv
+      (DegreeSix.GeneralCausal.transcriptLaw (DegreeSix.GeneralCausal.controlledCalendarMachine response hT f b sFinal)
+        π i)
+      (DegreeSix.GeneralCausal.transcriptLaw (DegreeSix.GeneralCausal.idealMachine response) π i) ≤
+    1 - DegreeSix.GeneralCausal.calendarSuccess f b i
+'DegreeSix.GeneralCausal.controlled_calendar_error_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.to_from_three_round : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype O] (M : DegreeSix.Causal.Machine L S A O),
+  DegreeSix.GeneralCausal.toThreeRound (DegreeSix.GeneralCausal.fromThreeRound M) = M
+'DegreeSix.GeneralCausal.to_from_three_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.from_to_three_round : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype O] (M : DegreeSix.GeneralCausal.Machine 3 L S A O),
+  DegreeSix.GeneralCausal.fromThreeRound (DegreeSix.GeneralCausal.toThreeRound M) = M
+'DegreeSix.GeneralCausal.from_to_three_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.from_three_round_transcript_law : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype O] (M : DegreeSix.Causal.Machine L S A O)
+  (π : DegreeSix.GeneralCausal.Policy 3 A O) (i : L),
+  DegreeSix.GeneralCausal.transcriptLaw (DegreeSix.GeneralCausal.fromThreeRound M) π i =
+    DegreeSix.Causal.transcriptLaw M π i
+'DegreeSix.GeneralCausal.from_three_round_transcript_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.from_three_round_preparation_law : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] [inst_3 : Fintype O]
+  (M : DegreeSix.Causal.Machine L S A O) (π : DegreeSix.GeneralCausal.Policy 3 A O)
+  (ρ : DegreeSix.Causal.Distribution L),
+  DegreeSix.GeneralCausal.preparationLaw (DegreeSix.GeneralCausal.fromThreeRound M) π ρ =
+    DegreeSix.Causal.preparationLaw M π ρ
+'DegreeSix.GeneralCausal.from_three_round_preparation_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralCausal.d6_error_identification : ∀ (q : ℕ) (M : DegreeSix.GeneralCausal.GeneralD6Machine q)
+  (π : DegreeSix.GeneralCausal.Policy 3 (DegreeSix.Causal.D6Label q) (DegreeSix.Causal.D6Label q))
+  (i : DegreeSix.Causal.D6Label q),
+  DegreeSix.GeneralCausal.error (DegreeSix.Causal.d6Response q) M π i =
+    DegreeSix.Causal.d6Error q (DegreeSix.GeneralCausal.toThreeRound M) π i
+'DegreeSix.GeneralCausal.d6_error_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralCausal.d6_worst_case_identification : ∀ (q : ℕ) (M : DegreeSix.GeneralCausal.GeneralD6Machine q),
+  DegreeSix.GeneralCausal.worstCaseError (DegreeSix.Causal.d6Response q) M =
+    DegreeSix.Causal.d6WorstCaseError q (DegreeSix.GeneralCausal.toThreeRound M)
+'DegreeSix.GeneralCausal.d6_worst_case_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralCausal.d6_worst_case_range_identification : ∀ (q : ℕ),
+  Set.range (DegreeSix.GeneralCausal.worstCaseError (DegreeSix.Causal.d6Response q)) =
+    Set.range (DegreeSix.Causal.d6WorstCaseError q)
+'DegreeSix.GeneralCausal.d6_worst_case_range_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralCausal.d6_minimax_identification : ∀ (q : ℕ),
+  DegreeSix.GeneralCausal.minimaxError (DegreeSix.Causal.d6Response q) = DegreeSix.Causal.d6MinimaxError q
+'DegreeSix.GeneralCausal.d6_minimax_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.integer_minimum_positive : ∀ {m T q r : ℕ},
+  0 < m → 0 < T → 0 < m * q + r → 0 < DegreeSix.GeneralTensor.integerMinimum m T q r
+'DegreeSix.GeneralCausal.integer_minimum_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.calendar_success_le_inverse_integer_minimum : ∀ {m T q r : ℕ} {L : Type u_1} [inst : Fintype L]
+  [Nonempty L],
+  0 < m →
+    0 < T →
+      Fintype.card L = m * q + r →
+        ∀ (f : DegreeSix.GeneralCausal.Calendar T L (Fin m)) (b : DegreeSix.GeneralCausal.CalendarEmissions T L (Fin m))
+          (s : ℝ),
+          0 ≤ s →
+            (∀ (i : L), s ≤ DegreeSix.GeneralCausal.calendarSuccess f b i) →
+              s ≤ 1 / DegreeSix.GeneralTensor.integerMinimum m T q r ^ T
+'DegreeSix.GeneralCausal.calendar_success_le_inverse_integer_minimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.exists_label_constant_success_le_inverse_integer_minimum : ∀ {m T q r : ℕ} {L : Type u_1}
+  [inst : Fintype L] [Nonempty L] {A : Type u_2},
+  0 < m →
+    0 < T →
+      Fintype.card L = m * q + r →
+        ∀ (M : DegreeSix.GeneralCausal.Machine T L (Fin m) A L) (a : A),
+          ∃ i,
+            DegreeSix.GeneralCausal.constantSuccessProbability M a i i ≤
+              1 / DegreeSix.GeneralTensor.integerMinimum m T q r ^ T
+'DegreeSix.GeneralCausal.exists_label_constant_success_le_inverse_integer_minimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.exists_label_transcript_success_le_inverse_integer_minimum : ∀ {m T q r : ℕ} {L : Type u_1}
+  [inst : Fintype L] [Nonempty L] {A : Type u_2} [inst_2 : Fintype A],
+  0 < m →
+    0 < T →
+      Fintype.card L = m * q + r →
+        ∀ (M : DegreeSix.GeneralCausal.Machine T L (Fin m) A L) (a : A),
+          ∃ i,
+            (DegreeSix.GeneralCausal.transcriptLaw M
+                    (DegreeSix.GeneralCausal.deterministicPolicy
+                      (DegreeSix.GeneralCausal.constantDeterministicPolicy a))
+                    i).weight
+                (DegreeSix.GeneralCausal.constantTranscript a i) ≤
+              1 / DegreeSix.GeneralTensor.integerMinimum m T q r ^ T
+'DegreeSix.GeneralCausal.exists_label_transcript_success_le_inverse_integer_minimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.calendar_spectral_upper_label : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L] [Nonempty L],
+  0 < m →
+    0 < T →
+      ∀ (f : DegreeSix.GeneralCausal.Calendar T L (Fin m)) (b : DegreeSix.GeneralCausal.CalendarEmissions T L (Fin m)),
+        ∃ i,
+          DegreeSix.GeneralCausal.calendarSuccess f b i ≤
+            1 / DegreeSix.GeneralTensor.norm (DegreeSix.GeneralCausal.tensor f) ^ T
+'DegreeSix.GeneralCausal.calendar_spectral_upper_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.calendar_spectral_optimality : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L] [Nonempty L],
+  0 < m →
+    2 ≤ T →
+      ∀ (f : DegreeSix.GeneralCausal.Calendar T L (Fin m)),
+        ∃ b,
+          DegreeSix.GeneralCausal.CalendarSupported f b ∧
+            (∀ (i : L),
+                1 / DegreeSix.GeneralTensor.norm (DegreeSix.GeneralCausal.tensor f) ^ T ≤
+                  DegreeSix.GeneralCausal.calendarSuccess f b i) ∧
+              ∀ (c : DegreeSix.GeneralCausal.CalendarEmissions T L (Fin m)),
+                ∃ i,
+                  DegreeSix.GeneralCausal.calendarSuccess f c i ≤
+                    1 / DegreeSix.GeneralTensor.norm (DegreeSix.GeneralCausal.tensor f) ^ T
+'DegreeSix.GeneralCausal.calendar_spectral_optimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.integer_tensor_spectral_realization : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L]
+  [Nonempty L],
+  0 < m →
+    2 ≤ T →
+      ∀ (A : DegreeSix.GeneralTensor.IntegerTensor m T),
+        ∑ e, A e = Fintype.card L →
+          ∃ f,
+            DegreeSix.GeneralCausal.tensorNat f = A ∧
+              ∃ b,
+                DegreeSix.GeneralCausal.CalendarSupported f b ∧
+                  (∀ (i : L),
+                      1 / DegreeSix.GeneralTensor.norm (DegreeSix.GeneralTensor.integerToReal A) ^ T ≤
+                        DegreeSix.GeneralCausal.calendarSuccess f b i) ∧
+                    ∀ (c : DegreeSix.GeneralCausal.CalendarEmissions T L (Fin m)),
+                      ∃ i,
+                        DegreeSix.GeneralCausal.calendarSuccess f c i ≤
+                          1 / DegreeSix.GeneralTensor.norm (DegreeSix.GeneralTensor.integerToReal A) ^ T
+'DegreeSix.GeneralCausal.integer_tensor_spectral_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.integer_minimum_calendar_attainment : ∀ {m T : ℕ} {L : Type u_1} [inst : Fintype L]
+  [Nonempty L] {q r : ℕ},
+  0 < m →
+    2 ≤ T →
+      Fintype.card L = m * q + r →
+        ∃ f b,
+          DegreeSix.GeneralCausal.CalendarSupported f b ∧
+            DegreeSix.GeneralTensor.norm (DegreeSix.GeneralCausal.tensor f) =
+                DegreeSix.GeneralTensor.integerMinimum m T q r ∧
+              ∀ (i : L),
+                1 / DegreeSix.GeneralTensor.integerMinimum m T q r ^ T ≤ DegreeSix.GeneralCausal.calendarSuccess f b i
+'DegreeSix.GeneralCausal.integer_minimum_calendar_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.ideal_constant_history : ∀ {T : ℕ} {L : Type u_1} {A : Type u_2} (response : L → A → L)
+  (a₀ : A),
+  (∀ (i : L), response i a₀ = i) →
+    ∀ (i : L) (k : ℕ) (hk : k ≤ T),
+      DegreeSix.GeneralCausal.idealHistory response (DegreeSix.GeneralCausal.constantDeterministicPolicy a₀) i k hk =
+        DegreeSix.GeneralCausal.constantHistory a₀ i k
+'DegreeSix.GeneralCausal.ideal_constant_history' depends on axioms: [propext]
+@DegreeSix.GeneralCausal.ideal_constant_transcript : ∀ {T : ℕ} {L : Type u_1} {A : Type u_2} (response : L → A → L)
+  (a₀ : A),
+  (∀ (i : L), response i a₀ = i) →
+    ∀ (i : L),
+      DegreeSix.GeneralCausal.idealTranscript response (DegreeSix.GeneralCausal.constantDeterministicPolicy a₀) i =
+        DegreeSix.GeneralCausal.constantTranscript a₀ i
+'DegreeSix.GeneralCausal.ideal_constant_transcript' depends on axioms: [propext]
+@DegreeSix.GeneralCausal.inverse_integer_minimum_failure_le_worst_case : ∀ {m T q r : ℕ} {L : Type u_1} {A : Type u_2}
+  [inst : Fintype L] [inst_1 : Fintype A] [Nonempty L],
+  0 < m →
+    0 < T →
+      Fintype.card L = m * q + r →
+        ∀ (response : L → A → L) (a₀ : A),
+          (∀ (i : L), response i a₀ = i) →
+            ∀ (M : DegreeSix.GeneralCausal.Machine T L (Fin m) A L),
+              1 - 1 / DegreeSix.GeneralTensor.integerMinimum m T q r ^ T ≤
+                DegreeSix.GeneralCausal.worstCaseError response M
+'DegreeSix.GeneralCausal.inverse_integer_minimum_failure_le_worst_case' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.inverse_integer_minimum_failure_le_minimax : ∀ {m T q r : ℕ} {L : Type u_1} {A : Type u_2}
+  [inst : Fintype L] [inst_1 : Fintype A] [Nonempty L],
+  0 < m →
+    0 < T →
+      Fintype.card L = m * q + r →
+        ∀ (response : L → A → L) (a₀ : A),
+          (∀ (i : L), response i a₀ = i) →
+            1 - 1 / DegreeSix.GeneralTensor.integerMinimum m T q r ^ T ≤ DegreeSix.GeneralCausal.minimaxError response
+'DegreeSix.GeneralCausal.inverse_integer_minimum_failure_le_minimax' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.exists_machine_spectral_worst : ∀ {m T q r : ℕ} {L : Type u_1} {A : Type u_2}
+  [inst : Fintype L] [Nonempty L] [inst_2 : Fintype A],
+  0 < m →
+    2 ≤ T →
+      Fintype.card L = m * q + r →
+        ∀ (response : L → A → L) (a₀ : A),
+          (∀ (i : L), response i a₀ = i) →
+            ∃ M,
+              DegreeSix.GeneralCausal.worstCaseError response M =
+                  1 - 1 / DegreeSix.GeneralTensor.integerMinimum m T q r ^ T ∧
+                ∀ (ρ : DegreeSix.Causal.Distribution L) (π : DegreeSix.GeneralCausal.Policy T A L),
+                  DegreeSix.Causal.tv (DegreeSix.GeneralCausal.preparationLaw M π ρ)
+                      (DegreeSix.GeneralCausal.preparationLaw (DegreeSix.GeneralCausal.idealMachine response) π ρ) ≤
+                    1 - 1 / DegreeSix.GeneralTensor.integerMinimum m T q r ^ T
+'DegreeSix.GeneralCausal.exists_machine_spectral_worst' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.minimax_spectral_formula : ∀ {m T q r : ℕ} {L : Type u_1} {A : Type u_2} [inst : Fintype L]
+  [Nonempty L] [inst_2 : Fintype A],
+  0 < m →
+    2 ≤ T →
+      Fintype.card L = m * q + r →
+        ∀ (response : L → A → L) (a₀ : A),
+          (∀ (i : L), response i a₀ = i) →
+            DegreeSix.GeneralCausal.minimaxError response = 1 - 1 / DegreeSix.GeneralTensor.integerMinimum m T q r ^ T
+'DegreeSix.GeneralCausal.minimax_spectral_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.minimax_attained : ∀ {m T q r : ℕ} {L : Type u_1} {A : Type u_2} [inst : Fintype L]
+  [Nonempty L] [inst_2 : Fintype A],
+  0 < m →
+    2 ≤ T →
+      Fintype.card L = m * q + r →
+        ∀ (response : L → A → L) (a₀ : A),
+          (∀ (i : L), response i a₀ = i) →
+            ∃ M, DegreeSix.GeneralCausal.worstCaseError response M = DegreeSix.GeneralCausal.minimaxError response
+'DegreeSix.GeneralCausal.minimax_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.worst_constant_success_le : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] (M : DegreeSix.GeneralCausal.Machine T L S A L) (a₀ : A)
+  (i : L),
+  DegreeSix.GeneralCausal.worstConstantSuccess M a₀ ≤
+    (DegreeSix.GeneralCausal.transcriptLaw M
+          (DegreeSix.GeneralCausal.deterministicPolicy (DegreeSix.GeneralCausal.constantDeterministicPolicy a₀))
+          i).weight
+      (DegreeSix.GeneralCausal.constantTranscript a₀ i)
+'DegreeSix.GeneralCausal.worst_constant_success_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.worst_constant_success_le_inverse_integer_minimum : ∀ {T : ℕ} {L : Type u_1} {A : Type u_2}
+  [inst : Fintype L] [inst_1 : Fintype A] {m q r : ℕ} [Nonempty L],
+  0 < m →
+    0 < T →
+      Fintype.card L = m * q + r →
+        ∀ (M : DegreeSix.GeneralCausal.Machine T L (Fin m) A L) (a₀ : A),
+          DegreeSix.GeneralCausal.worstConstantSuccess M a₀ ≤ 1 / DegreeSix.GeneralTensor.integerMinimum m T q r ^ T
+'DegreeSix.GeneralCausal.worst_constant_success_le_inverse_integer_minimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.optimal_constant_success_spectral_formula : ∀ {T : ℕ} {L : Type u_1} {A : Type u_2}
+  [inst : Fintype L] [inst_1 : Fintype A] {m q r : ℕ} [Nonempty L],
+  0 < m →
+    2 ≤ T →
+      Fintype.card L = m * q + r →
+        ∀ (a₀ : A),
+          DegreeSix.GeneralCausal.optimalConstantSuccess T L (Fin m) A a₀ =
+            1 / DegreeSix.GeneralTensor.integerMinimum m T q r ^ T
+'DegreeSix.GeneralCausal.optimal_constant_success_spectral_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.minimax_eq_one_sub_optimal_success : ∀ {T : ℕ} {L : Type u_1} {A : Type u_2} [inst : Fintype L]
+  [inst_1 : Fintype A] {m q r : ℕ} [Nonempty L],
+  0 < m →
+    2 ≤ T →
+      Fintype.card L = m * q + r →
+        ∀ (response : L → A → L) (a₀ : A),
+          (∀ (i : L), response i a₀ = i) →
+            DegreeSix.GeneralCausal.minimaxError response =
+              1 - DegreeSix.GeneralCausal.optimalConstantSuccess T L (Fin m) A a₀
+'DegreeSix.GeneralCausal.minimax_eq_one_sub_optimal_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.modular_response_zero : ∀ {n : ℕ} (hn : 0 < n) (i : Fin n),
+  DegreeSix.GeneralCausal.modularResponse i ⟨0, hn⟩ = i
+'DegreeSix.GeneralCausal.modular_response_zero' depends on axioms: [propext]
+@DegreeSix.GeneralCausal.modular_minimax_spectral_formula : ∀ {m T q r : ℕ},
+  0 < m →
+    2 ≤ T →
+      0 < m * q + r →
+        DegreeSix.GeneralCausal.modularMinimax m T q r = 1 - 1 / DegreeSix.GeneralTensor.integerMinimum m T q r ^ T
+'DegreeSix.GeneralCausal.modular_minimax_spectral_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.modular_success_spectral_formula : ∀ {m T r : ℕ},
+  0 < m →
+    2 ≤ T →
+      ∀ (hr : 0 < r) (q : ℕ),
+        DegreeSix.GeneralCausal.modularSuccess m T r hr q = 1 / DegreeSix.GeneralTensor.integerMinimum m T q r ^ T
+'DegreeSix.GeneralCausal.modular_success_spectral_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.modular_minimax_eq_one_sub_success : ∀ {m T r : ℕ},
+  0 < m →
+    2 ≤ T →
+      ∀ (hr : 0 < r) (q : ℕ),
+        DegreeSix.GeneralCausal.modularMinimax m T q r = 1 - DegreeSix.GeneralCausal.modularSuccess m T r hr q
+'DegreeSix.GeneralCausal.modular_minimax_eq_one_sub_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.modular_minimax_uniform_attainment : ∀ {m T q r : ℕ},
+  0 < m →
+    2 ≤ T →
+      0 < m * q + r →
+        ∃ M,
+          DegreeSix.GeneralCausal.worstCaseError DegreeSix.GeneralCausal.modularResponse M =
+              DegreeSix.GeneralCausal.modularMinimax m T q r ∧
+            ∀ (ρ : DegreeSix.Causal.Distribution (Fin (m * q + r)))
+              (π : DegreeSix.GeneralCausal.Policy T (Fin (m * q + r)) (Fin (m * q + r))),
+              DegreeSix.Causal.tv (DegreeSix.GeneralCausal.preparationLaw M π ρ)
+                  (DegreeSix.GeneralCausal.preparationLaw
+                    (DegreeSix.GeneralCausal.idealMachine DegreeSix.GeneralCausal.modularResponse) π ρ) ≤
+                DegreeSix.GeneralCausal.modularMinimax m T q r
+'DegreeSix.GeneralCausal.modular_minimax_uniform_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.modular_absolute_deficit_identification : ∀ {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      ∀ (hr : 0 < r) (q : ℕ),
+        DegreeSix.GeneralCausal.modularAbsoluteDeficit m T r hr q =
+          DegreeSix.GeneralTensor.tensorAbsoluteInversePowerDeficit m T r q
+'DegreeSix.GeneralCausal.modular_absolute_deficit_identification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.modular_relative_deficit_identification : ∀ {m T r q : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      ∀ (hr : 0 < r),
+        r < m →
+          1 ≤ q →
+            DegreeSix.GeneralCausal.modularRelativeDeficit m T r hr q =
+              DegreeSix.GeneralTensor.tensorRelativeInversePowerDeficit m T r q
+'DegreeSix.GeneralCausal.modular_relative_deficit_identification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.gh_modular_global_class_asymptotics : ∀ {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      ∀ (hr : 0 < r),
+        r < m →
+          ∃ D,
+            0 ≤ D ∧
+              DegreeSix.GeneralTensor.ghUniformMinimizerProfileFamily m T r D ∧
+                (DegreeSix.GeneralTensor.centeredLayerProfileFamily m T r D).Finite ∧
+                  ∃ P,
+                    0 < P ∧
+                      DegreeSix.GeneralTensor.ghClassZeroRecoveryPeriod m T r P ∧
+                        ∀ s < P,
+                          ∃ high δ B C,
+                            DegreeSix.GeneralTensor.ghClassSeedProfile m T r P s D high δ ∧
+                              DegreeSix.GeneralTensor.ghIGLimitFeasible m T r high B ∧
+                                DegreeSix.GeneralTensor.ghClassVariationalMinimum m T r P s D =
+                                    DegreeSix.GeneralTensor.igProfileEnergyGeneral B δ
+                                      (DegreeSix.GeneralTensor.scalarRootSlope m T r) ∧
+                                  DegreeSix.GeneralTensor.ghClassVariationalMinimum m T r P s D = ↑C ∧
+                                    0 ≤ C ∧
+                                      (C = 0 ↔
+                                          ∃ q,
+                                            2 * m * T ≤ q ∧
+                                              q % P = s ∧ DegreeSix.GeneralTensor.finiteGHIntegerCriterion m T r q) ∧
+                                        (0 < C ↔
+                                            ¬∃ q,
+                                                2 * m * T ≤ q ∧
+                                                  q % P = s ∧
+                                                    DegreeSix.GeneralTensor.finiteGHIntegerCriterion m T r q) ∧
+                                          (C = 0 ↔
+                                              ∃ q₀,
+                                                2 * m * T ≤ q₀ ∧
+                                                  ∀ (q : ℕ),
+                                                    q₀ ≤ q →
+                                                      q % P = s →
+                                                        DegreeSix.GeneralTensor.integerMinimum m T q r =
+                                                          DegreeSix.GeneralTensor.relaxedMinimum m T q r) ∧
+                                            ∀ (q : ℕ → ℕ),
+                                              Filter.Tendsto q Filter.atTop Filter.atTop →
+                                                (∀ᶠ (n : ℕ) in Filter.atTop, q n % P = s) →
+                                                  Filter.Tendsto
+                                                      (fun n => DegreeSix.GeneralTensor.ghScaledIntegerGap m T r (q n))
+                                                      Filter.atTop (nhds C) ∧
+                                                    Filter.Tendsto
+                                                        (fun n =>
+                                                          DegreeSix.GeneralCausal.modularRelativeDeficit m T r hr (q n))
+                                                        Filter.atTop (nhds (↑T * C)) ∧
+                                                      Filter.Tendsto
+                                                        (fun n =>
+                                                          DegreeSix.GeneralCausal.modularAbsoluteDeficit m T r hr (q n))
+                                                        Filter.atTop (nhds (↑T * C))
+'DegreeSix.GeneralCausal.gh_modular_global_class_asymptotics' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.modular_eventual_inverse_power_deficit_bounds : ∀ {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      ∀ (hr : 0 < r),
+        r < m →
+          ∃ K,
+            0 ≤ K ∧
+              ∃ Q,
+                1 ≤ Q ∧
+                  ∀ (q : ℕ),
+                    Q ≤ q →
+                      (0 ≤
+                            1 -
+                              DegreeSix.GeneralCausal.modularSuccess m T r hr q /
+                                (1 / DegreeSix.GeneralTensor.relaxedMinimum m T q r ^ T) ∧
+                          1 -
+                              DegreeSix.GeneralCausal.modularSuccess m T r hr q /
+                                (1 / DegreeSix.GeneralTensor.relaxedMinimum m T q r ^ T) ≤
+                            K / ↑q ^ 4) ∧
+                        0 ≤
+                            1 / DegreeSix.GeneralTensor.relaxedMinimum m T q r ^ T -
+                              DegreeSix.GeneralCausal.modularSuccess m T r hr q ∧
+                          1 / DegreeSix.GeneralTensor.relaxedMinimum m T q r ^ T -
+                              DegreeSix.GeneralCausal.modularSuccess m T r hr q ≤
+                            K / ↑q ^ (T + 4)
+'DegreeSix.GeneralCausal.modular_eventual_inverse_power_deficit_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.pure_preparation_error : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] (response : L → A → L)
+  (M : DegreeSix.GeneralCausal.Machine T L S A L) (π : DegreeSix.GeneralCausal.Policy T A L) (i : L),
+  DegreeSix.GeneralCausal.preparationError response M π (DegreeSix.Causal.pure i) =
+    DegreeSix.GeneralCausal.error response M π i
+'DegreeSix.GeneralCausal.pure_preparation_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.preparation_worst_case_eq_point : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] (response : L → A → L)
+  (M : DegreeSix.GeneralCausal.Machine T L S A L) (a₀ : A) (i₀ : L),
+  DegreeSix.GeneralCausal.preparationWorstCaseError response M = DegreeSix.GeneralCausal.worstCaseError response M
+'DegreeSix.GeneralCausal.preparation_worst_case_eq_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.preparation_minimax_eq_point : ∀ {T : ℕ} {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] (response : L → A → L) (a₀ : A) (i₀ : L),
+  DegreeSix.GeneralCausal.preparationMinimaxError response = DegreeSix.GeneralCausal.minimaxError response
+'DegreeSix.GeneralCausal.preparation_minimax_eq_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralCausal.preparation_minimax_spectral_formula : ∀ {T : ℕ} {L : Type u_1} {A : Type u_2}
+  [inst : Fintype L] [inst_1 : Fintype A] {m q r : ℕ} [Nonempty L],
+  0 < m →
+    2 ≤ T →
+      Fintype.card L = m * q + r →
+        ∀ (response : L → A → L) (a₀ : A),
+          (∀ (i : L), response i a₀ = i) →
+            DegreeSix.GeneralCausal.preparationMinimaxError response =
+              1 - 1 / DegreeSix.GeneralTensor.integerMinimum m T q r ^ T
+'DegreeSix.GeneralCausal.preparation_minimax_spectral_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralCausal.preparation_minimax_attained : ∀ {T : ℕ} {L : Type u_1} {A : Type u_2} [inst : Fintype L]
+  [inst_1 : Fintype A] {m q r : ℕ} [Nonempty L],
+  0 < m →
+    2 ≤ T →
+      Fintype.card L = m * q + r →
+        ∀ (response : L → A → L) (a₀ : A),
+          (∀ (i : L), response i a₀ = i) →
+            ∃ M,
+              DegreeSix.GeneralCausal.preparationWorstCaseError response M =
+                DegreeSix.GeneralCausal.preparationMinimaxError response
+'DegreeSix.GeneralCausal.preparation_minimax_attained' depends on axioms: [propext, Classical.choice, Quot.sound]

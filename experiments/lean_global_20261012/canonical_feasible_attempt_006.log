@@ -1,0 +1,18 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBFeasible.lean:51:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(T * lowSize m r * T * r) * sideSlope m T r 1 c
+in the target expression
+  ↑(↑T * ↑(lowSize m r) * ↑T * ↑r - z) = ↑(T * lowSize m r * T * r) * sideSlope m T r ((fun i => i) ⟨1, ⋯⟩) c
+
+case «1»
+m T r : ℕ
+hT : 0 < T
+hr : 0 < r
+hrm : r < m
+c : Fin 2
+z : ℤ
+hz : ↑z = ↑(T * lowSize m r * T * r) * sideSlope m T r 0 c
+hs : sideSlope m T r 0 c + sideSlope m T r 1 c = 1
+he :
+  ↑(T * lowSize m r * T * r) * sideSlope m T r 1 c =
+    ↑(T * lowSize m r * T * r) - ↑(T * lowSize m r * T * r) * sideSlope m T r 0 c
+⊢ ↑(↑T * ↑(lowSize m r) * ↑T * ↑r - z) = ↑(T * lowSize m r * T * r) * sideSlope m T r ((fun i => i) ⟨1, ⋯⟩) c

@@ -1,0 +1,53 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:534:16: error: don't know how to synthesize implicit argument `Mode`
+  @GeneralCP.highMoment (Fin ?m.460) (Fin m) (Fin.fintype ?m.460) (Fin.fintype m) (sideOfHigh high)
+    (lowerLayerDegrees high k a)
+context:
+m T : ℕ
+high : Fin m → Bool
+k : ℕ
+hk : k < T
+a b : ℕ
+S : ℕ := ⋯
+hrow0 : ∀ (t : Fin T), ∑ i, lowerLayerDegrees high k a t i = S * a
+hrow1 : ∀ (t : Fin T), ∑ i, upperLayerDegrees high k b t i = S * b
+⊢ Type
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:535:7: error: don't know how to synthesize implicit argument `T`
+  @lowerLayerDegrees m ?m.460 high k a
+context:
+m T : ℕ
+high : Fin m → Bool
+k : ℕ
+hk : k < T
+a b : ℕ
+S : ℕ := ⋯
+hrow0 : ∀ (t : Fin T), ∑ i, lowerLayerDegrees high k a t i = S * a
+hrow1 : ∀ (t : Fin T), ∑ i, upperLayerDegrees high k b t i = S * b
+⊢ ℕ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:534:48: error: don't know how to synthesize implicit argument `T`
+  @sideOfHigh m ?m.460 high
+context:
+m T : ℕ
+high : Fin m → Bool
+k : ℕ
+hk : k < T
+a b : ℕ
+S : ℕ := ⋯
+hrow0 : ∀ (t : Fin T), ∑ i, lowerLayerDegrees high k a t i = S * a
+hrow1 : ∀ (t : Fin T), ∑ i, upperLayerDegrees high k b t i = S * b
+⊢ ℕ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:505:74: error: unsolved goals
+m T : ℕ
+high : Fin m → Bool
+k : ℕ
+hk : k < T
+a b : ℕ
+S : ℕ := cpScale T high
+hrow0 : ∀ (t : Fin T), ∑ i, lowerLayerDegrees high k a t i = S * a
+hrow1 : ∀ (t : Fin T), ∑ i, upperLayerDegrees high k b t i = S * b
+⊢ ∃ A0 A1,
+    GeneralCP.tensorMass A0 = cpScale T high * a ∧
+      GeneralCP.tensorMass A1 = cpScale T high * b ∧
+        GeneralCP.layerSupported (sideOfHigh high) k A0 ∧
+          GeneralCP.layerSupported (sideOfHigh high) (k + 1) A1 ∧
+            GeneralCP.tensorMargin A0 = lowerLayerDegrees high k a ∧
+              GeneralCP.tensorMargin A1 = upperLayerDegrees high k b

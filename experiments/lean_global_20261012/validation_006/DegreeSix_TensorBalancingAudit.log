@@ -1,0 +1,76 @@
+DegreeSix.Tensor.norm_permute : ∀ (σ : DegreeSix.Tensor.TensorPermutations) (A : DegreeSix.Tensor.RealTensor),
+  DegreeSix.Tensor.norm (DegreeSix.Tensor.permuteTensor σ A) = DegreeSix.Tensor.norm A
+@DegreeSix.Tensor.norm_permute_mix_le : ∀ {a : ℝ},
+  0 ≤ a →
+    a ≤ 1 →
+      ∀ (σ : DegreeSix.Tensor.TensorPermutations) (A : DegreeSix.Tensor.RealTensor),
+        DegreeSix.Tensor.norm (DegreeSix.Tensor.mixTensor a A (DegreeSix.Tensor.permuteTensor σ A)) ≤
+          DegreeSix.Tensor.norm A
+DegreeSix.Tensor.margin_transfer_mix : ∀ (D : DegreeSix.Tensor.DegreeTable) (A : DegreeSix.Tensor.RealTensor),
+  DegreeSix.Tensor.HasMargins D A →
+    ∀ (t : Fin 3) (i j : DegreeSix.Coupling.Labels),
+      D (t, j) + 2 ≤ D (t, i) →
+        DegreeSix.Tensor.HasMargins (DegreeSix.Blocks.transfer D (t, i) (t, j))
+          (DegreeSix.Tensor.mixTensor (1 / (↑(D (t, i)) - ↑(D (t, j)))) A
+            (DegreeSix.Tensor.permuteTensor (DegreeSix.Partitions.swapLabels t i j) A))
+@DegreeSix.Tensor.margin_certificate_transfer : ∀ {q : ℕ} {D : DegreeSix.Tensor.DegreeTable} {R : ℝ},
+  DegreeSix.Tensor.MarginCertificate q D R →
+    ∀ (t : Fin 3) (i j : DegreeSix.Coupling.Labels),
+      D (t, j) + 2 ≤ D (t, i) → DegreeSix.Tensor.MarginCertificate q (DegreeSix.Blocks.transfer D (t, i) (t, j)) R
+@DegreeSix.Tensor.margin_certificate_moves : ∀ {q : ℕ} {D E : DegreeSix.Tensor.DegreeTable} {R : ℝ},
+  DegreeSix.Blocks.Moves (fun r => r.1) D E →
+    DegreeSix.Tensor.MarginCertificate q D R → DegreeSix.Tensor.MarginCertificate q E R
+DegreeSix.Tensor.exists_balanced_tensor : ∀ (q : ℕ) {A : DegreeSix.Tensor.RealTensor},
+  A ∈ DegreeSix.Tensor.relaxedDomain q →
+    ∃ D,
+      ∃ B ∈ DegreeSix.Tensor.relaxedDomain q,
+        DegreeSix.Tensor.HasMargins D B ∧
+          DegreeSix.Tensor.norm B ≤ DegreeSix.Tensor.norm A ∧
+            ∀ (t : Fin 3) (i j : DegreeSix.Coupling.Labels), D (t, i) ≤ D (t, j) + 1
+DegreeSix.Tensor.balanced_degrees_levels : ∀ (q : ℕ) (D : DegreeSix.Tensor.DegreeTable),
+  (∀ (t : Fin 3), ∑ i, D (t, i) = 16 * q + 10) →
+    DegreeSix.Tensor.BalancedDegrees D → ∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), q ≤ D (t, i) ∧ D (t, i) ≤ q + 1
+DegreeSix.Tensor.balanced_degrees_high_count : ∀ (q : ℕ) (D : DegreeSix.Tensor.DegreeTable),
+  (∀ (t : Fin 3), ∑ i, D (t, i) = 16 * q + 10) →
+    DegreeSix.Tensor.BalancedDegrees D → ∀ (t : Fin 3), {i | D (t, i) = q + 1}.card = 10
+DegreeSix.Tensor.exists_two_level_tensor : ∀ (q : ℕ) {A : DegreeSix.Tensor.RealTensor},
+  A ∈ DegreeSix.Tensor.relaxedDomain q →
+    ∃ D,
+      ∃ B ∈ DegreeSix.Tensor.relaxedDomain q,
+        DegreeSix.Tensor.HasMargins D B ∧
+          DegreeSix.Tensor.norm B ≤ DegreeSix.Tensor.norm A ∧
+            DegreeSix.Tensor.BalancedDegrees D ∧
+              (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), D (t, i) = q + DegreeSix.Tensor.degreeHigh q D t i) ∧
+                ∀ (t : Fin 3), ∑ i, DegreeSix.Tensor.degreeHigh q D t i = 10
+DegreeSix.Tensor.balanced_relaxed_minimum_attained : ∀ (q : ℕ),
+  ∃ D,
+    ∃ B ∈ DegreeSix.Tensor.relaxedDomain q,
+      DegreeSix.Tensor.HasMargins D B ∧
+        DegreeSix.Tensor.norm B = DegreeSix.Tensor.relaxedMinimum q ∧
+          DegreeSix.Tensor.BalancedDegrees D ∧
+            (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), D (t, i) = q + DegreeSix.Tensor.degreeHigh q D t i) ∧
+              ∀ (t : Fin 3), ∑ i, DegreeSix.Tensor.degreeHigh q D t i = 10
+'DegreeSix.Tensor.unit_domain_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.evaluate_permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.norm_permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.mass_permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.margin_as_three_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.margin_permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.mix_tensor_eq_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.mix_tensor_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.mass_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.margin_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.norm_mix_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.norm_permute_mix_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.margin_transfer_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.margin_certificate_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.margin_certificate_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.has_margins_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.exists_balanced_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.balanced_degrees_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.balanced_degrees_high_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.balanced_degrees_low_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.balanced_degree_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.balanced_degree_high_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.exists_two_level_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.balanced_relaxed_minimum_attained' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,32 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityPath.lean:49:2: error: Type mismatch: After simplification, term
+  HasDerivAt.clm_apply hc (hasDerivAt_const u d)
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun y => ((probabilityFirst A ∘ probabilityLine p d) y) d) (((probabilitySecond A (probabilityLine p d u)) d) d) u
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (probabilityPathFirst A p d)
+    (((probabilitySecond A (probabilityLine p d u)) d) d) u
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityPath.lean:58:4: error: Type mismatch: After simplification, term
+  HasDerivAt.clm_apply hc (hasDerivAt_const u d)
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField (Potential →L[ℝ] ℝ)
+    ContinuousLinearMap.toNormedAddCommGroup.toAddCommGroup ContinuousLinearMap.toNormedSpace.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun y => ((probabilitySecond A ∘ probabilityLine p d) y) d)
+    (((probabilityThird A (probabilityLine p d u)) d) d) u
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField (Potential →L[ℝ] ℝ) ContinuousLinearMap.addCommGroup
+    ContinuousLinearMap.module ContinuousLinearMap.topologicalSpace ⋯
+    (fun v => (probabilitySecond A (probabilityLine p d v)) d) (((probabilityThird A (probabilityLine p d u)) d) d) u
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityPath.lean:59:2: error: Type mismatch: After simplification, term
+  HasDerivAt.clm_apply hd (hasDerivAt_const u d)
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun y => ((probabilitySecond A (probabilityLine p d y)) d) d)
+    ((((probabilityThird A (probabilityLine p d u)) d) d) d) u
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (probabilityPathSecond A p d)
+    ((((probabilityThird A (probabilityLine p d u)) d) d) d) u

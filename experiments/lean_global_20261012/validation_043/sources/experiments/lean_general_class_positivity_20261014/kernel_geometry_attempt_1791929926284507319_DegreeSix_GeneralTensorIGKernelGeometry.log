@@ -1,0 +1,18 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGKernelGeometry.lean:40:2: error: No goals to be solved
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGKernelGeometry.lean:57:15: error(lean.unknownIdentifier): Unknown constant `WithLp.toLp_apply`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGKernelGeometry.lean:62:15: error(lean.unknownIdentifier): Unknown constant `WithLp.toLp_apply`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGKernelGeometry.lean:59:15: error: unsolved goals
+m T : ℕ
+B : RealTensor m T
+a : ℝ
+x : ↥(centeredPotentialSpace m T)
+p : Cell m T × Fin T × Fin T
+⊢ √(B p.1 * (1 / 2)) * a * (↑x).ofLp (p.2.1, p.1 p.2.1) - √(B p.1 * (1 / 2)) * a * (↑x).ofLp (p.2.2, p.1 p.2.2) =
+    √(B p.1 * (1 / 2)) * (↑x).ofLp (p.2.1, p.1 p.2.1) * (RingHom.id ℝ) a -
+      √(B p.1 * (1 / 2)) * (↑x).ofLp (p.2.2, p.1 p.2.2) * (RingHom.id ℝ) a

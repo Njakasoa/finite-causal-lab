@@ -1,0 +1,9 @@
+# État du manuscrit 0.11 et obligations
+
+Le certificat Lean G035 accepté, SHA256 `195e01e3496238ae0bbd49a0d063b33f2016d6f260f7da3f711976c1cf78b69c`, porte sur 381 modules et 2456 déclarations auditées, dont 42 nouvelles et huit modules fraîchement recompilés. Les 373 objets et 666 entrées gelés de G034 sont conservés. Le rendu 0.11 contient 104 identifiants Lean distincts : les 95 antérieurs et neuf nouveaux présents dans G035.
+
+Les contrôles de préparation sur le rapport réel confirment la conservation des 18 fichiers de manuscrit 0.2–0.10 et des 33 artefacts de la vérification 0.10. Les 14 énoncés, 13 preuves et 15 références sont littéralement inchangés. Deux préparations et deux compilations PDF sont archivées. Après la première revue visuelle, deux formulations du statut ont été corrigées ; la source finale est conservée dans `prepare_attempt002` et le PDF final dans `attempt002`. Le premier essai reste intact.
+
+Source finale `manuscripts/degree_six/main_v0_11.tex` : SHA256 `e91e26d1bd9a1ae8ab5759f16af38e6ac11aaf297752ed712e25e3fad40b651a`. PDF WSL de l'essai final : SHA256 `1d26bb55e879e442e83145b62029b62ed538f5ab1ed4f6cbec2ee25a88874862`, 30 pages. Tectonic 0.17.0 épinglé, `--untrusted --only-cached`, a réussi avec code 0 en 1,015 s, sans modifier la source. La revue de la source, du texte extrait et des pages rendues est consignée dans `internal_review.md` ; les avertissements typographiques résiduels sont identiques à ceux de 0.10.
+
+Le contrôle final `verify.py` doit installer le PDF à côté de la source et écrire le certificat 0.11. Il inclut les métadonnées proposées pour le registre, mais n'écrit pas `reports/claims.json`. Root demeure propriétaire du registre, de `STATE.md` et de la finalisation globale. Les limites de FCL-073/075, de la récupération IG et du pont causal général demeurent explicitement ouvertes dans le manuscrit.

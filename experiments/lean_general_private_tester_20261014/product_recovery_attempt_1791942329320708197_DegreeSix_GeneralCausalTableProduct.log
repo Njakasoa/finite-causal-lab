@@ -1,0 +1,18 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:68:11: error: `simp` made no progress
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:161:13: error: Type mismatch
+  table_product_cylinder π (visitedDecisionNode hk h) (visitedDecisionNode_injective hk h) fun j => (h j).1
+has type
+  ∑ d,
+      @ite ℝ (∀ (j : Fin k), d (visitedDecisionNode hk h j).fst (visitedDecisionNode hk h j).snd = (h j).1)
+        Fintype.decidableForallFintype ((tableProductDistribution π).weight d) 0 =
+    ∏ j, (π (visitedDecisionNode hk h j).fst (visitedDecisionNode hk h j).snd).weight (h j).1
+but is expected to have type
+  ∑ d,
+      @ite ℝ (∀ (j : Fin k), d (visitedDecisionNode hk h j).fst (visitedDecisionNode hk h j).snd = (h j).1)
+        (Nat.decidableForallFin fun j => d (visitedDecisionNode hk h j).fst (visitedDecisionNode hk h j).snd = (h j).1)
+        ((tableProductDistribution π).weight d) 0 =
+    ?m.69
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:157:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:157:29: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:160:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:160:29: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead

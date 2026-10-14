@@ -1,0 +1,6 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean:67:2: error: Type mismatch
+  CausalMeasure.finite_law_comp_integrable μ τ.decision (measurable_tester_table_measurable τ) ?m.57 hs
+has type
+  Integrable (fun ω => Distribution.weight (?m.57 (τ.decision ω)) hs) μ
+but is expected to have type
+  Integrable (fun ω => (prefixLaw M (deterministicPolicy (τ.decision ω)) i k hk).weight hs) μ

@@ -1,0 +1,37 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorWeightedLayerPoincare.lean:26:2: error: mod_cast has type
+  0 < T * m
+but is expected to have type
+  0 < 16 * (T * m)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorWeightedLayerPoincare.lean:82:11: error: don't know how to synthesize implicit argument `T`
+  @scalarPotential m ?m.37 high z
+context:
+m T r : ℕ
+hm : 0 < m
+hT : 0 < T
+hrm : r ≤ m
+high : Fin m → Bool
+hh : highSize high = r
+z : ℝ
+hz : 1 < z
+hz2 : z ≤ 2
+x : Potential m T
+hx : x ∈ unitDomain m T
+t : Fin T
+i : Fin m
+⊢ ℕ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorWeightedLayerPoincare.lean:82:6: error: failed to infer `let` declaration type
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorWeightedLayerPoincare.lean:81:30: error: unsolved goals
+m T r : ℕ
+hm : 0 < m
+hT : 0 < T
+hrm : r ≤ m
+high : Fin m → Bool
+hh : highSize high = r
+z : ℝ
+hz : 1 < z
+hz2 : z ≤ 2
+x : Potential m T
+hx : x ∈ unitDomain m T
+t : Fin T
+i : Fin m
+⊢ dividePotential x (scalarPotential high z) t i ^ T ≤ layerFormatBound m T

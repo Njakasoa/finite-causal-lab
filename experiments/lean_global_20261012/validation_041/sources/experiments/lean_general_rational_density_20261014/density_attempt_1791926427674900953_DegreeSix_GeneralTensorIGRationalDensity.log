@@ -1,0 +1,41 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRationalDensity.lean:67:6: error: Type mismatch: After simplification, term
+  hB.right.right.left t i
+ has type
+  (∑ e, if e t = i then B e else 0) = 1
+but is expected to have type
+  ∑ e, ↑(if e t = i then 1 else 0) * B e = 1
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRationalDensity.lean:69:6: error: Type mismatch: After simplification, term
+  hB.right.right.right.right t i
+ has type
+  (∑ e, if rowHighCount high e = layerIndex m T r then if e t = i then B e else 0 else 0) =
+    igLowerDegreeSlope m T r high t i
+but is expected to have type
+  ∑ x, ↑(if rowHighCount high x = layerIndex m T r then if x t = i then 1 else 0 else 0) * B x =
+    igLowerDegreeSlope m T r high t i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRationalDensity.lean:83:4: error: Type mismatch: After simplification, term
+  hB (IGAffineConstraint.unitMargin t i)
+ has type
+  ∑ e, ↑(if e t = i then 1 else 0) * B e = 1
+but is expected to have type
+  (∑ e, if e t = i then B e else 0) = 1
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRationalDensity.lean:85:4: error: Type mismatch: After simplification, term
+  hB (IGAffineConstraint.lowerDegree t i)
+ has type
+  ∑ x, ↑(if rowHighCount high x = layerIndex m T r then if x t = i then 1 else 0 else 0) * B x =
+    igLowerDegreeSlope m T r high t i
+but is expected to have type
+  (∑ e, if rowHighCount high e = layerIndex m T r then if e t = i then B e else 0 else 0) =
+    igLowerDegreeSlope m T r high t i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRationalDensity.lean:114:6: error: mod_cast has type
+  (0 : ℚ) ≤ q n e
+but is expected to have type
+  (0 : ℝ) ≤ R n e
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRationalDensity.lean:121:28: error: Invalid argument name `K` for function `Rat.cast_eq_zero`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `α`: K̵α̲
+  • `p`: K̵p̲
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRationalDensity.lean:123:4: error: mod_cast has type
+  (0 : ℚ) < q n e
+but is expected to have type
+  (0 : ℝ) < R n e

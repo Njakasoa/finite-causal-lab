@@ -1,0 +1,96 @@
+import DegreeSix.ProbabilityTrialEnergy
+
+set_option autoImplicit false
+
+#check DegreeSix.ProbabilityCalculus.second_order_segment_lagrange
+#print axioms DegreeSix.ProbabilityCalculus.second_order_segment_lagrange
+#check DegreeSix.Tensor.cell_objective_cont_diff_at
+#print axioms DegreeSix.Tensor.cell_objective_cont_diff_at
+#check DegreeSix.Tensor.probability_objective_cont_diff_at
+#print axioms DegreeSix.Tensor.probability_objective_cont_diff_at
+#check DegreeSix.Tensor.probability_objective_cont_diff_on
+#print axioms DegreeSix.Tensor.probability_objective_cont_diff_on
+#check DegreeSix.Tensor.probability_line_apply
+#print axioms DegreeSix.Tensor.probability_line_apply
+#check DegreeSix.Tensor.probability_line_zero
+#print axioms DegreeSix.Tensor.probability_line_zero
+#check DegreeSix.Tensor.probability_line_chord_one
+#print axioms DegreeSix.Tensor.probability_line_chord_one
+#check DegreeSix.Tensor.probability_line_has_deriv
+#print axioms DegreeSix.Tensor.probability_line_has_deriv
+#check DegreeSix.Tensor.probability_line_cont_diff
+#print axioms DegreeSix.Tensor.probability_line_cont_diff
+#check DegreeSix.Tensor.probability_chord_lower
+#print axioms DegreeSix.Tensor.probability_chord_lower
+#check DegreeSix.Tensor.probability_chord_upper
+#print axioms DegreeSix.Tensor.probability_chord_upper
+#check DegreeSix.Tensor.probability_chord_mem
+#print axioms DegreeSix.Tensor.probability_chord_mem
+#check DegreeSix.Tensor.probability_domain_coordinate_upper
+#print axioms DegreeSix.Tensor.probability_domain_coordinate_upper
+#check DegreeSix.Tensor.probability_line_positive_eventually
+#print axioms DegreeSix.Tensor.probability_line_positive_eventually
+#check DegreeSix.Tensor.probability_path_cont_diff_at
+#print axioms DegreeSix.Tensor.probability_path_cont_diff_at
+#check DegreeSix.Tensor.probability_path_has_deriv
+#print axioms DegreeSix.Tensor.probability_path_has_deriv
+#check DegreeSix.Tensor.probability_path_first_has_deriv
+#print axioms DegreeSix.Tensor.probability_path_first_has_deriv
+#check DegreeSix.Tensor.probability_path_second_has_deriv
+#print axioms DegreeSix.Tensor.probability_path_second_has_deriv
+#check DegreeSix.Tensor.probability_path_deriv
+#print axioms DegreeSix.Tensor.probability_path_deriv
+#check DegreeSix.Tensor.probability_path_second_deriv
+#print axioms DegreeSix.Tensor.probability_path_second_deriv
+#check DegreeSix.Tensor.probability_path_third_iterated_deriv
+#print axioms DegreeSix.Tensor.probability_path_third_iterated_deriv
+#check DegreeSix.Tensor.probability_taylor_lagrange
+#print axioms DegreeSix.Tensor.probability_taylor_lagrange
+#check DegreeSix.Tensor.probability_third_evaluation_bound
+#print axioms DegreeSix.Tensor.probability_third_evaluation_bound
+#check DegreeSix.Tensor.probability_taylor_remainder_bound
+#print axioms DegreeSix.Tensor.probability_taylor_remainder_bound
+#check DegreeSix.Tensor.probability_simplex_taylor_bound
+#print axioms DegreeSix.Tensor.probability_simplex_taylor_bound
+#check DegreeSix.Tensor.probability_displacement_norm_le
+#print axioms DegreeSix.Tensor.probability_displacement_norm_le
+#check DegreeSix.Tensor.central_maximizer_probability_interior
+#print axioms DegreeSix.Tensor.central_maximizer_probability_interior
+#check DegreeSix.Tensor.central_maximizer_probability_norm_bound
+#print axioms DegreeSix.Tensor.central_maximizer_probability_norm_bound
+#check DegreeSix.Tensor.localization_scale_tendsto
+#print axioms DegreeSix.Tensor.localization_scale_tendsto
+#check DegreeSix.Tensor.central_maximizer_eventually_interior
+#print axioms DegreeSix.Tensor.central_maximizer_eventually_interior
+#check DegreeSix.Tensor.potential_coordinate_abs_le_norm
+#print axioms DegreeSix.Tensor.potential_coordinate_abs_le_norm
+#check DegreeSix.Tensor.reference_trial_normalized
+#print axioms DegreeSix.Tensor.reference_trial_normalized
+#check DegreeSix.Tensor.reference_trial_lower
+#print axioms DegreeSix.Tensor.reference_trial_lower
+#check DegreeSix.Tensor.reference_trial_mem
+#print axioms DegreeSix.Tensor.reference_trial_mem
+#check DegreeSix.Tensor.reference_trial_displacement_norm
+#print axioms DegreeSix.Tensor.reference_trial_displacement_norm
+#check DegreeSix.Tensor.reference_trial_scale_tendsto
+#print axioms DegreeSix.Tensor.reference_trial_scale_tendsto
+#check DegreeSix.Tensor.reference_trial_eventually_admissible
+#print axioms DegreeSix.Tensor.reference_trial_eventually_admissible
+#check DegreeSix.Tensor.scaled_cubic_remainder_identity
+#print axioms DegreeSix.Tensor.scaled_cubic_remainder_identity
+#check DegreeSix.Tensor.probability_scaled_taylor_remainder_limit
+#print axioms DegreeSix.Tensor.probability_scaled_taylor_remainder_limit
+#check DegreeSix.Tensor.central_maximizer_taylor_remainder_limit
+#print axioms DegreeSix.Tensor.central_maximizer_taylor_remainder_limit
+#check DegreeSix.Tensor.reference_trial_taylor_remainder_limit
+#print axioms DegreeSix.Tensor.reference_trial_taylor_remainder_limit
+#check DegreeSix.Tensor.centered_linear_coordinate_expansion
+#print axioms DegreeSix.Tensor.centered_linear_coordinate_expansion
+#check DegreeSix.Tensor.reference_centered_gradient_limit
+#print axioms DegreeSix.Tensor.reference_centered_gradient_limit
+#check DegreeSix.Tensor.reference_trial_taylor_identity
+#print axioms DegreeSix.Tensor.reference_trial_taylor_identity
+#check DegreeSix.Tensor.reference_trial_value_limit
+#print axioms DegreeSix.Tensor.reference_trial_value_limit
+#check DegreeSix.Tensor.reference_trial_energy_limit
+#print axioms DegreeSix.Tensor.reference_trial_energy_limit

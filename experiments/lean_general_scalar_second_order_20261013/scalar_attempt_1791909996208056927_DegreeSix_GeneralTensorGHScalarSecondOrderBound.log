@@ -1,0 +1,27 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:25:54: error: unsolved goals
+M R B0 Q d : ℝ
+k T : ℕ
+hdivision : ↑T * R = ↑k * M + (↑T * R - ↑k * M)
+hmass : M * Q + R - ((↑T * R - ↑k * M) * Q + B0) + ((↑T * R - ↑k * M) * Q + B0) = M * Q + R
+⊢ M * Q * R + M * Q * R * ↑T * d * (1 + d) ^ k - M * Q * R * (1 + d) ^ T - M * R + M * R * (1 + d) ^ k +
+                M * B0 * d * (1 + d) ^ k -
+              M ^ 2 * Q -
+            M ^ 2 * Q * ↑k * d * (1 + d) ^ k +
+          M ^ 2 * Q * (1 + d) ^ k +
+        R ^ 2 -
+      R ^ 2 * (1 + d) ^ T =
+    M * Q * R + M * Q * R * ↑T * d * (1 + d) ^ k - M * Q * R * (1 + d) ^ T - M * R + M * R * ↑T * d - M * R * ↑k * d +
+                    M * R * (1 + d) ^ k -
+                  M * B0 * d +
+                M * B0 * d * (1 + d) ^ k -
+              M ^ 2 * Q -
+            M ^ 2 * Q * ↑k * d * (1 + d) ^ k +
+          M ^ 2 * Q * (1 + d) ^ k +
+        R ^ 2 -
+      R ^ 2 * (1 + d) ^ T

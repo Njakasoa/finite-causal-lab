@@ -1,0 +1,30 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHClassUpper.lean:44:40: error: Type mismatch
+  C
+has type
+  ℕ → IntegerTensor m T
+but is expected to have type
+  ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHClassUpper.lean:47:8: error: Function expected at
+  hcover
+but this term has type
+  (∀ (n : ℕ) (e : Cell m T), |↑(C n e) - ↑(igRecoveryIndex q₀ P n) * B e| ≤ hC) ∧
+    ∀ (q : ℕ),
+      q₀ ≤ q →
+        q % P = q₀ % P →
+          ∃ A ∈ integerDomain m T q r,
+            ghMinimizerStructure m T r q A high ∧
+              (∀ (t : Fin T) (i : Fin m),
+                  centeredLayerDeviation r q A high t i = centeredLayerDeviation r q₀ A₀ high t i) ∧
+                ∀ (e : Cell m T), |↑(A e) - ↑q * B e| ≤ hC
+
+Note: Expected a function because this term is being applied to the argument
+  p
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHClassUpper.lean:46:13: error: Tactic `rcases` failed: `x✝ : Prop` is not an inductive datatype
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHClassUpper.lean:54:13: error: Application type mismatch: The argument
+  C
+has type
+  ℕ → IntegerTensor m T
+but is expected to have type
+  ℝ
+in the application
+  Exists.intro C

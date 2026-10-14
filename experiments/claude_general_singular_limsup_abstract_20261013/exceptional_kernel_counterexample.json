@@ -1,0 +1,234 @@
+{
+  "status": "PASS_EXACT_RATIONAL_EXCEPTIONAL_KERNEL_COUNTEREXAMPLE",
+  "scope": "Exact verification of displayed finite examples and algebraic J(n*x)=n/2; Lean formalization of the counterexample remains open.",
+  "m": 4,
+  "T": 2,
+  "r": 2,
+  "B": [
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ]
+  ],
+  "x": [
+    [
+      -1,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      -1,
+      1
+    ]
+  ],
+  "Q_B_x": "0",
+  "delta_dot_x": "-2",
+  "delta_dot_tau": "0",
+  "c": "1/2",
+  "symbolic_objective_identity": "J_B(delta,n*x)=n/2 for every natural n, because Q_B(x)=0 and delta dot x=-2",
+  "checked_examples": [
+    {
+      "q": 16,
+      "A": [
+        [
+          0,
+          0,
+          16,
+          1
+        ],
+        [
+          0,
+          2,
+          0,
+          15
+        ],
+        [
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          15,
+          0,
+          0
+        ]
+      ],
+      "delta": [
+        [
+          "1",
+          "-1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "-1",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "q": 17,
+      "A": [
+        [
+          0,
+          0,
+          17,
+          1
+        ],
+        [
+          0,
+          2,
+          0,
+          16
+        ],
+        [
+          17,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          16,
+          0,
+          0
+        ]
+      ],
+      "delta": [
+        [
+          "1",
+          "-1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "-1",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "q": 100,
+      "A": [
+        [
+          0,
+          0,
+          100,
+          1
+        ],
+        [
+          0,
+          2,
+          0,
+          99
+        ],
+        [
+          100,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          99,
+          0,
+          0
+        ]
+      ],
+      "delta": [
+        [
+          "1",
+          "-1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "-1",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "q": 1000000,
+      "A": [
+        [
+          0,
+          0,
+          1000000,
+          1
+        ],
+        [
+          0,
+          2,
+          0,
+          999999
+        ],
+        [
+          1000000,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          999999,
+          0,
+          0
+        ]
+      ],
+      "delta": [
+        [
+          "1",
+          "-1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "-1",
+          "0",
+          "0"
+        ]
+      ]
+    }
+  ],
+  "candidate_A_formula": "[[0,0,q,1],[0,2,0,q-1],[q,0,0,0],[1,q-1,0,0]]",
+  "all_naturals_formalized_in_lean": false,
+  "g037_affected": false,
+  "claude_universal_finiteness_claim_accepted": false,
+  "script_sha256": "e58c6b3e21fa0a2a964958d8b8bec2ad7091c49fdf1deacd5197bad31c320918",
+  "floating_point_used": false,
+  "external_publication": false,
+  "goal_complete": false
+}

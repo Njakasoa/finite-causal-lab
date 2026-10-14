@@ -1,0 +1,21 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:64:58: error: unsolved goals
+Mode : Type u_1
+Label : Type u_2
+Side : Type u_4
+inst✝³ : Fintype Mode
+inst✝² : Fintype Label
+inst✝¹ : DecidableEq Mode
+inst✝ : DecidableEq Side
+g : Mode → Label → Side
+D : Mode × Label → ℕ
+t : Mode
+c : Side
+⊢ ∑ i with g t i = c, ↑(D (t, i)) = ∑ x with x.1 = t ∧ g x.1 x.2 = c, ↑(D x)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:66:15: warning: This simp argument is unused:
+  Fintype.sum_prod_type
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [block, Finset.sum_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:70:0: error: cannot omit referenced section variable `inst✝³`

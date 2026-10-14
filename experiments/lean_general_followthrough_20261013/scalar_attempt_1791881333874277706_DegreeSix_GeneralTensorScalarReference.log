@@ -1,0 +1,87 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:157:48: error: don't know how to synthesize implicit argument `T`
+  @scalarRoot m (?m.16 high z x✝ i) high z
+context:
+m T : ℕ
+high : Fin m → Bool
+z : ℝ
+x✝ : Fin T
+i : Fin m
+⊢ ℕ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:175:30: error: don't know how to synthesize implicit argument `T`
+  @scalarDenominator m (?m.23 hm hT high hz) high z
+context:
+m T : ℕ
+hm : 0 < m
+hT : 0 < T
+high : Fin m → Bool
+z : ℝ
+hz : 0 < z
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:175:5: error: don't know how to synthesize implicit argument `T`
+  @scalarRoot m (?m.22 hm hT high hz) high z
+context:
+m T : ℕ
+hm : 0 < m
+hT : 0 < T
+high : Fin m → Bool
+z : ℝ
+hz : 0 < z
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:181:13: error: don't know how to synthesize implicit argument `T`
+  @scalar_root_pos m ?m.21 hm high z hz
+context:
+m T : ℕ
+hm : 0 < m
+hT : 0 < T
+high : Fin m → Bool
+z : ℝ
+hz : 0 < z
+⊢ ℕ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:181:7: error: failed to infer `have` declaration type
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:180:47: error: unsolved goals
+m T : ℕ
+hm : 0 < m
+hT : 0 < T
+high : Fin m → Bool
+z : ℝ
+hz : 0 < z
+⊢ scalarPotential high z ∈ unitDomain m T
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:198:31: error: don't know how to synthesize implicit argument `T`
+  @scalarDenominator m (?m.35 hm hT high hz e) high z
+context:
+m T : ℕ
+hm : 0 < m
+hT : 0 < T
+high : Fin m → Bool
+z : ℝ
+hz : 0 < z
+e : Cell m T
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:214:8: error: don't know how to synthesize implicit argument `T`
+  @scalarDenominator m (?m.39 hm hT A high hz) high z
+context:
+m T : ℕ
+hm : 0 < m
+hT : 0 < T
+A : RealTensor m T
+high : Fin m → Bool
+z : ℝ
+hz : 0 < z
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:214:45: error: unsolved goals
+m T : ℕ
+hm : 0 < m
+hT : 0 < T
+A : RealTensor m T
+high : Fin m → Bool
+z : ℝ
+hz : 0 < z
+⊢ (∑ e, A e * z ^ highCount high e) / scalarDenominator high z ≤ norm A

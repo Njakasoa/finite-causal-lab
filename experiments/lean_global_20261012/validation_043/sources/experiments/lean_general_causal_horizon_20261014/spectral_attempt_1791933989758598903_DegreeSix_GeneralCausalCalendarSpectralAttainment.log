@@ -1,0 +1,57 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalCalendarSpectralAttainment.lean:49:4: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal
+
+Hint: Use `set_option trace.split.failure true` to display additional diagnostic information
+
+m T : ℕ
+hT : 0 < T
+A : RealTensor m T
+hA : ∀ (e : Cell m T), 0 < A e
+p : Potential m T
+hp : p ∈ unitDomain m T
+t : Fin T
+i : Fin m
+j : Fin T → Fin m
+hj : ∀ (s : Fin T), 0 < p s (j s)
+e : Cell m T := Function.update j t i
+he : e t = i
+hother : 0 < otherModeProduct p t e
+hterm : 0 < if e t = i then A e * otherModeProduct p t e else 0
+d : Cell m T
+x✝ : d ∈ Finset.univ
+⊢ 0 ≤ ?m.115 d
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalCalendarSpectralAttainment.lean:48:2: error: Type mismatch
+  Finset.single_le_sum (fun d x => ?m.120) (Finset.mem_univ e)
+has type
+  ?m.115 e ≤ ∑ x, ?m.115 x
+but is expected to have type
+  (if e t = i then A e * otherModeProduct p t e else 0) ≤ ∑ e, if e t = i then A e * otherModeProduct p t e else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalCalendarSpectralAttainment.lean:57:25: error: Ambiguous term
+  norm
+Possible interpretations:
+  GeneralTensor.norm A : ℝ
+  
+  ‖A‖ : ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalCalendarSpectralAttainment.lean:64:19: error: Ambiguous term
+  norm
+Possible interpretations:
+  GeneralTensor.norm A : ℝ
+  
+  ‖A‖ : ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalCalendarSpectralAttainment.lean:93:51: error: Ambiguous term
+  norm
+Possible interpretations:
+  GeneralTensor.norm A : ℝ
+  
+  ‖A‖ : ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalCalendarSpectralAttainment.lean:105:21: error: Ambiguous term
+  norm
+Possible interpretations:
+  GeneralTensor.norm A : ℝ
+  
+  ‖A‖ : ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalCalendarSpectralAttainment.lean:106:47: error: Ambiguous term
+  norm
+Possible interpretations:
+  GeneralTensor.norm A : ℝ
+  
+  ‖A‖ : ℝ

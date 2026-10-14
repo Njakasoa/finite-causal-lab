@@ -1,0 +1,24 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalCalendarRealization.lean:35:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, if ((calendarAllocation A hA) i).fst = e then 1 else 0
+in the target expression
+  (∑ i, if ((calendarAllocation A hA) i).fst = e then 1 else 0) = A e
+
+m T : ℕ
+L : Type u_1
+inst✝ : Fintype L
+A : IntegerTensor m T
+hA : ∑ e, A e = Fintype.card L
+e : Cell m T
+⊢ (∑ i, if ((calendarAllocation A hA) i).fst = e then 1 else 0) = A e
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Fintype.decidablePiFintype (calendarCell (realizedCalendar A hA) i) e
+  has type
+    Decidable (calendarCell (realizedCalendar A hA) i = e)
+  but is expected to have type
+    Decidable (((calendarAllocation A hA) i).fst = e)
+  in the application
+    @ite ℕ (((calendarAllocation A hA) i).fst = e)
+      (Fintype.decidablePiFintype (calendarCell (realizedCalendar A hA) i) e)

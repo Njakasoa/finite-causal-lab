@@ -1,0 +1,71 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorMaximizerAmplitudeRepresentation.lean:28:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorMaximizerAmplitudeRepresentation.lean:48:6: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.104 ?m.101 = Finset.sum ?m.104 ?m.102
+with the goal
+  ∑ i, y t i ^ T * (↑q ^ 2 * (x t i / y t i / amplitudeModeAverage x y t - 1)) =
+    ↑q ^ 2 * (∑ i, y t i ^ T * (x t i / y t i) / amplitudeModeAverage x y t - ∑ i, y t i ^ T)
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.104, ?m.101 x = ?m.102 x) → Finset.sum ?m.104 ?m.101 = Finset.sum ?m.104 ?m.102
+
+m T q : ℕ
+x y : Potential m T
+hyunit : y ∈ unitDomain m T
+hs : ∀ (t : Fin T), amplitudeModeAverage x y t ≠ 0
+t : Fin T
+⊢ ∑ i, y t i ^ T * (↑q ^ 2 * (x t i / y t i / amplitudeModeAverage x y t - 1)) =
+    ↑q ^ 2 * (∑ i, y t i ^ T * (x t i / y t i) / amplitudeModeAverage x y t - ∑ i, y t i ^ T)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorMaximizerAmplitudeRepresentation.lean:51:39: error: Invalid `←` modifier: `amplitudeModeAverage` is a declaration name to be unfolded
+
+Hint: The simplifier cannot "refold" definitions by name. Use `rw` for this instead,
+                      or use the `←` simp modifier with an equational lemma for `amplitudeModeAverage`.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorMaximizerAmplitudeRepresentation.lean:51:13: error: unsolved goals
+m T q : ℕ
+x y : Potential m T
+hyunit : y ∈ unitDomain m T
+hs : ∀ (t : Fin T), amplitudeModeAverage x y t ≠ 0
+t : Fin T
+⊢ q = 0 ∨ (∑ i, y t i ^ T * (x t i / y t i)) / amplitudeModeAverage x y t - 1 = 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorMaximizerAmplitudeRepresentation.lean:47:17: warning: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_sub_distrib, Finset.sum_div]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorMaximizerAmplitudeRepresentation.lean:47:33: warning: This simp argument is unused:
+  Finset.sum_sub_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mul_sum, Finset.sum_div]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorMaximizerAmplitudeRepresentation.lean:51:63: warning: This simp argument is unused:
+  hs t
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [← amplitudeModeAverage]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorMaximizerAmplitudeRepresentation.lean:62:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorMaximizerAmplitudeRepresentation.lean:72:32: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (1 / ?a) ^ ?n
+in the target expression
+  1 / amplitudeModeAverage x y t ^ T = 1 ^ T / amplitudeModeAverage x y t ^ T
+
+m T q : ℕ
+hq : 0 < q
+x y : Potential m T
+hx : x ∈ unitDomain m T
+hy : ∀ (t : Fin T) (i : Fin m), 0 < y t i
+hs : ∀ (t : Fin T), amplitudeModeAverage x y t ≠ 0
+t : Fin T
+⊢ 1 / amplitudeModeAverage x y t ^ T = 1 ^ T / amplitudeModeAverage x y t ^ T

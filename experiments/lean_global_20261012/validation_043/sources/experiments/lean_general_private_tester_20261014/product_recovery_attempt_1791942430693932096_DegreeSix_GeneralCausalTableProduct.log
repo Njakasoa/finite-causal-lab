@@ -1,0 +1,26 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:151:18: error: Application type mismatch: The argument
+  Iff.rfl
+has type
+  ?m.172 ↔ ?m.172
+but is expected to have type
+  tableCompatible d k hk h =
+    ∀ (j : Fin k), d (visitedDecisionNode hk h j).fst (visitedDecisionNode hk h j).snd = (h j).1
+in the application
+  ite_congr Iff.rfl
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:151:8: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  Nat.decidableForallFin fun j => d (visitedDecisionNode hk h j).fst (visitedDecisionNode hk h j).snd = (h j).1
+inferred
+  Fintype.decidableForallFintype
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:145:87: error: unsolved goals
+case e'_3
+T : ℕ
+A : Type u_1
+O : Type u_2
+inst✝¹ : Fintype A
+inst✝ : Fintype O
+π : Policy T A O
+k : ℕ
+hk : k ≤ T
+h : History A O k
+⊢ ∏ j, (π ⟨↑j, ⋯⟩ (historyPrefix h j)).weight (h j).1 =
+    ∏ j, (π (visitedDecisionNode hk h j).fst (visitedDecisionNode hk h j).snd).weight (h j).1

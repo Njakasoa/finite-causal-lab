@@ -1,0 +1,54 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:533:76: error: unsolved goals
+m T N j L : ℕ
+side : Fin T → Fin m → Fin 2
+d : Fin T → Fin m → ℕ
+e₀ : Cell m T
+hrow : ∀ (t : Fin T), ∑ i, d t i = N
+hMoment : GeneralCP.highMoment side d = j * N
+he : GeneralCP.highWeight side e₀ = j
+hL : L ≤ N
+hdegree : ∀ (t : Fin T), L ≤ d t (e₀ t)
+P : IntegerTensor m T := fun e => if e = e₀ then L else 0
+hPmass : GeneralCP.tensorMass P = L
+t : Fin T
+i : Fin m
+⊢ (∑ x, if x t = i then if x = e₀ then L else 0 else 0) = if e₀ t = i then L else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:582:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  g ≥ 0
+  f ≥ 0
+  e ≥ 0
+  c ≥ 0
+  c - f ≤ 0
+  c - f + g ≥ 1
+  b ≥ 0
+  b + e ≥ 0
+  a ≥ 0
+where
+ a := ↑j
+ b := ↑(GeneralCP.tensorMass P)
+ c := ↑j * ↑L
+ e := ↑(N - L)
+ f := ↑j * ↑(N - L + L)
+ g := ↑j * ↑(N - L)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:603:4: error: Type mismatch
+  Eq.trans (Eq.symm (hdadd t i))
+    (Eq.mpr
+      (id
+        (congrFun'
+          (congrArg Eq
+            ((fun x x_1 =>
+                id
+                  (Lean.Data.AC.Context.eq_of_norm
+                    { op := HAdd.hAdd, assoc := Nat.instAssociativeHAdd,
+                      comm := some { down := Nat.instCommutativeHAdd }, idem := none,
+                      vars := [{ value := x, neutral := none }, { value := x_1, neutral := none }], arbitrary := x }
+                    ((Lean.Data.AC.Expr.var 0).op (Lean.Data.AC.Expr.var 1))
+                    ((Lean.Data.AC.Expr.var 0).op (Lean.Data.AC.Expr.var 1)) (Eq.refl true)))
+              (d' t i) (GeneralCP.tensorMargin P t i)))
+          (d' t i + GeneralCP.tensorMargin P t i)))
+      (Eq.refl (d' t i + GeneralCP.tensorMargin P t i)))
+has type
+  d t i = d' t i + GeneralCP.tensorMargin P t i
+but is expected to have type
+  GeneralCP.tensorMargin P t i + d' t i = d t i

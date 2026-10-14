@@ -1,0 +1,32 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorCenteredProfileLattice.lean:53:4: error: linarith failed to find a contradiction
+case neg.h1
+m T r q : ℕ
+hm : 0 < m
+hT : 0 < T
+hq : 0 < q
+hr : 0 < r
+hrm : r < m
+high : Fin T → Fin m → Bool
+t : Fin T
+i : Fin m
+hk : finiteGHK m T r q ≤ T
+hi : ¬high t i = true
+h :
+  (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * (↑m - ↑r)) +
+      (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * (↑m - ↑r)) =
+    ↑q
+a✝ :
+  (if false = true then (↑(finiteGHK m T r q) + 1) * ↑(finiteGHB m T r q) / (↑T * ↑r)
+    else (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(m - r))) <
+    (if false = true then ↑q + 1 else ↑q) -
+      if false = true then ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r)
+      else (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(m - r))
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorCenteredProfileLattice.lean:51:59: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ghUpperLayerDegree, ghLowerLayerDegree, hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

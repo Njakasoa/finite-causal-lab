@@ -1,0 +1,33 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorD6Identification.lean:49:63: error: unsolved goals
+A : RealTensor 16 3
+p : Potential 16 3
+e : Tensor.Cell
+a✝ : e ∈ Finset.univ
+⊢ p 0
+            ({ toFun := fun e => (e 0, e 1, e 2), invFun := fun e => ![e.1, e.2.1, e.2.2],
+                  left_inv := d6CellEquiv._proof_2, right_inv := d6CellEquiv._proof_3 }.symm
+              e 0) *
+          p 1
+            ({ toFun := fun e => (e 0, e 1, e 2), invFun := fun e => ![e.1, e.2.1, e.2.2],
+                  left_inv := d6CellEquiv._proof_2, right_inv := d6CellEquiv._proof_3 }.symm
+              e 1) *
+        p 2
+          ({ toFun := fun e => (e 0, e 1, e 2), invFun := fun e => ![e.1, e.2.1, e.2.2],
+                left_inv := d6CellEquiv._proof_2, right_inv := d6CellEquiv._proof_3 }.symm
+            e 2) =
+      p 0 e.1 * p 1 e.2.1 * p 2 e.2.2 ∨
+    A
+        ({ toFun := fun e => (e 0, e 1, e 2), invFun := fun e => ![e.1, e.2.1, e.2.2], left_inv := d6CellEquiv._proof_2,
+              right_inv := d6CellEquiv._proof_3 }.symm
+          e) =
+      0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorD6Identification.lean:90:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  norm (integerToReal ?A)
+in the target expression
+  (fun A => norm (integerToReal A)) (fromD6Tensor A) = (fun A => Tensor.norm (Tensor.castTensor A)) A
+
+case mpr.refine_2
+q : ℕ
+A : Tensor.IntegerTensor
+hA : A ∈ Tensor.integerDomain q
+⊢ (fun A => norm (integerToReal A)) (fromD6Tensor A) = (fun A => Tensor.norm (Tensor.castTensor A)) A

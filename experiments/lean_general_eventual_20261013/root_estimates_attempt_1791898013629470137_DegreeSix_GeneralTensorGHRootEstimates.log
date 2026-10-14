@@ -1,0 +1,171 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:95:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  finiteGHScalar m T r q z
+in the target expression
+  ↑q < R
+
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+z : ℝ
+hz : 1 < z
+hroot : ghStationarity T (finiteGHK m T r q) (m - r) r (finiteGHA m T r q) (finiteGHB m T r q) z = 0
+hvalue : finiteGHScalar m T r q z = relaxedMinimum m T q r
+k : ℕ := finiteGHK m T r q
+a : ℕ := finiteGHA m T r q
+b : ℕ := finiteGHB m T r q
+l : ℕ := m - r
+R : ℝ := finiteGHScalar m T r q z
+hm0 : 0 < m
+hT0 : 0 < T
+hq0 : 0 < q
+hl : 0 < l
+hk : k < T
+hz0 : 0 < z
+⊢ ↑q < R
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:98:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  finiteGHScalar m T r q z
+in the target expression
+  R < ↑q + 1
+
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+z : ℝ
+hz : 1 < z
+hroot : ghStationarity T (finiteGHK m T r q) (m - r) r (finiteGHA m T r q) (finiteGHB m T r q) z = 0
+hvalue : finiteGHScalar m T r q z = relaxedMinimum m T q r
+k : ℕ := finiteGHK m T r q
+a : ℕ := finiteGHA m T r q
+b : ℕ := finiteGHB m T r q
+l : ℕ := m - r
+R : ℝ := finiteGHScalar m T r q z
+hm0 : 0 < m
+hT0 : 0 < T
+hq0 : 0 < q
+hl : 0 < l
+hk : k < T
+hz0 : 0 < z
+hqR : ↑q < R
+⊢ R < ↑q + 1
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:108:8: error: Type mismatch: After simplification, term
+  hinc.right
+ has type
+  ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) + (↑(finiteGHK m T r q) + 1) * ↑(finiteGHB m T r q) = ↑T * ↑r * (↑q + 1)
+but is expected to have type
+  ↑b = ↑T * ↑r * (↑q + 1)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:110:44: error: unsolved goals
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+z : ℝ
+hz : 1 < z
+hroot : ghStationarity T (finiteGHK m T r q) (m - r) r (finiteGHA m T r q) (finiteGHB m T r q) z = 0
+hvalue : finiteGHScalar m T r q z = relaxedMinimum m T q r
+k : ℕ := finiteGHK m T r q
+a : ℕ := finiteGHA m T r q
+b : ℕ := finiteGHB m T r q
+l : ℕ := m - r
+R : ℝ := finiteGHScalar m T r q z
+hm0 : 0 < m
+hT0 : 0 < T
+hq0 : 0 < q
+hl : 0 < l
+hk : k < T
+hz0 : 0 < z
+hqR : ↑q < R
+hRq : R < ↑q + 1
+hinc :
+  have k := finiteGHK m T r q;
+  have a := finiteGHA m T r q;
+  have b := finiteGHB m T r q;
+  (↑T - ↑k) * ↑a + (↑T - ↑k - 1) * ↑b = ↑T * ↑(m - r) * ↑q ∧ ↑k * ↑a + (↑k + 1) * ↑b = ↑T * ↑r * (↑q + 1)
+hcoord :
+  have L := (↑T - ↑k) * ↑a + (↑T - ↑k - 1) * ↑b * z;
+  have H := ↑k * ↑a + (↑k + 1) * ↑b * z;
+  have R := (↑a * z ^ k + ↑b * z ^ (k + 1)) / (↑l + ↑r * z ^ T);
+  ↑T * ↑l * R = z ^ k * L ∧ ↑T * ↑r * z ^ T * R = z ^ k * H
+hqreal : 0 < ↑q
+hTr : 0 < ↑T * ↑r
+hTl : 0 < ↑T * ↑l
+hk0 : k = 0
+hb : ↑b = ↑T * ↑r * (↑q + 1)
+he : T - 1 + 1 = T
+⊢ z ^ (T - 1) * z = z ^ (T - 1 + 1 - 1) * z
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:118:34: error: Type mismatch: After simplification, term
+  hcoord.right
+ has type
+  ↑T * ↑r * z ^ T * ((↑a + ↑b * z) / (↑l + ↑r * z ^ T)) = ↑b * z
+but is expected to have type
+  ↑T * ↑r * z ^ T * R = ↑b * z
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:127:8: error: mod_cast has type
+  k.succ ≤ T
+but is expected to have type
+  0 ≤ Int.subNatNat T k - 1
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:136:36: error(lean.invalidField): Invalid field `mp`: The environment does not contain `Function.mp`, so it is not possible to project the field `mp` from an expression
+  mul_le_mul_left ?m.671
+of type
+  ∀ (a : ?m.665), ?m.666 * a ≤ ?m.667 * a
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:136:31: error: Application type mismatch: The argument
+  hTl
+has type
+  0 < ↑T * ↑l
+but is expected to have type
+  ?m.666 ≤ ?m.667
+in the application
+  mul_le_mul_left hTl
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:141:2: error: Tactic `apply` failed: could not unify the conclusion of `(lt_div_iff₀ hqreal).mpr`
+  ?m.729 < ?m.730 / ↑q
+with the goal
+  z < 1 + 1 / ↑q
+
+Note: The full type of `(lt_div_iff₀ hqreal).mpr` is
+  ?m.729 * ↑q < ?m.730 → ?m.729 < ?m.730 / ↑q
+
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+z : ℝ
+hz : 1 < z
+hroot : ghStationarity T (finiteGHK m T r q) (m - r) r (finiteGHA m T r q) (finiteGHB m T r q) z = 0
+hvalue : finiteGHScalar m T r q z = relaxedMinimum m T q r
+k : ℕ := finiteGHK m T r q
+a : ℕ := finiteGHA m T r q
+b : ℕ := finiteGHB m T r q
+l : ℕ := m - r
+R : ℝ := finiteGHScalar m T r q z
+hm0 : 0 < m
+hT0 : 0 < T
+hq0 : 0 < q
+hl : 0 < l
+hk : k < T
+hz0 : 0 < z
+hqR : ↑q < R
+hRq : R < ↑q + 1
+hinc :
+  have k := finiteGHK m T r q;
+  have a := finiteGHA m T r q;
+  have b := finiteGHB m T r q;
+  (↑T - ↑k) * ↑a + (↑T - ↑k - 1) * ↑b = ↑T * ↑(m - r) * ↑q ∧ ↑k * ↑a + (↑k + 1) * ↑b = ↑T * ↑r * (↑q + 1)
+hcoord :
+  have L := (↑T - ↑k) * ↑a + (↑T - ↑k - 1) * ↑b * z;
+  have H := ↑k * ↑a + (↑k + 1) * ↑b * z;
+  have R := (↑a * z ^ k + ↑b * z ^ (k + 1)) / (↑l + ↑r * z ^ T);
+  ↑T * ↑l * R = z ^ k * L ∧ ↑T * ↑r * z ^ T * R = z ^ k * H
+hqreal : 0 < ↑q
+hTr : 0 < ↑T * ↑r
+hTl : 0 < ↑T * ↑l
+hqz : ↑q * z < ↑q + 1
+hqne : ↑q ≠ 0
+⊢ z < 1 + 1 / ↑q

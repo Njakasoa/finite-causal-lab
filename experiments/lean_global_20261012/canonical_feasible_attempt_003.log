@@ -1,0 +1,48 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBFeasible.lean:35:27: warning: `if_true` has been deprecated: Use `ite_true` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBFeasible.lean:35:4: error: Type mismatch: After simplification, term
+  hl
+ has type
+  CP.IntegerValued (↑(r * (T * (T * lowSize m r))) * lowSlope0 m T r)
+but is expected to have type
+  CP.IntegerValued (↑(r * (T * (T * lowSize m r))) * if ⟨0, ⋯⟩ = 0 then lowSlope0 m T r else highSlope0 m T r)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBFeasible.lean:36:27: warning: `if_false` has been deprecated: Use `ite_false` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBFeasible.lean:36:37: warning: `if_true` has been deprecated: Use `ite_true` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBFeasible.lean:36:4: error: Type mismatch: After simplification, term
+  hh
+ has type
+  CP.IntegerValued (highSlope0 m T r * ↑(r * (T * (T * lowSize m r))))
+but is expected to have type
+  CP.IntegerValued (↑(r * (T * (T * lowSize m r))) * if ⟨1, ⋯⟩ = 0 then lowSlope0 m T r else highSlope0 m T r)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBFeasible.lean:84:24: warning: `if_false` has been deprecated: Use `ite_false` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBFeasible.lean:84:34: warning: `if_true` has been deprecated: Use `ite_true` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBFeasible.lean:82:50: error: unsolved goals
+m T r : ℕ
+hT : 0 < T
+hr : 0 < r
+hne : ↑T * ↑r ≠ 0
+⊢ (↑T * ↑r * if 1 = 0 then lowSlope0 m T r else ↑(layerIndex m T r) * (↑m - ↑(layerRemainder m T r)) / (↑T * ↑r)) =
+    ↑(layerIndex m T r) * (↑m - ↑(layerRemainder m T r))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBFeasible.lean:84:24: warning: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sideSlope, if_true, highSlope0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBFeasible.lean:91:24: warning: `if_false` has been deprecated: Use `ite_false` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBFeasible.lean:89:67: error: unsolved goals
+m T r : ℕ
+hT : 0 < T
+hr : 0 < r
+hne : ↑T * ↑r ≠ 0
+⊢ (↑T * ↑r *
+      if 1 = 0 then if True then lowSlope0 m T r else lowSlope1 m T r
+      else if False then highSlope0 m T r else (↑(layerIndex m T r) + 1) * ↑(layerRemainder m T r) / (↑T * ↑r)) =
+    (↑(layerIndex m T r) + 1) * ↑(layerRemainder m T r)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBFeasible.lean:91:24: warning: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sideSlope, highSlope1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

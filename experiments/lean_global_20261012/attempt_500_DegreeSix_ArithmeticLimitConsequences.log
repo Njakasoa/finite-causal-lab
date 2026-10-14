@@ -1,0 +1,22 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticLimitConsequences.lean:35:2: error: linarith failed to find a contradiction
+θ : ℝ
+hθ : θ ∈ Set.Ioo lower upper
+hf : (Polynomial.aeval θ) thetaPoly = 0
+a : ℚ
+C : ℝ := gamma * pencilEnergy θ
+hne : C ≠ ↑a
+hd : 0 < |C - ↑a|
+Q : ℕ
+hQ :
+  ∀ (q : ℕ),
+    Q ≤ q → q % 45 = 7 → |↑q ^ 3 * (integerMinimum q - relaxedMinimum q) - gamma * pencilEnergy θ| < |C - ↑a| / 2
+q : ℕ
+hq : Q ≤ q
+hm : q % 45 = 7
+ht :
+  |↑a - C| ≤
+    |C - ↑q ^ 3 * (integerMinimum q - relaxedMinimum q)| + |↑q ^ 3 * (integerMinimum q - relaxedMinimum q) - ↑a|
+h : |↑q ^ 3 * (integerMinimum q - relaxedMinimum q) - C| < |C - ↑a| / 2
+a✝ : |↑q ^ 3 * (integerMinimum q - relaxedMinimum q) - ↑a| ≤ |C - ↑a| / 2
+⊢ False
+failed

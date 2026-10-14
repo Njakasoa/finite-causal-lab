@@ -1,0 +1,107 @@
+import DegreeSix.GeneralTensorIGEnergyCoordinates
+import DegreeSix.GeneralTensorMinimizerExtractionData
+
+set_option autoImplicit false
+noncomputable section
+set_option maxHeartbeats 4000000
+
+namespace DegreeSix.GeneralTensor.ExceptionalKernel
+open scoped BigOperators
+open DegreeSix.GeneralTensor
+
+def cell (i j : Fin 4) : Cell 4 2 := fun t => if t = 0 then i else j
+
+def high (_t : Fin 2) (i : Fin 4) : Bool := decide (i.val < 2)
+
+def B : RealTensor 4 2 := fun e =>
+  (if e = cell 0 2 then 1 else 0) +
+  (if e = cell 1 3 then 1 else 0) +
+  (if e = cell 2 0 then 1 else 0) +
+  (if e = cell 3 1 then 1 else 0)
+
+def δ : Potential 4 2 := fun _ i =>
+  if i = 0 then 1 else if i = 1 then -1 else 0
+
+def x : Potential 4 2 := fun t i =>
+  if t = 0 then
+    (if i = 0 then -1 else if i = 1 then 1 else 0)
+  else
+    (if i = 2 then -1 else if i = 3 then 1 else 0)
+
+private theorem fin2_univ : (Finset.univ : Finset (Fin 2)) = {0, 1} := by decide
+private theorem fin4_univ : (Finset.univ : Finset (Fin 4)) = {0, 1, 2, 3} := by decide
+
+theorem x_centered : amplitudeCenteredGeneral x := by
+  intro t
+  fin_cases t <;>
+    norm_num [x, fin4_univ]
+
+theorem δ_centered : amplitudeCenteredGeneral δ := by
+  intro t
+  norm_num [δ, fin4_univ]
+
+theorem B_nonneg : ∀ e, 0 ≤ B e := by
+  intro e
+  unfold B
+  split_ifs <;> norm_num
+
+private theorem sum_B (f : Cell 4 2 → ℝ) :
+    (∑ e, B e * f e) =
+      f (cell 0 2) + f (cell 1 3) + f (cell 2 0) + f (cell 3 1) := by
+  simp [B, add_mul, Finset.sum_add_distrib]
+
+theorem B_mass : mass B = 4 := by
+  have h := sum_B (fun _ => (1 : ℝ))
+  simpa [mass] using h
+
+theorem B_margins (t : Fin 2) (i : Fin 4) : margin B t i = 1 := by
+  have h : margin B t i = ∑ e, B e * (if e t = i then 1 else 0) := by
+    unfold margin
+    apply Finset.sum_congr rfl
+    intro e _
+    by_cases he : e t = i <;> simp [he]
+  rw [h, sum_B]
+  fin_cases t <;> fin_cases i <;> norm_num [cell]
+
+theorem delta_dot_x : amplitudeDotGeneral δ x = -2 := by
+  norm_num [amplitudeDotGeneral, δ, x, fin2_univ, fin4_univ]
+
+theorem graph_B_x_zero : amplitudeGraphGeneral B x = 0 := by
+  unfold amplitudeGraphGeneral
+  have hz (e : Cell 4 2) : B e * orderedPairEnergy (fun t => x t (e t)) = 0 := by
+    by_cases h02 : e = cell 0 2
+    · subst e
+      norm_num [B, orderedPairEnergy, x, cell, fin2_univ]
+    by_cases h13 : e = cell 1 3
+    · subst e
+      norm_num [B, orderedPairEnergy, x, cell, fin2_univ]
+    by_cases h20 : e = cell 2 0
+    · subst e
+      norm_num [B, orderedPairEnergy, x, cell, fin2_univ]
+    by_cases h31 : e = cell 3 1
+    · subst e
+      norm_num [B, orderedPairEnergy, x, cell, fin2_univ]
+    simp [B, h02, h13, h20, h31]
+  simp [hz]
+
+theorem objective_scale (a : ℝ) :
+    igProfileObjectiveGeneral B δ (1/2) (fun t i => a * x t i) =
+      a/2 := by
+  rw [igProfileObjectiveGeneral, amplitude_dot_scale_right,
+    amplitude_graph_scale, delta_dot_x, graph_B_x_zero]
+  ring
+
+theorem energy_top : igProfileEnergyGeneral B δ (1/2) = ⊤ := by
+  rw [EReal.eq_top_iff_forall_lt]
+  intro y
+  let a : ℝ := 2 * (y + 1)
+  have hcenter : amplitudeCenteredGeneral (fun t i => a * x t i) :=
+    amplitude_centered_scale x x_centered a
+  have htest := ig_profile_energy_test_le B δ (1/2)
+    (fun t i => a * x t i) hcenter
+  rw [objective_scale] at htest
+  have ha : a / 2 = y + 1 := by dsimp [a]; ring
+  rw [ha] at htest
+  exact lt_of_lt_of_le (EReal.coe_lt_coe_iff.mpr (by linarith)) htest
+
+end DegreeSix.GeneralTensor.ExceptionalKernel

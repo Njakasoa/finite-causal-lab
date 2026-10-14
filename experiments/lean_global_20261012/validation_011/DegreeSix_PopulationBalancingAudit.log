@@ -1,0 +1,227 @@
+@DegreeSix.Partitions.labeled_energy_eq_centered : ∀ {I : Type u_1} [inst : Fintype I] [Nonempty I]
+  {B : DegreeSix.Populations.CategoryWeights I},
+  DegreeSix.Partitions.NormalizedMargins B →
+    ∀ {δ : DegreeSix.Populations.Population I},
+      DegreeSix.Partitions.labelCentered δ →
+        DegreeSix.Partitions.labeledEnergy B δ = DegreeSix.Partitions.centeredLabelEnergy B δ
+@DegreeSix.Partitions.centered_population_certificate_iff : ∀ {I : Type u_1} [inst : Fintype I] [Nonempty I]
+  {C : Type u_2} [inst_2 : Fintype C] [inst_3 : DecidableEq C] (u : Fin 2 → C → ℝ) (allowed : Fin 2 → C → C → C → Prop)
+  (g : Fin 3 → I → C),
+  (∀ (c : C), u 0 c + u 1 c = 1) →
+    ∀ (δ : C → ℝ),
+      (DegreeSix.Partitions.labelCentered fun t i => δ (g t i)) →
+        ∀ (R : ℝ),
+          (∃ B,
+              DegreeSix.Partitions.LabeledFeasible u allowed g B ∧
+                ∀ (p : DegreeSix.Populations.Population I),
+                  DegreeSix.Partitions.labelCentered p →
+                    DegreeSix.Partitions.labeledObjective B (fun t i => δ (g t i)) p ≤ R) ↔
+            DegreeSix.Populations.Certificate u allowed δ (fun t => DegreeSix.Partitions.count (g t)) R
+@DegreeSix.Populations.balanced_population_invariants : ∀ {C : Type u_1} [inst : Fintype C] {u : Fin 2 → C → ℝ}
+  {allowed : Fin 2 → C → C → C → Prop} {δ : C → ℝ} {R : ℝ},
+  (∀ (l : Fin 2) (i j k : C), allowed l i j k ↔ allowed l j i k) →
+    (∀ (l : Fin 2) (i j k : C), allowed l i j k ↔ allowed l i k j) →
+      ∀ (w : C → ℝ) (H : Fin 3 → ℕ) (n : DegreeSix.Populations.Population C),
+        DegreeSix.Populations.Certificate u allowed δ n R →
+          (∀ (r : Fin 3), DegreeSix.Populations.moment w n r = ↑(H r)) →
+            DegreeSix.Populations.RationalPopulation n →
+              DegreeSix.Populations.NonnegativePopulation n →
+                ∃ K m,
+                  DegreeSix.Populations.Certificate u allowed δ m R ∧
+                    (∀ (r : Fin 3), DegreeSix.Populations.moment w m r = ↑(K r)) ∧
+                      ∑ r, K r = ∑ r, H r ∧
+                        (∀ (s t : Fin 3), K s ≤ K t + 1) ∧
+                          DegreeSix.Populations.RationalPopulation m ∧
+                            DegreeSix.Populations.NonnegativePopulation m ∧
+                              (∀ (c : C), ∑ r, m r c = ∑ r, n r c) ∧
+                                (∀ (v : C → ℝ) (z : ℝ),
+                                    (∀ (r : Fin 3), DegreeSix.Populations.moment v n r = z) →
+                                      ∀ (r : Fin 3), DegreeSix.Populations.moment v m r = z) ∧
+                                  DegreeSix.Populations.PopulationMoves H n K m
+@DegreeSix.Populations.clear_population_certificate : ∀ {C : Type u_1} [inst : Fintype C] {u : Fin 2 → C → ℝ}
+  {allowed : Fin 2 → C → C → C → Prop} {δ : C → ℝ} {n : DegreeSix.Populations.Population C} {R : ℝ},
+  DegreeSix.Populations.Certificate u allowed δ n R →
+    DegreeSix.Populations.RationalPopulation n →
+      DegreeSix.Populations.NonnegativePopulation n →
+        ∃ s k,
+          0 < s ∧
+            (∀ (t : Fin 3) (c : C), ↑(k t c) = ↑s * n t c) ∧
+              DegreeSix.Populations.Certificate u allowed δ (fun t c => ↑(k t c)) (↑s * R)
+@DegreeSix.Partitions.balanced_population_clone_certificate : ∀ {C : Type u_1} [inst : Fintype C]
+  [inst_1 : DecidableEq C] {u : Fin 2 → C → ℝ} {allowed : Fin 2 → C → C → C → Prop} {δ : C → ℝ} {R : ℝ},
+  (∀ (l : Fin 2) (i j k : C), allowed l i j k ↔ allowed l j i k) →
+    (∀ (l : Fin 2) (i j k : C), allowed l i j k ↔ allowed l i k j) →
+      (∀ (c : C), u 0 c + u 1 c = 1) →
+        ∀ (w : C → ℝ) (H : Fin 3 → ℕ) (n : DegreeSix.Populations.Population C) (N : ℕ),
+          DegreeSix.Populations.Certificate u allowed δ n R →
+            (∀ (r : Fin 3), DegreeSix.Populations.moment w n r = ↑(H r)) →
+              DegreeSix.Populations.RationalPopulation n →
+                DegreeSix.Populations.NonnegativePopulation n →
+                  (∀ (t : Fin 3), ∑ c, n t c = ↑N) →
+                    ∃ K m s,
+                      0 < s ∧
+                        ∃ g B,
+                          DegreeSix.Populations.PopulationMoves H n K m ∧
+                            (∀ (r t : Fin 3), K r ≤ K t + 1) ∧
+                              ∑ r, K r = ∑ r, H r ∧
+                                (∀ (t : Fin 3) (c : C), DegreeSix.Partitions.count (g t) c = ↑s * m t c) ∧
+                                  DegreeSix.Partitions.LabeledFeasible u allowed g B ∧
+                                    (∀ (p : DegreeSix.Populations.Population (Fin (s * N))),
+                                        DegreeSix.Partitions.labeledObjective B (fun t i => δ (g t i)) p ≤ ↑s * R) ∧
+                                      (∀ (r : Fin 3),
+                                          DegreeSix.Populations.moment w (fun t => DegreeSix.Partitions.count (g t)) r =
+                                            ↑s * ↑(K r)) ∧
+                                        (∀ (c : C), ∑ t, DegreeSix.Partitions.count (g t) c = ↑s * ∑ t, n t c) ∧
+                                          ∀ (v : C → ℝ) (z : ℝ),
+                                            (∀ (r : Fin 3), DegreeSix.Populations.moment v n r = z) →
+                                              ∀ (r : Fin 3),
+                                                DegreeSix.Populations.moment v
+                                                    (fun t => DegreeSix.Partitions.count (g t)) r =
+                                                  ↑s * z
+@DegreeSix.Blocks.exists_balanced_moves : ∀ {J : Type u_1} {B : Type u_2} [Fintype J] [inst : DecidableEq J] (γ : J → B)
+  (D : J → ℕ), ∃ E, DegreeSix.Blocks.Moves γ D E ∧ DegreeSix.Blocks.Balanced γ E
+@DegreeSix.Partitions.exists_balanced_bounded_profile_certificate : ∀ {I : Type u_1} {C : Type u_2} [inst : Fintype I]
+  [inst_1 : DecidableEq I] {u : Fin 2 → C → ℝ} {allowed : Fin 2 → C → C → C → Prop} (g : Fin 3 → I → C) (a : C → ℝ)
+  (D : Fin 3 × I → ℕ) (R : ℝ) (L U : Fin 3 × C → ℕ),
+  DegreeSix.Partitions.ProfileCertificate u allowed g (DegreeSix.Partitions.degreeCharge a g D) R →
+    (∀ (r : Fin 3 × I), L (DegreeSix.Partitions.blockKey g r) ≤ D r ∧ D r ≤ U (DegreeSix.Partitions.blockKey g r)) →
+      ∃ E,
+        DegreeSix.Partitions.ProfileCertificate u allowed g (DegreeSix.Partitions.degreeCharge a g E) R ∧
+          (∀ (t : Fin 3) (i j : I), g t i = g t j → E (t, i) ≤ E (t, j) + 1) ∧
+            (∀ (r : Fin 3 × I),
+                L (DegreeSix.Partitions.blockKey g r) ≤ E r ∧ E r ≤ U (DegreeSix.Partitions.blockKey g r)) ∧
+              (∀ (w : Fin 3 × C → ℝ),
+                  ∑ r, ↑(E r) * w (DegreeSix.Partitions.blockKey g r) =
+                    ∑ r, ↑(D r) * w (DegreeSix.Partitions.blockKey g r)) ∧
+                DegreeSix.Blocks.Moves (DegreeSix.Partitions.blockKey g) D E
+@DegreeSix.Partitions.balanced_clone_certificate : ∀ {C : Type u_1} {S : Type u_2} [inst : Fintype C]
+  [inst_1 : DecidableEq C] (side : C → S) (a : S → ℝ) (d : C → ℕ) (u : Fin 2 → S → ℝ)
+  (allowed : Fin 2 → S → S → S → Prop) (δ : C → ℝ) (R : ℝ) (w : C → ℝ) (H : Fin 3 → ℕ)
+  (n : DegreeSix.Populations.Population C) (N : ℕ) (L U : S → ℕ),
+  (∀ (l : Fin 2) (i j k : S), allowed l i j k ↔ allowed l j i k) →
+    (∀ (l : Fin 2) (i j k : S), allowed l i j k ↔ allowed l i k j) →
+      (∀ (c : S), u 0 c + u 1 c = 1) →
+        (∀ (c : C), ↑(d c) - a (side c) = δ c) →
+          (∀ (c : C), L (side c) ≤ d c ∧ d c ≤ U (side c)) →
+            DegreeSix.Populations.Certificate (fun l c => u l (side c))
+                (fun l i j k => allowed l (side i) (side j) (side k)) δ n R →
+              (∀ (r : Fin 3), DegreeSix.Populations.moment w n r = ↑(H r)) →
+                DegreeSix.Populations.RationalPopulation n →
+                  DegreeSix.Populations.NonnegativePopulation n →
+                    (∀ (t : Fin 3), ∑ c, n t c = ↑N) →
+                      ∃ K m s,
+                        0 < s ∧
+                          ∃ g E,
+                            DegreeSix.Populations.PopulationMoves H n K m ∧
+                              (∀ (r t : Fin 3), K r ≤ K t + 1) ∧
+                                ∑ r, K r = ∑ r, H r ∧
+                                  (∀ (t : Fin 3) (c : C), DegreeSix.Partitions.count (g t) c = ↑s * m t c) ∧
+                                    DegreeSix.Partitions.ProfileCertificate u allowed (fun t i => side (g t i))
+                                        (DegreeSix.Partitions.degreeCharge a (fun t i => side (g t i)) E) (↑s * R) ∧
+                                      (∀ (t : Fin 3) (i j : Fin (s * N)),
+                                          side (g t i) = side (g t j) → E (t, i) ≤ E (t, j) + 1) ∧
+                                        (∀ (r : Fin 3 × Fin (s * N)),
+                                            L (side (g r.1 r.2)) ≤ E r ∧ E r ≤ U (side (g r.1 r.2))) ∧
+                                          (∀ (v : Fin 3 × S → ℝ),
+                                              ∑ r, ↑(E r) * v (r.1, side (g r.1 r.2)) =
+                                                ↑s * ∑ t, ∑ c, m t c * ↑(d c) * v (t, side c)) ∧
+                                            ∀ (v : C → ℝ) (z : ℝ),
+                                              (∀ (r : Fin 3), DegreeSix.Populations.moment v n r = z) →
+                                                ∀ (r : Fin 3), DegreeSix.Populations.moment v m r = z
+@DegreeSix.Blocks.balanced_two_levels : ∀ {I : Type u_1} (S : Finset I) (D : I → ℕ) (b : ℕ),
+  (∀ i ∈ S, ∀ j ∈ S, D i ≤ D j + 1) →
+    S.card * b < ∑ i ∈ S, D i → ∑ i ∈ S, D i < S.card * (b + 1) → ∀ i ∈ S, b ≤ D i ∧ D i ≤ b + 1
+@DegreeSix.Blocks.replicated_mark_count : ∀ {I : Type u_1} (S : Finset I) (D : I → ℕ) (b s N j : ℕ),
+  (∀ i ∈ S, b ≤ D i ∧ D i ≤ b + 1) →
+    S.card = s * N → ∑ i ∈ S, D i = s * (N * b + j) → {i ∈ S | D i = b + 1}.card = s * j
+'DegreeSix.Partitions.center_labels_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.shift_center_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.normalized_total_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.normalized_first_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.centered_cost_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.centered_linear_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.centered_objective_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.objective_le_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.labeled_energy_eq_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.feasible_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.centered_population_certificate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.d6_labeled_energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.margin_swap01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.margin_swap12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.objective_swap01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.objective_swap12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.certificate_swap01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.certificate_swap12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.certificate_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.certificate_exchange_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.transfer_distinct' depends on axioms: [propext, Quot.sound]
+'DegreeSix.Populations.transfer_measure_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.transfer_degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.transfer_weight_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.population_moves_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.exists_balanced_population_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.population_moves_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.moment_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.moment_transfer_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.population_moves_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.population_moves_degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.balanced_population_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.transfer_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.transfer_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.transfer_category_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.transfer_common_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.population_moves_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.population_moves_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.population_moves_category_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.population_moves_common_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.population_moves_global_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.balanced_population_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.rational_multiple_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.clear_population_denominators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.cleared_population_row_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.cleared_population_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.clear_population_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.count_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.count_sigma_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.exists_population_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.rational_population_labeled_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DegreeSix.Partitions.realized_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.balanced_population_clone_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.sum_permuted_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.sum_permuted_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.labeled_objective_permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.label_margin_permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.labeled_feasible_permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.labeled_feasible_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.labeled_objective_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.profile_certificate_permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.profile_certificate_permute_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Blocks.transfer_distinct' depends on axioms: [propext, Quot.sound]
+'DegreeSix.Blocks.sum_extract_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Blocks.sum_transfer_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Blocks.transfer_measure_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Blocks.transfer_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Blocks.transfer_weighted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Blocks.moves_trans' does not depend on any axioms
+'DegreeSix.Blocks.exists_balanced_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Blocks.moves_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Blocks.moves_block_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Blocks.transfer_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Blocks.moves_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.swap_labels_preserves_categories' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.charge_transfer_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.block_moves_profile_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.exists_balanced_profile_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Partitions.exists_balanced_bounded_profile_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DegreeSix.Partitions.balanced_clone_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Blocks.balanced_two_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Blocks.two_level_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Blocks.replicated_mark_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.PopulationMoves.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.PopulationMoves.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Blocks.Moves.refl' does not depend on any axioms
+'DegreeSix.Blocks.Moves.step' does not depend on any axioms

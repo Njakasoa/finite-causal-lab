@@ -1,0 +1,41 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeNormalization.lean:154:4: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.274 ?m.271 = Finset.sum ?m.274 ?m.272
+with the goal
+  ∑ i, y t i ^ T * (↑T * (amplitudeTestStep q * w t i)) = ↑T * ∑ i, amplitudeTestStep q * (y t i ^ T * w t i)
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.274, ?m.271 x = ?m.272 x) → Finset.sum ?m.274 ?m.271 = Finset.sum ?m.274 ?m.272
+
+m T q : ℕ
+y w : Potential m T
+hy : y ∈ unitDomain m T
+hc : ∀ (t : Fin T), ∑ i, y t i ^ T * w t i = 0
+t : Fin T
+hterm :
+  ∀ (i : Fin m),
+    (1 + amplitudeTestStep q * w t i) ^ T =
+      1 + ↑T * (amplitudeTestStep q * w t i) + ↑T * (↑T - 1) / 2 * (amplitudeTestStep q * w t i) ^ 2 +
+        scalarCubicRemainder T (amplitudeTestStep q * w t i)
+⊢ ∑ i, y t i ^ T * (↑T * (amplitudeTestStep q * w t i)) = ↑T * ∑ i, amplitudeTestStep q * (y t i ^ T * w t i)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeNormalization.lean:164:4: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.434 ?m.431 = Finset.sum ?m.434 ?m.432
+with the goal
+  ∑ i, y t i ^ T * (↑T * (↑T - 1) / 2 * (amplitudeTestStep q * w t i) ^ 2) =
+    ↑T * (↑T - 1) / 2 * ∑ i, amplitudeTestStep q ^ 2 * (y t i ^ T * w t i ^ 2)
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.434, ?m.431 x = ?m.432 x) → Finset.sum ?m.434 ?m.431 = Finset.sum ?m.434 ?m.432
+
+m T q : ℕ
+y w : Potential m T
+hy : y ∈ unitDomain m T
+hc : ∀ (t : Fin T), ∑ i, y t i ^ T * w t i = 0
+t : Fin T
+hterm :
+  ∀ (i : Fin m),
+    (1 + amplitudeTestStep q * w t i) ^ T =
+      1 + ↑T * (amplitudeTestStep q * w t i) + ↑T * (↑T - 1) / 2 * (amplitudeTestStep q * w t i) ^ 2 +
+        scalarCubicRemainder T (amplitudeTestStep q * w t i)
+hlinear : ∑ i, y t i ^ T * (↑T * (amplitudeTestStep q * w t i)) = ↑T * amplitudeTestStep q * ∑ i, y t i ^ T * w t i
+⊢ ∑ i, y t i ^ T * (↑T * (↑T - 1) / 2 * (amplitudeTestStep q * w t i) ^ 2) =
+    ↑T * (↑T - 1) / 2 * ∑ i, amplitudeTestStep q ^ 2 * (y t i ^ T * w t i ^ 2)

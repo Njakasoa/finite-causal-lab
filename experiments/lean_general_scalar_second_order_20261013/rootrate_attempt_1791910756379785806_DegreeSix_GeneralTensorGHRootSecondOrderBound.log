@@ -1,0 +1,79 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootSecondOrderBound.lean:308:58: error: No goals to be solved
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootSecondOrderBound.lean:318:66: error: unsolved goals
+case h₁
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+hq : 2 * m * T ≤ q
+z : ℝ
+hz : 1 < z
+hroot : ghStationarity T (finiteGHK m T r q) (m - r) r (finiteGHA m T r q) (finiteGHB m T r q) z = 0
+hvalue : finiteGHScalar m T r q z = relaxedMinimum m T q r
+M : ℝ := ⋯
+TT : ℝ := ⋯
+Q : ℝ := ⋯
+RR : ℝ := ⋯
+LL : ℝ := ⋯
+HH : ℝ := ⋯
+K : ℝ := ⋯
+B0 : ℝ := ⋯
+B : ℝ := ⋯
+V : ℝ := ⋯
+P : ℝ := ⋯
+C : ℝ := ⋯
+d : ℝ := ⋯
+W : ℝ := ⋯
+E : ℝ := ⋯
+tail : ℝ := ⋯
+hqposN : 0 < q
+hq1 : 1 ≤ q
+hQpos : 0 < Q
+hQge : 1 ≤ Q
+hQne : Q ≠ 0
+hMpos : 0 < M
+hTTge : 2 ≤ TT
+hPge : 1 ≤ P
+hVge : M ≤ V
+hVpos : 0 < V
+hupper : z < 1 + 1 / ↑q
+hzin : z ≤ 2
+hd0 : 0 ≤ d
+hdle : d ≤ 1 / Q
+hW0 : 0 ≤ W
+hWle : W ≤ TT * P / Q
+hEb : 0 ≤ z ^ T - 1 - ↑T * (z - 1) ∧ z ^ T - 1 - ↑T * (z - 1) ≤ ↑T ^ 2 * 2 ^ T * (z - 1) ^ 2
+hE0 : 0 ≤ E
+hEle : E ≤ TT ^ 2 * P / Q ^ 2
+hk : layerIndex m T r < T
+htail0 : 0 ≤ tail
+htaille : tail ≤ TT
+hB0nat : r * (T - layerIndex m T r) ≤ m * T
+hB0le : B0 ≤ M * TT
+hBnat : finiteGHB m T r q ≤ m * q + m * T
+hBbase : B ≤ M * (Q + TT)
+hqt : Q + TT ≤ Q * (TT + 1)
+hBcap : B ≤ M * Q * (TT + 1)
+hHlt : HH < M
+hMH0 : 0 ≤ M - HH
+hMHle : M - HH ≤ M
+hC0 : 0 ≤ C
+hCle : C ≤ M ^ 2 * TT
+U1 : ℝ := ⋯
+U2 : ℝ := ⋯
+U3 : ℝ := ⋯
+hU10 : 0 ≤ U1
+hU20 : 0 ≤ U2
+hU30 : 0 ≤ U3
+hU1le : U1 ≤ M ^ 2 * TT ^ 3 * P / Q
+hU2le : U2 ≤ M ^ 2 * TT / Q
+⊢ RR ≤ M
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootSecondOrderBound.lean:321:27: error: No goals to be solved
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootSecondOrderBound.lean:333:2: error: 'change' tactic failed, pattern
+  V * Q * d - C = -U1 + U2 - U3
+is not definitionally equal to target
+  ↑(scalarVarianceNumerator m T r) * ↑q * (z - 1) - ↑T * ↑r * ↑(m - r) =
+    -(↑T * ↑r * ↑(m - r)) * ↑q * (z ^ T - 1 - ↑T * (z - 1)) +
+        (↑m - ↑(layerRemainder m T r)) * ↑(r * (T - layerIndex m T r)) * (z - 1) -
+      ↑r * (↑T - ↑(layerIndex m T r) - 1) * ↑(finiteGHB m T r q) * (z - 1) * (z ^ T - 1)

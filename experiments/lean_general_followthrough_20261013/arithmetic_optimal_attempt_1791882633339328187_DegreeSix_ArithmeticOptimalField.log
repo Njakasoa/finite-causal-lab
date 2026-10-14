@@ -1,0 +1,11 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:253:4: error(lean.unknownIdentifier): Unknown constant `Real.inner_eq_mul`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:251:61: error: unsolved goals
+x y : PotentialE
+⊢ ∑ x_1, y.ofLp x_1 * x.ofLp x_1 = ∑ t, ∑ i, x.ofLp (t, i) * y.ofLp (t, i)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:252:31: warning: This simp argument is unused:
+  Finset.sum_product
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [PiLp.inner_apply, dot, fromEuclidean, Real.inner_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

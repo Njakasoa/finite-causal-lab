@@ -1,0 +1,16 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/general_singular_kernel_counterexample_20261013/ExceptionalKernelCounterexample.lean:71:40: error: unsolved goals
+⊢ {x ∈ {0, 1} | ↑(if x = 0 then 0 else 2) ≤ 1}.card = 1 ∧
+    {x ∈ {0, 1} | ↑(if x = 0 then 1 else 3) ≤ 1}.card = 1 ∧
+      {x ∈ {0, 1} | ↑(if x = 0 then 2 else 0) ≤ 1}.card = 1 ∧ {x ∈ {0, 1} | ↑(if x = 0 then 3 else 1) ≤ 1}.card = 1
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/general_singular_kernel_counterexample_20261013/ExceptionalKernelCounterexample.lean:90:32: error(lean.unknownIdentifier): Unknown identifier `layerIndex`
+
+Note: It is not possible to treat `layerIndex` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/general_singular_kernel_counterexample_20261013/ExceptionalKernelCounterexample.lean:91:33: error(lean.unknownIdentifier): Unknown identifier `layerIndex`
+
+Note: It is not possible to treat `layerIndex` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/general_singular_kernel_counterexample_20261013/ExceptionalKernelCounterexample.lean:93:11: error(lean.unknownIdentifier): Unknown identifier `layerIndex`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/general_singular_kernel_counterexample_20261013/ExceptionalKernelCounterexample.lean:108:11: error(lean.unknownIdentifier): Unknown identifier `layerIndex`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/experiments/general_singular_kernel_counterexample_20261013/ExceptionalKernelCounterexample.lean:105:58: error: unsolved goals
+t : Fin 2
+i : Fin 4
+⊢ rowLayerMargin B high (GeneralPopulation.IG.layerIndex 4 2 2) t i = igLowerDegreeSlope 4 2 2 high t i

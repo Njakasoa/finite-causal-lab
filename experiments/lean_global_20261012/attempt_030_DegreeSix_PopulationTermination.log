@@ -1,0 +1,52 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationTermination.lean:44:10: error(lean.unknownIdentifier): Unknown identifier `Coupling.balancing_weight`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationTermination.lean:44:43: error(lean.unknownIdentifier): Unknown identifier `Coupling.balancing_weight`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationTermination.lean:58:40: error: Application type mismatch: The argument
+  ih
+has type
+  PopulationMoves H n K n✝ → PopulationMoves H n K✝ m✝
+but is expected to have type
+  PopulationMoves ?m.36 ?m.38 ?m.37 ?m.39
+in the application
+  PopulationMoves.step ih
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationTermination.lean:72:8: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationTermination.lean:92:35: error: Application type mismatch: The argument
+  ih
+has type
+  Certificate u allowed δ n✝ R → Certificate u allowed δ m✝ R
+but is expected to have type
+  Certificate ?m.49 ?m.50 ?m.51 ?m.52 ?m.53
+in the application
+  certificate_exchange_mix ih
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationTermination.lean:109:13: error(lean.unknownIdentifier): Unknown identifier `Coupling.balancing_weight`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationTermination.lean:106:82: error: unsolved goals
+C : Type u_1
+inst✝ : Fintype C
+w : C → ℝ
+H : Fin 3 → ℕ
+s t : Fin 3
+n : Population C
+h : H t + 2 ≤ H s
+hn : ∀ (r : Fin 3), moment w n r = ↑(H r)
+r : Fin 3
+hr : ↑(H t) + 2 ≤ ↑(H s)
+⊢ moment w (transferPopulation H s t n) r = ↑(transferDegrees H s t r)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationTermination.lean:136:63: error: Application type mismatch: The argument
+  ih
+has type
+  (∀ (r : Fin 3), moment w n✝ r = ↑(H r)) → ∀ (r : Fin 3), moment w m✝ r = ↑(K✝ r)
+but is expected to have type
+  ∀ (r : Fin 3), moment w m✝ r = ↑(K✝ r)
+in the application
+  moment_transfer_degrees w hd ih
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationTermination.lean:138:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.Populations.population_moves_degree_sum`:
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

@@ -1,0 +1,37 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorMinima.lean:51:37: error: Application type mismatch: The argument
+  relaxedMinimum q
+has type
+  ℝ
+of sort `Type` but is expected to have type
+  Type ?u.4
+of sort `Type (?u.4 + 1)` in the application
+  @InitialSeg (relaxedMinimum q)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorMinima.lean:51:55: error(lean.unknownIdentifier): Unknown identifier `ntegerMinimum`
+
+Note: It is not possible to treat `ntegerMinimum` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorMinima.lean:52:9: error(nested.lean.propRecLargeElim): Tactic `cases` failed with a nested error:
+Tactic `induction` failed: recursor `Exists.casesOn` can only eliminate into `Prop`
+
+q : ℕ
+x✝ :
+  ∃ A ∈ integerDomain q,
+    (∀ B ∈ integerDomain q, norm (castTensor A) ≤ norm (castTensor B)) ∧ integerMinimum q = norm (castTensor A)
+⊢ InitialSeg (fun x1 x2 => sorry) fun x1 x2 => sorry
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorMinima.lean:56:46: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Type ?u.4) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type ?u.4
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorMinima.lean:56:49: error(lean.unknownIdentifier): Unknown identifier `ntegerMinimum`
+
+Note: It is not possible to treat `ntegerMinimum` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorMinima.lean:57:9: error(nested.lean.propRecLargeElim): Tactic `cases` failed with a nested error:
+Tactic `induction` failed: recursor `Exists.casesOn` can only eliminate into `Prop`
+
+q : ℕ
+x✝ :
+  ∃ A ∈ integerDomain q,
+    (∀ B ∈ integerDomain q, norm (castTensor A) ≤ norm (castTensor B)) ∧ integerMinimum q = norm (castTensor A)
+⊢ InitialSeg (fun x1 x2 => sorry) fun x1 x2 => sorry

@@ -1,0 +1,238 @@
+@DegreeSix.Causal.controlled_history_step_eq : ∀ {L : Type u_1} {A : Type u_2} {O : Type u_3} (response : L → A → O),
+  (∀ (a : A), Function.Injective fun i => response i a) →
+    ∀ {t : ℕ} (chooseAction : DegreeSix.Causal.History A O t → A) (h k : DegreeSix.Causal.History A O t) (z i : L),
+      Fin.snoc h (chooseAction h, response z (chooseAction h)) =
+          Fin.snoc k (chooseAction k, response i (chooseAction k)) ↔
+        h = k ∧ z = i
+@DegreeSix.Causal.controlled_history_one_eq : ∀ {L : Type u_1} {A : Type u_2} {O : Type u_3} (response : L → A → O),
+  (∀ (a : A), Function.Injective fun i => response i a) →
+    ∀ (π : DegreeSix.Causal.DeterministicPolicy A O) (z i : L),
+      DegreeSix.Causal.controlledHistoryOne response π z = DegreeSix.Causal.controlledHistoryOne response π i ↔ z = i
+@DegreeSix.Causal.controlled_history_two_eq : ∀ {L : Type u_1} {A : Type u_2} {O : Type u_3} (response : L → A → O),
+  (∀ (a : A), Function.Injective fun i => response i a) →
+    ∀ (π : DegreeSix.Causal.DeterministicPolicy A O) (z0 z1 i : L),
+      DegreeSix.Causal.controlledHistoryTwo response π z0 z1 = DegreeSix.Causal.controlledHistoryTwo response π i i ↔
+        z0 = i ∧ z1 = i
+@DegreeSix.Causal.ideal_transcript_eq_controlled : ∀ {L : Type u_1} {A : Type u_2} {O : Type u_3} (response : L → A → O)
+  (π : DegreeSix.Causal.DeterministicPolicy A O) (i : L),
+  DegreeSix.Causal.idealTranscript response π i = DegreeSix.Causal.controlledHistoryThree response π i i i
+@DegreeSix.Causal.controlled_history_three_eq_ideal : ∀ {L : Type u_1} {A : Type u_2} {O : Type u_3}
+  (response : L → A → O),
+  (∀ (a : A), Function.Injective fun i => response i a) →
+    ∀ (π : DegreeSix.Causal.DeterministicPolicy A O) (z0 z1 z2 i : L),
+      DegreeSix.Causal.controlledHistoryThree response π z0 z1 z2 = DegreeSix.Causal.idealTranscript response π i ↔
+        z0 = i ∧ z1 = i ∧ z2 = i
+@DegreeSix.Causal.controlled_calendar_transcript_expansion : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] [inst_3 : Fintype O]
+  (response : L → A → O) (f : DegreeSix.Causal.Calendar L S) (b : DegreeSix.Causal.CalendarEmissions L S) (sFinal : S)
+  (π : DegreeSix.Causal.DeterministicPolicy A O) (i : L),
+  DegreeSix.Causal.transcriptLaw (DegreeSix.Causal.controlledCalendarMachine response f b sFinal)
+      (DegreeSix.Causal.deterministicPolicy π) i =
+    DegreeSix.Causal.bind (b 0 (f 0 i)) fun z0 =>
+      DegreeSix.Causal.bind (b 1 (f 1 z0)) fun z1 =>
+        DegreeSix.Causal.map (DegreeSix.Causal.controlledHistoryThree response π z0 z1) (b 2 (f 2 z1))
+@DegreeSix.Causal.controlled_calendar_ideal_probability : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3} {O : Type u_4}
+  [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] [inst_3 : Fintype O] (response : L → A → O),
+  (∀ (a : A), Function.Injective fun i => response i a) →
+    ∀ (f : DegreeSix.Causal.Calendar L S) (b : DegreeSix.Causal.CalendarEmissions L S) (sFinal : S)
+      (π : DegreeSix.Causal.DeterministicPolicy A O) (i : L),
+      (DegreeSix.Causal.transcriptLaw (DegreeSix.Causal.controlledCalendarMachine response f b sFinal)
+              (DegreeSix.Causal.deterministicPolicy π) i).weight
+          (DegreeSix.Causal.idealTranscript response π i) =
+        (b 0 (f 0 i)).weight i * ((b 1 (f 1 i)).weight i * (b 2 (f 2 i)).weight i)
+@DegreeSix.Causal.controlled_calendar_error_is_product_failure : ∀ {L : Type u_1} {S : Type u_2} {A : Type u_3}
+  {O : Type u_4} [inst : Fintype L] [inst_1 : Fintype S] [inst_2 : Fintype A] [inst_3 : Fintype O]
+  (response : L → A → O),
+  (∀ (a : A), Function.Injective fun i => response i a) →
+    ∀ (f : DegreeSix.Causal.Calendar L S) (b : DegreeSix.Causal.CalendarEmissions L S) (sFinal : S)
+      (π : DegreeSix.Causal.DeterministicPolicy A O) (i : L),
+      DegreeSix.Causal.tv
+          (DegreeSix.Causal.transcriptLaw (DegreeSix.Causal.controlledCalendarMachine response f b sFinal)
+            (DegreeSix.Causal.deterministicPolicy π) i)
+          (DegreeSix.Causal.transcriptLaw (DegreeSix.Causal.idealMachine response)
+            (DegreeSix.Causal.deterministicPolicy π) i) =
+        1 - (b 0 (f 0 i)).weight i * ((b 1 (f 1 i)).weight i * (b 2 (f 2 i)).weight i)
+DegreeSix.Causal.d6_response_eq_add : ∀ (q : ℕ) (i a : DegreeSix.Causal.D6Label q),
+  DegreeSix.Causal.d6Response q i a = i + a
+DegreeSix.Causal.d6_response_injective : ∀ (q : ℕ) (a : DegreeSix.Causal.D6Label q),
+  Function.Injective fun i => DegreeSix.Causal.d6Response q i a
+DegreeSix.Causal.d6_controlled_deterministic_error : ∀ (q : ℕ)
+  (f : DegreeSix.Causal.Calendar (DegreeSix.Causal.D6Label q) DegreeSix.Causal.D6State)
+  (b : DegreeSix.Causal.CalendarEmissions (DegreeSix.Causal.D6Label q) DegreeSix.Causal.D6State)
+  (π : DegreeSix.Causal.D6DeterministicPolicy q) (i : DegreeSix.Causal.D6Label q),
+  DegreeSix.Causal.d6Error q (DegreeSix.Causal.d6ControlledCalendar q f b) (DegreeSix.Causal.deterministicPolicy π) i =
+    1 - (b 0 (f 0 i)).weight i * ((b 1 (f 1 i)).weight i * (b 2 (f 2 i)).weight i)
+DegreeSix.Causal.d6_controlled_worst_case_upper : ∀ (q : ℕ)
+  (f : DegreeSix.Causal.Calendar (DegreeSix.Causal.D6Label q) DegreeSix.Causal.D6State)
+  (b : DegreeSix.Causal.CalendarEmissions (DegreeSix.Causal.D6Label q) DegreeSix.Causal.D6State) (s : ℝ),
+  (∀ (i : DegreeSix.Causal.D6Label q), s ≤ (b 0 (f 0 i)).weight i * ((b 1 (f 1 i)).weight i * (b 2 (f 2 i)).weight i)) →
+    DegreeSix.Causal.d6WorstCaseError q (DegreeSix.Causal.d6ControlledCalendar q f b) ≤ 1 - s
+DegreeSix.Causal.d6_controlled_behavioral_error_upper : ∀ (q : ℕ)
+  (f : DegreeSix.Causal.Calendar (DegreeSix.Causal.D6Label q) DegreeSix.Causal.D6State)
+  (b : DegreeSix.Causal.CalendarEmissions (DegreeSix.Causal.D6Label q) DegreeSix.Causal.D6State) (s : ℝ),
+  (∀ (i : DegreeSix.Causal.D6Label q), s ≤ (b 0 (f 0 i)).weight i * ((b 1 (f 1 i)).weight i * (b 2 (f 2 i)).weight i)) →
+    ∀ (π : DegreeSix.Causal.D6Policy q) (i : DegreeSix.Causal.D6Label q),
+      DegreeSix.Causal.d6Error q (DegreeSix.Causal.d6ControlledCalendar q f b) π i ≤ 1 - s
+DegreeSix.Causal.d6_exists_machine_spectral_worst : ∀ (q : ℕ),
+  ∃ M, DegreeSix.Causal.d6WorstCaseError q M = 1 - 1 / DegreeSix.Tensor.integerMinimum q ^ 3
+DegreeSix.Causal.d6_minimax_spectral_formula : ∀ (q : ℕ),
+  DegreeSix.Causal.d6MinimaxError q = 1 - 1 / DegreeSix.Tensor.integerMinimum q ^ 3
+DegreeSix.Causal.d6_minimax_attained : ∀ (q : ℕ),
+  ∃ M, DegreeSix.Causal.d6WorstCaseError q M = DegreeSix.Causal.d6MinimaxError q
+DegreeSix.Causal.d6_optimal_machine_worst : ∀ (q : ℕ),
+  DegreeSix.Causal.d6WorstCaseError q (DegreeSix.Causal.d6OptimalMachine q) = DegreeSix.Causal.d6MinimaxError q
+DegreeSix.Causal.d6_optimal_machine_behavioral_bound : ∀ (q : ℕ) (π : DegreeSix.Causal.D6Policy q)
+  (i : DegreeSix.Causal.D6Label q),
+  DegreeSix.Causal.d6Error q (DegreeSix.Causal.d6OptimalMachine q) π i ≤ DegreeSix.Causal.d6MinimaxError q
+DegreeSix.Causal.d6_optimal_machine_preparation_bound : ∀ (q : ℕ) (π : DegreeSix.Causal.D6Policy q)
+  (ρ : DegreeSix.Causal.Distribution (DegreeSix.Causal.D6Label q)),
+  DegreeSix.Causal.tv (DegreeSix.Causal.preparationLaw (DegreeSix.Causal.d6OptimalMachine q) π ρ)
+      (DegreeSix.Causal.preparationLaw (DegreeSix.Causal.idealMachine (DegreeSix.Causal.d6Response q)) π ρ) ≤
+    DegreeSix.Causal.d6MinimaxError q
+@DegreeSix.Causal.d6_optimal_machine_finite_seed_bound : ∀ {Ξ : Type u_1} [inst : Fintype Ξ] (q : ℕ)
+  (i : DegreeSix.Causal.D6Label q) (ρ : DegreeSix.Causal.Distribution Ξ)
+  (d : Ξ → DegreeSix.Causal.D6DeterministicPolicy q),
+  DegreeSix.Causal.tv (DegreeSix.Causal.seededTranscriptLaw (DegreeSix.Causal.d6OptimalMachine q) ρ d i)
+      (DegreeSix.Causal.seededTranscriptLaw (DegreeSix.Causal.idealMachine (DegreeSix.Causal.d6Response q)) ρ d i) ≤
+    DegreeSix.Causal.d6MinimaxError q
+@DegreeSix.Causal.d6_optimal_machine_measurable_seed_bound : ∀ {Ξ : Type u_1} [inst : MeasurableSpace Ξ] (q : ℕ)
+  (i : DegreeSix.Causal.D6Label q) (μ : MeasureTheory.Measure Ξ) [inst_1 : MeasureTheory.IsProbabilityMeasure μ]
+  (d : Ξ → DegreeSix.Causal.D6DeterministicPolicy q)
+  (hd : ∀ (e : DegreeSix.Causal.D6DeterministicPolicy q), MeasurableSet (d ⁻¹' {e})),
+  DegreeSix.Causal.tv (DegreeSix.Causal.measurableSeededTranscriptLaw (DegreeSix.Causal.d6OptimalMachine q) μ d hd i)
+      (DegreeSix.Causal.measurableSeededTranscriptLaw (DegreeSix.Causal.idealMachine (DegreeSix.Causal.d6Response q)) μ
+        d hd i) ≤
+    DegreeSix.Causal.d6MinimaxError q
+@DegreeSix.Causal.d6_optimal_machine_finite_seed_preparation_bound : ∀ {Ξ : Type u_1} [inst : Fintype Ξ] (q : ℕ)
+  (ρ : DegreeSix.Causal.Distribution (DegreeSix.Causal.D6Label q)) (η : DegreeSix.Causal.Distribution Ξ)
+  (d : Ξ → DegreeSix.Causal.D6DeterministicPolicy q),
+  DegreeSix.Causal.tv
+      (DegreeSix.Causal.bind ρ fun i =>
+        DegreeSix.Causal.seededTranscriptLaw (DegreeSix.Causal.d6OptimalMachine q) η d i)
+      (DegreeSix.Causal.bind ρ fun i =>
+        DegreeSix.Causal.seededTranscriptLaw (DegreeSix.Causal.idealMachine (DegreeSix.Causal.d6Response q)) η d i) ≤
+    DegreeSix.Causal.d6MinimaxError q
+@DegreeSix.Causal.d6_optimal_machine_measurable_seed_preparation_bound : ∀ {Ξ : Type u_1} [inst : MeasurableSpace Ξ]
+  (q : ℕ) (ρ : DegreeSix.Causal.Distribution (DegreeSix.Causal.D6Label q)) (μ : MeasureTheory.Measure Ξ)
+  [inst_1 : MeasureTheory.IsProbabilityMeasure μ] (d : Ξ → DegreeSix.Causal.D6DeterministicPolicy q)
+  (hd : ∀ (e : DegreeSix.Causal.D6DeterministicPolicy q), MeasurableSet (d ⁻¹' {e})),
+  DegreeSix.Causal.tv
+      (DegreeSix.Causal.bind ρ fun i =>
+        DegreeSix.Causal.measurableSeededTranscriptLaw (DegreeSix.Causal.d6OptimalMachine q) μ d hd i)
+      (DegreeSix.Causal.bind ρ fun i =>
+        DegreeSix.Causal.measurableSeededTranscriptLaw (DegreeSix.Causal.idealMachine (DegreeSix.Causal.d6Response q)) μ
+          d hd i) ≤
+    DegreeSix.Causal.d6MinimaxError q
+DegreeSix.Causal.d6_preparation_error_le_sup : ∀ (q : ℕ) (M : DegreeSix.Causal.D6Machine q)
+  (π : DegreeSix.Causal.D6Policy q) (ρ : DegreeSix.Causal.Distribution (DegreeSix.Causal.D6Label q)),
+  DegreeSix.Causal.tv (DegreeSix.Causal.preparationLaw M π ρ)
+      (DegreeSix.Causal.preparationLaw (DegreeSix.Causal.idealMachine (DegreeSix.Causal.d6Response q)) π ρ) ≤
+    DegreeSix.Causal.d6PreparationWorstCaseError q M
+DegreeSix.Causal.d6_point_error_le_preparation_worst : ∀ (q : ℕ) (M : DegreeSix.Causal.D6Machine q)
+  (π : DegreeSix.Causal.D6Policy q) (i : DegreeSix.Causal.D6Label q),
+  DegreeSix.Causal.d6Error q M π i ≤ DegreeSix.Causal.d6PreparationWorstCaseError q M
+DegreeSix.Causal.d6_preparation_worst_equals_original : ∀ (q : ℕ) (M : DegreeSix.Causal.D6Machine q),
+  DegreeSix.Causal.d6PreparationWorstCaseError q M = DegreeSix.Causal.d6WorstCaseError q M
+DegreeSix.Causal.d6_preparation_minimax_equals_original : ∀ (q : ℕ),
+  DegreeSix.Causal.d6PreparationMinimaxError q = DegreeSix.Causal.d6MinimaxError q
+DegreeSix.Causal.d6_preparation_minimax_spectral_formula : ∀ (q : ℕ),
+  DegreeSix.Causal.d6PreparationMinimaxError q = 1 - 1 / DegreeSix.Tensor.integerMinimum q ^ 3
+DegreeSix.Causal.d6_optimal_success_inverse_cube : ∀ (q : ℕ),
+  DegreeSix.Causal.d6OptimalSuccess q = (DegreeSix.Tensor.integerMinimum q)⁻¹ ^ 3
+DegreeSix.Causal.d6_optimal_success_bounds : ∀ (q : ℕ),
+  0 < DegreeSix.Causal.d6OptimalSuccess q ∧ DegreeSix.Causal.d6OptimalSuccess q ≤ 1
+DegreeSix.Causal.d6_normalized_operational_success_limit : Filter.Tendsto
+  (fun q => ↑q ^ 3 * DegreeSix.Causal.d6OptimalSuccess q) Filter.atTop (nhds 1)
+DegreeSix.Causal.d6_normalized_operational_success_sequence_limit : ∀ (q : ℕ → ℕ),
+  Filter.Tendsto q Filter.atTop Filter.atTop →
+    Filter.Tendsto (fun n => ↑(q n) ^ 3 * DegreeSix.Causal.d6OptimalSuccess (q n)) Filter.atTop (nhds 1)
+DegreeSix.Causal.d6_relative_benchmark_deficit_eq_tensor : ∀ (q : ℕ),
+  DegreeSix.Causal.d6RelativeBenchmarkDeficit q = DegreeSix.Tensor.relativeInverseCubeGap q
+DegreeSix.Causal.d6_absolute_benchmark_deficit_eq_tensor : ∀ (q : ℕ),
+  DegreeSix.Causal.d6AbsoluteBenchmarkDeficit q = DegreeSix.Tensor.absoluteInverseCubeGap q
+@DegreeSix.Causal.d6_operational_deficit_limits : ∀ {ι : Type u_1} {l : Filter ι} (q : ι → ℕ),
+  Filter.Tendsto q l Filter.atTop →
+    ∀ {C : ℝ},
+      Filter.Tendsto
+          (fun n => ↑(q n) ^ 3 * (DegreeSix.Tensor.integerMinimum (q n) - DegreeSix.Tensor.relaxedMinimum (q n))) l
+          (nhds C) →
+        Filter.Tendsto (fun n => DegreeSix.Causal.d6RelativeBenchmarkDeficit (q n)) l (nhds (3 * C)) ∧
+          Filter.Tendsto (fun n => DegreeSix.Causal.d6AbsoluteBenchmarkDeficit (q n)) l (nhds (3 * C))
+@DegreeSix.Causal.d6_operational_deficit_sequence_limits : ∀ {θ : ℝ},
+  θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper →
+    (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+      ∀ (q : ℕ → ℕ),
+        Filter.Tendsto q Filter.atTop Filter.atTop →
+          (∀ᶠ (n : ℕ) in Filter.atTop, q n % 45 = 7) →
+            Filter.Tendsto (fun n => DegreeSix.Causal.d6RelativeBenchmarkDeficit (q n)) Filter.atTop
+                (nhds (3 * (DegreeSix.Coupling.gamma * DegreeSix.pencilEnergy θ))) ∧
+              Filter.Tendsto (fun n => DegreeSix.Causal.d6AbsoluteBenchmarkDeficit (q n)) Filter.atTop
+                (nhds (3 * (DegreeSix.Coupling.gamma * DegreeSix.pencilEnergy θ)))
+@DegreeSix.Causal.d6_operational_deficit_full_class_limits : ∀ {θ : ℝ},
+  θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper →
+    (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+      Filter.Tendsto DegreeSix.Causal.d6RelativeBenchmarkDeficit (DegreeSix.Coupling.residueFilter 45 7)
+          (nhds (3 * (DegreeSix.Coupling.gamma * DegreeSix.pencilEnergy θ))) ∧
+        Filter.Tendsto DegreeSix.Causal.d6AbsoluteBenchmarkDeficit (DegreeSix.Coupling.residueFilter 45 7)
+          (nhds (3 * (DegreeSix.Coupling.gamma * DegreeSix.pencilEnergy θ)))
+@DegreeSix.Causal.d6_operational_deficit_global_convergence : ∀ {θ : ℝ},
+  θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper →
+    (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+      ∀ {ε : ℝ},
+        0 < ε →
+          ∃ Q,
+            ∀ (q : ℕ),
+              Q ≤ q →
+                q % 45 = 7 →
+                  |DegreeSix.Causal.d6RelativeBenchmarkDeficit q -
+                          3 * (DegreeSix.Coupling.gamma * DegreeSix.pencilEnergy θ)| <
+                      ε ∧
+                    |DegreeSix.Causal.d6AbsoluteBenchmarkDeficit q -
+                          3 * (DegreeSix.Coupling.gamma * DegreeSix.pencilEnergy θ)| <
+                      ε
+'DegreeSix.Causal.controlled_history_step_eq' depends on axioms: [propext, Quot.sound]
+'DegreeSix.Causal.controlled_history_one_eq' depends on axioms: [propext, Quot.sound]
+'DegreeSix.Causal.controlled_history_two_eq' depends on axioms: [propext, Quot.sound]
+'DegreeSix.Causal.ideal_transcript_eq_controlled' depends on axioms: [propext]
+'DegreeSix.Causal.controlled_history_three_eq_ideal' depends on axioms: [propext, Quot.sound]
+'DegreeSix.Causal.controlled_calendar_transcript_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.controlled_calendar_ideal_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.controlled_calendar_error_is_product_failure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DegreeSix.Causal.d6_response_eq_add' depends on axioms: [propext, Quot.sound]
+'DegreeSix.Causal.d6_response_injective' depends on axioms: [propext, Quot.sound]
+'DegreeSix.Causal.d6_controlled_deterministic_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_controlled_worst_case_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_controlled_behavioral_error_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_exists_machine_spectral_worst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_minimax_spectral_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_minimax_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_optimal_machine_worst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_optimal_machine_behavioral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_optimal_machine_preparation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_optimal_machine_finite_seed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_optimal_machine_measurable_seed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_optimal_machine_finite_seed_preparation_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DegreeSix.Causal.d6_optimal_machine_measurable_seed_preparation_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DegreeSix.Causal.d6_preparation_error_le_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_point_error_le_preparation_worst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_preparation_worst_equals_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_preparation_minimax_equals_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_preparation_minimax_spectral_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_optimal_success_inverse_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_optimal_success_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_normalized_operational_success_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_normalized_operational_success_sequence_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DegreeSix.Causal.d6_relative_benchmark_deficit_eq_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_absolute_benchmark_deficit_eq_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_operational_deficit_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_operational_deficit_sequence_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_operational_deficit_full_class_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_operational_deficit_global_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]

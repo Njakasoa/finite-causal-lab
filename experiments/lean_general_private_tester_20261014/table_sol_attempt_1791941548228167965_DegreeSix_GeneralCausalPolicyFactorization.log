@@ -1,0 +1,33 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalPolicyFactorization.lean:96:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i ∈ ?s, ?a * ?f i
+in the target expression
+  (π ⟨k, ⋯⟩ h0).weight a *
+      ∑ x, realizationWeight π k ⋯ h0 * environmentWeight M i k ⋯ h0 x * (M.transition ⟨k, ⋯⟩ x a).weight (y, s') =
+    realizationWeight π k ⋯ h0 * (π ⟨k, ⋯⟩ h0).weight a *
+      ∑ s, environmentWeight M i k ⋯ h0 s * (M.transition ⟨k, ⋯⟩ s a).weight (y, s')
+
+case succ
+T : ℕ
+L : Type u_1
+S : Type u_2
+A : Type u_3
+O : Type u_4
+inst✝² : Fintype S
+inst✝¹ : Fintype A
+inst✝ : Fintype O
+M : Machine T L S A O
+π : Policy T A O
+i : L
+k : ℕ
+ih :
+  ∀ (hk : k ≤ T) (h : History A O k) (s' : S),
+    (prefixLaw M π i k hk).weight (h, s') = realizationWeight π k hk h * environmentWeight M i k hk h s'
+hk : k + 1 ≤ T
+s' : S
+h0 : History A O k
+a : A
+y : O
+⊢ (π ⟨k, ⋯⟩ h0).weight a *
+      ∑ x, realizationWeight π k ⋯ h0 * environmentWeight M i k ⋯ h0 x * (M.transition ⟨k, ⋯⟩ x a).weight (y, s') =
+    realizationWeight π k ⋯ h0 * (π ⟨k, ⋯⟩ h0).weight a *
+      ∑ s, environmentWeight M i k ⋯ h0 s * (M.transition ⟨k, ⋯⟩ s a).weight (y, s')

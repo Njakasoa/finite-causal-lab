@@ -1,0 +1,40 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalTableExecution.lean:46:32: error: unsolved goals
+L : Type u_1
+S : Type u_2
+A : Type u_3
+O : Type u_4
+inst✝² : Fintype S
+inst✝¹ : Fintype A
+inst✝ : Fintype O
+M : Machine L S A O
+i : L
+f0 : History A O 0 → A
+f1 : History A O 1 → A
+f2 : History A O 2 → A
+⊢ (bind (initialLaw M i) fun a =>
+      bind (actionStep M 0 a (f0 a.1)) fun a =>
+        bind (actionStep M 1 a (f1 a.1)) fun a => map Prod.fst (actionStep M 2 a (f2 a.1))) =
+    bind (initialLaw M i) fun h0 =>
+      bind (actionStep M 0 h0 (f0 h0.1)) fun h1 =>
+        bind (actionStep M 1 h1 (f1 h1.1)) fun h2 => map Prod.fst (actionStep M 2 h2 (f2 h2.1))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalTableExecution.lean:58:63: error: unsolved goals
+L : Type u_1
+S : Type u_2
+A : Type u_3
+O : Type u_4
+inst✝² : Fintype S
+inst✝¹ : Fintype A
+inst✝ : Fintype O
+M : Machine L S A O
+π : Policy A O
+i : L
+⊢ (bind (initialLaw M i) fun a =>
+      bind (π 0 a.1) fun a_1 =>
+        bind (actionStep M 0 a a_1) fun a =>
+          bind (π 1 a.1) fun a_2 =>
+            bind (actionStep M 1 a a_2) fun a => bind (π 2 a.1) fun a_3 => map Prod.fst (actionStep M 2 a a_3)) =
+    bind (initialLaw M i) fun h0 =>
+      bind (π 0 h0.1) fun a0 =>
+        bind (actionStep M 0 h0 a0) fun h1 =>
+          bind (π 1 h1.1) fun a1 =>
+            bind (actionStep M 1 h1 a1) fun h2 => bind (π 2 h2.1) fun a2 => map Prod.fst (actionStep M 2 h2 a2)

@@ -1,0 +1,18 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBGeneral.lean:81:18: error: Application type mismatch: The argument
+  hcharge'
+has type
+  ∀ (t : Fin T) (i : Fin (IG.lowSize m r) ⊕ Fin r),
+    ↑(PBCanonical.quotientProfileDegree (IG.lowSize m r) r a (H t) i) -
+        PBEncoding.igOffset m T r q (PBCanonical.labelSide i) =
+      Canonical.categoryCharge (PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q))
+        (PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q)) (gcan (π t) ((e t) i))
+but is expected to have type
+  ∀ (t : Fin T) (i : Fin ?m.551 ⊕ Fin ?m.552),
+    ↑(PBCanonical.quotientProfileDegree ?m.551 ?m.552 ?m.554 (H t) i) -
+        PBEncoding.igOffset m T r q (PBCanonical.labelSide i) =
+      Canonical.categoryCharge (PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q))
+        (PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q)) (?m.557 (π t) ((?m.559 t) i))
+in the application
+  PBCanonical.quotient_identification_energy (PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q))
+    (PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q)) (PBEncoding.igOffset m T r q) H
+    (PBCanonical.modeMark r (PBCanonical.degreeFloor (IG.relaxedHighDegree m T r q)) H) π ?m.557 ?m.559 ?m.561 hcharge'

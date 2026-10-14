@@ -1,0 +1,33 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHLimitTensorData.lean:19:14: error: Type mismatch
+  div_nonneg ?m.47 ?m.53
+has type
+  0 ≤ ?m.40 / ?m.41
+but is expected to have type
+  ?m.26 n ≤ B e
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHLimitTensorData.lean:30:6: error: Type mismatch: After simplification, term
+  tendsto_const_nhds
+ has type
+  Tendsto (fun x => 0) l (𝓝 0)
+but is expected to have type
+  Tendsto (fun n => ↑(A n e) / ↑(q n)) l (𝓝 (B e))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHLimitTensorData.lean:32:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  Tendsto (fun b => ∑ c, ↑(A b c) / ↑(q b)) l (𝓝 (∑ c, B c))
+but is expected to have type
+  Tendsto (fun n => ∑ x, if x t = i then ↑(A n x) / ↑(q n) else 0) l (𝓝 (∑ e, if e t = i then B e else 0))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHLimitTensorData.lean:53:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHLimitTensorData.lean:62:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHLimitTensorData.lean:98:6: error: Type mismatch: After simplification, term
+  tendsto_const_nhds
+ has type
+  Tendsto (fun x => 0) l (𝓝 0)
+but is expected to have type
+  Tendsto (fun n => ↑(A n e) / ↑(q n)) l (𝓝 (B e))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHLimitTensorData.lean:100:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  Tendsto (fun b => ∑ c, ↑(A b c) / ↑(q b)) l (𝓝 (∑ c, B c))
+but is expected to have type
+  Tendsto (fun n => ∑ x, if rowHighCount high x = k then if x t = i then ↑(A n x) / ↑(q n) else 0 else 0) l
+    (𝓝 (∑ e, if rowHighCount high e = k then if e t = i then B e else 0 else 0))

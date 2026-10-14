@@ -1,0 +1,42 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnCentered.lean:60:10: error: unsolved goals
+case inl
+Mode : Type u_1
+m r a : ℕ
+hr : r ≤ m
+H : Mode → ℕ
+t : Mode
+i : Fin (IG.lowSize m r)
+he : (igSideFinEquiv hr).symm ((sumSideFinEquiv hr) (Sum.inl i)) = ⟨0, i⟩
+⊢ BlockQuotient.quotientDegree
+      (if ((igSideFinEquiv hr).symm ((sumSideFinEquiv hr) (Sum.inl i))).fst = 1 then r else IG.lowSize m r)
+      (if ((igSideFinEquiv hr).symm ((sumSideFinEquiv hr) (Sum.inl i))).fst = 1 then H t else a - H t)
+      ((igSideFinEquiv hr).symm ((sumSideFinEquiv hr) (Sum.inl i))).snd =
+    BlockQuotient.quotientDegree (IG.lowSize m r) (a - H t) i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnCentered.lean:67:10: error: unsolved goals
+case inr
+Mode : Type u_1
+m r a : ℕ
+hr : r ≤ m
+H : Mode → ℕ
+t : Mode
+i : Fin r
+he : (igSideFinEquiv hr).symm ((sumSideFinEquiv hr) (Sum.inr i)) = ⟨1, i⟩
+⊢ BlockQuotient.quotientDegree
+      (if ((igSideFinEquiv hr).symm ((sumSideFinEquiv hr) (Sum.inr i))).fst = 1 then r else IG.lowSize m r)
+      (if ((igSideFinEquiv hr).symm ((sumSideFinEquiv hr) (Sum.inr i))).fst = 1 then H t else a - H t)
+      ((igSideFinEquiv hr).symm ((sumSideFinEquiv hr) (Sum.inr i))).snd =
+    BlockQuotient.quotientDegree r (H t) i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnCentered.lean:65:28: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [quotientProfile, quotientBlockTotals, igSideCount, PBCanonical.quotientProfileDegree]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnCentered.lean:72:28: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [quotientProfile, quotientBlockTotals, igSideCount, PBCanonical.quotientProfileDegree]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

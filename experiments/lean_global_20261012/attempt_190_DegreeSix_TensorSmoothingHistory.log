@@ -1,0 +1,24 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorSmoothingHistory.lean:63:46: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.90 = ?m.90
+but is expected to have type
+  { mode := t, source := i, target := j, gap := ?m.95 }.gap =
+    E✝
+        ({ mode := t, source := i, target := j, gap := ?m.95 }.mode,
+          { mode := t, source := i, target := j, gap := ?m.95 }.source) -
+      E✝
+        ({ mode := t, source := i, target := j, gap := ?m.95 }.mode,
+          { mode := t, source := i, target := j, gap := ?m.95 }.target)
+in the application
+  SmoothingHistory.snoc hL { mode := t, source := i, target := j, gap := ?m.95 } rfl
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorSmoothingHistory.lean:83:2: error: Too many variable names provided at alternative `snoc`: 8 provided, but 7 expected
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorSmoothingHistory.lean:87:12: error(lean.unknownIdentifier): Unknown identifier `ih`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorSmoothingHistory.lean:89:72: error: Application type mismatch: The argument
+  prior
+has type
+  SmoothingStep
+of sort `Type` but is expected to have type
+  SmoothingHistory ?m.89 ?m.91 ?m.90
+of sort `Prop` in the application
+  smoothing_history_moves prior

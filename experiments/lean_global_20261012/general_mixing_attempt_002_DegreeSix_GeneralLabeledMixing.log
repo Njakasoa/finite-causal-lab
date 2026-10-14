@@ -1,0 +1,40 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledMixing.lean:70:2: error: `simp` made no progress
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledMixing.lean:123:2: error: No goals to be solved
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledMixing.lean:120:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.Labeled.Mixing.linear_part_expression`:
+  [DecidableEq Mode]
+  [DecidableEq Label]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Mode] [DecidableEq Label] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledMixing.lean:150:69: error: unsolved goals
+Mode : Type u_1
+Label : Type u_2
+Layer : Type u_3
+inst✝⁴ : Fintype Mode
+inst✝³ : Fintype Label
+inst✝² : Fintype Layer
+inst✝¹ : DecidableEq Mode
+inst✝ : DecidableEq Label
+s : Mode
+i j : Label
+p : Population Mode Label
+z : Layer × (Mode → Label)
+he :
+  ∀ (t : Mode),
+    p t ((coordinateSwap s i j t) (z.2 t)) =
+      p t (z.2 t) + if t = s then p s ((Equiv.swap i j) (z.2 s)) - p s (z.2 s) else 0
+⊢ (∑ x, p x (z.2 x) + if s ∈ Finset.univ then p s ((Equiv.swap i j) (z.2 s)) - p s (z.2 s) else 0) =
+    ∑ x, p x (z.2 x) + p s ((Equiv.swap i j) (z.2 s)) - p s (z.2 s)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledMixing.lean:162:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_edge_sum`:
+  [Fintype Label]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Label] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

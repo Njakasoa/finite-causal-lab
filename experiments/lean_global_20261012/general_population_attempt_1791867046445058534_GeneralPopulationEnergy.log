@@ -1,0 +1,98 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationEnergy.lean:76:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @LE.le EReal CompleteLinearOrder.toCompletelyDistribLattice.toCompleteSemilatticeInf.toLE 0
+    (⨆ x, ↑(objective incidence horizon δ n β x))
+but is expected to have type
+  @LE.le EReal instPartialOrderEReal.toLE 0 (energy incidence horizon δ n β)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationEnergy.lean:125:31: error: Application type mismatch: The argument
+  le_iSup ?m.129 x
+has type
+  ?m.129 x ≤ iSup ?m.129
+but is expected to have type
+  ↑(objective incidence horizon δ m γ x) ≤ energy incidence horizon δ m γ
+in the application
+  mul_le_mul_of_nonneg_left (le_iSup ?m.129 x)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationEnergy.lean:135:34: error: Application type mismatch: The argument
+  le_iSup ?m.68 x
+has type
+  ?m.68 x ≤ iSup ?m.68
+but is expected to have type
+  ↑(objective incidence horizon δ n β x) ≤ energy incidence horizon δ n β
+in the application
+  mul_le_mul_of_nonneg_left (le_iSup ?m.68 x)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationEnergy.lean:151:12: error: don't know how to synthesize implicit argument `δ`
+  @energy_smul_le Mode Category Cell inst✝² inst✝¹ inst✝ ?m.83 ?m.84 ?m.85 (s • n) (s • β) s⁻¹
+    (inv_nonneg.mpr (LT.lt.le hs))
+context:
+Mode : Type u_1
+Category : Type u_2
+Cell : Type u_3
+inst✝² : Fintype Mode
+inst✝¹ : Fintype Category
+inst✝ : Fintype Cell
+incidence : Cell → Mode → Category
+horizon : ℝ
+δ : Category → ℝ
+n : Population Mode Category
+β : Weights Cell
+s : ℝ
+hs✝ : 0 ≤ s
+hs : 0 < s
+⊢ Category → ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationEnergy.lean:151:12: error: don't know how to synthesize implicit argument `horizon`
+  @energy_smul_le Mode Category Cell inst✝² inst✝¹ inst✝ ?m.83 ?m.84 ?m.85 (s • n) (s • β) s⁻¹
+    (inv_nonneg.mpr (LT.lt.le hs))
+context:
+Mode : Type u_1
+Category : Type u_2
+Cell : Type u_3
+inst✝² : Fintype Mode
+inst✝¹ : Fintype Category
+inst✝ : Fintype Cell
+incidence : Cell → Mode → Category
+horizon : ℝ
+δ : Category → ℝ
+n : Population Mode Category
+β : Weights Cell
+s : ℝ
+hs✝ : 0 ≤ s
+hs : 0 < s
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationEnergy.lean:151:12: error: don't know how to synthesize implicit argument `incidence`
+  @energy_smul_le Mode Category Cell inst✝² inst✝¹ inst✝ ?m.83 ?m.84 ?m.85 (s • n) (s • β) s⁻¹
+    (inv_nonneg.mpr (LT.lt.le hs))
+context:
+Mode : Type u_1
+Category : Type u_2
+Cell : Type u_3
+inst✝² : Fintype Mode
+inst✝¹ : Fintype Category
+inst✝ : Fintype Cell
+incidence : Cell → Mode → Category
+horizon : ℝ
+δ : Category → ℝ
+n : Population Mode Category
+β : Weights Cell
+s : ℝ
+hs✝ : 0 ≤ s
+hs : 0 < s
+⊢ Cell → Mode → Category
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationEnergy.lean:151:7: error: failed to infer `have` declaration type
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationEnergy.lean:147:52: error: unsolved goals
+case inr
+Mode : Type u_1
+Category : Type u_2
+Cell : Type u_3
+inst✝² : Fintype Mode
+inst✝¹ : Fintype Category
+inst✝ : Fintype Cell
+incidence : Cell → Mode → Category
+horizon : ℝ
+δ : Category → ℝ
+n : Population Mode Category
+β : Weights Cell
+s : ℝ
+hs✝ : 0 ≤ s
+hs : 0 < s
+⊢ ↑s * energy incidence horizon δ n β ≤ energy incidence horizon δ (s • n) (s • β)

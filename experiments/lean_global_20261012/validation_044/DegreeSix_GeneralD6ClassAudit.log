@@ -1,0 +1,80 @@
+@DegreeSix.GeneralTensor.d6_common_class_progression_tendsto : ∀ {P : ℕ},
+  0 < P → ∀ (q₀ : ℕ), Filter.Tendsto (DegreeSix.GeneralTensor.d6CommonClassProgression P q₀) Filter.atTop Filter.atTop
+'DegreeSix.GeneralTensor.d6_common_class_progression_tendsto' depends on axioms: [propext, Quot.sound]
+DegreeSix.GeneralTensor.d6_common_class_progression_mod_period : ∀ (P q₀ n : ℕ),
+  DegreeSix.GeneralTensor.d6CommonClassProgression P q₀ n % P = q₀ % P
+'DegreeSix.GeneralTensor.d6_common_class_progression_mod_period' depends on axioms: [propext]
+DegreeSix.GeneralTensor.d6_common_class_progression_mod_45 : ∀ (P q₀ n : ℕ),
+  DegreeSix.GeneralTensor.d6CommonClassProgression P q₀ n % 45 = q₀ % 45
+'DegreeSix.GeneralTensor.d6_common_class_progression_mod_45' depends on axioms: [propext]
+DegreeSix.GeneralTensor.d6_general_scaled_gap_identification : ∀ (q : ℕ),
+  DegreeSix.GeneralTensor.ghScaledIntegerGap 16 3 10 q =
+    ↑q ^ 3 * (DegreeSix.Tensor.integerMinimum q - DegreeSix.Tensor.relaxedMinimum q)
+'DegreeSix.GeneralTensor.d6_general_scaled_gap_identification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.d6_general_minimum_gap_sequence_limit : ∀ {θ : ℝ},
+  θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper →
+    (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+      ∀ (q : ℕ → ℕ),
+        Filter.Tendsto q Filter.atTop Filter.atTop →
+          (∀ᶠ (n : ℕ) in Filter.atTop, q n % 45 = 7) →
+            Filter.Tendsto (fun n => DegreeSix.GeneralTensor.ghScaledIntegerGap 16 3 10 (q n)) Filter.atTop
+              (nhds (DegreeSix.Coupling.gamma * DegreeSix.pencilEnergy θ))
+'DegreeSix.GeneralTensor.d6_general_minimum_gap_sequence_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.d6_class_constant_eq_of_limit : ∀ {P s : ℕ} {C θ : ℝ},
+  0 < P →
+    θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper →
+      (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+        (∃ q₀, q₀ % P = s ∧ q₀ % 45 = 7) →
+          (∀ (q : ℕ → ℕ),
+              Filter.Tendsto q Filter.atTop Filter.atTop →
+                (∀ᶠ (n : ℕ) in Filter.atTop, q n % P = s) →
+                  Filter.Tendsto (fun n => DegreeSix.GeneralTensor.ghScaledIntegerGap 16 3 10 (q n)) Filter.atTop
+                    (nhds C)) →
+            C = DegreeSix.Coupling.gamma * DegreeSix.pencilEnergy θ
+'DegreeSix.GeneralTensor.d6_class_constant_eq_of_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.d6_general_class_variational_and_operational_constants : ∀ {θ : ℝ},
+  θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper →
+    (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+      ∃ D,
+        0 ≤ D ∧
+          DegreeSix.GeneralTensor.ghUniformMinimizerProfileFamily 16 3 10 D ∧
+            (DegreeSix.GeneralTensor.centeredLayerProfileFamily 16 3 10 D).Finite ∧
+              ∃ P,
+                0 < P ∧
+                  DegreeSix.GeneralTensor.ghClassZeroRecoveryPeriod 16 3 10 P ∧
+                    (minpoly ℚ (DegreeSix.Coupling.gamma * DegreeSix.pencilEnergy θ)).natDegree = 6 ∧
+                      ∀ s < P,
+                        (∃ q₀, q₀ % P = s ∧ q₀ % 45 = 7) →
+                          ∃ high δ B,
+                            DegreeSix.GeneralTensor.ghClassSeedProfile 16 3 10 P s D high δ ∧
+                              DegreeSix.GeneralTensor.ghIGLimitFeasible 16 3 10 high B ∧
+                                DegreeSix.GeneralTensor.ghClassVariationalMinimum 16 3 10 P s D =
+                                    DegreeSix.GeneralTensor.igProfileEnergyGeneral B δ
+                                      (DegreeSix.GeneralTensor.scalarRootSlope 16 3 10) ∧
+                                  DegreeSix.GeneralTensor.ghClassVariationalMinimum 16 3 10 P s D =
+                                      ↑(DegreeSix.Coupling.gamma * DegreeSix.pencilEnergy θ) ∧
+                                    0 ≤ DegreeSix.Coupling.gamma * DegreeSix.pencilEnergy θ ∧
+                                      ∀ (q : ℕ → ℕ),
+                                        Filter.Tendsto q Filter.atTop Filter.atTop →
+                                          (∀ᶠ (n : ℕ) in Filter.atTop, q n % P = s) →
+                                            Filter.Tendsto
+                                                (fun n => DegreeSix.GeneralTensor.ghScaledIntegerGap 16 3 10 (q n))
+                                                Filter.atTop
+                                                (nhds (DegreeSix.Coupling.gamma * DegreeSix.pencilEnergy θ)) ∧
+                                              Filter.Tendsto
+                                                  (fun n =>
+                                                    DegreeSix.GeneralCausal.modularRelativeDeficit 16 3 10 ⋯ (q n))
+                                                  Filter.atTop
+                                                  (nhds (3 * (DegreeSix.Coupling.gamma * DegreeSix.pencilEnergy θ))) ∧
+                                                Filter.Tendsto
+                                                  (fun n =>
+                                                    DegreeSix.GeneralCausal.modularAbsoluteDeficit 16 3 10 ⋯ (q n))
+                                                  Filter.atTop
+                                                  (nhds (3 * (DegreeSix.Coupling.gamma * DegreeSix.pencilEnergy θ)))
+'DegreeSix.GeneralTensor.d6_general_class_variational_and_operational_constants' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

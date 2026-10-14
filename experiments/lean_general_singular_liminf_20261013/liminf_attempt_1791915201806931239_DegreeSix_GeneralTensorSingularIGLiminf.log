@@ -1,0 +1,54 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorSingularIGLiminf.lean:80:30: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  amplitudeGraphGeneral B u
+in the target expression
+  -(c / ↑m) * amplitudeDotGeneral δ u + amplitudePairGeneral B u / ↑m -
+      1 * ((↑T - 1) / 2) * ((∑ t, ∑ i, u t i ^ 2) / ↑m) =
+    amplitudeEnergyObjectiveGeneral B δ c u
+
+ι : Type u_1
+l : Filter ι
+inst✝ : l.NeBot
+m T : ℕ
+hm : 0 < m
+hT : 2 ≤ T
+q : ι → ℕ
+A : ι → RealTensor m T
+y : ι → Potential m T
+B : RealTensor m T
+δ u : Potential m T
+c : ℝ
+hu : amplitudeCenteredGeneral u
+hq : Tendsto q l atTop
+hA : ∀ᶠ (n : ι) in l, ∀ (e : Cell m T), 0 ≤ A n e
+hy : ∀ᶠ (n : ι) in l, y n ∈ unitDomain m T
+hβ : ∀ (t : Fin T) (i : Fin m), Tendsto (fun n => y n t i ^ T) l (𝓝 (1 / ↑m))
+hweighted : ∀ (e : Cell m T), Tendsto (fun n => weightedTensor (A n) (y n) e / ↑(q n)) l (𝓝 (B e / ↑m))
+hres :
+  ∀ (t : Fin T) (i : Fin m),
+    Tendsto (fun n => ↑(q n) * amplitudeResidualGeneral (A n) (y n) (evaluate (A n) (y n)) t i) l
+      (𝓝 (-(c / ↑m) * δ t i))
+hvalue : Tendsto (fun n => evaluate (A n) (y n) / ↑(q n)) l (𝓝 1)
+hmargin : ∀ (t : Fin T) (i : Fin m), margin B t i = 1
+hmne : ↑m ≠ 0
+w : ι → Potential m T := fun n => amplitudeCenterGeneral (y n) u
+hw : ∀ (t : Fin T) (i : Fin m), Tendsto (fun n => w n t i) l (𝓝 (u t i))
+hcenter : ∀ᶠ (n : ι) in l, ∀ (t : Fin T), ∑ i, y n t i ^ T * w n t i = 0
+hnorm :
+  Tendsto
+    (fun n => ↑(q n) ^ 3 * (evaluate (A n) (normalizedAmplitudeTestGeneral (q n) (y n) (w n)) - evaluate (A n) (y n))) l
+    (𝓝
+      (amplitudeDotGeneral (fun t i => -(c / ↑m) * δ t i) u + amplitudePairGeneral (fun e => B e / ↑m) u -
+        1 * ((↑T - 1) / 2) * ∑ t, ∑ i, 1 / ↑m * u t i ^ 2))
+hdot : amplitudeDotGeneral (fun t i => -(c / ↑m) * δ t i) u = -(c / ↑m) * amplitudeDotGeneral δ u
+hpair : amplitudePairGeneral (fun e => B e / ↑m) u = amplitudePairGeneral B u / ↑m
+hsquare : ∑ t, ∑ i, 1 / ↑m * u t i ^ 2 = (∑ t, ∑ i, u t i ^ 2) / ↑m
+⊢ -(c / ↑m) * amplitudeDotGeneral δ u + amplitudePairGeneral B u / ↑m -
+      1 * ((↑T - 1) / 2) * ((∑ t, ∑ i, u t i ^ 2) / ↑m) =
+    amplitudeEnergyObjectiveGeneral B δ c u
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorSingularIGLiminf.lean:189:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```

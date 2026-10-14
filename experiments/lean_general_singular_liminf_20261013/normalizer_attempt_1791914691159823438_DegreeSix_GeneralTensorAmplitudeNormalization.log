@@ -1,0 +1,26 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeNormalization.lean:319:31: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv ι
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeNormalization.lean:320:49: error: unsolved goals
+ι : Type u_1
+l : Filter ι
+T : ℕ
+hT : 0 < T
+M k : ι → ℝ
+D : ℝ
+hM : Tendsto M l (𝓝 1)
+hD : Tendsto (fun n => k n * (M n - 1)) l (𝓝 D)
+N : ι → ℝ := fun n => M n ^ (↑T)⁻¹
+hN : Tendsto N l (𝓝 1)
+hroot : Tendsto (fun n => k n * (M n ^ (↑T)⁻¹ - 1)) l (𝓝 (D / ↑T))
+n : ι
+hNn : 0 < N n
+hNne : N n ≠ 0
+⊢ k n * N sorry * N n - k n * N n = k n - k n * N n

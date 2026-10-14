@@ -1,0 +1,12 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:92:4: error: No goals to be solved
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:100:4: error: Type mismatch: After simplification, term
+  HasDerivAt.fun_div hN hD (ne_of_gt hDpos)
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ
+    DenselyNormedField.toNontriviallyNormedField.toDivisionRing.toAddCommGroup (NormedAlgebra.toNormedSpace ℝ).toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun y => (↑a * y ^ k + ↑b * y ^ (k + 1)) / (↑l + ↑r * y ^ T))
+    ((N' * (↑l + ↑r * z ^ T) - (↑a * z ^ k + ↑b * z ^ (k + 1)) * D') / (↑l + ↑r * z ^ T) ^ 2) z
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (ghScalarQuotient T k l r a b)
+    ((N' * (↑l + ↑r * z ^ T) - (↑a * z ^ k + ↑b * z ^ (k + 1)) * D') / (↑l + ↑r * z ^ T) ^ 2) z

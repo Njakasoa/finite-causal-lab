@@ -1,0 +1,9 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBCanonicalIdentification.lean:127:66: error: unsolved goals
+T J : ℕ
+hT : 0 < T
+j : Fin T → ℕ
+hbal : ∀ (s t : Fin T), j s ≤ j t + 1
+hsum : ∑ t, j t = J
+d : ℕ
+h : {i | j i = d}.card = 1 * {i | BlockQuotient.quotientDegree T J i = d}.card
+⊢ {x | (J / T + if ↑x < J % T then 1 else 0) = d}.card = {x | (J / T + if ↑x < J % T then 1 else 0) = d}.card

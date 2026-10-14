@@ -1,0 +1,147 @@
+{
+  "date": "2026-10-13",
+  "scope": "27 nouveaux modules de preuves ; aucun resserrement de l’objectif intégral",
+  "new_theorems": 271,
+  "general_theorems": 252,
+  "arithmetic_corollaries": 19,
+  "general_pb_fcl140_closed": false,
+  "goal_complete": false,
+  "requirements": [
+    {
+      "id": "PB-general-energy",
+      "requirement": "Suprema/infima EReal réels, convexité, homogénéité",
+      "status": "COMPILED_COMPONENT",
+      "evidence": "GeneralPopulationEnergy, GeneralPopulationConvex, GeneralPopulationPartialInfimum"
+    },
+    {
+      "id": "PB-population-first-phase",
+      "requirement": "Chaîne terminante de mélanges des modes, invariants et dénominateurs",
+      "status": "COMPILED_COMPONENT",
+      "evidence": "GeneralPopulationMoves, GeneralPopulationInvariants, GeneralPopulationFirstPhase, GeneralPopulationDilation"
+    },
+    {
+      "id": "PB-population-equivalence",
+      "requirement": "Égalité des vrais infima étiquetés/populations, catégories absentes et infini inclus",
+      "status": "COMPILED_COMPONENT",
+      "evidence": "GeneralPopulationProduct, GeneralPopulationProductVariance, GeneralPopulationUniformFeasible, GeneralPopulationUniformEnergy, GeneralPopulationEnergyEquivalence"
+    },
+    {
+      "id": "PB-general-replication",
+      "requirement": "Réplication mathématique et véritable homogénéité des infima",
+      "status": "COMPILED_COMPONENT",
+      "evidence": "GeneralLabeledReplication"
+    },
+    {
+      "id": "PB-general-block-balancing",
+      "requirement": "Transport réel du couplage et équilibre entier terminant, moments et bornes préservés",
+      "status": "COMPILED_COMPONENT",
+      "evidence": "GeneralLabeledMixing, GeneralLabeledBlockBalancing"
+    },
+    {
+      "id": "PB-physical-centering",
+      "requirement": "Égalité centré/non restreint sous modes/labels non vides, charges centrées, marges1 et horizon≥cardMode",
+      "status": "COMPILED_COMPONENT",
+      "evidence": "GeneralLabeledCentering"
+    },
+    {
+      "id": "PB-population-realization",
+      "requirement": "Comptes naturels à cardinal commun réalisés sur Fin N ; cellules de couplage réelles",
+      "status": "COMPILED_COMPONENT",
+      "evidence": "GeneralPopulationRealization"
+    },
+    {
+      "id": "PB-minimum-attainment",
+      "requirement": "Infimum atteint sous Mode non vide et faisabilité non vide, énergie infinie incluse",
+      "status": "COMPILED_COMPONENT",
+      "evidence": "GeneralPopulationMinimum"
+    },
+    {
+      "id": "PB-clone-quotient",
+      "requirement": "Bijection de quotient d’un bloc équilibré et conservation des bornes",
+      "status": "COMPILED_COMPONENT",
+      "evidence": "GeneralBlockQuotient"
+    },
+    {
+      "id": "PB-canonical-counts",
+      "requirement": "Comptes à quatre catégories et vraie somme quadratique canonique",
+      "status": "COMPILED_COMPONENT",
+      "evidence": "GeneralCanonicalCounts, GeneralCanonicalNorm"
+    },
+    {
+      "id": "PB-IG-slopes",
+      "requirement": "Pentes reliées aux vrais m,T,r, branches h0/k0/kT−1 comprises",
+      "status": "COMPILED_COMPONENT",
+      "evidence": "GeneralIGLayerSlopes"
+    },
+    {
+      "id": "FCL-140-end-to-end",
+      "requirement": "Assemblage complet de PB.7, identification du quotient au profil canonique et comparaison à tous profils CP",
+      "status": "OPEN_NOT_CLAIM_CLOSURE",
+      "evidence": "proofs/population_balancing_global.md §§4–5"
+    },
+    {
+      "id": "general-eventual-CP",
+      "requirement": "Réalisabilité CP et bornes persistantes sur toute classe pour tous m,T,r",
+      "status": "OPEN",
+      "evidence": "proofs/variance_escape.md CP.4"
+    },
+    {
+      "id": "general-IG-and-operational",
+      "requirement": "Formats spectraux/opérationnels généraux, exigences pondérées et anciennes normalisations",
+      "status": "OPEN",
+      "evidence": "formal/degree_six/FORMALIZATION_PLAN.md"
+    },
+    {
+      "id": "arithmetic-degree-six",
+      "requirement": "Irrationalité, degré des corps simples et divisibilité de corps finis contenant explicitement la valeur",
+      "status": "COMPILED_PARTIAL_ARITHMETIC",
+      "evidence": "ArithmeticFieldObstruction"
+    },
+    {
+      "id": "arithmetic-actual-limit",
+      "requirement": "Séparation du vrai écart normalisé de chaque rationnel fixé et absence de limite rationnelle",
+      "status": "COMPILED_PARTIAL_ARITHMETIC",
+      "evidence": "ArithmeticLimitConsequences"
+    },
+    {
+      "id": "NP53-field-membership",
+      "requirement": "Énergie optimale dans le corps des coordonnées du couplage, même singulier",
+      "status": "OPEN_NOT_CLAIM_CLOSURE",
+      "evidence": "proofs/nonperiodic_sharp_integer_gap.md NP53.1"
+    },
+    {
+      "id": "NP53-rational-optima",
+      "requirement": "Exclusion de tous couplages rationnels globalement optimaux",
+      "status": "OPEN",
+      "evidence": "Dépend de NP53-field-membership"
+    },
+    {
+      "id": "NP53-height-and-rigidity",
+      "requirement": "Séparation uniforme en dénominateur, incréments fixes, semilinéarité et Presburger",
+      "status": "OPEN",
+      "evidence": "proofs/nonperiodic_sharp_integer_gap.md NP53.3–6"
+    },
+    {
+      "id": "historical-counterexamples",
+      "requirement": "Formalisation de tous contre-exemples historiques dans leurs signatures exactes",
+      "status": "OPEN",
+      "evidence": "Registre reports/claims.json"
+    },
+    {
+      "id": "manuscript-sync",
+      "requirement": "Version0.3 et carte de couverture, compilation WSL et frontière analytique explicite",
+      "status": "PDF_COMPILED_AND_CHECKED",
+      "evidence": "experiments/manuscript_lean_sync_20261013/verification.json"
+    }
+  ],
+  "source_review": "experiments/lean_global_20261012/general_pb_extension_review_20261013.md",
+  "counterexample_caveats": [
+    "Reste de courbure a=0 valide sans coercivité stricte",
+    "Pente1 ne force pas une charge nulle",
+    "Finrank0 d’un corps infini ne constitue pas un degré fini ; dimension finie explicite dans les nouveaux lemmes de divisibilité",
+    "Séparation à chaque rationnel fixé ne signifie pas irrationalité de chaque terme normalisé",
+    "Comptes naturels ne signifient pas cellules intégrales du couplage"
+  ],
+  "accepted_validation": "experiments/lean_global_20261012/validation_026/verification.json",
+  "accepted_validation_sha256": "f8f82fd6c8158e0990dc6e1b33e8e67f7af0412f388ee86870dbee8c1b57da82"
+}

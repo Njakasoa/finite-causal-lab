@@ -1,0 +1,31 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalCalendarRealization.lean:33:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, if ((calendarAllocation A hA) i).fst = e then 1 else 0
+in the target expression
+  {i | ((calendarAllocation A hA) i).fst = e}.card = A e
+
+m T : ℕ
+L : Type u_1
+inst✝ : Fintype L
+A : IntegerTensor m T
+hA : ∑ e, A e = Fintype.card L
+e : Cell m T
+⊢ {i | ((calendarAllocation A hA) i).fst = e}.card = A e
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fun a => Fintype.decidablePiFintype (calendarCell (realizedCalendar A hA) a) e
+  has type
+    (a : L) → Decidable (calendarCell (realizedCalendar A hA) a = e)
+  but is expected to have type
+    DecidablePred fun i => ((calendarAllocation A hA) i).fst = e
+  in the application
+    @Finset.filter L (fun i => ((calendarAllocation A hA) i).fst = e) fun a =>
+      Fintype.decidablePiFintype (calendarCell (realizedCalendar A hA) a) e
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalCalendarRealization.lean:32:24: warning: This simp argument is unused:
+  Finset.card_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tensorNat, realized_calendar_cell]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

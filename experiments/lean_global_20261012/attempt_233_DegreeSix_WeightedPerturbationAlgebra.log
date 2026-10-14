@@ -1,0 +1,58 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/WeightedPerturbationAlgebra.lean:56:24: error(lean.unknownIdentifier): Unknown identifier `i`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/WeightedPerturbationAlgebra.lean:56:28: error(lean.unknownIdentifier): Unknown identifier `i`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/WeightedPerturbationAlgebra.lean:56:44: error(lean.unknownIdentifier): Unknown identifier `i`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/WeightedPerturbationAlgebra.lean:56:49: error(lean.unknownIdentifier): Unknown identifier `i`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/WeightedPerturbationAlgebra.lean:61:42: error: unsolved goals
+β ρ : Labels → ℝ
+s : ℝ
+hβ : ∀ (i : Labels), 0 ≤ β i
+hsum : ∑ i, β i = 1
+hmean : ∑ i, β i * ρ i = 0
+hsize : ∀ (i : Labels), |s * ρ i| ≤ 1 / 2
+hV : 0 ≤ weightedSquare β ρ
+hx : 0 ≤ s ^ 2 * weightedSquare β ρ
+hi : ∀ (i : Labels), (1 + s * ρ i) ^ 3 ≤ 1 + 3 * s * ρ i + 7 / 2 * (s * ρ i) ^ 2
+⊢ 1 + 3 * s * (β sorry * ρ sorry) + 7 / 2 * s ^ 2 * (β sorry * ρ sorry ^ 2) = 1 + 7 / 2 * s ^ 2 * ∑ i, β i * ρ i ^ 2
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/WeightedPerturbationAlgebra.lean:62:17: warning: This simp argument is unused:
+  Finset.sum_add_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← Finset.mul_sum, hsum, hmean, mul_zero, add_zero, weightedSquare]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/WeightedPerturbationAlgebra.lean:62:40: warning: This simp argument is unused:
+  ← Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_add_distrib, hsum, hmean, mul_zero, add_zero, weightedSquare]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/WeightedPerturbationAlgebra.lean:62:62: warning: This simp argument is unused:
+  hmean
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_add_distrib, ← Finset.mul_sum, hsum, mul_zero, add_zero, weightedSquare]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/WeightedPerturbationAlgebra.lean:62:68: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_add_distrib, ← Finset.mul_sum, hsum, hmean, add_zero, weightedSquare]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/WeightedPerturbationAlgebra.lean:62:77: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_add_distrib, ← Finset.mul_sum, hsum, hmean, mul_zero, weightedSquare]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/WeightedPerturbationAlgebra.lean:66:46: warning: Variable name `hvalue` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hvalue
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

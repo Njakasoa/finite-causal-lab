@@ -1,0 +1,83 @@
+{
+  "status": "PASS_CURRENT_MILESTONE_INTEGRITY_GOAL_STILL_OPEN",
+  "verification": "experiments/lean_global_20261012/validation_019/verification.json",
+  "verification_sha256": "7e486c60d649ec6955a611315bf0d4aad8770bd193ba2a7c190f02bd13851b59",
+  "modules": 204,
+  "audited_declarations": 1125,
+  "new_theorems": 34,
+  "frozen_inputs": 307,
+  "previous_frozen_inputs": 292,
+  "protected_historical_files": 4976,
+  "referenced_evidence_files_unchanged": 869,
+  "resolved_historical_selectors": 11,
+  "scientific_claims_preserved": 262,
+  "old_formal_entries_preserved": 21,
+  "formal_entries_now": 22,
+  "manuscript_sha256_unchanged": "dc6887f4039cf09717bef408256824a7448a8dd63c74e3f31f52385af5dba2dd",
+  "pdf_sha256_unchanged": "fc20b411668baed787fb9f7f1685e5a433efdc2bb27287ee4cc767b8d06f3b12",
+  "base_commit_unchanged": "bc21ff368d744a3890b8d0074ed60391d2708aed",
+  "replay_batches": [
+    {
+      "modules": 50,
+      "elapsed_seconds": 375.5780306509987
+    },
+    {
+      "modules": 154,
+      "elapsed_seconds": 459.41830660300184
+    }
+  ],
+  "requirements_audit": [
+    {
+      "requirement": "PB global D6 against all explicit CP profiles",
+      "status": "COMPILED",
+      "evidence": "GlobalPBMain and PlanProfileConditions, replay019"
+    },
+    {
+      "requirement": "Global closed-domain curvature and universal integer norm gap C0/q^3",
+      "status": "COMPILED",
+      "evidence": "TensorGlobalCurvature and TensorIntegerNormUpper, replay019"
+    },
+    {
+      "requirement": "Actual D6 minimum limit on the whole class q=7 mod45 and degree six",
+      "status": "COMPILED",
+      "evidence": "IntegerMinimumLimit, replay019"
+    },
+    {
+      "requirement": "Tensor inverse-cube limits and causal semantic foundation",
+      "status": "COMPILED",
+      "evidence": "TensorInverseCubeLimits and CausalD6Contract, replay019"
+    },
+    {
+      "requirement": "Exact common behavioral table mixture, arbitrary independent measurable seed and deterministic worst-case attainment",
+      "status": "COMPILED",
+      "evidence": "CausalPolicyMixture, FiniteSeededTester, FiniteMeasureProjection, MeasurableSeededTester and CausalDeterministicReduction, replay019"
+    },
+    {
+      "requirement": "Causal normal form, spectral success including singular supports, action transport and equality with actual tensor minimum",
+      "status": "OPEN",
+      "evidence": "No equality theorem; explicit false coverage flags retained"
+    },
+    {
+      "requirement": "Explicit derivatives/Hessian, third-derivative bounds and other arithmetic/rigidity consequences",
+      "status": "OPEN",
+      "evidence": "hessian_formalization_requirements_20261013.md; exact polynomial limits do not establish these derivative identities"
+    },
+    {
+      "requirement": "All 262 historical claims, general IG formats and archived counterexamples",
+      "status": "OPEN",
+      "evidence": "Historical inventories are references, not exhaustive compiled proof coverage"
+    }
+  ],
+  "goal_complete": false,
+  "independent_tester_worst_case_reduction_formalized": true,
+  "causal_operational_spectral_reduction_formalized": false,
+  "no_commit": true,
+  "no_publication": true,
+  "additional_evidence_sha256": {
+    "experiments/lean_global_20261012/policy_mixture_preflight.json": "bdcc87fbef8d1d55e8c5a16d7a4475888a04d3289e8196c39d373cfa45f49918",
+    "experiments/lean_global_20261012/policy_mixture_dependency_order_issue.json": "86576466ae294e905ecb4cace2b4cb714fafcee3b90c5befff8f689031cf1e5e",
+    "experiments/lean_global_20261012/policy_mixture_construction_review.md": "1394c01196112451d672ee83892186007c3df8a7dc8ab533ccbbb0508d471e00",
+    "experiments/lean_global_20261012/policy_mixture_next_steps.md": "1463de4bce812f857dcb0d7d8db0ce47314386e8dd58808451a89a4565b812a3",
+    "experiments/lean_global_20261012/causal_normal_form_design_20261013.md": "7cbc82cdad9cde54ea7f7b4bc1427d0bcb49c807fb2e29f405b41350e0f7882a"
+  }
+}

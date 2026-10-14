@@ -1,0 +1,528 @@
+DegreeSix.Tensor.vector_cube_mass_nonnegative : ∀ (v : DegreeSix.Coupling.Labels → ℝ),
+  (∀ (i : DegreeSix.Coupling.Labels), 0 ≤ v i) → 0 ≤ DegreeSix.Tensor.vectorCubeMass v
+DegreeSix.Tensor.vector_cube_zero_coordinates : ∀ (v : DegreeSix.Coupling.Labels → ℝ),
+  (∀ (i : DegreeSix.Coupling.Labels), 0 ≤ v i) →
+    DegreeSix.Tensor.vectorCubeMass v = 0 → ∀ (i : DegreeSix.Coupling.Labels), v i = 0
+DegreeSix.Tensor.vector_normalizer_positive_of_mass : ∀ (v : DegreeSix.Coupling.Labels → ℝ),
+  0 < DegreeSix.Tensor.vectorCubeMass v → 0 < DegreeSix.Tensor.vectorCubeNormalizer v
+DegreeSix.Tensor.vector_normalizer_cube_of_mass : ∀ (v : DegreeSix.Coupling.Labels → ℝ),
+  0 < DegreeSix.Tensor.vectorCubeMass v →
+    DegreeSix.Tensor.vectorCubeNormalizer v ^ 3 = 1 / DegreeSix.Tensor.vectorCubeMass v
+DegreeSix.Tensor.normalize_profile_mem : ∀ (p : DegreeSix.Coupling.Potential),
+  (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 0 ≤ p r i) →
+    (∀ (r : Fin 3), 0 < DegreeSix.Tensor.vectorCubeMass (p r)) →
+      DegreeSix.Tensor.normalizeProfile p ∈ DegreeSix.Tensor.unitDomain
+DegreeSix.Tensor.evaluate_profile_scale : ∀ (A : DegreeSix.Tensor.RealTensor) (p : DegreeSix.Coupling.Potential)
+  (c : Fin 3 → ℝ),
+  (DegreeSix.Tensor.evaluate A fun r i => c r * p r i) = c 0 * c 1 * c 2 * DegreeSix.Tensor.evaluate A p
+DegreeSix.Tensor.evaluate_normalize_profile : ∀ (A : DegreeSix.Tensor.RealTensor) (p : DegreeSix.Coupling.Potential),
+  DegreeSix.Tensor.evaluate A (DegreeSix.Tensor.normalizeProfile p) =
+    DegreeSix.Tensor.vectorCubeNormalizer (p 0) * DegreeSix.Tensor.vectorCubeNormalizer (p 1) *
+        DegreeSix.Tensor.vectorCubeNormalizer (p 2) *
+      DegreeSix.Tensor.evaluate A p
+DegreeSix.Tensor.evaluate_zero_mode : ∀ (A : DegreeSix.Tensor.RealTensor) (p : DegreeSix.Coupling.Potential)
+  (r : Fin 3), (∀ (i : DegreeSix.Coupling.Labels), p r i = 0) → DegreeSix.Tensor.evaluate A p = 0
+DegreeSix.Tensor.evaluate_nonnegative : ∀ (A : DegreeSix.Tensor.RealTensor),
+  (∀ (e : DegreeSix.Tensor.Cell), 0 ≤ A e) →
+    ∀ (p : DegreeSix.Coupling.Potential),
+      (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 0 ≤ p r i) → 0 ≤ DegreeSix.Tensor.evaluate A p
+DegreeSix.Tensor.profile_cube_product_nonnegative : ∀ (p : DegreeSix.Coupling.Potential),
+  (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 0 ≤ p r i) → 0 ≤ DegreeSix.Tensor.profileCubeProduct p
+DegreeSix.Tensor.evaluate_cube_le_norm_product : ∀ (A : DegreeSix.Tensor.RealTensor),
+  (∀ (e : DegreeSix.Tensor.Cell), 0 ≤ A e) →
+    ∀ (p : DegreeSix.Coupling.Potential),
+      (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 0 ≤ p r i) →
+        DegreeSix.Tensor.evaluate A p ^ 3 ≤ DegreeSix.Tensor.norm A ^ 3 * DegreeSix.Tensor.profileCubeProduct p
+DegreeSix.Tensor.profile_cube_product_le_mode : ∀ (p : DegreeSix.Coupling.Potential),
+  (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 0 ≤ p r i) →
+    (∀ (r : Fin 3), DegreeSix.Tensor.vectorCubeMass (p r) ≤ 1) →
+      ∀ (r : Fin 3), DegreeSix.Tensor.profileCubeProduct p ≤ DegreeSix.Tensor.vectorCubeMass (p r)
+@DegreeSix.Tensor.cube_normalizer_quarter_lower : ∀ {t : ℝ},
+  1 ≤ t → t ≤ 7 / 6 → 1 / 4 ≤ DegreeSix.Tensor.cubeNormalizer t
+DegreeSix.Tensor.two_level_profile_quarter_lower : ∀ (σ : DegreeSix.Tensor.HighTypes) {t : ℝ},
+  1 ≤ t → t ≤ 7 / 6 → ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 1 / 4 ≤ DegreeSix.Tensor.twoLevelProfile σ t r i
+DegreeSix.Tensor.scalar_parameter_slope_lower_forty : ∀ (q : ℕ),
+  40 ≤ q → 45 / 256 ≤ ↑q * (DegreeSix.Tensor.scalarParameter q - 1)
+DegreeSix.Tensor.scalar_two_level_gap_lower : ∀ (q : ℕ),
+  40 ≤ q →
+    DegreeSix.Tensor.levelGapConstant / ↑q ≤
+      DegreeSix.Tensor.cubeNormalizer (DegreeSix.Tensor.scalarParameter q) * (DegreeSix.Tensor.scalarParameter q - 1)
+DegreeSix.Tensor.scalar_two_level_pair_gap_square : ∀ (q : ℕ),
+  40 ≤ q →
+    ∀ (σ : DegreeSix.Tensor.HighTypes) (r : Fin 3) (j k : DegreeSix.Coupling.Labels),
+      σ r j = 0 →
+        σ r k = 1 →
+          (DegreeSix.Tensor.levelGapConstant / ↑q) ^ 2 ≤
+            (DegreeSix.Tensor.twoLevelProfile σ (DegreeSix.Tensor.scalarParameter q) r j -
+                DegreeSix.Tensor.twoLevelProfile σ (DegreeSix.Tensor.scalarParameter q) r k) ^
+              2
+@DegreeSix.Tensor.near_value_cubic_difference_upper : ∀ {q K x z : ℝ},
+  1 ≤ q → 0 ≤ K → K ≤ q → q ≤ x → x ≤ 2 * q → x ≤ z → z - x ≤ K / q ^ 3 → z ^ 3 - x ^ 3 ≤ 19 * K / q
+@DegreeSix.Tensor.cubic_gap_loss_incompatible : ∀ {q K c x z : ℝ},
+  1 ≤ q →
+    0 ≤ K →
+      K ≤ q →
+        0 < c →
+          q ≤ x → x ≤ 2 * q → x ≤ z → z - x ≤ K / q ^ 3 → 19 * K < c * q ^ 2 → x ^ 3 ≤ z ^ 3 * (1 - c / q ^ 2) → False
+DegreeSix.Tensor.uniform_cubic_loss_threshold : ∀ (K c : ℝ),
+  0 ≤ K → 0 < c → ∃ Q, 40 ≤ Q ∧ ∀ (q : ℕ), Q ≤ q → K ≤ ↑q ∧ 19 * K < c * ↑q ^ 2
+@DegreeSix.Tensor.cross_level_loss_constant_positive : ∀ {η : ℝ}, 0 < η → 0 < DegreeSix.Tensor.crossLevelLossConstant η
+DegreeSix.Tensor.matrix_profile_lower : ∀ (P : DegreeSix.Tensor.ProfileMatrices),
+  DegreeSix.Tensor.DoublyStochastic P →
+    ∀ (p : DegreeSix.Coupling.Potential) {b : ℝ},
+      (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), b ≤ p r i) →
+        ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), b ≤ DegreeSix.Tensor.matrixProfile P p r i
+DegreeSix.Tensor.matrix_profile_cube_contraction : ∀ (P : DegreeSix.Tensor.ProfileMatrices),
+  DegreeSix.Tensor.DoublyStochastic P →
+    ∀ (p : DegreeSix.Coupling.Potential),
+      (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 0 ≤ p r i) →
+        ∀ (r : Fin 3),
+          DegreeSix.Tensor.vectorCubeMass (DegreeSix.Tensor.matrixProfile P p r) ≤ DegreeSix.Tensor.vectorCubeMass (p r)
+DegreeSix.Tensor.matrix_unit_profile_subunit : ∀ (P : DegreeSix.Tensor.ProfileMatrices),
+  DegreeSix.Tensor.DoublyStochastic P →
+    ∀ {p : DegreeSix.Coupling.Potential},
+      p ∈ DegreeSix.Tensor.unitDomain →
+        (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 0 ≤ DegreeSix.Tensor.matrixProfile P p r i) ∧
+          ∀ (r : Fin 3), DegreeSix.Tensor.vectorCubeMass (DegreeSix.Tensor.matrixProfile P p r) ≤ 1
+DegreeSix.Tensor.stochastic_two_level_loss : ∀ (q : ℕ),
+  40 ≤ q →
+    ∀ (σ : DegreeSix.Tensor.HighTypes),
+      (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), σ r i ≤ 1) →
+        (∀ (r : Fin 3), ∑ i, σ r i = 10) →
+          ∀ (P : DegreeSix.Tensor.ProfileMatrices),
+            DegreeSix.Tensor.DoublyStochastic P →
+              ∀ {η : ℝ},
+                0 ≤ η →
+                  ∀ (r : Fin 3) (i j k : DegreeSix.Coupling.Labels),
+                    σ r j = 0 →
+                      σ r k = 1 →
+                        η ≤ P r i j →
+                          η ≤ P r i k →
+                            DegreeSix.Tensor.vectorCubeMass
+                                (DegreeSix.Tensor.matrixProfile P
+                                  (DegreeSix.Tensor.twoLevelProfile σ (DegreeSix.Tensor.scalarParameter q)) r) ≤
+                              1 - DegreeSix.Tensor.crossLevelLossConstant η / ↑q ^ 2
+DegreeSix.Tensor.matrix_test_norm_cube_loss : ∀ (A : DegreeSix.Tensor.RealTensor),
+  (∀ (e : DegreeSix.Tensor.Cell), 0 ≤ A e) →
+    ∀ (P : DegreeSix.Tensor.ProfileMatrices),
+      DegreeSix.Tensor.DoublyStochastic P →
+        ∀ {p : DegreeSix.Coupling.Potential},
+          p ∈ DegreeSix.Tensor.unitDomain →
+            ∀ {value d : ℝ},
+              0 ≤ value →
+                value ≤ DegreeSix.Tensor.evaluate A (DegreeSix.Tensor.matrixProfile P p) →
+                  ∀ (r : Fin 3),
+                    DegreeSix.Tensor.vectorCubeMass (DegreeSix.Tensor.matrixProfile P p r) ≤ 1 - d →
+                      value ^ 3 ≤ DegreeSix.Tensor.norm A ^ 3 * (1 - d)
+DegreeSix.Tensor.no_cross_level_mixing_of_floor : ∀ (q : ℕ),
+  40 ≤ q →
+    ∀ (K η : ℝ),
+      0 ≤ K →
+        0 < η →
+          K ≤ ↑q →
+            19 * K < DegreeSix.Tensor.crossLevelLossConstant η * ↑q ^ 2 →
+              ∀ A ∈ DegreeSix.Tensor.relaxedDomain q,
+                DegreeSix.Tensor.norm A - DegreeSix.Tensor.relaxedMinimum q ≤ K / ↑q ^ 3 →
+                  ∀ (σ : DegreeSix.Tensor.HighTypes),
+                    (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), σ r i ≤ 1) →
+                      (∀ (r : Fin 3), ∑ i, σ r i = 10) →
+                        ∀ (P : DegreeSix.Tensor.ProfileMatrices),
+                          DegreeSix.Tensor.DoublyStochastic P →
+                            (∀ (r : Fin 3) (i j : DegreeSix.Coupling.Labels), 0 < P r i j → η ≤ P r i j) →
+                              DegreeSix.Tensor.relaxedMinimum q ≤
+                                  DegreeSix.Tensor.evaluate A
+                                    (DegreeSix.Tensor.matrixProfile P
+                                      (DegreeSix.Tensor.twoLevelProfile σ (DegreeSix.Tensor.scalarParameter q))) →
+                                DegreeSix.Tensor.NoCrossLevelMixing P σ
+DegreeSix.Tensor.finite_family_no_cross_level_mixing : ∀ (K : ℝ),
+  0 ≤ K →
+    ∀ (N : ℕ),
+      ∃ Q,
+        40 ≤ Q ∧
+          ∀ (q : ℕ),
+            Q ≤ q →
+              ∀ A ∈ DegreeSix.Tensor.relaxedDomain q,
+                DegreeSix.Tensor.norm A - DegreeSix.Tensor.relaxedMinimum q ≤ K / ↑q ^ 3 →
+                  ∀ (σ : DegreeSix.Tensor.HighTypes),
+                    (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), σ r i ≤ 1) →
+                      (∀ (r : Fin 3), ∑ i, σ r i = 10) →
+                        ∀ P ∈ DegreeSix.Tensor.finiteSmoothingMatrices N,
+                          DegreeSix.Tensor.DoublyStochastic P →
+                            DegreeSix.Tensor.relaxedMinimum q ≤
+                                DegreeSix.Tensor.evaluate A
+                                  (DegreeSix.Tensor.matrixProfile P
+                                    (DegreeSix.Tensor.twoLevelProfile σ (DegreeSix.Tensor.scalarParameter q))) →
+                              DegreeSix.Tensor.NoCrossLevelMixing P σ
+DegreeSix.Tensor.smoothing_history_no_cross_level_mixing : ∀ (K : ℝ),
+  0 ≤ K →
+    ∀ (N : ℕ),
+      ∃ Q,
+        40 ≤ Q ∧
+          ∀ (q : ℕ),
+            Q ≤ q →
+              ∀ (A : DegreeSix.Tensor.RealTensor) (D E : DegreeSix.Tensor.DegreeTable)
+                (L : List DegreeSix.Tensor.SmoothingStep),
+                A ∈ DegreeSix.Tensor.relaxedDomain q →
+                  DegreeSix.Tensor.HasMargins D A →
+                    DegreeSix.Tensor.SmoothingHistory D L E →
+                      L ∈ DegreeSix.Tensor.boundedSmoothingWords N →
+                        DegreeSix.Tensor.BalancedDegrees E →
+                          DegreeSix.Tensor.norm A - DegreeSix.Tensor.relaxedMinimum q ≤ K / ↑q ^ 3 →
+                            DegreeSix.Tensor.NoCrossLevelMixing (DegreeSix.Tensor.smoothingMatrices L)
+                              (DegreeSix.Tensor.degreeHigh q E)
+DegreeSix.Tensor.near_integer_no_cross_level_smoothing : ∀ (K : ℝ),
+  0 ≤ K →
+    ∃ N Q,
+      40 ≤ Q ∧
+        ∀ (q : ℕ),
+          Q ≤ q →
+            ∀ A ∈ DegreeSix.Tensor.integerDomain q,
+              DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor A) - DegreeSix.Tensor.relaxedMinimum q ≤ K / ↑q ^ 3 →
+                ∃ E,
+                  ∃ L ∈ DegreeSix.Tensor.boundedSmoothingWords N,
+                    DegreeSix.Tensor.SmoothingHistory (fun r => DegreeSix.Tensor.naturalMargin A r.1 r.2) L E ∧
+                      DegreeSix.Tensor.smoothTensor L (DegreeSix.Tensor.castTensor A) ∈
+                          DegreeSix.Tensor.relaxedDomain q ∧
+                        DegreeSix.Tensor.HasMargins E
+                            (DegreeSix.Tensor.smoothTensor L (DegreeSix.Tensor.castTensor A)) ∧
+                          DegreeSix.Tensor.norm (DegreeSix.Tensor.smoothTensor L (DegreeSix.Tensor.castTensor A)) ≤
+                              DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor A) ∧
+                            DegreeSix.Tensor.BalancedDegrees E ∧
+                              (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), q ≤ E (t, i) ∧ E (t, i) ≤ q + 1) ∧
+                                (∀ (t : Fin 3), {i | E (t, i) = q}.card = 6 ∧ {i | E (t, i) = q + 1}.card = 10) ∧
+                                  DegreeSix.Tensor.NoCrossLevelMixing (DegreeSix.Tensor.smoothingMatrices L)
+                                    (DegreeSix.Tensor.degreeHigh q E)
+DegreeSix.Tensor.integer_minimizer_no_cross_level_smoothing : ∃ N Q,
+  7200 ≤ Q ∧
+    ∀ (q : ℕ),
+      Q ≤ q →
+        ∀ A ∈ DegreeSix.Tensor.integerDomain q,
+          DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor A) = DegreeSix.Tensor.integerMinimum q →
+            ∃ E,
+              ∃ L ∈ DegreeSix.Tensor.boundedSmoothingWords N,
+                DegreeSix.Tensor.SmoothingHistory (fun r => DegreeSix.Tensor.naturalMargin A r.1 r.2) L E ∧
+                  DegreeSix.Tensor.smoothTensor L (DegreeSix.Tensor.castTensor A) ∈ DegreeSix.Tensor.relaxedDomain q ∧
+                    DegreeSix.Tensor.HasMargins E (DegreeSix.Tensor.smoothTensor L (DegreeSix.Tensor.castTensor A)) ∧
+                      DegreeSix.Tensor.BalancedDegrees E ∧
+                        DegreeSix.Tensor.NoCrossLevelMixing (DegreeSix.Tensor.smoothingMatrices L)
+                          (DegreeSix.Tensor.degreeHigh q E)
+DegreeSix.Tensor.smoothing_step_matrix_symmetric : ∀ (s : DegreeSix.Tensor.SmoothingStep) (r : Fin 3)
+  (i j : DegreeSix.Coupling.Labels),
+  DegreeSix.Tensor.smoothingStepMatrix s r i j = DegreeSix.Tensor.smoothingStepMatrix s r j i
+DegreeSix.Tensor.margin_smoothing_step_matrix : ∀ (s : DegreeSix.Tensor.SmoothingStep) (A : DegreeSix.Tensor.RealTensor)
+  (r : Fin 3) (j : DegreeSix.Coupling.Labels),
+  DegreeSix.Tensor.margin (DegreeSix.Tensor.applySmoothingStep s A) r j =
+    ∑ i, DegreeSix.Tensor.smoothingStepMatrix s r j i * DegreeSix.Tensor.margin A r i
+DegreeSix.Tensor.margin_smoothing_word_matrix : ∀ (L : List DegreeSix.Tensor.SmoothingStep)
+  (A : DegreeSix.Tensor.RealTensor) (r : Fin 3) (j : DegreeSix.Coupling.Labels),
+  DegreeSix.Tensor.margin (DegreeSix.Tensor.smoothTensor L A) r j =
+    ∑ i, DegreeSix.Tensor.smoothingMatrices L r i j * DegreeSix.Tensor.margin A r i
+@DegreeSix.Tensor.smoothing_history_degree_matrix : ∀ {D E : DegreeSix.Tensor.DegreeTable}
+  {L : List DegreeSix.Tensor.SmoothingStep},
+  DegreeSix.Tensor.SmoothingHistory D L E →
+    ∀ (q : ℕ) {A : DegreeSix.Tensor.RealTensor},
+      A ∈ DegreeSix.Tensor.relaxedDomain q →
+        DegreeSix.Tensor.HasMargins D A →
+          ∀ (r : Fin 3) (j : DegreeSix.Coupling.Labels),
+            ↑(E (r, j)) = ∑ i, DegreeSix.Tensor.smoothingMatrices L r i j * ↑(D (r, i))
+DegreeSix.Tensor.pulled_high_binary : ∀ (P : DegreeSix.Tensor.ProfileMatrices) (σ : DegreeSix.Tensor.HighTypes)
+  (r : Fin 3) (i : DegreeSix.Coupling.Labels), DegreeSix.Tensor.pulledHighTypes P σ r i ≤ 1
+DegreeSix.Tensor.pulled_high_support : ∀ (P : DegreeSix.Tensor.ProfileMatrices) (σ : DegreeSix.Tensor.HighTypes),
+  (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), σ r i ≤ 1) →
+    DegreeSix.Tensor.NoCrossLevelMixing P σ →
+      ∀ (r : Fin 3) (i j : DegreeSix.Coupling.Labels), 0 < P r i j → DegreeSix.Tensor.pulledHighTypes P σ r i = σ r j
+DegreeSix.Tensor.pulled_high_profile : ∀ (P : DegreeSix.Tensor.ProfileMatrices),
+  DegreeSix.Tensor.DoublyStochastic P →
+    ∀ (σ : DegreeSix.Tensor.HighTypes),
+      (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), σ r i ≤ 1) →
+        DegreeSix.Tensor.NoCrossLevelMixing P σ →
+          ∀ (f : ℕ → ℝ),
+            (DegreeSix.Tensor.matrixProfile P fun r j => f (σ r j)) = fun r i =>
+              f (DegreeSix.Tensor.pulledHighTypes P σ r i)
+DegreeSix.Tensor.pulled_high_matrix_identity : ∀ (P : DegreeSix.Tensor.ProfileMatrices),
+  DegreeSix.Tensor.DoublyStochastic P →
+    ∀ (σ : DegreeSix.Tensor.HighTypes),
+      (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), σ r i ≤ 1) →
+        DegreeSix.Tensor.NoCrossLevelMixing P σ →
+          ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+            ↑(DegreeSix.Tensor.pulledHighTypes P σ r i) = ∑ j, P r i j * ↑(σ r j)
+DegreeSix.Tensor.pulled_high_sum : ∀ (P : DegreeSix.Tensor.ProfileMatrices),
+  DegreeSix.Tensor.DoublyStochastic P →
+    ∀ (σ : DegreeSix.Tensor.HighTypes),
+      (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), σ r i ≤ 1) →
+        DegreeSix.Tensor.NoCrossLevelMixing P σ →
+          ∀ (r : Fin 3), ∑ i, DegreeSix.Tensor.pulledHighTypes P σ r i = ∑ j, σ r j
+DegreeSix.Tensor.pulled_high_counts : ∀ (P : DegreeSix.Tensor.ProfileMatrices),
+  DegreeSix.Tensor.DoublyStochastic P →
+    ∀ (σ : DegreeSix.Tensor.HighTypes),
+      (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), σ r i ≤ 1) →
+        (∀ (r : Fin 3), ∑ i, σ r i = 10) →
+          DegreeSix.Tensor.NoCrossLevelMixing P σ →
+            ∀ (r : Fin 3),
+              {i | DegreeSix.Tensor.pulledHighTypes P σ r i = 0}.card = 6 ∧
+                {i | DegreeSix.Tensor.pulledHighTypes P σ r i = 1}.card = 10
+DegreeSix.Tensor.pulled_high_two_level_profile : ∀ (P : DegreeSix.Tensor.ProfileMatrices),
+  DegreeSix.Tensor.DoublyStochastic P →
+    ∀ (σ : DegreeSix.Tensor.HighTypes),
+      (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), σ r i ≤ 1) →
+        DegreeSix.Tensor.NoCrossLevelMixing P σ →
+          ∀ (t : ℝ),
+            DegreeSix.Tensor.matrixProfile P (DegreeSix.Tensor.twoLevelProfile σ t) =
+              DegreeSix.Tensor.twoLevelProfile (DegreeSix.Tensor.pulledHighTypes P σ) t
+DegreeSix.Tensor.pulled_high_degree_moment : ∀ (P : DegreeSix.Tensor.ProfileMatrices),
+  DegreeSix.Tensor.DoublyStochastic P →
+    ∀ (σ : DegreeSix.Tensor.HighTypes),
+      (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), σ r i ≤ 1) →
+        DegreeSix.Tensor.NoCrossLevelMixing P σ →
+          ∀ (D E : DegreeSix.Tensor.DegreeTable),
+            (∀ (r : Fin 3) (j : DegreeSix.Coupling.Labels), ↑(E (r, j)) = ∑ i, P r i j * ↑(D (r, i))) →
+              ∀ (r : Fin 3),
+                ∑ i, ↑(D (r, i)) * ↑(DegreeSix.Tensor.pulledHighTypes P σ r i) = ∑ j, ↑(E (r, j)) * ↑(σ r j)
+@DegreeSix.Tensor.smoothing_history_valid_gaps : ∀ {D E : DegreeSix.Tensor.DegreeTable}
+  {L : List DegreeSix.Tensor.SmoothingStep}, DegreeSix.Tensor.SmoothingHistory D L E → ∀ s ∈ L, 2 ≤ s.gap
+DegreeSix.Tensor.degree_high_degree_sum : ∀ (q : ℕ) (E : DegreeSix.Tensor.DegreeTable) (r : Fin 3),
+  ∑ j, DegreeSix.Tensor.degreeHigh q E r j = 10 →
+    ∑ j, ↑(E (r, j)) * ↑(DegreeSix.Tensor.degreeHigh q E r j) = 10 * (↑q + 1)
+DegreeSix.Tensor.history_pulled_high_counts : ∀ (q : ℕ) {D E : DegreeSix.Tensor.DegreeTable}
+  {L : List DegreeSix.Tensor.SmoothingStep},
+  DegreeSix.Tensor.SmoothingHistory D L E →
+    ∀ {A : DegreeSix.Tensor.RealTensor},
+      A ∈ DegreeSix.Tensor.relaxedDomain q →
+        DegreeSix.Tensor.HasMargins D A →
+          DegreeSix.Tensor.BalancedDegrees E →
+            DegreeSix.Tensor.NoCrossLevelMixing (DegreeSix.Tensor.smoothingMatrices L)
+                (DegreeSix.Tensor.degreeHigh q E) →
+              ∀ (r : Fin 3),
+                {i |
+                        DegreeSix.Tensor.pulledHighTypes (DegreeSix.Tensor.smoothingMatrices L)
+                            (DegreeSix.Tensor.degreeHigh q E) r i =
+                          0}.card =
+                    6 ∧
+                  {i |
+                        DegreeSix.Tensor.pulledHighTypes (DegreeSix.Tensor.smoothingMatrices L)
+                            (DegreeSix.Tensor.degreeHigh q E) r i =
+                          1}.card =
+                    10
+DegreeSix.Tensor.history_pulled_high_degree_sum : ∀ (q : ℕ) {D E : DegreeSix.Tensor.DegreeTable}
+  {L : List DegreeSix.Tensor.SmoothingStep},
+  DegreeSix.Tensor.SmoothingHistory D L E →
+    ∀ {A : DegreeSix.Tensor.RealTensor},
+      A ∈ DegreeSix.Tensor.relaxedDomain q →
+        DegreeSix.Tensor.HasMargins D A →
+          DegreeSix.Tensor.BalancedDegrees E →
+            DegreeSix.Tensor.NoCrossLevelMixing (DegreeSix.Tensor.smoothingMatrices L)
+                (DegreeSix.Tensor.degreeHigh q E) →
+              ∀ (r : Fin 3),
+                ∑ i,
+                    ↑(D (r, i)) *
+                      ↑(DegreeSix.Tensor.pulledHighTypes (DegreeSix.Tensor.smoothingMatrices L)
+                          (DegreeSix.Tensor.degreeHigh q E) r i) =
+                  10 * (↑q + 1)
+DegreeSix.Tensor.history_pulled_level_degree_sums : ∀ (q : ℕ) {D E : DegreeSix.Tensor.DegreeTable}
+  {L : List DegreeSix.Tensor.SmoothingStep},
+  DegreeSix.Tensor.SmoothingHistory D L E →
+    ∀ {A : DegreeSix.Tensor.RealTensor},
+      A ∈ DegreeSix.Tensor.relaxedDomain q →
+        DegreeSix.Tensor.HasMargins D A →
+          DegreeSix.Tensor.BalancedDegrees E →
+            DegreeSix.Tensor.NoCrossLevelMixing (DegreeSix.Tensor.smoothingMatrices L)
+                (DegreeSix.Tensor.degreeHigh q E) →
+              ∀ (r : Fin 3),
+                ∑ i with
+                      DegreeSix.Tensor.pulledHighTypes (DegreeSix.Tensor.smoothingMatrices L)
+                          (DegreeSix.Tensor.degreeHigh q E) r i =
+                        0,
+                      D (r, i) =
+                    6 * q ∧
+                  ∑ i with
+                      DegreeSix.Tensor.pulledHighTypes (DegreeSix.Tensor.smoothingMatrices L)
+                          (DegreeSix.Tensor.degreeHigh q E) r i =
+                        1,
+                      D (r, i) =
+                    10 * (q + 1)
+DegreeSix.Tensor.history_pulled_scalar_test : ∀ (q : ℕ),
+  6 ≤ q →
+    ∀ {D E : DegreeSix.Tensor.DegreeTable} {L : List DegreeSix.Tensor.SmoothingStep},
+      DegreeSix.Tensor.SmoothingHistory D L E →
+        ∀ {A : DegreeSix.Tensor.RealTensor},
+          A ∈ DegreeSix.Tensor.relaxedDomain q →
+            DegreeSix.Tensor.HasMargins D A →
+              DegreeSix.Tensor.BalancedDegrees E →
+                DegreeSix.Tensor.NoCrossLevelMixing (DegreeSix.Tensor.smoothingMatrices L)
+                    (DegreeSix.Tensor.degreeHigh q E) →
+                  DegreeSix.Tensor.relaxedMinimum q ≤
+                    DegreeSix.Tensor.evaluate A
+                      (DegreeSix.Tensor.twoLevelProfile
+                        (DegreeSix.Tensor.pulledHighTypes (DegreeSix.Tensor.smoothingMatrices L)
+                          (DegreeSix.Tensor.degreeHigh q E))
+                        (DegreeSix.Tensor.scalarParameter q))
+DegreeSix.Tensor.near_integer_separated_groups : ∀ (K : ℝ),
+  0 ≤ K →
+    ∃ Q,
+      40 ≤ Q ∧
+        ∀ (q : ℕ),
+          Q ≤ q →
+            ∀ A ∈ DegreeSix.Tensor.integerDomain q,
+              DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor A) - DegreeSix.Tensor.relaxedMinimum q ≤ K / ↑q ^ 3 →
+                ∃ σ,
+                  (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), σ r i ≤ 1) ∧
+                    (∀ (r : Fin 3), ∑ i, σ r i = 10) ∧
+                      (∀ (r : Fin 3), {i | σ r i = 0}.card = 6 ∧ {i | σ r i = 1}.card = 10) ∧
+                        (∀ (r : Fin 3), ∑ i, ↑(DegreeSix.Tensor.naturalMargin A r i) * ↑(σ r i) = 10 * (↑q + 1)) ∧
+                          (∀ (r : Fin 3),
+                              ∑ i with σ r i = 0, DegreeSix.Tensor.naturalMargin A r i = 6 * q ∧
+                                ∑ i with σ r i = 1, DegreeSix.Tensor.naturalMargin A r i = 10 * (q + 1)) ∧
+                            DegreeSix.Tensor.relaxedMinimum q ≤
+                              DegreeSix.Tensor.evaluate (DegreeSix.Tensor.castTensor A)
+                                (DegreeSix.Tensor.twoLevelProfile σ (DegreeSix.Tensor.scalarParameter q))
+@DegreeSix.Tensor.layer_chord_gap_nonnegative : ∀ {t : ℝ}, 0 ≤ t → ∀ j ≤ 3, 0 ≤ DegreeSix.Tensor.layerChordGap t j
+@DegreeSix.Tensor.layer_chord_gap_outer_lower : ∀ {t : ℝ},
+  1 ≤ t → ∀ j ≤ 3, j ≠ 1 → j ≠ 2 → (t - 1) ^ 2 ≤ DegreeSix.Tensor.layerChordGap t j
+DegreeSix.Tensor.layer_chord_sum_identity : ∀ (q : ℝ) (A : DegreeSix.Tensor.RealTensor) (σ : DegreeSix.Tensor.HighTypes)
+  (t : ℝ),
+  DegreeSix.Tensor.mass A = 16 * q + 10 →
+    ∑ e, A e * ↑(DegreeSix.Tensor.cellHigh σ e) = 30 * (q + 1) →
+      ∑ e, A e * DegreeSix.Tensor.layerChord t (DegreeSix.Tensor.cellHigh σ e) = DegreeSix.Tensor.scalarNumerator q t
+DegreeSix.Tensor.layer_gap_sum_identity : ∀ (q : ℝ) (A : DegreeSix.Tensor.RealTensor) (σ : DegreeSix.Tensor.HighTypes)
+  (t : ℝ),
+  DegreeSix.Tensor.mass A = 16 * q + 10 →
+    ∑ e, A e * ↑(DegreeSix.Tensor.cellHigh σ e) = 30 * (q + 1) →
+      ∑ e, A e * DegreeSix.Tensor.layerChordGap t (DegreeSix.Tensor.cellHigh σ e) =
+        ∑ e, A e * t ^ DegreeSix.Tensor.cellHigh σ e - DegreeSix.Tensor.scalarNumerator q t
+DegreeSix.Tensor.noncentral_cell_numerator_gap : ∀ (q : ℝ) (A : DegreeSix.Tensor.RealTensor),
+  (∀ (e : DegreeSix.Tensor.Cell), 0 ≤ A e) →
+    ∀ (σ : DegreeSix.Tensor.HighTypes),
+      (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), σ r i ≤ 1) →
+        ∀ {t : ℝ},
+          1 ≤ t →
+            DegreeSix.Tensor.mass A = 16 * q + 10 →
+              ∑ e, A e * ↑(DegreeSix.Tensor.cellHigh σ e) = 30 * (q + 1) →
+                ∀ (e : DegreeSix.Tensor.Cell),
+                  ¬DegreeSix.Tensor.centralTypesCell σ e →
+                    1 ≤ A e →
+                      (t - 1) ^ 2 ≤ ∑ e, A e * t ^ DegreeSix.Tensor.cellHigh σ e - DegreeSix.Tensor.scalarNumerator q t
+DegreeSix.Tensor.outer_cell_loss_constant_positive : 0 < DegreeSix.Tensor.outerCellLossConstant
+DegreeSix.Tensor.noncentral_cell_norm_gap : ∀ (q : ℕ),
+  40 ≤ q →
+    ∀ (A : DegreeSix.Tensor.RealTensor),
+      (∀ (e : DegreeSix.Tensor.Cell), 0 ≤ A e) →
+        ∀ (σ : DegreeSix.Tensor.HighTypes),
+          (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), σ r i ≤ 1) →
+            (∀ (r : Fin 3), ∑ i, σ r i = 10) →
+              DegreeSix.Tensor.mass A = 16 * ↑q + 10 →
+                ∑ e, A e * ↑(DegreeSix.Tensor.cellHigh σ e) = 30 * (↑q + 1) →
+                  ∀ (e : DegreeSix.Tensor.Cell),
+                    ¬DegreeSix.Tensor.centralTypesCell σ e →
+                      1 ≤ A e →
+                        DegreeSix.Tensor.outerCellLossConstant / ↑q ^ 2 ≤
+                          DegreeSix.Tensor.norm A - DegreeSix.Tensor.relaxedMinimum q
+DegreeSix.Tensor.integer_central_support_of_moments : ∀ (q : ℕ),
+  40 ≤ q →
+    ∀ K < DegreeSix.Tensor.outerCellLossConstant * ↑q,
+      ∀ A ∈ DegreeSix.Tensor.integerDomain q,
+        DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor A) - DegreeSix.Tensor.relaxedMinimum q ≤ K / ↑q ^ 3 →
+          ∀ (σ : DegreeSix.Tensor.HighTypes),
+            (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), σ r i ≤ 1) →
+              (∀ (r : Fin 3), ∑ i, σ r i = 10) →
+                ∑ e, DegreeSix.Tensor.castTensor A e * ↑(DegreeSix.Tensor.cellHigh σ e) = 30 * (↑q + 1) →
+                  ∀ (e : DegreeSix.Tensor.Cell), ¬DegreeSix.Tensor.centralTypesCell σ e → A e = 0
+DegreeSix.Tensor.uniform_outer_loss_threshold : ∀ (K : ℝ),
+  0 ≤ K → ∃ Q, 40 ≤ Q ∧ ∀ (q : ℕ), Q ≤ q → K < DegreeSix.Tensor.outerCellLossConstant * ↑q
+DegreeSix.Tensor.cell_high_moment_from_margins : ∀ (q : ℝ) (A : DegreeSix.Tensor.RealTensor)
+  (σ : DegreeSix.Tensor.HighTypes),
+  (∀ (r : Fin 3), ∑ i, DegreeSix.Tensor.margin A r i * ↑(σ r i) = 10 * (q + 1)) →
+    ∑ e, A e * ↑(DegreeSix.Tensor.cellHigh σ e) = 30 * (q + 1)
+DegreeSix.Tensor.near_integer_central_groups : ∀ (K : ℝ),
+  0 ≤ K →
+    ∃ Q,
+      40 ≤ Q ∧
+        ∀ (q : ℕ),
+          Q ≤ q →
+            ∀ A ∈ DegreeSix.Tensor.integerDomain q,
+              DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor A) - DegreeSix.Tensor.relaxedMinimum q ≤ K / ↑q ^ 3 →
+                ∃ σ,
+                  (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), σ r i ≤ 1) ∧
+                    (∀ (r : Fin 3), ∑ i, σ r i = 10) ∧
+                      (∀ (r : Fin 3), {i | σ r i = 0}.card = 6 ∧ {i | σ r i = 1}.card = 10) ∧
+                        (∀ (r : Fin 3), ∑ i, ↑(DegreeSix.Tensor.naturalMargin A r i) * ↑(σ r i) = 10 * (↑q + 1)) ∧
+                          (∀ (r : Fin 3),
+                              ∑ i with σ r i = 0, DegreeSix.Tensor.naturalMargin A r i = 6 * q ∧
+                                ∑ i with σ r i = 1, DegreeSix.Tensor.naturalMargin A r i = 10 * (q + 1)) ∧
+                            ∀ (e : DegreeSix.Tensor.Cell), ¬DegreeSix.Tensor.centralTypesCell σ e → A e = 0
+DegreeSix.Tensor.integer_minimizer_central_groups : ∃ Q,
+  7200 ≤ Q ∧
+    ∀ (q : ℕ),
+      Q ≤ q →
+        ∀ A ∈ DegreeSix.Tensor.integerDomain q,
+          DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor A) = DegreeSix.Tensor.integerMinimum q →
+            ∃ σ,
+              (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), σ r i ≤ 1) ∧
+                (∀ (r : Fin 3), ∑ i, σ r i = 10) ∧
+                  (∀ (r : Fin 3), {i | σ r i = 0}.card = 6 ∧ {i | σ r i = 1}.card = 10) ∧
+                    (∀ (r : Fin 3), ∑ i, ↑(DegreeSix.Tensor.naturalMargin A r i) * ↑(σ r i) = 10 * (↑q + 1)) ∧
+                      (∀ (r : Fin 3),
+                          ∑ i with σ r i = 0, DegreeSix.Tensor.naturalMargin A r i = 6 * q ∧
+                            ∑ i with σ r i = 1, DegreeSix.Tensor.naturalMargin A r i = 10 * (q + 1)) ∧
+                        ∀ (e : DegreeSix.Tensor.Cell), ¬DegreeSix.Tensor.centralTypesCell σ e → A e = 0
+'DegreeSix.Tensor.vector_cube_mass_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.vector_cube_zero_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.vector_normalizer_positive_of_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.vector_normalizer_cube_of_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.normalize_profile_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.evaluate_profile_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.evaluate_normalize_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.evaluate_zero_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.evaluate_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.profile_cube_product_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.evaluate_cube_le_norm_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.profile_cube_product_le_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.cube_normalizer_quarter_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.two_level_profile_quarter_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_parameter_slope_lower_forty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_two_level_gap_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_two_level_pair_gap_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.near_value_cubic_difference_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.cubic_gap_loss_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.uniform_cubic_loss_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.cross_level_loss_constant_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.matrix_profile_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.matrix_profile_cube_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.matrix_unit_profile_subunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.stochastic_two_level_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.matrix_test_norm_cube_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.no_cross_level_mixing_of_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.finite_family_no_cross_level_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_history_no_cross_level_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.near_integer_no_cross_level_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.integer_minimizer_no_cross_level_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_step_matrix_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.margin_smoothing_step_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.margin_smoothing_word_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_history_degree_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.pulled_high_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.pulled_high_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.pulled_high_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.pulled_high_matrix_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.pulled_high_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.pulled_high_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.pulled_high_two_level_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.pulled_high_degree_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.smoothing_history_valid_gaps' depends on axioms: [propext, Quot.sound]
+'DegreeSix.Tensor.degree_high_degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.history_pulled_high_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.history_pulled_high_degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.history_pulled_level_degree_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.history_pulled_scalar_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.near_integer_separated_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.layer_chord_gap_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.layer_chord_gap_outer_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.layer_chord_sum_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.layer_gap_sum_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.noncentral_cell_numerator_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.outer_cell_loss_constant_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.noncentral_cell_norm_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.integer_central_support_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.uniform_outer_loss_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.cell_high_moment_from_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.near_integer_central_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.integer_minimizer_central_groups' depends on axioms: [propext, Classical.choice, Quot.sound]

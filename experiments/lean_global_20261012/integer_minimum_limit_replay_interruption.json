@@ -1,0 +1,19 @@
+{
+  "status": "INTERRUPTED_DURING_IMPORTS_BEFORE_SNAPSHOT",
+  "command": [
+    "timeout",
+    "590s",
+    "python3",
+    "-B",
+    "experiments/lean_global_20261012/verify_integer_minimum_limit.py"
+  ],
+  "reason": "Shell launched replay despite prerequisite syntax-check failure in documentary finalizer; timeout PID 102683 and Python child 102686 were positively observed live, then SIGTERM sent to timeout. Tool handle 61514 returned terminal exit 143. No validation folder, frozen snapshot or PASS was produced. Corrected finalizer and independently parsed all scripts before restart.",
+  "returncode": 143,
+  "documentary_finalizer_errors": [
+    "SyntaxError: unmatched ')' at line 89",
+    "SyntaxError: unmatched ')' at line 104"
+  ],
+  "corrective_command_error": "An attempted correction heredoc had an unterminated string and did not execute.",
+  "frozen_sources_created": false,
+  "verification_produced": false
+}

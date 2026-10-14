@@ -1,0 +1,22 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeBridge.lean:43:4: error: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  𝓝 ↑m = 𝓝 (↑(m - r) + ↑r * 1 ^ T)
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.78} {β : α → Sort ?u.77} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+case e'_5
+ι : Type u_1
+l : Filter ι
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+q : ι → ℕ
+hq : Tendsto q l atTop
+hz : Tendsto (fun n => ghAmplitudeRoot hm hT hr hrm (q n)) l (𝓝 1)
+hmr : ↑(m - r) + ↑r = ↑m
+⊢ 𝓝 ↑m = 𝓝 (↑(m - r) + ↑r * 1 ^ T)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeBridge.lean:45:2: error: No goals to be solved

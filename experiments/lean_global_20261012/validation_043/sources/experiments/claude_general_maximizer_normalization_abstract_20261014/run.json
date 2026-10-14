@@ -1,0 +1,80 @@
+{
+  "status": "TERMINAL_OK",
+  "returncode": 0,
+  "timed_out": false,
+  "interrupted": false,
+  "cleanup_reap_pending": false,
+  "elapsed_seconds": 120.52041447500233,
+  "argv": [
+    "/usr/bin/env",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS=128000",
+    "/home/njakasoa/.local/bin/claude",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "high",
+    "--max-turns",
+    "1",
+    "--safe-mode",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--no-session-persistence",
+    "--permission-mode",
+    "dontAsk",
+    "--output-format",
+    "json"
+  ],
+  "cwd": "/tmp",
+  "tools_enabled": false,
+  "timeout_seconds": 2700,
+  "cleanup_reserve_seconds": 4,
+  "max_output_tokens_per_turn": 128000,
+  "max_agentic_turns": 1,
+  "policy_sha256": "97b69d7eca5862d4d3557e39e82d2f7569ed02d8943d8937cb0b5ffbaefbd4e9",
+  "runner_sha256": "cb664bd930c35190729e625a8f299e61acd577864979553b01dee28648dabdf4",
+  "prompt_sha256": "9a20f235c5e11103b7cc802efa880b2a7e04e422cbac42ad12ace8e5c1e7cfa7",
+  "authorization": "Conserver le CLI et la limite stricte de 45 minutes",
+  "automatic_relaunch": false,
+  "result_sha256": "2afe10c98afaafdc15a7e4c16d8fb5866fad6dfa1b5448d7bbf05cfb70fc15b7",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "complete_json_response": true,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3775,
+    "cache_read_input_tokens": 535,
+    "output_tokens": 14134,
+    "output_tokens_details": {
+      "thinking_tokens": 8454
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3775,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 14134,
+        "cache_read_input_tokens": 535,
+        "cache_creation_input_tokens": 3775,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3775
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "subtype": "success",
+  "is_error": false
+}

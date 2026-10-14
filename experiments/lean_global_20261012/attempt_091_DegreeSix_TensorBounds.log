@@ -1,0 +1,119 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorBounds.lean:47:14: error: don't know how to synthesize implicit argument `c`
+  @mul_le_mul_of_nonneg_left ℝ Real.instMul Real.instZero Real.instPreorder (A e)
+    (3 * (p 0 ?m.184 * p 1 ?m.189 * p 2 ?m.194)) (p 0 ?m.184 ^ 3 + p 1 ?m.189 ^ 3 + p 2 ?m.194 ^ 3)
+    Real.instIsOrderedRing.toPosMulMono
+    (three_product_le_cubes (hp.left 0 ?m.184) (hp.left 1 ?m.189) (hp.left 2 ?m.194)) (hA e)
+context:
+A : RealTensor
+hA : ∀ (e : Cell), 0 ≤ A e
+d : ℝ
+hd : ∀ (t : Fin 3) (i : Labels), margin A t i ≤ d
+p : Potential
+hp : p ∈ unitDomain
+left✝ : IsMaxOn (evaluate A) unitDomain p
+he : norm A = evaluate A p
+e : Cell
+a✝ : e ∈ Finset.univ
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorBounds.lean:47:14: error: don't know how to synthesize implicit argument `b`
+  @mul_le_mul_of_nonneg_left ℝ Real.instMul Real.instZero Real.instPreorder (A e)
+    (3 * (p 0 ?m.184 * p 1 ?m.189 * p 2 ?m.194)) (p 0 ?m.184 ^ 3 + p 1 ?m.189 ^ 3 + p 2 ?m.194 ^ 3)
+    Real.instIsOrderedRing.toPosMulMono
+    (three_product_le_cubes (hp.left 0 ?m.184) (hp.left 1 ?m.189) (hp.left 2 ?m.194)) (hA e)
+context:
+A : RealTensor
+hA : ∀ (e : Cell), 0 ≤ A e
+d : ℝ
+hd : ∀ (t : Fin 3) (i : Labels), margin A t i ≤ d
+p : Potential
+hp : p ∈ unitDomain
+left✝ : IsMaxOn (evaluate A) unitDomain p
+he : norm A = evaluate A p
+e : Cell
+a✝ : e ∈ Finset.univ
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorBounds.lean:48:7: error: don't know how to synthesize implicit argument `z`
+  @three_product_le_cubes (p 0 ?m.184) (p 1 ?m.189) (p 2 ?m.194) (hp.left 0 ?m.184) (hp.left 1 ?m.189)
+    (hp.left 2 ?m.194)
+context:
+A : RealTensor
+hA : ∀ (e : Cell), 0 ≤ A e
+d : ℝ
+hd : ∀ (t : Fin 3) (i : Labels), margin A t i ≤ d
+p : Potential
+hp : p ∈ unitDomain
+left✝ : IsMaxOn (evaluate A) unitDomain p
+he : norm A = evaluate A p
+e : Cell
+a✝ : e ∈ Finset.univ
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorBounds.lean:48:7: error: don't know how to synthesize implicit argument `y`
+  @three_product_le_cubes (p 0 ?m.184) (p 1 ?m.189) (p 2 ?m.194) (hp.left 0 ?m.184) (hp.left 1 ?m.189)
+    (hp.left 2 ?m.194)
+context:
+A : RealTensor
+hA : ∀ (e : Cell), 0 ≤ A e
+d : ℝ
+hd : ∀ (t : Fin 3) (i : Labels), margin A t i ≤ d
+p : Potential
+hp : p ∈ unitDomain
+left✝ : IsMaxOn (evaluate A) unitDomain p
+he : norm A = evaluate A p
+e : Cell
+a✝ : e ∈ Finset.univ
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorBounds.lean:48:7: error: don't know how to synthesize implicit argument `x`
+  @three_product_le_cubes (p 0 ?m.184) (p 1 ?m.189) (p 2 ?m.194) (hp.left 0 ?m.184) (hp.left 1 ?m.189)
+    (hp.left 2 ?m.194)
+context:
+A : RealTensor
+hA : ∀ (e : Cell), 0 ≤ A e
+d : ℝ
+hd : ∀ (t : Fin 3) (i : Labels), margin A t i ≤ d
+p : Potential
+hp : p ∈ unitDomain
+left✝ : IsMaxOn (evaluate A) unitDomain p
+he : norm A = evaluate A p
+e : Cell
+a✝ : e ∈ Finset.univ
+⊢ ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorBounds.lean:48:60: error: don't know how to synthesize placeholder for argument `i`
+context:
+A : RealTensor
+hA : ∀ (e : Cell), 0 ≤ A e
+d : ℝ
+hd : ∀ (t : Fin 3) (i : Labels), margin A t i ≤ d
+p : Potential
+hp : p ∈ unitDomain
+left✝ : IsMaxOn (evaluate A) unitDomain p
+he : norm A = evaluate A p
+e : Cell
+a✝ : e ∈ Finset.univ
+⊢ Labels
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorBounds.lean:48:49: error: don't know how to synthesize placeholder for argument `i`
+context:
+A : RealTensor
+hA : ∀ (e : Cell), 0 ≤ A e
+d : ℝ
+hd : ∀ (t : Fin 3) (i : Labels), margin A t i ≤ d
+p : Potential
+hp : p ∈ unitDomain
+left✝ : IsMaxOn (evaluate A) unitDomain p
+he : norm A = evaluate A p
+e : Cell
+a✝ : e ∈ Finset.univ
+⊢ Labels
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorBounds.lean:48:38: error: don't know how to synthesize placeholder for argument `i`
+context:
+A : RealTensor
+hA : ∀ (e : Cell), 0 ≤ A e
+d : ℝ
+hd : ∀ (t : Fin 3) (i : Labels), margin A t i ≤ d
+p : Potential
+hp : p ∈ unitDomain
+left✝ : IsMaxOn (evaluate A) unitDomain p
+he : norm A = evaluate A p
+e : Cell
+a✝ : e ∈ Finset.univ
+⊢ Labels
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorBounds.lean:47:9: error: failed to infer `have` declaration type

@@ -1,0 +1,101 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:63:6: error: Type mismatch
+  hstation'
+has type
+  ↑(π
+        (∑ x,
+          ![∑ j, ∑ k, B x i j k * (2 * p 0 i - p 1 j - p 2 k), ∑ j, ∑ k, B x j i k * (2 * p 1 i - p 0 j - p 2 k),
+              ∑ j, ∑ k, B x j k i * (2 * p 2 i - p 0 j - p 1 k)]
+            ⟨0, ⋯⟩)) =
+    δ ⟨0, ⋯⟩ i
+but is expected to have type
+  ∑ x,
+      ![∑ x_1, ∑ x_2, B x i x_1 x_2 * (2 * ↑(π (p 0 i)) - ↑(π (p 1 x_1)) - ↑(π (p 2 x_2))),
+          ∑ x_1, ∑ x_2, B x x_1 i x_2 * (2 * ↑(π (p 1 i)) - ↑(π (p 0 x_1)) - ↑(π (p 2 x_2))),
+          ∑ x_1, ∑ x_2, B x x_1 x_2 i * (2 * ↑(π (p 2 i)) - ↑(π (p 0 x_1)) - ↑(π (p 1 x_2)))]
+        ⟨0, ⋯⟩ =
+    δ ⟨0, ⋯⟩ i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:63:6: error: Type mismatch
+  hstation'
+has type
+  ↑(π
+        (∑ x,
+          ![∑ j, ∑ k, B x i j k * (2 * p 0 i - p 1 j - p 2 k), ∑ j, ∑ k, B x j i k * (2 * p 1 i - p 0 j - p 2 k),
+              ∑ j, ∑ k, B x j k i * (2 * p 2 i - p 0 j - p 1 k)]
+            ⟨1, ⋯⟩)) =
+    δ ⟨1, ⋯⟩ i
+but is expected to have type
+  ∑ x,
+      ![∑ x_1, ∑ x_2, B x i x_1 x_2 * (2 * ↑(π (p 0 i)) - ↑(π (p 1 x_1)) - ↑(π (p 2 x_2))),
+          ∑ x_1, ∑ x_2, B x x_1 i x_2 * (2 * ↑(π (p 1 i)) - ↑(π (p 0 x_1)) - ↑(π (p 2 x_2))),
+          ∑ x_1, ∑ x_2, B x x_1 x_2 i * (2 * ↑(π (p 2 i)) - ↑(π (p 0 x_1)) - ↑(π (p 1 x_2)))]
+        ⟨1, ⋯⟩ =
+    δ ⟨1, ⋯⟩ i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:63:6: error: Type mismatch
+  hstation'
+has type
+  ↑(π
+        (∑ x,
+          ![∑ j, ∑ k, B x i j k * (2 * p 0 i - p 1 j - p 2 k), ∑ j, ∑ k, B x j i k * (2 * p 1 i - p 0 j - p 2 k),
+              ∑ j, ∑ k, B x j k i * (2 * p 2 i - p 0 j - p 1 k)]
+            ⟨2, ⋯⟩)) =
+    δ ⟨2, ⋯⟩ i
+but is expected to have type
+  ∑ x,
+      ![∑ x_1, ∑ x_2, B x i x_1 x_2 * (2 * ↑(π (p 0 i)) - ↑(π (p 1 x_1)) - ↑(π (p 2 x_2))),
+          ∑ x_1, ∑ x_2, B x x_1 i x_2 * (2 * ↑(π (p 1 i)) - ↑(π (p 0 x_1)) - ↑(π (p 2 x_2))),
+          ∑ x_1, ∑ x_2, B x x_1 x_2 i * (2 * ↑(π (p 2 i)) - ↑(π (p 0 x_1)) - ↑(π (p 1 x_2)))]
+        ⟨2, ⋯⟩ =
+    δ ⟨2, ⋯⟩ i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:61:26: warning: This simp argument is unused:
+  Matrix.cons_val_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [laplace, Matrix.cons_val_one, Matrix.cons_val_two, hsum, hmul, hdouble, hsub, q] at hstation' ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:61:48: warning: This simp argument is unused:
+  Matrix.cons_val_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [laplace, Matrix.cons_val_zero, Matrix.cons_val_two, hsum, hmul, hdouble, hsub, q] at hstation' ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:61:69: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [laplace, Matrix.cons_val_zero, Matrix.cons_val_one, hsum, hmul, hdouble, hsub, q] at hstation' ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:62:8: warning: This simp argument is unused:
+  hsum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [laplace, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, hmul, hdouble, hsub,
+    q] at hstation' ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:62:14: warning: This simp argument is unused:
+  hmul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [laplace, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, hsum, hdouble, hsub,
+    q] at hstation' ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:62:20: warning: This simp argument is unused:
+  hdouble
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [laplace, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, hsum, hmul, hsub,
+    q] at hstation' ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:62:29: warning: This simp argument is unused:
+  hsub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [laplace, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, hsum, hmul, hdouble,
+    q] at hstation' ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

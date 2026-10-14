@@ -1,0 +1,14 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:27:27: error(lean.unknownIdentifier): Unknown constant `Finset.prod_nonneg_iff.mpr`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:72:2: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.63 ?m.60 = Finset.sum ?m.63 ?m.61
+with the goal
+  ∑ y, ∑ x, ∑ i, (if i x = y then C i else 0) * w x y ^ T = ∑ x, ∑ i, C x * w i (x i) ^ T
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.63, ?m.60 x = ?m.61 x) → Finset.sum ?m.63 ?m.60 = Finset.sum ?m.63 ?m.61
+
+m T : ℕ
+C : RealTensor m T
+w : Potential m T
+⊢ ∑ y, ∑ x, ∑ i, (if i x = y then C i else 0) * w x y ^ T = ∑ x, ∑ i, C x * w i (x i) ^ T
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:118:8: error: No goals to be solved

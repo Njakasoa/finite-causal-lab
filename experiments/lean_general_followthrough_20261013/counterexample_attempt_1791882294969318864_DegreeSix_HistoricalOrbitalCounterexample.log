@@ -1,0 +1,97 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalOrbitalCounterexample.lean:159:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalOrbitalCounterexample.lean:178:13: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalOrbitalCounterexample.lean:189:59: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalOrbitalCounterexample.lean:190:15: error: unsolved goals
+η : Fin 3 → Fin 11 → ℝ
+hη : MinimalShape η
+w : Move → ℝ
+hw : ∀ (g : Move), 0 ≤ w g
+hvalid : ∀ (g : Move), ¬respectsSide g → w g = 0
+hmass : ∑ g, w g = 1
+hconv : ∀ (t : Fin 3) (i : Fin 11), η t i = ∑ g, w g * ↑(movedCount g t i)
+g : Move
+hgpos : 0 < w g
+hgvalid : respectsSide g
+t : Fin 3 := (Equiv.symm g.1) 1
+ht : g.1 t = 1
+hpoint : ∀ (i : Fin 11), ↑(movedCount g t i) ≤ η t i
+⊢ ↑5 = 5
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalOrbitalCounterexample.lean:207:66: error: unsolved goals
+η : Fin 3 → Fin 11 → ℝ
+hη : MinimalShape η
+w : Move → ℝ
+hw : ∀ (g : Move), 0 ≤ w g
+hvalid : ∀ (g : Move), ¬respectsSide g → w g = 0
+hmass : ∑ g, w g = 1
+hconv : ∀ (t : Fin 3) (i : Fin 11), η t i = ∑ g, w g * ↑(movedCount g t i)
+g : Move
+hgpos : 0 < w g
+hgvalid : respectsSide g
+t : Fin 3 := (Equiv.symm g.1) 1
+ht : g.1 t = 1
+hpoint : ∀ (i : Fin 11), ↑(movedCount g t i) ≤ η t i
+hrow : ∑ i, ↑(movedCount g t i) = ∑ i, η t i
+heq : ∀ (i : Fin 11), ↑(movedCount g t i) = η t i
+hhighone : highCount η t = 1
+hle : ∀ (s : Fin 3) (i : Fin 11), η s i ≤ 1
+s : Fin 3
+⊢ η s 0 + (η s 1 + (η s 2 + η s 3)) = η s 0 + η s 1 + η s 2 + η s 3
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalOrbitalCounterexample.lean:216:15: error: unsolved goals
+η : Fin 3 → Fin 11 → ℝ
+hη : MinimalShape η
+w : Move → ℝ
+hw : ∀ (g : Move), 0 ≤ w g
+hvalid : ∀ (g : Move), ¬respectsSide g → w g = 0
+hmass : ∑ g, w g = 1
+hconv : ∀ (t : Fin 3) (i : Fin 11), η t i = ∑ g, w g * ↑(movedCount g t i)
+g : Move
+hgpos : 0 < w g
+hgvalid : respectsSide g
+t : Fin 3 := (Equiv.symm g.1) 1
+ht : g.1 t = 1
+hpoint : ∀ (i : Fin 11), ↑(movedCount g t i) ≤ η t i
+hrow : ∑ i, ↑(movedCount g t i) = ∑ i, η t i
+heq : ∀ (i : Fin 11), ↑(movedCount g t i) = η t i
+hhighone : highCount η t = 1
+hle : ∀ (s : Fin 3) (i : Fin 11), η s i ≤ 1
+hhighbound : ∀ (s : Fin 3), highCount η s ≤ 4
+⊢ 2 * 4 = 8
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalOrbitalCounterexample.lean:217:38: error: Application type mismatch: The argument
+  Finset.mem_univ t
+has type
+  t ∈ Finset.univ
+of sort `Prop` but is expected to have type
+  Finset ?m.485
+of sort `Type ?u.257` in the application
+  Finset.sum_erase_add (Finset.mem_univ t)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalOrbitalCounterexample.lean:154:55: error: unsolved goals
+η : Fin 3 → Fin 11 → ℝ
+hη : MinimalShape η
+w : Move → ℝ
+hw : ∀ (g : Move), 0 ≤ w g
+hvalid : ∀ (g : Move), ¬respectsSide g → w g = 0
+hmass : ∑ g, w g = 1
+hconv : ∀ (t : Fin 3) (i : Fin 11), η t i = ∑ g, w g * ↑(movedCount g t i)
+g : Move
+hgpos : 0 < w g
+hgvalid : respectsSide g
+t : Fin 3 := (Equiv.symm g.1) 1
+ht : g.1 t = 1
+hpoint : ∀ (i : Fin 11), ↑(movedCount g t i) ≤ η t i
+hrow : ∑ i, ↑(movedCount g t i) = ∑ i, η t i
+heq : ∀ (i : Fin 11), ↑(movedCount g t i) = η t i
+hhighone : highCount η t = 1
+hle : ∀ (s : Fin 3) (i : Fin 11), η s i ≤ 1
+hhighbound : ∀ (s : Fin 3), highCount η s ≤ 4
+hothers : ∑ s ∈ Finset.univ.erase t, highCount η s ≤ 8
+⊢ False

@@ -1,0 +1,174 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeLocalization.lean:41:44: error: unsolved goals
+case e'_3
+m T : ℕ
+hm : 0 < m
+hT : 0 < T
+A : RealTensor m T
+y x : Potential m T
+hy : ∀ (t : Fin T) (i : Fin m), 0 < y t i
+hyunit : y ∈ unitDomain m T
+hxunit : x ∈ unitDomain m T
+hmax : evaluate A x = norm A
+R gamma : ℝ
+hgamma : 0 < gamma
+hcurv :
+  gamma * squaredDisplacement x y ≤
+    evaluate A y + ∑ t, ∑ i, residualGradient A y R t i * powerDisplacement x y t i - evaluate A x
+hbase : evaluate A y ≤ evaluate A x
+htan : amgmTangent A y x = evaluate A y + ∑ t, ∑ i, residualGradient A y R t i * powerDisplacement x y t i
+hdot : gamma * squaredDisplacement x y ≤ ∑ t, ∑ i, residualGradient A y R t i * powerDisplacement x y t i
+hhalf : 0 < gamma / 2
+hcomp :
+  ∑ t, ∑ i, residualGradient A y R t i * powerDisplacement x y t i - gamma / 2 * squaredDisplacement x y ≤
+    residualSquare A y R / (4 * (gamma / 2))
+⊢ gamma * squaredDisplacement x y * (1 / 2) =
+    ∑ x_1, ∑ x_2, residualGradient A y R x_1 x_2 * powerDisplacement x y x_1 x_2
+
+case e'_4
+m T : ℕ
+hm : 0 < m
+hT : 0 < T
+A : RealTensor m T
+y x : Potential m T
+hy : ∀ (t : Fin T) (i : Fin m), 0 < y t i
+hyunit : y ∈ unitDomain m T
+hxunit : x ∈ unitDomain m T
+hmax : evaluate A x = norm A
+R gamma : ℝ
+hgamma : 0 < gamma
+hcurv :
+  gamma * squaredDisplacement x y ≤
+    evaluate A y + ∑ t, ∑ i, residualGradient A y R t i * powerDisplacement x y t i - evaluate A x
+hbase : evaluate A y ≤ evaluate A x
+htan : amgmTangent A y x = evaluate A y + ∑ t, ∑ i, residualGradient A y R t i * powerDisplacement x y t i
+hdot : gamma * squaredDisplacement x y ≤ ∑ t, ∑ i, residualGradient A y R t i * powerDisplacement x y t i
+hhalf : 0 < gamma / 2
+hcomp :
+  ∑ t, ∑ i, residualGradient A y R t i * powerDisplacement x y t i - gamma / 2 * squaredDisplacement x y ≤
+    residualSquare A y R / (4 * (gamma / 2))
+⊢ residualSquare A y R * gamma⁻¹ * (1 / 2) =
+    residualSquare A y R * gamma⁻¹ * (1 / 2) + gamma * squaredDisplacement x y * (1 / 2)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeLocalization.lean:102:4: error: don't know how to synthesize implicit argument `T`
+  @scalar_potential_positive m ?m.116
+    (Decidable.byContradiction fun a => dominant_gh_maximizer_displacement._proof_1_1 hm high a) high z hz
+context:
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+hregular : T = 2 → 0 < GeneralPopulation.IG.layerRemainder m T r
+high : Fin m → Bool
+hh : highSize high = r
+A : RealTensor m T
+hA : ∀ (e : Cell m T), 0 ≤ A e
+u : ℝ
+hu : 0 < u
+hlower : ∀ (e : Cell m T), highCount high e = GeneralPopulation.IG.layerIndex m T r → u ≤ A e
+hupper :
+  0 < GeneralPopulation.IG.layerRemainder m T r →
+    ∀ (e : Cell m T), highCount high e = GeneralPopulation.IG.layerIndex m T r + 1 → u ≤ A e
+z : ℝ
+hz : 1 < z
+hz2 : z ≤ 2
+R : ℝ
+x : Potential m T
+hx : x ∈ unitDomain m T
+hmax : evaluate A x = norm A
+hcert :
+  (∀ (t : Fin T) (i : Fin m), dividePotential x (scalarPotential high z) t i ^ T ≤ layerFormatBound m T) ∧
+    8 * layerFormatBound m T * ↑T ^ 2 * layerGraphGamma m T u * squaredDisplacement x (scalarPotential high z) ≤
+      weightedPowerPairEnergy A (scalarPotential high z) x
+⊢ ℕ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeLocalization.lean:101:23: error: don't know how to synthesize implicit argument `T`
+  @scalarPotential m ?m.116 high z t i
+context:
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+hregular : T = 2 → 0 < GeneralPopulation.IG.layerRemainder m T r
+high : Fin m → Bool
+hh : highSize high = r
+A : RealTensor m T
+hA : ∀ (e : Cell m T), 0 ≤ A e
+u : ℝ
+hu : 0 < u
+hlower : ∀ (e : Cell m T), highCount high e = GeneralPopulation.IG.layerIndex m T r → u ≤ A e
+hupper :
+  0 < GeneralPopulation.IG.layerRemainder m T r →
+    ∀ (e : Cell m T), highCount high e = GeneralPopulation.IG.layerIndex m T r + 1 → u ≤ A e
+z : ℝ
+hz : 1 < z
+hz2 : z ≤ 2
+R : ℝ
+x : Potential m T
+hx : x ∈ unitDomain m T
+hmax : evaluate A x = norm A
+hcert :
+  (∀ (t : Fin T) (i : Fin m), dividePotential x (scalarPotential high z) t i ^ T ≤ layerFormatBound m T) ∧
+    8 * layerFormatBound m T * ↑T ^ 2 * layerGraphGamma m T u * squaredDisplacement x (scalarPotential high z) ≤
+      weightedPowerPairEnergy A (scalarPotential high z) x
+t : Fin ?m.116
+i : Fin m
+⊢ ℕ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeLocalization.lean:101:14: error(lean.inferBinderTypeFailed): Failed to infer type of binder `t`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeLocalization.lean:98:37: error: unsolved goals
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+hregular : T = 2 → 0 < GeneralPopulation.IG.layerRemainder m T r
+high : Fin m → Bool
+hh : highSize high = r
+A : RealTensor m T
+hA : ∀ (e : Cell m T), 0 ≤ A e
+u : ℝ
+hu : 0 < u
+hlower : ∀ (e : Cell m T), highCount high e = GeneralPopulation.IG.layerIndex m T r → u ≤ A e
+hupper :
+  0 < GeneralPopulation.IG.layerRemainder m T r →
+    ∀ (e : Cell m T), highCount high e = GeneralPopulation.IG.layerIndex m T r + 1 → u ≤ A e
+z : ℝ
+hz : 1 < z
+hz2 : z ≤ 2
+R : ℝ
+x : Potential m T
+hx : x ∈ unitDomain m T
+hmax : evaluate A x = norm A
+hcert :
+  (∀ (t : Fin T) (i : Fin m), dividePotential x (scalarPotential high z) t i ^ T ≤ layerFormatBound m T) ∧
+    8 * layerFormatBound m T * ↑T ^ 2 * layerGraphGamma m T u * squaredDisplacement x (scalarPotential high z) ≤
+      weightedPowerPairEnergy A (scalarPotential high z) x
+⊢ squaredDisplacement x (scalarPotential high z) ≤
+    residualSquare A (scalarPotential high z) R / layerGraphGamma m T u ^ 2
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeLocalization.lean:136:16: error: Application type mismatch: The argument
+  hmax
+has type
+  norm A = evaluate A x
+but is expected to have type
+  evaluate A x = norm A
+in the application
+  And.intro hmax
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeLocalization.lean:138:44: error: Application type mismatch: The argument
+  hmax
+has type
+  norm A = evaluate A x
+but is expected to have type
+  evaluate A x = norm A
+in the application
+  dominant_gh_maximizer_displacement hm hT hr hrm hregular high hh A hA u hu hlower hupper hz hz2 R x hx hmax

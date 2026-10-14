@@ -1,0 +1,28 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBCanonicalIdentification.lean:133:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq ℕ {i | j i = d}.card {i | BlockQuotient.quotientDegree T J i = d}.card
+but is expected to have type
+  @Eq ℕ {x | j x = d}.card {x | BlockQuotient.quotientDegree T J x = d}.card
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBCanonicalIdentification.lean:141:46: warning: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBCanonicalIdentification.lean:162:39: error: unsolved goals
+n p j : ℕ
+hj : j ≤ n
+i : Fin n
+hn : 0 < n
+he : ¬j = n
+hjlt : j < n
+⊢ j % n < n
+
+n p j : ℕ
+hj : j ≤ n
+i : Fin n
+hn : 0 < n
+he : ¬j = n
+hjlt : j < n
+⊢ 0 < n

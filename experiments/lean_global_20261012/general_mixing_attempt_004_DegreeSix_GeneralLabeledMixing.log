@@ -1,0 +1,43 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledMixing.lean:186:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.Labeled.Mixing.total_margin_test`:
+  [DecidableEq Label]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Label] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledMixing.lean:263:6: error: 'change' tactic failed, pattern
+  @ite ℝ (z.1 = l ∧ z.2 t = k)
+      (@instDecidableAnd (z.1 = l) (z.2 t = k) (Classical.propDecidable (z.1 = l)) (inst✝ (z.2 t) k))
+      (B ((cellSwap s i j) z)) 0 =
+    if z.1 = l ∧ (coordinateSwap s i j t) (z.2 t) = (coordinateSwap s i j t) k then B ((cellSwap s i j) z) else 0
+is not definitionally equal to target
+  @ite ℝ (z.1 = l ∧ z.2 t = k)
+      (@instDecidableAnd (z.1 = l) (z.2 t = k) (Classical.propDecidable (z.1 = l))
+        (Classical.propDecidable (z.2 t = k)))
+      (B ((cellSwap s i j) z)) 0 =
+    F ((cellSwap s i j) z)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledMixing.lean:254:56: error: unsolved goals
+case calc.step
+Mode : Type u_1
+Label : Type u_2
+Layer : Type u_3
+inst✝⁴ : Fintype Mode
+inst✝³ : Fintype Label
+inst✝² : Fintype Layer
+inst✝¹ : DecidableEq Mode
+inst✝ : DecidableEq Label
+s : Mode
+i j : Label
+B : Layer × (Mode → Label) → ℝ
+l : Layer
+t : Mode
+k : Label
+F : Layer × (Mode → Label) → ℝ := fun z => if z.1 = l ∧ z.2 t = (coordinateSwap s i j t) k then B z else 0
+⊢ ∑ z, F z = labeledMargin B l t ((coordinateSwap s i j t) k)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledMixing.lean:310:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.Labeled.Mixing.swapped_feasible`:
+  [Fintype Category]
+  [DecidableEq Category]
+  [DecidableEq Layer]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Category] [DecidableEq Category] [DecidableEq Layer] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

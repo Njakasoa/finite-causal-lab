@@ -1,0 +1,99 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalConstantExecution.lean:19:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.Causal.three_history_eq_constant`:
+  [Fintype A]
+  [Fintype O]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype O] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalConstantExecution.lean:34:2: error: Tactic `rfl` failed: The left-hand side
+  bind (M.encode i) fun a_1 =>
+    bind (M.transition 0 a_1 a) fun a_2 =>
+      bind (M.transition 1 a_2.2 a) fun a_3 =>
+        bind (M.transition 2 a_3.2 a) fun a_4 =>
+          map Prod.fst (pure (Fin.snoc (Fin.snoc (Fin.snoc emptyHistory (a, a_2.1)) (a, a_3.1)) (a, a_4.1), a_4.2))
+is not definitionally equal to the right-hand side
+  bind (M.encode i) fun s0 =>
+    bind (M.transition 0 s0 a) fun ys0 =>
+      bind (M.transition 1 ys0.2 a) fun ys1 =>
+        map (fun ys2 => threeObservationHistory a ys0.1 ys1.1 ys2.1) (M.transition 2 ys1.2 a)
+
+L : Type u_1
+S : Type u_2
+A : Type u_3
+O : Type u_4
+inst✝² : Fintype S
+inst✝¹ : Fintype A
+inst✝ : Fintype O
+M : Machine L S A O
+a : A
+i : L
+⊢ (bind (M.encode i) fun a_1 =>
+      bind (M.transition 0 a_1 a) fun a_2 =>
+        bind (M.transition 1 a_2.2 a) fun a_3 =>
+          bind (M.transition 2 a_3.2 a) fun a_4 =>
+            map Prod.fst (pure (Fin.snoc (Fin.snoc (Fin.snoc emptyHistory (a, a_2.1)) (a, a_3.1)) (a, a_4.1), a_4.2))) =
+    bind (M.encode i) fun s0 =>
+      bind (M.transition 0 s0 a) fun ys0 =>
+        bind (M.transition 1 ys0.2 a) fun ys1 =>
+          map (fun ys2 => threeObservationHistory a ys0.1 ys1.1 ys2.1) (M.transition 2 ys1.2 a)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalConstantExecution.lean:44:50: error: unsolved goals
+L : Type u_1
+S : Type u_2
+A : Type u_3
+O : Type u_4
+inst✝² : Fintype S
+inst✝¹ : Fintype A
+inst✝ : Fintype O
+M : Machine L S A O
+a : A
+i : L
+y : O
+⊢ ∑ x,
+      ∑ x_1,
+        ∑ x_2,
+          ∑ i_1,
+            (M.encode i).weight x *
+              ((M.transition 0 x a).weight (y, x_1) *
+                ((M.transition 1 x_1 a).weight (y, x_2) * (M.transition 2 x_2 a).weight (y, i_1))) =
+    ∑ x,
+      ∑ x_1,
+        ∑ x_2,
+          ∑ x_3,
+            ∑ x_4,
+              ∑ x_5,
+                if constantTranscript a y = threeObservationHistory a x_1 x_3 x_5 then
+                  ∑ i_1,
+                    (M.encode i).weight x *
+                      ((M.transition 0 x a).weight (x_1, x_2) *
+                        ((M.transition 1 x_2 a).weight (x_3, x_4) * (M.transition 2 x_4 a).weight (x_5, i_1)))
+                else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalConstantExecution.lean:46:27: warning: This simp argument is unused:
+  three_history_eq_constant
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bind, map, pure, Fintype.sum_prod_type]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalConstantExecution.lean:47:23: warning: This simp argument is unused:
+  ← ite_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.mul_sum, eq_comm]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalConstantExecution.lean:55:61: error: unsolved goals
+L : Type u_1
+S : Type u_2
+A : Type u_3
+O : Type u_4
+inst✝² : Fintype S
+inst✝¹ : Fintype A
+inst✝ : Fintype O
+M : Machine L S A O
+a : A
+t : Fin 3
+s : S
+y : O
+⊢ ∑ s', (M.transition t s a).weight (y, s') = ∑ x, ∑ x_1, if y = x then (M.transition t s a).weight (x, x_1) else 0

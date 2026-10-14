@@ -1,0 +1,22 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/IntegerSchedule.lean:23:2: error: unsolved goals
+case pos
+N : ℕ
+l l' : Fin 2
+v : Fin N → Fin 3 → Labels
+t : Fin 3
+i : Labels
+h : l = l'
+⊢ ∑ x,
+      ((fun c => if c.layer = l' ∧ c.vertex t = i then c.mass else 0) ∘ fun r =>
+          { layer := l', vertex := v r, mass := 1 })
+        x =
+    ∑ x, if v x t = i then 1 else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/IntegerSchedule.lean:23:26: warning: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h, ite_true, fiberCount]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/IntegerSchedule.lean:42:29: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/IntegerSchedule.lean:44:29: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead

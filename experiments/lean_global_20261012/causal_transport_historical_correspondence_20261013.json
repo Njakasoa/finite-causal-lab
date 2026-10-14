@@ -1,0 +1,149 @@
+{
+  "date": "2026-10-13",
+  "status": "PARTIAL_CORRESPONDENCE_NOT_CLAIM_CLOSURE",
+  "registry_sha256_at_read": "c04945313e7a6c55f4e1beb1088afbf3802c9e55be06cf671e54594a4923bebe",
+  "scientific_claims_unchanged": 262,
+  "external_primary_sources_newly_read": false,
+  "novelty_established": false,
+  "replay": "experiments/lean_global_20261012/validation_022/verification.json",
+  "replay_acceptance_pending_at_preparation": true,
+  "items": [
+    {
+      "id": "FCL-031",
+      "lean_theorems": [
+        "DegreeSix.Causal.d6_minimax_spectral_formula",
+        "DegreeSix.Causal.d6_minimax_attained",
+        "DegreeSix.Causal.d6_preparation_worst_equals_original",
+        "DegreeSix.Causal.d6_preparation_minimax_spectral_formula",
+        "DegreeSix.Causal.d6_optimal_machine_measurable_seed_preparation_bound"
+      ],
+      "compiled_scope": "D6 only: three action-before-observation rounds, sixteen persistent states, modular response, every natural q including zero. The original minimax over a common machine and every independent behavioral adaptive tester equals 1-integerMinimum(q)^(-3) and is attained. All preparation mixtures give the same minimax; one optimal machine also covers every independent private tester seed with measurable table fibers.",
+      "open_scope": [
+        "General m,T and all label counts; full historical operational equality.",
+        "No common external seed for the machine is modeled or inferred."
+      ],
+      "original_claim": {
+        "id": "FCL-031",
+        "statement": "Un encodeur E(s|i) et un transducteur Q communs à toutes les préparations se réduisent exactement à T partitions ; les succès conditionnels sont des produits de T probabilités de bloc. Le pire TV sur toutes les lois p et politiques modulaires vaut 1-max min_i R_i.",
+        "hypotheses": "E lit i une seule fois et transmet un état parmi m ; initialisation E#p ; horloge externe, noyaux joints ; aucune graine commune extérieure.",
+        "dependencies": [
+          "Redirection arrière simultanée depuis chaque état initial ; encodage déterministe ; convexité TV ; bijection causale."
+        ],
+        "status": [
+          "démontré analytiquement",
+          "revue contradictoire interne"
+        ],
+        "evidence": [
+          "proofs/preparation_robust_encoding.md",
+          "literature/round6.md"
+        ],
+        "novelty": "Application opérationnelle candidate ; outils de programmation dynamique et convexité classiques, priorité non établie."
+      },
+      "status": "PARTIAL_CORRESPONDENCE_NOT_CLAIM_CLOSURE",
+      "evidence_hashes": {
+        "proofs/preparation_robust_encoding.md": "76700c048c23f8f671b876023446fa9bb141745f8b2d2a359abce13a796099f9",
+        "literature/round6.md": "82850e3c30a09316d8131cafdbeb5c563a8354c7117e23a5e8f7d4b54c0ba2cc"
+      },
+      "evidence_hashes_are_not_content_or_external_source_audits": true,
+      "replay_acceptance_pending": false
+    },
+    {
+      "id": "FCL-037",
+      "lean_theorems": [
+        "DegreeSix.Causal.calendar_spectral_bound",
+        "DegreeSix.Causal.calendar_spectral_attainment",
+        "DegreeSix.Causal.calendar_spectral_optimality"
+      ],
+      "compiled_scope": "Finite nonempty labeled calendar, three maps into Fin16, unit edge requirements, multiplicities, empty blocks, disconnected and singular supports. Actual norm over three separately normalized nonnegative l3 profiles.",
+      "open_scope": [
+        "General number of parts T and state bound m.",
+        "Arbitrary positive edge requirements, singleton-rooted diagonal cost and T=1 cases.",
+        "Formal conversion between the historical single global lT normalization and the three separate mode normalizations.",
+        "External primary antecedent is not newly verified in this milestone."
+      ],
+      "original_claim": {
+        "id": "FCL-037",
+        "statement": "Un calendrier de partitions est un multihypergraphe T-parti T-uniforme. À exigences positives d_e, max_b min_e(prod_v b(v,e)/d_e)=Lambda(H,d)^(-T), Lambda=max T sum_e d_e^(1/T)prod_v x_v sous sum x_v^T=1. Le coût ancien vaut C_P(d)=Lambda^T avec une partie initiale singleton.",
+        "hypotheses": "Arêtes étiquetées et multiplicités comptées ; composantes traitées séparément ; T1 et d identiquement nul séparés ; à T2 A_ab=sum sqrt(d_e).",
+        "dependencies": [
+          "Lu–Man arXiv1402.5402v3 lemmes3–4 ; extension explicite aux poids/multiplicités ; AM-GM ; stationnarité homogène."
+        ],
+        "status": [
+          "démontré analytiquement",
+          "revue contradictoire interne"
+        ],
+        "evidence": [
+          "proofs/partition_hypergraph_bridge.md",
+          "literature/round6.md"
+        ],
+        "novelty": "Antécédent couvrant identifié : alpha-normal labeling est connu. Traduction et normalisations documentées ; aucun nouveau théorème spectral revendiqué."
+      },
+      "status": "PARTIAL_CORRESPONDENCE_NOT_CLAIM_CLOSURE",
+      "evidence_hashes": {
+        "proofs/partition_hypergraph_bridge.md": "27118b615d1e21c106473c9d2d514ba0fe91c319bb80baaa790c1eaa7a38fba1",
+        "literature/round6.md": "82850e3c30a09316d8131cafdbeb5c563a8354c7117e23a5e8f7d4b54c0ba2cc"
+      },
+      "evidence_hashes_are_not_content_or_external_source_audits": true,
+      "replay_acceptance_pending": false
+    },
+    {
+      "id": "FCL-075",
+      "lean_theorems": [
+        "DegreeSix.Tensor.d6_integer_minimum_gap_limit",
+        "DegreeSix.Causal.d6_minimax_spectral_formula",
+        "DegreeSix.Causal.d6_normalized_operational_success_limit",
+        "DegreeSix.Causal.d6_operational_deficit_full_class_limits",
+        "DegreeSix.Causal.d6_operational_deficit_global_convergence"
+      ],
+      "compiled_scope": "D6 specialization: the original operational success is proved equal to integerMinimum(q)^(-3) for every natural q. q^3 times success tends to one on all q; q^4 relative and q^7 absolute deficits against the relaxed tensor inverse cube converge to 3*gamma*pencilEnergy(theta) on the full class q%45=7, under the isolating interval and thetaPoly-root hypotheses. The relaxed inverse cube is a tensor benchmark only.",
+      "open_scope": [
+        "General m,T,r, all relevant congruence classes, arithmetic and rigidity conclusions.",
+        "Explicit derivative/Hessian correspondence, general Taylor claims and full historical claim closure.",
+        "No separate relaxed causal optimization problem is asserted."
+      ],
+      "original_claim": {
+        "id": "FCL-075",
+        "statement": "Pour chaque m>=2,T>=2,0<r<m fixés, n=mq+r, il existe une période explicite suffisante P0 telle que q^3(M_q−lambda_q) converge dans chaque classe s modulo P0 vers C_s=min_delta min_B Phi(B,delta). Les profils delta appartiennent à une liste finie bornée explicitement et possèdent une graine entière dans la classe ; B fixe les degrés limites de chaque couche. Phi=sup_(x dans U){−c delta·x/T−m x^t L_B x/(2T^2)}, où U impose une somme nulle par mode et c=lim q(z_q−1). Elle vaut c^2 delta^t(L_B|U)^dagger delta/(2m) sous condition d'image, +infini sinon. C_s est nul dans les classes d'atteinte GH et strictement positif dans les autres. Pour le succès optimisé s_q=M_q^(-T), les déficits relatif et absolu, multipliés respectivement par q^4 et q^(T+4), convergent vers T C_s dans les classes obstructives.",
+        "hypotheses": "m,T,r sont fixés avant q ; norme multilinéaire lT et cellules entières non négatives avec multiplicité. EC, ES et EL imposent la structure aux minimiseurs globaux et bornent leurs profils. Aucune connexité initiale n'est supposée. La période n'est pas minimale et une limite unique sans restriction de classe n'est pas affirmée. UN encodeur et UN transducteur servent toutes préparations et politiques adaptatives, action avant observation, m états persistants, temps externe, aucune graine persistante extérieure ; probabilités optimisées réelles et approximants rationnels.",
+        "dependencies": [
+          "FCL-061",
+          "FCL-071",
+          "FCL-072",
+          "FCL-073",
+          "Taylor tangent, liminf universel et coercivité AM–GM sur supports connectés",
+          "Récupération entière par graine et incréments sur toute classe",
+          "Régularisation des Laplaciens singuliers et rationalisation intérieure"
+        ],
+        "status": [
+          "démontré analytiquement par classe arithmétique",
+          "relectures indépendantes",
+          "aucune formalisation compilée"
+        ],
+        "evidence": [
+          "proofs/integer_gap_limit.md",
+          "proofs/integer_gap_variational_construction.md",
+          "proofs/integer_gap_variational_counterexamples.md",
+          "proofs/integer_gap_limit_review.md",
+          "literature/round16.md"
+        ],
+        "novelty": "Faisabilité périodique déjà couverte par Ginsburg–Spanier ; programme continu à profil fixé couvert par la c-optimalité contrainte de Sagnol. L'identification à la limite entière reste une contribution candidate ; ni priorité ni importance majeure établies par l'audit borné."
+      },
+      "status": "PARTIAL_CORRESPONDENCE_NOT_CLAIM_CLOSURE",
+      "evidence_hashes": {
+        "proofs/integer_gap_limit.md": "129905ebefb16db3e833e334585b4e06d02089d831f98726e24cf64387240227",
+        "proofs/integer_gap_variational_construction.md": "661b67dc28c873e5e1c2c5a7ba6b490876a5003f5c344ab64877b558e3063974",
+        "proofs/integer_gap_variational_counterexamples.md": "92cd6a3740855aa4f692ebb57f9ba981f99441a34b618a13f5b3f6ba677c5b2b",
+        "proofs/integer_gap_limit_review.md": "cd8f33673cf4f368645301491fc9e9676d8c6f555d2bb9afca4f00a59c2c2ace",
+        "literature/round16.md": "17eb167b038311d6c5c54cf7745717071286fe16c2e562d7efbe57e8feab5286"
+      },
+      "evidence_hashes_are_not_content_or_external_source_audits": true,
+      "replay_acceptance_pending": false
+    }
+  ],
+  "replay_accepted": true,
+  "full_historical_claims_closed": false,
+  "goal_complete": false,
+  "previous_correspondence_preserved_sha256": "1d9c5ae92e3bc7183b1f4d9cb302034b372cab689c859dcdd51a977e6e5728c7",
+  "replay_acceptance_pending": false,
+  "replay_verification_sha256": "497125fa482537e14134260931ba69355934e3cdf0784693440940e5e81ba4e7"
+}

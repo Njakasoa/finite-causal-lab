@@ -1,0 +1,16 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:210:4: error: Tactic `apply` failed: could not unify the conclusion of `Fin.forall_fin_two.mpr`
+  ?m.114 ?i
+with the goal
+  ∀ (z : Fin 2), p c * ↑(degree c) = (p c * if z = 0 then ↑(degree c) else 0) + p c * if z = 1 then ↑(degree c) else 0
+
+Note: The full type of `Fin.forall_fin_two.mpr` is
+  ?m.114 0 ∧ ?m.114 1 → ∀ (i : Fin 2), ?m.114 i
+
+Category : Type u_3
+inst✝ : Fintype Category
+side : Category → Fin 2
+degree : Category → ℕ
+p : Category → ℝ
+c : Category
+a✝ : c ∈ Finset.univ
+⊢ ∀ (z : Fin 2), p c * ↑(degree c) = (p c * if z = 0 then ↑(degree c) else 0) + p c * if z = 1 then ↑(degree c) else 0

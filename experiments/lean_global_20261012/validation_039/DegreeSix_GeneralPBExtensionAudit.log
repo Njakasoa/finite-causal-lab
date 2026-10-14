@@ -1,0 +1,2335 @@
+@DegreeSix.Arithmetic.integral_of_degree_six : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Algebra ℚ K] {x : K},
+  (minpoly ℚ x).natDegree = 6 → IsIntegral ℚ x
+'DegreeSix.Arithmetic.integral_of_degree_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.Arithmetic.irrational_of_degree_six : ∀ {x : ℝ}, (minpoly ℚ x).natDegree = 6 → Irrational x
+'DegreeSix.Arithmetic.irrational_of_degree_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.Arithmetic.adjoin_finrank_of_degree_six : ∀ {x : ℝ}, (minpoly ℚ x).natDegree = 6 → Module.finrank ℚ ↥ℚ⟮x⟯ = 6
+'DegreeSix.Arithmetic.adjoin_finrank_of_degree_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.degree_six_dvd_containing_field : ∀ (K : IntermediateField ℚ ℝ) [FiniteDimensional ℚ ↥K] {x : ℝ},
+  (minpoly ℚ x).natDegree = 6 → x ∈ K → 6 ∣ Module.finrank ℚ ↥K
+'DegreeSix.Arithmetic.degree_six_dvd_containing_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.Arithmetic.theta_irrational : ∀ {θ : ℝ}, (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 → Irrational θ
+'DegreeSix.Arithmetic.theta_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.Arithmetic.pencil_energy_irrational : ∀ {θ : ℝ},
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 → Irrational (DegreeSix.pencilEnergy θ)
+'DegreeSix.Arithmetic.pencil_energy_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.Arithmetic.pencil_constant_irrational : ∀ {θ : ℝ},
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 → Irrational (2025 / 524288 * DegreeSix.pencilEnergy θ)
+'DegreeSix.Arithmetic.pencil_constant_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.Arithmetic.pencil_energy_ne_rat : ∀ {θ : ℝ},
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 → ∀ (a : ℚ), DegreeSix.pencilEnergy θ ≠ ↑a
+'DegreeSix.Arithmetic.pencil_energy_ne_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.Arithmetic.pencil_constant_ne_rat : ∀ {θ : ℝ},
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 → ∀ (a : ℚ), 2025 / 524288 * DegreeSix.pencilEnergy θ ≠ ↑a
+'DegreeSix.Arithmetic.pencil_constant_ne_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.Arithmetic.pencil_energy_field_degree : ∀ {θ : ℝ},
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 → Module.finrank ℚ ↥ℚ⟮DegreeSix.pencilEnergy θ⟯ = 6
+'DegreeSix.Arithmetic.pencil_energy_field_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.Arithmetic.pencil_constant_field_degree : ∀ {θ : ℝ},
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 → Module.finrank ℚ ↥ℚ⟮2025 / 524288 * DegreeSix.pencilEnergy θ⟯ = 6
+'DegreeSix.Arithmetic.pencil_constant_field_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.pencil_energy_containing_field_degree : ∀ (K : IntermediateField ℚ ℝ) [FiniteDimensional ℚ ↥K]
+  {θ : ℝ}, (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 → DegreeSix.pencilEnergy θ ∈ K → 6 ∣ Module.finrank ℚ ↥K
+'DegreeSix.Arithmetic.pencil_energy_containing_field_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Arithmetic.pencil_constant_containing_field_degree : ∀ (K : IntermediateField ℚ ℝ) [FiniteDimensional ℚ ↥K]
+  {θ : ℝ},
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 → 2025 / 524288 * DegreeSix.pencilEnergy θ ∈ K → 6 ∣ Module.finrank ℚ ↥K
+'DegreeSix.Arithmetic.pencil_constant_containing_field_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.Arithmetic.physical_irrational_certificate : ∃ θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper,
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 ∧
+    Irrational θ ∧ Irrational (DegreeSix.pencilEnergy θ) ∧ Irrational (2025 / 524288 * DegreeSix.pencilEnergy θ)
+'DegreeSix.Arithmetic.physical_irrational_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralPopulation.BlockQuotient.remainder_eq_sub : ∀ (r H : ℕ), H % r = H - r * (H / r)
+'DegreeSix.GeneralPopulation.BlockQuotient.remainder_eq_sub' depends on axioms: [propext, Quot.sound]
+@DegreeSix.GeneralPopulation.BlockQuotient.floor_strict_upper : ∀ {r : ℕ} (H : ℕ), 0 < r → H < r * (H / r + 1)
+'DegreeSix.GeneralPopulation.BlockQuotient.floor_strict_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.BlockQuotient.balanced_floor_levels : ∀ {I : Type u_1} (S : Finset I) (D : I → ℕ)
+  (s r H : ℕ),
+  0 < s →
+    0 < r →
+      (∀ i ∈ S, ∀ j ∈ S, D i ≤ D j + 1) → S.card = s * r → ∑ i ∈ S, D i = s * H → ∀ i ∈ S, H / r ≤ D i ∧ D i ≤ H / r + 1
+'DegreeSix.GeneralPopulation.BlockQuotient.balanced_floor_levels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.BlockQuotient.empty_block_total : ∀ {I : Type u_1} (S : Finset I) (D : I → ℕ) (s H : ℕ),
+  0 < s → S.card = s * 0 → ∑ i ∈ S, D i = s * H → S = ∅ ∧ H = 0
+'DegreeSix.GeneralPopulation.BlockQuotient.empty_block_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.BlockQuotient.balanced_clone_mark_count : ∀ {I : Type u_1} (S : Finset I) (D : I → ℕ)
+  (s r H : ℕ),
+  0 < s →
+    (∀ i ∈ S, ∀ j ∈ S, D i ≤ D j + 1) →
+      S.card = s * r →
+        ∑ i ∈ S, D i = s * H →
+          (∀ i ∈ S, H / r ≤ D i ∧ D i ≤ H / r + 1) ∧ {i ∈ S | D i = H / r + 1}.card = s * (H - r * (H / r))
+'DegreeSix.GeneralPopulation.BlockQuotient.balanced_clone_mark_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.BlockQuotient.balanced_clone_level_counts : ∀ {I : Type u_1} (S : Finset I) (D : I → ℕ)
+  (s r H : ℕ),
+  0 < s →
+    (∀ i ∈ S, ∀ j ∈ S, D i ≤ D j + 1) →
+      S.card = s * r →
+        ∑ i ∈ S, D i = s * H →
+          {i ∈ S | D i = H / r + 1}.card = s * (H % r) ∧ {i ∈ S | D i = H / r}.card = s * (r - H % r)
+'DegreeSix.GeneralPopulation.BlockQuotient.balanced_clone_level_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.GeneralPopulation.BlockQuotient.quotient_degree_levels : ∀ (r H : ℕ) (i : Fin r),
+  H / r ≤ DegreeSix.GeneralPopulation.BlockQuotient.quotientDegree r H i ∧
+    DegreeSix.GeneralPopulation.BlockQuotient.quotientDegree r H i ≤ H / r + 1
+'DegreeSix.GeneralPopulation.BlockQuotient.quotient_degree_levels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.GeneralPopulation.BlockQuotient.quotient_degree_balanced : ∀ (r H : ℕ) (i j : Fin r),
+  DegreeSix.GeneralPopulation.BlockQuotient.quotientDegree r H i ≤
+    DegreeSix.GeneralPopulation.BlockQuotient.quotientDegree r H j + 1
+'DegreeSix.GeneralPopulation.BlockQuotient.quotient_degree_balanced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.GeneralPopulation.BlockQuotient.quotient_upper_count : ∀ (r H : ℕ),
+  (r = 0 → H = 0) → {i | DegreeSix.GeneralPopulation.BlockQuotient.quotientDegree r H i = H / r + 1}.card = H % r
+'DegreeSix.GeneralPopulation.BlockQuotient.quotient_upper_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.GeneralPopulation.BlockQuotient.quotient_degree_sum : ∀ (r H : ℕ),
+  (r = 0 → H = 0) → ∑ i, DegreeSix.GeneralPopulation.BlockQuotient.quotientDegree r H i = H
+'DegreeSix.GeneralPopulation.BlockQuotient.quotient_degree_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.BlockQuotient.balanced_clone_histogram : ∀ {I : Type u_1} (S : Finset I) (D : I → ℕ)
+  (s r H : ℕ),
+  0 < s →
+    (∀ i ∈ S, ∀ j ∈ S, D i ≤ D j + 1) →
+      S.card = s * r →
+        ∑ i ∈ S, D i = s * H →
+          ∀ (d : ℕ),
+            {i ∈ S | D i = d}.card = s * {i | DegreeSix.GeneralPopulation.BlockQuotient.quotientDegree r H i = d}.card
+'DegreeSix.GeneralPopulation.BlockQuotient.balanced_clone_histogram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.BlockQuotient.degree_fiber_card : ∀ {I : Type u_1} (S : Finset I) (D : I → ℕ) (d : ℕ),
+  Fintype.card { i // D ↑i = d } = {i ∈ S | D i = d}.card
+'DegreeSix.GeneralPopulation.BlockQuotient.degree_fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralPopulation.BlockQuotient.replicated_histogram : ∀ (r H s d : ℕ),
+  {i | DegreeSix.GeneralPopulation.BlockQuotient.quotientDegree r H i.1 = d}.card =
+    s * {i | DegreeSix.GeneralPopulation.BlockQuotient.quotientDegree r H i = d}.card
+'DegreeSix.GeneralPopulation.BlockQuotient.replicated_histogram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.BlockQuotient.balanced_clone_equiv : ∀ {I : Type u_1} (S : Finset I) (D : I → ℕ)
+  (s r H : ℕ),
+  0 < s →
+    (∀ i ∈ S, ∀ j ∈ S, D i ≤ D j + 1) →
+      S.card = s * r →
+        ∑ i ∈ S, D i = s * H →
+          ∃ e, ∀ (i : ↥S), DegreeSix.GeneralPopulation.BlockQuotient.quotientDegree r H (e i).1 = D ↑i
+'DegreeSix.GeneralPopulation.BlockQuotient.balanced_clone_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.BlockQuotient.quotient_degree_bounds : ∀ {I : Type u_1} (S : Finset I) (D : I → ℕ)
+  (s r H L U : ℕ),
+  0 < s →
+    (∀ i ∈ S, ∀ j ∈ S, D i ≤ D j + 1) →
+      S.card = s * r →
+        ∑ i ∈ S, D i = s * H →
+          (∀ i ∈ S, L ≤ D i ∧ D i ≤ U) →
+            ∀ (j : Fin r),
+              L ≤ DegreeSix.GeneralPopulation.BlockQuotient.quotientDegree r H j ∧
+                DegreeSix.GeneralPopulation.BlockQuotient.quotientDegree r H j ≤ U
+'DegreeSix.GeneralPopulation.BlockQuotient.quotient_degree_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Dilation.clear_denominators : ∀ {M : Type u_1} {C : Type u_2} [Fintype M] [Fintype C]
+  (n : DegreeSix.GeneralPopulation.Dilation.Population M C),
+  DegreeSix.GeneralPopulation.Dilation.Rational n →
+    DegreeSix.GeneralPopulation.Dilation.Nonnegative n → ∃ s k, 0 < s ∧ ∀ (t : M) (c : C), ↑(k t c) = ↑s * n t c
+'DegreeSix.GeneralPopulation.Dilation.clear_denominators' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Dilation.scaled_row_moment : ∀ {M : Type u_1} {C : Type u_2} [inst : Fintype C]
+  (w : M → C → ℝ) {n : DegreeSix.GeneralPopulation.Dilation.Population M C} {k : M → C → ℕ} {s : ℕ},
+  (∀ (t : M) (c : C), ↑(k t c) = ↑s * n t c) → ∀ (t : M), ∑ c, ↑(k t c) * w t c = ↑s * ∑ c, n t c * w t c
+'DegreeSix.GeneralPopulation.Dilation.scaled_row_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Dilation.scaled_global_moment : ∀ {M : Type u_1} {C : Type u_2} [inst : Fintype M]
+  [inst_1 : Fintype C] (w : M → C → ℝ) {n : DegreeSix.GeneralPopulation.Dilation.Population M C} {k : M → C → ℕ}
+  {s : ℕ}, (∀ (t : M) (c : C), ↑(k t c) = ↑s * n t c) → ∑ t, ∑ c, ↑(k t c) * w t c = ↑s * ∑ t, ∑ c, n t c * w t c
+'DegreeSix.GeneralPopulation.Dilation.scaled_global_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Dilation.scaled_row_total : ∀ {M : Type u_1} {C : Type u_2} [inst : Fintype C]
+  {n : DegreeSix.GeneralPopulation.Dilation.Population M C} {k : M → C → ℕ} {s : ℕ} (N : M → ℕ),
+  (∀ (t : M) (c : C), ↑(k t c) = ↑s * n t c) → (∀ (t : M), ∑ c, n t c = ↑(N t)) → ∀ (t : M), ∑ c, k t c = s * N t
+'DegreeSix.GeneralPopulation.Dilation.scaled_row_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Dilation.scaled_category_total : ∀ {M : Type u_1} {C : Type u_2} [inst : Fintype M]
+  {n : DegreeSix.GeneralPopulation.Dilation.Population M C} {k : M → C → ℕ} {s : ℕ} (N : C → ℕ),
+  (∀ (t : M) (c : C), ↑(k t c) = ↑s * n t c) → (∀ (c : C), ∑ t, n t c = ↑(N c)) → ∀ (c : C), ∑ t, k t c = s * N c
+'DegreeSix.GeneralPopulation.Dilation.scaled_category_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Dilation.scaled_integral_degree_sum : ∀ {M : Type u_1} {C : Type u_2} [inst : Fintype C]
+  (d : M → C → ℕ) {n : DegreeSix.GeneralPopulation.Dilation.Population M C} {k : M → C → ℕ} {s : ℕ} (H : M → ℕ),
+  (∀ (t : M) (c : C), ↑(k t c) = ↑s * n t c) →
+    (∀ (t : M), ∑ c, n t c * ↑(d t c) = ↑(H t)) → ∀ (t : M), ∑ c, k t c * d t c = s * H t
+'DegreeSix.GeneralPopulation.Dilation.scaled_integral_degree_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Dilation.scaled_zero_iff : ∀ {M : Type u_1} {C : Type u_2}
+  {n : DegreeSix.GeneralPopulation.Dilation.Population M C} {k : M → C → ℕ} {s : ℕ},
+  0 < s → (∀ (t : M) (c : C), ↑(k t c) = ↑s * n t c) → ∀ (t : M) (c : C), k t c = 0 ↔ n t c = 0
+'DegreeSix.GeneralPopulation.Dilation.scaled_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Dilation.clear_denominators_with_invariants : ∀ {M : Type u_1} {C : Type u_2} [Fintype M]
+  [inst : Fintype C] (n : DegreeSix.GeneralPopulation.Dilation.Population M C),
+  DegreeSix.GeneralPopulation.Dilation.Rational n →
+    DegreeSix.GeneralPopulation.Dilation.Nonnegative n →
+      ∃ s k,
+        0 < s ∧
+          (∀ (t : M) (c : C), ↑(k t c) = ↑s * n t c) ∧
+            (∀ (w : M → C → ℝ) (t : M), ∑ c, ↑(k t c) * w t c = ↑s * ∑ c, n t c * w t c) ∧
+              ∀ (t : M) (c : C), k t c = 0 ↔ n t c = 0
+'DegreeSix.GeneralPopulation.Dilation.clear_denominators_with_invariants' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.objective_zero : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell] (incidence : Cell → Mode → Category)
+  (horizon : ℝ) (δ : Category → ℝ) (n : DegreeSix.GeneralPopulation.Population Mode Category)
+  (β : DegreeSix.GeneralPopulation.Weights Cell), DegreeSix.GeneralPopulation.objective incidence horizon δ n β 0 = 0
+'DegreeSix.GeneralPopulation.objective_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.objective_mix : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell] (incidence : Cell → Mode → Category)
+  (horizon : ℝ) (δ : Category → ℝ) (a : ℝ) (n m : DegreeSix.GeneralPopulation.Population Mode Category)
+  (β γ : DegreeSix.GeneralPopulation.Weights Cell) (x : DegreeSix.GeneralPopulation.Population Mode Category),
+  DegreeSix.GeneralPopulation.objective incidence horizon δ (DegreeSix.GeneralPopulation.mixPopulation a n m)
+      (DegreeSix.GeneralPopulation.mixWeights a β γ) x =
+    (1 - a) * DegreeSix.GeneralPopulation.objective incidence horizon δ n β x +
+      a * DegreeSix.GeneralPopulation.objective incidence horizon δ m γ x
+'DegreeSix.GeneralPopulation.objective_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.objective_smul : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell] (incidence : Cell → Mode → Category)
+  (horizon : ℝ) (δ : Category → ℝ) (s : ℝ) (n : DegreeSix.GeneralPopulation.Population Mode Category)
+  (β : DegreeSix.GeneralPopulation.Weights Cell) (x : DegreeSix.GeneralPopulation.Population Mode Category),
+  DegreeSix.GeneralPopulation.objective incidence horizon δ (s • n) (s • β) x =
+    s * DegreeSix.GeneralPopulation.objective incidence horizon δ n β x
+'DegreeSix.GeneralPopulation.objective_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.bound_iff_energy_le : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell] (incidence : Cell → Mode → Category)
+  (horizon : ℝ) (δ : Category → ℝ) (n : DegreeSix.GeneralPopulation.Population Mode Category)
+  (β : DegreeSix.GeneralPopulation.Weights Cell) (R : ℝ),
+  DegreeSix.GeneralPopulation.Bound incidence horizon δ n β R ↔
+    DegreeSix.GeneralPopulation.energy incidence horizon δ n β ≤ ↑R
+'DegreeSix.GeneralPopulation.bound_iff_energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.energy_nonneg : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell] (incidence : Cell → Mode → Category)
+  (horizon : ℝ) (δ : Category → ℝ) (n : DegreeSix.GeneralPopulation.Population Mode Category)
+  (β : DegreeSix.GeneralPopulation.Weights Cell), 0 ≤ DegreeSix.GeneralPopulation.energy incidence horizon δ n β
+'DegreeSix.GeneralPopulation.energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.objective_le_energy : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell] (incidence : Cell → Mode → Category)
+  (horizon : ℝ) (δ : Category → ℝ) (n : DegreeSix.GeneralPopulation.Population Mode Category)
+  (β : DegreeSix.GeneralPopulation.Weights Cell) (x : DegreeSix.GeneralPopulation.Population Mode Category),
+  ↑(DegreeSix.GeneralPopulation.objective incidence horizon δ n β x) ≤
+    DegreeSix.GeneralPopulation.energy incidence horizon δ n β
+'DegreeSix.GeneralPopulation.objective_le_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.energy_ne_bot : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell] (incidence : Cell → Mode → Category)
+  (horizon : ℝ) (δ : Category → ℝ) (n : DegreeSix.GeneralPopulation.Population Mode Category)
+  (β : DegreeSix.GeneralPopulation.Weights Cell), DegreeSix.GeneralPopulation.energy incidence horizon δ n β ≠ ⊥
+'DegreeSix.GeneralPopulation.energy_ne_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.bound_nonneg : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell] {incidence : Cell → Mode → Category}
+  {horizon : ℝ} {δ : Category → ℝ} {n : DegreeSix.GeneralPopulation.Population Mode Category}
+  {β : DegreeSix.GeneralPopulation.Weights Cell} {R : ℝ},
+  DegreeSix.GeneralPopulation.Bound incidence horizon δ n β R → 0 ≤ R
+'DegreeSix.GeneralPopulation.bound_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.bound_mono : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell] {incidence : Cell → Mode → Category}
+  {horizon : ℝ} {δ : Category → ℝ} {n : DegreeSix.GeneralPopulation.Population Mode Category}
+  {β : DegreeSix.GeneralPopulation.Weights Cell} {R S : ℝ},
+  DegreeSix.GeneralPopulation.Bound incidence horizon δ n β R →
+    R ≤ S → DegreeSix.GeneralPopulation.Bound incidence horizon δ n β S
+'DegreeSix.GeneralPopulation.bound_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.bound_mix : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell] {incidence : Cell → Mode → Category}
+  {horizon : ℝ} {δ : Category → ℝ} {n m : DegreeSix.GeneralPopulation.Population Mode Category}
+  {β γ : DegreeSix.GeneralPopulation.Weights Cell} {R S a : ℝ},
+  DegreeSix.GeneralPopulation.Bound incidence horizon δ n β R →
+    DegreeSix.GeneralPopulation.Bound incidence horizon δ m γ S →
+      0 ≤ a →
+        a ≤ 1 →
+          DegreeSix.GeneralPopulation.Bound incidence horizon δ (DegreeSix.GeneralPopulation.mixPopulation a n m)
+            (DegreeSix.GeneralPopulation.mixWeights a β γ) ((1 - a) * R + a * S)
+'DegreeSix.GeneralPopulation.bound_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.bound_smul : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell] {incidence : Cell → Mode → Category}
+  {horizon : ℝ} {δ : Category → ℝ} {n : DegreeSix.GeneralPopulation.Population Mode Category}
+  {β : DegreeSix.GeneralPopulation.Weights Cell} {R s : ℝ},
+  DegreeSix.GeneralPopulation.Bound incidence horizon δ n β R →
+    0 ≤ s → DegreeSix.GeneralPopulation.Bound incidence horizon δ (s • n) (s • β) (s * R)
+'DegreeSix.GeneralPopulation.bound_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.energy_mix_le : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell] {incidence : Cell → Mode → Category}
+  {horizon : ℝ} {δ : Category → ℝ} (n m : DegreeSix.GeneralPopulation.Population Mode Category)
+  (β γ : DegreeSix.GeneralPopulation.Weights Cell) {a : ℝ},
+  0 ≤ a →
+    a ≤ 1 →
+      DegreeSix.GeneralPopulation.energy incidence horizon δ (DegreeSix.GeneralPopulation.mixPopulation a n m)
+          (DegreeSix.GeneralPopulation.mixWeights a β γ) ≤
+        ↑(1 - a) * DegreeSix.GeneralPopulation.energy incidence horizon δ n β +
+          ↑a * DegreeSix.GeneralPopulation.energy incidence horizon δ m γ
+'DegreeSix.GeneralPopulation.energy_mix_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.energy_smul_le : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell] {incidence : Cell → Mode → Category}
+  {horizon : ℝ} {δ : Category → ℝ} (n : DegreeSix.GeneralPopulation.Population Mode Category)
+  (β : DegreeSix.GeneralPopulation.Weights Cell) {s : ℝ},
+  0 ≤ s →
+    DegreeSix.GeneralPopulation.energy incidence horizon δ (s • n) (s • β) ≤
+      ↑s * DegreeSix.GeneralPopulation.energy incidence horizon δ n β
+'DegreeSix.GeneralPopulation.energy_smul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.energy_zero_data : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell] (incidence : Cell → Mode → Category)
+  (horizon : ℝ) (δ : Category → ℝ), DegreeSix.GeneralPopulation.energy incidence horizon δ 0 0 = 0
+'DegreeSix.GeneralPopulation.energy_zero_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.energy_smul : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell] {incidence : Cell → Mode → Category}
+  {horizon : ℝ} {δ : Category → ℝ} (n : DegreeSix.GeneralPopulation.Population Mode Category)
+  (β : DegreeSix.GeneralPopulation.Weights Cell) {s : ℝ},
+  0 ≤ s →
+    DegreeSix.GeneralPopulation.energy incidence horizon δ (s • n) (s • β) =
+      ↑s * DegreeSix.GeneralPopulation.energy incidence horizon δ n β
+'DegreeSix.GeneralPopulation.energy_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.sum_pair_split : ∀ {M : Type u_1} [inst : Fintype M] [inst_1 : DecidableEq M]
+  {A : Type u_2} [inst_2 : AddCommMonoid A] (f : M → A) {s t : M},
+  s ≠ t → ∑ r, f r = f s + f t + ∑ r ∈ (Finset.univ.erase s).erase t, f r
+'DegreeSix.GeneralPopulation.Balancing.sum_pair_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.transfer_distinct : ∀ {M : Type u_1} {H : M → ℕ} {s t : M}, H t + 2 ≤ H s → s ≠ t
+'DegreeSix.GeneralPopulation.Balancing.transfer_distinct' depends on axioms: [propext, Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.transfer_pair_values : ∀ {M : Type u_1} [inst : DecidableEq M] {H : M → ℕ}
+  {s t : M},
+  H t + 2 ≤ H s →
+    DegreeSix.GeneralPopulation.Balancing.transferDegrees H s t s = H s - 1 ∧
+      DegreeSix.GeneralPopulation.Balancing.transferDegrees H s t t = H t + 1
+'DegreeSix.GeneralPopulation.Balancing.transfer_pair_values' depends on axioms: [propext, Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.transfer_measure_descent : ∀ {M : Type u_1} [inst : Fintype M]
+  [inst_1 : DecidableEq M] {H : M → ℕ} {s t : M},
+  H t + 2 ≤ H s →
+    DegreeSix.GeneralPopulation.Balancing.degreeMeasure (DegreeSix.GeneralPopulation.Balancing.transferDegrees H s t) <
+      DegreeSix.GeneralPopulation.Balancing.degreeMeasure H
+'DegreeSix.GeneralPopulation.Balancing.transfer_measure_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.transfer_degree_sum : ∀ {M : Type u_1} [inst : Fintype M]
+  [inst_1 : DecidableEq M] {H : M → ℕ} {s t : M},
+  H t + 2 ≤ H s → ∑ r, DegreeSix.GeneralPopulation.Balancing.transferDegrees H s t r = ∑ r, H r
+'DegreeSix.GeneralPopulation.Balancing.transfer_degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.transfer_weight_bounds : ∀ {M : Type u_1} {H : M → ℕ} {s t : M},
+  H t + 2 ≤ H s →
+    0 ≤ DegreeSix.GeneralPopulation.Balancing.transferWeight H s t ∧
+      DegreeSix.GeneralPopulation.Balancing.transferWeight H s t ≤ 1
+'DegreeSix.GeneralPopulation.Balancing.transfer_weight_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.moves_trans : ∀ {M : Type u_1} {C : Type u_2} [inst : DecidableEq M]
+  {H K L : M → ℕ} {n p z : DegreeSix.GeneralPopulation.Balancing.Population M C},
+  DegreeSix.GeneralPopulation.Balancing.Moves H n K p →
+    DegreeSix.GeneralPopulation.Balancing.Moves K p L z → DegreeSix.GeneralPopulation.Balancing.Moves H n L z
+'DegreeSix.GeneralPopulation.Balancing.moves_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.exists_balanced_moves : ∀ {M : Type u_1} {C : Type u_2} [Fintype M]
+  [inst : DecidableEq M] (H : M → ℕ) (n : DegreeSix.GeneralPopulation.Balancing.Population M C),
+  ∃ K p, DegreeSix.GeneralPopulation.Balancing.Moves H n K p ∧ ∀ (s t : M), K s ≤ K t + 1
+'DegreeSix.GeneralPopulation.Balancing.exists_balanced_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.moves_degree_sum : ∀ {M : Type u_1} {C : Type u_2} [inst : Fintype M]
+  [inst_1 : DecidableEq M] {H K : M → ℕ} {n p : DegreeSix.GeneralPopulation.Balancing.Population M C},
+  DegreeSix.GeneralPopulation.Balancing.Moves H n K p → ∑ r, K r = ∑ r, H r
+'DegreeSix.GeneralPopulation.Balancing.moves_degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.moment_transfer : ∀ {M : Type u_1} {C : Type u_2} [inst : DecidableEq M]
+  [inst_1 : Fintype C] (w : C → ℝ) (H : M → ℕ) (s t r : M) (n : DegreeSix.GeneralPopulation.Balancing.Population M C),
+  DegreeSix.GeneralPopulation.Balancing.moment w (DegreeSix.GeneralPopulation.Balancing.transferPopulation H s t n) r =
+    (1 - DegreeSix.GeneralPopulation.Balancing.transferWeight H s t) *
+        DegreeSix.GeneralPopulation.Balancing.moment w n r +
+      DegreeSix.GeneralPopulation.Balancing.transferWeight H s t *
+        DegreeSix.GeneralPopulation.Balancing.moment w n ((Equiv.swap s t) r)
+'DegreeSix.GeneralPopulation.Balancing.moment_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.moment_transfer_degrees : ∀ {M : Type u_1} {C : Type u_2} [inst : DecidableEq M]
+  [inst_1 : Fintype C] (w : C → ℝ) {H : M → ℕ} {s t : M} {n : DegreeSix.GeneralPopulation.Balancing.Population M C},
+  H t + 2 ≤ H s →
+    (∀ (r : M), DegreeSix.GeneralPopulation.Balancing.moment w n r = ↑(H r)) →
+      ∀ (r : M),
+        DegreeSix.GeneralPopulation.Balancing.moment w
+            (DegreeSix.GeneralPopulation.Balancing.transferPopulation H s t n) r =
+          ↑(DegreeSix.GeneralPopulation.Balancing.transferDegrees H s t r)
+'DegreeSix.GeneralPopulation.Balancing.moment_transfer_degrees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.moves_moments : ∀ {M : Type u_1} {C : Type u_2} [inst : DecidableEq M]
+  [inst_1 : Fintype C] (w : C → ℝ) {H K : M → ℕ} {n p : DegreeSix.GeneralPopulation.Balancing.Population M C},
+  DegreeSix.GeneralPopulation.Balancing.Moves H n K p →
+    (∀ (r : M), DegreeSix.GeneralPopulation.Balancing.moment w n r = ↑(H r)) →
+      ∀ (r : M), DegreeSix.GeneralPopulation.Balancing.moment w p r = ↑(K r)
+'DegreeSix.GeneralPopulation.Balancing.moves_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.Tensor.actual_gap_constant_irrational : ∀ {θ : ℝ},
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 → Irrational (DegreeSix.Coupling.gamma * DegreeSix.pencilEnergy θ)
+'DegreeSix.Tensor.actual_gap_constant_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.Tensor.actual_gap_eventually_separated_from_rational : ∀ {θ : ℝ},
+  θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper →
+    (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+      ∀ (a : ℚ),
+        ∃ ε,
+          0 < ε ∧
+            ∃ Q,
+              ∀ (q : ℕ),
+                Q ≤ q →
+                  q % 45 = 7 →
+                    ε < |↑q ^ 3 * (DegreeSix.Tensor.integerMinimum q - DegreeSix.Tensor.relaxedMinimum q) - ↑a|
+'DegreeSix.Tensor.actual_gap_eventually_separated_from_rational' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.Tensor.actual_gap_eventually_ne_rational : ∀ {θ : ℝ},
+  θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper →
+    (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+      ∀ (a : ℚ),
+        ∃ Q,
+          ∀ (q : ℕ),
+            Q ≤ q → q % 45 = 7 → ↑q ^ 3 * (DegreeSix.Tensor.integerMinimum q - DegreeSix.Tensor.relaxedMinimum q) ≠ ↑a
+'DegreeSix.Tensor.actual_gap_eventually_ne_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.Tensor.actual_gap_sequence_no_rational_limit : ∀ {θ : ℝ},
+  θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper →
+    (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+      ∀ (q : ℕ → ℕ),
+        Filter.Tendsto q Filter.atTop Filter.atTop →
+          (∀ᶠ (n : ℕ) in Filter.atTop, q n % 45 = 7) →
+            ∀ (a : ℚ),
+              ¬Filter.Tendsto
+                  (fun n =>
+                    ↑(q n) ^ 3 * (DegreeSix.Tensor.integerMinimum (q n) - DegreeSix.Tensor.relaxedMinimum (q n)))
+                  Filter.atTop (nhds ↑a)
+'DegreeSix.Tensor.actual_gap_sequence_no_rational_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.Tensor.physical_actual_gap_irrational_limit : ∃ C,
+  Irrational C ∧
+    (minpoly ℚ C).natDegree = 6 ∧
+      Filter.Tendsto (fun q => ↑q ^ 3 * (DegreeSix.Tensor.integerMinimum q - DegreeSix.Tensor.relaxedMinimum q))
+        (DegreeSix.Coupling.residueFilter 45 7) (nhds C)
+'DegreeSix.Tensor.physical_actual_gap_irrational_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralPopulation.Canonical.high_mark_eq_quotient : ∀ (T J : ℕ),
+  DegreeSix.GeneralPopulation.Canonical.highMark T J = DegreeSix.GeneralPopulation.BlockQuotient.quotientDegree T J
+'DegreeSix.GeneralPopulation.Canonical.high_mark_eq_quotient' does not depend on any axioms
+DegreeSix.GeneralPopulation.Canonical.high_mark_levels : ∀ (T J : ℕ) (t : Fin T),
+  J / T ≤ DegreeSix.GeneralPopulation.Canonical.highMark T J t ∧
+    DegreeSix.GeneralPopulation.Canonical.highMark T J t ≤ J / T + 1
+'DegreeSix.GeneralPopulation.Canonical.high_mark_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralPopulation.Canonical.high_mark_balanced : ∀ (T J : ℕ) (s t : Fin T),
+  DegreeSix.GeneralPopulation.Canonical.highMark T J s ≤ DegreeSix.GeneralPopulation.Canonical.highMark T J t + 1
+'DegreeSix.GeneralPopulation.Canonical.high_mark_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.high_mark_sum : ∀ {T : ℕ},
+  0 < T → ∀ (J : ℕ), ∑ t, DegreeSix.GeneralPopulation.Canonical.highMark T J t = J
+'DegreeSix.GeneralPopulation.Canonical.high_mark_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.high_mark_upper_group_card : ∀ {T : ℕ},
+  0 < T → ∀ (J : ℕ), {t | DegreeSix.GeneralPopulation.Canonical.highMark T J t = J / T + 1}.card = J % T
+'DegreeSix.GeneralPopulation.Canonical.high_mark_upper_group_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DegreeSix.GeneralPopulation.Canonical.high_mark_zero : ∀ (T : ℕ) (t : Fin T),
+  DegreeSix.GeneralPopulation.Canonical.highMark T 0 t = 0
+'DegreeSix.GeneralPopulation.Canonical.high_mark_zero' depends on axioms: [propext]
+@DegreeSix.GeneralPopulation.Canonical.high_mark_of_divisible : ∀ {T : ℕ},
+  0 < T → ∀ (K : ℕ) (t : Fin T), DegreeSix.GeneralPopulation.Canonical.highMark T (T * K) t = K
+'DegreeSix.GeneralPopulation.Canonical.high_mark_of_divisible' depends on axioms: [propext]
+@DegreeSix.GeneralPopulation.Canonical.high_mark_le_of_total_le : ∀ {T J K : ℕ},
+  0 < T → J ≤ T * K → ∀ (t : Fin T), DegreeSix.GeneralPopulation.Canonical.highMark T J t ≤ K
+'DegreeSix.GeneralPopulation.Canonical.high_mark_le_of_total_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.high_mark_le_of_total_lt : ∀ {T J r : ℕ},
+  0 < T → J < T * r → ∀ (t : Fin T), DegreeSix.GeneralPopulation.Canonical.highMark T J t ≤ r
+'DegreeSix.GeneralPopulation.Canonical.high_mark_le_of_total_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.low_mark_le_of_total_lt : ∀ {T J K l : ℕ},
+  0 < T → T * K < T * l + J → ∀ (t : Fin T), K - DegreeSix.GeneralPopulation.Canonical.highMark T J t ≤ l
+'DegreeSix.GeneralPopulation.Canonical.low_mark_le_of_total_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.natural_count_bounds : ∀ {T l r K J : ℕ},
+  0 < T →
+    r = 0 ∧ J = 0 ∨ J < T * r →
+      J ≤ T * K →
+        l = 0 ∧ J = T * K ∨ T * K < T * l + J →
+          ∀ (t : Fin T),
+            DegreeSix.GeneralPopulation.Canonical.highMark T J t ≤ r ∧
+              DegreeSix.GeneralPopulation.Canonical.highMark T J t ≤ K ∧
+                K - DegreeSix.GeneralPopulation.Canonical.highMark T J t ≤ l
+'DegreeSix.GeneralPopulation.Canonical.natural_count_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.fractional_integral_constraints : ∀ {T l r K J : ℕ} {fL fH : ℝ},
+  0 < T →
+    0 ≤ fL ∧ fL < 1 →
+      0 ≤ fH ∧ fH < 1 →
+        ↑K = ↑l * fL + ↑r * fH →
+          ↑J = ↑T * ↑r * fH → (r = 0 ∧ J = 0 ∨ J < T * r) ∧ J ≤ T * K ∧ (l = 0 ∧ J = T * K ∨ T * K < T * l + J)
+'DegreeSix.GeneralPopulation.Canonical.fractional_integral_constraints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.fractional_count_bounds : ∀ {T l r K J : ℕ} {fL fH : ℝ},
+  0 < T →
+    0 ≤ fL ∧ fL < 1 →
+      0 ≤ fH ∧ fH < 1 →
+        ↑K = ↑l * fL + ↑r * fH →
+          ↑J = ↑T * ↑r * fH →
+            ∀ (t : Fin T),
+              DegreeSix.GeneralPopulation.Canonical.highMark T J t ≤ r ∧
+                DegreeSix.GeneralPopulation.Canonical.highMark T J t ≤ K ∧
+                  K - DegreeSix.GeneralPopulation.Canonical.highMark T J t ≤ l
+'DegreeSix.GeneralPopulation.Canonical.fractional_count_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.category_side_totals : ∀ {T l r K J : ℕ} (t : Fin T),
+  DegreeSix.GeneralPopulation.Canonical.highMark T J t ≤ r →
+    K - DegreeSix.GeneralPopulation.Canonical.highMark T J t ≤ l →
+      DegreeSix.GeneralPopulation.Canonical.categoryCount T l r K J t 0 +
+            DegreeSix.GeneralPopulation.Canonical.categoryCount T l r K J t 1 =
+          l ∧
+        DegreeSix.GeneralPopulation.Canonical.categoryCount T l r K J t 2 +
+            DegreeSix.GeneralPopulation.Canonical.categoryCount T l r K J t 3 =
+          r
+'DegreeSix.GeneralPopulation.Canonical.category_side_totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.category_row_total : ∀ {T l r K J : ℕ} (t : Fin T),
+  DegreeSix.GeneralPopulation.Canonical.highMark T J t ≤ r →
+    K - DegreeSix.GeneralPopulation.Canonical.highMark T J t ≤ l →
+      ∑ c, DegreeSix.GeneralPopulation.Canonical.categoryCount T l r K J t c = l + r
+'DegreeSix.GeneralPopulation.Canonical.category_row_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.fractional_category_totals : ∀ {T l r K J : ℕ} {fL fH : ℝ},
+  0 < T →
+    0 ≤ fL ∧ fL < 1 →
+      0 ≤ fH ∧ fH < 1 →
+        ↑K = ↑l * fL + ↑r * fH →
+          ↑J = ↑T * ↑r * fH →
+            ∀ (t : Fin T),
+              DegreeSix.GeneralPopulation.Canonical.categoryCount T l r K J t 0 +
+                    DegreeSix.GeneralPopulation.Canonical.categoryCount T l r K J t 1 =
+                  l ∧
+                DegreeSix.GeneralPopulation.Canonical.categoryCount T l r K J t 2 +
+                      DegreeSix.GeneralPopulation.Canonical.categoryCount T l r K J t 3 =
+                    r ∧
+                  ∑ c, DegreeSix.GeneralPopulation.Canonical.categoryCount T l r K J t c = l + r
+'DegreeSix.GeneralPopulation.Canonical.fractional_category_totals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.high_fraction_zero : ∀ {T r J : ℕ} {fH : ℝ},
+  fH = 0 → ↑J = ↑T * ↑r * fH → J = 0 ∧ ∀ (t : Fin T), DegreeSix.GeneralPopulation.Canonical.highMark T J t = 0
+'DegreeSix.GeneralPopulation.Canonical.high_fraction_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.low_fraction_zero : ∀ {T l r K J : ℕ} {fL fH : ℝ},
+  0 < T →
+    fL = 0 →
+      ↑K = ↑l * fL + ↑r * fH →
+        ↑J = ↑T * ↑r * fH →
+          J = T * K ∧
+            J % T = 0 ∧
+              ∀ (t : Fin T),
+                DegreeSix.GeneralPopulation.Canonical.highMark T J t = K ∧
+                  K - DegreeSix.GeneralPopulation.Canonical.highMark T J t = 0
+'DegreeSix.GeneralPopulation.Canonical.low_fraction_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.high_mark_group_counts : ∀ {T : ℕ},
+  0 < T →
+    ∀ (J : ℕ),
+      {t | DegreeSix.GeneralPopulation.Canonical.highMark T J t = J / T + 1}.card = J % T ∧
+        {t | DegreeSix.GeneralPopulation.Canonical.highMark T J t = J / T}.card = T - J % T
+'DegreeSix.GeneralPopulation.Canonical.high_mark_group_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.upper_group_empty : ∀ {T : ℕ},
+  0 < T → ∀ (J : ℕ), J % T = 0 → {t | DegreeSix.GeneralPopulation.Canonical.highMark T J t = J / T + 1} = ∅
+'DegreeSix.GeneralPopulation.Canonical.upper_group_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.empty_high_side : ∀ {T l r K J : ℕ} {fH : ℝ},
+  r = 0 →
+    ↑J = ↑T * ↑r * fH →
+      J = 0 ∧
+        ∀ (t : Fin T),
+          DegreeSix.GeneralPopulation.Canonical.highMark T J t = 0 ∧
+            DegreeSix.GeneralPopulation.Canonical.categoryCount T l r K J t 2 = 0 ∧
+              DegreeSix.GeneralPopulation.Canonical.categoryCount T l r K J t 3 = 0
+'DegreeSix.GeneralPopulation.Canonical.empty_high_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.empty_low_side : ∀ {T l r K J : ℕ} {fL fH : ℝ},
+  0 < T →
+    l = 0 →
+      ↑K = ↑l * fL + ↑r * fH →
+        ↑J = ↑T * ↑r * fH →
+          J = T * K ∧
+            ∀ (t : Fin T),
+              DegreeSix.GeneralPopulation.Canonical.highMark T J t = K ∧
+                DegreeSix.GeneralPopulation.Canonical.categoryCount T l r K J t 0 = 0 ∧
+                  DegreeSix.GeneralPopulation.Canonical.categoryCount T l r K J t 1 = 0
+'DegreeSix.GeneralPopulation.Canonical.empty_low_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.low_mark_sum : ∀ {T J K : ℕ},
+  0 < T → J ≤ T * K → ∑ t, (K - DegreeSix.GeneralPopulation.Canonical.highMark T J t) = T * K - J
+'DegreeSix.GeneralPopulation.Canonical.low_mark_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.fractional_charge_centered : ∀ {T l r K J : ℕ} {fL fH : ℝ},
+  0 < T →
+    0 ≤ fL ∧ fL < 1 →
+      0 ≤ fH ∧ fH < 1 →
+        ↑K = ↑l * fL + ↑r * fH →
+          ↑J = ↑T * ↑r * fH →
+            ∀ (t : Fin T),
+              ∑ c,
+                  ↑(DegreeSix.GeneralPopulation.Canonical.categoryCount T l r K J t c) *
+                    DegreeSix.GeneralPopulation.Canonical.categoryCharge fL fH c =
+                0
+'DegreeSix.GeneralPopulation.Canonical.fractional_charge_centered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.margin_mix : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3} {Layer : Type u_4}
+  [inst : Fintype Cell] (incidence : Cell → Mode → Category) (layer : Cell → Layer) (a : ℝ)
+  (β γ : DegreeSix.GeneralPopulation.Weights Cell) (l : Layer) (t : Mode) (c : Category),
+  DegreeSix.GeneralPopulation.margin incidence layer (DegreeSix.GeneralPopulation.mixWeights a β γ) l t c =
+    (1 - a) * DegreeSix.GeneralPopulation.margin incidence layer β l t c +
+      a * DegreeSix.GeneralPopulation.margin incidence layer γ l t c
+'DegreeSix.GeneralPopulation.margin_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.margin_smul : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Cell] (incidence : Cell → Mode → Category) (layer : Cell → Layer) (s : ℝ)
+  (β : DegreeSix.GeneralPopulation.Weights Cell) (l : Layer) (t : Mode) (c : Category),
+  DegreeSix.GeneralPopulation.margin incidence layer (s • β) l t c =
+    s * DegreeSix.GeneralPopulation.margin incidence layer β l t c
+'DegreeSix.GeneralPopulation.margin_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.feasible_mix : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Cell] {incidence : Cell → Mode → Category} {layer : Cell → Layer}
+  {u : Layer → Category → ℝ} {allowed : Cell → Prop} {n m : DegreeSix.GeneralPopulation.Population Mode Category}
+  {β γ : DegreeSix.GeneralPopulation.Weights Cell} {a : ℝ},
+  DegreeSix.GeneralPopulation.Feasible incidence layer u allowed n β →
+    DegreeSix.GeneralPopulation.Feasible incidence layer u allowed m γ →
+      0 ≤ a →
+        a ≤ 1 →
+          DegreeSix.GeneralPopulation.Feasible incidence layer u allowed
+            (DegreeSix.GeneralPopulation.mixPopulation a n m) (DegreeSix.GeneralPopulation.mixWeights a β γ)
+'DegreeSix.GeneralPopulation.feasible_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.feasible_smul : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Cell] {incidence : Cell → Mode → Category} {layer : Cell → Layer}
+  {u : Layer → Category → ℝ} {allowed : Cell → Prop} {n : DegreeSix.GeneralPopulation.Population Mode Category}
+  {β : DegreeSix.GeneralPopulation.Weights Cell} {s : ℝ},
+  DegreeSix.GeneralPopulation.Feasible incidence layer u allowed n β →
+    0 ≤ s → DegreeSix.GeneralPopulation.Feasible incidence layer u allowed (s • n) (s • β)
+'DegreeSix.GeneralPopulation.feasible_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.certificate_mix : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell]
+  {incidence : Cell → Mode → Category} {layer : Cell → Layer} {u : Layer → Category → ℝ} {allowed : Cell → Prop}
+  {horizon : ℝ} {δ : Category → ℝ} {n m : DegreeSix.GeneralPopulation.Population Mode Category} {R S a : ℝ},
+  DegreeSix.GeneralPopulation.Certificate incidence layer u allowed horizon δ n R →
+    DegreeSix.GeneralPopulation.Certificate incidence layer u allowed horizon δ m S →
+      0 ≤ a →
+        a ≤ 1 →
+          DegreeSix.GeneralPopulation.Certificate incidence layer u allowed horizon δ
+            (DegreeSix.GeneralPopulation.mixPopulation a n m) ((1 - a) * R + a * S)
+'DegreeSix.GeneralPopulation.certificate_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.certificate_smul : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell]
+  {incidence : Cell → Mode → Category} {layer : Cell → Layer} {u : Layer → Category → ℝ} {allowed : Cell → Prop}
+  {horizon : ℝ} {δ : Category → ℝ} {n : DegreeSix.GeneralPopulation.Population Mode Category} {R s : ℝ},
+  DegreeSix.GeneralPopulation.Certificate incidence layer u allowed horizon δ n R →
+    0 ≤ s → DegreeSix.GeneralPopulation.Certificate incidence layer u allowed horizon δ (s • n) (s * R)
+'DegreeSix.GeneralPopulation.certificate_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.certificate_nonneg : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell]
+  {incidence : Cell → Mode → Category} {layer : Cell → Layer} {u : Layer → Category → ℝ} {allowed : Cell → Prop}
+  {horizon : ℝ} {δ : Category → ℝ} {n : DegreeSix.GeneralPopulation.Population Mode Category} {R : ℝ},
+  DegreeSix.GeneralPopulation.Certificate incidence layer u allowed horizon δ n R → 0 ≤ R
+'DegreeSix.GeneralPopulation.certificate_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.certificate_mono : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell]
+  {incidence : Cell → Mode → Category} {layer : Cell → Layer} {u : Layer → Category → ℝ} {allowed : Cell → Prop}
+  {horizon : ℝ} {δ : Category → ℝ} {n : DegreeSix.GeneralPopulation.Population Mode Category} {R S : ℝ},
+  DegreeSix.GeneralPopulation.Certificate incidence layer u allowed horizon δ n R →
+    R ≤ S → DegreeSix.GeneralPopulation.Certificate incidence layer u allowed horizon δ n S
+'DegreeSix.GeneralPopulation.certificate_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.certificate_smul_iff : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell]
+  {incidence : Cell → Mode → Category} {layer : Cell → Layer} {u : Layer → Category → ℝ} {allowed : Cell → Prop}
+  {horizon : ℝ} {δ : Category → ℝ} {n : DegreeSix.GeneralPopulation.Population Mode Category} {R s : ℝ},
+  0 < s →
+    (DegreeSix.GeneralPopulation.Certificate incidence layer u allowed horizon δ (s • n) (s * R) ↔
+      DegreeSix.GeneralPopulation.Certificate incidence layer u allowed horizon δ n R)
+'DegreeSix.GeneralPopulation.certificate_smul_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.transfer_rational : ∀ {M : Type u_1} {C : Type u_2} [inst : DecidableEq M]
+  {H : M → ℕ} {s t : M} {n : DegreeSix.GeneralPopulation.Balancing.Population M C},
+  DegreeSix.GeneralPopulation.Dilation.Rational n →
+    DegreeSix.GeneralPopulation.Dilation.Rational (DegreeSix.GeneralPopulation.Balancing.transferPopulation H s t n)
+'DegreeSix.GeneralPopulation.Balancing.transfer_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.transfer_nonnegative : ∀ {M : Type u_1} {C : Type u_2} [inst : DecidableEq M]
+  {H : M → ℕ} {s t : M} {n : DegreeSix.GeneralPopulation.Balancing.Population M C},
+  H t + 2 ≤ H s →
+    DegreeSix.GeneralPopulation.Dilation.Nonnegative n →
+      DegreeSix.GeneralPopulation.Dilation.Nonnegative
+        (DegreeSix.GeneralPopulation.Balancing.transferPopulation H s t n)
+'DegreeSix.GeneralPopulation.Balancing.transfer_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.transfer_category_total : ∀ {M : Type u_1} {C : Type u_2} [inst : Fintype M]
+  [inst_1 : DecidableEq M] (H : M → ℕ) (s t : M) (n : DegreeSix.GeneralPopulation.Balancing.Population M C) (c : C),
+  ∑ r, DegreeSix.GeneralPopulation.Balancing.transferPopulation H s t n r c = ∑ r, n r c
+'DegreeSix.GeneralPopulation.Balancing.transfer_category_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.transfer_common_moment : ∀ {M : Type u_1} {C : Type u_2} [inst : DecidableEq M]
+  [inst_1 : Fintype C] (w : C → ℝ) (H : M → ℕ) (s t : M) (n : DegreeSix.GeneralPopulation.Balancing.Population M C)
+  (z : ℝ),
+  (∀ (r : M), DegreeSix.GeneralPopulation.Balancing.moment w n r = z) →
+    ∀ (r : M),
+      DegreeSix.GeneralPopulation.Balancing.moment w (DegreeSix.GeneralPopulation.Balancing.transferPopulation H s t n)
+          r =
+        z
+'DegreeSix.GeneralPopulation.Balancing.transfer_common_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.moves_rational : ∀ {M : Type u_1} {C : Type u_2} [inst : DecidableEq M]
+  {H K : M → ℕ} {n p : DegreeSix.GeneralPopulation.Balancing.Population M C},
+  DegreeSix.GeneralPopulation.Balancing.Moves H n K p →
+    DegreeSix.GeneralPopulation.Dilation.Rational n → DegreeSix.GeneralPopulation.Dilation.Rational p
+'DegreeSix.GeneralPopulation.Balancing.moves_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.moves_nonnegative : ∀ {M : Type u_1} {C : Type u_2} [inst : DecidableEq M]
+  {H K : M → ℕ} {n p : DegreeSix.GeneralPopulation.Balancing.Population M C},
+  DegreeSix.GeneralPopulation.Balancing.Moves H n K p →
+    DegreeSix.GeneralPopulation.Dilation.Nonnegative n → DegreeSix.GeneralPopulation.Dilation.Nonnegative p
+'DegreeSix.GeneralPopulation.Balancing.moves_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.moves_category_total : ∀ {M : Type u_1} {C : Type u_2} [inst : Fintype M]
+  [inst_1 : DecidableEq M] {H K : M → ℕ} {n p : DegreeSix.GeneralPopulation.Balancing.Population M C},
+  DegreeSix.GeneralPopulation.Balancing.Moves H n K p → ∀ (c : C), ∑ r, p r c = ∑ r, n r c
+'DegreeSix.GeneralPopulation.Balancing.moves_category_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.moves_common_moment : ∀ {M : Type u_1} {C : Type u_2} [inst : DecidableEq M]
+  [inst_1 : Fintype C] (w : C → ℝ) {H K : M → ℕ} {n p : DegreeSix.GeneralPopulation.Balancing.Population M C},
+  DegreeSix.GeneralPopulation.Balancing.Moves H n K p →
+    ∀ (z : ℝ),
+      (∀ (r : M), DegreeSix.GeneralPopulation.Balancing.moment w n r = z) →
+        ∀ (r : M), DegreeSix.GeneralPopulation.Balancing.moment w p r = z
+'DegreeSix.GeneralPopulation.Balancing.moves_common_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.moves_global_moment : ∀ {M : Type u_1} {C : Type u_2} [inst : Fintype M]
+  [inst_1 : DecidableEq M] [inst_2 : Fintype C] (w : C → ℝ) {H K : M → ℕ}
+  {n p : DegreeSix.GeneralPopulation.Balancing.Population M C},
+  DegreeSix.GeneralPopulation.Balancing.Moves H n K p →
+    ∑ r, DegreeSix.GeneralPopulation.Balancing.moment w p r = ∑ r, DegreeSix.GeneralPopulation.Balancing.moment w n r
+'DegreeSix.GeneralPopulation.Balancing.moves_global_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.exists_balanced_invariants : ∀ {M : Type u_1} {C : Type u_2} [inst : Fintype M]
+  [inst_1 : DecidableEq M] [inst_2 : Fintype C] (w : C → ℝ) (H : M → ℕ)
+  (n : DegreeSix.GeneralPopulation.Balancing.Population M C),
+  (∀ (r : M), DegreeSix.GeneralPopulation.Balancing.moment w n r = ↑(H r)) →
+    DegreeSix.GeneralPopulation.Dilation.Rational n →
+      DegreeSix.GeneralPopulation.Dilation.Nonnegative n →
+        ∃ K p,
+          DegreeSix.GeneralPopulation.Balancing.Moves H n K p ∧
+            (∀ (s t : M), K s ≤ K t + 1) ∧
+              (∀ (r : M), DegreeSix.GeneralPopulation.Balancing.moment w p r = ↑(K r)) ∧
+                ∑ r, K r = ∑ r, H r ∧
+                  DegreeSix.GeneralPopulation.Dilation.Rational p ∧
+                    DegreeSix.GeneralPopulation.Dilation.Nonnegative p ∧
+                      (∀ (c : C), ∑ r, p r c = ∑ r, n r c) ∧
+                        ∀ (v : C → ℝ) (z : ℝ),
+                          (∀ (r : M), DegreeSix.GeneralPopulation.Balancing.moment v n r = z) →
+                            ∀ (r : M), DegreeSix.GeneralPopulation.Balancing.moment v p r = z
+'DegreeSix.GeneralPopulation.Balancing.exists_balanced_invariants' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.high_mark_real_sum : ∀ {T : ℕ},
+  0 < T → ∀ (J : ℕ), ∑ t, ↑(DegreeSix.GeneralPopulation.Canonical.highMark T J t) = ↑J
+'DegreeSix.GeneralPopulation.Canonical.high_mark_real_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.canonical_row_quadratic_sum : ∀ {T l r K J : ℕ} (fL fH : ℝ) (t : Fin T),
+  DegreeSix.GeneralPopulation.Canonical.highMark T J t ≤ r →
+    DegreeSix.GeneralPopulation.Canonical.highMark T J t ≤ K →
+      K - DegreeSix.GeneralPopulation.Canonical.highMark T J t ≤ l →
+        ∑ c,
+            ↑(DegreeSix.GeneralPopulation.Canonical.categoryCount T l r K J t c) *
+              DegreeSix.GeneralPopulation.Canonical.categoryCharge fL fH c ^ 2 =
+          ↑l * fL ^ 2 + ↑r * fH ^ 2 + (↑K - ↑(DegreeSix.GeneralPopulation.Canonical.highMark T J t)) * (1 - 2 * fL) +
+            ↑(DegreeSix.GeneralPopulation.Canonical.highMark T J t) * (1 - 2 * fH)
+'DegreeSix.GeneralPopulation.Canonical.canonical_row_quadratic_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.canonical_quadratic_sum : ∀ {T l r K J : ℕ} {fL fH : ℝ},
+  0 < T →
+    0 ≤ fL ∧ fL < 1 →
+      0 ≤ fH ∧ fH < 1 →
+        ↑K = ↑l * fL + ↑r * fH →
+          ↑J = ↑T * ↑r * fH →
+            ∑ t,
+                ∑ c,
+                  ↑(DegreeSix.GeneralPopulation.Canonical.categoryCount T l r K J t c) *
+                    DegreeSix.GeneralPopulation.Canonical.categoryCharge fL fH c ^ 2 =
+              ↑T * (↑l * fL * (1 - fL) + ↑r * fH * (1 - fH))
+'DegreeSix.GeneralPopulation.Canonical.canonical_quadratic_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.exists_canonical_partition : ∀ {T l r K J : ℕ} {fL fH : ℝ},
+  0 < T →
+    0 ≤ fL ∧ fL < 1 →
+      0 ≤ fH ∧ fH < 1 →
+        ↑K = ↑l * fL + ↑r * fH →
+          ↑J = ↑T * ↑r * fH →
+            ∃ g,
+              ∀ (t : Fin T) (c : Fin 4),
+                DegreeSix.Partitions.count (g t) c =
+                  ↑(DegreeSix.GeneralPopulation.Canonical.categoryCount T l r K J t c)
+'DegreeSix.GeneralPopulation.Canonical.exists_canonical_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.labeled_canonical_quadratic_sum : ∀ {T l r K J : ℕ} {fL fH : ℝ},
+  0 < T →
+    0 ≤ fL ∧ fL < 1 →
+      0 ≤ fH ∧ fH < 1 →
+        ↑K = ↑l * fL + ↑r * fH →
+          ↑J = ↑T * ↑r * fH →
+            ∀ (g : Fin T → Fin (l + r) → Fin 4),
+              (∀ (t : Fin T) (c : Fin 4),
+                  DegreeSix.Partitions.count (g t) c =
+                    ↑(DegreeSix.GeneralPopulation.Canonical.categoryCount T l r K J t c)) →
+                ∑ t, ∑ i, DegreeSix.GeneralPopulation.Canonical.categoryCharge fL fH (g t i) ^ 2 =
+                  ↑T * (↑l * fL * (1 - fL) + ↑r * fH * (1 - fH))
+'DegreeSix.GeneralPopulation.Canonical.labeled_canonical_quadratic_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Canonical.exists_canonical_profile : ∀ {T l r K J : ℕ} {fL fH : ℝ},
+  0 < T →
+    0 ≤ fL ∧ fL < 1 →
+      0 ≤ fH ∧ fH < 1 →
+        ↑K = ↑l * fL + ↑r * fH →
+          ↑J = ↑T * ↑r * fH →
+            ∃ g,
+              (∀ (t : Fin T) (c : Fin 4),
+                  DegreeSix.Partitions.count (g t) c =
+                    ↑(DegreeSix.GeneralPopulation.Canonical.categoryCount T l r K J t c)) ∧
+                (∀ (t : Fin T), ∑ i, DegreeSix.GeneralPopulation.Canonical.categoryCharge fL fH (g t i) = 0) ∧
+                  ∑ t, ∑ i, DegreeSix.GeneralPopulation.Canonical.categoryCharge fL fH (g t i) ^ 2 =
+                    ↑T * (↑l * fL * (1 - fL) + ↑r * fH * (1 - fH))
+'DegreeSix.GeneralPopulation.Canonical.exists_canonical_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.margin_permutation : ∀ {M : Type u_1} {C : Type u_2} {L : Type u_3} [inst : Fintype M]
+  [inst_1 : DecidableEq M] [inst_2 : Fintype C] [inst_3 : Fintype L] (π : M ≃ M)
+  (β : DegreeSix.GeneralPopulation.Weights (L × (M → C))) (l : L) (t : M) (c : C),
+  DegreeSix.GeneralPopulation.margin Prod.snd Prod.fst (DegreeSix.GeneralPopulation.permWeights π β) l t c =
+    DegreeSix.GeneralPopulation.margin Prod.snd Prod.fst β l (π t) c
+'DegreeSix.GeneralPopulation.margin_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.objective_permutation : ∀ {M : Type u_1} {C : Type u_2} {L : Type u_3} [inst : Fintype M]
+  [inst_1 : DecidableEq M] [inst_2 : Fintype C] [inst_3 : Fintype L] (π : M ≃ M) (horizon : ℝ) (δ : C → ℝ)
+  (n : DegreeSix.GeneralPopulation.Population M C) (β : DegreeSix.GeneralPopulation.Weights (L × (M → C)))
+  (x : DegreeSix.GeneralPopulation.Population M C),
+  DegreeSix.GeneralPopulation.objective Prod.snd horizon δ (DegreeSix.GeneralPopulation.permPopulation π n)
+      (DegreeSix.GeneralPopulation.permWeights π β) x =
+    DegreeSix.GeneralPopulation.objective Prod.snd horizon δ n β (DegreeSix.GeneralPopulation.permPopulation π.symm x)
+'DegreeSix.GeneralPopulation.objective_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.feasible_permutation : ∀ {M : Type u_1} {C : Type u_2} {L : Type u_3} [inst : Fintype M]
+  [inst_1 : DecidableEq M] [inst_2 : Fintype C] [inst_3 : Fintype L] (π : M ≃ M) {u : L → C → ℝ}
+  {allowed : L × (M → C) → Prop} {n : DegreeSix.GeneralPopulation.Population M C}
+  {β : DegreeSix.GeneralPopulation.Weights (L × (M → C))},
+  DegreeSix.GeneralPopulation.Feasible Prod.snd Prod.fst u allowed n β →
+    (∀ (e : L × (M → C)), allowed ((DegreeSix.GeneralPopulation.cellPermutation π.symm) e) ↔ allowed e) →
+      DegreeSix.GeneralPopulation.Feasible Prod.snd Prod.fst u allowed (DegreeSix.GeneralPopulation.permPopulation π n)
+        (DegreeSix.GeneralPopulation.permWeights π β)
+'DegreeSix.GeneralPopulation.feasible_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.certificate_permutation : ∀ {M : Type u_1} {C : Type u_2} {L : Type u_3} [inst : Fintype M]
+  [inst_1 : DecidableEq M] [inst_2 : Fintype C] [inst_3 : Fintype L] (π : M ≃ M) {u : L → C → ℝ}
+  {allowed : L × (M → C) → Prop} {horizon : ℝ} {δ : C → ℝ} {n : DegreeSix.GeneralPopulation.Population M C} {R : ℝ},
+  DegreeSix.GeneralPopulation.Certificate Prod.snd Prod.fst u allowed horizon δ n R →
+    (∀ (e : L × (M → C)), allowed ((DegreeSix.GeneralPopulation.cellPermutation π.symm) e) ↔ allowed e) →
+      DegreeSix.GeneralPopulation.Certificate Prod.snd Prod.fst u allowed horizon δ
+        (DegreeSix.GeneralPopulation.permPopulation π n) R
+'DegreeSix.GeneralPopulation.certificate_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.partial_energy_nonneg : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell]
+  (incidence : Cell → Mode → Category) (layer : Cell → Layer) (u : Layer → Category → ℝ) (allowed : Cell → Prop)
+  (horizon : ℝ) (δ : Category → ℝ) (n : DegreeSix.GeneralPopulation.Population Mode Category),
+  0 ≤ DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ n
+'DegreeSix.GeneralPopulation.partial_energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.partial_energy_ne_bot : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell]
+  (incidence : Cell → Mode → Category) (layer : Cell → Layer) (u : Layer → Category → ℝ) (allowed : Cell → Prop)
+  (horizon : ℝ) (δ : Category → ℝ) (n : DegreeSix.GeneralPopulation.Population Mode Category),
+  DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ n ≠ ⊥
+'DegreeSix.GeneralPopulation.partial_energy_ne_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.partial_energy_le_of_feasible : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell]
+  {incidence : Cell → Mode → Category} {layer : Cell → Layer} {u : Layer → Category → ℝ} {allowed : Cell → Prop}
+  {horizon : ℝ} {δ : Category → ℝ} {n : DegreeSix.GeneralPopulation.Population Mode Category}
+  {β : DegreeSix.GeneralPopulation.Weights Cell},
+  DegreeSix.GeneralPopulation.Feasible incidence layer u allowed n β →
+    DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ n ≤
+      DegreeSix.GeneralPopulation.energy incidence horizon δ n β
+'DegreeSix.GeneralPopulation.partial_energy_le_of_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.partial_energy_le_of_certificate : ∀ {Mode : Type u_1} {Category : Type u_2}
+  {Cell : Type u_3} {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell]
+  {incidence : Cell → Mode → Category} {layer : Cell → Layer} {u : Layer → Category → ℝ} {allowed : Cell → Prop}
+  {horizon : ℝ} {δ : Category → ℝ} {n : DegreeSix.GeneralPopulation.Population Mode Category} {R : ℝ},
+  DegreeSix.GeneralPopulation.Certificate incidence layer u allowed horizon δ n R →
+    DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ n ≤ ↑R
+'DegreeSix.GeneralPopulation.partial_energy_le_of_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.partial_energy_lt_iff : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell]
+  (incidence : Cell → Mode → Category) (layer : Cell → Layer) (u : Layer → Category → ℝ) (allowed : Cell → Prop)
+  (horizon : ℝ) (δ : Category → ℝ) (n : DegreeSix.GeneralPopulation.Population Mode Category) (R : EReal),
+  DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ n < R ↔
+    ∃ β,
+      DegreeSix.GeneralPopulation.Feasible incidence layer u allowed n β ∧
+        DegreeSix.GeneralPopulation.energy incidence horizon δ n β < R
+'DegreeSix.GeneralPopulation.partial_energy_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.certificate_of_partial_energy_lt : ∀ {Mode : Type u_1} {Category : Type u_2}
+  {Cell : Type u_3} {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell]
+  {incidence : Cell → Mode → Category} {layer : Cell → Layer} {u : Layer → Category → ℝ} {allowed : Cell → Prop}
+  {horizon : ℝ} {δ : Category → ℝ} {n : DegreeSix.GeneralPopulation.Population Mode Category} {R : ℝ},
+  DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ n < ↑R →
+    DegreeSix.GeneralPopulation.Certificate incidence layer u allowed horizon δ n R
+'DegreeSix.GeneralPopulation.certificate_of_partial_energy_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.partial_energy_ne_top_iff : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell]
+  (incidence : Cell → Mode → Category) (layer : Cell → Layer) (u : Layer → Category → ℝ) (allowed : Cell → Prop)
+  (horizon : ℝ) (δ : Category → ℝ) (n : DegreeSix.GeneralPopulation.Population Mode Category),
+  DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ n ≠ ⊤ ↔
+    ∃ R, DegreeSix.GeneralPopulation.Certificate incidence layer u allowed horizon δ n R
+'DegreeSix.GeneralPopulation.partial_energy_ne_top_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.partial_energy_eq_top_iff : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell]
+  (incidence : Cell → Mode → Category) (layer : Cell → Layer) (u : Layer → Category → ℝ) (allowed : Cell → Prop)
+  (horizon : ℝ) (δ : Category → ℝ) (n : DegreeSix.GeneralPopulation.Population Mode Category),
+  DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ n = ⊤ ↔
+    ¬∃ R, DegreeSix.GeneralPopulation.Certificate incidence layer u allowed horizon δ n R
+'DegreeSix.GeneralPopulation.partial_energy_eq_top_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.partial_energy_le_iff_approx : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell]
+  (incidence : Cell → Mode → Category) (layer : Cell → Layer) (u : Layer → Category → ℝ) (allowed : Cell → Prop)
+  (horizon : ℝ) (δ : Category → ℝ) (n : DegreeSix.GeneralPopulation.Population Mode Category) (R : ℝ),
+  DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ n ≤ ↑R ↔
+    ∀ (ε : ℝ), 0 < ε → DegreeSix.GeneralPopulation.Certificate incidence layer u allowed horizon δ n (R + ε)
+'DegreeSix.GeneralPopulation.partial_energy_le_iff_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.partial_energy_mix_le_finite : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell]
+  {incidence : Cell → Mode → Category} {layer : Cell → Layer} {u : Layer → Category → ℝ} {allowed : Cell → Prop}
+  {horizon : ℝ} {δ : Category → ℝ} (n m : DegreeSix.GeneralPopulation.Population Mode Category) {a : ℝ},
+  0 ≤ a →
+    a ≤ 1 →
+      DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ n ≠ ⊤ →
+        DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ m ≠ ⊤ →
+          DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ
+              (DegreeSix.GeneralPopulation.mixPopulation a n m) ≤
+            ↑(1 - a) * DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ n +
+              ↑a * DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ m
+'DegreeSix.GeneralPopulation.partial_energy_mix_le_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.partial_energy_mix_le : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell]
+  {incidence : Cell → Mode → Category} {layer : Cell → Layer} {u : Layer → Category → ℝ} {allowed : Cell → Prop}
+  {horizon : ℝ} {δ : Category → ℝ} (n m : DegreeSix.GeneralPopulation.Population Mode Category) {a : ℝ},
+  0 ≤ a →
+    a ≤ 1 →
+      DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ
+          (DegreeSix.GeneralPopulation.mixPopulation a n m) ≤
+        ↑(1 - a) * DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ n +
+          ↑a * DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ m
+'DegreeSix.GeneralPopulation.partial_energy_mix_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.partial_energy_zero_data : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell]
+  (incidence : Cell → Mode → Category) (layer : Cell → Layer) (u : Layer → Category → ℝ) (allowed : Cell → Prop)
+  (horizon : ℝ) (δ : Category → ℝ), DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ 0 = 0
+'DegreeSix.GeneralPopulation.partial_energy_zero_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.partial_energy_smul_le : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell]
+  {incidence : Cell → Mode → Category} {layer : Cell → Layer} {u : Layer → Category → ℝ} {allowed : Cell → Prop}
+  {horizon : ℝ} {δ : Category → ℝ} (n : DegreeSix.GeneralPopulation.Population Mode Category) {s : ℝ},
+  0 ≤ s →
+    DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ (s • n) ≤
+      ↑s * DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ n
+'DegreeSix.GeneralPopulation.partial_energy_smul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.partial_energy_smul : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell]
+  {incidence : Cell → Mode → Category} {layer : Cell → Layer} {u : Layer → Category → ℝ} {allowed : Cell → Prop}
+  {horizon : ℝ} {δ : Category → ℝ} (n : DegreeSix.GeneralPopulation.Population Mode Category) {s : ℝ},
+  0 ≤ s →
+    DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ (s • n) =
+      ↑s * DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ n
+'DegreeSix.GeneralPopulation.partial_energy_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Product.uniform_denominator_pos : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Category : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : DecidableEq Category]
+  (g : Mode → Label → Category) (a : Mode → Label), 0 < ∏ t, DegreeSix.Partitions.count (g t) (g t (a t))
+'DegreeSix.GeneralPopulation.Product.uniform_denominator_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Product.uniform_nonneg : ∀ {Mode : Type u_1} {Label : Type u_2} {Category : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : DecidableEq Category]
+  (g : Mode → Label → Category) {β : Layer × (Mode → Category) → ℝ},
+  (∀ (z : Layer × (Mode → Category)), 0 ≤ β z) →
+    ∀ (z : Layer × (Mode → Label)), 0 ≤ DegreeSix.GeneralPopulation.Product.uniformLift g β z
+'DegreeSix.GeneralPopulation.Product.uniform_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Product.fiber_product : ∀ {Mode : Type u_1} {Label : Type u_2} {Category : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : DecidableEq Mode] [inst_3 : DecidableEq Category]
+  (g : Mode → Label → Category) (e : Mode → Category) (f : Mode → Label → ℝ),
+  (∑ a, if DegreeSix.GeneralPopulation.Product.categoryMap g a = e then ∏ t, f t (a t) else 0) =
+    ∏ t, ∑ i ∈ DegreeSix.Partitions.fiber (g t) (e t), f t i
+'DegreeSix.GeneralPopulation.Product.fiber_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Product.uniform_product_fiber : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Category : Type u_3} {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : DecidableEq Mode]
+  [inst_3 : DecidableEq Category] (g : Mode → Label → Category) (β : Layer × (Mode → Category) → ℝ) (l : Layer)
+  (e : Mode → Category) (p : Mode → Label → ℝ),
+  (∑ a,
+      if DegreeSix.GeneralPopulation.Product.categoryMap g a = e then
+        DegreeSix.GeneralPopulation.Product.uniformLift g β (l, a) * ∏ t, p t (a t)
+      else 0) =
+    β (l, e) * ∏ t, DegreeSix.Partitions.average (g t) (p t) (e t)
+'DegreeSix.GeneralPopulation.Product.uniform_product_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Product.uniform_product_test : ∀ {Mode : Type u_1} {Label : Type u_2} {Category : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category]
+  [inst_3 : DecidableEq Mode] [inst_4 : DecidableEq Category] (g : Mode → Label → Category)
+  (β : Layer × (Mode → Category) → ℝ) (l : Layer) (p : Mode → Label → ℝ),
+  ∑ a, DegreeSix.GeneralPopulation.Product.uniformLift g β (l, a) * ∏ t, p t (a t) =
+    ∑ e, β (l, e) * ∏ t, DegreeSix.Partitions.average (g t) (p t) (e t)
+'DegreeSix.GeneralPopulation.Product.uniform_product_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Product.aggregate_uniform : ∀ {Mode : Type u_1} {Label : Type u_2} {Category : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : DecidableEq Mode]
+  [inst_3 : DecidableEq Category] (g : Mode → Label → Category) {β : Layer × (Mode → Category) → ℝ},
+  DegreeSix.GeneralPopulation.Product.Supported g β →
+    DegreeSix.GeneralPopulation.Product.aggregate g (DegreeSix.GeneralPopulation.Product.uniformLift g β) = β
+'DegreeSix.GeneralPopulation.Product.aggregate_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.IG.low_size_pos : ∀ {m r : ℕ}, r < m → 0 < DegreeSix.GeneralPopulation.IG.lowSize m r
+'DegreeSix.GeneralPopulation.IG.low_size_pos' depends on axioms: [propext]
+@DegreeSix.GeneralPopulation.IG.low_size_real : ∀ {m r : ℕ},
+  r < m → ↑(DegreeSix.GeneralPopulation.IG.lowSize m r) = ↑m - ↑r
+'DegreeSix.GeneralPopulation.IG.low_size_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.IG.layer_index_lt : ∀ {m T r : ℕ},
+  0 < m → 0 < T → r < m → DegreeSix.GeneralPopulation.IG.layerIndex m T r < T
+'DegreeSix.GeneralPopulation.IG.layer_index_lt' depends on axioms: [propext]
+@DegreeSix.GeneralPopulation.IG.layer_remainder_lt : ∀ {m T r : ℕ},
+  0 < m → DegreeSix.GeneralPopulation.IG.layerRemainder m T r < m
+'DegreeSix.GeneralPopulation.IG.layer_remainder_lt' does not depend on any axioms
+DegreeSix.GeneralPopulation.IG.layer_division : ∀ (m T r : ℕ),
+  T * r = DegreeSix.GeneralPopulation.IG.layerIndex m T r * m + DegreeSix.GeneralPopulation.IG.layerRemainder m T r
+'DegreeSix.GeneralPopulation.IG.layer_division' depends on axioms: [propext]
+DegreeSix.GeneralPopulation.IG.layer_division_real : ∀ (m T r : ℕ),
+  ↑T * ↑r =
+    ↑(DegreeSix.GeneralPopulation.IG.layerIndex m T r) * ↑m + ↑(DegreeSix.GeneralPopulation.IG.layerRemainder m T r)
+'DegreeSix.GeneralPopulation.IG.layer_division_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.IG.layer_slopes_nonnegative : ∀ {m T r : ℕ},
+  0 < m →
+    0 < T →
+      0 < r →
+        r < m →
+          0 ≤ DegreeSix.GeneralPopulation.IG.lowSlope0 m T r ∧
+            0 ≤ DegreeSix.GeneralPopulation.IG.highSlope0 m T r ∧
+              0 ≤ DegreeSix.GeneralPopulation.IG.lowSlope1 m T r ∧ 0 ≤ DegreeSix.GeneralPopulation.IG.highSlope1 m T r
+'DegreeSix.GeneralPopulation.IG.layer_slopes_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.IG.low_slopes_sum : ∀ {m T r : ℕ},
+  0 < T → r < m → DegreeSix.GeneralPopulation.IG.lowSlope0 m T r + DegreeSix.GeneralPopulation.IG.lowSlope1 m T r = 1
+'DegreeSix.GeneralPopulation.IG.low_slopes_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.IG.high_slopes_sum : ∀ {m T r : ℕ},
+  0 < T → 0 < r → DegreeSix.GeneralPopulation.IG.highSlope0 m T r + DegreeSix.GeneralPopulation.IG.highSlope1 m T r = 1
+'DegreeSix.GeneralPopulation.IG.high_slopes_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.IG.lower_layer_mass : ∀ {m T r : ℕ},
+  0 < T →
+    0 < r →
+      r < m →
+        ↑(DegreeSix.GeneralPopulation.IG.lowSize m r) * DegreeSix.GeneralPopulation.IG.lowSlope0 m T r +
+            ↑r * DegreeSix.GeneralPopulation.IG.highSlope0 m T r =
+          ↑m - ↑(DegreeSix.GeneralPopulation.IG.layerRemainder m T r)
+'DegreeSix.GeneralPopulation.IG.lower_layer_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.IG.upper_layer_mass : ∀ {m T r : ℕ},
+  0 < T →
+    0 < r →
+      r < m →
+        ↑(DegreeSix.GeneralPopulation.IG.lowSize m r) * DegreeSix.GeneralPopulation.IG.lowSlope1 m T r +
+            ↑r * DegreeSix.GeneralPopulation.IG.highSlope1 m T r =
+          ↑(DegreeSix.GeneralPopulation.IG.layerRemainder m T r)
+'DegreeSix.GeneralPopulation.IG.upper_layer_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.IG.layer_slopes_unit_interval : ∀ {m T r : ℕ},
+  0 < m →
+    0 < T →
+      0 < r →
+        r < m →
+          DegreeSix.GeneralPopulation.IG.lowSlope0 m T r ∈ Set.Icc 0 1 ∧
+            DegreeSix.GeneralPopulation.IG.highSlope0 m T r ∈ Set.Icc 0 1 ∧
+              DegreeSix.GeneralPopulation.IG.lowSlope1 m T r ∈ Set.Icc 0 1 ∧
+                DegreeSix.GeneralPopulation.IG.highSlope1 m T r ∈ Set.Icc 0 1
+'DegreeSix.GeneralPopulation.IG.layer_slopes_unit_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.IG.zero_remainder_slopes : ∀ {m T r : ℕ},
+  0 < T →
+    0 < r →
+      r < m →
+        DegreeSix.GeneralPopulation.IG.layerRemainder m T r = 0 →
+          DegreeSix.GeneralPopulation.IG.lowSlope0 m T r = 1 ∧
+            DegreeSix.GeneralPopulation.IG.highSlope0 m T r = 1 ∧
+              DegreeSix.GeneralPopulation.IG.lowSlope1 m T r = 0 ∧ DegreeSix.GeneralPopulation.IG.highSlope1 m T r = 0
+'DegreeSix.GeneralPopulation.IG.zero_remainder_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.IG.zero_index_high_lower_slope : ∀ {m T r : ℕ},
+  DegreeSix.GeneralPopulation.IG.layerIndex m T r = 0 → DegreeSix.GeneralPopulation.IG.highSlope0 m T r = 0
+'DegreeSix.GeneralPopulation.IG.zero_index_high_lower_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.IG.last_index_low_upper_slope : ∀ {m T r : ℕ},
+  0 < T → DegreeSix.GeneralPopulation.IG.layerIndex m T r = T - 1 → DegreeSix.GeneralPopulation.IG.lowSlope1 m T r = 0
+'DegreeSix.GeneralPopulation.IG.last_index_low_upper_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.IG.side_slope_unit_interval : ∀ {m T r : ℕ},
+  0 < m →
+    0 < T →
+      0 < r → r < m → ∀ (layer side : Fin 2), DegreeSix.GeneralPopulation.IG.sideSlope m T r layer side ∈ Set.Icc 0 1
+'DegreeSix.GeneralPopulation.IG.side_slope_unit_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.IG.side_slopes_sum : ∀ {m T r : ℕ},
+  0 < T →
+    0 < r →
+      r < m →
+        ∀ (side : Fin 2),
+          DegreeSix.GeneralPopulation.IG.sideSlope m T r 0 side +
+              DegreeSix.GeneralPopulation.IG.sideSlope m T r 1 side =
+            1
+'DegreeSix.GeneralPopulation.IG.side_slopes_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralPopulation.IG.ig_layer_slopes : ∀ (m T r : ℕ),
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          0 < DegreeSix.GeneralPopulation.IG.lowSize m r ∧
+            DegreeSix.GeneralPopulation.IG.layerIndex m T r < T ∧
+              DegreeSix.GeneralPopulation.IG.layerRemainder m T r < m ∧
+                T * r =
+                    DegreeSix.GeneralPopulation.IG.layerIndex m T r * m +
+                      DegreeSix.GeneralPopulation.IG.layerRemainder m T r ∧
+                  (∀ (layer side : Fin 2), DegreeSix.GeneralPopulation.IG.sideSlope m T r layer side ∈ Set.Icc 0 1) ∧
+                    (∀ (side : Fin 2),
+                        DegreeSix.GeneralPopulation.IG.sideSlope m T r 0 side +
+                            DegreeSix.GeneralPopulation.IG.sideSlope m T r 1 side =
+                          1) ∧
+                      ↑(DegreeSix.GeneralPopulation.IG.lowSize m r) * DegreeSix.GeneralPopulation.IG.lowSlope0 m T r +
+                            ↑r * DegreeSix.GeneralPopulation.IG.highSlope0 m T r =
+                          ↑m - ↑(DegreeSix.GeneralPopulation.IG.layerRemainder m T r) ∧
+                        ↑(DegreeSix.GeneralPopulation.IG.lowSize m r) * DegreeSix.GeneralPopulation.IG.lowSlope1 m T r +
+                            ↑r * DegreeSix.GeneralPopulation.IG.highSlope1 m T r =
+                          ↑(DegreeSix.GeneralPopulation.IG.layerRemainder m T r)
+'DegreeSix.GeneralPopulation.IG.ig_layer_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.partial_energy_le_of_certificate_transport : ∀ {SourceMode : Type u_1}
+  {SourceCategory : Type u_2} {SourceCell : Type u_3} {SourceLayer : Type u_4} {TargetMode : Type u_5}
+  {TargetCategory : Type u_6} {TargetCell : Type u_7} {TargetLayer : Type u_8} [inst : Fintype SourceMode]
+  [inst_1 : Fintype SourceCategory] [inst_2 : Fintype SourceCell] [inst_3 : Fintype TargetMode]
+  [inst_4 : Fintype TargetCategory] [inst_5 : Fintype TargetCell]
+  {sourceIncidence : SourceCell → SourceMode → SourceCategory} {sourceLayer : SourceCell → SourceLayer}
+  {sourceU : SourceLayer → SourceCategory → ℝ} {sourceAllowed : SourceCell → Prop} {sourceHorizon : ℝ}
+  {sourceCharge : SourceCategory → ℝ} {n : DegreeSix.GeneralPopulation.Population SourceMode SourceCategory}
+  {targetIncidence : TargetCell → TargetMode → TargetCategory} {targetLayer : TargetCell → TargetLayer}
+  {targetU : TargetLayer → TargetCategory → ℝ} {targetAllowed : TargetCell → Prop} {targetHorizon : ℝ}
+  {targetCharge : TargetCategory → ℝ} {m : DegreeSix.GeneralPopulation.Population TargetMode TargetCategory},
+  (∀ (R : ℝ),
+      DegreeSix.GeneralPopulation.Certificate sourceIncidence sourceLayer sourceU sourceAllowed sourceHorizon
+          sourceCharge n R →
+        DegreeSix.GeneralPopulation.Certificate targetIncidence targetLayer targetU targetAllowed targetHorizon
+          targetCharge m R) →
+    DegreeSix.GeneralPopulation.partialEnergy targetIncidence targetLayer targetU targetAllowed targetHorizon
+        targetCharge m ≤
+      DegreeSix.GeneralPopulation.partialEnergy sourceIncidence sourceLayer sourceU sourceAllowed sourceHorizon
+        sourceCharge n
+'DegreeSix.GeneralPopulation.partial_energy_le_of_certificate_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.partial_energy_eq_of_certificate_transports : ∀ {SourceMode : Type u_1}
+  {SourceCategory : Type u_2} {SourceCell : Type u_3} {SourceLayer : Type u_4} {TargetMode : Type u_5}
+  {TargetCategory : Type u_6} {TargetCell : Type u_7} {TargetLayer : Type u_8} [inst : Fintype SourceMode]
+  [inst_1 : Fintype SourceCategory] [inst_2 : Fintype SourceCell] [inst_3 : Fintype TargetMode]
+  [inst_4 : Fintype TargetCategory] [inst_5 : Fintype TargetCell]
+  {sourceIncidence : SourceCell → SourceMode → SourceCategory} {sourceLayer : SourceCell → SourceLayer}
+  {sourceU : SourceLayer → SourceCategory → ℝ} {sourceAllowed : SourceCell → Prop} {sourceHorizon : ℝ}
+  {sourceCharge : SourceCategory → ℝ} {n : DegreeSix.GeneralPopulation.Population SourceMode SourceCategory}
+  {targetIncidence : TargetCell → TargetMode → TargetCategory} {targetLayer : TargetCell → TargetLayer}
+  {targetU : TargetLayer → TargetCategory → ℝ} {targetAllowed : TargetCell → Prop} {targetHorizon : ℝ}
+  {targetCharge : TargetCategory → ℝ} {m : DegreeSix.GeneralPopulation.Population TargetMode TargetCategory},
+  (∀ (R : ℝ),
+      DegreeSix.GeneralPopulation.Certificate sourceIncidence sourceLayer sourceU sourceAllowed sourceHorizon
+          sourceCharge n R →
+        DegreeSix.GeneralPopulation.Certificate targetIncidence targetLayer targetU targetAllowed targetHorizon
+          targetCharge m R) →
+    (∀ (R : ℝ),
+        DegreeSix.GeneralPopulation.Certificate targetIncidence targetLayer targetU targetAllowed targetHorizon
+            targetCharge m R →
+          DegreeSix.GeneralPopulation.Certificate sourceIncidence sourceLayer sourceU sourceAllowed sourceHorizon
+            sourceCharge n R) →
+      DegreeSix.GeneralPopulation.partialEnergy targetIncidence targetLayer targetU targetAllowed targetHorizon
+          targetCharge m =
+        DegreeSix.GeneralPopulation.partialEnergy sourceIncidence sourceLayer sourceU sourceAllowed sourceHorizon
+          sourceCharge n
+'DegreeSix.GeneralPopulation.partial_energy_eq_of_certificate_transports' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.aggregate_test : ∀ {Mode : Type u_1} {Label : Type u_2} {Category : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category] [inst_3 : Fintype Layer]
+  [inst_4 : DecidableEq Mode] [inst_5 : DecidableEq Category] [inst_6 : DecidableEq Layer] (g : Mode → Label → Category)
+  (B : Layer × (Mode → Label) → ℝ) (f : Layer × (Mode → Category) → ℝ),
+  ∑ e, DegreeSix.GeneralPopulation.Labeled.aggregate g B e * f e =
+    ∑ z, B z * f (DegreeSix.GeneralPopulation.Labeled.categoryMap g z)
+'DegreeSix.GeneralPopulation.Labeled.aggregate_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.aggregate_eq_product : ∀ {Mode : Type u_1} {Label : Type u_2} {Category : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  [inst_4 : DecidableEq Category] [inst_5 : DecidableEq Layer] (g : Mode → Label → Category)
+  (B : Layer × (Mode → Label) → ℝ),
+  DegreeSix.GeneralPopulation.Labeled.aggregate g B = DegreeSix.GeneralPopulation.Product.aggregate g B
+'DegreeSix.GeneralPopulation.Labeled.aggregate_eq_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.aggregate_objective : ∀ {Mode : Type u_1} {Label : Type u_2} {Category : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category] [inst_3 : Fintype Layer]
+  [inst_4 : DecidableEq Mode] [inst_5 : DecidableEq Category] [inst_6 : DecidableEq Layer] (g : Mode → Label → Category)
+  (B : Layer × (Mode → Label) → ℝ) (horizon : ℝ) (δ : Category → ℝ)
+  (x : DegreeSix.GeneralPopulation.Population Mode Category),
+  DegreeSix.GeneralPopulation.objective Prod.snd horizon δ (DegreeSix.GeneralPopulation.Labeled.counts g)
+      (DegreeSix.GeneralPopulation.Labeled.aggregate g B) x =
+    DegreeSix.GeneralPopulation.Labeled.labeledObjective horizon (fun t i => δ (g t i)) B
+      (DegreeSix.GeneralPopulation.Labeled.pull g x)
+'DegreeSix.GeneralPopulation.Labeled.aggregate_objective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.aggregate_energy_le : ∀ {Mode : Type u_1} {Label : Type u_2} {Category : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category] [inst_3 : Fintype Layer]
+  [inst_4 : DecidableEq Mode] [inst_5 : DecidableEq Category] [inst_6 : DecidableEq Layer] (g : Mode → Label → Category)
+  (B : Layer × (Mode → Label) → ℝ) (horizon : ℝ) (δ : Category → ℝ),
+  DegreeSix.GeneralPopulation.energy Prod.snd horizon δ (DegreeSix.GeneralPopulation.Labeled.counts g)
+      (DegreeSix.GeneralPopulation.Labeled.aggregate g B) ≤
+    DegreeSix.GeneralPopulation.Labeled.labeledEnergy horizon (fun t i => δ (g t i)) B
+'DegreeSix.GeneralPopulation.Labeled.aggregate_energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.margin_test : ∀ {Mode : Type u_1} {Category : Type u_2} {Layer : Type u_3}
+  [inst : Fintype Category] [inst_1 : DecidableEq Layer] {Cell : Type u_4} [inst_2 : Fintype Cell]
+  (incidence : Cell → Mode → Category) (layer : Cell → Layer) (β : DegreeSix.GeneralPopulation.Weights Cell) (l : Layer)
+  (t : Mode) (f : Category → ℝ),
+  ∑ c, DegreeSix.GeneralPopulation.margin incidence layer β l t c * f c =
+    ∑ e, if layer e = l then β e * f (incidence e t) else 0
+'DegreeSix.GeneralPopulation.Labeled.margin_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.aggregate_margin_test : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Category : Type u_3} {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category]
+  [inst_3 : Fintype Layer] [inst_4 : DecidableEq Mode] [inst_5 : DecidableEq Category] [inst_6 : DecidableEq Layer]
+  (g : Mode → Label → Category) (B : Layer × (Mode → Label) → ℝ) (l : Layer) (t : Mode) (f : Category → ℝ),
+  ∑ c,
+      DegreeSix.GeneralPopulation.margin Prod.snd Prod.fst (DegreeSix.GeneralPopulation.Labeled.aggregate g B) l t c *
+        f c =
+    ∑ i, DegreeSix.GeneralPopulation.Labeled.labeledMargin B l t i * f (g t i)
+'DegreeSix.GeneralPopulation.Labeled.aggregate_margin_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.aggregate_margin : ∀ {Mode : Type u_1} {Label : Type u_2} {Category : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category] [inst_3 : Fintype Layer]
+  [inst_4 : DecidableEq Mode] [inst_5 : DecidableEq Category] [inst_6 : DecidableEq Layer] (g : Mode → Label → Category)
+  (B : Layer × (Mode → Label) → ℝ) (l : Layer) (t : Mode) (c : Category),
+  DegreeSix.GeneralPopulation.margin Prod.snd Prod.fst (DegreeSix.GeneralPopulation.Labeled.aggregate g B) l t c =
+    ∑ i ∈ DegreeSix.Partitions.fiber (g t) c, DegreeSix.GeneralPopulation.Labeled.labeledMargin B l t i
+'DegreeSix.GeneralPopulation.Labeled.aggregate_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.aggregate_feasible : ∀ {Mode : Type u_1} {Label : Type u_2} {Category : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category] [inst_3 : Fintype Layer]
+  [inst_4 : DecidableEq Mode] [inst_5 : DecidableEq Category] [inst_6 : DecidableEq Layer] {u : Layer → Category → ℝ}
+  {allowed : Layer × (Mode → Category) → Prop} {g : Mode → Label → Category} {B : Layer × (Mode → Label) → ℝ},
+  DegreeSix.GeneralPopulation.Labeled.LabeledFeasible u allowed g B →
+    DegreeSix.GeneralPopulation.Feasible Prod.snd Prod.fst u allowed (DegreeSix.GeneralPopulation.Labeled.counts g)
+      (DegreeSix.GeneralPopulation.Labeled.aggregate g B)
+'DegreeSix.GeneralPopulation.Labeled.aggregate_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.labeled_objective_zero : ∀ {Mode : Type u_1} {Label : Type u_2} {Layer : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode] (horizon : ℝ)
+  (δ : DegreeSix.GeneralPopulation.Population Mode Label) (B : Layer × (Mode → Label) → ℝ),
+  DegreeSix.GeneralPopulation.Labeled.labeledObjective horizon δ B 0 = 0
+'DegreeSix.GeneralPopulation.Labeled.labeled_objective_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.labeled_energy_nonneg : ∀ {Mode : Type u_1} {Label : Type u_2} {Layer : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode] (horizon : ℝ)
+  (δ : DegreeSix.GeneralPopulation.Population Mode Label) (B : Layer × (Mode → Label) → ℝ),
+  0 ≤ DegreeSix.GeneralPopulation.Labeled.labeledEnergy horizon δ B
+'DegreeSix.GeneralPopulation.Labeled.labeled_energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.continuous_objective_weights : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell] (incidence : Cell → Mode → Category)
+  (horizon : ℝ) (δ : Category → ℝ) (n x : DegreeSix.GeneralPopulation.Population Mode Category),
+  Continuous fun β => DegreeSix.GeneralPopulation.objective incidence horizon δ n β x
+'DegreeSix.GeneralPopulation.continuous_objective_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.lowerSemicontinuous_energy_weights : ∀ {Mode : Type u_1} {Category : Type u_2}
+  {Cell : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell]
+  (incidence : Cell → Mode → Category) (horizon : ℝ) (δ : Category → ℝ)
+  (n : DegreeSix.GeneralPopulation.Population Mode Category),
+  LowerSemicontinuous fun β => DegreeSix.GeneralPopulation.energy incidence horizon δ n β
+'DegreeSix.GeneralPopulation.lowerSemicontinuous_energy_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.continuous_margin_weights : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Cell] (incidence : Cell → Mode → Category) (layer : Cell → Layer) (l : Layer)
+  (t : Mode) (c : Category), Continuous fun β => DegreeSix.GeneralPopulation.margin incidence layer β l t c
+'DegreeSix.GeneralPopulation.continuous_margin_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.isClosed_feasible : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Cell] (incidence : Cell → Mode → Category) (layer : Cell → Layer)
+  (u : Layer → Category → ℝ) (allowed : Cell → Prop) (n : DegreeSix.GeneralPopulation.Population Mode Category),
+  IsClosed {β | DegreeSix.GeneralPopulation.Feasible incidence layer u allowed n β}
+'DegreeSix.GeneralPopulation.isClosed_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.cell_le_margin : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Cell] {incidence : Cell → Mode → Category} {layer : Cell → Layer}
+  {β : DegreeSix.GeneralPopulation.Weights Cell},
+  (∀ (e : Cell), 0 ≤ β e) →
+    ∀ (e : Cell) (t : Mode), β e ≤ DegreeSix.GeneralPopulation.margin incidence layer β (layer e) t (incidence e t)
+'DegreeSix.GeneralPopulation.cell_le_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.isCompact_feasible : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Cell] [Nonempty Mode] (incidence : Cell → Mode → Category) (layer : Cell → Layer)
+  (u : Layer → Category → ℝ) (allowed : Cell → Prop) (n : DegreeSix.GeneralPopulation.Population Mode Category),
+  IsCompact {β | DegreeSix.GeneralPopulation.Feasible incidence layer u allowed n β}
+'DegreeSix.GeneralPopulation.isCompact_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.exists_minimizing_coupling : ∀ {Mode : Type u_1} {Category : Type u_2} {Cell : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell] [Nonempty Mode]
+  (incidence : Cell → Mode → Category) (layer : Cell → Layer) (u : Layer → Category → ℝ) (allowed : Cell → Prop)
+  (horizon : ℝ) (δ : Category → ℝ) (n : DegreeSix.GeneralPopulation.Population Mode Category),
+  (∃ β, DegreeSix.GeneralPopulation.Feasible incidence layer u allowed n β) →
+    ∃ β,
+      DegreeSix.GeneralPopulation.Feasible incidence layer u allowed n β ∧
+        DegreeSix.GeneralPopulation.energy incidence horizon δ n β =
+          DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ n
+'DegreeSix.GeneralPopulation.exists_minimizing_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.exists_finite_minimizing_coupling : ∀ {Mode : Type u_1} {Category : Type u_2}
+  {Cell : Type u_3} {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Cell]
+  [Nonempty Mode] {incidence : Cell → Mode → Category} {layer : Cell → Layer} {u : Layer → Category → ℝ}
+  {allowed : Cell → Prop} {horizon : ℝ} {δ : Category → ℝ} {n : DegreeSix.GeneralPopulation.Population Mode Category}
+  {R : ℝ},
+  DegreeSix.GeneralPopulation.Certificate incidence layer u allowed horizon δ n R →
+    ∃ β,
+      DegreeSix.GeneralPopulation.Feasible incidence layer u allowed n β ∧
+        DegreeSix.GeneralPopulation.energy incidence horizon δ n β =
+            DegreeSix.GeneralPopulation.partialEnergy incidence layer u allowed horizon δ n ∧
+          DegreeSix.GeneralPopulation.energy incidence horizon δ n β ≠ ⊤
+'DegreeSix.GeneralPopulation.exists_finite_minimizing_coupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Product.supported_counts_ne_zero : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Category : Type u_3} {Layer : Type u_4} [inst : Fintype Label] [inst_1 : DecidableEq Category]
+  (g : Mode → Label → Category) {β : Layer × (Mode → Category) → ℝ},
+  DegreeSix.GeneralPopulation.Product.Supported g β →
+    ∀ (l : Layer) (e : Mode → Category), β (l, e) ≠ 0 → ∀ (t : Mode), DegreeSix.Partitions.count (g t) (e t) ≠ 0
+'DegreeSix.GeneralPopulation.Product.supported_counts_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Product.uniform_single_test : ∀ {Mode : Type u_1} {Label : Type u_2} {Category : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category]
+  [inst_3 : DecidableEq Mode] [inst_4 : DecidableEq Category] (g : Mode → Label → Category)
+  {β : Layer × (Mode → Category) → ℝ},
+  DegreeSix.GeneralPopulation.Product.Supported g β →
+    ∀ (l : Layer) (t : Mode) (f : Label → ℝ),
+      ∑ a, DegreeSix.GeneralPopulation.Product.uniformLift g β (l, a) * f (a t) =
+        ∑ e, β (l, e) * DegreeSix.Partitions.average (g t) f (e t)
+'DegreeSix.GeneralPopulation.Product.uniform_single_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Product.uniform_pair_test : ∀ {Mode : Type u_1} {Label : Type u_2} {Category : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category]
+  [inst_3 : DecidableEq Mode] [inst_4 : DecidableEq Category] (g : Mode → Label → Category)
+  {β : Layer × (Mode → Category) → ℝ},
+  DegreeSix.GeneralPopulation.Product.Supported g β →
+    ∀ (l : Layer) (s t : Mode),
+      s ≠ t →
+        ∀ (f h : Label → ℝ),
+          ∑ a, DegreeSix.GeneralPopulation.Product.uniformLift g β (l, a) * (f (a s) * h (a t)) =
+            ∑ e, β (l, e) * (DegreeSix.Partitions.average (g s) f (e s) * DegreeSix.Partitions.average (g t) h (e t))
+'DegreeSix.GeneralPopulation.Product.uniform_pair_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Product.uniform_coordinate_pair_test : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Category : Type u_3} {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category]
+  [inst_3 : DecidableEq Mode] [inst_4 : DecidableEq Category] (g : Mode → Label → Category)
+  {β : Layer × (Mode → Category) → ℝ},
+  DegreeSix.GeneralPopulation.Product.Supported g β →
+    ∀ (l : Layer) (p : Mode → Label → ℝ) (s t : Mode),
+      ∑ a, DegreeSix.GeneralPopulation.Product.uniformLift g β (l, a) * (p s (a s) * p t (a t)) =
+        ∑ e,
+          β (l, e) *
+            if s = t then DegreeSix.Partitions.average (g s) (fun i => p s i ^ 2) (e s)
+            else DegreeSix.Partitions.average (g s) (p s) (e s) * DegreeSix.Partitions.average (g t) (p t) (e t)
+'DegreeSix.GeneralPopulation.Product.uniform_coordinate_pair_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Product.square_sum_second_moments : ∀ {Mode : Type u_1} [inst : Fintype Mode]
+  [inst_1 : DecidableEq Mode] (x y : Mode → ℝ),
+  (∑ s, ∑ t, if s = t then y s else x s * x t) = (∑ t, x t) ^ 2 + ∑ t, (y t - x t ^ 2)
+'DegreeSix.GeneralPopulation.Product.square_sum_second_moments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Product.square_sum_as_pair : ∀ {Mode : Type u_1} [inst : Fintype Mode] (x : Mode → ℝ),
+  (∑ t, x t) ^ 2 = ∑ s, ∑ t, x s * x t
+'DegreeSix.GeneralPopulation.Product.square_sum_as_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Product.uniform_square_test : ∀ {Mode : Type u_1} {Label : Type u_2} {Category : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category]
+  [inst_3 : DecidableEq Mode] [inst_4 : DecidableEq Category] (g : Mode → Label → Category)
+  {β : Layer × (Mode → Category) → ℝ},
+  DegreeSix.GeneralPopulation.Product.Supported g β →
+    ∀ (l : Layer) (p : Mode → Label → ℝ),
+      ∑ a, DegreeSix.GeneralPopulation.Product.uniformLift g β (l, a) * (∑ t, p t (a t)) ^ 2 =
+        ∑ e,
+          β (l, e) *
+            ((∑ t, DegreeSix.Partitions.average (g t) (p t) (e t)) ^ 2 +
+              ∑ t, DegreeSix.Partitions.variance (g t) (p t) (e t))
+'DegreeSix.GeneralPopulation.Product.uniform_square_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.coordinate_swap_involutive : ∀ {Mode : Type u_1} {Label : Type u_2}
+  [inst : DecidableEq Mode] [inst_1 : DecidableEq Label] (s : Mode) (i j : Label) (t : Mode) (k : Label),
+  (DegreeSix.GeneralPopulation.Labeled.Mixing.coordinateSwap s i j t)
+      ((DegreeSix.GeneralPopulation.Labeled.Mixing.coordinateSwap s i j t) k) =
+    k
+'DegreeSix.GeneralPopulation.Labeled.Mixing.coordinate_swap_involutive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.cell_swap_involutive : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : DecidableEq Mode] [inst_1 : DecidableEq Label] (s : Mode) (i j : Label)
+  (z : Layer × (Mode → Label)),
+  (DegreeSix.GeneralPopulation.Labeled.Mixing.cellSwap s i j)
+      ((DegreeSix.GeneralPopulation.Labeled.Mixing.cellSwap s i j) z) =
+    z
+'DegreeSix.GeneralPopulation.Labeled.Mixing.cell_swap_involutive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.dispersion_nonnegative : ∀ {Mode : Type u_1} {Label : Type u_2}
+  [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : DecidableEq Mode] [inst_3 : DecidableEq Label] (s : Mode)
+  (i j : Label) (p : DegreeSix.GeneralPopulation.Population Mode Label),
+  0 ≤ DegreeSix.GeneralPopulation.Labeled.Mixing.dispersion s i j p
+'DegreeSix.GeneralPopulation.Labeled.Mixing.dispersion_nonnegative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.dispersion_single_mode : ∀ {Mode : Type u_1} {Label : Type u_2}
+  [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : DecidableEq Mode] [inst_3 : DecidableEq Label] (s : Mode)
+  (i j : Label) (p : DegreeSix.GeneralPopulation.Population Mode Label),
+  DegreeSix.GeneralPopulation.Labeled.Mixing.dispersion s i j p = ∑ k, (p s k - p s ((Equiv.swap i j) k)) ^ 2
+'DegreeSix.GeneralPopulation.Labeled.Mixing.dispersion_single_mode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.swap_pairing : ∀ {Mode : Type u_1} {Label : Type u_2} [inst : Fintype Mode]
+  [inst_1 : Fintype Label] [inst_2 : DecidableEq Mode] [inst_3 : DecidableEq Label] (s : Mode) (i j : Label)
+  (δ p : DegreeSix.GeneralPopulation.Population Mode Label),
+  DegreeSix.GeneralPopulation.Labeled.Mixing.pairing (DegreeSix.GeneralPopulation.Labeled.Mixing.swapPopulation s i j δ)
+      p =
+    DegreeSix.GeneralPopulation.Labeled.Mixing.pairing δ
+      (DegreeSix.GeneralPopulation.Labeled.Mixing.swapPopulation s i j p)
+'DegreeSix.GeneralPopulation.Labeled.Mixing.swap_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_pairing : ∀ {Mode : Type u_1} {Label : Type u_2} [inst : Fintype Mode]
+  [inst_1 : Fintype Label] [inst_2 : DecidableEq Mode] [inst_3 : DecidableEq Label] (a : ℝ) (s : Mode) (i j : Label)
+  (δ p : DegreeSix.GeneralPopulation.Population Mode Label),
+  DegreeSix.GeneralPopulation.Labeled.Mixing.pairing
+      (DegreeSix.GeneralPopulation.Labeled.Mixing.mixedPopulation a s i j δ) p =
+    DegreeSix.GeneralPopulation.Labeled.Mixing.pairing δ
+      (DegreeSix.GeneralPopulation.Labeled.Mixing.mixedPopulation a s i j p)
+'DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.swapped_square_mass : ∀ {Mode : Type u_1} {Label : Type u_2}
+  [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : DecidableEq Mode] [inst_3 : DecidableEq Label] (s : Mode)
+  (i j : Label) (p : DegreeSix.GeneralPopulation.Population Mode Label),
+  DegreeSix.GeneralPopulation.Labeled.Mixing.squareMass
+      (DegreeSix.GeneralPopulation.Labeled.Mixing.swapPopulation s i j p) =
+    DegreeSix.GeneralPopulation.Labeled.Mixing.squareMass p
+'DegreeSix.GeneralPopulation.Labeled.Mixing.swapped_square_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_square_mass : ∀ {Mode : Type u_1} {Label : Type u_2}
+  [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : DecidableEq Mode] [inst_3 : DecidableEq Label] (a : ℝ)
+  (s : Mode) (i j : Label) (p : DegreeSix.GeneralPopulation.Population Mode Label),
+  DegreeSix.GeneralPopulation.Labeled.Mixing.squareMass
+      (DegreeSix.GeneralPopulation.Labeled.Mixing.mixedPopulation a s i j p) =
+    DegreeSix.GeneralPopulation.Labeled.Mixing.squareMass p -
+      a * (1 - a) * DegreeSix.GeneralPopulation.Labeled.Mixing.dispersion s i j p
+'DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_square_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.linear_part_expression : ∀ {Mode : Type u_1} {Label : Type u_2}
+  [inst : Fintype Mode] [inst_1 : Fintype Label] (H : ℝ) (δ p : DegreeSix.GeneralPopulation.Population Mode Label),
+  DegreeSix.GeneralPopulation.Labeled.Mixing.linearPart H δ p =
+    2 * DegreeSix.GeneralPopulation.Labeled.Mixing.pairing δ p -
+      H * DegreeSix.GeneralPopulation.Labeled.Mixing.squareMass p
+'DegreeSix.GeneralPopulation.Labeled.Mixing.linear_part_expression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_linear_identity : ∀ {Mode : Type u_1} {Label : Type u_2}
+  [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : DecidableEq Mode] [inst_3 : DecidableEq Label] (H a : ℝ)
+  (s : Mode) (i j : Label) (δ p : DegreeSix.GeneralPopulation.Population Mode Label),
+  DegreeSix.GeneralPopulation.Labeled.Mixing.linearPart H
+      (DegreeSix.GeneralPopulation.Labeled.Mixing.mixedPopulation a s i j δ) p =
+    DegreeSix.GeneralPopulation.Labeled.Mixing.linearPart H δ
+        (DegreeSix.GeneralPopulation.Labeled.Mixing.mixedPopulation a s i j p) -
+      H * a * (1 - a) * DegreeSix.GeneralPopulation.Labeled.Mixing.dispersion s i j p
+'DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_linear_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.swapped_weight_test : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  [inst_4 : DecidableEq Label] (s : Mode) (i j : Label) (B f : Layer × (Mode → Label) → ℝ),
+  ∑ z, DegreeSix.GeneralPopulation.Labeled.Mixing.swapWeights s i j B z * f z =
+    ∑ z, B z * f ((DegreeSix.GeneralPopulation.Labeled.Mixing.cellSwap s i j) z)
+'DegreeSix.GeneralPopulation.Labeled.Mixing.swapped_weight_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_weight_test : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  [inst_4 : DecidableEq Label] (a : ℝ) (s : Mode) (i j : Label) (B f : Layer × (Mode → Label) → ℝ),
+  ∑ z, DegreeSix.GeneralPopulation.Labeled.Mixing.mixedWeights a s i j B z * f z =
+    (1 - a) * ∑ z, B z * f z + a * ∑ z, B z * f ((DegreeSix.GeneralPopulation.Labeled.Mixing.cellSwap s i j) z)
+'DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_weight_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.swapped_edge_sum : ∀ {Mode : Type u_1} {Label : Type u_2} {Layer : Type u_3}
+  [inst : Fintype Mode] [inst_1 : DecidableEq Mode] [inst_2 : DecidableEq Label] (s : Mode) (i j : Label)
+  (p : DegreeSix.GeneralPopulation.Population Mode Label) (z : Layer × (Mode → Label)),
+  ∑ t, p t (((DegreeSix.GeneralPopulation.Labeled.Mixing.cellSwap s i j) z).2 t) =
+    ∑ t, p t (z.2 t) + p s ((Equiv.swap i j) (z.2 s)) - p s (z.2 s)
+'DegreeSix.GeneralPopulation.Labeled.Mixing.swapped_edge_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_edge_sum : ∀ {Mode : Type u_1} {Label : Type u_2} {Layer : Type u_3}
+  [inst : Fintype Mode] [inst_1 : DecidableEq Mode] [inst_2 : DecidableEq Label] (a : ℝ) (s : Mode) (i j : Label)
+  (p : DegreeSix.GeneralPopulation.Population Mode Label) (z : Layer × (Mode → Label)),
+  ∑ t, DegreeSix.GeneralPopulation.Labeled.Mixing.mixedPopulation a s i j p t (z.2 t) =
+    (1 - a) * ∑ t, p t (z.2 t) + a * ∑ t, p t (((DegreeSix.GeneralPopulation.Labeled.Mixing.cellSwap s i j) z).2 t)
+'DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_edge_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_quadratic_identity : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  [inst_4 : DecidableEq Label] (a : ℝ) (s : Mode) (i j : Label) (B : Layer × (Mode → Label) → ℝ)
+  (p : DegreeSix.GeneralPopulation.Population Mode Label),
+  ∑ z, DegreeSix.GeneralPopulation.Labeled.Mixing.mixedWeights a s i j B z * (∑ t, p t (z.2 t)) ^ 2 =
+    ∑ z, B z * (∑ t, DegreeSix.GeneralPopulation.Labeled.Mixing.mixedPopulation a s i j p t (z.2 t)) ^ 2 +
+      a * (1 - a) * ∑ z, B z * (p s (z.2 s) - p s ((Equiv.swap i j) (z.2 s))) ^ 2
+'DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_quadratic_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.total_margin_test : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  (B : Layer × (Mode → Label) → ℝ) (s : Mode) (f : Label → ℝ),
+  ∑ z, B z * f (z.2 s) = ∑ k, (∑ l, DegreeSix.GeneralPopulation.Labeled.labeledMargin B l s k) * f k
+'DegreeSix.GeneralPopulation.Labeled.Mixing.total_margin_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_objective_identity : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  [inst_4 : DecidableEq Label] (H a : ℝ) (s : Mode) (i j : Label) (B : Layer × (Mode → Label) → ℝ)
+  (δ p : DegreeSix.GeneralPopulation.Population Mode Label),
+  (∀ (k : Label), ∑ l, DegreeSix.GeneralPopulation.Labeled.labeledMargin B l s k = 1) →
+    DegreeSix.GeneralPopulation.Labeled.labeledObjective H
+        (DegreeSix.GeneralPopulation.Labeled.Mixing.mixedPopulation a s i j δ)
+        (DegreeSix.GeneralPopulation.Labeled.Mixing.mixedWeights a s i j B) p =
+      DegreeSix.GeneralPopulation.Labeled.labeledObjective H δ B
+          (DegreeSix.GeneralPopulation.Labeled.Mixing.mixedPopulation a s i j p) -
+        (H - 1) * a * (1 - a) * DegreeSix.GeneralPopulation.Labeled.Mixing.dispersion s i j p
+'DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_objective_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_objective_le : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  [inst_4 : DecidableEq Label] {H a : ℝ},
+  1 ≤ H →
+    0 ≤ a →
+      a ≤ 1 →
+        ∀ (s : Mode) (i j : Label) (B : Layer × (Mode → Label) → ℝ)
+          (δ p : DegreeSix.GeneralPopulation.Population Mode Label),
+          (∀ (k : Label), ∑ l, DegreeSix.GeneralPopulation.Labeled.labeledMargin B l s k = 1) →
+            DegreeSix.GeneralPopulation.Labeled.labeledObjective H
+                (DegreeSix.GeneralPopulation.Labeled.Mixing.mixedPopulation a s i j δ)
+                (DegreeSix.GeneralPopulation.Labeled.Mixing.mixedWeights a s i j B) p ≤
+              DegreeSix.GeneralPopulation.Labeled.labeledObjective H δ B
+                (DegreeSix.GeneralPopulation.Labeled.Mixing.mixedPopulation a s i j p)
+'DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_objective_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_energy_le : ∀ {Mode : Type u_1} {Label : Type u_2} {Layer : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  [inst_4 : DecidableEq Label] {H a : ℝ},
+  1 ≤ H →
+    0 ≤ a →
+      a ≤ 1 →
+        ∀ (s : Mode) (i j : Label) (B : Layer × (Mode → Label) → ℝ)
+          (δ : DegreeSix.GeneralPopulation.Population Mode Label),
+          (∀ (k : Label), ∑ l, DegreeSix.GeneralPopulation.Labeled.labeledMargin B l s k = 1) →
+            DegreeSix.GeneralPopulation.Labeled.labeledEnergy H
+                (DegreeSix.GeneralPopulation.Labeled.Mixing.mixedPopulation a s i j δ)
+                (DegreeSix.GeneralPopulation.Labeled.Mixing.mixedWeights a s i j B) ≤
+              DegreeSix.GeneralPopulation.Labeled.labeledEnergy H δ B
+'DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_energy_le_card_mode : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  [inst_4 : DecidableEq Label],
+  2 ≤ Fintype.card Mode →
+    ∀ {a : ℝ},
+      0 ≤ a →
+        a ≤ 1 →
+          ∀ (s : Mode) (i j : Label) (B : Layer × (Mode → Label) → ℝ)
+            (δ : DegreeSix.GeneralPopulation.Population Mode Label),
+            (∀ (k : Label), ∑ l, DegreeSix.GeneralPopulation.Labeled.labeledMargin B l s k = 1) →
+              DegreeSix.GeneralPopulation.Labeled.labeledEnergy (↑(Fintype.card Mode))
+                  (DegreeSix.GeneralPopulation.Labeled.Mixing.mixedPopulation a s i j δ)
+                  (DegreeSix.GeneralPopulation.Labeled.Mixing.mixedWeights a s i j B) ≤
+                DegreeSix.GeneralPopulation.Labeled.labeledEnergy (↑(Fintype.card Mode)) δ B
+'DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_energy_le_card_mode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.swapped_margin : ∀ {Mode : Type u_1} {Label : Type u_2} {Layer : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  [inst_4 : DecidableEq Label] (s : Mode) (i j : Label) (B : Layer × (Mode → Label) → ℝ) (l : Layer) (t : Mode)
+  (k : Label),
+  DegreeSix.GeneralPopulation.Labeled.labeledMargin (DegreeSix.GeneralPopulation.Labeled.Mixing.swapWeights s i j B) l t
+      k =
+    DegreeSix.GeneralPopulation.Labeled.labeledMargin B l t
+      ((DegreeSix.GeneralPopulation.Labeled.Mixing.coordinateSwap s i j t) k)
+'DegreeSix.GeneralPopulation.Labeled.Mixing.swapped_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_margin : ∀ {Mode : Type u_1} {Label : Type u_2} {Layer : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  [inst_4 : DecidableEq Label] (a : ℝ) (s : Mode) (i j : Label) (B : Layer × (Mode → Label) → ℝ) (l : Layer) (t : Mode)
+  (k : Label),
+  DegreeSix.GeneralPopulation.Labeled.labeledMargin (DegreeSix.GeneralPopulation.Labeled.Mixing.mixedWeights a s i j B)
+      l t k =
+    (1 - a) * DegreeSix.GeneralPopulation.Labeled.labeledMargin B l t k +
+      a *
+        DegreeSix.GeneralPopulation.Labeled.labeledMargin B l t
+          ((DegreeSix.GeneralPopulation.Labeled.Mixing.coordinateSwap s i j t) k)
+'DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.swap_preserves_categories : ∀ {Mode : Type u_1} {Label : Type u_2}
+  [inst : DecidableEq Mode] [inst_1 : DecidableEq Label] {Category : Type u_3} (g : Mode → Label → Category) (s : Mode)
+  (i j : Label),
+  g s i = g s j →
+    ∀ (t : Mode) (k : Label), g t ((DegreeSix.GeneralPopulation.Labeled.Mixing.coordinateSwap s i j t) k) = g t k
+'DegreeSix.GeneralPopulation.Labeled.Mixing.swap_preserves_categories' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.swap_preserves_category_map : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : DecidableEq Mode] [inst_1 : DecidableEq Label] {Category : Type u_4}
+  (g : Mode → Label → Category) (s : Mode) (i j : Label),
+  g s i = g s j →
+    ∀ (z : Layer × (Mode → Label)),
+      DegreeSix.GeneralPopulation.Labeled.categoryMap g
+          ((DegreeSix.GeneralPopulation.Labeled.Mixing.cellSwap s i j) z) =
+        DegreeSix.GeneralPopulation.Labeled.categoryMap g z
+'DegreeSix.GeneralPopulation.Labeled.Mixing.swap_preserves_category_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.swapped_feasible : ∀ {Mode : Type u_1} {Label : Type u_2} {Layer : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  [inst_4 : DecidableEq Label] {Category : Type u_4} {u : Layer → Category → ℝ}
+  {allowed : Layer × (Mode → Category) → Prop} {g : Mode → Label → Category} {B : Layer × (Mode → Label) → ℝ},
+  DegreeSix.GeneralPopulation.Labeled.LabeledFeasible u allowed g B →
+    ∀ (s : Mode) (i j : Label),
+      g s i = g s j →
+        DegreeSix.GeneralPopulation.Labeled.LabeledFeasible u allowed g
+          (DegreeSix.GeneralPopulation.Labeled.Mixing.swapWeights s i j B)
+'DegreeSix.GeneralPopulation.Labeled.Mixing.swapped_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_feasible : ∀ {Mode : Type u_1} {Label : Type u_2} {Layer : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  [inst_4 : DecidableEq Label] {Category : Type u_4} {u : Layer → Category → ℝ}
+  {allowed : Layer × (Mode → Category) → Prop} {g : Mode → Label → Category} {B : Layer × (Mode → Label) → ℝ},
+  DegreeSix.GeneralPopulation.Labeled.LabeledFeasible u allowed g B →
+    ∀ {a : ℝ},
+      0 ≤ a →
+        a ≤ 1 →
+          ∀ (s : Mode) (i j : Label),
+            g s i = g s j →
+              DegreeSix.GeneralPopulation.Labeled.LabeledFeasible u allowed g
+                (DegreeSix.GeneralPopulation.Labeled.Mixing.mixedWeights a s i j B)
+'DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.feasible_mixed_energy_le : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  [inst_4 : DecidableEq Label] {Category : Type u_4} {u : Layer → Category → ℝ}
+  {allowed : Layer × (Mode → Category) → Prop} {g : Mode → Label → Category} {B : Layer × (Mode → Label) → ℝ},
+  DegreeSix.GeneralPopulation.Labeled.LabeledFeasible u allowed g B →
+    (∀ (c : Category), ∑ l, u l c = 1) →
+      2 ≤ Fintype.card Mode →
+        ∀ {a : ℝ},
+          0 ≤ a →
+            a ≤ 1 →
+              ∀ (s : Mode) (i j : Label),
+                g s i = g s j →
+                  ∀ (δ : DegreeSix.GeneralPopulation.Population Mode Label),
+                    DegreeSix.GeneralPopulation.Labeled.LabeledFeasible u allowed g
+                        (DegreeSix.GeneralPopulation.Labeled.Mixing.mixedWeights a s i j B) ∧
+                      DegreeSix.GeneralPopulation.Labeled.labeledEnergy (↑(Fintype.card Mode))
+                          (DegreeSix.GeneralPopulation.Labeled.Mixing.mixedPopulation a s i j δ)
+                          (DegreeSix.GeneralPopulation.Labeled.Mixing.mixedWeights a s i j B) ≤
+                        DegreeSix.GeneralPopulation.Labeled.labeledEnergy (↑(Fintype.card Mode)) δ B
+'DegreeSix.GeneralPopulation.Labeled.Mixing.feasible_mixed_energy_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_certificate : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  [inst_4 : DecidableEq Label] {Category : Type u_4} {u : Layer → Category → ℝ}
+  {allowed : Layer × (Mode → Category) → Prop} {g : Mode → Label → Category} {H R a : ℝ}
+  {δ : DegreeSix.GeneralPopulation.Population Mode Label},
+  (∃ B,
+      DegreeSix.GeneralPopulation.Labeled.LabeledFeasible u allowed g B ∧
+        ∀ (p : DegreeSix.GeneralPopulation.Population Mode Label),
+          DegreeSix.GeneralPopulation.Labeled.labeledObjective H δ B p ≤ R) →
+    (∀ (c : Category), ∑ l, u l c = 1) →
+      1 ≤ H →
+        0 ≤ a →
+          a ≤ 1 →
+            ∀ (s : Mode) (i j : Label),
+              g s i = g s j →
+                ∃ B,
+                  DegreeSix.GeneralPopulation.Labeled.LabeledFeasible u allowed g B ∧
+                    ∀ (p : DegreeSix.GeneralPopulation.Population Mode Label),
+                      DegreeSix.GeneralPopulation.Labeled.labeledObjective H
+                          (DegreeSix.GeneralPopulation.Labeled.Mixing.mixedPopulation a s i j δ) B p ≤
+                        R
+'DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.moves_certificate : ∀ {M : Type u_1} {C : Type u_2} {L : Type u_3}
+  [inst : Fintype M] [inst_1 : DecidableEq M] [inst_2 : Fintype C] [inst_3 : Fintype L] {u : L → C → ℝ}
+  {allowed : L × (M → C) → Prop} {horizon : ℝ} {δ : C → ℝ} {R : ℝ},
+  (∀ (π : M ≃ M) (e : L × (M → C)), allowed ((DegreeSix.GeneralPopulation.cellPermutation π) e) ↔ allowed e) →
+    ∀ {H K : M → ℕ} {n p : DegreeSix.GeneralPopulation.Balancing.Population M C},
+      DegreeSix.GeneralPopulation.Balancing.Moves H n K p →
+        DegreeSix.GeneralPopulation.Certificate Prod.snd Prod.fst u allowed horizon δ n R →
+          DegreeSix.GeneralPopulation.Certificate Prod.snd Prod.fst u allowed horizon δ p R
+'DegreeSix.GeneralPopulation.Balancing.moves_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.balanced_population_certificate : ∀ {M : Type u_1} {C : Type u_2} {L : Type u_3}
+  [inst : Fintype M] [inst_1 : DecidableEq M] [inst_2 : Fintype C] [inst_3 : Fintype L] {u : L → C → ℝ}
+  {allowed : L × (M → C) → Prop} {horizon : ℝ} {δ : C → ℝ} {R : ℝ},
+  (∀ (π : M ≃ M) (e : L × (M → C)), allowed ((DegreeSix.GeneralPopulation.cellPermutation π) e) ↔ allowed e) →
+    ∀ (w : C → ℝ) (H : M → ℕ) (n : DegreeSix.GeneralPopulation.Balancing.Population M C),
+      DegreeSix.GeneralPopulation.Certificate Prod.snd Prod.fst u allowed horizon δ n R →
+        (∀ (r : M), DegreeSix.GeneralPopulation.Balancing.moment w n r = ↑(H r)) →
+          DegreeSix.GeneralPopulation.Dilation.Rational n →
+            ∃ K p,
+              DegreeSix.GeneralPopulation.Certificate Prod.snd Prod.fst u allowed horizon δ p R ∧
+                (∀ (r : M), DegreeSix.GeneralPopulation.Balancing.moment w p r = ↑(K r)) ∧
+                  ∑ r, K r = ∑ r, H r ∧
+                    (∀ (s t : M), K s ≤ K t + 1) ∧
+                      DegreeSix.GeneralPopulation.Dilation.Rational p ∧
+                        DegreeSix.GeneralPopulation.Dilation.Nonnegative p ∧
+                          (∀ (c : C), ∑ r, p r c = ∑ r, n r c) ∧
+                            (∀ (v : C → ℝ) (z : ℝ),
+                                (∀ (r : M), DegreeSix.GeneralPopulation.Balancing.moment v n r = z) →
+                                  ∀ (r : M), DegreeSix.GeneralPopulation.Balancing.moment v p r = z) ∧
+                              DegreeSix.GeneralPopulation.Balancing.Moves H n K p
+'DegreeSix.GeneralPopulation.Balancing.balanced_population_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.clear_population_certificate : ∀ {M : Type u_1} {C : Type u_2} {L : Type u_3}
+  [inst : Fintype M] [inst_1 : DecidableEq M] [inst_2 : Fintype C] [inst_3 : Fintype L] {u : L → C → ℝ}
+  {allowed : L × (M → C) → Prop} {horizon : ℝ} {δ : C → ℝ} {n : DegreeSix.GeneralPopulation.Balancing.Population M C}
+  {R : ℝ},
+  DegreeSix.GeneralPopulation.Certificate Prod.snd Prod.fst u allowed horizon δ n R →
+    DegreeSix.GeneralPopulation.Dilation.Rational n →
+      ∃ s k,
+        0 < s ∧
+          (∀ (t : M) (c : C), ↑(k t c) = ↑s * n t c) ∧
+            DegreeSix.GeneralPopulation.Certificate Prod.snd Prod.fst u allowed horizon δ (fun t c => ↑(k t c)) (↑s * R)
+'DegreeSix.GeneralPopulation.Balancing.clear_population_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.balanced_integral_population_certificate : ∀ {M : Type u_1} {C : Type u_2}
+  {L : Type u_3} [inst : Fintype M] [inst_1 : DecidableEq M] [inst_2 : Fintype C] [inst_3 : Fintype L] {u : L → C → ℝ}
+  {allowed : L × (M → C) → Prop} {horizon : ℝ} {δ : C → ℝ} {R : ℝ},
+  (∀ (π : M ≃ M) (e : L × (M → C)), allowed ((DegreeSix.GeneralPopulation.cellPermutation π) e) ↔ allowed e) →
+    ∀ (w : C → ℝ) (H : M → ℕ) (n : DegreeSix.GeneralPopulation.Balancing.Population M C),
+      DegreeSix.GeneralPopulation.Certificate Prod.snd Prod.fst u allowed horizon δ n R →
+        (∀ (r : M), DegreeSix.GeneralPopulation.Balancing.moment w n r = ↑(H r)) →
+          DegreeSix.GeneralPopulation.Dilation.Rational n →
+            ∃ K p s k,
+              0 < s ∧
+                DegreeSix.GeneralPopulation.Balancing.Moves H n K p ∧
+                  (∀ (a b : M), K a ≤ K b + 1) ∧
+                    ∑ r, K r = ∑ r, H r ∧
+                      (∀ (t : M) (c : C), ↑(k t c) = ↑s * p t c) ∧
+                        (∀ (r : M), ∑ c, ↑(k r c) * w c = ↑s * ↑(K r)) ∧
+                          DegreeSix.GeneralPopulation.Certificate Prod.snd Prod.fst u allowed horizon δ
+                            (fun t c => ↑(k t c)) (↑s * R)
+'DegreeSix.GeneralPopulation.Balancing.balanced_integral_population_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.moves_partial_energy : ∀ {M : Type u_1} {C : Type u_2} {L : Type u_3}
+  [inst : Fintype M] [inst_1 : DecidableEq M] [inst_2 : Fintype C] [inst_3 : Fintype L] {u : L → C → ℝ}
+  {allowed : L × (M → C) → Prop} {horizon : ℝ} {δ : C → ℝ},
+  (∀ (π : M ≃ M) (e : L × (M → C)), allowed ((DegreeSix.GeneralPopulation.cellPermutation π) e) ↔ allowed e) →
+    ∀ {H K : M → ℕ} {n p : DegreeSix.GeneralPopulation.Balancing.Population M C},
+      DegreeSix.GeneralPopulation.Balancing.Moves H n K p →
+        DegreeSix.GeneralPopulation.partialEnergy Prod.snd Prod.fst u allowed horizon δ p ≤
+          DegreeSix.GeneralPopulation.partialEnergy Prod.snd Prod.fst u allowed horizon δ n
+'DegreeSix.GeneralPopulation.Balancing.moves_partial_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Balancing.balanced_population_extended_value : ∀ {M : Type u_1} {C : Type u_2}
+  {L : Type u_3} [inst : Fintype M] [inst_1 : DecidableEq M] [inst_2 : Fintype C] [inst_3 : Fintype L] {u : L → C → ℝ}
+  {allowed : L × (M → C) → Prop} {horizon : ℝ} {δ : C → ℝ},
+  (∀ (π : M ≃ M) (e : L × (M → C)), allowed ((DegreeSix.GeneralPopulation.cellPermutation π) e) ↔ allowed e) →
+    ∀ (w : C → ℝ) (H : M → ℕ) (n : DegreeSix.GeneralPopulation.Balancing.Population M C),
+      (∀ (r : M), DegreeSix.GeneralPopulation.Balancing.moment w n r = ↑(H r)) →
+        DegreeSix.GeneralPopulation.Dilation.Rational n →
+          DegreeSix.GeneralPopulation.Dilation.Nonnegative n →
+            ∃ K p,
+              DegreeSix.GeneralPopulation.Balancing.Moves H n K p ∧
+                (∀ (s t : M), K s ≤ K t + 1) ∧
+                  (∀ (r : M), DegreeSix.GeneralPopulation.Balancing.moment w p r = ↑(K r)) ∧
+                    ∑ r, K r = ∑ r, H r ∧
+                      DegreeSix.GeneralPopulation.Dilation.Rational p ∧
+                        DegreeSix.GeneralPopulation.Dilation.Nonnegative p ∧
+                          (∀ (c : C), ∑ r, p r c = ∑ r, n r c) ∧
+                            (∀ (v : C → ℝ) (z : ℝ),
+                                (∀ (r : M), DegreeSix.GeneralPopulation.Balancing.moment v n r = z) →
+                                  ∀ (r : M), DegreeSix.GeneralPopulation.Balancing.moment v p r = z) ∧
+                              DegreeSix.GeneralPopulation.partialEnergy Prod.snd Prod.fst u allowed horizon δ p ≤
+                                DegreeSix.GeneralPopulation.partialEnergy Prod.snd Prod.fst u allowed horizon δ n
+'DegreeSix.GeneralPopulation.Balancing.balanced_population_extended_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Product.margin_product_layer : ∀ {Mode : Type u_1} {Category : Type u_2} {Layer : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  [inst_4 : DecidableEq Category] [DecidableEq Layer] (β : Layer × (Mode → Category) → ℝ) (l : Layer) (t : Mode)
+  (c : Category), DegreeSix.GeneralPopulation.margin Prod.snd Prod.fst β l t c = ∑ e, if e t = c then β (l, e) else 0
+'DegreeSix.GeneralPopulation.Product.margin_product_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Product.supported_of_feasible : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Category : Type u_3} {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category]
+  [inst_3 : Fintype Layer] [inst_4 : DecidableEq Mode] [inst_5 : DecidableEq Category] [DecidableEq Layer]
+  (g : Mode → Label → Category) {β : Layer × (Mode → Category) → ℝ} {u : Layer → Category → ℝ}
+  {allowed : Layer × (Mode → Category) → Prop},
+  DegreeSix.GeneralPopulation.Feasible Prod.snd Prod.fst u allowed (fun t c => DegreeSix.Partitions.count (g t) c) β →
+    DegreeSix.GeneralPopulation.Product.Supported g β
+'DegreeSix.GeneralPopulation.Product.supported_of_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Product.average_indicator : ∀ {Label : Type u_1} {Category : Type u_2}
+  [inst : Fintype Label] [inst_1 : DecidableEq Label] [inst_2 : DecidableEq Category] (g : Label → Category) (i : Label)
+  (c : Category),
+  DegreeSix.Partitions.average g (fun j => if j = i then 1 else 0) c =
+    if g i = c then 1 / DegreeSix.Partitions.count g c else 0
+'DegreeSix.GeneralPopulation.Product.average_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Product.uniform_margin : ∀ {Mode : Type u_1} {Label : Type u_2} {Category : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category] [inst_3 : Fintype Layer]
+  [inst_4 : DecidableEq Mode] [DecidableEq Label] [inst_6 : DecidableEq Category] [DecidableEq Layer]
+  (g : Mode → Label → Category) {β : Layer × (Mode → Category) → ℝ},
+  DegreeSix.GeneralPopulation.Product.Supported g β →
+    ∀ (l : Layer) (t : Mode) (i : Label),
+      DegreeSix.GeneralPopulation.margin Prod.snd Prod.fst (DegreeSix.GeneralPopulation.Product.uniformLift g β) l t i =
+        DegreeSix.GeneralPopulation.margin Prod.snd Prod.fst β l t (g t i) / DegreeSix.Partitions.count (g t) (g t i)
+'DegreeSix.GeneralPopulation.Product.uniform_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Product.uniform_feasible : ∀ {Mode : Type u_1} {Label : Type u_2} {Category : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category] [inst_3 : Fintype Layer]
+  [inst_4 : DecidableEq Mode] [DecidableEq Label] [inst_6 : DecidableEq Category] [DecidableEq Layer]
+  (g : Mode → Label → Category) {β : Layer × (Mode → Category) → ℝ} {u : Layer → Category → ℝ}
+  {allowed : Layer × (Mode → Category) → Prop},
+  DegreeSix.GeneralPopulation.Feasible Prod.snd Prod.fst u allowed (DegreeSix.GeneralPopulation.Labeled.counts g) β →
+    DegreeSix.GeneralPopulation.Labeled.LabeledFeasible u allowed g
+      (DegreeSix.GeneralPopulation.Product.uniformLift g β)
+'DegreeSix.GeneralPopulation.Product.uniform_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Product.dispersion_nonneg : ∀ {Mode : Type u_1} {Label : Type u_2} {Category : Type u_3}
+  [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category] [inst_3 : DecidableEq Category]
+  (g : Mode → Label → Category) (p : DegreeSix.GeneralPopulation.Population Mode Label),
+  0 ≤ DegreeSix.GeneralPopulation.Product.dispersion g p
+'DegreeSix.GeneralPopulation.Product.dispersion_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Product.linear_average : ∀ {Label : Type u_1} {Category : Type u_2} [inst : Fintype Label]
+  [inst_1 : Fintype Category] [inst_2 : DecidableEq Category] (g : Label → Category) (horizon : ℝ) (δ : Category → ℝ)
+  (p : Label → ℝ),
+  ∑ i, (2 * δ (g i) * p i - horizon * p i ^ 2) =
+    ∑ c,
+        DegreeSix.Partitions.count g c *
+          (2 * δ c * DegreeSix.Partitions.average g p c - horizon * DegreeSix.Partitions.average g p c ^ 2) -
+      horizon * ∑ c, DegreeSix.Partitions.count g c * DegreeSix.Partitions.variance g p c
+'DegreeSix.GeneralPopulation.Product.linear_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Product.all_layer_variances : ∀ {Mode : Type u_1} {Label : Type u_2} {Category : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category] [inst_3 : Fintype Layer]
+  [inst_4 : DecidableEq Mode] [inst_5 : DecidableEq Category] [DecidableEq Layer] (g : Mode → Label → Category)
+  {β : Layer × (Mode → Category) → ℝ} {u : Layer → Category → ℝ} {allowed : Layer × (Mode → Category) → Prop},
+  DegreeSix.GeneralPopulation.Feasible Prod.snd Prod.fst u allowed (DegreeSix.GeneralPopulation.Labeled.counts g) β →
+    (∀ (c : Category), ∑ l, u l c = 1) →
+      ∀ (p : DegreeSix.GeneralPopulation.Population Mode Label),
+        ∑ z, β z * ∑ t, DegreeSix.Partitions.variance (g t) (p t) (z.2 t) =
+          DegreeSix.GeneralPopulation.Product.dispersion g p
+'DegreeSix.GeneralPopulation.Product.all_layer_variances' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Product.uniform_objective_identity : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Category : Type u_3} {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category]
+  [inst_3 : Fintype Layer] [inst_4 : DecidableEq Mode] [inst_5 : DecidableEq Category] [DecidableEq Layer]
+  (g : Mode → Label → Category) {β : Layer × (Mode → Category) → ℝ} {u : Layer → Category → ℝ}
+  {allowed : Layer × (Mode → Category) → Prop},
+  DegreeSix.GeneralPopulation.Feasible Prod.snd Prod.fst u allowed (DegreeSix.GeneralPopulation.Labeled.counts g) β →
+    (∀ (c : Category), ∑ l, u l c = 1) →
+      ∀ (horizon : ℝ) (δ : Category → ℝ) (p : DegreeSix.GeneralPopulation.Population Mode Label),
+        DegreeSix.GeneralPopulation.Labeled.labeledObjective horizon (fun t i => δ (g t i))
+            (DegreeSix.GeneralPopulation.Product.uniformLift g β) p =
+          (DegreeSix.GeneralPopulation.objective Prod.snd horizon δ (DegreeSix.GeneralPopulation.Labeled.counts g) β
+              fun t c => DegreeSix.Partitions.average (g t) (p t) c) -
+            (horizon - 1) * DegreeSix.GeneralPopulation.Product.dispersion g p
+'DegreeSix.GeneralPopulation.Product.uniform_objective_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Product.uniform_objective_le : ∀ {Mode : Type u_1} {Label : Type u_2} {Category : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category] [inst_3 : Fintype Layer]
+  [inst_4 : DecidableEq Mode] [inst_5 : DecidableEq Category] [DecidableEq Layer] (g : Mode → Label → Category)
+  {β : Layer × (Mode → Category) → ℝ} {u : Layer → Category → ℝ} {allowed : Layer × (Mode → Category) → Prop},
+  DegreeSix.GeneralPopulation.Feasible Prod.snd Prod.fst u allowed (DegreeSix.GeneralPopulation.Labeled.counts g) β →
+    (∀ (c : Category), ∑ l, u l c = 1) →
+      ∀ {horizon : ℝ},
+        1 ≤ horizon →
+          ∀ (δ : Category → ℝ) (p : DegreeSix.GeneralPopulation.Population Mode Label),
+            DegreeSix.GeneralPopulation.Labeled.labeledObjective horizon (fun t i => δ (g t i))
+                (DegreeSix.GeneralPopulation.Product.uniformLift g β) p ≤
+              DegreeSix.GeneralPopulation.objective Prod.snd horizon δ (DegreeSix.GeneralPopulation.Labeled.counts g) β
+                fun t c => DegreeSix.Partitions.average (g t) (p t) c
+'DegreeSix.GeneralPopulation.Product.uniform_objective_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Product.uniform_energy_eq : ∀ {Mode : Type u_1} {Label : Type u_2} {Category : Type u_3}
+  {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category] [inst_3 : Fintype Layer]
+  [inst_4 : DecidableEq Mode] [inst_5 : DecidableEq Category] [DecidableEq Layer] (g : Mode → Label → Category)
+  {β : Layer × (Mode → Category) → ℝ} {u : Layer → Category → ℝ} {allowed : Layer × (Mode → Category) → Prop},
+  DegreeSix.GeneralPopulation.Feasible Prod.snd Prod.fst u allowed (DegreeSix.GeneralPopulation.Labeled.counts g) β →
+    (∀ (c : Category), ∑ l, u l c = 1) →
+      ∀ {horizon : ℝ},
+        1 ≤ horizon →
+          ∀ (δ : Category → ℝ),
+            DegreeSix.GeneralPopulation.Labeled.labeledEnergy horizon (fun t i => δ (g t i))
+                (DegreeSix.GeneralPopulation.Product.uniformLift g β) =
+              DegreeSix.GeneralPopulation.energy Prod.snd horizon δ (DegreeSix.GeneralPopulation.Labeled.counts g) β
+'DegreeSix.GeneralPopulation.Product.uniform_energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Product.population_certificate_iff : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Category : Type u_3} {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category]
+  [inst_3 : Fintype Layer] [inst_4 : DecidableEq Mode] [DecidableEq Label] [inst_6 : DecidableEq Category]
+  [DecidableEq Layer] (g : Mode → Label → Category) (u : Layer → Category → ℝ)
+  (allowed : Layer × (Mode → Category) → Prop),
+  (∀ (c : Category), ∑ l, u l c = 1) →
+    ∀ {horizon : ℝ},
+      1 ≤ horizon →
+        ∀ (δ : Category → ℝ) (R : ℝ),
+          (∃ B,
+              DegreeSix.GeneralPopulation.Labeled.LabeledFeasible u allowed g B ∧
+                ∀ (p : DegreeSix.GeneralPopulation.Population Mode Label),
+                  DegreeSix.GeneralPopulation.Labeled.labeledObjective horizon (fun t i => δ (g t i)) B p ≤ R) ↔
+            DegreeSix.GeneralPopulation.Certificate Prod.snd Prod.fst u allowed horizon δ
+              (DegreeSix.GeneralPopulation.Labeled.counts g) R
+'DegreeSix.GeneralPopulation.Product.population_certificate_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Centering.center_centered : ∀ {Mode : Type u_1} {Label : Type u_2}
+  [inst : Fintype Label] [Nonempty Label] (p : DegreeSix.GeneralPopulation.Population Mode Label),
+  DegreeSix.GeneralPopulation.Labeled.Centering.Centered (DegreeSix.GeneralPopulation.Labeled.Centering.center p)
+'DegreeSix.GeneralPopulation.Labeled.Centering.center_centered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Centering.shift_center : ∀ {Mode : Type u_1} {Label : Type u_2}
+  [inst : Fintype Label] (p : DegreeSix.GeneralPopulation.Population Mode Label),
+  DegreeSix.GeneralPopulation.Labeled.Centering.shift (DegreeSix.GeneralPopulation.Labeled.Centering.center p)
+      (DegreeSix.GeneralPopulation.Labeled.Centering.mean p) =
+    p
+'DegreeSix.GeneralPopulation.Labeled.Centering.shift_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Centering.normalized_total_mass : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  [Nonempty Mode] {B : Layer × (Mode → Label) → ℝ},
+  DegreeSix.GeneralPopulation.Labeled.Centering.NormalizedMargins B → ∑ z, B z = ↑(Fintype.card Label)
+'DegreeSix.GeneralPopulation.Labeled.Centering.normalized_total_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Centering.normalized_first_moment : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  {B : Layer × (Mode → Label) → ℝ},
+  DegreeSix.GeneralPopulation.Labeled.Centering.NormalizedMargins B →
+    ∀ (p : DegreeSix.GeneralPopulation.Population Mode Label), ∑ z, B z * ∑ t, p t (z.2 t) = ∑ t, ∑ i, p t i
+'DegreeSix.GeneralPopulation.Labeled.Centering.normalized_first_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Centering.edge_shift_sum : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] (p : DegreeSix.GeneralPopulation.Population Mode Label) (μ : Mode → ℝ)
+  (z : Layer × (Mode → Label)),
+  ∑ t, DegreeSix.GeneralPopulation.Labeled.Centering.shift p μ t (z.2 t) = ∑ t, p t (z.2 t) + ∑ t, μ t
+'DegreeSix.GeneralPopulation.Labeled.Centering.edge_shift_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Centering.centered_cost_shift : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  [Nonempty Mode] {B : Layer × (Mode → Label) → ℝ},
+  DegreeSix.GeneralPopulation.Labeled.Centering.NormalizedMargins B →
+    ∀ {p : DegreeSix.GeneralPopulation.Population Mode Label},
+      DegreeSix.GeneralPopulation.Labeled.Centering.Centered p →
+        ∀ (μ : Mode → ℝ),
+          DegreeSix.GeneralPopulation.Labeled.Centering.cost B
+              (DegreeSix.GeneralPopulation.Labeled.Centering.shift p μ) =
+            DegreeSix.GeneralPopulation.Labeled.Centering.cost B p + ↑(Fintype.card Label) * (∑ t, μ t) ^ 2
+'DegreeSix.GeneralPopulation.Labeled.Centering.centered_cost_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Centering.centered_linear_shift : ∀ {Mode : Type u_1} {Label : Type u_2}
+  [inst : Fintype Mode] [inst_1 : Fintype Label] {δ p : DegreeSix.GeneralPopulation.Population Mode Label},
+  DegreeSix.GeneralPopulation.Labeled.Centering.Centered δ →
+    DegreeSix.GeneralPopulation.Labeled.Centering.Centered p →
+      ∀ (H : ℝ) (μ : Mode → ℝ),
+        DegreeSix.GeneralPopulation.Labeled.Centering.linear H δ
+            (DegreeSix.GeneralPopulation.Labeled.Centering.shift p μ) =
+          DegreeSix.GeneralPopulation.Labeled.Centering.linear H δ p - H * ↑(Fintype.card Label) * ∑ t, μ t ^ 2
+'DegreeSix.GeneralPopulation.Labeled.Centering.centered_linear_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Centering.centered_objective_shift : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  [Nonempty Mode] {B : Layer × (Mode → Label) → ℝ},
+  DegreeSix.GeneralPopulation.Labeled.Centering.NormalizedMargins B →
+    ∀ {δ p : DegreeSix.GeneralPopulation.Population Mode Label},
+      DegreeSix.GeneralPopulation.Labeled.Centering.Centered δ →
+        DegreeSix.GeneralPopulation.Labeled.Centering.Centered p →
+          ∀ (H : ℝ) (μ : Mode → ℝ),
+            DegreeSix.GeneralPopulation.Labeled.labeledObjective H δ B
+                (DegreeSix.GeneralPopulation.Labeled.Centering.shift p μ) =
+              DegreeSix.GeneralPopulation.Labeled.labeledObjective H δ B p +
+                ↑(Fintype.card Label) * ((∑ t, μ t) ^ 2 - H * ∑ t, μ t ^ 2)
+'DegreeSix.GeneralPopulation.Labeled.Centering.centered_objective_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Centering.square_sum_means_le : ∀ {Mode : Type u_1} [inst : Fintype Mode]
+  (μ : Mode → ℝ), (∑ t, μ t) ^ 2 ≤ ↑(Fintype.card Mode) * ∑ t, μ t ^ 2
+'DegreeSix.GeneralPopulation.Labeled.Centering.square_sum_means_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Centering.mean_correction_nonpositive : ∀ {Mode : Type u_1} {Label : Type u_2}
+  [inst : Fintype Mode] [inst_1 : Fintype Label] {H : ℝ},
+  ↑(Fintype.card Mode) ≤ H → ∀ (μ : Mode → ℝ), ↑(Fintype.card Label) * ((∑ t, μ t) ^ 2 - H * ∑ t, μ t ^ 2) ≤ 0
+'DegreeSix.GeneralPopulation.Labeled.Centering.mean_correction_nonpositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Centering.objective_center_decomposition : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  [Nonempty Mode] [Nonempty Label] {B : Layer × (Mode → Label) → ℝ},
+  DegreeSix.GeneralPopulation.Labeled.Centering.NormalizedMargins B →
+    ∀ {δ : DegreeSix.GeneralPopulation.Population Mode Label},
+      DegreeSix.GeneralPopulation.Labeled.Centering.Centered δ →
+        ∀ (H : ℝ) (p : DegreeSix.GeneralPopulation.Population Mode Label),
+          DegreeSix.GeneralPopulation.Labeled.labeledObjective H δ B p =
+            DegreeSix.GeneralPopulation.Labeled.labeledObjective H δ B
+                (DegreeSix.GeneralPopulation.Labeled.Centering.center p) +
+              ↑(Fintype.card Label) *
+                ((∑ t, DegreeSix.GeneralPopulation.Labeled.Centering.mean p t) ^ 2 -
+                  H * ∑ t, DegreeSix.GeneralPopulation.Labeled.Centering.mean p t ^ 2)
+'DegreeSix.GeneralPopulation.Labeled.Centering.objective_center_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Centering.objective_le_centered : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  [Nonempty Mode] [Nonempty Label] {B : Layer × (Mode → Label) → ℝ},
+  DegreeSix.GeneralPopulation.Labeled.Centering.NormalizedMargins B →
+    ∀ {δ : DegreeSix.GeneralPopulation.Population Mode Label},
+      DegreeSix.GeneralPopulation.Labeled.Centering.Centered δ →
+        ∀ {H : ℝ},
+          ↑(Fintype.card Mode) ≤ H →
+            ∀ (p : DegreeSix.GeneralPopulation.Population Mode Label),
+              DegreeSix.GeneralPopulation.Labeled.labeledObjective H δ B p ≤
+                DegreeSix.GeneralPopulation.Labeled.labeledObjective H δ B
+                  (DegreeSix.GeneralPopulation.Labeled.Centering.center p)
+'DegreeSix.GeneralPopulation.Labeled.Centering.objective_le_centered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Centering.centered_energy_eq_labeled : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  [Nonempty Mode] [Nonempty Label] {B : Layer × (Mode → Label) → ℝ},
+  DegreeSix.GeneralPopulation.Labeled.Centering.NormalizedMargins B →
+    ∀ {δ : DegreeSix.GeneralPopulation.Population Mode Label},
+      DegreeSix.GeneralPopulation.Labeled.Centering.Centered δ →
+        ∀ {H : ℝ},
+          ↑(Fintype.card Mode) ≤ H →
+            DegreeSix.GeneralPopulation.Labeled.Centering.centeredEnergy H δ B =
+              DegreeSix.GeneralPopulation.Labeled.labeledEnergy H δ B
+'DegreeSix.GeneralPopulation.Labeled.Centering.centered_energy_eq_labeled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Centering.centered_energy_eq_labeled_card : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  [Nonempty Mode] [Nonempty Label] {B : Layer × (Mode → Label) → ℝ},
+  DegreeSix.GeneralPopulation.Labeled.Centering.NormalizedMargins B →
+    ∀ {δ : DegreeSix.GeneralPopulation.Population Mode Label},
+      DegreeSix.GeneralPopulation.Labeled.Centering.Centered δ →
+        DegreeSix.GeneralPopulation.Labeled.Centering.centeredEnergy (↑(Fintype.card Mode)) δ B =
+          DegreeSix.GeneralPopulation.Labeled.labeledEnergy (↑(Fintype.card Mode)) δ B
+'DegreeSix.GeneralPopulation.Labeled.Centering.centered_energy_eq_labeled_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Centering.feasible_normalized : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  {Category : Type u_4} {u : Layer → Category → ℝ} {allowed : Layer × (Mode → Category) → Prop}
+  {g : Mode → Label → Category} {B : Layer × (Mode → Label) → ℝ},
+  DegreeSix.GeneralPopulation.Labeled.LabeledFeasible u allowed g B →
+    (∀ (c : Category), ∑ l, u l c = 1) → DegreeSix.GeneralPopulation.Labeled.Centering.NormalizedMargins B
+'DegreeSix.GeneralPopulation.Labeled.Centering.feasible_normalized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Centering.feasible_centered_energy_eq : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  {Category : Type u_4} [Nonempty Mode] [Nonempty Label] {u : Layer → Category → ℝ}
+  {allowed : Layer × (Mode → Category) → Prop} {g : Mode → Label → Category} {B : Layer × (Mode → Label) → ℝ},
+  DegreeSix.GeneralPopulation.Labeled.LabeledFeasible u allowed g B →
+    (∀ (c : Category), ∑ l, u l c = 1) →
+      ∀ {δ : DegreeSix.GeneralPopulation.Population Mode Label},
+        DegreeSix.GeneralPopulation.Labeled.Centering.Centered δ →
+          ∀ {H : ℝ},
+            ↑(Fintype.card Mode) ≤ H →
+              DegreeSix.GeneralPopulation.Labeled.Centering.centeredEnergy H δ B =
+                DegreeSix.GeneralPopulation.Labeled.labeledEnergy H δ B
+'DegreeSix.GeneralPopulation.Labeled.Centering.feasible_centered_energy_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Centering.centered_certificate_iff : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode]
+  {Category : Type u_4} [Nonempty Mode] [Nonempty Label] {u : Layer → Category → ℝ}
+  {allowed : Layer × (Mode → Category) → Prop} {g : Mode → Label → Category}
+  {δ : DegreeSix.GeneralPopulation.Population Mode Label} {H R : ℝ},
+  (∀ (c : Category), ∑ l, u l c = 1) →
+    DegreeSix.GeneralPopulation.Labeled.Centering.Centered δ →
+      ↑(Fintype.card Mode) ≤ H →
+        ((∃ B,
+            DegreeSix.GeneralPopulation.Labeled.LabeledFeasible u allowed g B ∧
+              ∀ (p : DegreeSix.GeneralPopulation.Population Mode Label),
+                DegreeSix.GeneralPopulation.Labeled.Centering.Centered p →
+                  DegreeSix.GeneralPopulation.Labeled.labeledObjective H δ B p ≤ R) ↔
+          ∃ B,
+            DegreeSix.GeneralPopulation.Labeled.LabeledFeasible u allowed g B ∧
+              ∀ (p : DegreeSix.GeneralPopulation.Population Mode Label),
+                DegreeSix.GeneralPopulation.Labeled.labeledObjective H δ B p ≤ R)
+'DegreeSix.GeneralPopulation.Labeled.Centering.centered_certificate_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.Centering.centered_population_certificate_iff : ∀ {Mode : Type u_1}
+  {Label : Type u_2} {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer]
+  [inst_3 : DecidableEq Mode] {Category : Type u_4} [inst_4 : Fintype Category] [inst_5 : DecidableEq Category]
+  [DecidableEq Layer] [DecidableEq Label] [Nonempty Mode] [Nonempty Label] (g : Mode → Label → Category)
+  (u : Layer → Category → ℝ) (allowed : Layer × (Mode → Category) → Prop),
+  (∀ (c : Category), ∑ l, u l c = 1) →
+    ∀ (δ : Category → ℝ),
+      (DegreeSix.GeneralPopulation.Labeled.Centering.Centered fun t i => δ (g t i)) →
+        ∀ {H : ℝ},
+          ↑(Fintype.card Mode) ≤ H →
+            ∀ (R : ℝ),
+              (∃ B,
+                  DegreeSix.GeneralPopulation.Labeled.LabeledFeasible u allowed g B ∧
+                    ∀ (p : DegreeSix.GeneralPopulation.Population Mode Label),
+                      DegreeSix.GeneralPopulation.Labeled.Centering.Centered p →
+                        DegreeSix.GeneralPopulation.Labeled.labeledObjective H (fun t i => δ (g t i)) B p ≤ R) ↔
+                DegreeSix.GeneralPopulation.Certificate Prod.snd Prod.fst u allowed H δ
+                  (DegreeSix.GeneralPopulation.Labeled.counts g) R
+'DegreeSix.GeneralPopulation.Labeled.Centering.centered_population_certificate_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.labeled_partial_energy_le_of_feasible : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Category : Type u_3} {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer]
+  [inst_3 : DecidableEq Mode] {g : Mode → Label → Category} {u : Layer → Category → ℝ}
+  {allowed : Layer × (Mode → Category) → Prop} {horizon : ℝ} {δ : DegreeSix.GeneralPopulation.Population Mode Label}
+  {B : Layer × (Mode → Label) → ℝ},
+  DegreeSix.GeneralPopulation.Labeled.LabeledFeasible u allowed g B →
+    DegreeSix.GeneralPopulation.Labeled.labeledPartialEnergy g u allowed horizon δ ≤
+      DegreeSix.GeneralPopulation.Labeled.labeledEnergy horizon δ B
+'DegreeSix.GeneralPopulation.Labeled.labeled_partial_energy_le_of_feasible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.labeled_partial_energy_nonneg : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Category : Type u_3} {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer]
+  [inst_3 : DecidableEq Mode] (g : Mode → Label → Category) (u : Layer → Category → ℝ)
+  (allowed : Layer × (Mode → Category) → Prop) (horizon : ℝ) (δ : DegreeSix.GeneralPopulation.Population Mode Label),
+  0 ≤ DegreeSix.GeneralPopulation.Labeled.labeledPartialEnergy g u allowed horizon δ
+'DegreeSix.GeneralPopulation.Labeled.labeled_partial_energy_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.labeled_partial_energy_ne_bot : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Category : Type u_3} {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer]
+  [inst_3 : DecidableEq Mode] (g : Mode → Label → Category) (u : Layer → Category → ℝ)
+  (allowed : Layer × (Mode → Category) → Prop) (horizon : ℝ) (δ : DegreeSix.GeneralPopulation.Population Mode Label),
+  DegreeSix.GeneralPopulation.Labeled.labeledPartialEnergy g u allowed horizon δ ≠ ⊥
+'DegreeSix.GeneralPopulation.Labeled.labeled_partial_energy_ne_bot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.population_partial_energy_le_labeled : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Category : Type u_3} {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category]
+  [inst_3 : Fintype Layer] [inst_4 : DecidableEq Mode] [inst_5 : DecidableEq Category] [DecidableEq Layer]
+  (g : Mode → Label → Category) (u : Layer → Category → ℝ) (allowed : Layer × (Mode → Category) → Prop) (horizon : ℝ)
+  (δ : Category → ℝ),
+  DegreeSix.GeneralPopulation.partialEnergy Prod.snd Prod.fst u allowed horizon δ
+      (DegreeSix.GeneralPopulation.Labeled.counts g) ≤
+    DegreeSix.GeneralPopulation.Labeled.labeledPartialEnergy g u allowed horizon fun t i => δ (g t i)
+'DegreeSix.GeneralPopulation.Labeled.population_partial_energy_le_labeled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.labeled_partial_energy_le_population : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Category : Type u_3} {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category]
+  [inst_3 : Fintype Layer] [inst_4 : DecidableEq Mode] [DecidableEq Label] [inst_6 : DecidableEq Category]
+  [DecidableEq Layer] (g : Mode → Label → Category) (u : Layer → Category → ℝ)
+  (allowed : Layer × (Mode → Category) → Prop),
+  (∀ (c : Category), ∑ l, u l c = 1) →
+    ∀ {horizon : ℝ},
+      1 ≤ horizon →
+        ∀ (δ : Category → ℝ),
+          (DegreeSix.GeneralPopulation.Labeled.labeledPartialEnergy g u allowed horizon fun t i => δ (g t i)) ≤
+            DegreeSix.GeneralPopulation.partialEnergy Prod.snd Prod.fst u allowed horizon δ
+              (DegreeSix.GeneralPopulation.Labeled.counts g)
+'DegreeSix.GeneralPopulation.Labeled.labeled_partial_energy_le_population' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.population_labeled_partial_energy_eq : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Category : Type u_3} {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Category]
+  [inst_3 : Fintype Layer] [inst_4 : DecidableEq Mode] [DecidableEq Label] [inst_6 : DecidableEq Category]
+  [DecidableEq Layer] (g : Mode → Label → Category) (u : Layer → Category → ℝ)
+  (allowed : Layer × (Mode → Category) → Prop),
+  (∀ (c : Category), ∑ l, u l c = 1) →
+    ∀ {horizon : ℝ},
+      1 ≤ horizon →
+        ∀ (δ : Category → ℝ),
+          DegreeSix.GeneralPopulation.partialEnergy Prod.snd Prod.fst u allowed horizon δ
+              (DegreeSix.GeneralPopulation.Labeled.counts g) =
+            DegreeSix.GeneralPopulation.Labeled.labeledPartialEnergy g u allowed horizon fun t i => δ (g t i)
+'DegreeSix.GeneralPopulation.Labeled.population_labeled_partial_energy_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.BlockBalancing.charge_transfer_mix : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Category : Type u_3} [inst : DecidableEq Mode] [inst_1 : DecidableEq Label] (a : Category → ℝ)
+  (g : Mode → Label → Category) (D : Mode × Label → ℕ) (t : Mode) (i j : Label),
+  g t i = g t j →
+    D (t, j) + 2 ≤ D (t, i) →
+      DegreeSix.GeneralPopulation.Labeled.BlockBalancing.degreeCharge a g (DegreeSix.Blocks.transfer D (t, i) (t, j)) =
+        DegreeSix.GeneralPopulation.Labeled.Mixing.mixedPopulation (1 / (↑(D (t, i)) - ↑(D (t, j)))) t i j
+          (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.degreeCharge a g D)
+'DegreeSix.GeneralPopulation.Labeled.BlockBalancing.charge_transfer_mix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.BlockBalancing.block_moves_profile_certificate : ∀ {Mode : Type u_1}
+  {Label : Type u_2} {Category : Type u_3} {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label]
+  [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode] [inst_4 : DecidableEq Label] {u : Layer → Category → ℝ}
+  {allowed : Layer × (Mode → Category) → Prop} {g : Mode → Label → Category} {horizon : ℝ} (a : Category → ℝ),
+  (∀ (c : Category), ∑ l, u l c = 1) →
+    1 ≤ horizon →
+      ∀ {D E : Mode × Label → ℕ} {R : ℝ},
+        DegreeSix.Blocks.Moves (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.blockKey g) D E →
+          DegreeSix.GeneralPopulation.Labeled.BlockBalancing.ProfileCertificate g u allowed horizon
+              (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.degreeCharge a g D) R →
+            DegreeSix.GeneralPopulation.Labeled.BlockBalancing.ProfileCertificate g u allowed horizon
+              (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.degreeCharge a g E) R
+'DegreeSix.GeneralPopulation.Labeled.BlockBalancing.block_moves_profile_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.BlockBalancing.block_moves_coupling_energy : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Category : Type u_3} {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [inst_2 : Fintype Layer]
+  [inst_3 : DecidableEq Mode] [inst_4 : DecidableEq Label] {u : Layer → Category → ℝ}
+  {allowed : Layer × (Mode → Category) → Prop} {g : Mode → Label → Category} {horizon : ℝ} (a : Category → ℝ),
+  (∀ (c : Category), ∑ l, u l c = 1) →
+    1 ≤ horizon →
+      ∀ {D E : Mode × Label → ℕ},
+        DegreeSix.Blocks.Moves (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.blockKey g) D E →
+          ∀ {B : Layer × (Mode → Label) → ℝ},
+            DegreeSix.GeneralPopulation.Labeled.LabeledFeasible u allowed g B →
+              ∃ C,
+                DegreeSix.GeneralPopulation.Labeled.LabeledFeasible u allowed g C ∧
+                  DegreeSix.GeneralPopulation.Labeled.labeledEnergy horizon
+                      (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.degreeCharge a g E) C ≤
+                    DegreeSix.GeneralPopulation.Labeled.labeledEnergy horizon
+                      (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.degreeCharge a g D) B
+'DegreeSix.GeneralPopulation.Labeled.BlockBalancing.block_moves_coupling_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.BlockBalancing.block_moves_partial_energy_le : ∀ {Mode : Type u_1}
+  {Label : Type u_2} {Category : Type u_3} {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label]
+  [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode] [inst_4 : DecidableEq Label] {u : Layer → Category → ℝ}
+  {allowed : Layer × (Mode → Category) → Prop} {g : Mode → Label → Category} {horizon : ℝ} (a : Category → ℝ),
+  (∀ (c : Category), ∑ l, u l c = 1) →
+    1 ≤ horizon →
+      ∀ {D E : Mode × Label → ℕ},
+        DegreeSix.Blocks.Moves (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.blockKey g) D E →
+          DegreeSix.GeneralPopulation.Labeled.labeledPartialEnergy g u allowed horizon
+              (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.degreeCharge a g E) ≤
+            DegreeSix.GeneralPopulation.Labeled.labeledPartialEnergy g u allowed horizon
+              (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.degreeCharge a g D)
+'DegreeSix.GeneralPopulation.Labeled.BlockBalancing.block_moves_partial_energy_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.BlockBalancing.exists_balanced_profile_certificate : ∀ {Mode : Type u_1}
+  {Label : Type u_2} {Category : Type u_3} {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label]
+  [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode] [inst_4 : DecidableEq Label] {u : Layer → Category → ℝ}
+  {allowed : Layer × (Mode → Category) → Prop} (g : Mode → Label → Category) (a : Category → ℝ),
+  (∀ (c : Category), ∑ l, u l c = 1) →
+    ∀ {horizon : ℝ},
+      1 ≤ horizon →
+        ∀ (D : Mode × Label → ℕ) (R : ℝ),
+          DegreeSix.GeneralPopulation.Labeled.BlockBalancing.ProfileCertificate g u allowed horizon
+              (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.degreeCharge a g D) R →
+            ∃ E,
+              DegreeSix.GeneralPopulation.Labeled.BlockBalancing.ProfileCertificate g u allowed horizon
+                  (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.degreeCharge a g E) R ∧
+                (∀ (t : Mode) (i j : Label), g t i = g t j → E (t, i) ≤ E (t, j) + 1) ∧
+                  (∀ (w : Mode × Category → ℝ),
+                      ∑ r, ↑(E r) * w (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.blockKey g r) =
+                        ∑ r, ↑(D r) * w (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.blockKey g r)) ∧
+                    DegreeSix.Blocks.Moves (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.blockKey g) D E
+'DegreeSix.GeneralPopulation.Labeled.BlockBalancing.exists_balanced_profile_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.BlockBalancing.exists_balanced_bounded_profile_certificate : ∀ {Mode : Type u_1}
+  {Label : Type u_2} {Category : Type u_3} {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label]
+  [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode] [inst_4 : DecidableEq Label] {u : Layer → Category → ℝ}
+  {allowed : Layer × (Mode → Category) → Prop} (g : Mode → Label → Category) (a : Category → ℝ),
+  (∀ (c : Category), ∑ l, u l c = 1) →
+    ∀ {horizon : ℝ},
+      1 ≤ horizon →
+        ∀ (D : Mode × Label → ℕ) (R : ℝ) (L U : Mode × Category → ℕ),
+          DegreeSix.GeneralPopulation.Labeled.BlockBalancing.ProfileCertificate g u allowed horizon
+              (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.degreeCharge a g D) R →
+            (∀ (r : Mode × Label),
+                L (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.blockKey g r) ≤ D r ∧
+                  D r ≤ U (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.blockKey g r)) →
+              ∃ E,
+                DegreeSix.GeneralPopulation.Labeled.BlockBalancing.ProfileCertificate g u allowed horizon
+                    (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.degreeCharge a g E) R ∧
+                  (∀ (t : Mode) (i j : Label), g t i = g t j → E (t, i) ≤ E (t, j) + 1) ∧
+                    (∀ (r : Mode × Label),
+                        L (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.blockKey g r) ≤ E r ∧
+                          E r ≤ U (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.blockKey g r)) ∧
+                      (∀ (w : Mode × Category → ℝ),
+                          ∑ r, ↑(E r) * w (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.blockKey g r) =
+                            ∑ r, ↑(D r) * w (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.blockKey g r)) ∧
+                        DegreeSix.Blocks.Moves (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.blockKey g) D E
+'DegreeSix.GeneralPopulation.Labeled.BlockBalancing.exists_balanced_bounded_profile_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.BlockBalancing.exists_balanced_profile_energy : ∀ {Mode : Type u_1}
+  {Label : Type u_2} {Category : Type u_3} {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label]
+  [inst_2 : Fintype Layer] [inst_3 : DecidableEq Mode] [inst_4 : DecidableEq Label] {u : Layer → Category → ℝ}
+  {allowed : Layer × (Mode → Category) → Prop} (g : Mode → Label → Category) (a : Category → ℝ),
+  (∀ (c : Category), ∑ l, u l c = 1) →
+    ∀ {horizon : ℝ},
+      1 ≤ horizon →
+        ∀ (D : Mode × Label → ℕ),
+          ∃ E,
+            (∀ (t : Mode) (i j : Label), g t i = g t j → E (t, i) ≤ E (t, j) + 1) ∧
+              (∀ (w : Mode × Category → ℝ),
+                  ∑ r, ↑(E r) * w (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.blockKey g r) =
+                    ∑ r, ↑(D r) * w (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.blockKey g r)) ∧
+                DegreeSix.Blocks.Moves (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.blockKey g) D E ∧
+                  DegreeSix.GeneralPopulation.Labeled.labeledPartialEnergy g u allowed horizon
+                      (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.degreeCharge a g E) ≤
+                    DegreeSix.GeneralPopulation.Labeled.labeledPartialEnergy g u allowed horizon
+                      (DegreeSix.GeneralPopulation.Labeled.BlockBalancing.degreeCharge a g D)
+'DegreeSix.GeneralPopulation.Labeled.BlockBalancing.exists_balanced_profile_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.count_eq_indicator_sum : ∀ {Category : Type u_1} [Fintype Category]
+  [inst : DecidableEq Category] {Index : Type u_2} [inst_1 : Fintype Index] (f : Index → Category) (c : Category),
+  DegreeSix.Partitions.count f c = ∑ i, if f i = c then 1 else 0
+'DegreeSix.GeneralPopulation.Labeled.count_eq_indicator_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.counts_clone : ∀ {Mode : Type u_1} {Label : Type u_2} {Category : Type u_3}
+  [inst : Fintype Label] [Fintype Category] [inst_2 : DecidableEq Category] (g : Mode → Label → Category) (s : ℕ),
+  DegreeSix.GeneralPopulation.Labeled.counts (DegreeSix.GeneralPopulation.Labeled.cloneMap g s) =
+    ↑s • DegreeSix.GeneralPopulation.Labeled.counts g
+'DegreeSix.GeneralPopulation.Labeled.counts_clone' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.labeled_partial_energy_clone : ∀ {Mode : Type u_1} {Label : Type u_2}
+  {Category : Type u_3} {Layer : Type u_4} [inst : Fintype Mode] [inst_1 : Fintype Label] [Fintype Category]
+  [inst_3 : Fintype Layer] [inst_4 : DecidableEq Mode] [DecidableEq Label] [DecidableEq Category] [DecidableEq Layer]
+  (g : Mode → Label → Category) (s : ℕ) (u : Layer → Category → ℝ) (allowed : Layer × (Mode → Category) → Prop),
+  (∀ (c : Category), ∑ l, u l c = 1) →
+    ∀ {horizon : ℝ},
+      1 ≤ horizon →
+        ∀ (δ : Category → ℝ),
+          (DegreeSix.GeneralPopulation.Labeled.labeledPartialEnergy (DegreeSix.GeneralPopulation.Labeled.cloneMap g s) u
+              allowed horizon fun t z => δ (DegreeSix.GeneralPopulation.Labeled.cloneMap g s t z)) =
+            ↑s * DegreeSix.GeneralPopulation.Labeled.labeledPartialEnergy g u allowed horizon fun t i => δ (g t i)
+'DegreeSix.GeneralPopulation.Labeled.labeled_partial_energy_clone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.exists_population_partition : ∀ {Mode : Type u_1} {Category : Type u_2}
+  [inst : Fintype Category] [inst_1 : DecidableEq Category] (k : Mode → Category → ℕ) (N : ℕ),
+  (∀ (t : Mode), ∑ c, k t c = N) →
+    ∃ g, ∀ (t : Mode) (c : Category), DegreeSix.GeneralPopulation.Labeled.counts g t c = ↑(k t c)
+'DegreeSix.GeneralPopulation.Labeled.exists_population_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.population_partial_energy_eq_of_counts : ∀ {Mode : Type u_1} {Category : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Layer]
+  [inst_3 : DecidableEq Mode] [inst_4 : DecidableEq Category] [DecidableEq Layer] {N : ℕ} (k : Mode → Category → ℕ)
+  (g : Mode → Fin N → Category),
+  (∀ (t : Mode) (c : Category), DegreeSix.GeneralPopulation.Labeled.counts g t c = ↑(k t c)) →
+    ∀ (u : Layer → Category → ℝ) (allowed : Layer × (Mode → Category) → Prop),
+      (∀ (c : Category), ∑ l, u l c = 1) →
+        ∀ {horizon : ℝ},
+          1 ≤ horizon →
+            ∀ (δ : Category → ℝ),
+              (DegreeSix.GeneralPopulation.Labeled.labeledPartialEnergy g u allowed horizon fun t i => δ (g t i)) =
+                DegreeSix.GeneralPopulation.partialEnergy Prod.snd Prod.fst u allowed horizon δ fun t c => ↑(k t c)
+'DegreeSix.GeneralPopulation.Labeled.population_partial_energy_eq_of_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.population_certificate_realized : ∀ {Mode : Type u_1} {Category : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Layer]
+  [inst_3 : DecidableEq Mode] [inst_4 : DecidableEq Category] [DecidableEq Layer] (k : Mode → Category → ℕ) (N : ℕ),
+  (∀ (t : Mode), ∑ c, k t c = N) →
+    ∀ (u : Layer → Category → ℝ) (allowed : Layer × (Mode → Category) → Prop),
+      (∀ (c : Category), ∑ l, u l c = 1) →
+        ∀ {horizon : ℝ},
+          1 ≤ horizon →
+            ∀ (δ : Category → ℝ) (R : ℝ),
+              DegreeSix.GeneralPopulation.Certificate Prod.snd Prod.fst u allowed horizon δ (fun t c => ↑(k t c)) R →
+                ∃ g,
+                  (∀ (t : Mode) (c : Category), DegreeSix.GeneralPopulation.Labeled.counts g t c = ↑(k t c)) ∧
+                    ((DegreeSix.GeneralPopulation.Labeled.labeledPartialEnergy g u allowed horizon fun t i =>
+                          δ (g t i)) =
+                        DegreeSix.GeneralPopulation.partialEnergy Prod.snd Prod.fst u allowed horizon δ fun t c =>
+                          ↑(k t c)) ∧
+                      ∃ B,
+                        DegreeSix.GeneralPopulation.Labeled.LabeledFeasible u allowed g B ∧
+                          ∀ (p : DegreeSix.GeneralPopulation.Population Mode (Fin N)),
+                            DegreeSix.GeneralPopulation.Labeled.labeledObjective horizon (fun t i => δ (g t i)) B p ≤ R
+'DegreeSix.GeneralPopulation.Labeled.population_certificate_realized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralPopulation.Labeled.exists_population_realization_value : ∀ {Mode : Type u_1} {Category : Type u_2}
+  {Layer : Type u_3} [inst : Fintype Mode] [inst_1 : Fintype Category] [inst_2 : Fintype Layer]
+  [inst_3 : DecidableEq Mode] [inst_4 : DecidableEq Category] [DecidableEq Layer] (k : Mode → Category → ℕ) (N : ℕ),
+  (∀ (t : Mode), ∑ c, k t c = N) →
+    ∀ (u : Layer → Category → ℝ) (allowed : Layer × (Mode → Category) → Prop),
+      (∀ (c : Category), ∑ l, u l c = 1) →
+        ∀ {horizon : ℝ},
+          1 ≤ horizon →
+            ∀ (δ : Category → ℝ),
+              ∃ g,
+                (∀ (t : Mode) (c : Category), DegreeSix.GeneralPopulation.Labeled.counts g t c = ↑(k t c)) ∧
+                  (DegreeSix.GeneralPopulation.Labeled.labeledPartialEnergy g u allowed horizon fun t i => δ (g t i)) =
+                    DegreeSix.GeneralPopulation.partialEnergy Prod.snd Prod.fst u allowed horizon δ fun t c => ↑(k t c)
+'DegreeSix.GeneralPopulation.Labeled.exists_population_realization_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

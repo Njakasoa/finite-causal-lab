@@ -1,0 +1,97 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRecovery.lean:176:2: error: unsolved goals
+case pos
+m T q₀ P₀ M n : ℕ
+A₀ H K : IntegerTensor m T
+high : Fin T → Fin m → Bool
+hA₀ : ∀ (t : Fin T) (i : Fin m), naturalMargin A₀ t i = if high t i = true then q₀ + 1 else q₀
+hH : ∀ (t : Fin T) (i : Fin m), naturalMargin H t i = P₀
+hK : ∀ (t : Fin T) (i : Fin m), naturalMargin K t i = P₀ * M
+t : Fin T
+i : Fin m
+hi : high t i = true
+⊢ q₀ + 1 + n % M * P₀ + n / M * (P₀ * M) = q₀ + n % M * P₀ + n / M * (P₀ * M) + 1
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRecovery.lean:178:4: error: No goals to be solved
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRecovery.lean:248:64: error: unsolved goals
+m T r q₀ P₀ M n : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+hq₀ : 2 * m * T ≤ q₀
+A₀ H K : IntegerTensor m T
+high : Fin T → Fin m → Bool
+hH :
+  ∀ (t : Fin T) (i : Fin m),
+    ↑(naturalRowLayerMargin H high (layerIndex m T r) t i) = ↑P₀ * igLowerDegreeSlope m T r high t i
+hK :
+  ∀ (t : Fin T) (i : Fin m),
+    ↑(naturalRowLayerMargin K high (layerIndex m T r) t i) = ↑P₀ * ↑M * igLowerDegreeSlope m T r high t i
+t : Fin T
+i : Fin m
+hqn : 2 * m * T ≤ igRecoveryIndex q₀ P₀ n
+hk₀ : finiteGHK m T r q₀ = layerIndex m T r
+hkn : finiteGHK m T r (igRecoveryIndex q₀ P₀ n) = layerIndex m T r
+hdegn :
+  naturalRowLayerMargin (igRecoveryTensor A₀ H K M n) high (layerIndex m T r) t i =
+    naturalRowLayerMargin A₀ high (layerIndex m T r) t i + n % M * naturalRowLayerMargin H high (layerIndex m T r) t i +
+      n / M * naturalRowLayerMargin K high (layerIndex m T r) t i
+hdegnr :
+  ↑(naturalRowLayerMargin (igRecoveryTensor A₀ H K M n) high (layerIndex m T r) t i) =
+    ↑(naturalRowLayerMargin A₀ high (layerIndex m T r) t i) + ↑(n % M) * (↑P₀ * igLowerDegreeSlope m T r high t i) +
+      ↑(n / M) * (↑P₀ * ↑M * igLowerDegreeSlope m T r high t i)
+hsplit : ↑(P₀ * n) = ↑(n % M) * ↑P₀ + ↑(n / M) * ↑(P₀ * M)
+⊢ ↑(naturalRowLayerMargin A₀ high (layerIndex m T r) t i) + ↑(n % M) * ↑P₀ * igLowerDegreeSlope m T r high t i +
+      ↑P₀ * igLowerDegreeSlope m T r high t i * ↑(n / M) * ↑M =
+    ↑(naturalRowLayerMargin A₀ high (layerIndex m T r) t i) + ↑(n % M) * ↑P₀ * igLowerDegreeSlope m T r high t i +
+      igLowerDegreeSlope m T r high t i * ↑(n / M) * ↑(P₀ * M)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRecovery.lean:225:49: error: unsolved goals
+m T r q₀ P₀ M n : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+hq₀ : 2 * m * T ≤ q₀
+A₀ H K : IntegerTensor m T
+high : Fin T → Fin m → Bool
+hH :
+  ∀ (t : Fin T) (i : Fin m),
+    ↑(naturalRowLayerMargin H high (layerIndex m T r) t i) = ↑P₀ * igLowerDegreeSlope m T r high t i
+hK :
+  ∀ (t : Fin T) (i : Fin m),
+    ↑(naturalRowLayerMargin K high (layerIndex m T r) t i) = ↑P₀ * ↑M * igLowerDegreeSlope m T r high t i
+t : Fin T
+i : Fin m
+hqn : 2 * m * T ≤ igRecoveryIndex q₀ P₀ n
+hk₀ : finiteGHK m T r q₀ = layerIndex m T r
+hkn : finiteGHK m T r (igRecoveryIndex q₀ P₀ n) = layerIndex m T r
+hdegn :
+  naturalRowLayerMargin (igRecoveryTensor A₀ H K M n) high (layerIndex m T r) t i =
+    naturalRowLayerMargin A₀ high (layerIndex m T r) t i + n % M * naturalRowLayerMargin H high (layerIndex m T r) t i +
+      n / M * naturalRowLayerMargin K high (layerIndex m T r) t i
+hdegnr :
+  ↑(naturalRowLayerMargin (igRecoveryTensor A₀ H K M n) high (layerIndex m T r) t i) =
+    ↑(naturalRowLayerMargin A₀ high (layerIndex m T r) t i) + ↑(n % M) * (↑P₀ * igLowerDegreeSlope m T r high t i) +
+      ↑(n / M) * (↑P₀ * ↑M * igLowerDegreeSlope m T r high t i)
+hsplit : ↑(P₀ * n) = ↑(n % M) * ↑P₀ + ↑(n / M) * ↑(P₀ * M)
+hdegree :
+  ↑(naturalRowLayerMargin (igRecoveryTensor A₀ H K M n) high (layerIndex m T r) t i) =
+    ↑(naturalRowLayerMargin A₀ high (layerIndex m T r) t i) + ↑(P₀ * n) * igLowerDegreeSlope m T r high t i
+hgh :
+  ghLowerLayerDegree m T r (igRecoveryIndex q₀ P₀ n) high t i =
+    ghLowerLayerDegree m T r q₀ high t i + ↑P₀ * ↑n * igLowerDegreeSlope m T r high t i
+⊢ ↑(naturalRowLayerMargin A₀ high (layerIndex m T r) t i) + ↑(P₀ * n) * igLowerDegreeSlope m T r high t i -
+        igLowerDegreeSlope m T r high t i * ↑P₀ * ↑n -
+      ghLowerLayerDegree m T r q₀ high t i =
+    ↑(naturalRowLayerMargin A₀ high (layerIndex m T r) t i) - ghLowerLayerDegree m T r q₀ high t i

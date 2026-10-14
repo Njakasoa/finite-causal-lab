@@ -1,0 +1,32 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityBounds.lean:59:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  norm (?a • ?A)
+in the target expression
+  ‖A e • (pullTwo (cellProjection e)) (powerSecond cubeExponent ((cellProjection e) p))‖ ≤ A e * (2 / a ^ 2)
+
+A : RealTensor
+hA : ∀ (e : Cell), 0 ≤ A e
+a : ℝ
+ha : 0 < a
+p : Potential
+hl : ∀ (r : Fin 3) (i : Labels), a ≤ p r i
+hu : ∀ (r : Fin 3) (i : Labels), p r i ≤ 1
+hp : p ∈ probabilityPositive
+e : Cell
+a✝ : e ∈ Finset.univ
+⊢ ‖A e • (pullTwo (cellProjection e)) (powerSecond cubeExponent ((cellProjection e) p))‖ ≤ A e * (2 / a ^ 2)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityBounds.lean:78:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  norm (?a • ?A)
+in the target expression
+  ‖A e • (pullThree (cellProjection e)) (powerThird cubeExponent ((cellProjection e) p))‖ ≤ A e * (10 / a ^ 3)
+
+A : RealTensor
+hA : ∀ (e : Cell), 0 ≤ A e
+a : ℝ
+ha : 0 < a
+p : Potential
+hl : ∀ (r : Fin 3) (i : Labels), a ≤ p r i
+hu : ∀ (r : Fin 3) (i : Labels), p r i ≤ 1
+hp : p ∈ probabilityPositive
+e : Cell
+a✝ : e ∈ Finset.univ
+⊢ ‖A e • (pullThree (cellProjection e)) (powerThird cubeExponent ((cellProjection e) p))‖ ≤ A e * (10 / a ^ 3)

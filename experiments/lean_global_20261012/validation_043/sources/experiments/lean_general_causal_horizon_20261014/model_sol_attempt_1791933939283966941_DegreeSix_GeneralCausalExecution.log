@@ -1,0 +1,50 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalExecution.lean:79:78: error: unsolved goals
+T : ℕ
+L : Type u_1
+S : Type u_2
+A : Type u_3
+O : Type u_4
+inst✝² : Fintype S
+inst✝¹ : Fintype A
+inst✝ : Fintype O
+M : Machine T L S A O
+a : A
+t : Fin T
+h k : History A O ↑t
+s s' : S
+y : O
+⊢ (if h = k then (M.transition t s a).weight (y, s') else 0) =
+    ∑ x, ∑ x_1, if (h = k ∧ y = x_1) ∧ s' = x then (M.transition t s a).weight (x_1, x) else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalExecution.lean:108:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Causal.bind ?d (advance ?M (deterministicPolicy (constantDeterministicPolicy ?a)) ?t)).weight
+    (Fin.snoc ?h (?a, ?y), ?s')
+in the target expression
+  (Causal.bind (prefixLaw M (deterministicPolicy (constantDeterministicPolicy a)) i k ⋯)
+          (advance M (deterministicPolicy (constantDeterministicPolicy a)) ⟨k, ⋯⟩)).weight
+      (Fin.snoc (constantHistory a y k) (a, y), s) =
+    constantForward M a y (prefixTimes (k + 1) hk) (M.encode i).weight s
+
+case succ
+T : ℕ
+L : Type u_1
+S : Type u_2
+A : Type u_3
+O : Type u_4
+inst✝² : Fintype S
+inst✝¹ : Fintype A
+inst✝ : Fintype O
+M : Machine T L S A O
+a : A
+i : L
+y : O
+k : ℕ
+ih :
+  ∀ (hk : k ≤ T) (s : S),
+    (prefixLaw M (deterministicPolicy (constantDeterministicPolicy a)) i k hk).weight (constantHistory a y k, s) =
+      constantForward M a y (prefixTimes k hk) (M.encode i).weight s
+hk : k + 1 ≤ T
+s : S
+⊢ (Causal.bind (prefixLaw M (deterministicPolicy (constantDeterministicPolicy a)) i k ⋯)
+          (advance M (deterministicPolicy (constantDeterministicPolicy a)) ⟨k, ⋯⟩)).weight
+      (Fin.snoc (constantHistory a y k) (a, y), s) =
+    constantForward M a y (prefixTimes (k + 1) hk) (M.encode i).weight s

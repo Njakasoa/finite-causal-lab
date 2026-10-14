@@ -1,0 +1,183 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositivePowerDerivatives.lean:24:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid (EdgePoint →L[ℝ] EdgePoint →L[ℝ] EdgePoint →L[ℝ] ℝ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositivePowerDerivatives.lean:24:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid (EdgePoint →L[ℝ] EdgePoint →L[ℝ] EdgePoint →L[ℝ] ℝ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositivePowerDerivatives.lean:24:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid (EdgePoint →L[ℝ] EdgePoint →L[ℝ] EdgePoint →L[ℝ] ℝ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositivePowerDerivatives.lean:48:28: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsBoundedSMul ℝ (EdgePoint →L[ℝ] EdgePoint →L[ℝ] ℝ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositivePowerDerivatives.lean:54:2: error: unsolved goals
+case e'_12
+α p : EdgePoint
+hp : p ∈ positiveOrthant
+hij :
+  ∀ (i j : Fin 3),
+    HasFDerivAt
+      (fun y => (α i * exponentStep α i j * powerProduct (exponentStep (exponentStep α i) j) y) • edgeSecondBasis i j)
+      (((α i * exponentStep α i j) • powerFirst (exponentStep (exponentStep α i) j) p).smulRight (edgeSecondBasis i j))
+      p
+h :
+  HasFDerivAt
+    (fun y =>
+      ∑ i,
+        ∑ i_1,
+          (α i * exponentStep α i i_1 * powerProduct (exponentStep (exponentStep α i) i_1) y) • edgeSecondBasis i i_1)
+    (∑ i,
+      ∑ i_1,
+        ((α i * exponentStep α i i_1) • powerFirst (exponentStep (exponentStep α i) i_1) p).smulRight
+          (edgeSecondBasis i i_1))
+    p
+e_4✝ : Pi.addCommGroup = Pi.normedAddCommGroup.toAddCommGroup
+he✝¹ : Pi.Function.module (Fin 3) ℝ ℝ = Pi.normedSpace.toModule
+e_6✝ : Pi.topologicalSpace = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+e_8✝ : ContinuousLinearMap.addCommGroup = ContinuousLinearMap.toNormedAddCommGroup.toAddCommGroup
+he✝ : ContinuousLinearMap.module = ContinuousLinearMap.toNormedSpace.toModule
+e_10✝ : ContinuousLinearMap.topologicalSpace = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+z w v : EdgePoint
+⊢ (((sorry ()) z) w) v =
+    α 0 * exponentStep α 0 0 * exponentStep (exponentStep α 0) 0 0 *
+                                                                powerProduct
+                                                                  (exponentStep (exponentStep (exponentStep α 0) 0) 0)
+                                                                  p *
+                                                              z 0 *
+                                                            w 0 *
+                                                          v 0 +
+                                                        α 0 * exponentStep α 0 0 * exponentStep (exponentStep α 0) 0 1 *
+                                                                powerProduct
+                                                                  (exponentStep (exponentStep (exponentStep α 0) 0) 1)
+                                                                  p *
+                                                              z 1 *
+                                                            w 0 *
+                                                          v 0 +
+                                                      α 0 * exponentStep α 0 0 * exponentStep (exponentStep α 0) 0 2 *
+                                                              powerProduct
+                                                                (exponentStep (exponentStep (exponentStep α 0) 0) 2) p *
+                                                            z 2 *
+                                                          w 0 *
+                                                        v 0 +
+                                                    α 0 * z 0 * v 0 * exponentStep α 0 1 *
+                                                          exponentStep (exponentStep α 0) 1 0 *
+                                                        powerProduct
+                                                          (exponentStep (exponentStep (exponentStep α 0) 1) 0) p *
+                                                      w 1 +
+                                                  α 0 * z 0 * v 0 * exponentStep α 0 2 *
+                                                        exponentStep (exponentStep α 0) 2 0 *
+                                                      powerProduct (exponentStep (exponentStep (exponentStep α 0) 2) 0)
+                                                        p *
+                                                    w 2 +
+                                                α 0 * z 1 * v 0 * exponentStep α 0 1 *
+                                                      exponentStep (exponentStep α 0) 1 1 *
+                                                    powerProduct (exponentStep (exponentStep (exponentStep α 0) 1) 1)
+                                                      p *
+                                                  w 1 +
+                                              α 0 * z 1 * v 0 * exponentStep α 0 2 *
+                                                    exponentStep (exponentStep α 0) 2 1 *
+                                                  powerProduct (exponentStep (exponentStep (exponentStep α 0) 2) 1) p *
+                                                w 2 +
+                                            α 0 * z 2 * v 0 * exponentStep α 0 1 * exponentStep (exponentStep α 0) 1 2 *
+                                                powerProduct (exponentStep (exponentStep (exponentStep α 0) 1) 2) p *
+                                              w 1 +
+                                          α 0 * z 2 * v 0 * exponentStep α 0 2 * exponentStep (exponentStep α 0) 2 2 *
+                                              powerProduct (exponentStep (exponentStep (exponentStep α 0) 2) 2) p *
+                                            w 2 +
+                                        z 0 * w 0 * α 1 * exponentStep α 1 0 * exponentStep (exponentStep α 1) 0 0 *
+                                            powerProduct (exponentStep (exponentStep (exponentStep α 1) 0) 0) p *
+                                          v 1 +
+                                      z 0 * w 0 * α 2 * exponentStep α 2 0 * exponentStep (exponentStep α 2) 0 0 *
+                                          powerProduct (exponentStep (exponentStep (exponentStep α 2) 0) 0) p *
+                                        v 2 +
+                                    z 0 * w 1 * α 1 * v 1 * exponentStep α 1 1 * exponentStep (exponentStep α 1) 1 0 *
+                                      powerProduct (exponentStep (exponentStep (exponentStep α 1) 1) 0) p +
+                                  z 0 * w 1 * α 2 * v 2 * exponentStep α 2 1 * exponentStep (exponentStep α 2) 1 0 *
+                                    powerProduct (exponentStep (exponentStep (exponentStep α 2) 1) 0) p +
+                                z 0 * w 2 * α 1 * v 1 * exponentStep α 1 2 * exponentStep (exponentStep α 1) 2 0 *
+                                  powerProduct (exponentStep (exponentStep (exponentStep α 1) 2) 0) p +
+                              z 0 * w 2 * α 2 * v 2 * exponentStep α 2 2 * exponentStep (exponentStep α 2) 2 0 *
+                                powerProduct (exponentStep (exponentStep (exponentStep α 2) 2) 0) p +
+                            z 1 * w 0 * α 1 * exponentStep α 1 0 * exponentStep (exponentStep α 1) 0 1 *
+                                powerProduct (exponentStep (exponentStep (exponentStep α 1) 0) 1) p *
+                              v 1 +
+                          z 1 * w 0 * α 2 * exponentStep α 2 0 * exponentStep (exponentStep α 2) 0 1 *
+                              powerProduct (exponentStep (exponentStep (exponentStep α 2) 0) 1) p *
+                            v 2 +
+                        z 1 * w 1 * α 1 * v 1 * exponentStep α 1 1 * exponentStep (exponentStep α 1) 1 1 *
+                          powerProduct (exponentStep (exponentStep (exponentStep α 1) 1) 1) p +
+                      z 1 * w 1 * α 2 * v 2 * exponentStep α 2 1 * exponentStep (exponentStep α 2) 1 1 *
+                        powerProduct (exponentStep (exponentStep (exponentStep α 2) 1) 1) p +
+                    z 1 * w 2 * α 1 * v 1 * exponentStep α 1 2 * exponentStep (exponentStep α 1) 2 1 *
+                      powerProduct (exponentStep (exponentStep (exponentStep α 1) 2) 1) p +
+                  z 1 * w 2 * α 2 * v 2 * exponentStep α 2 2 * exponentStep (exponentStep α 2) 2 1 *
+                    powerProduct (exponentStep (exponentStep (exponentStep α 2) 2) 1) p +
+                z 2 * w 0 * α 1 * exponentStep α 1 0 * exponentStep (exponentStep α 1) 0 2 *
+                    powerProduct (exponentStep (exponentStep (exponentStep α 1) 0) 2) p *
+                  v 1 +
+              z 2 * w 0 * α 2 * exponentStep α 2 0 * exponentStep (exponentStep α 2) 0 2 *
+                  powerProduct (exponentStep (exponentStep (exponentStep α 2) 0) 2) p *
+                v 2 +
+            z 2 * w 1 * α 1 * v 1 * exponentStep α 1 1 * exponentStep (exponentStep α 1) 1 2 *
+              powerProduct (exponentStep (exponentStep (exponentStep α 1) 1) 2) p +
+          z 2 * w 1 * α 2 * v 2 * exponentStep α 2 1 * exponentStep (exponentStep α 2) 1 2 *
+            powerProduct (exponentStep (exponentStep (exponentStep α 2) 1) 2) p +
+        z 2 * w 2 * α 1 * v 1 * exponentStep α 1 2 * exponentStep (exponentStep α 1) 2 2 *
+          powerProduct (exponentStep (exponentStep (exponentStep α 1) 2) 2) p +
+      z 2 * w 2 * α 2 * v 2 * exponentStep α 2 2 * exponentStep (exponentStep α 2) 2 2 *
+        powerProduct (exponentStep (exponentStep (exponentStep α 2) 2) 2) p
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositivePowerDerivatives.lean:47:54: error: unsolved goals
+case refine_1
+α p : EdgePoint
+hp : p ∈ positiveOrthant
+⊢ ∀ (i j : Fin 3), IsBoundedSMul ℝ (EdgePoint →L[ℝ] EdgePoint →L[ℝ] ℝ)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositivePowerDerivatives.lean:55:10: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositivePowerDerivatives.lean:55:32: warning: This simp argument is unused:
+  edgeThirdBasis
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [powerThird, powerFirst, edgeSecondBasis, edgeProjection, Fin.sum_univ_three]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositivePowerDerivatives.lean:74:95: error: unsolved goals
+α p z w v : EdgePoint
+⊢ (((sorry ()) z) w) v =
+    ∑ x,
+      ∑ x_1,
+        ∑ x_2,
+          α x *
+            (exponentStep α x x_1 *
+              (exponentStep (exponentStep α x) x_1 x_2 *
+                (powerProduct (exponentStep (exponentStep (exponentStep α x) x_1) x_2) p * (z x_2 * (w x_1 * v x)))))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositivePowerDerivatives.lean:75:8: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositivePowerDerivatives.lean:75:19: warning: This simp argument is unused:
+  edgeThirdBasis
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [powerThird, edgeSecondBasis, edgeProjection, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositivePowerDerivatives.lean:75:34: warning: This simp argument is unused:
+  edgeSecondBasis
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [powerThird, edgeThirdBasis, edgeProjection, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositivePowerDerivatives.lean:75:50: warning: This simp argument is unused:
+  edgeProjection
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [powerThird, edgeThirdBasis, edgeSecondBasis, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

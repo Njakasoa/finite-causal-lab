@@ -1,0 +1,42 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:36:4: error: Tactic `apply` failed: could not unify the conclusion of `(eq_div_iff (ne_of_gt hD)).mpr`
+  ?m.302 = ?m.300 / (↑l + ↑r * z ^ T)
+with the goal
+  ↑T * ↑l * ((↑a * z ^ k + ↑b * (z ^ k * z)) / (↑l + ↑r * z ^ T)) = z ^ k * ((↑T - ↑k) * ↑a + (↑T - ↑k - 1) * ↑b * z)
+
+Note: The full type of `(eq_div_iff (ne_of_gt hD)).mpr` is
+  ?m.302 * (↑l + ↑r * z ^ T) = ?m.300 → ?m.302 = ?m.300 / (↑l + ↑r * z ^ T)
+
+case left
+T k l r a b : ℕ
+z : ℝ
+hl : 0 < l
+hr : 0 < r
+hz : 0 < z
+hroot : ghStationarity T k l r a b z = 0
+hl0 : 0 < ↑l
+hr0 : 0 < ↑r
+hD : 0 < ↑l + ↑r * z ^ T
+hpow : z ^ (k + 1) = z ^ k * z
+hs : ↑l * (↑k * ↑a + (↑k + 1) * ↑b * z) = ↑r * z ^ T * ((↑T - ↑k) * ↑a + (↑T - ↑k - 1) * ↑b * z)
+⊢ ↑T * ↑l * ((↑a * z ^ k + ↑b * (z ^ k * z)) / (↑l + ↑r * z ^ T)) = z ^ k * ((↑T - ↑k) * ↑a + (↑T - ↑k - 1) * ↑b * z)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:39:4: error: Tactic `apply` failed: could not unify the conclusion of `(eq_div_iff (ne_of_gt hD)).mpr`
+  ?m.315 = ?m.313 / (↑l + ↑r * z ^ T)
+with the goal
+  ↑T * ↑r * z ^ T * ((↑a * z ^ k + ↑b * (z ^ k * z)) / (↑l + ↑r * z ^ T)) = z ^ k * (↑k * ↑a + (↑k + 1) * ↑b * z)
+
+Note: The full type of `(eq_div_iff (ne_of_gt hD)).mpr` is
+  ?m.315 * (↑l + ↑r * z ^ T) = ?m.313 → ?m.315 = ?m.313 / (↑l + ↑r * z ^ T)
+
+case right
+T k l r a b : ℕ
+z : ℝ
+hl : 0 < l
+hr : 0 < r
+hz : 0 < z
+hroot : ghStationarity T k l r a b z = 0
+hl0 : 0 < ↑l
+hr0 : 0 < ↑r
+hD : 0 < ↑l + ↑r * z ^ T
+hpow : z ^ (k + 1) = z ^ k * z
+hs : ↑l * (↑k * ↑a + (↑k + 1) * ↑b * z) = ↑r * z ^ T * ((↑T - ↑k) * ↑a + (↑T - ↑k - 1) * ↑b * z)
+⊢ ↑T * ↑r * z ^ T * ((↑a * z ^ k + ↑b * (z ^ k * z)) / (↑l + ↑r * z ^ T)) = z ^ k * (↑k * ↑a + (↑k + 1) * ↑b * z)

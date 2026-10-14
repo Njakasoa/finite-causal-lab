@@ -1,0 +1,14 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilitySmooth.lean:31:72: error(lean.invalidField): Invalid field `const_mul`: The environment does not contain `ContDiffWithinAt.match_1.const_mul`, so it is not possible to project the field `const_mul` from an expression
+  cell_objective_cont_diff_at n e hp
+of type
+  match n with
+  | none =>
+    ∃ u ∈ 𝓝[insert p Set.univ] p,
+      ∃ p,
+        HasFTaylorSeriesUpToOn ⊤ (fun z => cubeMonomial ((cellProjection e) z)) p u ∧
+          ∀ (i : ℕ), AnalyticOn ℝ (fun x => p x i) u
+  | some n =>
+    ∀ (m : ℕ),
+      ↑m ≤ n →
+        ∃ u ∈ 𝓝[insert p Set.univ] p,
+          ∃ p, HasFTaylorSeriesUpToOn (↑m) (fun z => cubeMonomial ((cellProjection e) z)) p u

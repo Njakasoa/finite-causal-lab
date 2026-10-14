@@ -1,0 +1,67 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationCentering.lean:50:16: error: `simp` made no progress
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationCentering.lean:81:2: error: `simp` made no progress
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationCentering.lean:87:52: error: unsolved goals
+I : Type u_1
+inst✝ : Fintype I
+δ p : Populations.Population I
+hδ : labelCentered δ
+hp : labelCentered p
+a : Fin 3 → ℝ
+hcell :
+  ∀ (t : Fin 3) (i : I),
+    2 * δ t i * shiftLabels p a t i - 3 * shiftLabels p a t i ^ 2 =
+      2 * δ t i * p t i - 3 * p t i ^ 2 + 2 * a t * δ t i - 6 * a t * p t i - 3 * a t ^ 2
+⊢ ∑ x, δ 0 x * p 0 x * 2 + ∑ x, δ 1 x * p 1 x * 2 + ∑ x, δ 2 x * p 2 x * 2 - (∑ x, ∑ x_1, p x x_1 ^ 2) * 3 +
+          ∑ x, (a x * ∑ i, δ x i) * 2 -
+        ∑ x, (a x * ∑ i, p x i) * 6 -
+      (↑(Fintype.card I) * ∑ x, a x ^ 2) * 3 =
+    ∑ x, δ 0 x * p 0 x * 2 + ∑ x, δ 1 x * p 1 x * 2 + ∑ x, δ 2 x * p 2 x * 2 - (∑ x, ∑ x_1, p x x_1 ^ 2) * 3 -
+          ↑(Fintype.card I) * a 0 ^ 2 * 3 -
+        ↑(Fintype.card I) * a 1 ^ 2 * 3 -
+      ↑(Fintype.card I) * a 2 ^ 2 * 3
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationCentering.lean:95:51: warning: This simp argument is unused:
+  hδ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hcell, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
+    Finset.card_univ, nsmul_eq_mul, hp, mul_zero, add_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationCentering.lean:95:54: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hcell, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
+    Finset.card_univ, nsmul_eq_mul, hδ, mul_zero, add_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationCentering.lean:95:57: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hcell, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
+    Finset.card_univ, nsmul_eq_mul, hδ, hp, add_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationCentering.lean:95:66: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hcell, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
+    Finset.card_univ, nsmul_eq_mul, hδ, hp, mul_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationCentering.lean:95:75: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hcell, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
+    Finset.card_univ, nsmul_eq_mul, hδ, hp, mul_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

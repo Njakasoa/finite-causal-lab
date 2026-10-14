@@ -1,0 +1,70 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:40:2: error: linarith failed to find a contradiction
+case h1
+T k l r a b : ℕ
+z : ℝ
+hk : z * (↑k * z ^ (k - 1)) = ↑k * z ^ k
+hT : z * (↑T * z ^ (T - 1)) = ↑T * z ^ T
+hkp : ↑(k + 1) = ↑k + 1
+a✝ :
+  z *
+      ((↑a * (↑k * z ^ (k - 1)) + ↑b * ((↑k + 1) * z ^ k)) * (↑l + ↑r * z ^ T) -
+        (↑a * z ^ k + ↑b * (z ^ k * z)) * (↑r * (↑T * z ^ (T - 1)))) <
+    z ^ k * (↑l * (↑k * ↑a + (↑k + 1) * ↑b * z) - ↑r * z ^ T * ((↑T - ↑k) * ↑a + (↑T - ↑k - 1) * ↑b * z))
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:46:27: error(lean.unknownIdentifier): Unknown identifier `z`
+
+Note: It is not possible to treat `z` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:48:68: error(lean.unknownIdentifier): Unknown identifier `z`
+
+Note: It is not possible to treat `z` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:49:31: error(lean.unknownIdentifier): Unknown identifier `z`
+
+Note: It is not possible to treat `z` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:52:37: error(lean.unknownIdentifier): Unknown identifier `z`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:53:35: error(lean.unknownIdentifier): Unknown identifier `z`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:54:37: error(lean.unknownIdentifier): Unknown identifier `z`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:55:21: error(lean.unknownIdentifier): Unknown identifier `z`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:58:4: error: failed to prove positivity/nonnegativity/nonzeroness
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:59:28: error(lean.unknownIdentifier): Unknown identifier `z`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:61:32: error(lean.unknownIdentifier): Unknown identifier `z`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:62:31: error(lean.unknownIdentifier): Unknown identifier `z`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:59:33: error: unsolved goals
+case e'_9
+T k l r a b : ℕ
+hl : 0 < l
+hz : 0 < sorry
+hmax : ∀ (w : ℝ), 0 < w → ghScalarQuotient T k l r a b w ≤ ghScalarQuotient T k l r a b sorry
+N : ℝ → ℝ := fun w => ↑a * w ^ k + ↑b * w ^ (k + 1)
+D : ℝ → ℝ := fun w => ↑l + ↑r * w ^ T
+N' : ℝ := ↑a * (↑k * sorry ^ (k - 1)) + ↑b * (↑(k + 1) * sorry ^ k)
+D' : ℝ := ↑r * (↑T * sorry ^ (T - 1))
+hDpos : 0 < D sorry
+⊢ ↑a * ↑k * sorry () ^ (k - 1) + sorry () ^ k * ↑b * ↑(1 + k) =
+    ↑a * ↑k * sorry () ^ (k - 1) + sorry () ^ (1 + k - 1) * ↑b * ↑(1 + k)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:63:28: error(lean.unknownIdentifier): Unknown identifier `z`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:65:30: error(lean.unknownIdentifier): Unknown identifier `z`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:66:25: error(lean.unknownIdentifier): Unknown identifier `z`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:68:15: error(lean.unknownIdentifier): Unknown identifier `z`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:68:21: error(lean.unknownIdentifier): Unknown identifier `z`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:68:34: error(lean.unknownIdentifier): Unknown identifier `z`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:68:42: error(lean.unknownIdentifier): Unknown identifier `z`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:71:58: error(lean.unknownIdentifier): Unknown identifier `z`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:72:70: error(lean.unknownIdentifier): Unknown identifier `z`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:77:21: error(lean.unknownIdentifier): Unknown identifier `z`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:77:27: error(lean.unknownIdentifier): Unknown identifier `z`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:80:59: error(lean.unknownIdentifier): Unknown identifier `z`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:125:59: error: Application type mismatch: The argument
+  hz
+has type
+  0 < z
+but is expected to have type
+  0 < y
+in the application
+  gh_root_unique_positive T k l r a b hT hk hl hr ha hz

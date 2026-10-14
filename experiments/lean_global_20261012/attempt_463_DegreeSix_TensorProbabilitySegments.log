@@ -1,0 +1,10 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilitySegments.lean:26:2: error: Type mismatch: After simplification, term
+  HasDerivAt.const_add p (HasDerivAt.smul_const (hasDerivAt_id u) d)
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Potential Pi.normedAddCommGroup.toAddCommGroup
+    Pi.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun x => p + id x • d) d u
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Potential Pi.addCommGroup
+    (Pi.Function.module (Fin 3) ℝ (Labels → ℝ)) Pi.topologicalSpace ⋯ (probabilityLine p d) d u
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilitySegments.lean:57:32: error(lean.unknownIdentifier): Unknown identifier `i`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilitySegments.lean:57:39: error(lean.unknownIdentifier): Unknown identifier `i`

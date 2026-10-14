@@ -1,0 +1,18 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationInvariants.lean:39:32: error: Application type mismatch: The argument
+  fun r => n r c
+has type
+  M → ℝ
+but is expected to have type
+  Finset M
+in the application
+  Equiv.Perm.sum_comp (Equiv.swap s t) fun r => n r c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationInvariants.lean:37:56: error: unsolved goals
+M : Type u_1
+C : Type u_2
+inst✝¹ : Fintype M
+inst✝ : DecidableEq M
+H : M → ℕ
+s t : M
+n : Population M C
+c : C
+⊢ (1 - transferWeight H s t) * ∑ i, n i c + transferWeight H s t * ∑ i, n ((Equiv.swap s t) i) c = ∑ i, n i c

@@ -1,0 +1,62 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGlobalCurvature.lean:132:36: error(lean.unknownIdentifier): Unknown constant `Finset.sum_zero`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGlobalCurvature.lean:130:60: error: unsolved goals
+m T : ℕ
+hT : 0 < T
+A : RealTensor m T
+y x : Potential m T
+hy : ∀ (t : Fin T) (i : Fin m), 0 < y t i
+hyunit : y ∈ unitDomain m T
+hxunit : x ∈ unitDomain m T
+R : ℝ
+href : ∑ t, ∑ i, tangentCoefficient A y t i * y t i ^ T = evaluate A y
+⊢ ∑ t, 0 = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGlobalCurvature.lean:127:37: error: unsolved goals
+m T : ℕ
+hT : 0 < T
+A : RealTensor m T
+y x : Potential m T
+hy : ∀ (t : Fin T) (i : Fin m), 0 < y t i
+hyunit : y ∈ unitDomain m T
+hxunit : x ∈ unitDomain m T
+R : ℝ
+href : ∑ t, ∑ i, tangentCoefficient A y t i * y t i ^ T = evaluate A y
+hzero : ∑ t, ∑ i, powerDisplacement x y t i = 0
+⊢ ∑ x_1, ∑ x_2, tangentCoefficient A y x_1 x_2 * x x_1 x_2 ^ T =
+    ∑ x, ∑ x_1, tangentCoefficient A y x x_1 * y x x_1 ^ T +
+        ∑ x_1,
+          ∑ x_2, (tangentCoefficient A y x_1 x_2 * x x_1 x_2 ^ T - tangentCoefficient A y x_1 x_2 * y x_1 x_2 ^ T) -
+      R * (↑T)⁻¹ * ∑ x_1, ∑ x_2, (x x_1 x_2 ^ T - y x_1 x_2 ^ T)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGlobalCurvature.lean:134:64: warning: This simp argument is unused:
+  hzero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_mul, Finset.sum_sub_distrib, ← Finset.mul_sum, mul_zero, sub_zero, powerDisplacement]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGlobalCurvature.lean:134:71: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_mul, Finset.sum_sub_distrib, ← Finset.mul_sum, hzero, sub_zero, powerDisplacement]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGlobalCurvature.lean:135:4: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_mul, Finset.sum_sub_distrib, ← Finset.mul_sum, hzero, mul_zero, powerDisplacement]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGlobalCurvature.lean:137:13: warning: This simp argument is unused:
+  Finset.sum_add_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← Finset.sum_sub_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

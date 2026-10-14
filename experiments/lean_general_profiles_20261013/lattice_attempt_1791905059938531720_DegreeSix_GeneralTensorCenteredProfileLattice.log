@@ -1,0 +1,20 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorCenteredProfileLattice.lean:62:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  rowLayerMargin (integerToReal ?A) ?high ?j ?t ?i
+in the target expression
+  ↑(centeredLayerNumerator r q A high t i) = ↑(centeredLayerScale m T r) * centeredLayerDeviation r q A high t i
+
+m T r q : ℕ
+hT : 0 < T
+hr : 0 < r
+hrm : r < m
+A : IntegerTensor m T
+high : Fin T → Fin m → Bool
+t : Fin T
+i : Fin m
+k : ℕ := finiteGHK m T r q
+a : ℕ := finiteGHA m T r q
+d : ℕ := naturalRowLayerMargin A high k t i
+hT0 : ↑T ≠ 0
+hr0 : ↑r ≠ 0
+hl0 : ↑(m - r) ≠ 0
+⊢ ↑(centeredLayerNumerator r q A high t i) = ↑(centeredLayerScale m T r) * centeredLayerDeviation r q A high t i

@@ -1,0 +1,83 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:474:4: error: Type mismatch: After simplification, term
+  mul_le_mul_of_nonneg_left hInv hc
+ has type
+  6 * M ^ 2 * TT ^ 3 * Pow * (1 / Q ^ 2) ≤ 6 * M ^ 2 * TT ^ 3 * Pow * (1 / Q)
+but is expected to have type
+  6 * M ^ 2 * TT ^ 3 * Pow / Q ^ 2 ≤ 6 * M ^ 2 * TT ^ 3 * Pow / Q
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:475:62: error: unsolved goals
+case h₁
+M TT Q N P Delta Pow : ℝ
+hM : 1 ≤ M
+hTT : 1 ≤ TT
+hQ : 1 ≤ Q
+hPow : 1 ≤ Pow
+hNerr : |N - P / Q| ≤ 6 * M ^ 2 * TT ^ 3 * Pow / Q ^ 2
+hP : |P| ≤ M ^ 2 * TT ^ 2
+hDelta0 : 0 ≤ Delta
+hDelta : Delta ≤ M ^ 2 * TT * Pow / Q
+hMpos : 0 < M
+hQpos : 0 < Q
+hQ2pos : 0 < Q ^ 2
+hM2pos : 0 < M ^ 2
+hM4pos : 0 < M ^ 4
+hTP : TT ^ 2 ≤ TT ^ 3 * Pow
+hInv : 1 / Q ^ 2 ≤ 1 / Q
+hPQ : |P / Q| ≤ M ^ 2 * TT ^ 2 / Q
+hNerr' : 6 * M ^ 2 * TT ^ 3 * Pow / Q ^ 2 ≤ 6 * M ^ 2 * TT ^ 3 * Pow / Q
+⊢ M ^ 2 ≤ M ^ 2 * TT ^ 3
+
+case h₂
+M TT Q N P Delta Pow : ℝ
+hM : 1 ≤ M
+hTT : 1 ≤ TT
+hQ : 1 ≤ Q
+hPow : 1 ≤ Pow
+hNerr : |N - P / Q| ≤ 6 * M ^ 2 * TT ^ 3 * Pow / Q ^ 2
+hP : |P| ≤ M ^ 2 * TT ^ 2
+hDelta0 : 0 ≤ Delta
+hDelta : Delta ≤ M ^ 2 * TT * Pow / Q
+hMpos : 0 < M
+hQpos : 0 < Q
+hQ2pos : 0 < Q ^ 2
+hM2pos : 0 < M ^ 2
+hM4pos : 0 < M ^ 4
+hTP : TT ^ 2 ≤ TT ^ 3 * Pow
+hInv : 1 / Q ^ 2 ≤ 1 / Q
+hPQ : |P / Q| ≤ M ^ 2 * TT ^ 2 / Q
+hNerr' : 6 * M ^ 2 * TT ^ 3 * Pow / Q ^ 2 ≤ 6 * M ^ 2 * TT ^ 3 * Pow / Q
+⊢ TT ^ 2 ≤ Pow
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:491:63: error: No goals to be solved
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:498:63: error: No goals to be solved
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:506:4: error: linarith failed to find a contradiction
+M TT Q N P Delta Pow : ℝ
+hM : 1 ≤ M
+hTT : 1 ≤ TT
+hQ : 1 ≤ Q
+hPow : 1 ≤ Pow
+hNerr : |N - P / Q| ≤ 6 * M ^ 2 * TT ^ 3 * Pow / Q ^ 2
+hP : |P| ≤ M ^ 2 * TT ^ 2
+hDelta0 : 0 ≤ Delta
+hDelta : Delta ≤ M ^ 2 * TT * Pow / Q
+hMpos : 0 < M
+hQpos : 0 < Q
+hQ2pos : 0 < Q ^ 2
+hM2pos : 0 < M ^ 2
+hM4pos : 0 < M ^ 4
+hTP : TT ^ 2 ≤ TT ^ 3 * Pow
+hInv : 1 / Q ^ 2 ≤ 1 / Q
+hPQ : |P / Q| ≤ M ^ 2 * TT ^ 2 / Q
+hNerr' : 6 * M ^ 2 * TT ^ 3 * Pow / Q ^ 2 ≤ 6 * M ^ 2 * TT ^ 3 * Pow / Q
+hP' : M ^ 2 * TT ^ 2 / Q ≤ M ^ 2 * TT ^ 3 * Pow / Q
+hN : |N| ≤ 7 * M ^ 2 * TT ^ 3 * Pow / Q
+hNterm : |N - P / Q| / M ^ 2 ≤ 6 * TT ^ 3 * Pow / Q ^ 2
+hDterm : |N| * Delta / M ^ 4 ≤ 7 * TT ^ 4 * Pow ^ 2 / Q ^ 2
+hTP' : TT ^ 3 * Pow ≤ TT ^ 4 * Pow ^ 2
+a✝ : 14 * TT ^ 4 * Pow ^ 2 < (6 * TT ^ 3 * Pow / Q ^ 2 + 7 * TT ^ 4 * Pow ^ 2 / Q ^ 2) * Q ^ 2
+⊢ False
+failed

@@ -1,0 +1,36 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarCompletion.lean:95:4: error: Tactic `apply` failed: could not unify the conclusion of `(div_left_inj' (ne_of_gt hqpos)).mpr`
+  ?m.573 / ↑q = ?m.574 / ↑q
+with the goal
+  scalarStableParabola m T r y / (↑m ^ 2 * ↑q) - scalarMeanCorrection m T r / ↑q =
+    -(↑(scalarVarianceNumerator m T r) / (2 * ↑m ^ 2) * (y - scalarRootSlope m T r) ^ 2) / ↑q
+
+Note: The full type of `(div_left_inj' (ne_of_gt hqpos)).mpr` is
+  ?m.573 = ?m.574 → ?m.573 / ↑q = ?m.574 / ↑q
+
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+hq : 2 * m * T ≤ q
+y : ℝ
+hrootrate : |y - scalarRootSlope m T r| ≤ 3 * ↑m * ↑T ^ 3 * 2 ^ T / ↑q
+hqN : 0 < q
+hqpos : 0 < ↑q
+hmone : 1 ≤ ↑m
+hTone : 1 ≤ ↑T
+hqone : 1 ≤ ↑q
+hV0 : 0 ≤ ↑(scalarVarianceNumerator m T r)
+hVle : ↑(scalarVarianceNumerator m T r) ≤ ↑m ^ 2 * ↑T ^ 2
+hpow0 : 0 ≤ 2 ^ T
+hnumeric :
+  ↑(scalarVarianceNumerator m T r) / (2 * ↑m ^ 2) * (y - scalarRootSlope m T r) ^ 2 ≤
+    9 / 2 * ↑m ^ 2 * ↑T ^ 8 * (2 ^ T) ^ 2 / ↑q ^ 2
+hpow : (2 ^ T) ^ 2 = 4 ^ T
+hcoef0 : 0 ≤ ↑(scalarVarianceNumerator m T r) / (2 * ↑m ^ 2)
+hterm0 : 0 ≤ ↑(scalarVarianceNumerator m T r) / (2 * ↑m ^ 2) * (y - scalarRootSlope m T r) ^ 2
+hs :
+  scalarStableParabola m T r y / ↑m ^ 2 - scalarMeanCorrection m T r =
+    -(↑(scalarVarianceNumerator m T r) / (2 * ↑m ^ 2)) * (y - scalarRootSlope m T r) ^ 2
+⊢ scalarStableParabola m T r y / (↑m ^ 2 * ↑q) - scalarMeanCorrection m T r / ↑q =
+    -(↑(scalarVarianceNumerator m T r) / (2 * ↑m ^ 2) * (y - scalarRootSlope m T r) ^ 2) / ↑q

@@ -1,0 +1,104 @@
+{
+  "recorded_at_utc": "2026-10-13T22:28:27.880310+00:00",
+  "module": "DegreeSix.GeneralTensorGHClassPositivity",
+  "source": "formal/degree_six/DegreeSix/GeneralTensorGHClassPositivity.lean",
+  "source_sha256": "44c581f4e30a7a5b60ba6c3fbfee6445b6e01656514a01f280aabad4886a9ebf",
+  "object": "formal/degree_six/.lake/build/lib/lean/DegreeSix/GeneralTensorGHClassPositivity.olean",
+  "object_sha256": "46c778414db0b4ca6dcad530f2bb8280fca383691bc31137424b214cdf8685a2",
+  "terminal_report": "experiments/lean_general_class_positivity_20261014/positivity_attempt_1791930439770407155_DegreeSix_GeneralTensorGHClassPositivity.json",
+  "terminal_report_sha256": "fe3232097b8951316c6a7340675aa9c02dae2de7a219957ebe3fe4d35abb134f",
+  "terminal_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "public_theorem_count": 13,
+  "declarations": [
+    {
+      "name": "DegreeSix.GeneralTensor.gh_class_seed_profile_centered",
+      "line": 15
+    },
+    {
+      "name": "DegreeSix.GeneralTensor.gh_class_seed_fiber_nonempty",
+      "line": 32
+    },
+    {
+      "name": "DegreeSix.GeneralTensor.gh_class_variational_eq_top_of_no_seeded_feasible",
+      "line": 46
+    },
+    {
+      "name": "DegreeSix.GeneralTensor.gh_class_seeded_feasible_of_variational_ne_top",
+      "line": 62
+    },
+    {
+      "name": "DegreeSix.GeneralTensor.gh_class_variational_eq_zero_iff_zero_seed",
+      "line": 75
+    },
+    {
+      "name": "DegreeSix.GeneralTensor.gh_class_variational_pos_iff_no_zero_seed",
+      "line": 105
+    },
+    {
+      "name": "DegreeSix.GeneralTensor.gh_natural_row_profile_structure_zero",
+      "line": 117
+    },
+    {
+      "name": "DegreeSix.GeneralTensor.gh_structured_zero_profile_relaxed_minimizer",
+      "line": 149
+    },
+    {
+      "name": "DegreeSix.GeneralTensor.gh_class_zero_seed_iff_integer_criterion",
+      "line": 200
+    },
+    {
+      "name": "DegreeSix.GeneralTensor.gh_class_variational_eq_zero_iff_integer_criterion",
+      "line": 230
+    },
+    {
+      "name": "DegreeSix.GeneralTensor.gh_class_variational_pos_iff_no_integer_criterion",
+      "line": 240
+    },
+    {
+      "name": "DegreeSix.GeneralTensor.gh_class_variational_eq_zero_iff_integer_minimum_eq",
+      "line": 251
+    },
+    {
+      "name": "DegreeSix.GeneralTensor.gh_class_variational_pos_iff_no_integer_minimum_eq",
+      "line": 268
+    }
+  ],
+  "compiled": true,
+  "warnings": 0,
+  "forbidden_source_tokens": [],
+  "axiom_dependencies_independently_printed": false,
+  "hypotheses": {
+    "format": "m>=2, T>=2, 0<r<m",
+    "class": "P,s arbitrary natural numbers; the same P,s are retained throughout",
+    "zero_seed_classification": "D arbitrary real",
+    "arithmetic_and_true_minimum_classification": "D>=0",
+    "threshold": "q>=2*m*T",
+    "energy": "EReal, so +infinity is permitted",
+    "support": "zero cells and disconnected supports are allowed"
+  },
+  "proved_scope": [
+    "A genuine seed profile is centered, using its actual structured natural tensor.",
+    "Every genuine seeded orientation has a feasible IG fiber, constructed by canonical orientation transport.",
+    "No seeded feasible pair implies the nested infimum is +infinity; nonemptiness follows if the infimum differs from +infinity.",
+    "The class variational minimum is zero iff the same class/family has a genuine zero-profile seed.",
+    "No genuine zero-profile seed iff the extended class minimum is strictly positive.",
+    "A finite GH row profile on natural cells supplies actual GH structure with zero centered profile.",
+    "Actual GH structure with zero centered profile supplies a genuine relaxed minimizer.",
+    "For D>=0, a zero seed exists iff some q>=2*m*T, q%P=s satisfies both finiteGHIntegerCriterion divisibilities.",
+    "For D>=0, the class minimum is zero iff such a q satisfies integerMinimum=relaxedMinimum.",
+    "For D>=0, absence of such an arithmetic size, or of true minimum equality at every such size, is equivalent to strict class positivity."
+  ],
+  "not_assumed": [
+    "seed minimization",
+    "seeded profile existence",
+    "feasible fiber existence",
+    "finite energy",
+    "invertible interaction graph",
+    "positive cells on the whole support"
+  ],
+  "limitations": [
+    "An empty arbitrary class has extended value +infinity; finiteness for the constructed G039 data is inherited from G039, not asserted universally here.",
+    "The arithmetic classification is quantified by existence of a size; this file does not compute a least period or enumerate residue classes.",
+    "No general causal bridge or new primary-source novelty audit is supplied."
+  ]
+}

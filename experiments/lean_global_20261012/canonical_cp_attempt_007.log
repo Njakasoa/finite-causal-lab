@@ -1,0 +1,21 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+DegreeSix/GeneralPBCanonicalCP.lean:88:15: error: unsolved goals
+m T l r K J : ℕ
+fL fH : ℝ
+hT : 0 < T
+hJ : ↑J = ↑T * ↑r * fH
+hj : ∀ (t : Fin T), Canonical.highMark T J t ≤ r
+g : Fin T → Fin m → Fin 4
+hg : ∀ (t : Fin T) (c : Fin 4), Partitions.count (g t) c = ↑(Canonical.categoryCount T l r K J t c)
+t : Fin T
+⊢ (((((↑(l - (K - Canonical.highMark T J t)) * if 0 = 1 then -fL else 0) +
+            ↑(K - Canonical.highMark T J t) * if 0 = 1 then 1 - fL else 0) +
+          ↑r * if True then -fH else 0) -
+        ↑(Canonical.highMark T J t) * if True then -fH else 0) +
+      ↑(Canonical.highMark T J t) * if True then 1 - fH else 0) =
+    -(↑r * fH) + ↑(Canonical.highMark T J t)

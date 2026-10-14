@@ -1,0 +1,121 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:43:2: error: unsolved goals
+case neg
+N : Type u_1
+A : Type u_2
+J : Type u_3
+inst✝² : Fintype N
+inst✝¹ : Fintype A
+inst✝ : Fintype J
+p : N → Distribution A
+e : J → N
+he : Function.Injective e
+v : J → A
+n : N
+hn : ¬∃ j, e j = n
+hc : ∀ (j : J), e j ≠ n
+⊢ (∑ x, if ∀ (j : J), True then (p n).weight x else 0) = 1
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:44:37: warning: This simp argument is unused:
+  forall_const
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hc, IsEmpty.forall_iff, ite_true, ite_false, Distribution.normalized, Finset.prod_const_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:44:50: warning: This simp argument is unused:
+  ite_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hc, IsEmpty.forall_iff, forall_const, ite_false, Distribution.normalized, Finset.prod_const_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:45:6: warning: This simp argument is unused:
+  Distribution.normalized
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hc, IsEmpty.forall_iff, forall_const, ite_true, ite_false, Finset.prod_const_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:67:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x, ∏ i, ?f i (x i)
+in the target expression
+  (∑ x, ∏ n, if ∀ (j : J), e j = n → x n = v j then (p n).weight (x n) else 0) = ∏ j, (p (e j)).weight (v j)
+
+N : Type u_1
+A : Type u_2
+J : Type u_3
+inst✝² : Fintype N
+inst✝¹ : Fintype A
+inst✝ : Fintype J
+p : N → Distribution A
+e : J → N
+he : Function.Injective e
+v : J → A
+hfactor :
+  ∀ (d : N → A),
+    (if ∀ (j : J), d (e j) = v j then (finiteProductDistribution p).weight d else 0) =
+      ∏ n, if ∀ (j : J), e j = n → d n = v j then (p n).weight (d n) else 0
+⊢ (∑ x, ∏ n, if ∀ (j : J), e j = n → x n = v j then (p n).weight (x n) else 0) = ∏ j, (p (e j)).weight (v j)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:85:2: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  @Pi.instFintype (DecisionNode T A O) (fun a => A) (fun a b => Sigma.instDecidableEqSigma a b) Sigma.instFintype
+    fun a => inst✝¹
+inferred
+  @Pi.instFintype (DecisionNode T A O) (fun a => A) (fun a b => Classical.propDecidable (a = b)) Sigma.instFintype
+    fun a => inst✝¹
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:91:57: error: unsolved goals
+T : ℕ
+A : Type u_1
+O : Type u_2
+inst✝¹ : Fintype A
+inst✝ : Fintype O
+π : Policy T A O
+d : DeterministicPolicy T A O
+⊢ (sorry ()).weight d = ∏ n, (π n.fst n.snd).weight (d n.fst n.snd)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:92:8: warning: declaration uses `sorry`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:92:33: warning: This simp argument is unused:
+  DegreeSix.Causal.map
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [tableProductDistribution, DegreeSix.Causal.bind, DegreeSix.Causal.pure, Equiv.eq_symm_apply,
+    finiteProductDistribution, tableFunctionEquiv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:92:54: warning: This simp argument is unused:
+  DegreeSix.Causal.bind
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [tableProductDistribution, DegreeSix.Causal.map, DegreeSix.Causal.pure, Equiv.eq_symm_apply,
+    finiteProductDistribution, tableFunctionEquiv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:93:4: warning: This simp argument is unused:
+  DegreeSix.Causal.pure
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [tableProductDistribution, DegreeSix.Causal.map, DegreeSix.Causal.bind, Equiv.eq_symm_apply,
+    finiteProductDistribution, tableFunctionEquiv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:93:26: warning: This simp argument is unused:
+  Equiv.eq_symm_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [tableProductDistribution, DegreeSix.Causal.map, DegreeSix.Causal.bind, DegreeSix.Causal.pure,
+    finiteProductDistribution, tableFunctionEquiv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:93:46: warning: This simp argument is unused:
+  finiteProductDistribution
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [tableProductDistribution, DegreeSix.Causal.map, DegreeSix.Causal.bind, DegreeSix.Causal.pure,
+    Equiv.eq_symm_apply, tableFunctionEquiv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:94:4: warning: This simp argument is unused:
+  tableFunctionEquiv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [tableProductDistribution, DegreeSix.Causal.map, DegreeSix.Causal.bind, DegreeSix.Causal.pure,
+    Equiv.eq_symm_apply, finiteProductDistribution]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -1,0 +1,101 @@
+{
+  "status": "REVIEWED_GENERAL_GH_RELAXED_MINIMUM",
+  "date": "2026-10-13",
+  "proof_modules": [
+    "GeneralTensorGHRoot",
+    "GeneralTensorGHMasses",
+    "GeneralTensorGHFiniteMasses",
+    "GeneralTensorRelaxedDomain",
+    "GeneralTensorMarginBalancing",
+    "GeneralTensorScalarLower",
+    "GeneralTensorGHMinimum",
+    "GeneralTensorGHScalarMaximum"
+  ],
+  "reviewed_source_sha256": {
+    "formal/degree_six/DegreeSix/GeneralTensorGHRoot.lean": "7aa1756f5cd70658e8dee69cd6aa85b98faadd16c3da29fd467e854c16ae5754",
+    "formal/degree_six/DegreeSix/GeneralTensorGHMasses.lean": "854bb26fe459923c2d76498c2c83ed5fddc609612aaeba6c2d834e4591b4bc36",
+    "formal/degree_six/DegreeSix/GeneralTensorGHFiniteMasses.lean": "1774f9b41c64e5d61864434e649f702e501c4a921a656b7a60cb659cc44bc3e5",
+    "formal/degree_six/DegreeSix/GeneralTensorRelaxedDomain.lean": "f8996404b0f139f312c8445bd40a6444d3c6b69a1c6c3aa8bab3699b64cc120f",
+    "formal/degree_six/DegreeSix/GeneralTensorMarginBalancing.lean": "7df72abf444f0ba31aee6ce3c19976a45b9bf45c2db2a3d4e6602079460bb46b",
+    "formal/degree_six/DegreeSix/GeneralTensorScalarLower.lean": "951166d2bec158c22c7ca11b7ad97a85338f491cdc6870f57f85fb824e6f1869",
+    "formal/degree_six/DegreeSix/GeneralTensorGHMinimum.lean": "b613d77e20b53d44c24c0036c355d3a467aff096a2f0636caf4995a032d7e6eb",
+    "formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean": "3f0152a0092ed0adf6447f931de0665cc4465c73ba280adb7f39cc0bf12fac59",
+    "experiments/lean_general_gh_20261013/gh_root_scope.md": "8deb6bfa20cde0d6924ac72f45ab457939b78008d2008fde718507b25869efdc",
+    "experiments/lean_general_gh_20261013/gh_masses_scope.md": "e452d863a964041b893bf7d0bff74dddf057cb1a1a847389eaf2c12117d5b47a",
+    "experiments/lean_general_gh_20261013/gh_finite_scope.md": "9e378aaf3557b885d58b5dadc3dfb627f4b0f7b6c25cb9f1f156d537c3327a5c",
+    "experiments/lean_general_gh_20261013/gh_relaxed_scope.md": "53706843d3901222603f944ac1b28a5a88b027c482e0e819199d9c7f2c5d5736",
+    "experiments/lean_general_gh_20261013/scalar_lower_scope.md": "938a0827b78cc144c6fc606549784d9d1af239149783025134bf303d9a1dfd3f",
+    "experiments/lean_general_gh_20261013/gh_minimum_scope.md": "3885bc7bc29532c126d67c8f8b95f51bbdd0e1eb8adda250de696b9c38a7ff12",
+    "experiments/lean_general_gh_20261013/gh_scalar_maximum_scope.md": "a5a2bed26fe2b3568610cc6eb3b62ef5ebdea9e137e50e05f933582e9b1a2168",
+    "experiments/lean_general_gh_20261013/gh_scalar_lower_independent_review.md": "9ec8017bf54d7fe55f8f0f94c42fa1391ec8e42bcf77f14e8c6c11c73f73cf42",
+    "experiments/lean_general_gh_20261013/gh_root_finite_independent_review.md": "8129f4d5fe931439287e284a34e900eee3cf78987c326f22712ea5aea4a65758",
+    "experiments/lean_general_gh_20261013/gh_scalar_maximum_independent_review.md": "0250cd1096cee63ebdf4133e69c9ae1e077b26258698b8728eec003b872ab8f9",
+    "experiments/lean_general_gh_20261013/gh_relaxed_independent_review.md": "15f9afbefffa3861b317195d88ec301ccb6bd648219ac82ac05be245d5f7ff03",
+    "experiments/lean_general_gh_20261013/root_gh_review.md": "16c3b7648f8ab325fcce101f8dd3b680a1088f68e4702d7d5184387864d4fef5"
+  },
+  "fcl061_correspondence": {
+    "full_claim_closed": false,
+    "parameter_range": "m,T>=2, q>=1, 0<r<m; includes b=0 and k=0,T-1",
+    "actual_relaxed_domain": "real nonnegative tensor, mass m*q+r, all one-index margins natural",
+    "norm": "true supremum on T independent nonnegative lT unit vectors; boundary included",
+    "finite_parameters": "n=m*q+r; H=r*(q+1); k=T*H/n; b=T*H%n; a=n-b>0",
+    "value_and_attainment": "COMPILED",
+    "true_scalar_supremum_on_all_positive_z": "COMPILED",
+    "positive_stationary_root_existence_and_uniqueness": "COMPILED",
+    "unique_scalar_maximum_all_q": "COMPILED",
+    "hypotheses_not_assumed": [
+      "initial margin balance",
+      "central support",
+      "symmetry",
+      "connectivity",
+      "positive stationary root",
+      "candidate existence"
+    ],
+    "core_theorems": [
+      "DegreeSix.GeneralTensor.finite_gh_relaxed_minimum",
+      "DegreeSix.GeneralTensor.finite_gh_relaxed_minimum_eq_scalar_sup",
+      "DegreeSix.GeneralTensor.integral_margins_scalar_lower",
+      "DegreeSix.GeneralTensor.finite_gh_cp_reference",
+      "DegreeSix.GeneralTensor.gh_root_exists_gt_one",
+      "DegreeSix.GeneralTensor.gh_root_unique_positive",
+      "DegreeSix.GeneralTensor.finite_gh_unique_scalar_maximizer"
+    ],
+    "all_minimizers_necessary_structure": "OPEN",
+    "general_causal_bridge": "OPEN"
+  },
+  "balancing": {
+    "domain_compact_nonempty": true,
+    "true_norm_continuous": true,
+    "actual_minimum_attained": true,
+    "independent_mode_permutation_invariance": true,
+    "slice_mixture_contraction": true,
+    "unit_margin_transfer": true,
+    "terminating_balanced_minimizer_exists": true,
+    "all_minimizers_balanced": false
+  },
+  "scalar_lower_bound": {
+    "all_integral_margin_real_competitors": true,
+    "independent_high_groups_derived": true,
+    "all_integer_layer_chord": true,
+    "initial_symmetry_balance_support_not_assumed": true
+  },
+  "remaining_obligations": [
+    "FCL-061 necessary margin/layer-degree structure for ALL relaxed minimizers",
+    "General q<lambda<q+1 bounds in their full formal signatures",
+    "FCL-062 exact integer attainment divisibility and general operational interpretation",
+    "General FCL-071 construction and FCL-072 structure for all integer minimizers outside D6",
+    "General non-D6 integer-gap limits and causal/spectral operational bridge",
+    "NP53.2 full first-layer ray matching and NP53.3 strict liminf for fixed integer increments",
+    "NP53.4 actual rational energy denominator height and explicit polynomial derivative constant",
+    "NP53.5-6 full semilinear/Presburger consequences and minimal-field realization of the D6 witness",
+    "Weighted requirements, old-normalization conversion and exhaustive historical correspondence",
+    "External novelty/prior-art audit remains incomplete"
+  ],
+  "general_pb_fcl140_remains_closed_in_G028_scope": true,
+  "np53_1_remains_compiled_in_G029_scope": true,
+  "goal_complete": false,
+  "new_primary_literature_audit": false,
+  "novelty_established": false,
+  "subagents": "gpt-6-sol Max; no Ultra",
+  "external_publication": false
+}

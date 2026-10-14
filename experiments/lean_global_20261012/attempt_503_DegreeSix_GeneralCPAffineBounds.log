@@ -1,0 +1,54 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPAffineBounds.lean:2:0: warning: 
+'Mathlib.Data.Real.Archimedean' has been deprecated: please replace this import by
+
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
+import Mathlib.Data.Rat.Floor
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPAffineBounds.lean:33:54: error: linarith failed to find a contradiction
+u v σ : ℝ
+hu : u ∈ Set.Icc 0 1
+hzero : u = 0 → 0 ≤ v
+hone : u = 1 → v ≤ σ
+Q0 : ℕ
+h0 : ∀ (q : ℕ), Q0 ≤ q → 0 ≤ u * ↑q + v
+hz : 1 - u = 0 → 0 ≤ σ - v
+a✝ : 1 - u < 0
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPAffineBounds.lean:82:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  u * ↑P
+in the target expression
+  u * (↑P * ↑(q / P) + ↑s) + v = u * ↑s + v + ↑z * ↑(q / P)
+
+u v : ℝ
+P s q : ℕ
+hmod : q % P = s
+z : ℤ
+hz : ↑z = u * ↑P
+hq : ↑q = ↑P * ↑(q / P) + ↑s
+⊢ u * (↑P * ↑(q / P) + ↑s) + v = u * ↑s + v + ↑z * ↑(q / P)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPAffineBounds.lean:88:4: error: linarith failed to find a contradiction
+case mp.h1
+u v : ℝ
+P s q : ℕ
+hmod : q % P = s
+z : ℤ
+hz : ↑z = u * ↑P
+hq : ↑q = ↑P * ↑(q / P) + ↑s
+he : u * ↑q + v = u * ↑s + v + ↑z * ↑(q / P)
+w : ℤ
+hw : ↑w = u * ↑q + v
+a✝ : ↑w - ↑z * ↑(↑q / ↑P) < u * ↑s + v
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPAffineBounds.lean:89:2: error: unsolved goals
+case mpr
+u v : ℝ
+P s q : ℕ
+hmod : q % P = s
+z : ℤ
+hz : ↑z = u * ↑P
+hq : ↑q = ↑P * ↑(q / P) + ↑s
+he : u * ↑q + v = u * ↑s + v + ↑z * ↑(q / P)
+w : ℤ
+hw : ↑w = u * ↑s + v
+⊢ ↑w + ↑z * ↑(↑q / ↑P) = ↑w + ↑z * ↑(q / P)

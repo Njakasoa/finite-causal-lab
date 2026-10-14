@@ -1,0 +1,43 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerConstruction.lean:17:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerConstruction.lean:74:6: error(lean.unknownIdentifier): Unknown identifier `low_size_real`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerConstruction.lean:63:48: error: unsolved goals
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+high : Fin m → Bool
+hh : highSize high = r
+A₀ A₁ : IntegerTensor m T
+hm₀ : GeneralCP.tensorMass A₀ = finiteGHA m T r q
+hm₁ : GeneralCP.tensorMass A₁ = finiteGHB m T r q
+hs₀ : GeneralCP.layerSupported (sideOfHigh high) (finiteGHK m T r q) A₀
+hs₁ : GeneralCP.layerSupported (sideOfHigh high) (finiteGHK m T r q + 1) A₁
+hd₀ :
+  ∀ (t : Fin T) (i : Fin m),
+    high i ≠ true →
+      ↑(GeneralCP.tensorMargin A₀ t i) = (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(m - r))
+hd₁ :
+  ∀ (t : Fin T) (i : Fin m),
+    high i = true → ↑(GeneralCP.tensorMargin A₀ t i) = ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r)
+htotal :
+  ∀ (t : Fin T) (i : Fin m),
+    GeneralCP.tensorMargin A₀ t i + GeneralCP.tensorMargin A₁ t i = if high i = true then q + 1 else q
+k : ℕ := finiteGHK m T r q
+B : IntegerTensor m T := fun e => A₀ e + A₁ e
+A : RealTensor m T := integerToReal B
+hs₀' : ∀ (e : Cell m T), highCount high e ≠ k → A₀ e = 0
+hs₁' : ∀ (e : Cell m T), highCount high e ≠ k + 1 → A₁ e = 0
+hA : A = normalizedCpTensor 1 A₀ A₁
+hlow :
+  (↑T - ↑(finiteGHK m T r q)) * ↑(finiteGHA m T r q) / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) +
+      (↑T - ↑(finiteGHK m T r q) - 1) * ↑(finiteGHB m T r q) / (↑T * ↑(GeneralPopulation.IG.lowSize m r)) =
+    ↑q
+hhigh :
+  ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) / (↑T * ↑r) +
+      (↑(finiteGHK m T r q) + 1) * ↑(finiteGHB m T r q) / (↑T * ↑r) =
+    ↑q + 1
+⊢ finiteGHRowLayerProfile m T r q (integerToReal fun e => A₀ e + A₁ e)

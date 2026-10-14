@@ -1,0 +1,48 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:741:2: error: unsolved goals
+case refine_3
+m T : ℕ
+hT : 0 < T
+high : Fin m → Bool
+hl : 0 < lowSize high
+hr : 0 < highSize high
+k : ℕ
+hk : k < T
+a b : ℕ
+S : ℕ := cpScale T high
+hSpos : 0 < S
+hSreal : ↑S ≠ 0
+A0 A1 : GeneralCP.NaturalTensor (Fin T) (Fin m)
+hm0 : GeneralCP.tensorMass A0 = cpScale T high * a
+hm1 : GeneralCP.tensorMass A1 = cpScale T high * b
+hs0 : GeneralCP.layerSupported (sideOfHigh high) k A0
+hs1 : GeneralCP.layerSupported (sideOfHigh high) (k + 1) A1
+hd0 : GeneralCP.tensorMargin A0 = lowerLayerDegrees high k a
+hd1 : GeneralCP.tensorMargin A1 = upperLayerDegrees high k b
+hs0' : ∀ (e : Cell m T), highCount high e ≠ k → A0 e = 0
+hs1' : ∀ (e : Cell m T), highCount high e ≠ k + 1 → A1 e = 0
+A : RealTensor m T := normalizedCpTensor S A0 A1
+⊢ ↑(cpScale T high) * ↑a = ↑a * ↑S
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:747:2: error: unsolved goals
+case refine_4
+m T : ℕ
+hT : 0 < T
+high : Fin m → Bool
+hl : 0 < lowSize high
+hr : 0 < highSize high
+k : ℕ
+hk : k < T
+a b : ℕ
+S : ℕ := cpScale T high
+hSpos : 0 < S
+hSreal : ↑S ≠ 0
+A0 A1 : GeneralCP.NaturalTensor (Fin T) (Fin m)
+hm0 : GeneralCP.tensorMass A0 = cpScale T high * a
+hm1 : GeneralCP.tensorMass A1 = cpScale T high * b
+hs0 : GeneralCP.layerSupported (sideOfHigh high) k A0
+hs1 : GeneralCP.layerSupported (sideOfHigh high) (k + 1) A1
+hd0 : GeneralCP.tensorMargin A0 = lowerLayerDegrees high k a
+hd1 : GeneralCP.tensorMargin A1 = upperLayerDegrees high k b
+hs0' : ∀ (e : Cell m T), highCount high e ≠ k → A0 e = 0
+hs1' : ∀ (e : Cell m T), highCount high e ≠ k + 1 → A1 e = 0
+A : RealTensor m T := normalizedCpTensor S A0 A1
+⊢ ↑(cpScale T high) * ↑b = ↑b * ↑S

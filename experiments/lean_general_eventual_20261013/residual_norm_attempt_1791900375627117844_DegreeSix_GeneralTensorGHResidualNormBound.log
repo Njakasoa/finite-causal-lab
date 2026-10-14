@@ -1,0 +1,93 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHResidualNormBound.lean:168:21: error: Application type mismatch: The argument
+  hpow
+has type
+  z ^ k ≤ 2 ^ T
+but is expected to have type
+  z ^ k ≤ 2 ^ T * ↑(Fintype.card (Cell m T))
+in the application
+  mul_le_mul hpow
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHResidualNormBound.lean:168:60: error: linarith failed to find a contradiction
+m T q k : ℕ
+hm : 0 < m
+hT : 0 < T
+hq : 1 ≤ q
+hk : k ≤ T
+A C : RealTensor m T
+hC : ∀ (e : Cell m T), 0 ≤ C e
+high : Fin m → Bool
+hsA : ∀ (e : Cell m T), highCount high e ≠ k → highCount high e ≠ k + 1 → A e = 0
+hsC : ∀ (e : Cell m T), highCount high e ≠ k → highCount high e ≠ k + 1 → C e = 0
+hmargin : ∀ (t : Fin T) (i : Fin m), margin A t i = margin C t i
+K : ℝ
+hK : 0 ≤ K
+hdist : ∀ (e : Cell m T), |A e - C e| ≤ K
+z : ℝ
+hz : 1 < z
+hzupper : z ≤ 1 + 1 / ↑q
+hCmax : evaluate C (scalarPotential high z) = norm C
+t : Fin T
+i : Fin m
+S : ℝ := if high i = true then z ^ T else 1
+δ : ℝ := layerMargin A high (k + 1) t i - layerMargin C high (k + 1) t i
+B : ℝ := 2 ^ T * ↑(Fintype.card (Cell m T)) * K
+hq0 : 0 < ↑q
+hq1 : 1 ≤ ↑q
+hTr : 0 < ↑T
+hS : 1 ≤ S
+hDen : 0 < ↑T * S
+hDen1 : 1 ≤ ↑T * S
+hz2 : z ≤ 2
+hpow : z ^ k ≤ 2 ^ T
+hgap : 0 ≤ z - 1 ∧ ↑q * (z - 1) ≤ 1
+hδ : |δ| ≤ ↑(Fintype.card (Cell m T)) * K
+hB : 0 ≤ B
+hnum : 0 ≤ z ^ k * (z - 1) * |δ|
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHResidualNormBound.lean:185:2: error: Tactic `apply` failed: could not unify the conclusion of `(div_le_iff₀ hq0).mpr`
+  ?m.846 / ↑q ≤ ?m.845
+with the goal
+  z ^ k * (z - 1) * |δ| / (↑T * S) ≤ B / ↑q
+
+Note: The full type of `(div_le_iff₀ hq0).mpr` is
+  ?m.846 ≤ ?m.845 * ↑q → ?m.846 / ↑q ≤ ?m.845
+
+m T q k : ℕ
+hm : 0 < m
+hT : 0 < T
+hq : 1 ≤ q
+hk : k ≤ T
+A C : RealTensor m T
+hC : ∀ (e : Cell m T), 0 ≤ C e
+high : Fin m → Bool
+hsA : ∀ (e : Cell m T), highCount high e ≠ k → highCount high e ≠ k + 1 → A e = 0
+hsC : ∀ (e : Cell m T), highCount high e ≠ k → highCount high e ≠ k + 1 → C e = 0
+hmargin : ∀ (t : Fin T) (i : Fin m), margin A t i = margin C t i
+K : ℝ
+hK : 0 ≤ K
+hdist : ∀ (e : Cell m T), |A e - C e| ≤ K
+z : ℝ
+hz : 1 < z
+hzupper : z ≤ 1 + 1 / ↑q
+hCmax : evaluate C (scalarPotential high z) = norm C
+t : Fin T
+i : Fin m
+S : ℝ := if high i = true then z ^ T else 1
+δ : ℝ := layerMargin A high (k + 1) t i - layerMargin C high (k + 1) t i
+B : ℝ := 2 ^ T * ↑(Fintype.card (Cell m T)) * K
+hq0 : 0 < ↑q
+hq1 : 1 ≤ ↑q
+hTr : 0 < ↑T
+hS : 1 ≤ S
+hDen : 0 < ↑T * S
+hDen1 : 1 ≤ ↑T * S
+hz2 : z ≤ 2
+hpow : z ^ k ≤ 2 ^ T
+hgap : 0 ≤ z - 1 ∧ ↑q * (z - 1) ≤ 1
+hδ : |δ| ≤ ↑(Fintype.card (Cell m T)) * K
+hB : 0 ≤ B
+hnum : 0 ≤ z ^ k * (z - 1) * |δ|
+hpowδ : z ^ k * |δ| ≤ B
+hqnum : ↑q * (z ^ k * (z - 1) * |δ|) ≤ B
+habs : |residualGradient A (scalarPotential high z) (norm C) t i| = z ^ k * (z - 1) * |δ| / (↑T * S)
+⊢ z ^ k * (z - 1) * |δ| / (↑T * S) ≤ B / ↑q

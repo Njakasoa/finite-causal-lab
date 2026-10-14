@@ -1,0 +1,16 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnBlocks.lean:212:18: error: unsolved goals
+Mode : Type u_1
+Side : Type u_4
+inst✝² : Fintype Mode
+inst✝¹ : Fintype Side
+inst✝ : DecidableEq Side
+m : ℕ
+r : Side → ℕ
+Q : Mode → Side → ℕ
+e : (c : Side) × Fin (r c) ≃ Fin m
+t : Mode
+c : Side
+hz : r c = 0 → Q t c = 0
+⊢ ∑ i with (e.symm i).fst = c, BlockQuotient.quotientDegree (r (e.symm i).fst) (Q t (e.symm i).fst) (e.symm i).snd =
+    ∑ i with (e.symm i).fst = c, BlockQuotient.quotientDegree (r (e.symm i).fst) (Q t (e.symm i).fst) (e.symm i).snd +
+      ∑ x with ¬(e.symm x).fst = c, 0

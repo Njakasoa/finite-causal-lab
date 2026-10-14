@@ -1,0 +1,158 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerPoincare.lean:22:48: error: unsolved goals
+case pos
+m T : ℕ
+high : Fin m → Bool
+hi lo : Fin m
+hhi : high hi = true
+hlo : high lo = false
+S : Finset (Fin T)
+u : Fin T
+hu : u ∈ S
+⊢ u ∈ {u | high (if u ∈ S then hi else lo) = true}
+
+case neg
+m T : ℕ
+high : Fin m → Bool
+hi lo : Fin m
+hhi : high hi = true
+hlo : high lo = false
+S : Finset (Fin T)
+u : Fin T
+hu : u ∉ S
+⊢ u ∉ {u | high (if u ∈ S then hi else lo) = true}
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerPoincare.lean:24:48: warning: This simp argument is unused:
+  hhi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sideCell, hu, hlo]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerPoincare.lean:24:53: warning: This simp argument is unused:
+  hlo
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sideCell, hu, hhi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerPoincare.lean:44:4: error: unsolved goals
+case pos
+m T : ℕ
+high : Fin m → Bool
+hi lo : Fin m
+hhi : high hi = true
+hlo : high lo = false
+S : Finset (Fin T)
+s t : Fin T
+hst : s ≠ t
+hs : s ∉ S
+ht : t ∈ S
+i j : Fin m
+hi0 : high i = false
+hj1 : high j = true
+⊢ s ∉ {u | high (if u = s then i else if u = t then j else sideCell hi lo S u) = true}
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerPoincare.lean:47:4: error: unsolved goals
+case pos
+m T : ℕ
+high : Fin m → Bool
+hi lo : Fin m
+hhi : high hi = true
+hlo : high lo = false
+S : Finset (Fin T)
+s t : Fin T
+hst : s ≠ t
+hs : s ∉ S
+ht : t ∈ S
+i j : Fin m
+hi0 : high i = false
+hj1 : high j = true
+hus : ¬t = s
+⊢ t ∈ {u | high (if u = s then i else if u = t then j else sideCell hi lo S u) = true}
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerPoincare.lean:41:59: error: unsolved goals
+case pos
+m T : ℕ
+high : Fin m → Bool
+hi lo : Fin m
+hhi : high hi = true
+hlo : high lo = false
+S : Finset (Fin T)
+s t : Fin T
+hst : s ≠ t
+hs : s ∉ S
+ht : t ∈ S
+i j : Fin m
+hi0 : high i = false
+hj1 : high j = true
+u : Fin T
+hus : ¬u = s
+hut : ¬u = t
+huS : u ∈ S
+⊢ u ∈ {u | high (if u = s then i else if u = t then j else if u ∈ S then hi else lo) = true}
+
+case neg
+m T : ℕ
+high : Fin m → Bool
+hi lo : Fin m
+hhi : high hi = true
+hlo : high lo = false
+S : Finset (Fin T)
+s t : Fin T
+hst : s ≠ t
+hs : s ∉ S
+ht : t ∈ S
+i j : Fin m
+hi0 : high i = false
+hj1 : high j = true
+u : Fin T
+hus : ¬u = s
+hut : ¬u = t
+huS : u ∉ S
+⊢ u ∉ {u | high (if u = s then i else if u = t then j else if u ∈ S then hi else lo) = true}
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerPoincare.lean:45:29: warning: This simp argument is unused:
+  hi0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lowHighCell, hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerPoincare.lean:48:25: warning: This simp argument is unused:
+  hus
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lowHighCell, ht, hj1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerPoincare.lean:48:34: warning: This simp argument is unused:
+  hj1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lowHighCell, hus, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerPoincare.lean:49:48: warning: This simp argument is unused:
+  hus
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lowHighCell, hut, sideCell, huS, hhi, hlo]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerPoincare.lean:49:53: warning: This simp argument is unused:
+  hut
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lowHighCell, hus, sideCell, huS, hhi, hlo]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerPoincare.lean:49:73: warning: This simp argument is unused:
+  hhi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lowHighCell, hus, hut, sideCell, huS, hlo]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerPoincare.lean:49:78: warning: This simp argument is unused:
+  hlo
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lowHighCell, hus, hut, sideCell, huS, hhi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

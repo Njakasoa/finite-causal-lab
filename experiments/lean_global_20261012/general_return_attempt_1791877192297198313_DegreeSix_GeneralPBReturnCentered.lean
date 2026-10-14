@@ -1,0 +1,129 @@
+import DegreeSix.GeneralPBReturnAssembly
+
+set_option autoImplicit false
+noncomputable section
+set_option maxHeartbeats 4000000
+
+namespace DegreeSix.GeneralPopulation.PBReturn
+open scoped BigOperators
+open Labeled
+
+variable {Mode Category Layer : Type*}
+variable [Fintype Mode] [Fintype Category] [Fintype Layer]
+variable [DecidableEq Mode] [DecidableEq Category] [DecidableEq Layer]
+
+/-- The full return starts at one actual labeled profile, balances the high
+    integer mode sums through rational population moves, realizes one clone,
+    balances integer degrees by side, and returns to `Fin m`. All comparisons
+    concern true extended infima and include infinite values. -/
+theorem original_to_quotient {m a : ℕ}
+    (g : Mode → Fin m → Category) (side : Category → Fin 2)
+    (degree : Category → ℕ) (offset : Fin 2 → ℝ)
+    (charge : Category → ℝ)
+    (hcharge : ∀ c, charge c=(degree c : ℝ)-offset (side c))
+    (r : Fin 2 → ℕ) (e : (Σ c : Fin 2, Fin (r c)) ≃ Fin m)
+    (H : Mode → ℕ)
+    (hside : ∀ t c, (block (fun t i => side (g t i)) t c).card=r c)
+    (htotal : ∀ t, (∑ i, degree (g t i))=a)
+    (hhigh : ∀ t,
+      (∑ i ∈ block (fun t i => side (g t i)) t 1, degree (g t i))=H t)
+    (L U : Fin 2 → ℕ)
+    (hdegreeBounds : ∀ c, L (side c)≤degree c ∧ degree c≤U (side c))
+    (u : Layer → Fin 2 → ℝ) (allowed : Layer × (Mode → Fin 2) → Prop)
+    (ha : ∀ (π : Mode ≃ Mode) z, allowed (cellPermutation π z) ↔ allowed z)
+    (hu : ∀ c, ∑ l, u l c=1) {horizon : ℝ} (hh : 1≤horizon) :
+    ∃ K : Mode → ℕ,
+      (∀ t, K t≤a) ∧ (∀ t v, K t≤K v+1) ∧
+      (∑ t, K t)=(∑ t, H t) ∧
+      (∀ t c, (block (quotientSide r e) t c).card=r c) ∧
+      (∀ t c, (∑ i ∈ block (quotientSide r e) t c,
+        quotientProfile r (quotientBlockTotals a K) e (t,i))=
+        quotientBlockTotals a K t c) ∧
+      (∀ t i, L (quotientSide r e t i)≤
+        quotientProfile r (quotientBlockTotals a K) e (t,i) ∧
+        quotientProfile r (quotientBlockTotals a K) e (t,i)≤
+          U (quotientSide r e t i)) ∧
+      labeledPartialEnergy (quotientSide r e) u allowed horizon
+        (BlockBalancing.degreeCharge offset (quotientSide r e)
+          (quotientProfile r (quotientBlockTotals a K) e)) ≤
+        labeledPartialEnergy (fun t i => side (g t i)) u allowed horizon
+          (fun t i => charge (g t i)) := by
+  classical
+  let n : Population Mode Category := counts g
+  have hn : Dilation.Nonnegative n := counts_nonnegative g
+  have hr : Dilation.Rational n := counts_rational g
+  have hrow : ∀ t, (∑ c, n t c)=(m : ℝ) := by
+    intro t
+    simpa only [n,Fintype.card_fin] using category_total_count g t
+  have hsideN : ∀ t c,
+      (∑ d, n t d*(if side d=c then (1 : ℝ) else 0))=(r c : ℝ) := by
+    intro t c
+    have h := category_side_count g side t c
+    rw [hside t c] at h
+    exact h
+  have htotalN : ∀ t, (∑ c, n t c*(degree c : ℝ))=(a : ℝ) := by
+    intro t
+    rw [category_total_degree g degree t]
+    exact_mod_cast htotal t
+  have hhighN : ∀ t, (∑ c, n t c*
+      (if side c=1 then (degree c : ℝ) else 0))=(H t : ℝ) := by
+    intro t
+    rw [category_side_degree g side degree t 1]
+    exact_mod_cast hhigh t
+  obtain ⟨K,p,s,k,hs,hKa,hbal,hKsum,hk,hcat,hkrow,hkside,hkQ,henergyK⟩ :=
+    balanced_integral_data n side degree r H hn hr hrow hsideN htotalN hhighN
+      u allowed ha horizon charge
+  obtain ⟨gc,E,hgc,hEbal,hEmoves,hEcard,hEsum,hreturn,henergyE⟩ :=
+    integral_population_return hs k hkrow side degree offset charge hcharge r
+      (quotientBlockTotals a K) e hkside hkQ u allowed hu hh
+  let gs : Mode → Fin (s*m) → Fin 2 := fun t i => side (gc t i)
+  have hDbounds : ∀ z : Mode × Fin (s*m),
+      L ((BlockBalancing.blockKey gs z).2)≤degree (gc z.1 z.2) ∧
+      degree (gc z.1 z.2)≤U ((BlockBalancing.blockKey gs z).2) := by
+    intro z
+    exact hdegreeBounds (gc z.1 z.2)
+  have hEbounds := Blocks.moves_bounds hEmoves
+    (fun z : Mode × Fin 2 => L z.2) (fun z : Mode × Fin 2 => U z.2) hDbounds
+  have hQbounds : ∀ t i, L (quotientSide r e t i)≤
+      quotientProfile r (quotientBlockTotals a K) e (t,i) ∧
+      quotientProfile r (quotientBlockTotals a K) e (t,i)≤
+        U (quotientSide r e t i) :=
+    quotient_profile_bounds hs gs E r (quotientBlockTotals a K) e
+      hEbal hEcard hEsum L U hEbounds
+  have hzero : ∀ t c, r c=0 → quotientBlockTotals a K t c=0 := by
+    intro t c hc
+    have hb := hEcard t c
+    rw [hc,Nat.mul_zero] at hb
+    have he : block gs t c=∅ := Finset.card_eq_zero.mp hb
+    have hd := hEsum t c
+    rw [he,Finset.sum_empty] at hd
+    omega
+  have hQsum : ∀ t c, (∑ i ∈ block (quotientSide r e) t c,
+      quotientProfile r (quotientBlockTotals a K) e (t,i))=
+      quotientBlockTotals a K t c :=
+    fun t c => quotient_block_sum r (quotientBlockTotals a K) e t c (hzero t c)
+  have hQcard : ∀ t c, (block (quotientSide r e) t c).card=r c :=
+    fun t c => quotient_side_card r e t c
+  let uC : Layer → Category → ℝ := fun l c => u l (side c)
+  let allowedC : Layer × (Mode → Category) → Prop :=
+    fun z => allowed (z.1,fun t => side (z.2 t))
+  have hsource : partialEnergy Prod.snd Prod.fst uC allowedC horizon charge n =
+      labeledPartialEnergy (fun t i => side (g t i)) u allowed horizon
+        (fun t i => charge (g t i)) := by
+    rw [Labeled.population_labeled_partial_energy_eq g uC allowedC
+      (fun c => hu (side c)) hh charge]
+    exact labeled_partial_energy_refine g side u allowed horizon _
+  have hkeq : (fun t c => (k t c : ℝ))=(s : ℝ) • p := by
+    funext t c
+    exact hk t c
+  have hscale : (s : EReal)*labeledPartialEnergy (quotientSide r e) u allowed horizon
+      (BlockBalancing.degreeCharge offset (quotientSide r e)
+        (quotientProfile r (quotientBlockTotals a K) e)) ≤
+      (s : EReal)*labeledPartialEnergy (fun t i => side (g t i)) u allowed horizon
+        (fun t i => charge (g t i)) := by
+    rw [hreturn,← hsource]
+    exact henergyE.trans henergyK
+  refine ⟨K,hKa,hbal,hKsum,hQcard,hQsum,hQbounds,?_⟩
+  exact cancel_positive_replication hs hscale
+
+end DegreeSix.GeneralPopulation.PBReturn

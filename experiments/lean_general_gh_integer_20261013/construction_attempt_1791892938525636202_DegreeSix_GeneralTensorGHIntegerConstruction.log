@@ -1,0 +1,46 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerConstruction.lean:18:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerConstruction.lean:105:10: warning: This simp argument is unused:
+  A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [B, integerToReal, h0, h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerConstruction.lean:105:13: warning: This simp argument is unused:
+  B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [A, integerToReal, h0, h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerConstruction.lean:146:15: warning: This simp argument is unused:
+  div_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerConstruction.lean:172:15: warning: This simp argument is unused:
+  div_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerConstruction.lean:253:4: error: Type mismatch: After simplification, term
+  finite_gh_high_incidence hm0 hq0
+ has type
+  finiteGHK m T r q * finiteGHA m T r q + (finiteGHK m T r q + 1) * finiteGHB m T r q = T * (r * (q + 1))
+but is expected to have type
+  finiteGHK m T r q * finiteGHA m T r q + (finiteGHK m T r q + 1) * finiteGHB m T r q = T * r * (q + 1)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerConstruction.lean:326:25: error(lean.unknownIdentifier): Unknown identifier `e`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHIntegerConstruction.lean:346:60: error: Application type mismatch: The argument
+  A
+has type
+  IntegerTensor m T
+but is expected to have type
+  RealTensor m T
+in the application
+  finite_gh_row_layer_profile_sufficient hm hT hq hr hrm A

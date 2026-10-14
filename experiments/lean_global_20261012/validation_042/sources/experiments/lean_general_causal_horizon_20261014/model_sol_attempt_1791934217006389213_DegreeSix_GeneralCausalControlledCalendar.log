@@ -1,0 +1,110 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalControlledCalendar.lean:63:2: error: failed to synthesize
+  MulLeftMono ℝ
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalControlledCalendar.lean:74:60: error: unsolved goals
+T : ℕ
+L : Type u_1
+S : Type u_2
+A : Type u_3
+O : Type u_4
+inst✝² : Fintype S
+inst✝¹ : Fintype A
+inst✝ : Fintype O
+M : Machine T L S A O
+π : Policy T A O
+t : Fin T
+d : Distribution (History A O ↑t × S)
+h : History A O ↑t
+a : A
+y : O
+s' : S
+⊢ ∑ i, (π t h).weight a * (d.weight (h, i) * (M.transition t i a).weight (y, s')) =
+    ∑ x, d.weight (h, x) * ((π t h).weight a * (M.transition t x a).weight (y, s'))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalControlledCalendar.lean:83:87: error: unsolved goals
+case pos
+T : ℕ
+L : Type u_1
+A : Type u_3
+O : Type u_4
+inst✝² : Fintype L
+inst✝¹ : Fintype A
+inst✝ : Fintype O
+response : L → A → O
+π : Policy T A O
+i : L
+k : ℕ
+hk : k + 1 ≤ T
+h : History A O k
+a : A
+y : O
+s : L
+hy : y = response s a
+⊢ ((prefixLaw
+            { encode := fun i => { weight := fun x => if i = x then 1 else 0, nonnegative := ⋯, normalized := ⋯ },
+              transition := fun x i a =>
+                { weight := fun x => if x = (response i a, i) then 1 else 0, nonnegative := ⋯, normalized := ⋯ } }
+            π i k ⋯).weight
+        (h, s) =
+      ∑ x,
+        if response s a = response x a then
+          if s = x then
+            (prefixLaw
+                  { encode := fun i => { weight := fun x => if i = x then 1 else 0, nonnegative := ⋯, normalized := ⋯ },
+                    transition := fun x i a =>
+                      { weight := fun x => if x = (response i a, i) then 1 else 0, nonnegative := ⋯, normalized := ⋯ } }
+                  π i k ⋯).weight
+              (h, x)
+          else 0
+        else 0) ∨
+    0 = (π ⟨k, ⋯⟩ h).weight a
+
+case neg
+T : ℕ
+L : Type u_1
+A : Type u_3
+O : Type u_4
+inst✝² : Fintype L
+inst✝¹ : Fintype A
+inst✝ : Fintype O
+response : L → A → O
+π : Policy T A O
+i : L
+k : ℕ
+hk : k + 1 ≤ T
+h : History A O k
+a : A
+y : O
+s : L
+hy : ¬y = response s a
+⊢ 0 = (π ⟨k, ⋯⟩ h).weight a ∨
+    0 =
+      ∑ x,
+        if y = response x a then
+          if s = x then
+            (prefixLaw
+                  { encode := fun i => { weight := fun x => if i = x then 1 else 0, nonnegative := ⋯, normalized := ⋯ },
+                    transition := fun x i a =>
+                      { weight := fun x => if x = (response i a, i) then 1 else 0, nonnegative := ⋯, normalized := ⋯ } }
+                  π i k ⋯).weight
+              (h, x)
+          else 0
+        else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalControlledCalendar.lean:122:44: error: unsolved goals
+case calc.step
+α : Type u_5
+β : Type u_6
+inst✝¹ : Fintype α
+inst✝ : Fintype β
+d : Distribution α
+g : α → β
+z : α
+⊢ ∑ x, d.weight x * (Causal.pure (g x)).weight (g x) ≤ ∑ w, d.weight w * (Causal.pure (g w)).weight (g z)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalControlledCalendar.lean:130:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralCausal.controlled_transition_branch`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalControlledCalendar.lean:156:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalControlledCalendar.lean:192:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead

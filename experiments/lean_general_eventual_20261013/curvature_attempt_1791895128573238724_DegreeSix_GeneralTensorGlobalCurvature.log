@@ -1,0 +1,31 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGlobalCurvature.lean:29:44: warning: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGlobalCurvature.lean:69:25: error: unexpected token 'λ'; expected '_' or identifier
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGlobalCurvature.lean:73:25: error: unexpected token 'λ'; expected '_' or identifier
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGlobalCurvature.lean:76:44: warning: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGlobalCurvature.lean:114:2: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.84 ?m.81 = Finset.sum ?m.84 ?m.82
+with the goal
+  (fun i => (A i * ∏ t, y t (i t)) * (↑T * 1) / ↑T) = fun e => A e * ∏ t, y t (e t)
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.84, ?m.81 x = ?m.82 x) → Finset.sum ?m.84 ?m.81 = Finset.sum ?m.84 ?m.82
+
+case e_f
+m T : ℕ
+hT : 0 < T
+A : RealTensor m T
+y : Potential m T
+hy : ∀ (t : Fin T) (i : Fin m), 0 < y t i
+hTreal : ↑T ≠ 0
+⊢ (fun i => (A i * ∏ t, y t (i t)) * (↑T * 1) / ↑T) = fun e => A e * ∏ t, y t (e t)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGlobalCurvature.lean:122:5: error: unexpected token 'λ'; expected '_' or identifier

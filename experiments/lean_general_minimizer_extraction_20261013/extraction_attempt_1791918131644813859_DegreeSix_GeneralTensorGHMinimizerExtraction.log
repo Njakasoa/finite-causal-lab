@@ -1,0 +1,50 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHMinimizerExtraction.lean:66:59: error: unsolved goals
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+q : ℕ → ℕ
+hq : Tendsto q atTop atTop
+A : ℕ → IntegerTensor m T
+hA : ∀ᶠ (n : ℕ) in atTop, A n ∈ integerDomain m T (q n) r
+hmin : ∀ᶠ (n : ℕ) in atTop, norm (integerToReal (A n)) = integerMinimum m T (q n) r
+D : ℝ
+high : Fin T → Fin m → Bool
+δ : Potential m T
+φ₀ : ℕ → ℕ
+hD : 0 ≤ D
+hφ₀ : StrictMono φ₀
+hδ : δ ∈ centeredLayerProfileFamily m T r D
+hq₀ : Tendsto (fun n => q (φ₀ n)) atTop atTop
+hfixed :
+  ∀ (n : ℕ),
+    A (φ₀ n) ∈ integerDomain m T (q (φ₀ n)) r ∧
+      norm (integerToReal (A (φ₀ n))) = integerMinimum m T (q (φ₀ n)) r ∧
+        ghMinimizerStructure m T r (q (φ₀ n)) (A (φ₀ n)) high ∧
+          (fun t i => centeredLayerDeviation r (q (φ₀ n)) (A (φ₀ n)) high t i) = δ
+q₀ : ℕ → ℕ := fun n => q (φ₀ n)
+A₀ : ℕ → IntegerTensor m T := fun n => A (φ₀ n)
+hA₀ : ∀ᶠ (n : ℕ) in atTop, A₀ n ∈ integerDomain m T (q₀ n) r
+C : ℝ
+B : RealTensor m T
+L : ℝ
+φ₁ : ℕ → ℕ
+hC : 0 ≤ C
+hφ₁ : StrictMono φ₁
+hB : ∀ (e : Cell m T), Tendsto (fun n => ghNormalizedIntegerTensor (q₀ (φ₁ n)) (A₀ (φ₁ n)) e) atTop (𝓝 (B e))
+hgap : Tendsto (fun n => ghScaledIntegerGap m T r (q₀ (φ₁ n))) atTop (𝓝 L)
+hL0 : 0 ≤ L
+hLC : L ≤ C
+φ : ℕ → ℕ := φ₀ ∘ φ₁
+hφ : StrictMono φ
+hqφ : Tendsto (fun n => q (φ n)) atTop atTop
+hfixedφ :
+  ∀ (n : ℕ),
+    A (φ n) ∈ integerDomain m T (q (φ n)) r ∧
+      norm (integerToReal (A (φ n))) = integerMinimum m T (q (φ n)) r ∧
+        ghMinimizerStructure m T r (q (φ n)) (A (φ n)) high ∧
+          (fun t i => centeredLayerDeviation r (q (φ n)) (A (φ n)) high t i) = δ
+n : ℕ
+⊢ ↑(q (φ n)) ^ 3 * (integerMinimum m T (q (φ n)) r - relaxedMinimum m T (q (φ n)) r) =
+    ↑(q₀ (φ₁ n)) ^ 3 * (integerMinimum m T (q₀ (φ₁ n)) r - relaxedMinimum m T (q₀ (φ₁ n)) r)

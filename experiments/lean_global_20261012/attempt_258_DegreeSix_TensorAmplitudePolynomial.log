@@ -1,0 +1,38 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAmplitudePolynomial.lean:71:2: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.221 ?m.218 = Finset.sum ?m.221 ?m.219
+with the goal
+  ∑ i, (y r i * (1 + h r i)) ^ 3 =
+    ∑ i, y r i ^ 3 + 3 * ∑ i, y r i ^ 3 * h r i + 3 * ∑ i, y r i ^ 3 * h r i ^ 2 + ∑ i, y r i ^ 3 * h r i ^ 3
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.221, ?m.218 x = ?m.219 x) → Finset.sum ?m.221 ?m.218 = Finset.sum ?m.221 ?m.219
+
+y h : Potential
+r : Fin 3
+⊢ ∑ i, (y r i * (1 + h r i)) ^ 3 =
+    ∑ i, y r i ^ 3 + 3 * ∑ i, y r i ^ 3 * h r i + 3 * ∑ i, y r i ^ 3 * h r i ^ 2 + ∑ i, y r i ^ 3 * h r i ^ 3
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAmplitudePolynomial.lean:70:13: warning: This simp argument is unused:
+  ← Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← Finset.sum_add_distrib, amplitudeProfile]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAmplitudePolynomial.lean:70:30: warning: This simp argument is unused:
+  ← Finset.sum_add_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← Finset.mul_sum, amplitudeProfile]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorAmplitudePolynomial.lean:108:13: warning: This simp argument is unused:
+  Finset.sum_sub_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mul_sum, ← Finset.sum_sub_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

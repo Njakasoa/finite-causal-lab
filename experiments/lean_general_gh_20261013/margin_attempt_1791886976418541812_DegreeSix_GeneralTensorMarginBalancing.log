@@ -1,0 +1,11 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorMarginBalancing.lean:239:2: error: mod_cast has type
+  ∑ i, margin A t i = ↑(m * q + r)
+but is expected to have type
+  ∑ i, D (t, i) = m * q + r
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorMarginBalancing.lean:238:13: warning: This simp argument is unused:
+  hD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hA.2.1] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

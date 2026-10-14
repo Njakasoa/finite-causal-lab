@@ -1,0 +1,120 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledCentering.lean:42:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.Labeled.Centering.center_centered`:
+  [Fintype Mode]
+  [DecidableEq Mode]
+  [DecidableEq Label]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Mode] [DecidableEq Mode] [DecidableEq Label] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledCentering.lean:49:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.Labeled.Centering.shift_center`:
+  [Fintype Mode]
+  [DecidableEq Mode]
+  [DecidableEq Label]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Mode] [DecidableEq Mode] [DecidableEq Label] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledCentering.lean:60:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  ∑ x, B x = ∑ x, ∑ l, labeledMargin B l s x
+but is expected to have type
+  ∑ z, B z = ↑(Fintype.card Label)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledCentering.lean:73:6: error: `simp` made no progress
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledCentering.lean:75:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.Labeled.Centering.edge_shift_sum`:
+  [Fintype Label]
+  [Fintype Layer]
+  [DecidableEq Mode]
+  [DecidableEq Label]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Label] [Fintype Layer] [DecidableEq Mode] [DecidableEq Label] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledCentering.lean:92:2: error: `simp` made no progress
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledCentering.lean:97:83: error: unsolved goals
+Mode : Type u_1
+Label : Type u_2
+inst✝³ : Fintype Mode
+inst✝² : Fintype Label
+inst✝¹ : DecidableEq Mode
+inst✝ : DecidableEq Label
+δ p : Population Mode Label
+hδ : Centered δ
+hp : Centered p
+H : ℝ
+μ : Mode → ℝ
+hcell :
+  ∀ (t : Mode) (i : Label),
+    2 * δ t i * shift p μ t i - H * shift p μ t i ^ 2 =
+      2 * δ t i * p t i - H * p t i ^ 2 + 2 * μ t * δ t i - 2 * H * μ t * p t i - H * μ t ^ 2
+⊢ ∑ x, ∑ x_1, δ x x_1 * p x x_1 * 2 - H * ∑ x, ∑ x_1, p x x_1 ^ 2 - H * ↑(Fintype.card Label) * ∑ x, μ x ^ 2 +
+        ∑ x, (μ x * ∑ i, δ x i) * 2 -
+      ∑ x, (H * μ x * ∑ i, p x i) * 2 =
+    ∑ x, ∑ x_1, δ x x_1 * p x x_1 * 2 - H * ∑ x, ∑ x_1, p x x_1 ^ 2 - H * ↑(Fintype.card Label) * ∑ x, μ x ^ 2
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledCentering.lean:105:51: warning: This simp argument is unused:
+  hδ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hcell, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
+    Finset.card_univ, nsmul_eq_mul, hp, mul_zero, add_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledCentering.lean:105:54: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hcell, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
+    Finset.card_univ, nsmul_eq_mul, hδ, mul_zero, add_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledCentering.lean:105:57: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hcell, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
+    Finset.card_univ, nsmul_eq_mul, hδ, hp, add_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledCentering.lean:105:66: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hcell, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
+    Finset.card_univ, nsmul_eq_mul, hδ, hp, mul_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledCentering.lean:105:75: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hcell, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
+    Finset.card_univ, nsmul_eq_mul, hδ, hp, mul_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledCentering.lean:121:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.Labeled.Centering.square_sum_means_le`:
+  [DecidableEq Mode]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Mode] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledCentering.lean:126:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.Labeled.Centering.mean_correction_nonpositive`:
+  [DecidableEq Label]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Label] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledCentering.lean:176:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.Labeled.Centering.feasible_normalized`:
+  [DecidableEq Label]
+  [Fintype Category]
+  [DecidableEq Category]
+  [DecidableEq Layer]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Label] [Fintype Category] [DecidableEq Category] [DecidableEq Layer] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

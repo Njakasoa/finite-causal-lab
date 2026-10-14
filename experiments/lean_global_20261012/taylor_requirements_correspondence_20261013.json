@@ -1,0 +1,205 @@
+{
+  "date": "2026-10-13",
+  "status": "ACCEPTED_ALL_TWELVE_D6_CALCULUS_REQUIREMENTS",
+  "requirements_source": "experiments/lean_global_20261012/hessian_formalization_requirements_20261013.md",
+  "requirements_source_sha256": "3be181b6a5c3d8d79d4245d786172a68c680a1ae06656b761cbf5b5c0e0759bf",
+  "new_theorems": 46,
+  "replay": "experiments/lean_global_20261012/validation_025/verification.json",
+  "replay_accepted": true,
+  "goal_complete": false,
+  "items": [
+    {
+      "requirement": "probability_simplexes_and_actual_norm",
+      "status": "COMPILED_ACCEPTED_PRESERVED_BASELINE",
+      "lean_theorems": [
+        "DegreeSix.Tensor.probability_objective_eq_evaluate",
+        "DegreeSix.Tensor.probability_norm_attained"
+      ],
+      "scope": "Closed simplexes, three independent modes; exact cube and cube-root inverse maps include zero coordinates.",
+      "verification": "experiments/lean_global_20261012/validation_025/verification.json",
+      "verification_sha256": "7903349ef56fb1a85737765f8712d1a9f64f7c9d473a7b4d5609c79adc618b28",
+      "verification_kind": "PRESERVED_CERTIFIED_BASELINE_AND_FRESH_EXTENSION_REPLAY"
+    },
+    {
+      "requirement": "actual_first_second_third_frechet_derivatives",
+      "status": "COMPILED_ACCEPTED_PRESERVED_BASELINE",
+      "lean_theorems": [
+        "DegreeSix.Tensor.probability_objective_fderiv",
+        "DegreeSix.Tensor.probability_objective_second_fderiv",
+        "DegreeSix.Tensor.probability_objective_third_fderiv"
+      ],
+      "scope": "Strictly positive ambient probability coordinates; real signed tensors allowed for identities.",
+      "verification": "experiments/lean_global_20261012/validation_025/verification.json",
+      "verification_sha256": "7903349ef56fb1a85737765f8712d1a9f64f7c9d473a7b4d5609c79adc618b28",
+      "verification_kind": "PRESERVED_CERTIFIED_BASELINE_AND_FRESH_EXTENSION_REPLAY"
+    },
+    {
+      "requirement": "monomial_first_second_third_coefficients",
+      "status": "COMPILED_ACCEPTED_PRESERVED_BASELINE",
+      "lean_theorems": [
+        "DegreeSix.ProbabilityCalculus.cube_monomial_first_fderiv",
+        "DegreeSix.ProbabilityCalculus.cube_second_coefficient",
+        "DegreeSix.ProbabilityCalculus.cube_third_coefficient"
+      ],
+      "scope": "Derived from actual differentiation, including 10/27, -2/27, 1/27.",
+      "verification": "experiments/lean_global_20261012/validation_025/verification.json",
+      "verification_sha256": "7903349ef56fb1a85737765f8712d1a9f64f7c9d473a7b4d5609c79adc618b28",
+      "verification_kind": "PRESERVED_CERTIFIED_BASELINE_AND_FRESH_EXTENSION_REPLAY"
+    },
+    {
+      "requirement": "bilinear_hessian_and_nonpositivity",
+      "status": "COMPILED_ACCEPTED_PRESERVED_BASELINE",
+      "lean_theorems": [
+        "DegreeSix.ProbabilityCalculus.cube_monomial_hessian",
+        "DegreeSix.Tensor.probability_hessian_nonpositive"
+      ],
+      "scope": "Positive evaluation point; nonnegative tensor required for the summed nonpositivity.",
+      "verification": "experiments/lean_global_20261012/validation_025/verification.json",
+      "verification_sha256": "7903349ef56fb1a85737765f8712d1a9f64f7c9d473a7b4d5609c79adc618b28",
+      "verification_kind": "PRESERVED_CERTIFIED_BASELINE_AND_FRESH_EXTENSION_REPLAY"
+    },
+    {
+      "requirement": "compact_interior_operator_norm_bounds",
+      "status": "COMPILED_ACCEPTED_PRESERVED_BASELINE",
+      "lean_theorems": [
+        "DegreeSix.Tensor.probability_second_norm_bound",
+        "DegreeSix.Tensor.probability_third_norm_bound",
+        "DegreeSix.Tensor.probability_second_mass_bound",
+        "DegreeSix.Tensor.probability_third_mass_bound"
+      ],
+      "scope": "a>0, a<=p_ri<=1, A>=0; nested operator norms; no support connectivity or cell positivity.",
+      "verification": "experiments/lean_global_20261012/validation_025/verification.json",
+      "verification_sha256": "7903349ef56fb1a85737765f8712d1a9f64f7c9d473a7b4d5609c79adc618b28",
+      "verification_kind": "PRESERVED_CERTIFIED_BASELINE_AND_FRESH_EXTENSION_REPLAY"
+    },
+    {
+      "requirement": "uniform_hessian_laplacian_identification",
+      "status": "COMPILED_ACCEPTED_PRESERVED_BASELINE",
+      "lean_theorems": [
+        "DegreeSix.Tensor.uniform_probability_hessian",
+        "DegreeSix.Tensor.uniform_probability_hessian_laplace"
+      ],
+      "scope": "Exact -16/9 bilinear and Laplacian-dot identities for arbitrary real two-layer weights.",
+      "verification": "experiments/lean_global_20261012/validation_025/verification.json",
+      "verification_sha256": "7903349ef56fb1a85737765f8712d1a9f64f7c9d473a7b4d5609c79adc618b28",
+      "verification_kind": "PRESERVED_CERTIFIED_BASELINE_AND_FRESH_EXTENSION_REPLAY"
+    },
+    {
+      "requirement": "normalized_hessian_operator_norm_convergence",
+      "status": "COMPILED_ACCEPTED_PRESERVED_BASELINE",
+      "lean_theorems": [
+        "DegreeSix.Tensor.probability_normalized_hessian_limit"
+      ],
+      "scope": "Cellwise A/q convergence and probability points tending to 1/16; no positivity of tensor limits.",
+      "verification": "experiments/lean_global_20261012/validation_025/verification.json",
+      "verification_sha256": "7903349ef56fb1a85737765f8712d1a9f64f7c9d473a7b4d5609c79adc618b28",
+      "verification_kind": "PRESERVED_CERTIFIED_BASELINE_AND_FRESH_EXTENSION_REPLAY"
+    },
+    {
+      "requirement": "constructed_reference_probability",
+      "status": "COMPILED_ACCEPTED_PRESERVED_BASELINE",
+      "lean_theorems": [
+        "DegreeSix.Tensor.reference_probability_mem",
+        "DegreeSix.Tensor.reference_probability_compact_bounds",
+        "DegreeSix.Tensor.reference_probability_limit"
+      ],
+      "scope": "Actual scalar parameter; for q>=6, coordinates in [1/32,1] and three simplex normalizations.",
+      "verification": "experiments/lean_global_20261012/validation_025/verification.json",
+      "verification_sha256": "7903349ef56fb1a85737765f8712d1a9f64f7c9d473a7b4d5609c79adc618b28",
+      "verification_kind": "PRESERVED_CERTIFIED_BASELINE_AND_FRESH_EXTENSION_REPLAY"
+    },
+    {
+      "requirement": "constructed_reference_hessian_limit",
+      "status": "COMPILED_ACCEPTED_PRESERVED_BASELINE",
+      "lean_theorems": [
+        "DegreeSix.Tensor.reference_hessian_operator_limit",
+        "DegreeSix.Tensor.reference_hessian_bilinear_limit",
+        "DegreeSix.Tensor.reference_layer_hessian_bilinear_limit",
+        "DegreeSix.Tensor.reference_hessian_laplace_limit"
+      ],
+      "scope": "Every divergent natural parameter net; singular and disconnected limiting weights included.",
+      "verification": "experiments/lean_global_20261012/validation_025/verification.json",
+      "verification_sha256": "7903349ef56fb1a85737765f8712d1a9f64f7c9d473a7b4d5609c79adc618b28",
+      "verification_kind": "PRESERVED_CERTIFIED_BASELINE_AND_FRESH_EXTENSION_REPLAY"
+    },
+    {
+      "requirement": "explicit_coordinate_matrix_and_absent_entries",
+      "status": "COMPILED_ACCEPTED_PRESERVED_BASELINE",
+      "lean_theorems": [
+        "DegreeSix.Tensor.cell_projection_coordinate_absent",
+        "DegreeSix.Tensor.cell_first_coordinate_absent",
+        "DegreeSix.Tensor.cell_second_coordinates_absent",
+        "DegreeSix.Tensor.cell_third_coordinates_absent",
+        "DegreeSix.Tensor.cell_first_coordinate_formula",
+        "DegreeSix.Tensor.cell_second_coordinate_formula",
+        "DegreeSix.Tensor.probability_second_coordinate_formula",
+        "DegreeSix.Tensor.probability_second_distinct_same_mode",
+        "DegreeSix.Tensor.uniform_hessian_coordinate_diagonal",
+        "DegreeSix.Tensor.uniform_hessian_coordinate_same_mode",
+        "DegreeSix.Tensor.uniform_hessian_coordinate_cross_modes",
+        "DegreeSix.Tensor.feasible_uniform_hessian_diagonal",
+        "DegreeSix.Tensor.reference_hessian_coordinate_limit",
+        "DegreeSix.Tensor.reference_hessian_diagonal_limit",
+        "DegreeSix.Tensor.reference_hessian_same_mode_limit",
+        "DegreeSix.Tensor.reference_hessian_cross_modes_limit",
+        "DegreeSix.Tensor.feasible_reference_hessian_diagonal_limit"
+      ],
+      "scope": "Actual first/second cell coordinate formulas and second tensor coordinate formula for every real tensor at a positive probability point; any absent differentiated coordinate annihilates cell derivatives through order three. Uniform true Hessian diagonal -32/9 times total margin, same-mode distinct zero and cross-mode 16/9 times paired margin for arbitrary real weights. Feasibility gives diagonal -32/9. Constructed-reference coordinate limits under divergent natural parameter and normalized cell convergence include singular coupling limits.",
+      "verification": "experiments/lean_global_20261012/validation_025/verification.json",
+      "verification_sha256": "7903349ef56fb1a85737765f8712d1a9f64f7c9d473a7b4d5609c79adc618b28",
+      "verification_kind": "PRESERVED_CERTIFIED_BASELINE_AND_FRESH_EXTENSION_REPLAY"
+    },
+    {
+      "requirement": "coordinate_residual_gradient",
+      "status": "COMPILED_ACCEPTED_PRESERVED_BASELINE",
+      "lean_theorems": [
+        "DegreeSix.Tensor.probability_first_on_cubes",
+        "DegreeSix.Tensor.probability_coordinate_on_cubes",
+        "DegreeSix.Tensor.central_residual_zpow",
+        "DegreeSix.Tensor.central_reference_coordinate",
+        "DegreeSix.Tensor.central_reference_gradient",
+        "DegreeSix.Tensor.central_reference_centered_gradient",
+        "DegreeSix.Tensor.central_reference_residual_coordinate",
+        "DegreeSix.Tensor.reference_probability_coordinate",
+        "DegreeSix.Tensor.probability_coordinate_amplitude_residual",
+        "DegreeSix.Tensor.reference_residual_coordinate_limit"
+      ],
+      "scope": "True coordinate gradient equals weighted margin/(3*y^3) at any strictly positive amplitude point. Central support, total margins q+highIndicator, t>=1 and scalar stationarity give constant scalarQuotient/3 plus (1-t)*t^(1-3*sigma)*delta/3 with integer exponent. The constant vanishes on directions centered in each mode. At constructed reference q>=6 it equals relaxedMinimum/3. Under eventual central support/margins and convergent first-layer errors, the actual residual coordinate gradient times q tends to -15*delta/128 along every divergent natural net.",
+      "verification": "experiments/lean_global_20261012/validation_025/verification.json",
+      "verification_sha256": "7903349ef56fb1a85737765f8712d1a9f64f7c9d473a7b4d5609c79adc618b28",
+      "verification_kind": "PRESERVED_CERTIFIED_BASELINE_AND_FRESH_EXTENSION_REPLAY"
+    },
+    {
+      "requirement": "taylor_remainder_on_constructed_segments",
+      "status": "COMPILED_ACCEPTED_FRESH_REPLAY",
+      "lean_theorems": [
+        "DegreeSix.ProbabilityCalculus.second_order_segment_lagrange",
+        "DegreeSix.Tensor.probability_objective_cont_diff_at",
+        "DegreeSix.Tensor.probability_chord_mem",
+        "DegreeSix.Tensor.probability_path_third_iterated_deriv",
+        "DegreeSix.Tensor.probability_taylor_lagrange",
+        "DegreeSix.Tensor.probability_simplex_taylor_bound",
+        "DegreeSix.Tensor.central_maximizer_eventually_interior",
+        "DegreeSix.Tensor.reference_trial_eventually_admissible",
+        "DegreeSix.Tensor.central_maximizer_taylor_remainder_limit",
+        "DegreeSix.Tensor.reference_trial_taylor_remainder_limit",
+        "DegreeSix.Tensor.reference_trial_value_limit",
+        "DegreeSix.Tensor.reference_trial_energy_limit"
+      ],
+      "scope": "True scalar derivatives and regularity on strictly positive probability segments, exact Lagrange factor 1/6, norm remainder <=5*mass(A)*norm(d)^3/(3*a^3) for A>=0 and endpoints in [a,1], a>0. Actual centered trials and actual central maximizers have proved eventual simplex admissibility and common interior, with their distinct hypotheses. True remainder times q^3 tends to zero under mass16q+10 and O(q^-2) displacement. For eventually nonnegative central layers, exact total margins q+highIndicator, convergent first-layer errors and normalized merged-cell convergence, the true fixed centered trial gain tends to -15*dot(delta,h)/128-8*quadratic(C,h)/9, including singular limits, and equals gamma*objective(C,delta,u) after h=-135*u/2048. Maximizer interiority alone requires the strict central kappa*q bound, kappa>0 and bounded degree errors R>=0.",
+      "verification": "experiments/lean_global_20261012/validation_025/verification.json",
+      "verification_sha256": "7903349ef56fb1a85737765f8712d1a9f64f7c9d473a7b4d5609c79adc618b28",
+      "verification_kind": "PRESERVED_CERTIFIED_BASELINE_AND_FRESH_EXTENSION_REPLAY"
+    }
+  ],
+  "prior_correspondence": "experiments/lean_global_20261012/coordinate_requirements_correspondence_20261013.json",
+  "prior_correspondence_sha256": "7a71af3949b281b27ef0e52fd2d91f40c94c03253787ee6c16e42b6c75212807",
+  "prior_replay": "experiments/lean_global_20261012/validation_024/verification.json",
+  "prior_replay_sha256": "cc88cddd75b03581ca6055fefdc27f576c48074433d464ad478c174af1890c68",
+  "replay_sha256": "7903349ef56fb1a85737765f8712d1a9f64f7c9d473a7b4d5609c79adc618b28",
+  "verification_kind": "PRESERVED_CERTIFIED_BASELINE_AND_FRESH_EXTENSION_REPLAY",
+  "accepted_calculus_requirements": 12,
+  "total_calculus_requirements": 12,
+  "freshly_recompiled_modules": 11,
+  "preserved_compiled_modules": 250
+}

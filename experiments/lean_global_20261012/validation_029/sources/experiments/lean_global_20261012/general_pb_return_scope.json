@@ -1,0 +1,64 @@
+{
+  "status": "REVIEWED_GENERAL_PB_CANONICAL_RETURN_AND_CP",
+  "date": "2026-10-13",
+  "general_pb_claim_fcl140_closed": true,
+  "fcl140_correspondence": {
+    "claim": "FCL-140 / PB.1 in proofs/population_balancing_global.md",
+    "formal_theorems": [
+      "DegreeSix.GeneralPopulation.PBGeneral.ig_physical_canonical_minimum",
+      "DegreeSix.GeneralPopulation.PBGeneral.ig_physical_minimum_of_nonempty_class",
+      "DegreeSix.GeneralPopulation.PBGeneral.canonical_isLeast_eventual_centered_class"
+    ],
+    "parameter_range": "m,T>=2; 0<r<m; P>0; 0<=s<P; lowSlope0*P and highSlope0*P integer",
+    "nonvacuity": "A nonempty eventual CP class; a reference seed q0>=2*m*T in the residue is extracted, or supplied explicitly in the detailed theorem",
+    "quantifiers": "One fixed canonical profile, eventually integer-realizable, minimizes the actual centered partial infimum over every eventually CP profile in the residue class",
+    "physical_horizon": "T, with true IG.sideSlope margins and exact support highWeight=k+layer.val",
+    "norm": "N0=T*((m-r)*fL*(1-fL)+r*fH*(1-fH)); genuine sum of squared charges",
+    "not_claimed": [
+      "classification of finite-q optima",
+      "uniqueness",
+      "general finiteness of the minimum",
+      "general causal/spectral IG correspondence beyond D6",
+      "external novelty"
+    ]
+  },
+  "reviewed_source_sha256": {
+    "formal/degree_six/DegreeSix/GeneralCPAffineBounds.lean": "5b899e45878e758662961b0dd5c8441b893c9989e322cd77c13f89f0852432ef",
+    "formal/degree_six/DegreeSix/GeneralCPBinary.lean": "014d113d57398faaba8d352880b071e0e7345dce9d8a8eb49b0b29ea0b70fac9",
+    "formal/degree_six/DegreeSix/GeneralPBModeSymmetry.lean": "7298cac89d2a8b575e108dac22fb90409849c8c7c02d32c66b22fbf3b50e5a69",
+    "formal/degree_six/DegreeSix/GeneralPBReturnBlocks.lean": "76d7457e40aeb9a8f4843c99f1f7d00fa17050f1119c80ee17ee153d042c5ffc",
+    "formal/degree_six/DegreeSix/GeneralCPLayers.lean": "dbf733564a2a7fd7a95b2d7d5146096ad58f0bb34f4e7d31a5ae87db438cc82e",
+    "formal/degree_six/DegreeSix/GeneralIGAffineDegrees.lean": "fde27670bad8ba2930b231ce3e3dcd026222fb9c34a119848f6602043f2bb0c1",
+    "formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean": "d83857101c2420f478484b812563e8604e95ed94348c94987e780a5127b71a9a",
+    "formal/degree_six/DegreeSix/GeneralIGIntegralDegrees.lean": "54d5da3f93de5a442345b1090ff2e0428016a3613d86822f7796ffc456f80548",
+    "formal/degree_six/DegreeSix/GeneralPBCanonicalIdentification.lean": "b799750ed4c6f3ee18ca8e149247a6fe3079011b014e44415d59eedac04c71a3",
+    "formal/degree_six/DegreeSix/GeneralCPProfiles.lean": "d9d6e8110312bd338a342c9c0a8697abab22aa0dbce602c0304e2e0ed815897b",
+    "formal/degree_six/DegreeSix/GeneralIGFractionalPeriodicity.lean": "a985e5886fb2b72109fcecd5c5ac91af7371f9921729afcd9765f12b3ab25818",
+    "formal/degree_six/DegreeSix/GeneralPBCanonicalProfile.lean": "5f2ca67e74d983458d0f7f956eac160035311d067153269ac6b54bbf9941613f",
+    "formal/degree_six/DegreeSix/GeneralPBCanonicalEnergy.lean": "a711e8cb1cd335e64dc087f4cedc9a1464afe1b3f756dc88d6ea23fca37c38a3",
+    "formal/degree_six/DegreeSix/GeneralPBFeasible.lean": "5205750c0820b346221cd4d4389ddda688a9e2c91447c76a36f3d611f063f462",
+    "formal/degree_six/DegreeSix/GeneralPBProfileEncoding.lean": "bf0715813def0f70681ca25fa5e56aa2b1cfd04a83f1d3d264988e911ae97d5e",
+    "formal/degree_six/DegreeSix/GeneralPBCanonicalPeriodicity.lean": "ded921c41cceafd28c264c5d6bb3ef6310e1ecd91f2749f1e55e78054fa081d3",
+    "formal/degree_six/DegreeSix/GeneralPBMinimum.lean": "8f9ff45c95f0f8b53f8b23c211b2eff6a5f116e0ebb96aeb9953ede38c9d59e5",
+    "formal/degree_six/DegreeSix/GeneralPBReturnCentered.lean": "15ded21deebfbe598d544da4d0e33b367cece797691c58e9a7576e91a02904a8",
+    "formal/degree_six/DegreeSix/GeneralPBCanonicalCP.lean": "076921b54bac4fd54ec504846d701bb9732a14eae0b667e38d8758c40cd136fe",
+    "formal/degree_six/DegreeSix/GeneralPBGeneral.lean": "fd9c6dcf16824bc89e61a581bf1bccce0a7a0415479aec5df15517b47d756599",
+    "formal/degree_six/DegreeSix/GeneralPBReturnAudit.lean": "6599ae3e1078b53d989c932ae0ea84f46edcbd507accbdeaabce51396ec641ee",
+    "experiments/lean_global_20261012/general_pb_general_final_review_20261013.md": "0a798113b1fa2b3ea0e3bdd68f61b6dac196bb6a85de8a8f9082d51fe419b93c",
+    "experiments/lean_global_20261012/general_pb_return_cp_review_20261013.md": "35d2b8a2726d11a517c752bdc286a78791353193a9823f7543a5e63e84277c7a",
+    "experiments/lean_global_20261012/general_pb_return_scope_and_session.md": "02233f0c0ec67de5e91343a425238b17b8aebf80284acf7b3b82134b2b3aeffb"
+  },
+  "remaining_obligations": [
+    "General IG/state/round/weighted spectral and operational correspondence beyond D6, including historical normalization",
+    "Optimal energy membership in coupling-coordinate fields, singular compatible systems and exclusion of rational global optimal couplings",
+    "Uniform denominator/height bounds, fixed-increment rigidity and full semilinear/Presburger consequences",
+    "Exhaustive formal correspondence of historical claims/counterexamples and primary-source novelty audit"
+  ],
+  "infinite_energies_included": true,
+  "mathematical_clone_only": true,
+  "initial_cp_snapshots_001_014_unavailable_explicitly_recorded": true,
+  "goal_complete": false,
+  "external_publication": false,
+  "no_commit": true,
+  "metadata_replay_note": "Proof sources unchanged from successful validation027; validation028 separates historical validation026 scope and sharpens the asymptotic registry status. First replay artifacts preserved."
+}

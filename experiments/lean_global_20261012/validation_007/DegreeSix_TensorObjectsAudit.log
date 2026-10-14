@@ -1,0 +1,127 @@
+DegreeSix.Tensor.norm_maximizer : ∀ (A : DegreeSix.Tensor.RealTensor),
+  ∃ p ∈ DegreeSix.Tensor.unitDomain,
+    IsMaxOn (DegreeSix.Tensor.evaluate A) DegreeSix.Tensor.unitDomain p ∧
+      DegreeSix.Tensor.norm A = DegreeSix.Tensor.evaluate A p
+DegreeSix.Tensor.norm_continuous : Continuous DegreeSix.Tensor.norm
+DegreeSix.Tensor.relaxed_iff_integer_margins : ∀ (q : ℕ) (A : DegreeSix.Tensor.RealTensor),
+  A ∈ DegreeSix.Tensor.relaxedDomain q ↔
+    (∀ (e : DegreeSix.Tensor.Cell), 0 ≤ A e) ∧
+      DegreeSix.Tensor.mass A = ↑(16 * q + 10) ∧
+        ∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), ∃ d, DegreeSix.Tensor.margin A t i = ↑d
+DegreeSix.Tensor.integer_minimum_attained : ∀ (q : ℕ),
+  ∃ A ∈ DegreeSix.Tensor.integerDomain q,
+    (∀ B ∈ DegreeSix.Tensor.integerDomain q,
+        DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor A) ≤ DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor B)) ∧
+      DegreeSix.Tensor.integerMinimum q = DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor A)
+DegreeSix.Tensor.relaxed_minimum_attained : ∀ (q : ℕ),
+  ∃ A ∈ DegreeSix.Tensor.relaxedDomain q,
+    IsMinOn DegreeSix.Tensor.norm (DegreeSix.Tensor.relaxedDomain q) A ∧
+      DegreeSix.Tensor.relaxedMinimum q = DegreeSix.Tensor.norm A
+DegreeSix.Tensor.relaxed_le_integer : ∀ (q : ℕ), DegreeSix.Tensor.relaxedMinimum q ≤ DegreeSix.Tensor.integerMinimum q
+@DegreeSix.Tensor.scalar_root_exists : ∀ {q : ℝ},
+  6 ≤ q → ∃ r, 1 < r ∧ r ≤ 1 + 1 / q ∧ DegreeSix.Coupling.scalarStationarity q r = 0
+@DegreeSix.Tensor.scalar_positive_root_unique : ∀ {q r t : ℝ},
+  6 ≤ q →
+    0 < r →
+      0 < t → DegreeSix.Coupling.scalarStationarity q r = 0 → DegreeSix.Coupling.scalarStationarity q t = 0 → t = r
+DegreeSix.Tensor.scalar_parameter_slope_limit : Filter.Tendsto (fun q => ↑q * (DegreeSix.Tensor.scalarParameter q - 1))
+  Filter.atTop (nhds DegreeSix.Coupling.scalarSlope)
+DegreeSix.Tensor.cast_tensor_of_plan : ∀ (A : DegreeSix.Coupling.IntegerPlan),
+  DegreeSix.Tensor.castTensor (DegreeSix.Tensor.integerTensorOfPlan A) =
+    DegreeSix.Tensor.mergedTensor (DegreeSix.Coupling.planTensor A)
+DegreeSix.Tensor.integer_minimum_upper_plan : ∀ (q : ℕ) (δ : DegreeSix.Coupling.Potential)
+  (A : DegreeSix.Coupling.IntegerPlan),
+  DegreeSix.Coupling.RealizesProfile q δ A →
+    DegreeSix.Tensor.integerMinimum q ≤
+      DegreeSix.Tensor.norm (DegreeSix.Tensor.mergedTensor (DegreeSix.Coupling.planTensor A))
+@DegreeSix.Tensor.norm_le_margin_bound : ∀ {A : DegreeSix.Tensor.RealTensor},
+  (∀ (e : DegreeSix.Tensor.Cell), 0 ≤ A e) →
+    ∀ (d : ℝ),
+      (∀ (t : Fin 3) (i : DegreeSix.Coupling.Labels), DegreeSix.Tensor.margin A t i ≤ d) → DegreeSix.Tensor.norm A ≤ d
+DegreeSix.Tensor.reference_tensor_mem_relaxed : ∀ (q : ℕ),
+  6 ≤ q → DegreeSix.Tensor.referenceTensor ↑q ∈ DegreeSix.Tensor.relaxedDomain q
+DegreeSix.Tensor.relaxed_minimum_upper : ∀ (q : ℕ), 6 ≤ q → DegreeSix.Tensor.relaxedMinimum q ≤ ↑q + 1
+'DegreeSix.Tensor.basis_profile_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.unit_domain_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.unit_domain_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.unit_coordinate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.unit_domain_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.evaluate_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.norm_maximizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.evaluate_le_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.norm_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.evaluate_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.evaluate_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.evaluate_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.norm_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.norm_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.norm_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.norm_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.unit_cell_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.evaluate_difference_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.norm_difference_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.coefficient_distance_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.norm_difference_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.coefficient_distance_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.coefficient_distance_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.norm_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.mass_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.margin_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.margin_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.sum_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.cast_tensor_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.cast_tensor_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.natural_margin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.integer_entry_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.integer_domain_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.spike_tensor_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.integer_domain_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.cast_integer_mem_relaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.relaxed_domain_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.relaxed_iff_integer_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.relaxed_domain_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.relaxed_domain_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.integer_minimum_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.relaxed_minimum_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.integer_minimum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.relaxed_minimum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.relaxed_le_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.integer_minimum_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.relaxed_minimum_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_denominator_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_stationarity_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_stationarity_right_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_root_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_comparison_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_comparison_factor_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_quotient_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_quotient_strict_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_positive_root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_parameter_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_parameter_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_parameter_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_reference_is_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_parameter_slope_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_parameter_slope_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.natural_plan_layer_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.cast_tensor_of_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.merged_tensor_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.merged_tensor_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.realized_plan_mem_integer_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.canonical_plan_mem_integer_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.integer_minimum_upper_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.margin_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.all_margin_cube_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.three_product_le_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.norm_le_margin_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.norm_le_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.integer_minimum_le_total_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.reference_layer_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.reference_total_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.reference_first_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.reference_layer_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.reference_tensor_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.reference_tensor_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.reference_tensor_mem_relaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.reference_tensor_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.relaxed_minimum_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

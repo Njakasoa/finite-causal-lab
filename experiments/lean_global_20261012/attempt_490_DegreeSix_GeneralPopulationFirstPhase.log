@@ -1,0 +1,66 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationFirstPhase.lean:27:56: error: don't know how to synthesize placeholder for argument `H`
+context:
+M : Type u_1
+C : Type u_2
+L : Type u_3
+inst✝³ : Fintype M
+inst✝² : DecidableEq M
+inst✝¹ : Fintype C
+inst✝ : Fintype L
+u : L → C → ℝ
+allowed : L × (M → C) → Prop
+horizon : ℝ
+δ : C → ℝ
+R : ℝ
+ha : ∀ (π : M ≃ M) (e : L × (M → C)), allowed ((cellPermutation π) e) ↔ allowed e
+H K : M → ℕ
+n p : Population M C
+K✝ : M → ℕ
+n✝ p✝ : Population M C
+prior : Moves H n✝ K✝ p✝
+s t : M
+hd : K✝ t + 2 ≤ K✝ s
+ih : Certificate Prod.snd Prod.fst u allowed horizon δ n✝ R → Certificate Prod.snd Prod.fst u allowed horizon δ p✝ R
+hc : Certificate Prod.snd Prod.fst u allowed horizon δ n✝ R
+hprev : Certificate Prod.snd Prod.fst u allowed horizon δ p✝ R
+hex : Certificate Prod.snd Prod.fst u allowed horizon δ (permPopulation (Equiv.swap s t) p✝) R
+hw : 0 ≤ transferWeight K✝ s t ∧ transferWeight K✝ s t ≤ 1
+hmix :
+  Certificate Prod.snd Prod.fst u allowed horizon δ
+    (mixPopulation (transferWeight K✝ s t) p✝ (permPopulation (Equiv.swap s t) p✝))
+    ((1 - transferWeight K✝ s t) * R + transferWeight K✝ s t * R)
+⊢ M → ℕ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationFirstPhase.lean:27:32: error: don't know how to synthesize placeholder for argument `H`
+context:
+M : Type u_1
+C : Type u_2
+L : Type u_3
+inst✝³ : Fintype M
+inst✝² : DecidableEq M
+inst✝¹ : Fintype C
+inst✝ : Fintype L
+u : L → C → ℝ
+allowed : L × (M → C) → Prop
+horizon : ℝ
+δ : C → ℝ
+R : ℝ
+ha : ∀ (π : M ≃ M) (e : L × (M → C)), allowed ((cellPermutation π) e) ↔ allowed e
+H K : M → ℕ
+n p : Population M C
+K✝ : M → ℕ
+n✝ p✝ : Population M C
+prior : Moves H n✝ K✝ p✝
+s t : M
+hd : K✝ t + 2 ≤ K✝ s
+ih : Certificate Prod.snd Prod.fst u allowed horizon δ n✝ R → Certificate Prod.snd Prod.fst u allowed horizon δ p✝ R
+hc : Certificate Prod.snd Prod.fst u allowed horizon δ n✝ R
+hprev : Certificate Prod.snd Prod.fst u allowed horizon δ p✝ R
+hex : Certificate Prod.snd Prod.fst u allowed horizon δ (permPopulation (Equiv.swap s t) p✝) R
+hw : 0 ≤ transferWeight K✝ s t ∧ transferWeight K✝ s t ≤ 1
+hmix :
+  Certificate Prod.snd Prod.fst u allowed horizon δ
+    (mixPopulation (transferWeight K✝ s t) p✝ (permPopulation (Equiv.swap s t) p✝))
+    ((1 - transferWeight K✝ s t) * R + transferWeight K✝ s t * R)
+⊢ M → ℕ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationFirstPhase.lean:47:36: error(lean.unknownIdentifier): Unknown identifier `hc`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationFirstPhase.lean:62:25: error(lean.unknownIdentifier): Unknown identifier `hc`

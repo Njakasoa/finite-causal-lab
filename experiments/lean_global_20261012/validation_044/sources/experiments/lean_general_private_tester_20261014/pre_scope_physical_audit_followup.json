@@ -1,0 +1,48 @@
+{
+  "date": "2026-10-14",
+  "expected_integrated_document_deltas": [
+    {
+      "classification": "expected G042 integration update; old bytes retained in integration_baseline",
+      "current_post_g042_sha256": "4814253abfe98c67cae9de5a6766a54288dceb221da6bdddb2e984731a6fd7cc",
+      "current_receipt_sha256": "4814253abfe98c67cae9de5a6766a54288dceb221da6bdddb2e984731a6fd7cc",
+      "integration_baseline_sha256": "b7398e79a8800a515c826f1bf11dd7c776f17db9028f1bcea50989845945cba3",
+      "path": "README.md",
+      "pre_g042_sha256": "b7398e79a8800a515c826f1bf11dd7c776f17db9028f1bcea50989845945cba3"
+    },
+    {
+      "classification": "expected G042 integration update; old bytes retained in integration_baseline",
+      "current_post_g042_sha256": "3841c72ee84aa5aa8b21cc42ae31752fa459820c55895b5a4e6328425293f2e6",
+      "current_receipt_sha256": "3841c72ee84aa5aa8b21cc42ae31752fa459820c55895b5a4e6328425293f2e6",
+      "integration_baseline_sha256": "45ad06762f4aafa5b108e3932aa35d600a88faf9bcf0b750910774c2ea707fb6",
+      "path": "STATE.md",
+      "pre_g042_sha256": "45ad06762f4aafa5b108e3932aa35d600a88faf9bcf0b750910774c2ea707fb6"
+    },
+    {
+      "classification": "expected G042 integration update; old bytes retained in integration_baseline",
+      "current_post_g042_sha256": "74ffc3e7c2d35a58f197cfb25f6e0d5fc3297d9dd7ba32fc9b433d8f8e62b466",
+      "current_receipt_sha256": "74ffc3e7c2d35a58f197cfb25f6e0d5fc3297d9dd7ba32fc9b433d8f8e62b466",
+      "integration_baseline_sha256": "6c8a9efd12165c13a896a5dc3fe58ce0b55ad62d773c0a37a49b2a0a1493bd09",
+      "path": "RESEARCH_QUESTION.md",
+      "pre_g042_sha256": "6c8a9efd12165c13a896a5dc3fe58ce0b55ad62d773c0a37a49b2a0a1493bd09"
+    },
+    {
+      "classification": "expected G042 integration update; old bytes retained in integration_baseline",
+      "current_post_g042_sha256": "be91628110cbb280349ec8c4c85e9596aec439c29b4e5d2fc01e0907a2cce36f",
+      "current_receipt_sha256": "be91628110cbb280349ec8c4c85e9596aec439c29b4e5d2fc01e0907a2cce36f",
+      "integration_baseline_sha256": "9ae6c794c3635d6cf5f9985508725827f395c539e1a8b12ee8cdd00aab7f0b87",
+      "path": "formal/degree_six/README.md",
+      "pre_g042_sha256": "9ae6c794c3635d6cf5f9985508725827f395c539e1a8b12ee8cdd00aab7f0b87"
+    }
+  ],
+  "failures": [],
+  "g041_final_integrity_sha256": "b28bf3be42731d16f5b4293972787fa4b5a98355e36e5b5c62a287939293e440",
+  "g042_final_integrity_sha256": "377c935522448cc5ba0a835eb0ca090774b62326f31fa374f27f9b001dcd8807",
+  "initial_audit_path": "experiments/lean_general_private_tester_20261014/pre_scope_physical_audit.json",
+  "initial_audit_sha256": "80b41f0b83265a8cd90b68518edd325eb8fa99e5f91ee4d8dadf5405c454084c",
+  "interpretation": "The initial audit compared G041 pre-integration state-document hashes to current files and recorded four mismatches. These are the four intended local G042 integration edits: each old file is present byte-for-byte in integration_baseline, and each current file matches the G042 final receipt. The first receipt is preserved unchanged.",
+  "state_documents_checked": 5,
+  "status": "PASS_EXPECTED_G042_DOCUMENT_DELTAS",
+  "unchanged_state_documents": [
+    "manuscripts/degree_six/README.md"
+  ]
+}

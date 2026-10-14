@@ -1,0 +1,67 @@
+{
+  "status": "PASS_CURRENT_MILESTONE_INTEGRITY_GOAL_STILL_OPEN",
+  "verification": "experiments/lean_global_20261012/validation_018/verification.json",
+  "verification_sha256": "55f7ca5cdc972a324ba92ebaf60ea43d9955f2ad01173316ed384600caf88514",
+  "modules": 195,
+  "audited_declarations": 1091,
+  "new_theorems": 35,
+  "frozen_inputs": 292,
+  "previous_frozen_inputs": 278,
+  "protected_historical_files": 4976,
+  "referenced_evidence_files_unchanged": 869,
+  "resolved_historical_selectors": 11,
+  "scientific_claims_preserved": 262,
+  "old_formal_entries_preserved": 20,
+  "formal_entries_now": 21,
+  "manuscript_sha256_unchanged": "dc6887f4039cf09717bef408256824a7448a8dd63c74e3f31f52385af5dba2dd",
+  "pdf_sha256_unchanged": "fc20b411668baed787fb9f7f1685e5a433efdc2bb27287ee4cc767b8d06f3b12",
+  "base_commit_unchanged": "bc21ff368d744a3890b8d0074ed60391d2708aed",
+  "requirements_audit": [
+    {
+      "requirement": "PB global against every D6 CP profile, without reachability assumptions",
+      "status": "COMPILED",
+      "evidence": "DegreeSix.GlobalPBMain and PlanProfileConditions, replay018"
+    },
+    {
+      "requirement": "Actual D6 minimum limit on all q=7 mod45, with derived tests, extraction and recovery",
+      "status": "COMPILED",
+      "evidence": "DegreeSix.IntegerMinimumLimit, replay018"
+    },
+    {
+      "requirement": "Tensor inverse-cube consequences and explicit causal semantic foundation",
+      "status": "COMPILED",
+      "evidence": "DegreeSix.TensorInverseCubeLimits and CausalD6Contract, replay018"
+    },
+    {
+      "requirement": "Operational seeded testers, normal form, spectral success and equality with tensor minima",
+      "status": "OPEN",
+      "evidence": "No equality theorem; false coverage flags retained in verification and registry"
+    },
+    {
+      "requirement": "Explicit derivatives/Hessian identification, third-derivative bounds and all announced consequences",
+      "status": "OPEN",
+      "evidence": "FORMALIZATION_PLAN.md and hessian_formalization_requirements_20261013.md"
+    },
+    {
+      "requirement": "Integral coverage of all historical claims, including all IG parameters, other formats and refuted conjectures",
+      "status": "OPEN",
+      "evidence": "262-entry correspondence inventory; general FCL-140 and FCL-075 not closed by D6"
+    },
+    {
+      "requirement": "Compiled sources, pinned dependencies, axiom audits, historical conservation and local tracking",
+      "status": "PASS_FOR_CURRENT_MILESTONE",
+      "evidence": "experiments/lean_global_20261012/validation_018/verification.json"
+    }
+  ],
+  "goal_complete": false,
+  "causal_operational_spectral_reduction_formalized": false,
+  "no_commit": true,
+  "no_publication": true,
+  "additional_evidence_sha256": {
+    "experiments/lean_global_20261012/historical_selector_resolution_20261013.json": "20b3ec50f533a8fd791bfb79362e25d45a35d31a26761af4f4dc551688968735",
+    "experiments/lean_global_20261012/historical_inverse_cube_correspondence_20261013.json": "01e9fe88c6dc5ba051d6f82efa6ea7818e4c17ed14f7f8a19093f75299b1cb00",
+    "experiments/lean_global_20261012/causal_policy_reduction_design_20261013.md": "e653f49e4af9bcff1d6b160ced80239ad2dcf8d3c9784242ba23206a62d2e9f1",
+    "experiments/lean_global_20261012/hessian_formalization_requirements_20261013.md": "3be181b6a5c3d8d79d4245d786172a68c680a1ae06656b761cbf5b5c0e0759bf",
+    "experiments/lean_global_20261012/inverse_cube_causal_registry_before.json": "05d672252b548b8ce11f3f5fad2a2267d1cbf85a4051fa5e6b90dd330befdf31"
+  }
+}

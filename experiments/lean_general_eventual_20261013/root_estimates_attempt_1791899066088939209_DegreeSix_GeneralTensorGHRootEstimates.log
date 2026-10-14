@@ -1,0 +1,92 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:188:46: warning: Variable name `hQ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hQ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:189:31: warning: Variable name `hLB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hLB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:354:5: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:373:28: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:376:28: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:373:11: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:376:11: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:373:28: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:376:28: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:463:4: error: linarith failed to find a contradiction
+M R TT Q N Num Den C d : ℝ
+hM : 0 < M
+hR : 0 ≤ R
+hRM : R ≤ M
+hTT : 0 ≤ TT
+hQ : 1 ≤ Q
+hC : 0 ≤ C
+hd : 0 ≤ d
+hdQ : Q * d ≤ 1
+hN : N = M * Q + R
+hNum : Num ≤ N + TT * (R * (Q + 1)) * d + N * C * d ^ 2
+hDen : M + R * TT * d ≤ Den
+hQpos : 0 < Q
+hNpos : 0 ≤ N
+hDenPos : 0 < Den
+hNs : N ≤ 2 * M * Q
+hRprod : R * (M - R) ≤ M ^ 2
+hdiff : M * Num - N * Den ≤ TT * R * (M - R) * d + M * N * C * d ^ 2
+hterm1 : TT * R * (M - R) * d ≤ TT * M ^ 2 / Q
+hNd : N * d ≤ 2 * M
+hterm2 : M * N * C * d ^ 2 ≤ 2 * M ^ 2 * C / Q
+a✝ : M ^ 2 * ((TT + 2 * C) / Q) < M * Num - N * Den
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:474:4: error: No goals to be solved
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean:477:2: error: linarith failed to find a contradiction
+M R TT Q N Num Den C d : ℝ
+hM : 0 < M
+hR : 0 ≤ R
+hRM : R ≤ M
+hTT : 0 ≤ TT
+hQ : 1 ≤ Q
+hC : 0 ≤ C
+hd : 0 ≤ d
+hdQ : Q * d ≤ 1
+hN : N = M * Q + R
+hNum : Num ≤ N + TT * (R * (Q + 1)) * d + N * C * d ^ 2
+hDen : M + R * TT * d ≤ Den
+hQpos : 0 < Q
+hNpos : 0 ≤ N
+hDenPos : 0 < Den
+hNs : N ≤ 2 * M * Q
+hRprod : R * (M - R) ≤ M ^ 2
+hdiff : M * Num - N * Den ≤ TT * R * (M - R) * d + M * N * C * d ^ 2
+hterm1 : TT * R * (M - R) * d ≤ TT * M ^ 2 / Q
+hNd : N * d ≤ 2 * M
+hterm2 : M * N * C * d ^ 2 ≤ 2 * M ^ 2 * C / Q
+herror : M * Num - N * Den ≤ M ^ 2 * ((TT + 2 * C) / Q)
+hMD : M ^ 2 ≤ M * Den
+hE : 0 ≤ (TT + 2 * C) / Q
+hfinal : M * Num ≤ (N + M * ((TT + 2 * C) / Q)) * Den
+hmean : Q + R / M = N / M
+a✝ : Den * (N * Q + M * (TT + 2 * C)) < Num * M * Q
+⊢ False
+failed

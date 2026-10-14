@@ -1,0 +1,28 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ScalarSegmentTaylor.lean:28:43: error: Type mismatch: After simplification, term
+  hf
+ has type
+  @ContDiffOn ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup
+    RCLike.toInnerProductSpaceReal.toNormedSpace ℝ Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace
+    3 f (Set.Icc 0 1)
+but is expected to have type
+  @ContDiffOn ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup
+    RCLike.toInnerProductSpaceReal.toNormedSpace ℝ Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace
+    (2 + 1) f (Set.Icc 0 1)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ScalarSegmentTaylor.lean:31:2: error: linarith failed to find a contradiction
+case h1
+f : ℝ → ℝ
+hf : ContDiffOn ℝ 3 f (Set.Icc 0 1)
+h0 : ContDiffAt ℝ 2 f 0
+hu : UniqueDiffOn ℝ (Set.Icc 0 1)
+hmem : 0 ∈ Set.Icc 0 1
+h1 : iteratedDerivWithin 1 f (Set.Icc 0 1) 0 = deriv f 0
+h2 : iteratedDerivWithin 2 f (Set.Icc 0 1) 0 = deriv (deriv f) 0
+ht : taylorWithinEval f 2 (Set.Icc 0 1) 0 1 = f 0 + deriv f 0 + deriv (deriv f) 0 / 2
+u : ℝ
+hu' : u ∈ Set.uIoo 0 1
+he :
+  f 1 - (f 0 + derivWithin f (Set.Icc 0 1) 0 + 1 / 2 * iteratedDerivWithin 2 f (Set.Icc 0 1) 0) =
+    iteratedDeriv 3 f u / 6
+a✝ : f 1 - f 0 - deriv f 0 - deriv (deriv f) 0 / 2 < iteratedDeriv 3 f u / 6
+⊢ False
+failed

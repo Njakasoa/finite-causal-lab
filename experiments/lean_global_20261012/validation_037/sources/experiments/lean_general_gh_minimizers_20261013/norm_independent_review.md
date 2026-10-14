@@ -1,0 +1,40 @@
+# Contre-revue indépendante : tous les minimiseurs du GH relaxé
+
+13 octobre 2026. Revue **en lecture seule**, sans nouvelle compilation ni modification des preuves. Sources lues et SHA-256 constatés :
+
+| Module | SHA-256 |
+|---|---|
+| `DegreeSix/GeneralTensorStrictChord.lean` | `b86fef71ddc12080681d95cf5b625bf003e4c390b9a7d32151d3550b2f2c5ecb` |
+| `DegreeSix/GeneralTensorGHMinimizerEquality.lean` | `76b10a76c2be92f2b2e9aa45e952e089886d4bb8dfb7a218bae7bd3c7a8cab6b` |
+| `DegreeSix/GeneralTensorGHMarginRigidity.lean` | `9b5934699ca139a0f3380c56fa7a6a8c00e55191d23518cc9de666e56902e867` |
+| `DegreeSix/GeneralTensorGHMinimizers.lean` | `1fa4f19fb885e4b6d59ec68275c34dac5bc7e9dec075377c4037864d21cd5470` |
+
+Les quatre derniers JSON de compilation correspondants portent `returncode=0`, un SHA source identique aux fichiers lus et un journal vide ; ils se trouvent respectivement sous les préfixes `strict_chord_attempt_1791889885878875020`, `minimizer_equality_attempt_1791890732885038634`, `margin_rigidity_fix1_attempt_1791890615760874791` et `gh_minimizers_attempt_1791890821303551902`. Cette revue vérifie les interfaces et la chaîne mathématique, sans se présenter comme un second rejeu global ni un audit de mathlib.
+
+## Verdict sur les hypothèses du théorème final
+
+`finite_gh_all_relaxed_minimizers_iff` (ligne 492) est bien quantifié sur **tout** `A : RealTensor m T` sous les seules hypothèses de paramètres `2≤m`, `2≤T`, `1≤q`, `0<r<m`. Le côté gauche est exactement `A ∈ relaxedDomain m T q r ∧ norm A = relaxedMinimum m T q r`. `relaxedDomain` signifie cellules **réelles** non négatives, masse `mq+r` et toutes les marges à un indice naturelles ; `norm` est le vrai supremum multilinéaire sur les `T` lignes d'amplitudes indépendantes, bords inclus. Aucune balance `q/q+1`, aucun support central, aucune stationnarité, aucun `z`, aucune symétrie et aucun rang/connectivité ne figurent parmi les hypothèses de ce sens nécessaire. Le témoin `high` est une fonction de chaque mode et état, avec `r` hauts **par mode**, et non une partition imposée commune.
+
+La conclusion `finiteGHRowLayerProfile` (ligne 416) ajoute exactement les marges individuelles `q/q+1`, le support dans les couches `k,k+1`, les masses `a,b` et les quatre degrés de couche uniformes. Ces propriétés sont donc déduites pour chacun des minimiseurs, dans ses coordonnées initiales. La réciproque prouve que toute telle table réelle est dans le domaine relaxé et atteint son vrai minimum. Elle ne conclut rien sur le minimum de l'ensemble plus petit des tenseurs à **cellules entières**.
+
+## Vérification de la chaîne de nécessité
+
+1. `exists_row_high_groups` sélectionne séparément dans chaque mode `r` marges naturelles dont la somme vaut au moins `H=r(q+1)`. Le lemme de sélection `exists_high_subset` n'utilise que leur somme totale `mq+r` ; il ne suppose aucune marge déjà équilibrée.
+2. Pour tout `z>1`, `power_chord_strict` donne une sécante strictement inférieure à `z^j` hors des deux contacts entiers `k,k+1`, y compris si `k=0`. `tight_scalar_forces_structure` compare le vrai test `rowScalarPotential` à `norm A`. L'égalité de valeur avec le minimum déjà calculé annule successivement l'excès du moment haut, le défaut de sécante pondéré et l'écart du test à la norme. La non-négativité de chaque `A e` transforme le défaut nul en **support nul cellule par cellule** hors `k,k+1`; les sommes hautes deviennent chacune exactement `H`.
+3. `all_relaxed_minimizers_scalar_structure` applique cette égalité au **minimiseur arbitraire**. La racine `z>1` et l'égalité de valeur proviennent de `finite_gh_relaxed_minimum` G030, sans postuler une équation de stationnarité de `A` ni la positivité de ses cellules.
+4. `finite_gh_minimizer_margin_rigidity` emploie le potentiel scalaire réellement positif et maximisant. `positive_maximizer_weighted_margins` dérive les équations de chaque coordonnée ; leurs deux couches non négatives placent les marges basses sous `norm A` et les hautes au-dessus. Les inégalités strictes compilées `q<relaxedMinimum<q+1`, plus l'intégralité des marges, donnent bas `≤q` et haut `≥q+1`. Les sommes de groupes exactes et la masse totale forcent **toutes** ces inégalités à l'égalité. Les hypothèses locales de support, de somme haute et de test maximisant dans ce lemme sont toutes obtenues à l'étape 3 avant son appel final ; elles ne remontent pas dans la signature du théorème final.
+5. `finite_gh_row_layer_masses_of_support` résout les deux équations indépendantes masse/incidence pour obtenir `a,b`. `row_layer_degrees_constant_on_side` utilise les marges désormais équilibrées et la stationnarité à `z>1` : la matrice à deux puissances `z^k,z^(k+1)` est non singulière. Le double comptage des incidences hautes et basses donne ensuite les quatre degrés. La nécessité finale assemble ces lemmes, tandis que la suffisance utilise le vrai certificat de norme `row_two_layer_norm_eq_scalar` et la borne contre chaque concurrent à marges naturelles.
+
+Je n'ai trouvé aucune prémisse cachée de balance, support ou stationnarité dans l'énoncé final ni de passage injustifié d'un cas existentiel à « tous les minimiseurs ». La portée dépend bien du résultat G030 de **valeur exacte du minimum relaxé**, qui est invoqué explicitement.
+
+## Bords et limites
+
+`finiteGHB = TH mod (mq+r)` peut valoir zéro. Aucune des étapes ci-dessus ne divise par `b` ni ne requiert `b>0` ; la couche haute est alors vide en masse, et sa marge est nulle grâce à `A≥0`. `finiteGHK=0` est admis : le degré haut de la couche basse devient zéro, sans division par `k`. `finiteGHK=T−1` est admis : le degré bas de la couche haute devient zéro. Les seules divisions des quatre degrés sont par `T`, `r` et `m−r`, strictement positifs sous la signature. À titre de contrôle arithmétique, `(m,T,r,q)=(3,2,1,1)` donne `k=1,b=0`, tandis que `(5,2,1,1)` donne `k=0,b=4`. Ces exemples ne sont pas des exécutions Lean supplémentaires.
+
+Le théorème ne traite pas `q=0`, `r=0`, `T<2` ou `m<2`. Il classe le minimum **réel à marges entières**, non le minimum sur les tenseurs entiers, l'écart entier, les politiques causales IG générales ou l'unicité d'un minimiseur. La qualification de nouveauté reste suspendue à l'audit des textes primaires proches.
+
+## Proposition de raccord, sans nouvelle affirmation
+
+1. Démontrer pour `q≥2mT` l'identification arithmétique `finiteGHK m T r q = IG.layerIndex m T r`, puis `(finiteGHA : ℝ)=IG.finiteLowerMass m T r q` et `(finiteGHB : ℝ)=IG.finiteUpperMass m T r q`. La preuve annoncée peut partir de `Tr=km+h` : `TH−k(mq+r)=hq+r(T−k)` et `TH<(k+1)(mq+r)` à ce seuil. Ce pont n'est pas présent dans les modules inspectés ; il sépare les cas finis `b=0` de la branche IG éventuelle où `b>0`.
+2. Pour un **tenseur entier qui atteint aussi la valeur relaxée**, convertir `Bool` en `Fin 2`, identifier `rowHighCount` au support `IG.igAllowed`, extraire ses marges naturelles de la couche basse, puis soustraire les degrés relaxés pour obtenir `δ=0` dans `GeneralCP.IGProfileFeasible`. Réciproquement, si ces degrés prescrits sont naturels et si `GeneralCP.central_realizable_iff` réalise les deux couches, convertir le tenseur naturel en `RealTensor` et utiliser `finite_gh_all_relaxed_minimizers_iff` pour certifier l'atteinte de la borne relaxée. L'égalité des minima entiers et relaxés demanderait précisément cette réalisation ; elle ne suit pas de l'équivalence réelle seule.
+3. Pour les classes où les degrés relaxés sont fractionnaires, les profils CP canoniques de `GeneralPBCanonicalProfile` et `GeneralPBGeneral` portent des charges `δ` potentiellement non nulles et une **énergie de correction**. Leur optimalité PB éventuelle ne dit pas qu'un tenseur entier atteint exactement le minimum GH relaxé. Le futur pont doit conserver cette distinction : transporter les comptes de couches et les degrés vers `IGProfileFeasible`, puis appliquer les théorèmes de retour/canonicalisation PB avec leurs hypothèses de période, résidu, graine CP et seuil. Une stabilité quantitative des vrais minimiseurs entiers, pas la seule égalité rigide de cette revue, sera nécessaire pour une limite de l'écart entier général.

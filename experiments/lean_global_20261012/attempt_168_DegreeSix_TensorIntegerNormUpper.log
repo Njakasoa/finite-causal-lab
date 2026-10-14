@@ -1,0 +1,22 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorIntegerNormUpper.lean:57:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  scalarReference q
+in the target expression
+  norm (mergedTensor B) ≤ scalarQuotient (↑q) (scalarParameter q) + normGapConstant R / ↑q ^ 3
+
+q : ℕ
+hq : 6 ≤ q
+B : Weights
+hn : ∀ (l : Fin 2) (i j k : Labels), 0 ≤ B l i j k
+hs : ∀ (l : Fin 2) (i j k : Labels), ¬allowed l i j k → B l i j k = 0
+htotal : ∀ (r : Fin 3) (i : Labels), Coupling.margin B 0 r i + Coupling.margin B 1 r i = ↑q + ↑(highIndicator r i)
+hl : ∀ (l : Fin 2) (i j k : Labels), allowed l i j k → ↑q / 7200 ≤ B l i j k
+R : ℝ
+hR : 0 ≤ R
+hd : ∀ (r : Fin 3) (i : Labels), |Coupling.margin B 0 r i - relaxedDegree (↑q) r i| ≤ R
+hqp : 0 < ↑q
+ht : 1 ≤ scalarParameter q ∧ scalarParameter q ≤ 7 / 6
+hspec : 1 < scalarParameter q ∧ scalarParameter q ≤ 1 + 1 / ↑q ∧ scalarStationarity (↑q) (scalarParameter q) = 0
+hg : ∀ (r : Fin 3) (i : Labels), |centralResidual (↑q) (scalarParameter q) B r i| ≤ 2 * R / (3 * ↑q)
+hnorm : norm (mergedTensor B) ≤ scalarQuotient (↑q) (scalarParameter q) + normGapConstant R / ↑q ^ 3
+hc : 48 * (2 * R / (3 * ↑q)) ^ 2 / (4 * (↑q / 7200 / 83165184)) = normGapConstant R / ↑q ^ 3
+⊢ norm (mergedTensor B) ≤ relaxedMinimum q + normGapConstant R / ↑q ^ 3

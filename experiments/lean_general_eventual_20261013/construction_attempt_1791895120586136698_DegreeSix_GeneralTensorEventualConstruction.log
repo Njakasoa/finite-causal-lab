@@ -1,0 +1,20 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:43:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ h ≤ 1
+  g ≥ 0
+  f ≥ 0
+  f - g - h ≥ 0
+  e ≥ 0
+  0 ≤ e - f ≤ 1
+  d ≥ 0
+  c ≥ 0
+  a ≥ 0
+  a + c ≥ 0
+where
+ a := ↑k * ↑R₀
+ c := ↑(k + 1) * ↑R₁
+ d := ↑(k + 1) * ↑(R₀ + R₁)
+ e := ↑(∑ i, ↑(b x (some i)))
+ f := ↑k
+ g := ↑(∑ t, ↑((fun x t => b x (some t)) x t))
+ h := ↑↑((fun x => b x none) x)

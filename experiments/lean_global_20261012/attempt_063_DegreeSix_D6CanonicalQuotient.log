@@ -1,0 +1,11 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/D6CanonicalQuotient.lean:71:6: error: Type mismatch: After simplification, term
+  (hh t).left i
+    (of_eq_true
+      (Eq.trans Finset.mem_filter._simp_1
+        (Eq.trans
+          (congr (congrArg And (Finset.mem_univ._simp_1 i)) (Eq.trans (congrFun' (congrArg Eq hi) 1) (eq_self 1)))
+          (and_self True))))
+ has type
+  And (3 * k ≤ D (t, i)) (D (t, i) ≤ 3 * k + 1)
+but is expected to have type
+  And (baseDegree k 1 ≤ D (t, i)) (D (t, i) ≤ baseDegree k 1 + 1)

@@ -1,0 +1,18 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHMinimum.lean:29:44: error: unsolved goals
+m T q r : ℕ
+hT : 0 < T
+hrm : r < m
+high : Fin m → Bool
+hhigh : highSize high = r
+A : RealTensor m T
+hA : ∀ (e : Cell m T), 0 ≤ A e
+hmargin : ∀ (t : Fin T) (i : Fin m), margin A t i = if high i = true then ↑q + 1 else ↑q
+t₀ : Fin T := ⟨0, hT⟩
+hmarg : ∑ i, margin A t₀ i = mass A
+⊢ ↑{x | high x = true}.card * ↑q + ↑{x | high x = true}.card = ↑{x | high x = true}.card * (↑q + 1)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHMinimum.lean:44:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHMinimum.lean:46:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`

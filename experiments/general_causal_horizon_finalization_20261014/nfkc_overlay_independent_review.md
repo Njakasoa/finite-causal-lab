@@ -1,0 +1,11 @@
+# Revue indépendante du wrapper NFKC du contrôle PDF
+
+J’ai relu statiquement `experiments/manuscript_general_causal_horizon_sync_20261014/verify_pdf_nfkc.py`, SHA-256 `ec5f04e163ee8034fc59ccfa6a9d6b2de1b2d5362271b9e8509ebaa58844d4e3`, et le contrat de revue. Je n’ai exécuté aucun point d’entrée du wrapper.
+
+L’overlay charge le `verify.py` épinglé par G041, vérifie son empreinte et reconstruit la source de `check_pdf` en remplaçant une seule fois l’agrégation des textes extraits par la même agrégation normalisée en Unicode NFKC. J’ai recalculé les empreintes de la fonction avant et après transformation; elles correspondent au manifeste de demande, et le texte ciblé apparaît exactement une fois. Les assertions suivantes de `check_pdf` restent présentes. Le fichier gelé et son `main` ne sont pas modifiés : l’overlay compile seulement la fonction temporaire dans le module chargé en mémoire.
+
+Avant et après son point d’entrée, le wrapper vérifie les 11 entrées du préflight ainsi que le draft, le certificat G041 et `verify.py`. Il exige aussi une revue indépendante acceptée par root avant tout point d’entrée. Les métadonnées de provenance sont ajoutées aux préflights et vérifications écrits; l’overlay ne réécrit pas les octets du PDF. En mode pages, il exige le préflight candidat réussi, vérifie ses empreintes source/PDF, puis appelle le générateur gelé des pages sélectionnées.
+
+J’ai vérifié en lecture seule la provenance de l’export manuel : le manifeste correspond au candidat de 43 pages, source SHA-256 `eab4398c4aa66826c74e4e406b06db6a4c7dc6911b2b214e75dac2363988f735` et PDF SHA-256 `4824cc3071d1c275ce5dc1ef3d84dd80e8561223b871646a151df862e903ded4`. Les 11 images des pages 1, 18 et 35–43 ainsi que les deux feuilles de contact correspondent aux empreintes enregistrées. L’échec antérieur du contrôle est archivé comme `AssertionError: horizon fini`; le manifeste indique que les entrées gelées n’ont pas été modifiées.
+
+Aucun défaut bloquant n’a été trouvé. Observation de portée : NFKC normalise toutes les différences Unicode de compatibilité dans l’agrégat textuel, pas uniquement la ligature `ﬁ`; cette transformation reste confinée à la validation du texte extrait et ne change ni le PDF ni les données d’entrée gelées. Root a explicitement accepté cette empreinte après sa propre lecture.

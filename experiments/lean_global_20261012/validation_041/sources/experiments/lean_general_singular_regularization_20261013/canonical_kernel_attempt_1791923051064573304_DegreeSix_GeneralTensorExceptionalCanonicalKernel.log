@@ -1,0 +1,31 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorExceptionalCanonicalKernel.lean:30:58: error: unsolved goals
+e : Cell 4 2
+hc : (layerCells high0 1).card = 8
+he : highCount high0 e = rowHighCount high e
+⊢ (if highCount high0 e = 1 then 4 / 8 else 0) = if highCount high0 e = 1 then 2⁻¹ else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorExceptionalCanonicalKernel.lean:43:38: error: Type mismatch: After simplification, term
+  hsupport
+ has type
+  ∀ (e : Cell 4 2),
+    ¬rowHighCount (fun x => high0) e = layerIndex 4 2 2 →
+      ¬rowHighCount (fun x => high0) e = layerIndex 4 2 2 + 1 → @Eq ℝ (igCanonicalReference 2 high0 e) 0
+but is expected to have type
+  ∀ (e : Cell 4 2),
+    ¬rowHighCount high e = layerIndex 4 2 2 →
+      ¬rowHighCount high e = layerIndex 4 2 2 + 1 → @Eq ℝ (igCanonicalReference 2 high0 e) 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorExceptionalCanonicalKernel.lean:44:8: error: Type mismatch: After simplification, term
+  hdegree
+ has type
+  And
+    (∀ (i : Fin 4),
+      rowLayerMargin (igCanonicalReference 2 high0) (fun x => high0) (layerIndex 4 2 2) 0 i =
+        igLowerDegreeSlope 4 2 2 (fun x => high0) 0 i)
+    (∀ (i : Fin 4),
+      rowLayerMargin (igCanonicalReference 2 high0) (fun x => high0) (layerIndex 4 2 2) 1 i =
+        igLowerDegreeSlope 4 2 2 (fun x => high0) 1 i)
+but is expected to have type
+  And
+    (∀ (i : Fin 4),
+      rowLayerMargin (igCanonicalReference 2 high0) high (layerIndex 4 2 2) 0 i = igLowerDegreeSlope 4 2 2 high 0 i)
+    (∀ (i : Fin 4),
+      rowLayerMargin (igCanonicalReference 2 high0) high (layerIndex 4 2 2) 1 i = igLowerDegreeSlope 4 2 2 high 1 i)

@@ -1,0 +1,21 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/MixedBinarySchedule.lean:73:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ c, if side ?t c = 1 then d ?t c else 0
+in the target expression
+  fiberCount (fun r => s r t) ((fun i => i) ⟨1, ⋯⟩) = ∑ c, if side t c = (fun i => i) ⟨1, ⋯⟩ then d t c else 0
+
+case «1»
+C : Type u_1
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+a b H : ℕ
+h : 3 * H = a + 2 * b
+side : Fin 3 → C → Fin 2
+d : Fin 3 → C → ℕ
+hrow : ∀ (t : Fin 3), ∑ c, d t c = a + b
+hhigh : ∀ (t : Fin 3), (∑ c, if side t c = 1 then d t c else 0) = H
+s : Fin a ⊕ Fin b → Fin 3 → Fin 2
+hs0 : ∀ (r : Fin a), ∑ t, ↑(s (Sum.inl r) t) = 1
+hs1 : ∀ (r : Fin b), ∑ t, ↑(s (Sum.inr r) t) = 2
+hsc : ∀ (t : Fin 3), fiberCount (fun r => s r t) 1 = H
+t : Fin 3
+⊢ fiberCount (fun r => s r t) ((fun i => i) ⟨1, ⋯⟩) = ∑ c, if side t c = (fun i => i) ⟨1, ⋯⟩ then d t c else 0

@@ -1,0 +1,50 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledReplication.lean:41:20: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, if ?m.204 i = c then 1 else 0
+in the target expression
+  (↑s * ∑ i, if g t i = c then 1 else 0) = ↑s * Partitions.count (g t) c
+
+Mode : Type u_1
+Label : Type u_2
+Category : Type u_3
+inst✝² : Fintype Label
+inst✝¹ : Fintype Category
+inst✝ : DecidableEq Category
+g : Mode → Label → Category
+s : ℕ
+indicator_count :
+  ∀ {I : Type u_5} [inst : Fintype I] (f : I → Category) (c : Category),
+    Partitions.count f c = ∑ i, if f i = c then 1 else 0
+t : Mode
+c : Category
+⊢ (↑s * ∑ i, if g t i = c then 1 else 0) = ↑s * Partitions.count (g t) c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledReplication.lean:35:6: error: Type mismatch
+  indicator_count ?m.125 c
+has type
+  Partitions.count.{u_5, u_3} ?m.125 c = ∑ i, if ?m.125 i = c then 1 else 0
+but is expected to have type
+  Partitions.count.{u_2, u_3} (cloneMap g s t) c = ∑ z, if g t z.1 = c then 1 else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledReplication.lean:22:0: error: AddConstAsyncResult.commitConst: constant has level params [u_1, u_2, u_3, u_5] but expected [u_1, u_2, u_3]
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledReplication.lean:53:85: error: unsolved goals
+Mode : Type u_1
+Label : Type u_2
+Category : Type u_3
+Layer : Type u_4
+inst✝⁷ : Fintype Mode
+inst✝⁶ : Fintype Label
+inst✝⁵ : Fintype Category
+inst✝⁴ : Fintype Layer
+inst✝³ : DecidableEq Mode
+inst✝² : DecidableEq Label
+inst✝¹ : DecidableEq Category
+inst✝ : DecidableEq Layer
+g : Mode → Label → Category
+s : ℕ
+u : Layer → Category → ℝ
+allowed : Layer × (Mode → Category) → Prop
+hu : ∀ (c : Category), ∑ l, u l c = 1
+horizon : ℝ
+hh : 1 ≤ horizon
+δ : Category → ℝ
+⊢ (↑↑s * labeledPartialEnergy g u allowed horizon fun t i => δ (g t i)) =
+    ↑s * labeledPartialEnergy g u allowed horizon fun t i => δ (g t i)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledReplication.lean:49:8: error: (kernel) unknown constant 'DegreeSix.GeneralPopulation.Labeled.counts_clone'

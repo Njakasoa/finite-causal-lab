@@ -1,0 +1,138 @@
+DegreeSix.Coupling.profile_realization_certificate : ∃ t ∈ Set.Ioo DegreeSix.lower DegreeSix.upper,
+  (Polynomial.aeval t) DegreeSix.thetaPoly = 0 ∧
+    DegreeSix.Coupling.Feasible (DegreeSix.Coupling.candidate t) ∧
+      DegreeSix.Coupling.energy (DegreeSix.Coupling.candidate t) DegreeSix.Coupling.charge =
+          ↑(DegreeSix.pencilEnergy t) ∧
+        (minpoly ℚ (DegreeSix.Coupling.gamma * DegreeSix.pencilEnergy t)).natDegree = 6 ∧
+          (∀ (q : ℕ), 97 ≤ q → q % 45 = 7 → ∃ A, DegreeSix.Coupling.RealizesProfile q DegreeSix.Coupling.charge A) ∧
+            ∀ (a : ℝ),
+              0 < a →
+                a < 1 →
+                  DegreeSix.Coupling.Feasible
+                      (DegreeSix.Coupling.mixWeights a (DegreeSix.Coupling.candidate t)
+                        DegreeSix.Coupling.uniformCoupling) ∧
+                    (∀ (l : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+                        DegreeSix.Coupling.allowed l i j k →
+                          0 <
+                            DegreeSix.Coupling.mixWeights a (DegreeSix.Coupling.candidate t)
+                              DegreeSix.Coupling.uniformCoupling l i j k) ∧
+                      DegreeSix.Coupling.energy
+                          (DegreeSix.Coupling.mixWeights a (DegreeSix.Coupling.candidate t)
+                            DegreeSix.Coupling.uniformCoupling)
+                          DegreeSix.Coupling.charge ≤
+                        ↑(DegreeSix.pencilEnergy t / (1 - a))
+DegreeSix.Coupling.canonical_eventually_realizable : ∀ (q : ℕ),
+  97 ≤ q → q % 45 = 7 → ∃ A, DegreeSix.Coupling.RealizesProfile q DegreeSix.Coupling.charge A
+@DegreeSix.Coupling.compared_cluster_lower_bound : ∀ {ι : Type u_1} {l : Filter ι} [l.NeBot] {t : ℝ},
+  t ∈ Set.Ioo DegreeSix.lower DegreeSix.upper →
+    (Polynomial.aeval t) DegreeSix.thetaPoly = 0 →
+      ∀ {gap : ι → ℝ} {L : ℝ},
+        Filter.Tendsto gap l (nhds L) →
+          ∀ {B : DegreeSix.Coupling.Weights},
+            DegreeSix.Coupling.Feasible B →
+              ∀ {δ : DegreeSix.Coupling.Potential},
+                DegreeSix.Coupling.ProfileMoves δ DegreeSix.Coupling.charge →
+                  ∀ (test : DegreeSix.Coupling.Potential → ι → ℝ),
+                    (∀ (p : DegreeSix.Coupling.Potential),
+                        DegreeSix.Coupling.centered p →
+                          Filter.Tendsto (test p) l
+                            (nhds (DegreeSix.Coupling.gamma * DegreeSix.Coupling.objective B δ p))) →
+                      (∀ (p : DegreeSix.Coupling.Potential),
+                          DegreeSix.Coupling.centered p → ∀ᶠ (n : ι) in l, test p n ≤ gap n) →
+                        DegreeSix.Coupling.gamma * DegreeSix.pencilEnergy t ≤ L
+@DegreeSix.Coupling.scalarSlope_limit : ∀ {ι : Type u_1} {l : Filter ι} {q t : ι → ℝ},
+  Filter.Tendsto q l Filter.atTop →
+    (∀ᶠ (n : ι) in l, 1 ≤ q n ∧ 1 ≤ t n ∧ t n ≤ 1 + 1 / q n ∧ DegreeSix.Coupling.scalarStationarity (q n) (t n) = 0) →
+      Filter.Tendsto (fun n => q n * (t n - 1)) l (nhds DegreeSix.Coupling.scalarSlope)
+@DegreeSix.Populations.certificate_mix : ∀ {C : Type u_1} [inst : Fintype C] {u : Fin 2 → C → ℝ}
+  {allowed : Fin 2 → C → C → C → Prop} {δ : C → ℝ} {n m : DegreeSix.Populations.Population C} {R S a : ℝ},
+  DegreeSix.Populations.Certificate u allowed δ n R →
+    DegreeSix.Populations.Certificate u allowed δ m S →
+      0 ≤ a →
+        a ≤ 1 →
+          DegreeSix.Populations.Certificate u allowed δ (DegreeSix.Populations.mixPopulation a n m)
+            ((1 - a) * R + a * S)
+'DegreeSix.Coupling.centered_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.margin_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.feasible_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.objective_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.bound_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.bound_iff_energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.centered_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.dot_smul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.quadratic_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.profile_norm_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.sum_relabel_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.total_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.dot_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.centered_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.quadratic_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.objective_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.bound_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.margin_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.feasible_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.permutation_mix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.profile_moves_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.balancing_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.balancing_square_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.balanced_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.canonical_population_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.compared_profile_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.margin_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.feasible_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.objective_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.certificate_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.margin_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.objective_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Populations.certificate_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.integerMargin_append' depends on axioms: [propext]
+'DegreeSix.Coupling.integerMargin_scale' depends on axioms: [propext]
+'DegreeSix.Coupling.centralPlan_append' depends on axioms: [propext]
+'DegreeSix.Coupling.centralPlan_scale' depends on axioms: [propext, Quot.sound]
+'DegreeSix.Coupling.atom_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.atom_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.margin_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.planTensor_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.planTensor_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.planTensor_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.planTensor_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.seed_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.increment_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.seed_margins' depends on axioms: [propext]
+'DegreeSix.Coupling.increment_margins' depends on axioms: [propext]
+'DegreeSix.Coupling.seed_lower_le' depends on axioms: [propext]
+'DegreeSix.Coupling.increment_lower_le' depends on axioms: [propext]
+'DegreeSix.Coupling.canonicalPlan_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.canonicalPlan_first_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.canonicalPlan_total_margin' depends on axioms: [propext]
+'DegreeSix.Coupling.canonical_realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.canonical_eventually_realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.canonical_integer_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.gamma_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.gamma_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.limiting_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.cluster_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.compared_cluster_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.recovery_squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.finite_residue_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.sixty_residue_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.sixty_residue_arithmetic' depends on axioms: [propext, Quot.sound]
+'DegreeSix.Coupling.uniform_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.uniform_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.uniform_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.uniform_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.uniform_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.uniform_integer_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.quadratic_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.regularized_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.regularized_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.candidate_regularization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.stationarity_rescaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.unit_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.scalarError_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.scalarSlope_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.scalarSlope_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.profile_realization_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.ProfileMoves.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Coupling.ProfileMoves.step' depends on axioms: [propext, Classical.choice, Quot.sound]

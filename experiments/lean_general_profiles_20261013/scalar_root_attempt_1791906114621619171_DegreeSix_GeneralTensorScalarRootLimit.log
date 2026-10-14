@@ -1,0 +1,27 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarRootLimit.lean:53:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  z ^ T - 1
+in the target expression
+  ↑T * L * H = (z - 1) * (Q * ↑T * L * H * scalarGeometricSum T z + B * (H * z ^ T * (↑T - K - 1) - L * (K + 1)))
+
+T : ℕ
+K L H A B Q z : ℝ
+hQ : Q ≠ 0
+hlo : (↑T - K) * A + (↑T - K - 1) * B = ↑T * L * Q
+hhi : K * A + (K + 1) * B = ↑T * H * (Q + 1)
+hroot : L * (K * A + (K + 1) * B * z) = H * z ^ T * ((↑T - K) * A + (↑T - K - 1) * B * z)
+hroot2 : L * (↑T * H * (Q + 1) + (K + 1) * B * (z - 1)) = H * z ^ T * (↑T * L * Q + (↑T - K - 1) * B * (z - 1))
+hgeom : (z - 1) * scalarGeometricSum T z = z ^ T - 1
+⊢ ↑T * L * H = (z - 1) * (Q * ↑T * L * H * scalarGeometricSum T z + B * (H * z ^ T * (↑T - K - 1) - L * (K + 1)))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarRootLimit.lean:63:12: error: No goals to be solved
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarRootLimit.lean:68:18: warning: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarRootLimit.lean:69:5: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

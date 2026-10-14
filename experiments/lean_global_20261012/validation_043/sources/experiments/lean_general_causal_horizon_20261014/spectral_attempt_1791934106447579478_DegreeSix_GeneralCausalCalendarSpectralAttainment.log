@@ -1,0 +1,19 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalCalendarSpectralAttainment.lean:172:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralCausal.spectral_proposal_nonnegative`:
+  [Fintype L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalCalendarSpectralAttainment.lean:191:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralCausal.spectral_proposal_product`:
+  [Fintype L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalCalendarSpectralAttainment.lean:225:8: error: Function expected at
+  Finset.prod_le_prod fun t x => hw t (f t i) i
+but this term has type
+  ∏ i ∈ ?m.225, 0 ≤ ∏ i_1 ∈ ?m.225, w i_1 (f i_1 i) i
+
+Note: Expected a function because this term is being applied to the argument
+  (fun t _ => completed_calendar_dominates f w hw hs t (f t i) i)

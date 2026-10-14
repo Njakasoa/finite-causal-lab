@@ -1,0 +1,85 @@
+{
+  "recorded_at_utc": "2026-10-13T22:35:26.153768+00:00",
+  "module": "DegreeSix.GeneralTensorGHClassZeroRecovery",
+  "source": "formal/degree_six/DegreeSix/GeneralTensorGHClassZeroRecovery.lean",
+  "source_sha256": "38db1286a0f8e56f700e25a74a49cbb8b7efeb502076c8f7242d4fbd4b76734f",
+  "object": "formal/degree_six/.lake/build/lib/lean/DegreeSix/GeneralTensorGHClassZeroRecovery.olean",
+  "object_sha256": "eac1541b5bccf504f9d0a9fc9e825f014a61207bfb184eae158d6a1409fed8ef",
+  "terminal_report": "experiments/lean_general_class_positivity_20261014/positivity_attempt_1791930850114934443_DegreeSix_GeneralTensorGHClassZeroRecovery.json",
+  "terminal_report_sha256": "91d1086a6d3c9e88aa4bcbf7b8dd1b24aae1d4c2795f23763105b38c17db6087",
+  "terminal_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "public_theorem_count": 6,
+  "public_definition_count": 1,
+  "declarations": [
+    {
+      "kind": "theorem",
+      "name": "DegreeSix.GeneralTensor.gh_class_congruence_of_period_dvd",
+      "line": 13
+    },
+    {
+      "kind": "theorem",
+      "name": "DegreeSix.GeneralTensor.gh_class_seed_of_period_dvd",
+      "line": 19
+    },
+    {
+      "kind": "theorem",
+      "name": "DegreeSix.GeneralTensor.gh_class_variational_le_of_period_dvd",
+      "line": 29
+    },
+    {
+      "kind": "def",
+      "name": "DegreeSix.GeneralTensor.ghClassZeroRecoveryPeriod",
+      "line": 44
+    },
+    {
+      "kind": "theorem",
+      "name": "DegreeSix.GeneralTensor.gh_uniform_zero_class_recovery_period",
+      "line": 55
+    },
+    {
+      "kind": "theorem",
+      "name": "DegreeSix.GeneralTensor.gh_class_zero_iff_eventual_minimum_eq",
+      "line": 92
+    },
+    {
+      "kind": "theorem",
+      "name": "DegreeSix.GeneralTensor.gh_global_class_variational_limit_and_zero_recovery",
+      "line": 119
+    }
+  ],
+  "compiled": true,
+  "warnings": 0,
+  "forbidden_source_tokens": [],
+  "axiom_dependencies_independently_printed": false,
+  "previous_positivity_terminal_unchanged": true,
+  "period_construction": "P = Q * R, where Q is supplied by gh_global_class_variational_limit (G039) and R by ig_uniform_oriented_rational_recovery (G038); both precede all classes.",
+  "hypotheses": {
+    "format": "m>=2, T>=2, 0<r<m",
+    "global": "No further assumptions; D>=0, a finite family and P>0 are constructed before every s<P.",
+    "zero_recovery_property": "For every multiple P of the constructed R, every s and every real D, class energy zero implies exact equality at all sufficiently large sizes in that class.",
+    "zero_equivalence_helper": "D>=0, P>0, s<P, and the proved zero recovery property; the final global terminal constructs that property.",
+    "threshold": "The eventual threshold q0 is constructed with q0>=2*m*T.",
+    "support": "Vanishing cells and disconnected support are permitted; no regular-format restriction."
+  },
+  "proved_scope": [
+    "Actual seeds descend from a refined period to any divisor period without changing orientation or profile.",
+    "A refined class variational minimum is at least the corresponding coarse class minimum, including EReal infinity.",
+    "One uniform recovery period, and all its multiples, sends every zero-energy class to exact true minimum equality at every sufficiently large size in that class.",
+    "Recovery uses a genuine zero-profile natural seed derived from energy zero, a transported rational canonical feasible target, exact profile preservation, the finite GH relaxed minimizer certificate and the true minimum sandwich.",
+    "For D>=0 and a positive proved recovery period, zero class energy is equivalent to eventual exact true minimum equality.",
+    "The common product period preserves G039 finite attainment and convergence along every divergent sequence eventually in each refined class.",
+    "In every class of the constructed common period, the real class constant C_s is zero iff there exists q0>=2*m*T such that M_q=lambda_q for all q>=q0 with q%P=s."
+  ],
+  "not_assumed": [
+    "identity of G039 and G038 existential period witnesses",
+    "seed minimization",
+    "zero seed existence",
+    "finite energy for every feasible tensor",
+    "graph invertibility"
+  ],
+  "limitations": [
+    "The common product period is sufficient; no minimality or equality of constants across different coarse classes is claimed.",
+    "The theorem does not claim exact minimum equality below the constructed class threshold.",
+    "It does not give a general causal identity or a new primary-source novelty audit."
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "status": "PASS_G041_WORKFLOW_SOL_REVIEW",
+  "date": "2026-10-14",
+  "reviewer": "Sol Max — revue indépendante locale",
+  "independent": true,
+  "review": "experiments/lean_general_causal_horizon_20261014/reviews/workflow_sol_review.md",
+  "review_sha256": "09a62167b58220752b0ad434a595a886099b32122242197e3770df2c52b17786",
+  "scripts_sha256": {
+    "experiments/lean_general_causal_horizon_20261014/generate_audit.py": "7cbdca6bc24072596ee0fac4a7c5722e7bc6466a00476208c395a729d43d6f0e",
+    "experiments/lean_general_causal_horizon_20261014/prepare_scope.py": "90935038386953e3f7503a57455fd1ab73071fca59653bf80f7d9d487dc97ebc",
+    "experiments/lean_general_causal_horizon_20261014/verify.py": "acf2f378a6acc080eabf405f3aa8d1cd84496924a139742aca8c644652e034fd"
+  },
+  "root_inventory_acceptance": "experiments/lean_general_causal_horizon_20261014/final_inventory_acceptance.json",
+  "root_inventory_acceptance_sha256": "66c13fef197b453bf713b2498590f03c4b4b041a6bb11a59cc5e82591b50a7c6",
+  "counts": {
+    "proof_modules": 23,
+    "public_theorems": 166,
+    "expected_global_modules": 470,
+    "expected_global_audited_declarations": 2996,
+    "expected_fresh_modules": 24,
+    "expected_generation_checks": 48,
+    "previous_objects_checked": 446,
+    "historical_protected_files_checked": 4976,
+    "baseline_inputs_checked": 1603,
+    "manuscript_pipeline_inputs_checked": 11
+  },
+  "read_only_function_calls": [
+    "generate_audit.ordered_modules()",
+    "generate_audit.names()",
+    "prepare_scope.require_accepted_inventory(proofs, names)",
+    "prepare_scope.source_inventory(baseline, proofs, audit_module)",
+    "generate_audit.source_text() compared with the existing audit source",
+    "prepare_scope.manuscript_preflight_inputs()",
+    "verify.preserve()",
+    "verify.prior_artifacts()"
+  ],
+  "checks": {
+    "python_ast_and_main_guards": true,
+    "module_import_order_and_names_unique": true,
+    "root_accepted_source_and_clean_record_hashes_exact": true,
+    "existing_audit_source_exact": true,
+    "scope_domain_and_obligations_match": true,
+    "g040_sources_objects_logs_and_historical_files_preserved": true,
+    "registry_and_five_documents_unchanged": true,
+    "manuscript_draft_preflight_and_pipeline_hashes_checked": true,
+    "post_g041_root_release_excluded_from_preflight": true,
+    "runner_timeout_540_seconds_checked_in_actual_runner": true,
+    "scripts_unchanged_during_final_read_only_check": true,
+    "owner_freeze_replay_gates_closed": true
+  },
+  "read_only_check_attempts": [
+    {
+      "returncode": 1,
+      "reason": "Reviewer checker used verify.DOMAIN_DESCRIPTION instead of REQUIRED_DOMAIN_DESCRIPTION and stopped with AttributeError before substantive checks; target scripts unchanged."
+    },
+    {
+      "returncode": 0,
+      "elapsed_seconds": 0.814117893,
+      "python": "python3 -B",
+      "status": "PASS_G041_WORKFLOW_READ_ONLY_CHECKS"
+    }
+  ],
+  "blocking_findings": [],
+  "non_blocking_observations": [
+    "This is a workflow/source review before G041 replay; Luna must independently check the actual certificate after replay.",
+    "Root will change only the five authorization/claim-confirmation booleans and archive workflow_authorization.json reconstructing the reviewed hashes; other changes require renewed review."
+  ],
+  "main_functions_executed": false,
+  "generation_or_compilation_performed": false,
+  "scope_freeze_or_replay_performed": false,
+  "registry_or_documents_mutated": false,
+  "goal_updated": false,
+  "goal_complete": false,
+  "fcl073_full_claim_closed": false,
+  "fcl075_full_claim_closed": false,
+  "novelty_established": false,
+  "external_publication": false
+}

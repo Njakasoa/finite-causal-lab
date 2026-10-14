@@ -1,0 +1,70 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledMixing.lean:18:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.Labeled.Mixing.coordinate_swap_involutive`:
+  [Fintype Mode]
+  [Fintype Label]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Mode] [Fintype Label] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledMixing.lean:35:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.Labeled.Mixing.cell_swap_involutive`:
+  [Fintype Layer]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Layer] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledMixing.lean:68:2: error: `simp` made no progress
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledMixing.lean:87:83: error: unsolved goals
+Mode : Type u_1
+Label : Type u_2
+inst✝³ : Fintype Mode
+inst✝² : Fintype Label
+inst✝¹ : DecidableEq Mode
+inst✝ : DecidableEq Label
+a : ℝ
+s : Mode
+i j : Label
+δ p : Population Mode Label
+h : ∑ t, ∑ k, swapPopulation s i j δ t k * p t k = ∑ t, ∑ k, δ t k * swapPopulation s i j p t k
+⊢ (1 - a) * ∑ i, ∑ i_1, δ i i_1 * p i i_1 + a * ∑ t, ∑ k, δ t k * swapPopulation s i j p t k =
+    ∑ x, ∑ x_1, δ x x_1 * ((1 - a) * p x x_1) + ∑ x, ∑ x_1, δ x x_1 * (a * swapPopulation s i j p x x_1)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledMixing.lean:119:53: error: unsolved goals
+Mode : Type u_1
+Label : Type u_2
+inst✝³ : Fintype Mode
+inst✝² : Fintype Label
+inst✝¹ : DecidableEq Mode
+inst✝ : DecidableEq Label
+H : ℝ
+δ p : Population Mode Label
+⊢ ∑ x, ∑ x_1, δ x x_1 * p x x_1 * 2 - H * ∑ x, ∑ x_1, p x x_1 ^ 2 =
+    -(H * ∑ x, ∑ x_1, p x x_1 ^ 2) + (∑ x, ∑ x_1, δ x x_1 * p x x_1) * 2
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledMixing.lean:148:69: error: unsolved goals
+Mode : Type u_1
+Label : Type u_2
+Layer : Type u_3
+inst✝⁴ : Fintype Mode
+inst✝³ : Fintype Label
+inst✝² : Fintype Layer
+inst✝¹ : DecidableEq Mode
+inst✝ : DecidableEq Label
+s : Mode
+i j : Label
+p : Population Mode Label
+z : Layer × (Mode → Label)
+he :
+  ∀ (t : Mode),
+    p t ((coordinateSwap s i j t) (z.2 t)) =
+      p t (z.2 t) + if t = s then p s ((Equiv.swap i j) (z.2 s)) - p s (z.2 s) else 0
+⊢ ∑ x, p x (z.2 x) + (p s ((Equiv.swap i j) (z.2 s)) - p s (z.2 s)) =
+    ∑ x, p x (z.2 x) + p s ((Equiv.swap i j) (z.2 s)) - p s (z.2 s)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledMixing.lean:158:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.Labeled.Mixing.mixed_edge_sum`:
+  [Fintype Layer]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Layer] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

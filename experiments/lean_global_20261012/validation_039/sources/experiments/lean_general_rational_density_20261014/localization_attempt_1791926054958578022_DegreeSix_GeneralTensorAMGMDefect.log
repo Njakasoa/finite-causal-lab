@@ -1,0 +1,34 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAMGMDefect.lean:53:49: error: unsolved goals
+m T : ℕ
+hT : 0 < T
+A : RealTensor m T
+hA : ∀ (e : Cell m T), 0 ≤ A e
+y x : Potential m T
+hy : ∀ (t : Fin T) (i : Fin m), 0 < y t i
+hx : ∀ (t : Fin T) (i : Fin m), 0 ≤ x t i
+hC : ∀ (e : Cell m T), 0 ≤ weightedTensor A y e
+hz : ∀ (t : Fin T) (i : Fin m), 0 ≤ dividePotential x y t i
+e : Cell m T
+a✝ : e ∈ Finset.univ
+hlocal :
+  (orderedPairEnergy fun t => √(dividePotential x y t (e t) ^ T)) ≤
+    2 * ↑T ^ 2 * ((∑ t, dividePotential x y t (e t) ^ T) / ↑T - ∏ t, dividePotential x y t (e t))
+hweight :
+  (weightedTensor A y e * orderedPairEnergy fun t => √(dividePotential x y t (e t) ^ T)) ≤
+    weightedTensor A y e *
+      (2 * ↑T ^ 2 * ((∑ t, dividePotential x y t (e t) ^ T) / ↑T - ∏ t, dividePotential x y t (e t)))
+⊢ ↑T ^ 2 * weightedTensor A y e * amgmDefect (dividePotential x y) e * 2 =
+    (↑T ^ 2 * weightedTensor A y e * ∑ x_1, dividePotential x y x_1 (e x_1) ^ T) * (↑T)⁻¹ * 2 -
+      (↑T ^ 2 * weightedTensor A y e * ∏ t, dividePotential x y t (e t)) * 2
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAMGMDefect.lean:80:37: warning: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

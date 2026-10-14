@@ -1,0 +1,27 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeEnergy.lean:83:84: error: unsolved goals
+m T : ℕ
+B : RealTensor m T
+u : Potential m T
+a : ℝ
+⊢ (∑ x, B x * a ^ 2 * ∑ x_1, ∑ x_2, (-(u x_1 (x x_1) * u x_2 (x x_2) * 2) + u x_1 (x x_1) ^ 2 + u x_2 (x x_2) ^ 2)) *
+      (1 / 2) =
+    (a ^ 2 * ∑ x, B x * ∑ x_1, ∑ x_2, (-(u x_1 (x x_1) * u x_2 (x x_2) * 2) + u x_1 (x x_1) ^ 2 + u x_2 (x x_2) ^ 2)) *
+      (1 / 2)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeEnergy.lean:98:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeEnergy.lean:98:6: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

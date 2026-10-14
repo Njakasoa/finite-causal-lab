@@ -1,0 +1,12 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:251:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(naturalMargin ?A ?t ?i)
+in the target expression
+  ↑(GeneralCP.tensorMargin B t i) ≤ margin C t i
+
+m T : ℕ
+B : IntegerTensor m T
+C : RealTensor m T
+hBC : ∀ (e : Cell m T), ↑(B e) ≤ C e
+t : Fin T
+i : Fin m
+⊢ ↑(GeneralCP.tensorMargin B t i) ≤ margin C t i

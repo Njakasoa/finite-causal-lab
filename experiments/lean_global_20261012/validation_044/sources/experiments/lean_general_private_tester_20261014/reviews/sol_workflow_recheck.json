@@ -1,0 +1,38 @@
+{
+  "status": "PASS_G043_SOL_STATIC_WORKFLOW_RECHECK",
+  "date": "2026-10-14",
+  "scripts": [
+    {
+      "path": "experiments/lean_general_private_tester_20261014/generate_audit.py",
+      "sha256": "7034003bab9e43d1fcb95acf534dcf888238bb3b8b1b2db69a7913ff49f142a6",
+      "snapshot": "experiments/lean_general_private_tester_20261014/reviews/sol_workflow_corrected_generate_audit.py",
+      "syntax": "PASS_AST_PARSE_NO_EXECUTION"
+    },
+    {
+      "path": "experiments/lean_general_private_tester_20261014/verify.py",
+      "sha256": "657556b3604c241e65d7eaacf86288f7f1c98d2d4f7647bc5be12418519adcf1",
+      "snapshot": "experiments/lean_general_private_tester_20261014/reviews/sol_workflow_corrected_verify.py",
+      "syntax": "PASS_AST_PARSE_NO_EXECUTION"
+    },
+    {
+      "path": "experiments/lean_general_private_tester_20261014/integrate.py",
+      "sha256": "6086c89cd1238d1fccd5b17c1b3e99c1cb892cd37c562449a6a3f3a1245cf863",
+      "snapshot": "experiments/lean_general_private_tester_20261014/reviews/sol_workflow_corrected_integrate.py",
+      "syntax": "PASS_AST_PARSE_NO_EXECUTION"
+    }
+  ],
+  "entrypoints_executed": false,
+  "imported_reviewed_scripts": false,
+  "resolved_findings": [
+    "SOL-WF-01",
+    "SOL-WF-02",
+    "SOL-WF-03"
+  ],
+  "blocking_findings": [],
+  "scope_inventory_not_frozen": true,
+  "scope_assembly_and_luna_review_pending": true,
+  "proof_sources_sha256": {
+    "formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean": "6d91d28eb43c6973b8899ac265b1a705fdde02494264ff14e83d474e227d47b9",
+    "formal/degree_six/DegreeSix/GeneralCausalRobustTerminal.lean": "a837f4a9a820dfea0387eb1e272f1f576bc3043e68441b3c8e685b9d7e9511d5"
+  }
+}

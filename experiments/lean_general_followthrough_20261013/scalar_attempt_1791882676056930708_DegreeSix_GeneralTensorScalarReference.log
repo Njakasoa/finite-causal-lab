@@ -1,0 +1,24 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:592:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (∑ i ∈ ?s, ?f i) / ?a
+in the target expression
+  ∑ e, ↑(A e) / ↑S = ↑(GeneralCP.tensorMass A) / ↑S
+
+m T : ℕ
+high : Fin m → Bool
+j S : ℕ
+A : GeneralCP.NaturalTensor (Fin T) (Fin m)
+hs : ∀ (e : Cell m T), highCount high e ≠ j → A e = 0
+hsum : (∑ e, if highCount high e = j then ↑(A e) / ↑S else 0) = ∑ e, ↑(A e) / ↑S
+⊢ ∑ e, ↑(A e) / ↑S = ↑(GeneralCP.tensorMass A) / ↑S
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:629:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  layerMass (scaledNaturalLayer S fun e => if e t = i then A e else 0) high j = ↑(∑ x, if x t = i then A x else 0) / ↑S
+but is expected to have type
+  layerMass (fun e => if e t = i then ↑(A e) / ↑S else 0) high j = ↑(∑ e, if e t = i then A e else 0) / ↑S
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:644:2: error: Type mismatch: After simplification, term
+  layer_mass_scaled_natural_other high j j' S hjj' B hB
+ has type
+  layerMass (scaledNaturalLayer S fun e => if e t = i then A e else 0) high j = 0
+but is expected to have type
+  layerMass (fun e => if e t = i then ↑(A e) / ↑S else 0) high j = 0

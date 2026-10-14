@@ -1,0 +1,14 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:86:33: error: unsolved goals
+case e'_9
+T k l r a b : ℕ
+z : ℝ
+hl : 0 < l
+hz : 0 < z
+hmax : ∀ (w : ℝ), 0 < w → ghScalarQuotient T k l r a b w ≤ ghScalarQuotient T k l r a b z
+N : ℝ → ℝ := fun w => ↑a * w ^ k + ↑b * w ^ (k + 1)
+D : ℝ → ℝ := fun w => ↑l + ↑r * w ^ T
+N' : ℝ := ↑a * (↑k * z ^ (k - 1)) + ↑b * (↑(k + 1) * z ^ k)
+D' : ℝ := ↑r * (↑T * z ^ (T - 1))
+hDpos : 0 < D z
+hkplus : k + 1 - 1 = k
+⊢ ↑a * (↑k * z ^ (k - 1)) + ↑b * (↑(k + 1) * z ^ k) = ↑a * (↑k * z ^ (k - 1)) + ↑b * (↑(k + 1) * z ^ (k + 1 - 1))

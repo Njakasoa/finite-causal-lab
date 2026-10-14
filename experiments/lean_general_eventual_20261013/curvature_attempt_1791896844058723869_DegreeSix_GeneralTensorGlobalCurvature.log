@@ -1,0 +1,39 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGlobalCurvature.lean:235:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 / 2 * (↑T)⁻¹ * 2
+in the target expression
+  (v i ^ T) ^ (1 / 2 * (↑T)⁻¹ * ↑2) = v i
+
+T : ℕ
+hT : 0 < T
+v : Fin T → ℝ
+hv : ∀ (i : Fin T), 0 ≤ v i
+u : Fin T → ℝ := fun i => √(v i ^ T)
+hTr : 0 < ↑T
+hTne : ↑T ≠ 0
+hweight : ∑ _i, (↑T)⁻¹ = 1
+hgm : ∏ i, u i ^ (↑T)⁻¹ ≤ ∑ i, (↑T)⁻¹ * u i
+i : Fin T
+a✝ : i ∈ Finset.univ
+hexp : 1 / 2 * (↑T)⁻¹ * 2 = (↑T)⁻¹
+⊢ (v i ^ T) ^ (1 / 2 * (↑T)⁻¹ * ↑2) = v i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGlobalCurvature.lean:279:17: error: Application type mismatch: The argument
+  ?m.158
+has type
+  0 < 2 * ↑T ^ 2
+but is expected to have type
+  ?m.135 ≠ 0
+in the application
+  eq_div_iff ?m.158
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGlobalCurvature.lean:271:49: error: unsolved goals
+T : ℕ
+hT : 0 < T
+v : Fin T → ℝ
+B : ℝ
+hv : ∀ (i : Fin T), 0 ≤ v i
+hB : ∀ (i : Fin T), v i ^ T ≤ B
+hs : (orderedPairEnergy fun i => v i ^ T) ≤ 4 * B * orderedPairEnergy fun i => √(v i ^ T)
+ha : ∏ i, v i ≤ ((∑ i, √(v i ^ T)) / ↑T) ^ 2
+hi : (∑ i, v i ^ T) / ↑T - ((∑ i, √(v i ^ T)) / ↑T) ^ 2 = (orderedPairEnergy fun i => √(v i ^ T)) / (2 * ↑T ^ 2)
+hTr : 0 < ↑T
+hBn : 0 ≤ B
+⊢ (orderedPairEnergy fun i => v i ^ T) ≤ 8 * B * ↑T ^ 2 * ((∑ i, v i ^ T) / ↑T - ∏ i, v i)

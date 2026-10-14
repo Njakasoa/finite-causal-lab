@@ -1,0 +1,22 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/RationalPositiveApproximation.lean:29:63: error: mod_cast has type
+  x✝¹ ≤ x✝
+but is expected to have type
+  (fun x => ↑x) x✝¹ ≤ (fun x => ↑x) x✝
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/RationalPositiveApproximation.lean:38:63: error: mod_cast has type
+  x✝¹ ≤ x✝
+but is expected to have type
+  (fun x => ↑x) x✝¹ ≤ (fun x => ↑x) x✝
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/RationalPositiveApproximation.lean:55:4: error: Type mismatch: After simplification, term
+  Tendsto.div (Tendsto.comp (ContinuousAt.tendsto (pencil_energy_continuous_at hθ)) htlim)
+    (Tendsto.sub tendsto_const_nhds halim)
+    (Mathlib.Meta.NormNum.isNat_eq_false
+      (Mathlib.Meta.NormNum.IsInt.to_isNat
+        (Mathlib.Meta.NormNum.isInt_sub (Eq.refl HSub.hSub)
+          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+          (Eq.refl (Int.ofNat 1))))
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl false))
+ has type
+  @Tendsto ℕ ℝ ((pencilEnergy ∘ fun n => ↑(t n)) / fun x => 1 - ↑(a x)) atTop (𝓝 (pencilEnergy θ))
+but is expected to have type
+  @Tendsto ℕ ℝ (fun n => pencilEnergy ↑(t n) / (1 - ↑(a n))) atTop (𝓝 (pencilEnergy θ))

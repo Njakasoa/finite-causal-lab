@@ -1,0 +1,357 @@
+import DegreeSix.GeneralTensorGHMatrixException
+import DegreeSix.GeneralTensorGHRootEstimates
+import DegreeSix.GeneralTensorGHStabilization
+import DegreeSix.GeneralTensorGlobalCurvature
+import DegreeSix.GeneralTensorNearStationarity
+import DegreeSix.GeneralTensorQuantitativeChord
+import DegreeSix.GeneralTensorEventualCentrality
+import DegreeSix.GeneralTensorEventualConstruction
+import DegreeSix.GeneralTensorWrongMarginGap
+import DegreeSix.GeneralTensorEventualBalance
+import DegreeSix.GeneralTensorLayerConstantReference
+import DegreeSix.GeneralTensorLayerPoincare
+import DegreeSix.GeneralTensorConstantActivity
+import DegreeSix.GeneralTensorEventualNearMinimizers
+import DegreeSix.GeneralTensorGHResidualNormBound
+import DegreeSix.GeneralTensorWeightedLayerPoincare
+import DegreeSix.GeneralTensorEventualUpper
+import DegreeSix.GeneralTensorEventualMinimizers
+
+set_option autoImplicit false
+
+#check @DegreeSix.GeneralTensor.finite_gh_matrix_masses
+#print axioms DegreeSix.GeneralTensor.finite_gh_matrix_masses
+#check @DegreeSix.GeneralTensor.finite_gh_matrix_integer_criterion
+#print axioms DegreeSix.GeneralTensor.finite_gh_matrix_integer_criterion
+#check @DegreeSix.GeneralTensor.finite_gh_matrix_integer_minimum_eq
+#print axioms DegreeSix.GeneralTensor.finite_gh_matrix_integer_minimum_eq
+#check @DegreeSix.GeneralTensor.finite_gh_matrix_integer_minimizer_profile
+#print axioms DegreeSix.GeneralTensor.finite_gh_matrix_integer_minimizer_profile
+#check @DegreeSix.GeneralTensor.finite_gh_matrix_integer_attainment
+#print axioms DegreeSix.GeneralTensor.finite_gh_matrix_integer_attainment
+#check @DegreeSix.GeneralTensor.finite_gh_incidence_sums
+#print axioms DegreeSix.GeneralTensor.finite_gh_incidence_sums
+#check @DegreeSix.GeneralTensor.finite_gh_root_lt_one_add_inv
+#print axioms DegreeSix.GeneralTensor.finite_gh_root_lt_one_add_inv
+#check @DegreeSix.GeneralTensor.finite_gh_root_gap
+#print axioms DegreeSix.GeneralTensor.finite_gh_root_gap
+#check @DegreeSix.GeneralTensor.finite_gh_root_inv_q_lower
+#print axioms DegreeSix.GeneralTensor.finite_gh_root_inv_q_lower
+#check @DegreeSix.GeneralTensor.finite_gh_numerator_quadratic_bound
+#print axioms DegreeSix.GeneralTensor.finite_gh_numerator_quadratic_bound
+#check @DegreeSix.GeneralTensor.finite_gh_scalar_le_mean_add_error
+#print axioms DegreeSix.GeneralTensor.finite_gh_scalar_le_mean_add_error
+#check @DegreeSix.GeneralTensor.finite_gh_quantitative_root
+#print axioms DegreeSix.GeneralTensor.finite_gh_quantitative_root
+#check @DegreeSix.GeneralTensor.finite_gh_index_stabilizes
+#print axioms DegreeSix.GeneralTensor.finite_gh_index_stabilizes
+#check @DegreeSix.GeneralTensor.finite_gh_stable_incidence_decomposition
+#print axioms DegreeSix.GeneralTensor.finite_gh_stable_incidence_decomposition
+#check @DegreeSix.GeneralTensor.finite_gh_upper_mass_stabilizes
+#print axioms DegreeSix.GeneralTensor.finite_gh_upper_mass_stabilizes
+#check @DegreeSix.GeneralTensor.finite_gh_lower_mass_ge_half_q
+#print axioms DegreeSix.GeneralTensor.finite_gh_lower_mass_ge_half_q
+#check @DegreeSix.GeneralTensor.finite_gh_upper_mass_ge_q
+#print axioms DegreeSix.GeneralTensor.finite_gh_upper_mass_ge_q
+#check @DegreeSix.GeneralTensor.amgm_defect_nonnegative
+#print axioms DegreeSix.GeneralTensor.amgm_defect_nonnegative
+#check @DegreeSix.GeneralTensor.weighted_defect_identity
+#print axioms DegreeSix.GeneralTensor.weighted_defect_identity
+#check @DegreeSix.GeneralTensor.evaluate_le_amgm_tangent
+#print axioms DegreeSix.GeneralTensor.evaluate_le_amgm_tangent
+#check @DegreeSix.GeneralTensor.amgm_tangent_margin_form
+#print axioms DegreeSix.GeneralTensor.amgm_tangent_margin_form
+#check @DegreeSix.GeneralTensor.amgm_tangent_coefficient_form
+#print axioms DegreeSix.GeneralTensor.amgm_tangent_coefficient_form
+#check @DegreeSix.GeneralTensor.tangent_coefficient_reference
+#print axioms DegreeSix.GeneralTensor.tangent_coefficient_reference
+#check @DegreeSix.GeneralTensor.amgm_tangent_residual_form
+#print axioms DegreeSix.GeneralTensor.amgm_tangent_residual_form
+#check @DegreeSix.GeneralTensor.scalar_quadratic_completion
+#print axioms DegreeSix.GeneralTensor.scalar_quadratic_completion
+#check @DegreeSix.GeneralTensor.residual_quadratic_completion
+#print axioms DegreeSix.GeneralTensor.residual_quadratic_completion
+#check @DegreeSix.GeneralTensor.ordered_pair_variance_identity
+#print axioms DegreeSix.GeneralTensor.ordered_pair_variance_identity
+#check @DegreeSix.GeneralTensor.pair_square_le_sqrt_square
+#print axioms DegreeSix.GeneralTensor.pair_square_le_sqrt_square
+#check @DegreeSix.GeneralTensor.ordered_pair_energy_sqrt_bound
+#print axioms DegreeSix.GeneralTensor.ordered_pair_energy_sqrt_bound
+#check @DegreeSix.GeneralTensor.product_le_sqrt_average_square
+#print axioms DegreeSix.GeneralTensor.product_le_sqrt_average_square
+#check @DegreeSix.GeneralTensor.sqrt_average_variance_identity
+#print axioms DegreeSix.GeneralTensor.sqrt_average_variance_identity
+#check @DegreeSix.GeneralTensor.amgm_defect_quantitative
+#print axioms DegreeSix.GeneralTensor.amgm_defect_quantitative
+#check @DegreeSix.GeneralTensor.cell_power_pair_energy_nonnegative
+#print axioms DegreeSix.GeneralTensor.cell_power_pair_energy_nonnegative
+#check @DegreeSix.GeneralTensor.weighted_pair_le_tangent_defect
+#print axioms DegreeSix.GeneralTensor.weighted_pair_le_tangent_defect
+#check @DegreeSix.GeneralTensor.support_pair_le_weighted_pair
+#print axioms DegreeSix.GeneralTensor.support_pair_le_weighted_pair
+#check @DegreeSix.GeneralTensor.evaluate_le_reference_add_residual_square
+#print axioms DegreeSix.GeneralTensor.evaluate_le_reference_add_residual_square
+#check @DegreeSix.GeneralTensor.norm_le_reference_add_residual_square
+#print axioms DegreeSix.GeneralTensor.norm_le_reference_add_residual_square
+#check @DegreeSix.GeneralTensor.variation_root_quadratic
+#print axioms DegreeSix.GeneralTensor.variation_root_quadratic
+#check @DegreeSix.GeneralTensor.positive_tangent_norm_gain
+#print axioms DegreeSix.GeneralTensor.positive_tangent_norm_gain
+#check @DegreeSix.GeneralTensor.negative_tangent_norm_gain
+#print axioms DegreeSix.GeneralTensor.negative_tangent_norm_gain
+#check @DegreeSix.GeneralTensor.tangent_norm_gain_inv_q
+#print axioms DegreeSix.GeneralTensor.tangent_norm_gain_inv_q
+#check @DegreeSix.GeneralTensor.power_chord_defect_ge_square
+#print axioms DegreeSix.GeneralTensor.power_chord_defect_ge_square
+#check @DegreeSix.GeneralTensor.natural_off_layer_defect_lower
+#print axioms DegreeSix.GeneralTensor.natural_off_layer_defect_lower
+#check @DegreeSix.GeneralTensor.row_scalar_defect_budget
+#print axioms DegreeSix.GeneralTensor.row_scalar_defect_budget
+#check @DegreeSix.GeneralTensor.integer_row_high_group_mass
+#print axioms DegreeSix.GeneralTensor.integer_row_high_group_mass
+#check @DegreeSix.GeneralTensor.integer_small_scalar_defect_structure
+#print axioms DegreeSix.GeneralTensor.integer_small_scalar_defect_structure
+#check @DegreeSix.GeneralTensor.inverse_cube_small_defect
+#print axioms DegreeSix.GeneralTensor.inverse_cube_small_defect
+#check @DegreeSix.GeneralTensor.exists_inverse_cube_threshold
+#print axioms DegreeSix.GeneralTensor.exists_inverse_cube_threshold
+#check @DegreeSix.GeneralTensor.integer_inverse_cube_centrality
+#print axioms DegreeSix.GeneralTensor.integer_inverse_cube_centrality
+#check @DegreeSix.GeneralTensor.mixed_binary_schedule_exists
+#print axioms DegreeSix.GeneralTensor.mixed_binary_schedule_exists
+#check @DegreeSix.GeneralTensor.mixed_typed_schedule_exists
+#print axioms DegreeSix.GeneralTensor.mixed_typed_schedule_exists
+#check @DegreeSix.GeneralTensor.mixed_two_layer_tensor_exists
+#print axioms DegreeSix.GeneralTensor.mixed_two_layer_tensor_exists
+#check @DegreeSix.GeneralTensor.complete_mixed_residual
+#print axioms DegreeSix.GeneralTensor.complete_mixed_residual
+#check @DegreeSix.GeneralTensor.natural_two_layer_accounting
+#print axioms DegreeSix.GeneralTensor.natural_two_layer_accounting
+#check @DegreeSix.GeneralTensor.floor_tensor_bounds
+#print axioms DegreeSix.GeneralTensor.floor_tensor_bounds
+#check @DegreeSix.GeneralTensor.round_two_layer_reference
+#print axioms DegreeSix.GeneralTensor.round_two_layer_reference
+#check @DegreeSix.GeneralTensor.finite_gh_bounded_integer_reference
+#print axioms DegreeSix.GeneralTensor.finite_gh_bounded_integer_reference
+#check @DegreeSix.GeneralTensor.layer_realizable_with_forced_cell
+#print axioms DegreeSix.GeneralTensor.layer_realizable_with_forced_cell
+#check @DegreeSix.GeneralTensor.complete_layer_numerator_exists
+#print axioms DegreeSix.GeneralTensor.complete_layer_numerator_exists
+#check @DegreeSix.GeneralTensor.layer_cells_card_pos_of_realizable
+#print axioms DegreeSix.GeneralTensor.layer_cells_card_pos_of_realizable
+#check @DegreeSix.GeneralTensor.complete_layer_real_reference
+#print axioms DegreeSix.GeneralTensor.complete_layer_real_reference
+#check @DegreeSix.GeneralTensor.complete_lower_gh_layer_reference
+#print axioms DegreeSix.GeneralTensor.complete_lower_gh_layer_reference
+#check @DegreeSix.GeneralTensor.complete_upper_gh_layer_reference
+#print axioms DegreeSix.GeneralTensor.complete_upper_gh_layer_reference
+#check @DegreeSix.GeneralTensor.complete_lower_gh_two_layer_reference
+#print axioms DegreeSix.GeneralTensor.complete_lower_gh_two_layer_reference
+#check @DegreeSix.GeneralTensor.complete_both_gh_two_layer_reference
+#print axioms DegreeSix.GeneralTensor.complete_both_gh_two_layer_reference
+#check @DegreeSix.GeneralTensor.finite_gh_complete_lower_integer_reference
+#print axioms DegreeSix.GeneralTensor.finite_gh_complete_lower_integer_reference
+#check @DegreeSix.GeneralTensor.finite_gh_complete_both_integer_reference
+#print axioms DegreeSix.GeneralTensor.finite_gh_complete_both_integer_reference
+#check @DegreeSix.GeneralTensor.eventual_lower_layer_integer_support
+#print axioms DegreeSix.GeneralTensor.eventual_lower_layer_integer_support
+#check @DegreeSix.GeneralTensor.eventual_both_layer_integer_support
+#print axioms DegreeSix.GeneralTensor.eventual_both_layer_integer_support
+#check @DegreeSix.GeneralTensor.weighted_margin_gap_le_tangent
+#print axioms DegreeSix.GeneralTensor.weighted_margin_gap_le_tangent
+#check @DegreeSix.GeneralTensor.wrong_margin_tangent_gap
+#print axioms DegreeSix.GeneralTensor.wrong_margin_tangent_gap
+#check @DegreeSix.GeneralTensor.margin_bounds_force_balance
+#print axioms DegreeSix.GeneralTensor.margin_bounds_force_balance
+#check @DegreeSix.GeneralTensor.row_scalar_coordinate_lower
+#print axioms DegreeSix.GeneralTensor.row_scalar_coordinate_lower
+#check @DegreeSix.GeneralTensor.exists_uniform_tangent_step
+#print axioms DegreeSix.GeneralTensor.exists_uniform_tangent_step
+#check @DegreeSix.GeneralTensor.inverse_cube_gap_excludes_tangent
+#print axioms DegreeSix.GeneralTensor.inverse_cube_gap_excludes_tangent
+#check @DegreeSix.GeneralTensor.central_inverse_cube_margin_balance
+#print axioms DegreeSix.GeneralTensor.central_inverse_cube_margin_balance
+#check @DegreeSix.GeneralTensor.high_count_mode_swap
+#print axioms DegreeSix.GeneralTensor.high_count_mode_swap
+#check @DegreeSix.GeneralTensor.layer_fiber_count_mode_independent
+#print axioms DegreeSix.GeneralTensor.layer_fiber_count_mode_independent
+#check @DegreeSix.GeneralTensor.layer_fiber_count_label_independent
+#print axioms DegreeSix.GeneralTensor.layer_fiber_count_label_independent
+#check @DegreeSix.GeneralTensor.layer_fiber_high_formula
+#print axioms DegreeSix.GeneralTensor.layer_fiber_high_formula
+#check @DegreeSix.GeneralTensor.layer_fiber_low_formula
+#print axioms DegreeSix.GeneralTensor.layer_fiber_low_formula
+#check @DegreeSix.GeneralTensor.adjacent_layer_cells_card_pos
+#print axioms DegreeSix.GeneralTensor.adjacent_layer_cells_card_pos
+#check @DegreeSix.GeneralTensor.constant_layer_mass
+#print axioms DegreeSix.GeneralTensor.constant_layer_mass
+#check @DegreeSix.GeneralTensor.constant_layer_mass_other
+#print axioms DegreeSix.GeneralTensor.constant_layer_mass_other
+#check @DegreeSix.GeneralTensor.constant_layer_margin
+#print axioms DegreeSix.GeneralTensor.constant_layer_margin
+#check @DegreeSix.GeneralTensor.constant_layer_margin_other
+#print axioms DegreeSix.GeneralTensor.constant_layer_margin_other
+#check @DegreeSix.GeneralTensor.constant_layer_high_degree
+#print axioms DegreeSix.GeneralTensor.constant_layer_high_degree
+#check @DegreeSix.GeneralTensor.constant_layer_low_degree
+#print axioms DegreeSix.GeneralTensor.constant_layer_low_degree
+#check @DegreeSix.GeneralTensor.constant_two_layer_data
+#print axioms DegreeSix.GeneralTensor.constant_two_layer_data
+#check @DegreeSix.GeneralTensor.finite_gh_constant_integer_reference
+#print axioms DegreeSix.GeneralTensor.finite_gh_constant_integer_reference
+#check @DegreeSix.GeneralTensor.side_cell_high_count
+#print axioms DegreeSix.GeneralTensor.side_cell_high_count
+#check @DegreeSix.GeneralTensor.low_high_cell_count
+#print axioms DegreeSix.GeneralTensor.low_high_cell_count
+#check @DegreeSix.GeneralTensor.low_high_cell_exists
+#print axioms DegreeSix.GeneralTensor.low_high_cell_exists
+#check @DegreeSix.GeneralTensor.support_vertex_energy_nonnegative
+#print axioms DegreeSix.GeneralTensor.support_vertex_energy_nonnegative
+#check @DegreeSix.GeneralTensor.vertex_pair_le_support_energy
+#print axioms DegreeSix.GeneralTensor.vertex_pair_le_support_energy
+#check @DegreeSix.GeneralTensor.low_high_edge_le_layer_energy
+#print axioms DegreeSix.GeneralTensor.low_high_edge_le_layer_energy
+#check @DegreeSix.GeneralTensor.two_other_modes
+#print axioms DegreeSix.GeneralTensor.two_other_modes
+#check @DegreeSix.GeneralTensor.third_mode
+#print axioms DegreeSix.GeneralTensor.third_mode
+#check @DegreeSix.GeneralTensor.square_two_path
+#print axioms DegreeSix.GeneralTensor.square_two_path
+#check @DegreeSix.GeneralTensor.square_three_path
+#print axioms DegreeSix.GeneralTensor.square_three_path
+#check @DegreeSix.GeneralTensor.low_high_graph_diameter_three
+#print axioms DegreeSix.GeneralTensor.low_high_graph_diameter_three
+#check @DegreeSix.GeneralTensor.layer_pair_diameter_three
+#print axioms DegreeSix.GeneralTensor.layer_pair_diameter_three
+#check @DegreeSix.GeneralTensor.power_displacement_ratio_identity
+#print axioms DegreeSix.GeneralTensor.power_displacement_ratio_identity
+#check @DegreeSix.GeneralTensor.weighted_variance_one
+#print axioms DegreeSix.GeneralTensor.weighted_variance_one
+#check @DegreeSix.GeneralTensor.ratio_displacement_centered
+#print axioms DegreeSix.GeneralTensor.ratio_displacement_centered
+#check @DegreeSix.GeneralTensor.squared_displacement_of_pair_bound
+#print axioms DegreeSix.GeneralTensor.squared_displacement_of_pair_bound
+#check @DegreeSix.GeneralTensor.support_vertex_energy_ratio_eq
+#print axioms DegreeSix.GeneralTensor.support_vertex_energy_ratio_eq
+#check @DegreeSix.GeneralTensor.interior_layer_poincare
+#print axioms DegreeSix.GeneralTensor.interior_layer_poincare
+#check @DegreeSix.GeneralTensor.two_mode_same_side_cell_exists
+#print axioms DegreeSix.GeneralTensor.two_mode_same_side_cell_exists
+#check @DegreeSix.GeneralTensor.two_mode_same_side_edge
+#print axioms DegreeSix.GeneralTensor.two_mode_same_side_edge
+#check @DegreeSix.GeneralTensor.two_mode_anchor_diameter_four
+#print axioms DegreeSix.GeneralTensor.two_mode_anchor_diameter_four
+#check @DegreeSix.GeneralTensor.two_mode_layer_pair_diameter_four
+#print axioms DegreeSix.GeneralTensor.two_mode_layer_pair_diameter_four
+#check @DegreeSix.GeneralTensor.two_mode_layer_poincare
+#print axioms DegreeSix.GeneralTensor.two_mode_layer_poincare
+#check @DegreeSix.GeneralTensor.exact_layer_mem
+#print axioms DegreeSix.GeneralTensor.exact_layer_mem
+#check @DegreeSix.GeneralTensor.adjacent_layer_lower_mem
+#print axioms DegreeSix.GeneralTensor.adjacent_layer_lower_mem
+#check @DegreeSix.GeneralTensor.adjacent_layer_upper_mem
+#print axioms DegreeSix.GeneralTensor.adjacent_layer_upper_mem
+#check @DegreeSix.GeneralTensor.high_low_witnesses
+#print axioms DegreeSix.GeneralTensor.high_low_witnesses
+#check @DegreeSix.GeneralTensor.interior_exact_layer_poincare
+#print axioms DegreeSix.GeneralTensor.interior_exact_layer_poincare
+#check @DegreeSix.GeneralTensor.zero_adjacent_layer_poincare
+#print axioms DegreeSix.GeneralTensor.zero_adjacent_layer_poincare
+#check @DegreeSix.GeneralTensor.two_mode_adjacent_layer_poincare
+#print axioms DegreeSix.GeneralTensor.two_mode_adjacent_layer_poincare
+#check @DegreeSix.GeneralTensor.support_poincare_to_weighted
+#print axioms DegreeSix.GeneralTensor.support_poincare_to_weighted
+#check @DegreeSix.GeneralTensor.dominant_layer_poincare
+#print axioms DegreeSix.GeneralTensor.dominant_layer_poincare
+#check @DegreeSix.GeneralTensor.bounded_uniform_cell_active
+#print axioms DegreeSix.GeneralTensor.bounded_uniform_cell_active
+#check @DegreeSix.GeneralTensor.constant_two_layer_values
+#print axioms DegreeSix.GeneralTensor.constant_two_layer_values
+#check @DegreeSix.GeneralTensor.constant_reference_lower_activity
+#print axioms DegreeSix.GeneralTensor.constant_reference_lower_activity
+#check @DegreeSix.GeneralTensor.constant_reference_upper_activity
+#print axioms DegreeSix.GeneralTensor.constant_reference_upper_activity
+#check @DegreeSix.GeneralTensor.finite_gh_relaxed_minimum_ge_mean
+#print axioms DegreeSix.GeneralTensor.finite_gh_relaxed_minimum_ge_mean
+#check @DegreeSix.GeneralTensor.finite_gh_denominator_le_format
+#print axioms DegreeSix.GeneralTensor.finite_gh_denominator_le_format
+#check @DegreeSix.GeneralTensor.finite_gh_near_minimizer_structure_at_threshold
+#print axioms DegreeSix.GeneralTensor.finite_gh_near_minimizer_structure_at_threshold
+#check @DegreeSix.GeneralTensor.finite_gh_eventual_near_minimizers
+#print axioms DegreeSix.GeneralTensor.finite_gh_eventual_near_minimizers
+#check @DegreeSix.GeneralTensor.applies
+#print axioms DegreeSix.GeneralTensor.applies
+#check @DegreeSix.GeneralTensor.finite_gh_eventual_integer_minimizers_of_upper_bound
+#print axioms DegreeSix.GeneralTensor.finite_gh_eventual_integer_minimizers_of_upper_bound
+#check @DegreeSix.GeneralTensor.scalar_residual_identity
+#print axioms DegreeSix.GeneralTensor.scalar_residual_identity
+#check @DegreeSix.GeneralTensor.layer_margin_error_le_card
+#print axioms DegreeSix.GeneralTensor.layer_margin_error_le_card
+#check @DegreeSix.GeneralTensor.scalar_residual_abs_le_inv_q
+#print axioms DegreeSix.GeneralTensor.scalar_residual_abs_le_inv_q
+#check @DegreeSix.GeneralTensor.scalar_residual_square_le_inv_q_sq
+#print axioms DegreeSix.GeneralTensor.scalar_residual_square_le_inv_q_sq
+#check @DegreeSix.GeneralTensor.two_layer_masses_eq_of_margins
+#print axioms DegreeSix.GeneralTensor.two_layer_masses_eq_of_margins
+#check @DegreeSix.GeneralTensor.scalar_evaluate_two_layer
+#print axioms DegreeSix.GeneralTensor.scalar_evaluate_two_layer
+#check @DegreeSix.GeneralTensor.scalar_evaluate_eq_of_margins
+#print axioms DegreeSix.GeneralTensor.scalar_evaluate_eq_of_margins
+#check @DegreeSix.GeneralTensor.finite_gh_constant_scalar_maximizer
+#print axioms DegreeSix.GeneralTensor.finite_gh_constant_scalar_maximizer
+#check @DegreeSix.GeneralTensor.scalar_norm_le_reference_add_residual_bound
+#print axioms DegreeSix.GeneralTensor.scalar_norm_le_reference_add_residual_bound
+#check @DegreeSix.GeneralTensor.scalar_norm_le_reference_add_inv_cube
+#print axioms DegreeSix.GeneralTensor.scalar_norm_le_reference_add_inv_cube
+#check @DegreeSix.GeneralTensor.finite_gh_constant_rounding_norm_bound
+#print axioms DegreeSix.GeneralTensor.finite_gh_constant_rounding_norm_bound
+#check @DegreeSix.GeneralTensor.layer_format_bound_pos
+#print axioms DegreeSix.GeneralTensor.layer_format_bound_pos
+#check @DegreeSix.GeneralTensor.layer_graph_factor_pos
+#print axioms DegreeSix.GeneralTensor.layer_graph_factor_pos
+#check @DegreeSix.GeneralTensor.scalar_denominator_le_layer_format
+#print axioms DegreeSix.GeneralTensor.scalar_denominator_le_layer_format
+#check @DegreeSix.GeneralTensor.scalar_potential_positive
+#print axioms DegreeSix.GeneralTensor.scalar_potential_positive
+#check @DegreeSix.GeneralTensor.scalar_probability_floor
+#print axioms DegreeSix.GeneralTensor.scalar_probability_floor
+#check @DegreeSix.GeneralTensor.scalar_ratio_power_le_format
+#print axioms DegreeSix.GeneralTensor.scalar_ratio_power_le_format
+#check @DegreeSix.GeneralTensor.scalar_product_floor
+#print axioms DegreeSix.GeneralTensor.scalar_product_floor
+#check @DegreeSix.GeneralTensor.scalar_weighted_cell_floor
+#print axioms DegreeSix.GeneralTensor.scalar_weighted_cell_floor
+#check @DegreeSix.GeneralTensor.dominant_cells_active
+#print axioms DegreeSix.GeneralTensor.dominant_cells_active
+#check @DegreeSix.GeneralTensor.support_power_pair_energy_nonnegative
+#print axioms DegreeSix.GeneralTensor.support_power_pair_energy_nonnegative
+#check @DegreeSix.GeneralTensor.dominant_layer_poincare_uniform
+#print axioms DegreeSix.GeneralTensor.dominant_layer_poincare_uniform
+#check @DegreeSix.GeneralTensor.layer_graph_gamma_pos
+#print axioms DegreeSix.GeneralTensor.layer_graph_gamma_pos
+#check @DegreeSix.GeneralTensor.layer_graph_gamma_coefficient
+#print axioms DegreeSix.GeneralTensor.layer_graph_gamma_coefficient
+#check @DegreeSix.GeneralTensor.weighted_dominant_layer_hgraph
+#print axioms DegreeSix.GeneralTensor.weighted_dominant_layer_hgraph
+#check @DegreeSix.GeneralTensor.layer_cell_count_pos
+#print axioms DegreeSix.GeneralTensor.layer_cell_count_pos
+#check @DegreeSix.GeneralTensor.layer_graph_denominator_pos
+#print axioms DegreeSix.GeneralTensor.layer_graph_denominator_pos
+#check @DegreeSix.GeneralTensor.layer_gamma_eq_q_over_denominator
+#print axioms DegreeSix.GeneralTensor.layer_gamma_eq_q_over_denominator
+#check @DegreeSix.GeneralTensor.finite_gh_weighted_hgraph
+#print axioms DegreeSix.GeneralTensor.finite_gh_weighted_hgraph
+#check @DegreeSix.GeneralTensor.eventual_upper_threshold_mass
+#print axioms DegreeSix.GeneralTensor.eventual_upper_threshold_mass
+#check @DegreeSix.GeneralTensor.eventual_upper_threshold_cell
+#print axioms DegreeSix.GeneralTensor.eventual_upper_threshold_cell
+#check @DegreeSix.GeneralTensor.finite_gh_constant_active_reference
+#print axioms DegreeSix.GeneralTensor.finite_gh_constant_active_reference
+#check @DegreeSix.GeneralTensor.finite_gh_eventual_constant_upper_regular
+#print axioms DegreeSix.GeneralTensor.finite_gh_eventual_constant_upper_regular
+#check @DegreeSix.GeneralTensor.two_mode_zero_remainder_integer_minimum_eq
+#print axioms DegreeSix.GeneralTensor.two_mode_zero_remainder_integer_minimum_eq
+#check @DegreeSix.GeneralTensor.finite_gh_eventual_integer_upper
+#print axioms DegreeSix.GeneralTensor.finite_gh_eventual_integer_upper
+#check @DegreeSix.GeneralTensor.finite_gh_eventual_integer_minimizers
+#print axioms DegreeSix.GeneralTensor.finite_gh_eventual_integer_minimizers

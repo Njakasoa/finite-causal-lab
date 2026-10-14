@@ -1,0 +1,19 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualConstruction.lean:1542:2: error: linarith failed to find a contradiction
+q a M S D K : ℕ
+x : ℝ
+hM : 0 < M
+hS : 0 < S
+hD : M * S ≤ D
+ha : q ≤ 2 * a
+hq : 4 * D * K ≤ q
+hx : ↑a / (↑M * ↑S) - ↑K ≤ x
+hRpos : 0 < ↑M * ↑S
+hRle : ↑M * ↑S ≤ ↑D
+hDpos : 0 < ↑D
+haq : ↑q ≤ 2 * ↑a
+hqK : 4 * ↑D * ↑K ≤ ↑q
+hfirst : ↑q / (2 * ↑D) ≤ ↑a / (↑M * ↑S)
+hsecond : ↑K ≤ ↑q / (4 * ↑D)
+a✝ : x < ↑q / (4 * ↑D)
+⊢ False
+failed

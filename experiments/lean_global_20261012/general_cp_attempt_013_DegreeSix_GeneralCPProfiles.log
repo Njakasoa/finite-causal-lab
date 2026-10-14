@@ -1,0 +1,21 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPProfiles.lean:455:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if True then ?a else ?b
+in the target expression
+  (if a = a then δ t i else 0) ≤ ∑ x, if side t x = a then δ t x else 0
+
+Mode : Type u_1
+Label : Type u_2
+inst✝¹ : Fintype Mode
+inst✝ : Fintype Label
+side : Mode → Label → Fin 2
+a : Fin 2
+δ : Mode → Label → ℝ
+hn : ∀ (t : Mode) (i : Label), side t i = a → 0 ≤ δ t i
+hs : (∑ t, ∑ i, if side t i = a then δ t i else 0) = 0
+hnn : ∀ (t : Mode) (i : Label), 0 ≤ if side t i = a then δ t i else 0
+t : Mode
+i : Label
+hi : side t i = a
+hle1 : (if a = a then δ t i else 0) ≤ ∑ x, if side t x = a then δ t x else 0
+hle2 : (∑ i, if side t i = a then δ t i else 0) ≤ 0
+⊢ δ t i = 0

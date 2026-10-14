@@ -1,0 +1,14 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeLocalization.lean:248:2: error: Type mismatch: After simplification, term
+  scalar_ratio_power_le_format hm hT hrm (high t) (hh t) hz hz2 x hx t i
+ has type
+  @LE.le ℝ Real.instLE (dividePotential x (scalarPotential (high t) z) t i ^ T) (layerFormatBound m T)
+but is expected to have type
+  @LE.le ℝ Real.instLE (dividePotential x (rowScalarPotential high z) t i ^ T) (layerFormatBound m T)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeLocalization.lean:266:38: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  b ≥ 1
+  a ≥ 1
+where
+ a := ↑T
+ b := ↑r

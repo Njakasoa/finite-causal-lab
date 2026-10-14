@@ -1,0 +1,55 @@
+{
+  "date": "2026-10-13",
+  "scope": "Explicit limited correspondence for selected historical claims; source statements and hypotheses read, no full coverage inferred from keywords",
+  "registry_sha256_at_review": "05d672252b548b8ce11f3f5fad2a2267d1cbf85a4051fa5e6b90dd330befdf31",
+  "full_replay_status_at_review": "validation_018 phase1 passed; phase2 running",
+  "new_theorem_development_audit": "experiments/lean_global_20261012/attempt_338_DegreeSix_InverseCubeCausalAudit.json",
+  "entries": [
+    {
+      "id": "FCL-075",
+      "statement": "Pour chaque m>=2,T>=2,0<r<m fixés, n=mq+r, il existe une période explicite suffisante P0 telle que q^3(M_q−lambda_q) converge dans chaque classe s modulo P0 vers C_s=min_delta min_B Phi(B,delta). Les profils delta appartiennent à une liste finie bornée explicitement et possèdent une graine entière dans la classe ; B fixe les degrés limites de chaque couche. Phi=sup_(x dans U){−c delta·x/T−m x^t L_B x/(2T^2)}, où U impose une somme nulle par mode et c=lim q(z_q−1). Elle vaut c^2 delta^t(L_B|U)^dagger delta/(2m) sous condition d'image, +infini sinon. C_s est nul dans les classes d'atteinte GH et strictement positif dans les autres. Pour le succès optimisé s_q=M_q^(-T), les déficits relatif et absolu, multipliés respectivement par q^4 et q^(T+4), convergent vers T C_s dans les classes obstructives.",
+      "hypotheses": "m,T,r sont fixés avant q ; norme multilinéaire lT et cellules entières non négatives avec multiplicité. EC, ES et EL imposent la structure aux minimiseurs globaux et bornent leurs profils. Aucune connexité initiale n'est supposée. La période n'est pas minimale et une limite unique sans restriction de classe n'est pas affirmée. UN encodeur et UN transducteur servent toutes préparations et politiques adaptatives, action avant observation, m états persistants, temps externe, aucune graine persistante extérieure ; probabilités optimisées réelles et approximants rationnels.",
+      "original_claim_sha256_canonical_json": "1bd02d3ad2cade00cc539cfe656886d4b2f73408425d4c14ad7880ff77e3072c",
+      "coverage_status": "D6_TENSOR_SPECIALIZATION_ONLY",
+      "compiled_or_pending_replay_theorems": [
+        "DegreeSix.Tensor.d6_integer_minimum_gap_limit",
+        "DegreeSix.Tensor.d6_inverse_cube_full_class_limits",
+        "DegreeSix.Tensor.d6_inverse_cube_global_convergence"
+      ],
+      "remaining_scope": "All m,T,r and their periods remain outside the hard-coded Fin16, three-mode development; equality with operational success and arbitrary seeded tester reduction are open."
+    },
+    {
+      "id": "FCL-218",
+      "statement": "D6 : la constante asymptotique IG pour m16,T3,r10,q≡7mod45 est algébrique de degré exactement6 ; rationalité universelle réfutée et borne FD atteinte.",
+      "hypotheses": "Contrat uniforme IG/CP, paramètres fixes, q→infini dans la classe ; toutes les marges de chaque couche conservées. Dépend des théorèmes analytiques IG, CP et PB.",
+      "original_claim_sha256_canonical_json": "c4d947844a5b37533b43ceaf23549f024363c2065cf639bef6d20a1b819a0b4c",
+      "coverage_status": "D6_TENSOR_CORE_AND_INVERSE_CUBE_CONSEQUENCES",
+      "compiled_or_pending_replay_theorems": [
+        "DegreeSix.Tensor.d6_actual_minimum_degree_six_limit",
+        "DegreeSix.Tensor.d6_integer_minimum_gap_global_convergence",
+        "DegreeSix.Tensor.d6_inverse_cube_full_class_limits"
+      ],
+      "remaining_scope": "The operational bridge, claims about all IG instances and full field/rationality consequences require separate theorems."
+    },
+    {
+      "id": "FCL-036",
+      "statement": "Avec une graine commune persistante extérieure indépendante de la préparation, le succès robuste optimal vaut min(1,m/n) pour tout T. Si la préparation est choisie après révélation de la graine, la valeur redevient le succès privé s_*.",
+      "hypotheses": "Ordres min_i E_theta et E_theta min_i explicitement séparés ; graine accessible à E et Q, non comptée dans m, donc autre classe de ressources.",
+      "original_claim_sha256_canonical_json": "e4f2cf2d29598ca48990687240fa4f77ee5ddac3c2be688bc00cefbcb3d7a3cf",
+      "coverage_status": "DISTINCT_EXTERNAL_COMMON_SEED_RESOURCE_CLASS",
+      "compiled_or_pending_replay_theorems": [],
+      "remaining_scope": "This claim offers a persistent shared seed to encoder and simulator outside the memory budget. The current Machine model does not offer that resource. Do not confuse this with the independent private seed of the tester."
+    },
+    {
+      "id": "FCL-247",
+      "statement": "Trois contre-exemples finis rationnels réfutent des transpositions affaiblies : seules marginales dans le lemme des répliques, fixation uniforme de graine depuis une garantie moyennée, et exclusion des noyaux stochastiques depuis la non-réalisabilité par cartes déterministes.",
+      "hypotheses": "Exemples finis explicitement définis, probabilités rationnelles exactes ; entropies dyadiques en bits. Aucun des lemmes publics correctement énoncés n’est réfuté. Aucun théorème gaussien, Coulomb ou de stabilité global importé.",
+      "original_claim_sha256_canonical_json": "cf3178f6c1487e7f1f2e6d0470e5e613bb9b6c8c4aefd437ee4f1578d16399d2",
+      "coverage_status": "EXACT_ARCHIVED_COUNTEREXAMPLES_NOT_LEAN_FORMALIZED",
+      "compiled_or_pending_replay_theorems": [],
+      "remaining_scope": "A bound uniform over every deterministic tester can be averaged by convexity; a labelwise averaged guarantee does not provide one seed working simultaneously for all labels. The three archived finite counterexamples still require their own Lean statements and proofs."
+    }
+  ],
+  "all_262_claims_formalized": false,
+  "goal_complete": false
+}

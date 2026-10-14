@@ -1,0 +1,95 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:17:4: error: Type mismatch
+  ContinuousLinearMap.proj (coordinate e r) ∘SL ?m.60
+has type
+  ?m.40 →SL[?m.39] ?m.27 (coordinate e r)
+but is expected to have type
+  Potential →L[ℝ] ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:19:0: error: Not a definitional equality: the left-hand side
+  (cellProjection e) p r
+is not definitionally equal to the right-hand side
+  p r (coordinate e r)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:20:49: error: Type mismatch
+  rfl
+has type
+  ?m.6 = ?m.6
+but is expected to have type
+  (cellProjection e) p r = p r (coordinate e r)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:34:51: error: Type mismatch
+  hp r (coordinate e r)
+has type
+  0 < p r (coordinate e r)
+but is expected to have type
+  0 < (cellProjection e) p r
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:55:2: error: Type mismatch: After simplification, term
+  HasFDerivAt.fun_sum fun e x => he e
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Potential Pi.normedAddCommGroup.toAddCommGroup
+    Pi.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (fun y => ∑ i, A i * (powerProduct cubeExponent ∘ ⇑(cellProjection i)) y)
+    (∑ i, A i • powerFirst cubeExponent ((cellProjection i) p) ∘SL cellProjection i) p
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Potential Pi.addCommGroup
+    (Pi.Function.module (Fin 3) ℝ (Labels → ℝ)) Pi.topologicalSpace ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (probabilityObjective A)
+    (∑ e,
+      A e •
+        ((ContinuousLinearMap.compL ℝ Potential EdgePoint ℝ).flip (cellProjection e))
+          (powerFirst cubeExponent ((cellProjection e) p)))
+    p
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:67:2: error: Type mismatch: After simplification, term
+  HasFDerivAt.fun_sum fun e x => he e
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Potential Pi.normedAddCommGroup.toAddCommGroup
+    Pi.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace (Potential →L[ℝ] ℝ)
+    ContinuousLinearMap.toNormedAddCommGroup.toAddCommGroup ContinuousLinearMap.toNormedSpace.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (fun y => ∑ i, (A i • ⇑(pullOne (cellProjection i)) ∘ powerFirst cubeExponent ∘ ⇑(cellProjection i)) y)
+    (∑ i, A i • pullOne (cellProjection i) ∘SL powerSecond cubeExponent ((cellProjection i) p) ∘SL cellProjection i) p
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Potential Pi.addCommGroup
+    (Pi.Function.module (Fin 3) ℝ (Labels → ℝ)) Pi.topologicalSpace (Potential →L[ℝ] ℝ) ContinuousLinearMap.addCommGroup
+    ContinuousLinearMap.module ContinuousLinearMap.topologicalSpace (probabilityFirst A)
+    (∑ e,
+      A e •
+        ((ContinuousLinearMap.compL ℝ Potential (EdgePoint →L[ℝ] ℝ) (Potential →L[ℝ] ℝ))
+              (pullOne (cellProjection e)) ∘SL
+            (ContinuousLinearMap.compL ℝ Potential EdgePoint (EdgePoint →L[ℝ] ℝ)).flip (cellProjection e))
+          (powerSecond cubeExponent ((cellProjection e) p)))
+    p
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:83:2: error: Type mismatch: After simplification, term
+  HasFDerivAt.fun_sum fun e x => he e
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Potential Pi.normedAddCommGroup.toAddCommGroup
+    Pi.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace (Potential →L[ℝ] Potential →L[ℝ] ℝ)
+    ContinuousLinearMap.toNormedAddCommGroup.toAddCommGroup ContinuousLinearMap.toNormedSpace.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (fun y => ∑ i, (A i • ⇑(pullTwo (cellProjection i)) ∘ powerSecond cubeExponent ∘ ⇑(cellProjection i)) y)
+    (∑ i, A i • pullTwo (cellProjection i) ∘SL powerThird cubeExponent ((cellProjection i) p) ∘SL cellProjection i) p
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Potential Pi.addCommGroup
+    (Pi.Function.module (Fin 3) ℝ (Labels → ℝ)) Pi.topologicalSpace (Potential →L[ℝ] Potential →L[ℝ] ℝ)
+    ContinuousLinearMap.addCommGroup ContinuousLinearMap.module ContinuousLinearMap.topologicalSpace
+    (probabilitySecond A)
+    (∑ e,
+      A e •
+        ((ContinuousLinearMap.compL ℝ Potential (EdgePoint →L[ℝ] EdgePoint →L[ℝ] ℝ) (Potential →L[ℝ] Potential →L[ℝ] ℝ))
+              (pullTwo (cellProjection e)) ∘SL
+            (ContinuousLinearMap.compL ℝ Potential EdgePoint (EdgePoint →L[ℝ] EdgePoint →L[ℝ] ℝ)).flip
+              (cellProjection e))
+          (powerThird cubeExponent ((cellProjection e) p)))
+    p
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:100:31: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:100:61: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:94:8: error: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:113:30: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:113:60: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorProbabilityCalculus.lean:107:8: error: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit

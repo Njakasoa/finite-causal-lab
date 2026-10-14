@@ -1,0 +1,43 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositivePowerProduct.lean:31:52: error: typeclass instance problem is stuck
+  TopologicalSpace (?m.36 i)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `TopologicalSpace` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositivePowerProduct.lean:61:2: error: unsolved goals
+case e'_12
+α p : EdgePoint
+hp : p ∈ positiveOrthant
+hd : ∀ (i : Fin 3), HasFDerivAt (fun x => x i ^ α i) ((α i * p i ^ (α i - 1)) • ContinuousLinearMap.proj i) p
+h :
+  HasFDerivAt (((fun x => x 0 ^ α 0) * fun x => x 1 ^ α 1) * fun x => x 2 ^ α 2)
+    (((fun x => x 0 ^ α 0) * fun x => x 1 ^ α 1) p • (α 2 * p 2 ^ (α 2 - 1)) • ContinuousLinearMap.proj 2 +
+      p 2 ^ α 2 •
+        (p 0 ^ α 0 • (α 1 * p 1 ^ (α 1 - 1)) • ContinuousLinearMap.proj 1 +
+          p 1 ^ α 1 • (α 0 * p 0 ^ (α 0 - 1)) • ContinuousLinearMap.proj 0))
+    p
+e_4✝ : Pi.addCommGroup = Pi.normedAddCommGroup.toAddCommGroup
+he✝¹ : Pi.Function.module (Fin 3) ℝ ℝ = Pi.normedSpace.toModule
+e_6✝ : Pi.topologicalSpace = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+e_8✝ : Real.instAddCommGroup = Real.normedCommRing.toCommRing.toAddCommGroup
+he✝ : Semiring.toModule = (NormedAlgebra.toNormedSpace ℝ).toModule
+z : EdgePoint
+⊢ α 0 * p 0 ^ exponentStep α 0 0 * p 1 ^ exponentStep α 0 1 * p 2 ^ exponentStep α 0 2 * z 0 +
+        α 1 * p 0 ^ exponentStep α 1 0 * p 1 ^ exponentStep α 1 1 * p 2 ^ exponentStep α 1 2 * z 1 +
+      α 2 * p 0 ^ exponentStep α 2 0 * p 1 ^ exponentStep α 2 1 * p 2 ^ exponentStep α 2 2 * z 2 =
+    α 0 * z 0 * p 0 ^ α 0 * p 1 ^ α 1 * p 2 ^ α 2 * (p 0)⁻¹ + α 1 * z 1 * p 0 ^ α 0 * p 1 ^ α 1 * p 2 ^ α 2 * (p 1)⁻¹ +
+      α 2 * z 2 * p 0 ^ α 0 * p 1 ^ α 1 * p 2 ^ α 2 * (p 2)⁻¹
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositivePowerProduct.lean:62:36: warning: This simp argument is unused:
+  power_product_step α hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [powerFirst, edgeProjection, powerProduct, Fin.sum_univ_three, Fin.prod_univ_three,
+    Real.rpow_sub_one (ne_of_gt (hp 0)), Real.rpow_sub_one (ne_of_gt (hp 1)), Real.rpow_sub_one (ne_of_gt (hp 2))]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

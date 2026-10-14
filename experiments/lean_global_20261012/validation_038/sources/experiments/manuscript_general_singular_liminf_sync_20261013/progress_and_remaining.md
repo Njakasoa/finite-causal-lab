@@ -1,0 +1,7 @@
+# Préparation et travaux restants
+
+La source de départ 0.11 et son certificat sont épinglés par empreinte. Le contrôle en lecture seule des anciens fichiers a trouvé 20 manuscrits 0.2–0.11 intacts, 25 artefacts du certificat 0.11, 33 artefacts gelés du certificat 0.10, et 104 identifiants Lean sans doublon. Les scripts Python ont été lus syntaxiquement sans lancer leur entrée principale. Les dix nouveaux noms désignent des théorèmes publics présents dans leurs modules source ; leur présence dans l'audit G036 sera vérifiée par `prepare.py` seulement après acceptation.
+
+Le certificat G036 accepté compte 395 modules, 2538 déclarations auditées dont 82 nouvelles et 14 modules fraîchement recompilés. Le source final 0.12 est produit dans `manuscripts/degree_six/main_v0_12.tex` depuis la base 0.11 ; ses compteurs viennent du certificat, ses blocs protégés restent 14/13/15 et ses noms Lean sont 104 anciens plus dix nouveaux. La préparation 001, la compilation TeX échouée 001 et les compilations réussies 002 et 003 sont conservées. L'essai 003 final intègre la précision sur `high` et le facteur de `Graph_B`; il produit 31 pages. La revue visuelle et la comparaison des avertissements avec 0.11 figurent dans `internal_review.md`.
+
+Reste : exécuter le vérificateur local, puis transmettre au root les empreintes, le nombre de pages et les limites exactes pour son audit global. Le root garde le registre et `STATE.md`. Aucun texte historique ou ancien lot n'est modifié.

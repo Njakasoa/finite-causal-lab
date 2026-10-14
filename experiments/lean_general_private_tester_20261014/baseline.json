@@ -1,0 +1,72 @@
+{
+  "audit_method": "Read-only SHA-256 comparison against G042 source_sha256 and the prior final_integrity maps; no predecessor --check command or Lean compilation was run.",
+  "base_commit": "bc21ff368d744a3890b8d0074ed60391d2708aed",
+  "compile_script": {
+    "byte_identical": true,
+    "copy": "experiments/lean_general_private_tester_20261014/compile.py",
+    "sha256": "5d50e61b746e86f4caffaec7518e183650aa2446ce0fd4b2b4e378a0b98df2ac",
+    "source": "experiments/lean_general_causal_robustness_20261014/compile.py"
+  },
+  "date": "2026-10-14",
+  "g042": {
+    "audited_declarations": 3066,
+    "compiled_modules": 478,
+    "elapsed_seconds": 43.939450450008735,
+    "frozen_source_inputs": 1986,
+    "frozen_source_inventory_verified": true,
+    "generation_checks": 49,
+    "historical_files_preserved": 4976,
+    "new_audited_declarations": 70,
+    "new_compiled_definitions": 22,
+    "pinned_dependencies": 9,
+    "status": "PASS_LEAN_GENERAL_CAUSAL_ROBUSTNESS",
+    "verification_path": "experiments/lean_global_20261012/validation_042/verification.json",
+    "verification_sha256": "559898e8ddbf0cb70623566ce58970d1a28dc382118defaa7f4e444d8bcc862f"
+  },
+  "immutable": true,
+  "preserved_artifacts": {
+    "g042_and_previous_integration_baseline_untouched": true,
+    "g042_archives_notes_reviews_verified_by_source_inventory": 1986,
+    "goal_registry_state_manuscript_untouched": true,
+    "historical_files": 4976,
+    "manuscript_pdf_pages": 43,
+    "manuscript_v0_18": {
+      "manuscripts/degree_six/main_v0_18.pdf": "4824cc3071d1c275ce5dc1ef3d84dd80e8561223b871646a151df862e903ded4",
+      "manuscripts/degree_six/main_v0_18.tex": "eab4398c4aa66826c74e4e406b06db6a4c7dc6911b2b214e75dac2363988f735"
+    }
+  },
+  "previous_final_integrity": {
+    "integration_baseline_sha256": {
+      "experiments/lean_general_causal_robustness_20261014/integration_baseline/README.md": "b7398e79a8800a515c826f1bf11dd7c776f17db9028f1bcea50989845945cba3",
+      "experiments/lean_general_causal_robustness_20261014/integration_baseline/RESEARCH_QUESTION.md": "6c8a9efd12165c13a896a5dc3fe58ce0b55ad62d773c0a37a49b2a0a1493bd09",
+      "experiments/lean_general_causal_robustness_20261014/integration_baseline/STATE.md": "45ad06762f4aafa5b108e3932aa35d600a88faf9bcf0b750910774c2ea707fb6",
+      "experiments/lean_general_causal_robustness_20261014/integration_baseline/formal/degree_six/README.md": "9ae6c794c3635d6cf5f9985508725827f395c539e1a8b12ee8cdd00aab7f0b87",
+      "experiments/lean_general_causal_robustness_20261014/integration_baseline/manuscripts/degree_six/README.md": "01331735ff3fe7fc8e6c4c868ab8f0ddcbc5e002c6766aa2fda9d571c3dc058e"
+    },
+    "integration_baseline_verified": true,
+    "path": "experiments/lean_general_causal_robustness_20261014/final_integrity.json",
+    "post_validation_artifacts_verified": 73,
+    "registry_claims": 262,
+    "registry_formal_verifications": 44,
+    "registry_sha256": "b78b42089697f18f22db674cefd1da5c8b87a404d0766e49ce733548e82e0952",
+    "session_notes": "experiments/lean_general_causal_robustness_20261014/notes/session.md",
+    "session_notes_sha256": "5a39805c5964ccc9a6f0781172b7e229c5288656f8eb60c209bdcde6e252ad45",
+    "sha256": "377c935522448cc5ba0a835eb0ca090774b62326f31fa374f27f9b001dcd8807",
+    "state_documents_sha256": {
+      "README.md": "4814253abfe98c67cae9de5a6766a54288dceb221da6bdddb2e984731a6fd7cc",
+      "RESEARCH_QUESTION.md": "74ffc3e7c2d35a58f197cfb25f6e0d5fc3297d9dd7ba32fc9b433d8f8e62b466",
+      "STATE.md": "3841c72ee84aa5aa8b21cc42ae31752fa459820c55895b5a4e6328425293f2e6",
+      "formal/degree_six/README.md": "be91628110cbb280349ec8c4c85e9596aec439c29b4e5d2fc01e0907a2cce36f",
+      "manuscripts/degree_six/README.md": "01331735ff3fe7fc8e6c4c868ab8f0ddcbc5e002c6766aa2fda9d571c3dc058e"
+    },
+    "status": "PASS_GENERAL_CAUSAL_ROBUSTNESS_FINALIZATION"
+  },
+  "registry_before": {
+    "claims": 262,
+    "formal_verifications": 44,
+    "path": "reports/claims.json",
+    "sha256": "b78b42089697f18f22db674cefd1da5c8b87a404d0766e49ce733548e82e0952",
+    "snapshot_file": "experiments/lean_general_private_tester_20261014/registry_before.json"
+  },
+  "status": "PASS_PRIVATE_TESTER_BASELINE_READY"
+}

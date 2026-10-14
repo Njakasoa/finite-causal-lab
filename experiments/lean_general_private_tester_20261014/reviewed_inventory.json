@@ -1,0 +1,321 @@
+{
+  "status": "ROOT_ACCEPTED_COMPILED_G043_INVENTORY",
+  "proof_modules": [
+    "GeneralCausalPolicyFactorization",
+    "GeneralCausalTableRealization",
+    "GeneralCausalTableProduct",
+    "FiniteMeasureDistribution",
+    "FiniteDistributionMeasure",
+    "GeneralCausalMeasurableTester",
+    "GeneralCausalMeasurableMinimax",
+    "GeneralCausalRobustTerminal"
+  ],
+  "public_declarations": 71,
+  "counts": {
+    "GeneralCausalPolicyFactorization": 9,
+    "GeneralCausalTableRealization": 19,
+    "GeneralCausalTableProduct": 10,
+    "FiniteMeasureDistribution": 4,
+    "FiniteDistributionMeasure": 4,
+    "GeneralCausalMeasurableTester": 9,
+    "GeneralCausalMeasurableMinimax": 11,
+    "GeneralCausalRobustTerminal": 5
+  },
+  "declarations": [
+    "DegreeSix.GeneralCausal.realizationWeight_zero",
+    "DegreeSix.GeneralCausal.realizationWeight_snoc",
+    "DegreeSix.GeneralCausal.environmentWeight_zero",
+    "DegreeSix.GeneralCausal.environmentWeight_snoc",
+    "DegreeSix.GeneralCausal.realizationWeight_nonnegative",
+    "DegreeSix.GeneralCausal.environmentWeight_nonnegative",
+    "DegreeSix.GeneralCausal.prefixLaw_factorization",
+    "DegreeSix.GeneralCausal.transcriptLaw_factorization",
+    "DegreeSix.GeneralCausal.preparationLaw_factorization",
+    "DegreeSix.GeneralCausal.historyPrefix_snoc_castSucc",
+    "DegreeSix.GeneralCausal.historyPrefix_snoc_last",
+    "DegreeSix.GeneralCausal.tableCompatible_zero",
+    "DegreeSix.GeneralCausal.tableCompatible_snoc",
+    "DegreeSix.GeneralCausal.compatibleWeight_zero",
+    "DegreeSix.GeneralCausal.compatibleWeight_snoc",
+    "DegreeSix.GeneralCausal.compatibleWeight_nonnegative",
+    "DegreeSix.GeneralCausal.compatibleActionWeight_nonnegative",
+    "DegreeSix.GeneralCausal.compatibleActionWeight_le",
+    "DegreeSix.GeneralCausal.compatibleActionWeight_sum",
+    "DegreeSix.GeneralCausal.compatibleWeight_mul_policyFromTables",
+    "DegreeSix.GeneralCausal.realizationWeight_policyFromTables",
+    "DegreeSix.GeneralCausal.realizationWeight_deterministic_eq_indicator",
+    "DegreeSix.GeneralCausal.mixedPrefixLaw_factorization",
+    "DegreeSix.GeneralCausal.prefixLaw_policyFromTables",
+    "DegreeSix.GeneralCausal.mixedTranscriptLaw_factorization",
+    "DegreeSix.GeneralCausal.transcriptLaw_policyFromTables",
+    "DegreeSix.GeneralCausal.mixedPreparationLaw_factorization",
+    "DegreeSix.GeneralCausal.preparationLaw_policyFromTables",
+    "DegreeSix.GeneralCausal.finite_product_coordinate_sum",
+    "DegreeSix.GeneralCausal.finite_product_cylinder",
+    "DegreeSix.GeneralCausal.table_product_distribution_weight",
+    "DegreeSix.GeneralCausal.table_product_cylinder",
+    "DegreeSix.GeneralCausal.visitedDecisionNode_injective",
+    "DegreeSix.GeneralCausal.realizationWeight_eq_product",
+    "DegreeSix.GeneralCausal.compatibleWeight_tableProductDistribution",
+    "DegreeSix.GeneralCausal.prefixLaw_eq_tableProductMixture",
+    "DegreeSix.GeneralCausal.transcriptLaw_eq_tableProductMixture",
+    "DegreeSix.GeneralCausal.preparationLaw_eq_tableProductMixture",
+    "DegreeSix.CausalMeasure.finite_law_comp_integrable",
+    "DegreeSix.CausalMeasure.integral_finite_law_eq_mixture",
+    "DegreeSix.CausalMeasure.integrated_finite_law_mixture",
+    "DegreeSix.CausalMeasure.integrated_finite_law_bounds",
+    "DegreeSix.CausalMeasure.distributionMeasure_singleton",
+    "DegreeSix.CausalMeasure.distributionMeasure_real_singleton",
+    "DegreeSix.CausalMeasure.finitePushforward_distributionMeasure",
+    "DegreeSix.CausalMeasure.integratedFiniteLaw_distributionMeasure",
+    "DegreeSix.GeneralCausal.measurable_tester_table_measurable",
+    "DegreeSix.GeneralCausal.measurable_seed_prefix_integrable",
+    "DegreeSix.GeneralCausal.measurable_seed_prefix_eq_behavioral",
+    "DegreeSix.GeneralCausal.measurable_seed_transcript_eq_behavioral",
+    "DegreeSix.GeneralCausal.measurable_seed_transcript_is_prefix_marginal",
+    "DegreeSix.GeneralCausal.measurable_seed_preparation_eq_behavioral",
+    "DegreeSix.GeneralCausal.measurable_seed_preparation_is_mixture",
+    "DegreeSix.GeneralCausal.exists_measurable_seed_common_policy",
+    "DegreeSix.GeneralCausal.measurable_seed_preparation_error_le_worst",
+    "DegreeSix.GeneralCausal.measurable_seed_table_identity_preparation",
+    "DegreeSix.GeneralCausal.behavioral_measurable_seed_case_error",
+    "DegreeSix.GeneralCausal.measurable_seed_case_error_eq_behavioral",
+    "DegreeSix.GeneralCausal.measurable_seed_error_values_eq_behavioral",
+    "DegreeSix.GeneralCausal.measurable_seed_worst_case_eq_preparation",
+    "DegreeSix.GeneralCausal.measurable_seed_worst_case_eq_point",
+    "DegreeSix.GeneralCausal.measurable_seed_worst_case_bounds",
+    "DegreeSix.GeneralCausal.measurable_seed_minimax_eq_preparation",
+    "DegreeSix.GeneralCausal.measurable_seed_minimax_eq_point",
+    "DegreeSix.GeneralCausal.measurable_seed_minimax_spectral_formula",
+    "DegreeSix.GeneralCausal.measurable_seed_minimax_attained",
+    "DegreeSix.GeneralCausal.exists_rational_machine_near_robust_optimum",
+    "DegreeSix.GeneralCausal.spectral_failure_le_measurable_budget_error",
+    "DegreeSix.GeneralCausal.robust_rational_budget_minimax_spectral_formula",
+    "DegreeSix.GeneralCausal.robust_rational_budget_minimax_eq_real_budget",
+    "DegreeSix.GeneralCausal.robust_rational_budget_minimax_eq_rational_exact"
+  ],
+  "sources_sha256": {
+    "formal/degree_six/DegreeSix/GeneralCausalPolicyFactorization.lean": "f4cf395e935d02b7845f7c02bf3fd5c01f504bd015291ddd849e77f9876d6294",
+    "formal/degree_six/DegreeSix/GeneralCausalTableRealization.lean": "5a165f10a70a6733a254245cc3cee5e20b2c949a9d2c14aa984bd34d169d5f62",
+    "formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean": "6d91d28eb43c6973b8899ac265b1a705fdde02494264ff14e83d474e227d47b9",
+    "formal/degree_six/DegreeSix/FiniteMeasureDistribution.lean": "232417a40c025dcb8f143179ee8d3b0abd5864f9330761c989623aeb6138a396",
+    "formal/degree_six/DegreeSix/FiniteDistributionMeasure.lean": "7707faec6a97cd44976f69ee6aae0970f06e03a8aaad42984339f3dfa360badf",
+    "formal/degree_six/DegreeSix/GeneralCausalMeasurableTester.lean": "3b5466c1302cbce934e212ae4313672c908b719643f46ecb53359e769b2e3805",
+    "formal/degree_six/DegreeSix/GeneralCausalMeasurableMinimax.lean": "51faa5de42358110c5c24f1ea78ed355503aa3ad6ff8fc3a4cfccd2caf3e53a7",
+    "formal/degree_six/DegreeSix/GeneralCausalRobustTerminal.lean": "a837f4a9a820dfea0387eb1e272f1f576bc3043e68441b3c8e685b9d7e9511d5"
+  },
+  "clean_compile_records": {
+    "GeneralCausalPolicyFactorization": {
+      "path": "experiments/lean_general_private_tester_20261014/table_sol_attempt_1791941579579013483_DegreeSix_GeneralCausalPolicyFactorization.json",
+      "sha256": "e2821efd4475564678bf0416bcf24a528c11f4c10a72b782636a57eee87b2645"
+    },
+    "GeneralCausalTableRealization": {
+      "path": "experiments/lean_general_private_tester_20261014/table_sol_attempt_1791941921974525441_DegreeSix_GeneralCausalTableRealization.json",
+      "sha256": "0b5971c2a255fc84813cfa8a1ee5f3546006ca1f08da6db1fc884bbace05bfd5"
+    },
+    "GeneralCausalTableProduct": {
+      "path": "experiments/lean_general_private_tester_20261014/product_recovery_attempt_1791942500526114149_DegreeSix_GeneralCausalTableProduct.json",
+      "sha256": "2ac6b3cd7138e2dc21afd4250d3e510b4c4c3a79a2ee376494c2372794138a7a"
+    },
+    "FiniteMeasureDistribution": {
+      "path": "experiments/lean_general_private_tester_20261014/root_attempt_1791941841689359268_DegreeSix_FiniteMeasureDistribution.json",
+      "sha256": "0ecaac426449c5343388bed4a087a32e53f0fc0cf52fcadac13b6900888e1847"
+    },
+    "FiniteDistributionMeasure": {
+      "path": "experiments/lean_general_private_tester_20261014/table_sol_attempt_1791942405518983804_DegreeSix_FiniteDistributionMeasure.json",
+      "sha256": "b71a203698ffab25195f87f9610feb243bb12ab285f5bb83ed5bf5cefe2b5ece"
+    },
+    "GeneralCausalMeasurableTester": {
+      "path": "experiments/lean_general_private_tester_20261014/root_attempt_1791942538826505516_DegreeSix_GeneralCausalMeasurableTester.json",
+      "sha256": "a257f17e7b950c79749ea6816d64ec2177ad2b38c88536eaa45e3fa3f7bd46f1"
+    },
+    "GeneralCausalMeasurableMinimax": {
+      "path": "experiments/lean_general_private_tester_20261014/table_sol_attempt_1791942841764131414_DegreeSix_GeneralCausalMeasurableMinimax.json",
+      "sha256": "5f32d7491d3d571d1ee47c7ffb1f2317ad4eb8ebf2f54e42585139aa397bdd56"
+    },
+    "GeneralCausalRobustTerminal": {
+      "path": "experiments/lean_general_private_tester_20261014/product_recovery_attempt_1791942891520089056_DegreeSix_GeneralCausalRobustTerminal.json",
+      "sha256": "7fd3448feb855bf93ad92b59d104ad09fbd40c775480ac79a82122eb6fa22b35"
+    }
+  },
+  "compiled_non_theorem_declarations": 36,
+  "non_theorem_counts_by_module": {
+    "GeneralCausalPolicyFactorization": 4,
+    "GeneralCausalTableRealization": 8,
+    "GeneralCausalTableProduct": 5,
+    "FiniteMeasureDistribution": 2,
+    "FiniteDistributionMeasure": 2,
+    "GeneralCausalMeasurableTester": 6,
+    "GeneralCausalMeasurableMinimax": 7,
+    "GeneralCausalRobustTerminal": 2
+  },
+  "explicit_non_theorem_declarations": {
+    "GeneralCausalPolicyFactorization": [
+      {
+        "kind": "def",
+        "name": "realizationWeight"
+      },
+      {
+        "kind": "def",
+        "name": "environmentWeight"
+      },
+      {
+        "kind": "def",
+        "name": "environmentTranscriptWeight"
+      },
+      {
+        "kind": "def",
+        "name": "environmentPreparationWeight"
+      }
+    ],
+    "GeneralCausalTableRealization": [
+      {
+        "kind": "def",
+        "name": "historyPrefix"
+      },
+      {
+        "kind": "def",
+        "name": "tableCompatible"
+      },
+      {
+        "kind": "def",
+        "name": "compatibleWeight"
+      },
+      {
+        "kind": "def",
+        "name": "compatibleActionWeight"
+      },
+      {
+        "kind": "def",
+        "name": "policyFromTables"
+      },
+      {
+        "kind": "def",
+        "name": "mixedPrefixLaw"
+      },
+      {
+        "kind": "def",
+        "name": "mixedTranscriptLaw"
+      },
+      {
+        "kind": "def",
+        "name": "mixedPreparationLaw"
+      }
+    ],
+    "GeneralCausalTableProduct": [
+      {
+        "kind": "def",
+        "name": "finiteProductDistribution"
+      },
+      {
+        "kind": "abbrev",
+        "name": "DecisionNode"
+      },
+      {
+        "kind": "def",
+        "name": "tableFunctionEquiv"
+      },
+      {
+        "kind": "def",
+        "name": "tableProductDistribution"
+      },
+      {
+        "kind": "def",
+        "name": "visitedDecisionNode"
+      }
+    ],
+    "FiniteMeasureDistribution": [
+      {
+        "kind": "def",
+        "name": "finitePushforward"
+      },
+      {
+        "kind": "def",
+        "name": "integratedFiniteLaw"
+      }
+    ],
+    "FiniteDistributionMeasure": [
+      {
+        "kind": "def",
+        "name": "distributionMeasure"
+      },
+      {
+        "kind": "instance",
+        "name": "distributionMeasure_isProbabilityMeasure"
+      }
+    ],
+    "GeneralCausalMeasurableTester": [
+      {
+        "kind": "structure",
+        "name": "MeasurableTester"
+      },
+      {
+        "kind": "def",
+        "name": "measurableSeedTableLaw"
+      },
+      {
+        "kind": "def",
+        "name": "measurableSeedPolicy"
+      },
+      {
+        "kind": "def",
+        "name": "measurableSeedPrefixLaw"
+      },
+      {
+        "kind": "def",
+        "name": "measurableSeedTranscriptLaw"
+      },
+      {
+        "kind": "def",
+        "name": "measurableSeedPreparationLaw"
+      }
+    ],
+    "GeneralCausalMeasurableMinimax": [
+      {
+        "kind": "structure",
+        "name": "MeasurableSeedCase"
+      },
+      {
+        "kind": "def",
+        "name": "measurableSeedError"
+      },
+      {
+        "kind": "def",
+        "name": "measurableSeedCaseError"
+      },
+      {
+        "kind": "def",
+        "name": "measurableSeedWorstCaseError"
+      },
+      {
+        "kind": "def",
+        "name": "measurableSeedMinimaxError"
+      },
+      {
+        "kind": "def",
+        "name": "tableIdentityTester"
+      },
+      {
+        "kind": "def",
+        "name": "behavioralMeasurableSeedCase"
+      }
+    ],
+    "GeneralCausalRobustTerminal": [
+      {
+        "kind": "abbrev",
+        "name": "RationalStateBudgetMachine"
+      },
+      {
+        "kind": "def",
+        "name": "robustRationalBudgetMinimaxError"
+      }
+    ]
+  },
+  "total_explicit_theorems_and_non_theorem_declarations": 107,
+  "expected_global_modules": 487,
+  "expected_global_audited_declarations": 3137,
+  "expected_fresh_modules": 9,
+  "goal_complete": false,
+  "novelty_established": false,
+  "external_publication": false
+}

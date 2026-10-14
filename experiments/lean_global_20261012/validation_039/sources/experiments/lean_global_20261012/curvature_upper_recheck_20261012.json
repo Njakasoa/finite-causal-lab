@@ -1,0 +1,394 @@
+{
+  "status": "PASS_TARGETED_CURVATURE_INTEGER_NORM_UPPER_RECHECK",
+  "scope": "Targeted recompilation of two unchanged proof modules and their 57-declaration axiom audit; not a new full replay or scientific milestone",
+  "prior_full_verification": "experiments/lean_global_20261012/validation_013/verification.json",
+  "prior_full_verification_sha256": "12bbec1489b7280d9003dcd0ae850f0198376f349a31afe9ae25452da1a93814",
+  "frozen_inputs_checked_unchanged": 221,
+  "builds": [
+    {
+      "module": "DegreeSix.TensorGlobalCurvature",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/TensorGlobalCurvature.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorGlobalCurvature.lean"
+      ],
+      "cwd": "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six",
+      "returncode": 0,
+      "elapsed_seconds": 14.893279879999682,
+      "timeout_seconds": 540,
+      "lean_threads": 2,
+      "source_sha256": "ce0eec52cc3385914600a5ea3903b1b820a8a49aa470f5a09de0151a7ded75e9",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "attempt_record": "experiments/lean_global_20261012/attempt_255_DegreeSix_TensorGlobalCurvature.json",
+      "log": "experiments/lean_global_20261012/attempt_255_DegreeSix_TensorGlobalCurvature.log"
+    },
+    {
+      "module": "DegreeSix.TensorIntegerNormUpper",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/TensorIntegerNormUpper.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorIntegerNormUpper.lean"
+      ],
+      "cwd": "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six",
+      "returncode": 0,
+      "elapsed_seconds": 3.3442518039992137,
+      "timeout_seconds": 540,
+      "lean_threads": 2,
+      "source_sha256": "fbff9b4e184f82298d39e1b334e276c4da48e3552e5b272ef2914fcc557b331c",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "attempt_record": "experiments/lean_global_20261012/attempt_256_DegreeSix_TensorIntegerNormUpper.json",
+      "log": "experiments/lean_global_20261012/attempt_256_DegreeSix_TensorIntegerNormUpper.log"
+    },
+    {
+      "module": "DegreeSix.GlobalCurvatureAudit",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-T4000000",
+        "-o",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/.lake/build/lib/lean/DegreeSix/GlobalCurvatureAudit.olean",
+        "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GlobalCurvatureAudit.lean"
+      ],
+      "cwd": "/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six",
+      "returncode": 0,
+      "elapsed_seconds": 2.993459076000363,
+      "timeout_seconds": 540,
+      "lean_threads": 2,
+      "source_sha256": "ca38667a31308e8c443e1c70254ce13e4742d8743e0b515334d9813d5776ab47",
+      "log_sha256": "9bb815e1102cfe4a2551c2a0d69a344e44aa8a677a7e4ba1f43807e65a016c04",
+      "attempt_record": "experiments/lean_global_20261012/attempt_257_DegreeSix_GlobalCurvatureAudit.json",
+      "log": "experiments/lean_global_20261012/attempt_257_DegreeSix_GlobalCurvatureAudit.log"
+    }
+  ],
+  "axiom_audit": {
+    "DegreeSix.Tensor.cube_difference_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.quantitative_three_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.high_indicator_binary": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.high_indicator_low_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.high_indicator_high_six": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.allowed_high_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.central_cell_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.binary_pair_completion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.edge_energy_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.central_graph_energy_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.edge_energy_le_graph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.pair01_le_graph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.pair12_le_graph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.pair20_le_graph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.cross_pair_le_graph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.any_pair_le_graph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.normalized_reference_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.normalized_reference_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.scalar_denominator_le_thirty_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.normalized_reference_cube_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.reference_ratio_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.scalar_parameter_small_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.normalized_reference_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.normalized_reference_product_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.weighted_variance_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.centered_vertex_graph_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.centered_graph_coercivity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.squared_displacement_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.ratio_displacement_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.unit_cube_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.reference_displacement_graph_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.amgm_defect_nonnegative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.amgm_defect_edge_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.weighted_defect_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.weighted_margin_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.amgm_tangent_ratio_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.amgm_tangent_displacement_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.weighted_central_cell_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.weighted_global_defect_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.global_curvature_closed_domain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.global_curvature_manuscript_constant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.weighted_central_layers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.weighted_central_margin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.central_second_layer_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.evaluate_central_reference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.normalized_reference_cube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.stationary_central_margin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.stationary_central_coefficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.central_tangent_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.central_residual_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.quadratic_envelope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.bounded_quadratic_envelope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.norm_le_curved_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.merged_central_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.central_norm_gap_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.integer_gap_constant_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DegreeSix.Tensor.integer_norm_gap_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "allowed_logical_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "curvature_hypotheses": [
+    "A: Fin16^3 -> R, all cells nonnegative",
+    "a >= 0; every central cell A(e) >= a",
+    "1 <= t <= 7/6",
+    "Three independent nonnegative vectors p(r,i), with sum_i p(r,i)^3 = 1 for each r; zero coordinates allowed"
+  ],
+  "curvature_denominator": 14155776,
+  "manuscript_curvature_denominator": 83165184,
+  "integer_norm_gap_hypotheses": [
+    "q is a natural number",
+    "q >= 7200"
+  ],
+  "integer_norm_gap_statement": "0 <= integerMinimum(q) - relaxedMinimum(q) <= 26488523603312640000/q^3",
+  "integer_minimum_domain": "Natural cells on Fin16^3 with total mass 16q+10",
+  "relaxed_minimum_domain": "Real nonnegative cells, same total mass, all one-index margins integral",
+  "congruence_required": false,
+  "registry_sha256_unchanged": "543a5387215d3cccac78830c545ac88d0f1e696feec4d0e69d67ec90ebca87fc",
+  "new_scientific_claims": 0,
+  "new_formal_declarations": 0,
+  "full_tensor_norm_asymptotic_formalized": false,
+  "goal_complete": false,
+  "remaining_obligations": [
+    "Taylor and Hessian estimates for positive central limits and control of singular limits",
+    "compactness extraction, exact limiting profile feasibility and full recovery",
+    "full-class asymptotic limit, causal reduction and remaining historical claims"
+  ],
+  "external_publication": false,
+  "commit_created": false
+}

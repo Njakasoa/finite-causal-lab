@@ -1,0 +1,1044 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalVarianceCounterexample.lean:48:45: error: unsolved goals
+case «0»
+⊢ 1 +
+      (↑(if Nat.testBit 3 1 = true then 1 else 0) +
+        (↑(if Nat.testBit 3 2 = true then 1 else 0) +
+          (↑(if Nat.testBit 3 3 = true then 1 else 0) + ↑(if Nat.testBit 3 4 = true then 1 else 0)))) =
+    2
+
+case «1»
+⊢ 1 +
+      (↑(if Nat.testBit 5 1 = true then 1 else 0) +
+        (↑(if Nat.testBit 5 2 = true then 1 else 0) +
+          (↑(if Nat.testBit 5 3 = true then 1 else 0) + ↑(if Nat.testBit 5 4 = true then 1 else 0)))) =
+    2
+
+case «2»
+⊢ ↑(if Nat.testBit 6 1 = true then 1 else 0) +
+      (↑(if Nat.testBit 6 2 = true then 1 else 0) +
+        (↑(if Nat.testBit 6 3 = true then 1 else 0) + ↑(if Nat.testBit 6 4 = true then 1 else 0))) =
+    2
+
+case «3»
+⊢ 1 +
+      (↑(if Nat.testBit 9 1 = true then 1 else 0) +
+        (↑(if Nat.testBit 9 2 = true then 1 else 0) +
+          (↑(if Nat.testBit 9 3 = true then 1 else 0) + ↑(if Nat.testBit 9 4 = true then 1 else 0)))) =
+    2
+
+case «4»
+⊢ ↑(if Nat.testBit 10 1 = true then 1 else 0) +
+      (↑(if Nat.testBit 10 2 = true then 1 else 0) +
+        (↑(if Nat.testBit 10 3 = true then 1 else 0) + ↑(if Nat.testBit 10 4 = true then 1 else 0))) =
+    2
+
+case «5»
+⊢ ↑(if Nat.testBit 12 1 = true then 1 else 0) +
+      (↑(if Nat.testBit 12 2 = true then 1 else 0) +
+        (↑(if Nat.testBit 12 3 = true then 1 else 0) + ↑(if Nat.testBit 12 4 = true then 1 else 0))) =
+    2
+
+case «6»
+⊢ 1 +
+      (↑(if Nat.testBit 17 1 = true then 1 else 0) +
+        (↑(if Nat.testBit 17 2 = true then 1 else 0) +
+          (↑(if Nat.testBit 17 3 = true then 1 else 0) + ↑(if Nat.testBit 17 4 = true then 1 else 0)))) =
+    2
+
+case «7»
+⊢ ↑(if Nat.testBit 18 1 = true then 1 else 0) +
+      (↑(if Nat.testBit 18 2 = true then 1 else 0) +
+        (↑(if Nat.testBit 18 3 = true then 1 else 0) + ↑(if Nat.testBit 18 4 = true then 1 else 0))) =
+    2
+
+case «8»
+⊢ ↑(if Nat.testBit 20 1 = true then 1 else 0) +
+      (↑(if Nat.testBit 20 2 = true then 1 else 0) +
+        (↑(if Nat.testBit 20 3 = true then 1 else 0) + ↑(if Nat.testBit 20 4 = true then 1 else 0))) =
+    2
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalVarianceCounterexample.lean:52:62: error: unsolved goals
+case «1»
+⊢ 1 / 10 * ↑↑(if Nat.testBit 3 1 = true then 1 else 0) +
+      (1 / 15 * ↑↑(if Nat.testBit 5 1 = true then 1 else 0) +
+        (1 / 30 * ↑↑(if Nat.testBit 6 1 = true then 1 else 0) +
+          (1 / 10 * ↑↑(if Nat.testBit 9 1 = true then 1 else 0) +
+            (2 / 15 * ↑↑(if Nat.testBit 10 1 = true then 1 else 0) +
+              (1 / 6 * ↑↑(if Nat.testBit 12 1 = true then 1 else 0) +
+                (2 / 15 * ↑↑(if Nat.testBit 17 1 = true then 1 else 0) +
+                  2 / 15 * ↑↑(if Nat.testBit 18 1 = true then 1 else 0))))))) =
+    2 / 5
+
+case «2»
+⊢ 1 / 10 * ↑↑(if Nat.testBit 3 2 = true then 1 else 0) +
+      (1 / 15 * ↑↑(if Nat.testBit 5 2 = true then 1 else 0) +
+        (1 / 30 * ↑↑(if Nat.testBit 6 2 = true then 1 else 0) +
+          (1 / 10 * ↑↑(if Nat.testBit 9 2 = true then 1 else 0) +
+            (2 / 15 * ↑↑(if Nat.testBit 10 2 = true then 1 else 0) +
+              (1 / 6 * ↑↑(if Nat.testBit 12 2 = true then 1 else 0) +
+                (2 / 15 * ↑↑(if Nat.testBit 17 2 = true then 1 else 0) +
+                  (2 / 15 * ↑↑(if Nat.testBit 18 2 = true then 1 else 0) +
+                    2 / 15 * ↑↑(if Nat.testBit 20 2 = true then 1 else 0)))))))) =
+    2 / 5
+
+case «3»
+⊢ 1 / 10 * ↑↑(if Nat.testBit 3 3 = true then 1 else 0) +
+      (1 / 15 * ↑↑(if Nat.testBit 5 3 = true then 1 else 0) +
+        (1 / 30 * ↑↑(if Nat.testBit 6 3 = true then 1 else 0) +
+          (1 / 10 * ↑↑(if Nat.testBit 9 3 = true then 1 else 0) +
+            (2 / 15 * ↑↑(if Nat.testBit 10 3 = true then 1 else 0) +
+              (1 / 6 * ↑↑(if Nat.testBit 12 3 = true then 1 else 0) +
+                (2 / 15 * ↑↑(if Nat.testBit 17 3 = true then 1 else 0) +
+                  2 / 15 * ↑↑(if Nat.testBit 18 3 = true then 1 else 0))))))) =
+    2 / 5
+
+case «4»
+⊢ 1 / 10 * ↑↑(if Nat.testBit 3 4 = true then 1 else 0) +
+      (1 / 15 * ↑↑(if Nat.testBit 5 4 = true then 1 else 0) +
+        (1 / 30 * ↑↑(if Nat.testBit 6 4 = true then 1 else 0) +
+          (1 / 10 * ↑↑(if Nat.testBit 9 4 = true then 1 else 0) +
+            (2 / 15 * ↑↑(if Nat.testBit 10 4 = true then 1 else 0) +
+              (1 / 6 * ↑↑(if Nat.testBit 12 4 = true then 1 else 0) +
+                (2 / 15 * ↑↑(if Nat.testBit 17 4 = true then 1 else 0) +
+                  (2 / 15 * ↑↑(if Nat.testBit 18 4 = true then 1 else 0) +
+                    2 / 15 * ↑↑(if Nat.testBit 20 4 = true then 1 else 0)))))))) =
+    2 / 5
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalVarianceCounterexample.lean:56:56: error: unsolved goals
+⊢ 1 / 10 * (1 + (↑↑(if Nat.testBit 3 1 = true then 1 else 0) + ↑↑(if Nat.testBit 3 2 = true then 1 else 0))) +
+      (1 / 15 * (1 + (↑↑(if Nat.testBit 5 1 = true then 1 else 0) + ↑↑(if Nat.testBit 5 2 = true then 1 else 0))) +
+        (1 / 30 * (↑↑(if Nat.testBit 6 1 = true then 1 else 0) + ↑↑(if Nat.testBit 6 2 = true then 1 else 0)) +
+          (1 / 10 * (1 + (↑↑(if Nat.testBit 9 1 = true then 1 else 0) + ↑↑(if Nat.testBit 9 2 = true then 1 else 0))) +
+            (2 / 15 * (↑↑(if Nat.testBit 10 1 = true then 1 else 0) + ↑↑(if Nat.testBit 10 2 = true then 1 else 0)) +
+              (1 / 6 * (↑↑(if Nat.testBit 12 1 = true then 1 else 0) + ↑↑(if Nat.testBit 12 2 = true then 1 else 0)) +
+                (2 / 15 *
+                    (1 +
+                      (↑↑(if Nat.testBit 17 1 = true then 1 else 0) + ↑↑(if Nat.testBit 17 2 = true then 1 else 0))) +
+                  (2 / 15 *
+                      (↑↑(if Nat.testBit 18 1 = true then 1 else 0) + ↑↑(if Nat.testBit 18 2 = true then 1 else 0)) +
+                    2 / 15 * ↑↑(if Nat.testBit 20 2 = true then 1 else 0)))))))) =
+    6 / 5
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalVarianceCounterexample.lean:60:60: error: unsolved goals
+⊢ 1 / 10 * (1 + (↑↑(if Nat.testBit 3 1 = true then 1 else 0) + ↑↑(if Nat.testBit 3 2 = true then 1 else 0))) ^ 2 +
+      (1 / 15 * (1 + (↑↑(if Nat.testBit 5 1 = true then 1 else 0) + ↑↑(if Nat.testBit 5 2 = true then 1 else 0))) ^ 2 +
+        (1 / 30 * (↑↑(if Nat.testBit 6 1 = true then 1 else 0) + ↑↑(if Nat.testBit 6 2 = true then 1 else 0)) ^ 2 +
+          (1 / 10 *
+              (1 + (↑↑(if Nat.testBit 9 1 = true then 1 else 0) + ↑↑(if Nat.testBit 9 2 = true then 1 else 0))) ^ 2 +
+            (2 / 15 *
+                (↑↑(if Nat.testBit 10 1 = true then 1 else 0) + ↑↑(if Nat.testBit 10 2 = true then 1 else 0)) ^ 2 +
+              (1 / 6 *
+                  (↑↑(if Nat.testBit 12 1 = true then 1 else 0) + ↑↑(if Nat.testBit 12 2 = true then 1 else 0)) ^ 2 +
+                (2 / 15 *
+                    (1 +
+                        (↑↑(if Nat.testBit 17 1 = true then 1 else 0) + ↑↑(if Nat.testBit 17 2 = true then 1 else 0))) ^
+                      2 +
+                  (2 / 15 *
+                      (↑↑(if Nat.testBit 18 1 = true then 1 else 0) + ↑↑(if Nat.testBit 18 2 = true then 1 else 0)) ^
+                        2 +
+                    2 / 15 * ↑↑(if Nat.testBit 20 2 = true then 1 else 0) ^ 2))))))) =
+    8 / 5
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalVarianceCounterexample.lean:64:67: error: unsolved goals
+⊢ 1 / 10 *
+        (1 + (↑↑(if Nat.testBit 3 1 = true then 1 else 0) + ↑↑(if Nat.testBit 3 2 = true then 1 else 0)) - 6 / 5) ^ 2 +
+      (1 / 15 *
+          (1 + (↑↑(if Nat.testBit 5 1 = true then 1 else 0) + ↑↑(if Nat.testBit 5 2 = true then 1 else 0)) - 6 / 5) ^
+            2 +
+        (1 / 30 *
+            (↑↑(if Nat.testBit 6 1 = true then 1 else 0) + ↑↑(if Nat.testBit 6 2 = true then 1 else 0) - 6 / 5) ^ 2 +
+          (1 / 10 *
+              (1 + (↑↑(if Nat.testBit 9 1 = true then 1 else 0) + ↑↑(if Nat.testBit 9 2 = true then 1 else 0)) -
+                  6 / 5) ^
+                2 +
+            (2 / 15 *
+                (↑↑(if Nat.testBit 10 1 = true then 1 else 0) + ↑↑(if Nat.testBit 10 2 = true then 1 else 0) - 6 / 5) ^
+                  2 +
+              (1 / 6 *
+                  (↑↑(if Nat.testBit 12 1 = true then 1 else 0) + ↑↑(if Nat.testBit 12 2 = true then 1 else 0) -
+                      6 / 5) ^
+                    2 +
+                (2 / 15 *
+                    (1 + (↑↑(if Nat.testBit 17 1 = true then 1 else 0) + ↑↑(if Nat.testBit 17 2 = true then 1 else 0)) -
+                        6 / 5) ^
+                      2 +
+                  (2 / 15 *
+                      (↑↑(if Nat.testBit 18 1 = true then 1 else 0) + ↑↑(if Nat.testBit 18 2 = true then 1 else 0) -
+                          6 / 5) ^
+                        2 +
+                    2 / 15 * (↑↑(if Nat.testBit 20 2 = true then 1 else 0) - 6 / 5) ^ 2))))))) =
+    4 / 25
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalVarianceCounterexample.lean:69:35: error: unsolved goals
+case «0»
+⊢ 2 -
+        (1 / 10 *
+            (2 / 5 +
+              ((2 * ↑↑(if Nat.testBit 3 1 = true then 1 else 0) - 1) * (2 / 5) +
+                ((2 * ↑↑(if Nat.testBit 3 2 = true then 1 else 0) - 1) * (2 / 5) +
+                  (-((2 * ↑↑(if Nat.testBit 3 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                    -((2 * ↑↑(if Nat.testBit 3 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+          (1 / 15 *
+              (2 / 5 +
+                ((2 * ↑↑(if Nat.testBit 5 1 = true then 1 else 0) - 1) * (2 / 5) +
+                  ((2 * ↑↑(if Nat.testBit 5 2 = true then 1 else 0) - 1) * (2 / 5) +
+                    (-((2 * ↑↑(if Nat.testBit 5 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                      -((2 * ↑↑(if Nat.testBit 5 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+            (-(1 / 30 *
+                  (-(2 / 5) +
+                    ((2 * ↑↑(if Nat.testBit 6 1 = true then 1 else 0) - 1) * (2 / 5) +
+                      ((2 * ↑↑(if Nat.testBit 6 2 = true then 1 else 0) - 1) * (2 / 5) +
+                        (-((2 * ↑↑(if Nat.testBit 6 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                          -((2 * ↑↑(if Nat.testBit 6 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+              (1 / 10 *
+                  (2 / 5 +
+                    ((2 * ↑↑(if Nat.testBit 9 1 = true then 1 else 0) - 1) * (2 / 5) +
+                      ((2 * ↑↑(if Nat.testBit 9 2 = true then 1 else 0) - 1) * (2 / 5) +
+                        (-((2 * ↑↑(if Nat.testBit 9 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                          -((2 * ↑↑(if Nat.testBit 9 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                (-(2 / 15 *
+                      (-(2 / 5) +
+                        ((2 * ↑↑(if Nat.testBit 10 1 = true then 1 else 0) - 1) * (2 / 5) +
+                          ((2 * ↑↑(if Nat.testBit 10 2 = true then 1 else 0) - 1) * (2 / 5) +
+                            (-((2 * ↑↑(if Nat.testBit 10 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                              -((2 * ↑↑(if Nat.testBit 10 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                  (-(1 / 6 *
+                        (-(2 / 5) +
+                          ((2 * ↑↑(if Nat.testBit 12 1 = true then 1 else 0) - 1) * (2 / 5) +
+                            ((2 * ↑↑(if Nat.testBit 12 2 = true then 1 else 0) - 1) * (2 / 5) +
+                              (-((2 * ↑↑(if Nat.testBit 12 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                -((2 * ↑↑(if Nat.testBit 12 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                    (2 / 15 *
+                        (2 / 5 +
+                          ((2 * ↑↑(if Nat.testBit 17 1 = true then 1 else 0) - 1) * (2 / 5) +
+                            ((2 * ↑↑(if Nat.testBit 17 2 = true then 1 else 0) - 1) * (2 / 5) +
+                              (-((2 * ↑↑(if Nat.testBit 17 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                -((2 * ↑↑(if Nat.testBit 17 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                      (-(2 / 15 *
+                            (-(2 / 5) +
+                              ((2 * ↑↑(if Nat.testBit 18 1 = true then 1 else 0) - 1) * (2 / 5) +
+                                ((2 * ↑↑(if Nat.testBit 18 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                  (-((2 * ↑↑(if Nat.testBit 18 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                    -((2 * ↑↑(if Nat.testBit 18 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                        -(2 / 15 *
+                            (-(2 / 5) +
+                              (-(2 / 5) +
+                                ((2 * ↑↑(if Nat.testBit 20 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                  (3 / 5 +
+                                    -((2 * ↑↑(if Nat.testBit 20 4 = true then 1 else 0) - 1) * (3 / 5))))))))))))))) -
+      134 / 75 =
+    -(2 / 15)
+
+case «1»
+⊢ 2 -
+        (1 / 10 * (2 * ↑↑(if Nat.testBit 3 1 = true then 1 else 0) - 1) *
+            (2 / 5 +
+              ((2 * ↑↑(if Nat.testBit 3 1 = true then 1 else 0) - 1) * (2 / 5) +
+                ((2 * ↑↑(if Nat.testBit 3 2 = true then 1 else 0) - 1) * (2 / 5) +
+                  (-((2 * ↑↑(if Nat.testBit 3 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                    -((2 * ↑↑(if Nat.testBit 3 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+          (1 / 15 * (2 * ↑↑(if Nat.testBit 5 1 = true then 1 else 0) - 1) *
+              (2 / 5 +
+                ((2 * ↑↑(if Nat.testBit 5 1 = true then 1 else 0) - 1) * (2 / 5) +
+                  ((2 * ↑↑(if Nat.testBit 5 2 = true then 1 else 0) - 1) * (2 / 5) +
+                    (-((2 * ↑↑(if Nat.testBit 5 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                      -((2 * ↑↑(if Nat.testBit 5 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+            (1 / 30 * (2 * ↑↑(if Nat.testBit 6 1 = true then 1 else 0) - 1) *
+                (-(2 / 5) +
+                  ((2 * ↑↑(if Nat.testBit 6 1 = true then 1 else 0) - 1) * (2 / 5) +
+                    ((2 * ↑↑(if Nat.testBit 6 2 = true then 1 else 0) - 1) * (2 / 5) +
+                      (-((2 * ↑↑(if Nat.testBit 6 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                        -((2 * ↑↑(if Nat.testBit 6 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+              (1 / 10 * (2 * ↑↑(if Nat.testBit 9 1 = true then 1 else 0) - 1) *
+                  (2 / 5 +
+                    ((2 * ↑↑(if Nat.testBit 9 1 = true then 1 else 0) - 1) * (2 / 5) +
+                      ((2 * ↑↑(if Nat.testBit 9 2 = true then 1 else 0) - 1) * (2 / 5) +
+                        (-((2 * ↑↑(if Nat.testBit 9 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                          -((2 * ↑↑(if Nat.testBit 9 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                (2 / 15 * (2 * ↑↑(if Nat.testBit 10 1 = true then 1 else 0) - 1) *
+                    (-(2 / 5) +
+                      ((2 * ↑↑(if Nat.testBit 10 1 = true then 1 else 0) - 1) * (2 / 5) +
+                        ((2 * ↑↑(if Nat.testBit 10 2 = true then 1 else 0) - 1) * (2 / 5) +
+                          (-((2 * ↑↑(if Nat.testBit 10 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                            -((2 * ↑↑(if Nat.testBit 10 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                  (1 / 6 * (2 * ↑↑(if Nat.testBit 12 1 = true then 1 else 0) - 1) *
+                      (-(2 / 5) +
+                        ((2 * ↑↑(if Nat.testBit 12 1 = true then 1 else 0) - 1) * (2 / 5) +
+                          ((2 * ↑↑(if Nat.testBit 12 2 = true then 1 else 0) - 1) * (2 / 5) +
+                            (-((2 * ↑↑(if Nat.testBit 12 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                              -((2 * ↑↑(if Nat.testBit 12 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                    (2 / 15 * (2 * ↑↑(if Nat.testBit 17 1 = true then 1 else 0) - 1) *
+                        (2 / 5 +
+                          ((2 * ↑↑(if Nat.testBit 17 1 = true then 1 else 0) - 1) * (2 / 5) +
+                            ((2 * ↑↑(if Nat.testBit 17 2 = true then 1 else 0) - 1) * (2 / 5) +
+                              (-((2 * ↑↑(if Nat.testBit 17 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                -((2 * ↑↑(if Nat.testBit 17 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                      (2 / 15 * (2 * ↑↑(if Nat.testBit 18 1 = true then 1 else 0) - 1) *
+                          (-(2 / 5) +
+                            ((2 * ↑↑(if Nat.testBit 18 1 = true then 1 else 0) - 1) * (2 / 5) +
+                              ((2 * ↑↑(if Nat.testBit 18 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                (-((2 * ↑↑(if Nat.testBit 18 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                  -((2 * ↑↑(if Nat.testBit 18 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                        -(2 / 15 *
+                            (-(2 / 5) +
+                              (-(2 / 5) +
+                                ((2 * ↑↑(if Nat.testBit 20 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                  (3 / 5 +
+                                    -((2 * ↑↑(if Nat.testBit 20 4 = true then 1 else 0) - 1) * (3 / 5))))))))))))))) -
+      134 / 75 =
+    0
+
+case «2»
+⊢ 2 -
+        (1 / 10 * (2 * ↑↑(if Nat.testBit 3 2 = true then 1 else 0) - 1) *
+            (2 / 5 +
+              ((2 * ↑↑(if Nat.testBit 3 1 = true then 1 else 0) - 1) * (2 / 5) +
+                ((2 * ↑↑(if Nat.testBit 3 2 = true then 1 else 0) - 1) * (2 / 5) +
+                  (-((2 * ↑↑(if Nat.testBit 3 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                    -((2 * ↑↑(if Nat.testBit 3 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+          (1 / 15 * (2 * ↑↑(if Nat.testBit 5 2 = true then 1 else 0) - 1) *
+              (2 / 5 +
+                ((2 * ↑↑(if Nat.testBit 5 1 = true then 1 else 0) - 1) * (2 / 5) +
+                  ((2 * ↑↑(if Nat.testBit 5 2 = true then 1 else 0) - 1) * (2 / 5) +
+                    (-((2 * ↑↑(if Nat.testBit 5 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                      -((2 * ↑↑(if Nat.testBit 5 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+            (1 / 30 * (2 * ↑↑(if Nat.testBit 6 2 = true then 1 else 0) - 1) *
+                (-(2 / 5) +
+                  ((2 * ↑↑(if Nat.testBit 6 1 = true then 1 else 0) - 1) * (2 / 5) +
+                    ((2 * ↑↑(if Nat.testBit 6 2 = true then 1 else 0) - 1) * (2 / 5) +
+                      (-((2 * ↑↑(if Nat.testBit 6 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                        -((2 * ↑↑(if Nat.testBit 6 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+              (1 / 10 * (2 * ↑↑(if Nat.testBit 9 2 = true then 1 else 0) - 1) *
+                  (2 / 5 +
+                    ((2 * ↑↑(if Nat.testBit 9 1 = true then 1 else 0) - 1) * (2 / 5) +
+                      ((2 * ↑↑(if Nat.testBit 9 2 = true then 1 else 0) - 1) * (2 / 5) +
+                        (-((2 * ↑↑(if Nat.testBit 9 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                          -((2 * ↑↑(if Nat.testBit 9 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                (2 / 15 * (2 * ↑↑(if Nat.testBit 10 2 = true then 1 else 0) - 1) *
+                    (-(2 / 5) +
+                      ((2 * ↑↑(if Nat.testBit 10 1 = true then 1 else 0) - 1) * (2 / 5) +
+                        ((2 * ↑↑(if Nat.testBit 10 2 = true then 1 else 0) - 1) * (2 / 5) +
+                          (-((2 * ↑↑(if Nat.testBit 10 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                            -((2 * ↑↑(if Nat.testBit 10 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                  (1 / 6 * (2 * ↑↑(if Nat.testBit 12 2 = true then 1 else 0) - 1) *
+                      (-(2 / 5) +
+                        ((2 * ↑↑(if Nat.testBit 12 1 = true then 1 else 0) - 1) * (2 / 5) +
+                          ((2 * ↑↑(if Nat.testBit 12 2 = true then 1 else 0) - 1) * (2 / 5) +
+                            (-((2 * ↑↑(if Nat.testBit 12 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                              -((2 * ↑↑(if Nat.testBit 12 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                    (2 / 15 * (2 * ↑↑(if Nat.testBit 17 2 = true then 1 else 0) - 1) *
+                        (2 / 5 +
+                          ((2 * ↑↑(if Nat.testBit 17 1 = true then 1 else 0) - 1) * (2 / 5) +
+                            ((2 * ↑↑(if Nat.testBit 17 2 = true then 1 else 0) - 1) * (2 / 5) +
+                              (-((2 * ↑↑(if Nat.testBit 17 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                -((2 * ↑↑(if Nat.testBit 17 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                      (2 / 15 * (2 * ↑↑(if Nat.testBit 18 2 = true then 1 else 0) - 1) *
+                          (-(2 / 5) +
+                            ((2 * ↑↑(if Nat.testBit 18 1 = true then 1 else 0) - 1) * (2 / 5) +
+                              ((2 * ↑↑(if Nat.testBit 18 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                (-((2 * ↑↑(if Nat.testBit 18 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                  -((2 * ↑↑(if Nat.testBit 18 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                        2 / 15 * (2 * ↑↑(if Nat.testBit 20 2 = true then 1 else 0) - 1) *
+                          (-(2 / 5) +
+                            (-(2 / 5) +
+                              ((2 * ↑↑(if Nat.testBit 20 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                (3 / 5 +
+                                  -((2 * ↑↑(if Nat.testBit 20 4 = true then 1 else 0) - 1) * (3 / 5)))))))))))))) -
+      134 / 75 =
+    2 / 15
+
+case «3»
+⊢ -3 -
+        (1 / 10 * (2 * ↑↑(if Nat.testBit 3 3 = true then 1 else 0) - 1) *
+            (2 / 5 +
+              ((2 * ↑↑(if Nat.testBit 3 1 = true then 1 else 0) - 1) * (2 / 5) +
+                ((2 * ↑↑(if Nat.testBit 3 2 = true then 1 else 0) - 1) * (2 / 5) +
+                  (-((2 * ↑↑(if Nat.testBit 3 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                    -((2 * ↑↑(if Nat.testBit 3 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+          (1 / 15 * (2 * ↑↑(if Nat.testBit 5 3 = true then 1 else 0) - 1) *
+              (2 / 5 +
+                ((2 * ↑↑(if Nat.testBit 5 1 = true then 1 else 0) - 1) * (2 / 5) +
+                  ((2 * ↑↑(if Nat.testBit 5 2 = true then 1 else 0) - 1) * (2 / 5) +
+                    (-((2 * ↑↑(if Nat.testBit 5 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                      -((2 * ↑↑(if Nat.testBit 5 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+            (1 / 30 * (2 * ↑↑(if Nat.testBit 6 3 = true then 1 else 0) - 1) *
+                (-(2 / 5) +
+                  ((2 * ↑↑(if Nat.testBit 6 1 = true then 1 else 0) - 1) * (2 / 5) +
+                    ((2 * ↑↑(if Nat.testBit 6 2 = true then 1 else 0) - 1) * (2 / 5) +
+                      (-((2 * ↑↑(if Nat.testBit 6 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                        -((2 * ↑↑(if Nat.testBit 6 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+              (1 / 10 * (2 * ↑↑(if Nat.testBit 9 3 = true then 1 else 0) - 1) *
+                  (2 / 5 +
+                    ((2 * ↑↑(if Nat.testBit 9 1 = true then 1 else 0) - 1) * (2 / 5) +
+                      ((2 * ↑↑(if Nat.testBit 9 2 = true then 1 else 0) - 1) * (2 / 5) +
+                        (-((2 * ↑↑(if Nat.testBit 9 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                          -((2 * ↑↑(if Nat.testBit 9 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                (2 / 15 * (2 * ↑↑(if Nat.testBit 10 3 = true then 1 else 0) - 1) *
+                    (-(2 / 5) +
+                      ((2 * ↑↑(if Nat.testBit 10 1 = true then 1 else 0) - 1) * (2 / 5) +
+                        ((2 * ↑↑(if Nat.testBit 10 2 = true then 1 else 0) - 1) * (2 / 5) +
+                          (-((2 * ↑↑(if Nat.testBit 10 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                            -((2 * ↑↑(if Nat.testBit 10 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                  (1 / 6 * (2 * ↑↑(if Nat.testBit 12 3 = true then 1 else 0) - 1) *
+                      (-(2 / 5) +
+                        ((2 * ↑↑(if Nat.testBit 12 1 = true then 1 else 0) - 1) * (2 / 5) +
+                          ((2 * ↑↑(if Nat.testBit 12 2 = true then 1 else 0) - 1) * (2 / 5) +
+                            (-((2 * ↑↑(if Nat.testBit 12 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                              -((2 * ↑↑(if Nat.testBit 12 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                    (2 / 15 * (2 * ↑↑(if Nat.testBit 17 3 = true then 1 else 0) - 1) *
+                        (2 / 5 +
+                          ((2 * ↑↑(if Nat.testBit 17 1 = true then 1 else 0) - 1) * (2 / 5) +
+                            ((2 * ↑↑(if Nat.testBit 17 2 = true then 1 else 0) - 1) * (2 / 5) +
+                              (-((2 * ↑↑(if Nat.testBit 17 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                -((2 * ↑↑(if Nat.testBit 17 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                      (2 / 15 * (2 * ↑↑(if Nat.testBit 18 3 = true then 1 else 0) - 1) *
+                          (-(2 / 5) +
+                            ((2 * ↑↑(if Nat.testBit 18 1 = true then 1 else 0) - 1) * (2 / 5) +
+                              ((2 * ↑↑(if Nat.testBit 18 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                (-((2 * ↑↑(if Nat.testBit 18 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                  -((2 * ↑↑(if Nat.testBit 18 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                        -(2 / 15 *
+                            (-(2 / 5) +
+                              (-(2 / 5) +
+                                ((2 * ↑↑(if Nat.testBit 20 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                  (3 / 5 +
+                                    -((2 * ↑↑(if Nat.testBit 20 4 = true then 1 else 0) - 1) * (3 / 5))))))))))))))) +
+      67 / 25 =
+    0
+
+case «4»
+⊢ -3 -
+        (1 / 10 * (2 * ↑↑(if Nat.testBit 3 4 = true then 1 else 0) - 1) *
+            (2 / 5 +
+              ((2 * ↑↑(if Nat.testBit 3 1 = true then 1 else 0) - 1) * (2 / 5) +
+                ((2 * ↑↑(if Nat.testBit 3 2 = true then 1 else 0) - 1) * (2 / 5) +
+                  (-((2 * ↑↑(if Nat.testBit 3 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                    -((2 * ↑↑(if Nat.testBit 3 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+          (1 / 15 * (2 * ↑↑(if Nat.testBit 5 4 = true then 1 else 0) - 1) *
+              (2 / 5 +
+                ((2 * ↑↑(if Nat.testBit 5 1 = true then 1 else 0) - 1) * (2 / 5) +
+                  ((2 * ↑↑(if Nat.testBit 5 2 = true then 1 else 0) - 1) * (2 / 5) +
+                    (-((2 * ↑↑(if Nat.testBit 5 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                      -((2 * ↑↑(if Nat.testBit 5 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+            (1 / 30 * (2 * ↑↑(if Nat.testBit 6 4 = true then 1 else 0) - 1) *
+                (-(2 / 5) +
+                  ((2 * ↑↑(if Nat.testBit 6 1 = true then 1 else 0) - 1) * (2 / 5) +
+                    ((2 * ↑↑(if Nat.testBit 6 2 = true then 1 else 0) - 1) * (2 / 5) +
+                      (-((2 * ↑↑(if Nat.testBit 6 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                        -((2 * ↑↑(if Nat.testBit 6 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+              (1 / 10 * (2 * ↑↑(if Nat.testBit 9 4 = true then 1 else 0) - 1) *
+                  (2 / 5 +
+                    ((2 * ↑↑(if Nat.testBit 9 1 = true then 1 else 0) - 1) * (2 / 5) +
+                      ((2 * ↑↑(if Nat.testBit 9 2 = true then 1 else 0) - 1) * (2 / 5) +
+                        (-((2 * ↑↑(if Nat.testBit 9 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                          -((2 * ↑↑(if Nat.testBit 9 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                (2 / 15 * (2 * ↑↑(if Nat.testBit 10 4 = true then 1 else 0) - 1) *
+                    (-(2 / 5) +
+                      ((2 * ↑↑(if Nat.testBit 10 1 = true then 1 else 0) - 1) * (2 / 5) +
+                        ((2 * ↑↑(if Nat.testBit 10 2 = true then 1 else 0) - 1) * (2 / 5) +
+                          (-((2 * ↑↑(if Nat.testBit 10 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                            -((2 * ↑↑(if Nat.testBit 10 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                  (1 / 6 * (2 * ↑↑(if Nat.testBit 12 4 = true then 1 else 0) - 1) *
+                      (-(2 / 5) +
+                        ((2 * ↑↑(if Nat.testBit 12 1 = true then 1 else 0) - 1) * (2 / 5) +
+                          ((2 * ↑↑(if Nat.testBit 12 2 = true then 1 else 0) - 1) * (2 / 5) +
+                            (-((2 * ↑↑(if Nat.testBit 12 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                              -((2 * ↑↑(if Nat.testBit 12 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                    (2 / 15 * (2 * ↑↑(if Nat.testBit 17 4 = true then 1 else 0) - 1) *
+                        (2 / 5 +
+                          ((2 * ↑↑(if Nat.testBit 17 1 = true then 1 else 0) - 1) * (2 / 5) +
+                            ((2 * ↑↑(if Nat.testBit 17 2 = true then 1 else 0) - 1) * (2 / 5) +
+                              (-((2 * ↑↑(if Nat.testBit 17 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                -((2 * ↑↑(if Nat.testBit 17 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                      (2 / 15 * (2 * ↑↑(if Nat.testBit 18 4 = true then 1 else 0) - 1) *
+                          (-(2 / 5) +
+                            ((2 * ↑↑(if Nat.testBit 18 1 = true then 1 else 0) - 1) * (2 / 5) +
+                              ((2 * ↑↑(if Nat.testBit 18 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                (-((2 * ↑↑(if Nat.testBit 18 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                  -((2 * ↑↑(if Nat.testBit 18 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                        2 / 15 * (2 * ↑↑(if Nat.testBit 20 4 = true then 1 else 0) - 1) *
+                          (-(2 / 5) +
+                            (-(2 / 5) +
+                              ((2 * ↑↑(if Nat.testBit 20 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                (3 / 5 +
+                                  -((2 * ↑↑(if Nat.testBit 20 4 = true then 1 else 0) - 1) * (3 / 5)))))))))))))) +
+      67 / 25 =
+    0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalVarianceCounterexample.lean:81:45: error: unsolved goals
+⊢ 2 / 5 *
+        (2 -
+          (1 / 10 *
+              (2 / 5 +
+                ((2 * ↑↑(if Nat.testBit 3 1 = true then 1 else 0) - 1) * (2 / 5) +
+                  ((2 * ↑↑(if Nat.testBit 3 2 = true then 1 else 0) - 1) * (2 / 5) +
+                    (-((2 * ↑↑(if Nat.testBit 3 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                      -((2 * ↑↑(if Nat.testBit 3 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+            (1 / 15 *
+                (2 / 5 +
+                  ((2 * ↑↑(if Nat.testBit 5 1 = true then 1 else 0) - 1) * (2 / 5) +
+                    ((2 * ↑↑(if Nat.testBit 5 2 = true then 1 else 0) - 1) * (2 / 5) +
+                      (-((2 * ↑↑(if Nat.testBit 5 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                        -((2 * ↑↑(if Nat.testBit 5 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+              (-(1 / 30 *
+                    (-(2 / 5) +
+                      ((2 * ↑↑(if Nat.testBit 6 1 = true then 1 else 0) - 1) * (2 / 5) +
+                        ((2 * ↑↑(if Nat.testBit 6 2 = true then 1 else 0) - 1) * (2 / 5) +
+                          (-((2 * ↑↑(if Nat.testBit 6 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                            -((2 * ↑↑(if Nat.testBit 6 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                (1 / 10 *
+                    (2 / 5 +
+                      ((2 * ↑↑(if Nat.testBit 9 1 = true then 1 else 0) - 1) * (2 / 5) +
+                        ((2 * ↑↑(if Nat.testBit 9 2 = true then 1 else 0) - 1) * (2 / 5) +
+                          (-((2 * ↑↑(if Nat.testBit 9 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                            -((2 * ↑↑(if Nat.testBit 9 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                  (-(2 / 15 *
+                        (-(2 / 5) +
+                          ((2 * ↑↑(if Nat.testBit 10 1 = true then 1 else 0) - 1) * (2 / 5) +
+                            ((2 * ↑↑(if Nat.testBit 10 2 = true then 1 else 0) - 1) * (2 / 5) +
+                              (-((2 * ↑↑(if Nat.testBit 10 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                -((2 * ↑↑(if Nat.testBit 10 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                    (-(1 / 6 *
+                          (-(2 / 5) +
+                            ((2 * ↑↑(if Nat.testBit 12 1 = true then 1 else 0) - 1) * (2 / 5) +
+                              ((2 * ↑↑(if Nat.testBit 12 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                (-((2 * ↑↑(if Nat.testBit 12 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                  -((2 * ↑↑(if Nat.testBit 12 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                      (2 / 15 *
+                          (2 / 5 +
+                            ((2 * ↑↑(if Nat.testBit 17 1 = true then 1 else 0) - 1) * (2 / 5) +
+                              ((2 * ↑↑(if Nat.testBit 17 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                (-((2 * ↑↑(if Nat.testBit 17 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                  -((2 * ↑↑(if Nat.testBit 17 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                        (-(2 / 15 *
+                              (-(2 / 5) +
+                                ((2 * ↑↑(if Nat.testBit 18 1 = true then 1 else 0) - 1) * (2 / 5) +
+                                  ((2 * ↑↑(if Nat.testBit 18 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                    (-((2 * ↑↑(if Nat.testBit 18 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                      -((2 * ↑↑(if Nat.testBit 18 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                          -(2 / 15 *
+                              (-(2 / 5) +
+                                (-(2 / 5) +
+                                  ((2 * ↑↑(if Nat.testBit 20 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                    (3 / 5 +
+                                      -((2 * ↑↑(if Nat.testBit 20 4 = true then 1 else 0) - 1) *
+                                          (3 / 5)))))))))))))))) +
+      (2 / 5 *
+          (2 -
+            (1 / 10 * (2 * ↑↑(if Nat.testBit 3 1 = true then 1 else 0) - 1) *
+                (2 / 5 +
+                  ((2 * ↑↑(if Nat.testBit 3 1 = true then 1 else 0) - 1) * (2 / 5) +
+                    ((2 * ↑↑(if Nat.testBit 3 2 = true then 1 else 0) - 1) * (2 / 5) +
+                      (-((2 * ↑↑(if Nat.testBit 3 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                        -((2 * ↑↑(if Nat.testBit 3 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+              (-(1 / 15 *
+                    (2 / 5 +
+                      ((2 * ↑↑(if Nat.testBit 5 1 = true then 1 else 0) - 1) * (2 / 5) +
+                        ((2 * ↑↑(if Nat.testBit 5 2 = true then 1 else 0) - 1) * (2 / 5) +
+                          (-((2 * ↑↑(if Nat.testBit 5 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                            -((2 * ↑↑(if Nat.testBit 5 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                (1 / 30 * (2 * ↑↑(if Nat.testBit 6 1 = true then 1 else 0) - 1) *
+                    (-(2 / 5) +
+                      ((2 * ↑↑(if Nat.testBit 6 1 = true then 1 else 0) - 1) * (2 / 5) +
+                        ((2 * ↑↑(if Nat.testBit 6 2 = true then 1 else 0) - 1) * (2 / 5) +
+                          (-((2 * ↑↑(if Nat.testBit 6 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                            -((2 * ↑↑(if Nat.testBit 6 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                  (-(1 / 10 *
+                        (2 / 5 +
+                          ((2 * ↑↑(if Nat.testBit 9 1 = true then 1 else 0) - 1) * (2 / 5) +
+                            ((2 * ↑↑(if Nat.testBit 9 2 = true then 1 else 0) - 1) * (2 / 5) +
+                              (-((2 * ↑↑(if Nat.testBit 9 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                -((2 * ↑↑(if Nat.testBit 9 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                    (2 / 15 * (2 * ↑↑(if Nat.testBit 10 1 = true then 1 else 0) - 1) *
+                        (-(2 / 5) +
+                          ((2 * ↑↑(if Nat.testBit 10 1 = true then 1 else 0) - 1) * (2 / 5) +
+                            ((2 * ↑↑(if Nat.testBit 10 2 = true then 1 else 0) - 1) * (2 / 5) +
+                              (-((2 * ↑↑(if Nat.testBit 10 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                -((2 * ↑↑(if Nat.testBit 10 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                      (-(1 / 6 *
+                            (-(2 / 5) +
+                              ((2 * ↑↑(if Nat.testBit 12 1 = true then 1 else 0) - 1) * (2 / 5) +
+                                ((2 * ↑↑(if Nat.testBit 12 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                  (-((2 * ↑↑(if Nat.testBit 12 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                    -((2 * ↑↑(if Nat.testBit 12 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                        (-(2 / 15 *
+                              (2 / 5 +
+                                ((2 * ↑↑(if Nat.testBit 17 1 = true then 1 else 0) - 1) * (2 / 5) +
+                                  ((2 * ↑↑(if Nat.testBit 17 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                    (-((2 * ↑↑(if Nat.testBit 17 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                      -((2 * ↑↑(if Nat.testBit 17 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                          (2 / 15 * (2 * ↑↑(if Nat.testBit 18 1 = true then 1 else 0) - 1) *
+                              (-(2 / 5) +
+                                ((2 * ↑↑(if Nat.testBit 18 1 = true then 1 else 0) - 1) * (2 / 5) +
+                                  ((2 * ↑↑(if Nat.testBit 18 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                    (-((2 * ↑↑(if Nat.testBit 18 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                      -((2 * ↑↑(if Nat.testBit 18 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                            -(2 / 15 *
+                                (-(2 / 5) +
+                                  (-(2 / 5) +
+                                    ((2 * ↑↑(if Nat.testBit 20 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                      (3 / 5 +
+                                        -((2 * ↑↑(if Nat.testBit 20 4 = true then 1 else 0) - 1) *
+                                            (3 / 5)))))))))))))))) +
+        (2 / 5 *
+            (2 -
+              (-(1 / 10 *
+                    (2 / 5 +
+                      ((2 * ↑↑(if Nat.testBit 3 1 = true then 1 else 0) - 1) * (2 / 5) +
+                        ((2 * ↑↑(if Nat.testBit 3 2 = true then 1 else 0) - 1) * (2 / 5) +
+                          (-((2 * ↑↑(if Nat.testBit 3 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                            -((2 * ↑↑(if Nat.testBit 3 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                (1 / 15 * (2 * ↑↑(if Nat.testBit 5 2 = true then 1 else 0) - 1) *
+                    (2 / 5 +
+                      ((2 * ↑↑(if Nat.testBit 5 1 = true then 1 else 0) - 1) * (2 / 5) +
+                        ((2 * ↑↑(if Nat.testBit 5 2 = true then 1 else 0) - 1) * (2 / 5) +
+                          (-((2 * ↑↑(if Nat.testBit 5 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                            -((2 * ↑↑(if Nat.testBit 5 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                  (1 / 30 * (2 * ↑↑(if Nat.testBit 6 2 = true then 1 else 0) - 1) *
+                      (-(2 / 5) +
+                        ((2 * ↑↑(if Nat.testBit 6 1 = true then 1 else 0) - 1) * (2 / 5) +
+                          ((2 * ↑↑(if Nat.testBit 6 2 = true then 1 else 0) - 1) * (2 / 5) +
+                            (-((2 * ↑↑(if Nat.testBit 6 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                              -((2 * ↑↑(if Nat.testBit 6 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                    (-(1 / 10 *
+                          (2 / 5 +
+                            ((2 * ↑↑(if Nat.testBit 9 1 = true then 1 else 0) - 1) * (2 / 5) +
+                              ((2 * ↑↑(if Nat.testBit 9 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                (-((2 * ↑↑(if Nat.testBit 9 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                  -((2 * ↑↑(if Nat.testBit 9 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                      (-(2 / 15 *
+                            (-(2 / 5) +
+                              ((2 * ↑↑(if Nat.testBit 10 1 = true then 1 else 0) - 1) * (2 / 5) +
+                                ((2 * ↑↑(if Nat.testBit 10 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                  (-((2 * ↑↑(if Nat.testBit 10 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                    -((2 * ↑↑(if Nat.testBit 10 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                        (1 / 6 * (2 * ↑↑(if Nat.testBit 12 2 = true then 1 else 0) - 1) *
+                            (-(2 / 5) +
+                              ((2 * ↑↑(if Nat.testBit 12 1 = true then 1 else 0) - 1) * (2 / 5) +
+                                ((2 * ↑↑(if Nat.testBit 12 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                  (-((2 * ↑↑(if Nat.testBit 12 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                    -((2 * ↑↑(if Nat.testBit 12 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                          (-(2 / 15 *
+                                (2 / 5 +
+                                  ((2 * ↑↑(if Nat.testBit 17 1 = true then 1 else 0) - 1) * (2 / 5) +
+                                    ((2 * ↑↑(if Nat.testBit 17 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                      (-((2 * ↑↑(if Nat.testBit 17 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                        -((2 * ↑↑(if Nat.testBit 17 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                            (-(2 / 15 *
+                                  (-(2 / 5) +
+                                    ((2 * ↑↑(if Nat.testBit 18 1 = true then 1 else 0) - 1) * (2 / 5) +
+                                      ((2 * ↑↑(if Nat.testBit 18 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                        (-((2 * ↑↑(if Nat.testBit 18 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                          -((2 * ↑↑(if Nat.testBit 18 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                              2 / 15 * (2 * ↑↑(if Nat.testBit 20 2 = true then 1 else 0) - 1) *
+                                (-(2 / 5) +
+                                  (-(2 / 5) +
+                                    ((2 * ↑↑(if Nat.testBit 20 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                      (3 / 5 +
+                                        -((2 * ↑↑(if Nat.testBit 20 4 = true then 1 else 0) - 1) *
+                                            (3 / 5))))))))))))))) +
+          (-(3 / 5 *
+                (-3 -
+                  (-(1 / 10 *
+                        (2 / 5 +
+                          ((2 * ↑↑(if Nat.testBit 3 1 = true then 1 else 0) - 1) * (2 / 5) +
+                            ((2 * ↑↑(if Nat.testBit 3 2 = true then 1 else 0) - 1) * (2 / 5) +
+                              (-((2 * ↑↑(if Nat.testBit 3 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                -((2 * ↑↑(if Nat.testBit 3 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                    (-(1 / 15 *
+                          (2 / 5 +
+                            ((2 * ↑↑(if Nat.testBit 5 1 = true then 1 else 0) - 1) * (2 / 5) +
+                              ((2 * ↑↑(if Nat.testBit 5 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                (-((2 * ↑↑(if Nat.testBit 5 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                  -((2 * ↑↑(if Nat.testBit 5 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                      (-(1 / 30 *
+                            (-(2 / 5) +
+                              ((2 * ↑↑(if Nat.testBit 6 1 = true then 1 else 0) - 1) * (2 / 5) +
+                                ((2 * ↑↑(if Nat.testBit 6 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                  (-((2 * ↑↑(if Nat.testBit 6 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                    -((2 * ↑↑(if Nat.testBit 6 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                        (1 / 10 * (2 * ↑↑(if Nat.testBit 9 3 = true then 1 else 0) - 1) *
+                            (2 / 5 +
+                              ((2 * ↑↑(if Nat.testBit 9 1 = true then 1 else 0) - 1) * (2 / 5) +
+                                ((2 * ↑↑(if Nat.testBit 9 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                  (-((2 * ↑↑(if Nat.testBit 9 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                    -((2 * ↑↑(if Nat.testBit 9 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                          (2 / 15 * (2 * ↑↑(if Nat.testBit 10 3 = true then 1 else 0) - 1) *
+                              (-(2 / 5) +
+                                ((2 * ↑↑(if Nat.testBit 10 1 = true then 1 else 0) - 1) * (2 / 5) +
+                                  ((2 * ↑↑(if Nat.testBit 10 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                    (-((2 * ↑↑(if Nat.testBit 10 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                      -((2 * ↑↑(if Nat.testBit 10 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                            (1 / 6 * (2 * ↑↑(if Nat.testBit 12 3 = true then 1 else 0) - 1) *
+                                (-(2 / 5) +
+                                  ((2 * ↑↑(if Nat.testBit 12 1 = true then 1 else 0) - 1) * (2 / 5) +
+                                    ((2 * ↑↑(if Nat.testBit 12 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                      (-((2 * ↑↑(if Nat.testBit 12 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                        -((2 * ↑↑(if Nat.testBit 12 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                              (-(2 / 15 *
+                                    (2 / 5 +
+                                      ((2 * ↑↑(if Nat.testBit 17 1 = true then 1 else 0) - 1) * (2 / 5) +
+                                        ((2 * ↑↑(if Nat.testBit 17 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                          (-((2 * ↑↑(if Nat.testBit 17 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                            -((2 * ↑↑(if Nat.testBit 17 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                                (-(2 / 15 *
+                                      (-(2 / 5) +
+                                        ((2 * ↑↑(if Nat.testBit 18 1 = true then 1 else 0) - 1) * (2 / 5) +
+                                          ((2 * ↑↑(if Nat.testBit 18 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                            (-((2 * ↑↑(if Nat.testBit 18 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                              -((2 * ↑↑(if Nat.testBit 18 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                                  -(2 / 15 *
+                                      (-(2 / 5) +
+                                        (-(2 / 5) +
+                                          ((2 * ↑↑(if Nat.testBit 20 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                            (3 / 5 +
+                                              -((2 * ↑↑(if Nat.testBit 20 4 = true then 1 else 0) - 1) *
+                                                  (3 / 5))))))))))))))))) +
+            -(3 / 5 *
+                (-3 -
+                  (-(1 / 10 *
+                        (2 / 5 +
+                          ((2 * ↑↑(if Nat.testBit 3 1 = true then 1 else 0) - 1) * (2 / 5) +
+                            ((2 * ↑↑(if Nat.testBit 3 2 = true then 1 else 0) - 1) * (2 / 5) +
+                              (-((2 * ↑↑(if Nat.testBit 3 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                -((2 * ↑↑(if Nat.testBit 3 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                    (-(1 / 15 *
+                          (2 / 5 +
+                            ((2 * ↑↑(if Nat.testBit 5 1 = true then 1 else 0) - 1) * (2 / 5) +
+                              ((2 * ↑↑(if Nat.testBit 5 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                (-((2 * ↑↑(if Nat.testBit 5 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                  -((2 * ↑↑(if Nat.testBit 5 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                      (-(1 / 30 *
+                            (-(2 / 5) +
+                              ((2 * ↑↑(if Nat.testBit 6 1 = true then 1 else 0) - 1) * (2 / 5) +
+                                ((2 * ↑↑(if Nat.testBit 6 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                  (-((2 * ↑↑(if Nat.testBit 6 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                    -((2 * ↑↑(if Nat.testBit 6 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                        (-(1 / 10 *
+                              (2 / 5 +
+                                ((2 * ↑↑(if Nat.testBit 9 1 = true then 1 else 0) - 1) * (2 / 5) +
+                                  ((2 * ↑↑(if Nat.testBit 9 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                    (-((2 * ↑↑(if Nat.testBit 9 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                      -((2 * ↑↑(if Nat.testBit 9 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                          (-(2 / 15 *
+                                (-(2 / 5) +
+                                  ((2 * ↑↑(if Nat.testBit 10 1 = true then 1 else 0) - 1) * (2 / 5) +
+                                    ((2 * ↑↑(if Nat.testBit 10 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                      (-((2 * ↑↑(if Nat.testBit 10 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                        -((2 * ↑↑(if Nat.testBit 10 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                            (-(1 / 6 *
+                                  (-(2 / 5) +
+                                    ((2 * ↑↑(if Nat.testBit 12 1 = true then 1 else 0) - 1) * (2 / 5) +
+                                      ((2 * ↑↑(if Nat.testBit 12 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                        (-((2 * ↑↑(if Nat.testBit 12 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                          -((2 * ↑↑(if Nat.testBit 12 4 = true then 1 else 0) - 1) * (3 / 5))))))) +
+                              (2 / 15 * (2 * ↑↑(if Nat.testBit 17 4 = true then 1 else 0) - 1) *
+                                  (2 / 5 +
+                                    ((2 * ↑↑(if Nat.testBit 17 1 = true then 1 else 0) - 1) * (2 / 5) +
+                                      ((2 * ↑↑(if Nat.testBit 17 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                        (-((2 * ↑↑(if Nat.testBit 17 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                          -((2 * ↑↑(if Nat.testBit 17 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                                (2 / 15 * (2 * ↑↑(if Nat.testBit 18 4 = true then 1 else 0) - 1) *
+                                    (-(2 / 5) +
+                                      ((2 * ↑↑(if Nat.testBit 18 1 = true then 1 else 0) - 1) * (2 / 5) +
+                                        ((2 * ↑↑(if Nat.testBit 18 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                          (-((2 * ↑↑(if Nat.testBit 18 3 = true then 1 else 0) - 1) * (3 / 5)) +
+                                            -((2 * ↑↑(if Nat.testBit 18 4 = true then 1 else 0) - 1) * (3 / 5)))))) +
+                                  2 / 15 * (2 * ↑↑(if Nat.testBit 20 4 = true then 1 else 0) - 1) *
+                                    (-(2 / 5) +
+                                      (-(2 / 5) +
+                                        ((2 * ↑↑(if Nat.testBit 20 2 = true then 1 else 0) - 1) * (2 / 5) +
+                                          (3 / 5 +
+                                            -((2 * ↑↑(if Nat.testBit 20 4 = true then 1 else 0) - 1) *
+                                                (3 / 5))))))))))))))))))) =
+    134 / 25
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalVarianceCounterexample.lean:85:71: error: unsolved goals
+case «0»
+⊢ 5024040 / 10284761 -
+      (1 / 10 *
+          (1004808 / 10284761 +
+            ((2 * ↑↑(if Nat.testBit 3 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+              ((2 * ↑↑(if Nat.testBit 3 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                (-((2 * ↑↑(if Nat.testBit 3 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                  -((2 * ↑↑(if Nat.testBit 3 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+        (1 / 15 *
+            (1004808 / 10284761 +
+              ((2 * ↑↑(if Nat.testBit 5 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                ((2 * ↑↑(if Nat.testBit 5 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                  (-((2 * ↑↑(if Nat.testBit 5 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                    -((2 * ↑↑(if Nat.testBit 5 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+          (-(1 / 30 *
+                (-(1004808 / 10284761) +
+                  ((2 * ↑↑(if Nat.testBit 6 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                    ((2 * ↑↑(if Nat.testBit 6 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                      (-((2 * ↑↑(if Nat.testBit 6 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                        -((2 * ↑↑(if Nat.testBit 6 4 = true then 1 else 0) - 1) * (1380747 / 10284761))))))) +
+            (1 / 10 *
+                (1004808 / 10284761 +
+                  ((2 * ↑↑(if Nat.testBit 9 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                    ((2 * ↑↑(if Nat.testBit 9 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                      (-((2 * ↑↑(if Nat.testBit 9 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                        -((2 * ↑↑(if Nat.testBit 9 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+              (-(2 / 15 *
+                    (-(1004808 / 10284761) +
+                      ((2 * ↑↑(if Nat.testBit 10 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                        ((2 * ↑↑(if Nat.testBit 10 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                          (-((2 * ↑↑(if Nat.testBit 10 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                            -((2 * ↑↑(if Nat.testBit 10 4 = true then 1 else 0) - 1) * (1380747 / 10284761))))))) +
+                (-(1 / 6 *
+                      (-(1004808 / 10284761) +
+                        ((2 * ↑↑(if Nat.testBit 12 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                          ((2 * ↑↑(if Nat.testBit 12 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                            (-((2 * ↑↑(if Nat.testBit 12 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                              -((2 * ↑↑(if Nat.testBit 12 4 = true then 1 else 0) - 1) * (1380747 / 10284761))))))) +
+                  (2 / 15 *
+                      (1004808 / 10284761 +
+                        ((2 * ↑↑(if Nat.testBit 17 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                          ((2 * ↑↑(if Nat.testBit 17 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                            (-((2 * ↑↑(if Nat.testBit 17 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                              -((2 * ↑↑(if Nat.testBit 17 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+                    (-(2 / 15 *
+                          (-(1004808 / 10284761) +
+                            ((2 * ↑↑(if Nat.testBit 18 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                              ((2 * ↑↑(if Nat.testBit 18 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                                (-((2 * ↑↑(if Nat.testBit 18 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                                  -((2 * ↑↑(if Nat.testBit 18 4 = true then 1 else 0) - 1) *
+                                      (1380747 / 10284761))))))) +
+                      -(2 / 15 *
+                          (-(1004808 / 10284761) +
+                            (-(926778 / 10284761) +
+                              ((2 * ↑↑(if Nat.testBit 20 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                                (1387347 / 10284761 +
+                                  -((2 * ↑↑(if Nat.testBit 20 4 = true then 1 else 0) - 1) *
+                                      (1380747 / 10284761))))))))))))))) =
+    2 / 5
+
+case «1»
+⊢ 4633890 / 10284761 -
+      (1 / 10 * (2 * ↑↑(if Nat.testBit 3 1 = true then 1 else 0) - 1) *
+          (1004808 / 10284761 +
+            ((2 * ↑↑(if Nat.testBit 3 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+              ((2 * ↑↑(if Nat.testBit 3 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                (-((2 * ↑↑(if Nat.testBit 3 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                  -((2 * ↑↑(if Nat.testBit 3 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+        (1 / 15 * (2 * ↑↑(if Nat.testBit 5 1 = true then 1 else 0) - 1) *
+            (1004808 / 10284761 +
+              ((2 * ↑↑(if Nat.testBit 5 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                ((2 * ↑↑(if Nat.testBit 5 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                  (-((2 * ↑↑(if Nat.testBit 5 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                    -((2 * ↑↑(if Nat.testBit 5 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+          (1 / 30 * (2 * ↑↑(if Nat.testBit 6 1 = true then 1 else 0) - 1) *
+              (-(1004808 / 10284761) +
+                ((2 * ↑↑(if Nat.testBit 6 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                  ((2 * ↑↑(if Nat.testBit 6 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                    (-((2 * ↑↑(if Nat.testBit 6 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                      -((2 * ↑↑(if Nat.testBit 6 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+            (1 / 10 * (2 * ↑↑(if Nat.testBit 9 1 = true then 1 else 0) - 1) *
+                (1004808 / 10284761 +
+                  ((2 * ↑↑(if Nat.testBit 9 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                    ((2 * ↑↑(if Nat.testBit 9 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                      (-((2 * ↑↑(if Nat.testBit 9 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                        -((2 * ↑↑(if Nat.testBit 9 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+              (2 / 15 * (2 * ↑↑(if Nat.testBit 10 1 = true then 1 else 0) - 1) *
+                  (-(1004808 / 10284761) +
+                    ((2 * ↑↑(if Nat.testBit 10 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                      ((2 * ↑↑(if Nat.testBit 10 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                        (-((2 * ↑↑(if Nat.testBit 10 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                          -((2 * ↑↑(if Nat.testBit 10 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+                (1 / 6 * (2 * ↑↑(if Nat.testBit 12 1 = true then 1 else 0) - 1) *
+                    (-(1004808 / 10284761) +
+                      ((2 * ↑↑(if Nat.testBit 12 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                        ((2 * ↑↑(if Nat.testBit 12 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                          (-((2 * ↑↑(if Nat.testBit 12 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                            -((2 * ↑↑(if Nat.testBit 12 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+                  (2 / 15 * (2 * ↑↑(if Nat.testBit 17 1 = true then 1 else 0) - 1) *
+                      (1004808 / 10284761 +
+                        ((2 * ↑↑(if Nat.testBit 17 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                          ((2 * ↑↑(if Nat.testBit 17 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                            (-((2 * ↑↑(if Nat.testBit 17 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                              -((2 * ↑↑(if Nat.testBit 17 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+                    (2 / 15 * (2 * ↑↑(if Nat.testBit 18 1 = true then 1 else 0) - 1) *
+                        (-(1004808 / 10284761) +
+                          ((2 * ↑↑(if Nat.testBit 18 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                            ((2 * ↑↑(if Nat.testBit 18 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                              (-((2 * ↑↑(if Nat.testBit 18 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                                -((2 * ↑↑(if Nat.testBit 18 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+                      -(2 / 15 *
+                          (-(1004808 / 10284761) +
+                            (-(926778 / 10284761) +
+                              ((2 * ↑↑(if Nat.testBit 20 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                                (1387347 / 10284761 +
+                                  -((2 * ↑↑(if Nat.testBit 20 4 = true then 1 else 0) - 1) *
+                                      (1380747 / 10284761))))))))))))))) =
+    2 / 5
+
+case «2»
+⊢ 4182540 / 10284761 -
+      (1 / 10 * (2 * ↑↑(if Nat.testBit 3 2 = true then 1 else 0) - 1) *
+          (1004808 / 10284761 +
+            ((2 * ↑↑(if Nat.testBit 3 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+              ((2 * ↑↑(if Nat.testBit 3 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                (-((2 * ↑↑(if Nat.testBit 3 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                  -((2 * ↑↑(if Nat.testBit 3 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+        (1 / 15 * (2 * ↑↑(if Nat.testBit 5 2 = true then 1 else 0) - 1) *
+            (1004808 / 10284761 +
+              ((2 * ↑↑(if Nat.testBit 5 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                ((2 * ↑↑(if Nat.testBit 5 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                  (-((2 * ↑↑(if Nat.testBit 5 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                    -((2 * ↑↑(if Nat.testBit 5 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+          (1 / 30 * (2 * ↑↑(if Nat.testBit 6 2 = true then 1 else 0) - 1) *
+              (-(1004808 / 10284761) +
+                ((2 * ↑↑(if Nat.testBit 6 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                  ((2 * ↑↑(if Nat.testBit 6 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                    (-((2 * ↑↑(if Nat.testBit 6 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                      -((2 * ↑↑(if Nat.testBit 6 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+            (1 / 10 * (2 * ↑↑(if Nat.testBit 9 2 = true then 1 else 0) - 1) *
+                (1004808 / 10284761 +
+                  ((2 * ↑↑(if Nat.testBit 9 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                    ((2 * ↑↑(if Nat.testBit 9 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                      (-((2 * ↑↑(if Nat.testBit 9 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                        -((2 * ↑↑(if Nat.testBit 9 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+              (2 / 15 * (2 * ↑↑(if Nat.testBit 10 2 = true then 1 else 0) - 1) *
+                  (-(1004808 / 10284761) +
+                    ((2 * ↑↑(if Nat.testBit 10 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                      ((2 * ↑↑(if Nat.testBit 10 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                        (-((2 * ↑↑(if Nat.testBit 10 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                          -((2 * ↑↑(if Nat.testBit 10 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+                (1 / 6 * (2 * ↑↑(if Nat.testBit 12 2 = true then 1 else 0) - 1) *
+                    (-(1004808 / 10284761) +
+                      ((2 * ↑↑(if Nat.testBit 12 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                        ((2 * ↑↑(if Nat.testBit 12 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                          (-((2 * ↑↑(if Nat.testBit 12 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                            -((2 * ↑↑(if Nat.testBit 12 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+                  (2 / 15 * (2 * ↑↑(if Nat.testBit 17 2 = true then 1 else 0) - 1) *
+                      (1004808 / 10284761 +
+                        ((2 * ↑↑(if Nat.testBit 17 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                          ((2 * ↑↑(if Nat.testBit 17 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                            (-((2 * ↑↑(if Nat.testBit 17 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                              -((2 * ↑↑(if Nat.testBit 17 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+                    (2 / 15 * (2 * ↑↑(if Nat.testBit 18 2 = true then 1 else 0) - 1) *
+                        (-(1004808 / 10284761) +
+                          ((2 * ↑↑(if Nat.testBit 18 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                            ((2 * ↑↑(if Nat.testBit 18 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                              (-((2 * ↑↑(if Nat.testBit 18 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                                -((2 * ↑↑(if Nat.testBit 18 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+                      2 / 15 * (2 * ↑↑(if Nat.testBit 20 2 = true then 1 else 0) - 1) *
+                        (-(1004808 / 10284761) +
+                          (-(926778 / 10284761) +
+                            ((2 * ↑↑(if Nat.testBit 20 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                              (1387347 / 10284761 +
+                                -((2 * ↑↑(if Nat.testBit 20 4 = true then 1 else 0) - 1) *
+                                    (1380747 / 10284761)))))))))))))) =
+    2 / 5
+
+case «3»
+⊢ -(6936735 / 10284761) -
+      (1 / 10 * (2 * ↑↑(if Nat.testBit 3 3 = true then 1 else 0) - 1) *
+          (1004808 / 10284761 +
+            ((2 * ↑↑(if Nat.testBit 3 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+              ((2 * ↑↑(if Nat.testBit 3 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                (-((2 * ↑↑(if Nat.testBit 3 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                  -((2 * ↑↑(if Nat.testBit 3 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+        (1 / 15 * (2 * ↑↑(if Nat.testBit 5 3 = true then 1 else 0) - 1) *
+            (1004808 / 10284761 +
+              ((2 * ↑↑(if Nat.testBit 5 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                ((2 * ↑↑(if Nat.testBit 5 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                  (-((2 * ↑↑(if Nat.testBit 5 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                    -((2 * ↑↑(if Nat.testBit 5 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+          (1 / 30 * (2 * ↑↑(if Nat.testBit 6 3 = true then 1 else 0) - 1) *
+              (-(1004808 / 10284761) +
+                ((2 * ↑↑(if Nat.testBit 6 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                  ((2 * ↑↑(if Nat.testBit 6 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                    (-((2 * ↑↑(if Nat.testBit 6 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                      -((2 * ↑↑(if Nat.testBit 6 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+            (1 / 10 * (2 * ↑↑(if Nat.testBit 9 3 = true then 1 else 0) - 1) *
+                (1004808 / 10284761 +
+                  ((2 * ↑↑(if Nat.testBit 9 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                    ((2 * ↑↑(if Nat.testBit 9 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                      (-((2 * ↑↑(if Nat.testBit 9 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                        -((2 * ↑↑(if Nat.testBit 9 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+              (2 / 15 * (2 * ↑↑(if Nat.testBit 10 3 = true then 1 else 0) - 1) *
+                  (-(1004808 / 10284761) +
+                    ((2 * ↑↑(if Nat.testBit 10 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                      ((2 * ↑↑(if Nat.testBit 10 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                        (-((2 * ↑↑(if Nat.testBit 10 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                          -((2 * ↑↑(if Nat.testBit 10 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+                (1 / 6 * (2 * ↑↑(if Nat.testBit 12 3 = true then 1 else 0) - 1) *
+                    (-(1004808 / 10284761) +
+                      ((2 * ↑↑(if Nat.testBit 12 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                        ((2 * ↑↑(if Nat.testBit 12 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                          (-((2 * ↑↑(if Nat.testBit 12 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                            -((2 * ↑↑(if Nat.testBit 12 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+                  (2 / 15 * (2 * ↑↑(if Nat.testBit 17 3 = true then 1 else 0) - 1) *
+                      (1004808 / 10284761 +
+                        ((2 * ↑↑(if Nat.testBit 17 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                          ((2 * ↑↑(if Nat.testBit 17 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                            (-((2 * ↑↑(if Nat.testBit 17 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                              -((2 * ↑↑(if Nat.testBit 17 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+                    (2 / 15 * (2 * ↑↑(if Nat.testBit 18 3 = true then 1 else 0) - 1) *
+                        (-(1004808 / 10284761) +
+                          ((2 * ↑↑(if Nat.testBit 18 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                            ((2 * ↑↑(if Nat.testBit 18 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                              (-((2 * ↑↑(if Nat.testBit 18 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                                -((2 * ↑↑(if Nat.testBit 18 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+                      -(2 / 15 *
+                          (-(1004808 / 10284761) +
+                            (-(926778 / 10284761) +
+                              ((2 * ↑↑(if Nat.testBit 20 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                                (1387347 / 10284761 +
+                                  -((2 * ↑↑(if Nat.testBit 20 4 = true then 1 else 0) - 1) *
+                                      (1380747 / 10284761))))))))))))))) =
+    -(3 / 5)
+
+case «4»
+⊢ -(6903735 / 10284761) -
+      (1 / 10 * (2 * ↑↑(if Nat.testBit 3 4 = true then 1 else 0) - 1) *
+          (1004808 / 10284761 +
+            ((2 * ↑↑(if Nat.testBit 3 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+              ((2 * ↑↑(if Nat.testBit 3 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                (-((2 * ↑↑(if Nat.testBit 3 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                  -((2 * ↑↑(if Nat.testBit 3 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+        (1 / 15 * (2 * ↑↑(if Nat.testBit 5 4 = true then 1 else 0) - 1) *
+            (1004808 / 10284761 +
+              ((2 * ↑↑(if Nat.testBit 5 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                ((2 * ↑↑(if Nat.testBit 5 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                  (-((2 * ↑↑(if Nat.testBit 5 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                    -((2 * ↑↑(if Nat.testBit 5 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+          (1 / 30 * (2 * ↑↑(if Nat.testBit 6 4 = true then 1 else 0) - 1) *
+              (-(1004808 / 10284761) +
+                ((2 * ↑↑(if Nat.testBit 6 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                  ((2 * ↑↑(if Nat.testBit 6 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                    (-((2 * ↑↑(if Nat.testBit 6 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                      -((2 * ↑↑(if Nat.testBit 6 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+            (1 / 10 * (2 * ↑↑(if Nat.testBit 9 4 = true then 1 else 0) - 1) *
+                (1004808 / 10284761 +
+                  ((2 * ↑↑(if Nat.testBit 9 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                    ((2 * ↑↑(if Nat.testBit 9 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                      (-((2 * ↑↑(if Nat.testBit 9 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                        -((2 * ↑↑(if Nat.testBit 9 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+              (2 / 15 * (2 * ↑↑(if Nat.testBit 10 4 = true then 1 else 0) - 1) *
+                  (-(1004808 / 10284761) +
+                    ((2 * ↑↑(if Nat.testBit 10 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                      ((2 * ↑↑(if Nat.testBit 10 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                        (-((2 * ↑↑(if Nat.testBit 10 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                          -((2 * ↑↑(if Nat.testBit 10 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+                (1 / 6 * (2 * ↑↑(if Nat.testBit 12 4 = true then 1 else 0) - 1) *
+                    (-(1004808 / 10284761) +
+                      ((2 * ↑↑(if Nat.testBit 12 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                        ((2 * ↑↑(if Nat.testBit 12 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                          (-((2 * ↑↑(if Nat.testBit 12 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                            -((2 * ↑↑(if Nat.testBit 12 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+                  (2 / 15 * (2 * ↑↑(if Nat.testBit 17 4 = true then 1 else 0) - 1) *
+                      (1004808 / 10284761 +
+                        ((2 * ↑↑(if Nat.testBit 17 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                          ((2 * ↑↑(if Nat.testBit 17 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                            (-((2 * ↑↑(if Nat.testBit 17 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                              -((2 * ↑↑(if Nat.testBit 17 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+                    (2 / 15 * (2 * ↑↑(if Nat.testBit 18 4 = true then 1 else 0) - 1) *
+                        (-(1004808 / 10284761) +
+                          ((2 * ↑↑(if Nat.testBit 18 1 = true then 1 else 0) - 1) * (926778 / 10284761) +
+                            ((2 * ↑↑(if Nat.testBit 18 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                              (-((2 * ↑↑(if Nat.testBit 18 3 = true then 1 else 0) - 1) * (1387347 / 10284761)) +
+                                -((2 * ↑↑(if Nat.testBit 18 4 = true then 1 else 0) - 1) * (1380747 / 10284761)))))) +
+                      2 / 15 * (2 * ↑↑(if Nat.testBit 20 4 = true then 1 else 0) - 1) *
+                        (-(1004808 / 10284761) +
+                          (-(926778 / 10284761) +
+                            ((2 * ↑↑(if Nat.testBit 20 2 = true then 1 else 0) - 1) * (836508 / 10284761) +
+                              (1387347 / 10284761 +
+                                -((2 * ↑↑(if Nat.testBit 20 4 = true then 1 else 0) - 1) *
+                                    (1380747 / 10284761)))))))))))))) =
+    -(3 / 5)

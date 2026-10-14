@@ -1,0 +1,63 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CloneBlocks.lean:66:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ r, ↑(E r) * ?w (blockKey G r)
+in the target expression
+  ∑ r, ↑(E r) * v (r.1, side (g r.1 r.2)) = ↑s * ∑ t, ∑ c, m t c * ↑(d c) * v (t, side c)
+
+C : Type u_1
+S : Type u_2
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+side : C → S
+a : S → ℝ
+d : C → ℕ
+u : Fin 2 → S → ℝ
+allowed : Fin 2 → S → S → S → Prop
+δ : C → ℝ
+R : ℝ
+w : C → ℝ
+H : Fin 3 → ℕ
+n : Populations.Population C
+N : ℕ
+L U : S → ℕ
+ha01 : ∀ (l : Fin 2) (i j k : S), allowed l i j k ↔ allowed l j i k
+ha12 : ∀ (l : Fin 2) (i j k : S), allowed l i j k ↔ allowed l i k j
+hu : ∀ (c : S), u 0 c + u 1 c = 1
+hdeg : ∀ (c : C), ↑(d c) - a (side c) = δ c
+hbounds : ∀ (c : C), L (side c) ≤ d c ∧ d c ≤ U (side c)
+hc : Populations.Certificate (fun l c => u l (side c)) (fun l i j k => allowed l (side i) (side j) (side k)) δ n R
+hm : ∀ (r : Fin 3), Populations.moment w n r = ↑(H r)
+hr : Populations.RationalPopulation n
+hp : Populations.NonnegativePopulation n
+hn : ∀ (t : Fin 3), ∑ c, n t c = ↑N
+K : Fin 3 → ℕ
+m : Populations.Population C
+hc' : Populations.Certificate (fun l c => u l (side c)) (fun l i j k => allowed l (side i) (side j) (side k)) δ m R
+hm' : ∀ (r : Fin 3), Populations.moment w m r = ↑(K r)
+hK : ∑ r, K r = ∑ r, H r
+hb : ∀ (s t : Fin 3), K s ≤ K t + 1
+hr' : Populations.RationalPopulation m
+hp' : Populations.NonnegativePopulation m
+hcat : ∀ (c : C), ∑ r, m r c = ∑ r, n r c
+hcom :
+  ∀ (v : C → ℝ) (z : ℝ), (∀ (r : Fin 3), Populations.moment v n r = z) → ∀ (r : Fin 3), Populations.moment v m r = z
+hmove : Populations.PopulationMoves H n K m
+hn' : ∀ (t : Fin 3), ∑ c, m t c = ↑N
+s : ℕ
+hs : 0 < s
+g : Fin 3 → Fin (s * N) → C
+hg : ∀ (t : Fin 3) (c : C), count (g t) c = ↑s * m t c
+B : Populations.CategoryWeights (Fin (s * N))
+hB : LabeledFeasible (fun l c => u l (side c)) (fun l i j k => allowed l (side i) (side j) (side k)) g B
+hR : ∀ (p : Populations.Population (Fin (s * N))), labeledObjective B (fun t i => δ (g t i)) p ≤ ↑s * R
+G : Fin 3 → Fin (s * N) → S := fun t i => side (g t i)
+D : Fin 3 × Fin (s * N) → ℕ := fun r => d (g r.1 r.2)
+hcharge : degreeCharge a G D = fun t i => δ (g t i)
+hcD : ProfileCertificate u allowed G (degreeCharge a G D) (↑s * R)
+E : Fin 3 × Fin (s * N) → ℕ
+hcE : ProfileCertificate u allowed G (degreeCharge a G E) (↑s * R)
+hbE : ∀ (t : Fin 3) (i j : Fin (s * N)), G t i = G t j → E (t, i) ≤ E (t, j) + 1
+hbnd : ∀ (r : Fin 3 × Fin (s * N)), L (blockKey G r).2 ≤ E r ∧ E r ≤ U (blockKey G r).2
+hM : ∀ (w : Fin 3 × S → ℝ), ∑ r, ↑(E r) * w (blockKey G r) = ∑ r, ↑(D r) * w (blockKey G r)
+hE : Blocks.Moves (blockKey G) D E
+v : Fin 3 × S → ℝ
+⊢ ∑ r, ↑(E r) * v (r.1, side (g r.1 r.2)) = ↑s * ∑ t, ∑ c, m t c * ↑(d c) * v (t, side c)

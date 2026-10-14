@@ -1,0 +1,59 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPProfiles.lean:450:15: error: don't know how to synthesize implicit argument `f`
+  @Finset.single_le_sum Mode ℝ Real.instAddCommMonoid Real.instPreorder
+    (fun t => ∑ i ∈ ?m.118 t, if side t i = a then δ t i else 0) Finset.univ IsOrderedAddMonoid.toAddLeftMono
+    (fun t x => Finset.sum_nonneg fun i x => hnn t i) t (Finset.mem_univ t)
+context:
+Mode : Type u_1
+Label : Type u_2
+inst✝¹ : Fintype Mode
+inst✝ : Fintype Label
+side : Mode → Label → Fin 2
+a : Fin 2
+δ : Mode → Label → ℝ
+hn : ∀ (t : Mode) (i : Label), side t i = a → 0 ≤ δ t i
+hs : (∑ t, ∑ i, if side t i = a then δ t i else 0) = 0
+hnn : ∀ (t : Mode) (i : Label), 0 ≤ if side t i = a then δ t i else 0
+t : Mode
+i : Label
+hi : side t i = a
+hle1 : (if side t i = a then δ t i else 0) ≤ ∑ x, if side t x = a then δ t x else 0
+⊢ Mode → ℝ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPProfiles.lean:451:16: error: don't know how to synthesize implicit argument `s`
+  @Finset.sum_nonneg Label ℝ Real.instAddCommMonoid Real.instPreorder (fun i => if side t i = a then δ t i else 0)
+    (?m.118 t) IsOrderedAddMonoid.toAddLeftMono fun i x => hnn t i
+context:
+Mode : Type u_1
+Label : Type u_2
+inst✝¹ : Fintype Mode
+inst✝ : Fintype Label
+side : Mode → Label → Fin 2
+a : Fin 2
+δ : Mode → Label → ℝ
+hn : ∀ (t : Mode) (i : Label), side t i = a → 0 ≤ δ t i
+hs : (∑ t, ∑ i, if side t i = a then δ t i else 0) = 0
+hnn : ∀ (t : Mode) (i : Label), 0 ≤ if side t i = a then δ t i else 0
+t✝ : Mode
+i : Label
+hi : side t✝ i = a
+hle1 : (if side t✝ i = a then δ t✝ i else 0) ≤ ∑ x, if side t✝ x = a then δ t✝ x else 0
+t : Mode
+x✝ : t ∈ Finset.univ
+⊢ Finset Label
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPProfiles.lean:451:41: error(lean.inferBinderTypeFailed): Failed to infer binder type
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPProfiles.lean:450:7: error: failed to infer `have` declaration type
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCPProfiles.lean:444:39: error: unsolved goals
+Mode : Type u_1
+Label : Type u_2
+inst✝¹ : Fintype Mode
+inst✝ : Fintype Label
+side : Mode → Label → Fin 2
+a : Fin 2
+δ : Mode → Label → ℝ
+hn : ∀ (t : Mode) (i : Label), side t i = a → 0 ≤ δ t i
+hs : (∑ t, ∑ i, if side t i = a then δ t i else 0) = 0
+hnn : ∀ (t : Mode) (i : Label), 0 ≤ if side t i = a then δ t i else 0
+t : Mode
+i : Label
+hi : side t i = a
+hle1 : (if side t i = a then δ t i else 0) ≤ ∑ x, if side t x = a then δ t x else 0
+⊢ δ t i = 0

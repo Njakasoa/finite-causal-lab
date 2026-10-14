@@ -1,0 +1,304 @@
+@DegreeSix.Causal.cubic_amgm_nonnegative : ∀ {a b c : ℝ}, 0 ≤ a → 0 ≤ b → 0 ≤ c → 27 * (a * b * c) ≤ (a + b + c) ^ 3
+DegreeSix.Causal.calendar_incidence_amgm : ∀ (u v w x y z r : ℝ),
+  0 ≤ u →
+    0 ≤ v →
+      0 ≤ w →
+        0 ≤ x → 0 ≤ y → 0 ≤ z → 0 ≤ r → r ^ 3 ≤ u * v * w → 3 * r * (x * y * z) ≤ u * x ^ 3 + v * y ^ 3 + w * z ^ 3
+@DegreeSix.Causal.calendar_mode_weighted_sum_le_one : ∀ {L : Type u_1} [inst : Fintype L]
+  (f : DegreeSix.Causal.Calendar L DegreeSix.Causal.D6State)
+  (b : DegreeSix.Causal.CalendarEmissions L DegreeSix.Causal.D6State),
+  ∀ p ∈ DegreeSix.Tensor.unitDomain, ∀ (t : Fin 3), ∑ i, (b t (f t i)).weight i * p t (f t i) ^ 3 ≤ 1
+@DegreeSix.Causal.calendar_evaluate : ∀ {L : Type u_1} [inst : Fintype L]
+  (f : DegreeSix.Causal.Calendar L DegreeSix.Causal.D6State) (p : DegreeSix.Coupling.Potential),
+  DegreeSix.Tensor.evaluate (DegreeSix.Tensor.castTensor (DegreeSix.Causal.calendarTensor f)) p =
+    ∑ i, p 0 (f 0 i) * p 1 (f 1 i) * p 2 (f 2 i)
+@DegreeSix.Causal.calendar_spectral_bound : ∀ {L : Type u_1} [inst : Fintype L]
+  (f : DegreeSix.Causal.Calendar L DegreeSix.Causal.D6State)
+  (b : DegreeSix.Causal.CalendarEmissions L DegreeSix.Causal.D6State) (r : ℝ),
+  0 ≤ r →
+    (∀ (i : L), r ^ 3 ≤ (b 0 (f 0 i)).weight i * ((b 1 (f 1 i)).weight i * (b 2 (f 2 i)).weight i)) →
+      r * DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor (DegreeSix.Causal.calendarTensor f)) ≤ 1
+DegreeSix.Tensor.other_mode_product_identity : ∀ (p : DegreeSix.Coupling.Potential) (r : Fin 3)
+  (e : DegreeSix.Tensor.Cell),
+  p r (DegreeSix.Tensor.coordinate e r) * DegreeSix.Tensor.otherModeProduct p r e = p 0 e.1 * p 1 e.2.1 * p 2 e.2.2
+DegreeSix.Tensor.additive_variation_cell : ∀ (p : DegreeSix.Coupling.Potential) (r : Fin 3)
+  (i : DegreeSix.Coupling.Labels) (t : ℝ) (e : DegreeSix.Tensor.Cell),
+  DegreeSix.Tensor.additiveVariation p r i t 0 e.1 * DegreeSix.Tensor.additiveVariation p r i t 1 e.2.1 *
+      DegreeSix.Tensor.additiveVariation p r i t 2 e.2.2 =
+    p 0 e.1 * p 1 e.2.1 * p 2 e.2.2 +
+      if DegreeSix.Tensor.coordinate e r = i then t * DegreeSix.Tensor.otherModeProduct p r e else 0
+DegreeSix.Tensor.evaluate_additive_variation : ∀ (A : DegreeSix.Tensor.RealTensor) (p : DegreeSix.Coupling.Potential)
+  (r : Fin 3) (i : DegreeSix.Coupling.Labels) (t : ℝ),
+  DegreeSix.Tensor.evaluate A (DegreeSix.Tensor.additiveVariation p r i t) =
+    DegreeSix.Tensor.evaluate A p + t * DegreeSix.Tensor.modeSlope A p r i
+DegreeSix.Tensor.additive_variation_nonnegative : ∀ p ∈ DegreeSix.Tensor.unitDomain,
+  ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels) (t : ℝ),
+    0 ≤ t → ∀ (s : Fin 3) (j : DegreeSix.Coupling.Labels), 0 ≤ DegreeSix.Tensor.additiveVariation p r i t s j
+DegreeSix.Tensor.additive_variation_cube_mass : ∀ p ∈ DegreeSix.Tensor.unitDomain,
+  ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels) (t : ℝ) (s : Fin 3),
+    DegreeSix.Tensor.vectorCubeMass (DegreeSix.Tensor.additiveVariation p r i t s) =
+      if s = r then 1 + 3 * p r i ^ 2 * t + 3 * p r i * t ^ 2 + t ^ 3 else 1
+DegreeSix.Tensor.additive_variation_cube_product : ∀ p ∈ DegreeSix.Tensor.unitDomain,
+  ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels) (t : ℝ),
+    DegreeSix.Tensor.profileCubeProduct (DegreeSix.Tensor.additiveVariation p r i t) =
+      1 + 3 * p r i ^ 2 * t + 3 * p r i * t ^ 2 + t ^ 3
+DegreeSix.Tensor.cubic_maximum_first_variation : ∀ (v w x : ℝ),
+  0 < v → (∀ (t : ℝ), 0 ≤ t → (v + t * w) ^ 3 ≤ v ^ 3 * (1 + 3 * x ^ 2 * t + 3 * x * t ^ 2 + t ^ 3)) → w ≤ v * x ^ 2
+DegreeSix.Tensor.maximizer_mode_slope_le : ∀ (A : DegreeSix.Tensor.RealTensor),
+  (∀ (e : DegreeSix.Tensor.Cell), 0 ≤ A e) →
+    ∀ p ∈ DegreeSix.Tensor.unitDomain,
+      DegreeSix.Tensor.evaluate A p = DegreeSix.Tensor.norm A →
+        0 < DegreeSix.Tensor.norm A →
+          ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+            DegreeSix.Tensor.modeSlope A p r i ≤ DegreeSix.Tensor.norm A * p r i ^ 2
+DegreeSix.Tensor.cell_basis_mem : ∀ (e : DegreeSix.Tensor.Cell),
+  DegreeSix.Tensor.cellBasis e ∈ DegreeSix.Tensor.unitDomain
+DegreeSix.Tensor.evaluate_cell_basis : ∀ (A : DegreeSix.Tensor.RealTensor) (e : DegreeSix.Tensor.Cell),
+  DegreeSix.Tensor.evaluate A (DegreeSix.Tensor.cellBasis e) = A e
+DegreeSix.Tensor.cell_le_norm : ∀ (A : DegreeSix.Tensor.RealTensor) (e : DegreeSix.Tensor.Cell),
+  A e ≤ DegreeSix.Tensor.norm A
+DegreeSix.Tensor.norm_positive_of_cell : ∀ (A : DegreeSix.Tensor.RealTensor) (e : DegreeSix.Tensor.Cell),
+  0 < A e → 0 < DegreeSix.Tensor.norm A
+DegreeSix.Tensor.unit_mode_positive_coordinate : ∀ p ∈ DegreeSix.Tensor.unitDomain, ∀ (r : Fin 3), ∃ i, 0 < p r i
+DegreeSix.Tensor.other_mode_product_nonnegative : ∀ p ∈ DegreeSix.Tensor.unitDomain,
+  ∀ (r : Fin 3) (e : DegreeSix.Tensor.Cell), 0 ≤ DegreeSix.Tensor.otherModeProduct p r e
+DegreeSix.Tensor.mode_slope_positive : ∀ (A : DegreeSix.Tensor.RealTensor),
+  (∀ (e : DegreeSix.Tensor.Cell), 0 < A e) →
+    ∀ p ∈ DegreeSix.Tensor.unitDomain,
+      ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 0 < DegreeSix.Tensor.modeSlope A p r i
+DegreeSix.Tensor.positive_tensor_maximizer_positive : ∀ (A : DegreeSix.Tensor.RealTensor),
+  (∀ (e : DegreeSix.Tensor.Cell), 0 < A e) →
+    ∀ p ∈ DegreeSix.Tensor.unitDomain,
+      DegreeSix.Tensor.evaluate A p = DegreeSix.Tensor.norm A → ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 0 < p r i
+DegreeSix.Tensor.slope_weighted_margin : ∀ (A : DegreeSix.Tensor.RealTensor) (p : DegreeSix.Coupling.Potential)
+  (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+  p r i * DegreeSix.Tensor.modeSlope A p r i = DegreeSix.Tensor.margin (DegreeSix.Tensor.weightedTensor A p) r i
+DegreeSix.Tensor.slope_euler_identity : ∀ (A : DegreeSix.Tensor.RealTensor) (p : DegreeSix.Coupling.Potential)
+  (r : Fin 3), ∑ i, p r i * DegreeSix.Tensor.modeSlope A p r i = DegreeSix.Tensor.evaluate A p
+DegreeSix.Tensor.positive_tensor_maximizer_stationarity : ∀ (A : DegreeSix.Tensor.RealTensor),
+  (∀ (e : DegreeSix.Tensor.Cell), 0 < A e) →
+    ∀ p ∈ DegreeSix.Tensor.unitDomain,
+      DegreeSix.Tensor.evaluate A p = DegreeSix.Tensor.norm A →
+        ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+          DegreeSix.Tensor.modeSlope A p r i = DegreeSix.Tensor.norm A * p r i ^ 2
+DegreeSix.Tensor.positive_tensor_maximizer_weighted_margins : ∀ (A : DegreeSix.Tensor.RealTensor),
+  (∀ (e : DegreeSix.Tensor.Cell), 0 < A e) →
+    ∀ p ∈ DegreeSix.Tensor.unitDomain,
+      DegreeSix.Tensor.evaluate A p = DegreeSix.Tensor.norm A →
+        ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+          DegreeSix.Tensor.margin (DegreeSix.Tensor.weightedTensor A p) r i = DegreeSix.Tensor.norm A * p r i ^ 3
+DegreeSix.Tensor.positive_tensor_spectral_certificate : ∀ (A : DegreeSix.Tensor.RealTensor),
+  (∀ (e : DegreeSix.Tensor.Cell), 0 < A e) →
+    ∃ p ∈ DegreeSix.Tensor.unitDomain,
+      (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 0 < p r i) ∧
+        DegreeSix.Tensor.evaluate A p = DegreeSix.Tensor.norm A ∧
+          ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+            DegreeSix.Tensor.margin (DegreeSix.Tensor.weightedTensor A p) r i = DegreeSix.Tensor.norm A * p r i ^ 3
+@DegreeSix.Causal.fill_probability_dominates : ∀ {L : Type u_1} [inst : Fintype L] (w : L → ℝ) (hw : ∀ (i : L), 0 ≤ w i)
+  (hs : ∑ i, w i ≤ 1) (i0 i : L), w i ≤ (DegreeSix.Causal.fillProbability w hw hs i0).weight i
+@DegreeSix.Causal.fill_probability_zero : ∀ {L : Type u_1} [inst : Fintype L] (w : L → ℝ) (hw : ∀ (i : L), 0 ≤ w i)
+  (hs : ∑ i, w i ≤ 1) (i0 i : L), w i = 0 → i ≠ i0 → (DegreeSix.Causal.fillProbability w hw hs i0).weight i = 0
+@DegreeSix.Causal.block_representative_mem : ∀ {L : Type u_1} {S : Type u_2} [inst : Fintype L] [inst_1 : Nonempty L]
+  (f : L → S) (s : S), (∃ i, f i = s) → f (DegreeSix.Causal.blockRepresentative f s) = s
+@DegreeSix.Causal.completed_calendar_dominates : ∀ {L : Type u_1} [inst : Fintype L] [inst_1 : Nonempty L]
+  (f : DegreeSix.Causal.Calendar L DegreeSix.Causal.D6State) (w : Fin 3 → DegreeSix.Causal.D6State → L → ℝ)
+  (hw : ∀ (t : Fin 3) (s : DegreeSix.Causal.D6State) (i : L), 0 ≤ w t s i)
+  (hs : ∀ (t : Fin 3) (s : DegreeSix.Causal.D6State), ∑ i, w t s i ≤ 1) (t : Fin 3) (s : DegreeSix.Causal.D6State)
+  (i : L), w t s i ≤ (DegreeSix.Causal.completedCalendarEmissions f w hw hs t s).weight i
+@DegreeSix.Causal.completed_calendar_supported : ∀ {L : Type u_1} [inst : Fintype L] [inst_1 : Nonempty L]
+  (f : DegreeSix.Causal.Calendar L DegreeSix.Causal.D6State) (w : Fin 3 → DegreeSix.Causal.D6State → L → ℝ)
+  (hw : ∀ (t : Fin 3) (s : DegreeSix.Causal.D6State) (i : L), 0 ≤ w t s i)
+  (hs : ∀ (t : Fin 3) (s : DegreeSix.Causal.D6State), ∑ i, w t s i ≤ 1),
+  (∀ (t : Fin 3) (s : DegreeSix.Causal.D6State) (i : L), f t i ≠ s → w t s i = 0) →
+    DegreeSix.Causal.CalendarSupported f (DegreeSix.Causal.completedCalendarEmissions f w hw hs)
+@DegreeSix.Causal.calendar_cell_coordinate : ∀ {L : Type u_1} (f : DegreeSix.Causal.Calendar L DegreeSix.Causal.D6State)
+  (i : L) (r : Fin 3), DegreeSix.Tensor.coordinate (DegreeSix.Causal.calendarCell f i) r = f r i
+@DegreeSix.Causal.calendar_weighted_margin : ∀ {L : Type u_1} [inst : Fintype L]
+  (f : DegreeSix.Causal.Calendar L DegreeSix.Causal.D6State) (p : DegreeSix.Coupling.Potential) (r : Fin 3)
+  (s : DegreeSix.Causal.D6State),
+  DegreeSix.Tensor.margin
+      (DegreeSix.Tensor.weightedTensor (DegreeSix.Tensor.castTensor (DegreeSix.Causal.calendarTensor f)) p) r s =
+    ∑ i, if f r i = s then DegreeSix.Causal.calendarProfileProduct f p i else 0
+@DegreeSix.Causal.calendar_weighted_margin_le : ∀ {L : Type u_1} [inst : Fintype L]
+  (f : DegreeSix.Causal.Calendar L DegreeSix.Causal.D6State) (B : DegreeSix.Tensor.RealTensor),
+  (∀ (e : DegreeSix.Tensor.Cell), DegreeSix.Tensor.castTensor (DegreeSix.Causal.calendarTensor f) e ≤ B e) →
+    ∀ p ∈ DegreeSix.Tensor.unitDomain,
+      ∀ (r : Fin 3) (s : DegreeSix.Causal.D6State),
+        DegreeSix.Tensor.margin
+            (DegreeSix.Tensor.weightedTensor (DegreeSix.Tensor.castTensor (DegreeSix.Causal.calendarTensor f)) p) r s ≤
+          DegreeSix.Tensor.margin (DegreeSix.Tensor.weightedTensor B p) r s
+@DegreeSix.Causal.spectral_proposal_nonnegative : ∀ {L : Type u_1}
+  (f : DegreeSix.Causal.Calendar L DegreeSix.Causal.D6State) (p : DegreeSix.Coupling.Potential),
+  (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 0 < p r i) →
+    ∀ (v : ℝ),
+      0 < v → ∀ (r : Fin 3) (s : DegreeSix.Causal.D6State) (i : L), 0 ≤ DegreeSix.Causal.spectralProposal f p v r s i
+@DegreeSix.Causal.spectral_proposal_row_sum : ∀ {L : Type u_1} [inst : Fintype L]
+  (f : DegreeSix.Causal.Calendar L DegreeSix.Causal.D6State) (p : DegreeSix.Coupling.Potential) (v : ℝ) (r : Fin 3)
+  (s : DegreeSix.Causal.D6State),
+  ∑ i, DegreeSix.Causal.spectralProposal f p v r s i =
+    DegreeSix.Tensor.margin
+        (DegreeSix.Tensor.weightedTensor (DegreeSix.Tensor.castTensor (DegreeSix.Causal.calendarTensor f)) p) r s /
+      (v * p r s ^ 3)
+@DegreeSix.Causal.spectral_proposal_product : ∀ {L : Type u_1}
+  (f : DegreeSix.Causal.Calendar L DegreeSix.Causal.D6State) (p : DegreeSix.Coupling.Potential),
+  (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 0 < p r i) →
+    ∀ (v : ℝ),
+      0 < v →
+        ∀ (i : L),
+          DegreeSix.Causal.spectralProposal f p v 0 (f 0 i) i *
+              (DegreeSix.Causal.spectralProposal f p v 1 (f 1 i) i *
+                DegreeSix.Causal.spectralProposal f p v 2 (f 2 i) i) =
+            1 / v ^ 3
+@DegreeSix.Causal.positive_majorant_calendar : ∀ {L : Type u_1} [inst : Fintype L] [Nonempty L]
+  (f : DegreeSix.Causal.Calendar L DegreeSix.Causal.D6State) (B : DegreeSix.Tensor.RealTensor),
+  (∀ (e : DegreeSix.Tensor.Cell), 0 < B e) →
+    (∀ (e : DegreeSix.Tensor.Cell), DegreeSix.Tensor.castTensor (DegreeSix.Causal.calendarTensor f) e ≤ B e) →
+      ∃ b,
+        DegreeSix.Causal.CalendarSupported f b ∧
+          ∀ (i : L),
+            1 / DegreeSix.Tensor.norm B ^ 3 ≤ (b 0 (f 0 i)).weight i * ((b 1 (f 1 i)).weight i * (b 2 (f 2 i)).weight i)
+@DegreeSix.Causal.array_of_emissions_mem : ∀ {L : Type u_1} [inst : Fintype L]
+  (b : DegreeSix.Causal.CalendarEmissions L DegreeSix.Causal.D6State),
+  DegreeSix.Causal.arrayOfEmissions b ∈ DegreeSix.Causal.emissionArrayDomain
+@DegreeSix.Causal.emission_array_domain_closed : ∀ {L : Type u_1} [inst : Fintype L],
+  IsClosed DegreeSix.Causal.emissionArrayDomain
+@DegreeSix.Causal.emission_array_domain_compact : ∀ {L : Type u_1} [inst : Fintype L],
+  IsCompact DegreeSix.Causal.emissionArrayDomain
+@DegreeSix.Causal.calendar_emissions_compact_subsequence : ∀ {L : Type u_1} [inst : Fintype L]
+  (b : ℕ → DegreeSix.Causal.CalendarEmissions L DegreeSix.Causal.D6State),
+  ∃ c φ,
+    StrictMono φ ∧
+      ∀ (r : Fin 3) (s : DegreeSix.Causal.D6State) (i : L),
+        Filter.Tendsto (fun n => (b (φ n) r s).weight i) Filter.atTop (nhds ((c r s).weight i))
+@DegreeSix.Causal.calendar_supported_limit : ∀ {L : Type u_1} [inst : Fintype L]
+  (f : DegreeSix.Causal.Calendar L DegreeSix.Causal.D6State)
+  (b : ℕ → DegreeSix.Causal.CalendarEmissions L DegreeSix.Causal.D6State)
+  (c : DegreeSix.Causal.CalendarEmissions L DegreeSix.Causal.D6State),
+  (∀ (n : ℕ), DegreeSix.Causal.CalendarSupported f (b n)) →
+    (∀ (r : Fin 3) (s : DegreeSix.Causal.D6State) (i : L),
+        Filter.Tendsto (fun n => (b n r s).weight i) Filter.atTop (nhds ((c r s).weight i))) →
+      DegreeSix.Causal.CalendarSupported f c
+DegreeSix.Tensor.positive_regularization_positive : ∀ (A : DegreeSix.Tensor.RealTensor),
+  (∀ (e : DegreeSix.Tensor.Cell), 0 ≤ A e) →
+    ∀ (n : ℕ) (e : DegreeSix.Tensor.Cell), 0 < DegreeSix.Tensor.positiveRegularization A n e
+DegreeSix.Tensor.positive_regularization_majorizes : ∀ (A : DegreeSix.Tensor.RealTensor) (n : ℕ)
+  (e : DegreeSix.Tensor.Cell), A e ≤ DegreeSix.Tensor.positiveRegularization A n e
+DegreeSix.Tensor.positive_regularization_tendsto : ∀ (A : DegreeSix.Tensor.RealTensor),
+  Filter.Tendsto (DegreeSix.Tensor.positiveRegularization A) Filter.atTop (nhds A)
+DegreeSix.Tensor.positive_regularization_norm_tendsto : ∀ (A : DegreeSix.Tensor.RealTensor),
+  Filter.Tendsto (fun n => DegreeSix.Tensor.norm (DegreeSix.Tensor.positiveRegularization A n)) Filter.atTop
+    (nhds (DegreeSix.Tensor.norm A))
+@DegreeSix.Causal.calendar_tensor_occupied_cell_positive : ∀ {L : Type u_1} [inst : Fintype L]
+  (f : DegreeSix.Causal.Calendar L DegreeSix.Causal.D6State) (i : L),
+  0 < DegreeSix.Tensor.castTensor (DegreeSix.Causal.calendarTensor f) (DegreeSix.Causal.calendarCell f i)
+@DegreeSix.Causal.calendar_tensor_norm_positive : ∀ {L : Type u_1} [inst : Fintype L] [Nonempty L]
+  (f : DegreeSix.Causal.Calendar L DegreeSix.Causal.D6State),
+  0 < DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor (DegreeSix.Causal.calendarTensor f))
+@DegreeSix.Causal.calendar_spectral_attainment : ∀ {L : Type u_1} [inst : Fintype L] [Nonempty L]
+  (f : DegreeSix.Causal.Calendar L DegreeSix.Causal.D6State),
+  ∃ c,
+    DegreeSix.Causal.CalendarSupported f c ∧
+      ∀ (i : L),
+        1 / DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor (DegreeSix.Causal.calendarTensor f)) ^ 3 ≤
+          (c 0 (f 0 i)).weight i * ((c 1 (f 1 i)).weight i * (c 2 (f 2 i)).weight i)
+@DegreeSix.Causal.calendar_uniform_success_le_inverse_cube : ∀ {L : Type u_1} [inst : Fintype L] [Nonempty L]
+  (f : DegreeSix.Causal.Calendar L DegreeSix.Causal.D6State)
+  (b : DegreeSix.Causal.CalendarEmissions L DegreeSix.Causal.D6State) (s : ℝ),
+  0 ≤ s →
+    (∀ (i : L), s ≤ (b 0 (f 0 i)).weight i * ((b 1 (f 1 i)).weight i * (b 2 (f 2 i)).weight i)) →
+      s ≤ 1 / DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor (DegreeSix.Causal.calendarTensor f)) ^ 3
+@DegreeSix.Causal.calendar_spectral_upper_label : ∀ {L : Type u_1} [inst : Fintype L] [Nonempty L]
+  (f : DegreeSix.Causal.Calendar L DegreeSix.Causal.D6State)
+  (b : DegreeSix.Causal.CalendarEmissions L DegreeSix.Causal.D6State),
+  ∃ i,
+    (b 0 (f 0 i)).weight i * ((b 1 (f 1 i)).weight i * (b 2 (f 2 i)).weight i) ≤
+      1 / DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor (DegreeSix.Causal.calendarTensor f)) ^ 3
+@DegreeSix.Causal.calendar_spectral_optimality : ∀ {L : Type u_1} [inst : Fintype L] [Nonempty L]
+  (f : DegreeSix.Causal.Calendar L DegreeSix.Causal.D6State),
+  ∃ b,
+    DegreeSix.Causal.CalendarSupported f b ∧
+      (∀ (i : L),
+          1 / DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor (DegreeSix.Causal.calendarTensor f)) ^ 3 ≤
+            (b 0 (f 0 i)).weight i * ((b 1 (f 1 i)).weight i * (b 2 (f 2 i)).weight i)) ∧
+        ∀ (c : DegreeSix.Causal.CalendarEmissions L DegreeSix.Causal.D6State),
+          ∃ i,
+            (c 0 (f 0 i)).weight i * ((c 1 (f 1 i)).weight i * (c 2 (f 2 i)).weight i) ≤
+              1 / DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor (DegreeSix.Causal.calendarTensor f)) ^ 3
+DegreeSix.Causal.d6_integer_tensor_spectral_realization : ∀ (q : ℕ),
+  ∀ A ∈ DegreeSix.Tensor.integerDomain q,
+    ∃ f,
+      DegreeSix.Causal.calendarTensor f = A ∧
+        ∃ b,
+          DegreeSix.Causal.CalendarSupported f b ∧
+            (∀ (i : DegreeSix.Causal.D6Label q),
+                1 / DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor A) ^ 3 ≤
+                  (b 0 (f 0 i)).weight i * ((b 1 (f 1 i)).weight i * (b 2 (f 2 i)).weight i)) ∧
+              ∀ (c : DegreeSix.Causal.CalendarEmissions (DegreeSix.Causal.D6Label q) DegreeSix.Causal.D6State),
+                ∃ i,
+                  (c 0 (f 0 i)).weight i * ((c 1 (f 1 i)).weight i * (c 2 (f 2 i)).weight i) ≤
+                    1 / DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor A) ^ 3
+DegreeSix.Causal.d6_calendar_inverse_cube_le_minimum : ∀ (q : ℕ)
+  (f : DegreeSix.Causal.Calendar (DegreeSix.Causal.D6Label q) DegreeSix.Causal.D6State),
+  1 / DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor (DegreeSix.Causal.calendarTensor f)) ^ 3 ≤
+    1 / DegreeSix.Tensor.integerMinimum q ^ 3
+DegreeSix.Causal.d6_worst_case_spectral_lower_bound : ∀ (q : ℕ) (M : DegreeSix.Causal.D6Machine q),
+  1 - 1 / DegreeSix.Tensor.integerMinimum q ^ 3 ≤ DegreeSix.Causal.d6WorstCaseError q M
+DegreeSix.Causal.d6_minimax_spectral_lower_bound : ∀ (q : ℕ),
+  1 - 1 / DegreeSix.Tensor.integerMinimum q ^ 3 ≤ DegreeSix.Causal.d6MinimaxError q
+'DegreeSix.Causal.cubic_amgm_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.calendar_incidence_amgm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.calendar_mode_weighted_sum_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.calendar_evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.calendar_spectral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.other_mode_product_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.additive_variation_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.evaluate_additive_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.additive_variation_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.additive_variation_cube_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.additive_variation_cube_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.cubic_maximum_first_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.maximizer_mode_slope_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.cell_basis_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.evaluate_cell_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.cell_le_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.norm_positive_of_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.unit_mode_positive_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.other_mode_product_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.mode_slope_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.positive_tensor_maximizer_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.slope_weighted_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.slope_euler_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.positive_tensor_maximizer_stationarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.positive_tensor_maximizer_weighted_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.positive_tensor_spectral_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.fill_probability_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.fill_probability_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.block_representative_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.completed_calendar_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.completed_calendar_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.calendar_cell_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.calendar_weighted_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.calendar_weighted_margin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.spectral_proposal_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.spectral_proposal_row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.spectral_proposal_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.positive_majorant_calendar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.array_of_emissions_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.emission_array_domain_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.emission_array_domain_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.calendar_emissions_compact_subsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.calendar_supported_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.positive_regularization_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.positive_regularization_majorizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.positive_regularization_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.positive_regularization_norm_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.calendar_tensor_occupied_cell_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.calendar_tensor_norm_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.calendar_spectral_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.calendar_uniform_success_le_inverse_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.calendar_spectral_upper_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.calendar_spectral_optimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_integer_tensor_spectral_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_calendar_inverse_cube_le_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_worst_case_spectral_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Causal.d6_minimax_spectral_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

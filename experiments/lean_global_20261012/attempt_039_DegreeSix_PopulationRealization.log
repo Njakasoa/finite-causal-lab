@@ -1,0 +1,14 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationRealization.lean:21:57: error: unsolved goals
+C : Type u_1
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+k : C → ℕ
+c : C
+⊢ {x | x.fst = c}.card = k c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationRealization.lean:23:27: warning: This simp argument is unused:
+  Fintype.sum_sigma
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [count_eq_indicator]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

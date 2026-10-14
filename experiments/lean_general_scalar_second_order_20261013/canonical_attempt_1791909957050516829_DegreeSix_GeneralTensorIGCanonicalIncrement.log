@@ -1,0 +1,301 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGCanonicalIncrement.lean:106:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  layerMargin (constantTwoLayer high (layerIndex m T r) ↑(m - layerRemainder m T r) ↑(layerRemainder m T r)) high
+    (layerIndex m T r) t i
+in the target expression
+  layerMargin (igCanonicalReference r high) high (layerIndex m T r) t i +
+      layerMargin (igCanonicalReference r high) high (layerIndex m T r + 1) t i =
+    1
+
+case pos
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+high : Fin m → Bool
+hh : highSize high = r
+hl : 0 < lowSize high
+hlow : lowSize high = m - r
+hrem : layerRemainder m T r < m
+hsub : ↑(m - layerRemainder m T r) = ↑m - ↑(layerRemainder m T r)
+hk : layerIndex m T r < T
+hd :
+  have C := constantTwoLayer high (layerIndex m T r) ↑(m - layerRemainder m T r) ↑(layerRemainder m T r);
+  (∀ (e : Cell m T), 0 ≤ C e) ∧
+    (∀ (e : Cell m T), highCount high e ≠ layerIndex m T r → highCount high e ≠ layerIndex m T r + 1 → C e = 0) ∧
+      layerMass C high (layerIndex m T r) = ↑(m - layerRemainder m T r) ∧
+        layerMass C high (layerIndex m T r + 1) = ↑(layerRemainder m T r) ∧
+          (∀ (t : Fin T) (i : Fin m),
+              high i ≠ true →
+                layerMargin C high (layerIndex m T r) t i =
+                  (↑T - ↑(layerIndex m T r)) * ↑(m - layerRemainder m T r) / (↑T * ↑(lowSize high))) ∧
+            (∀ (t : Fin T) (i : Fin m),
+                high i ≠ true →
+                  layerMargin C high (layerIndex m T r + 1) t i =
+                    (↑T - ↑(layerIndex m T r) - 1) * ↑(layerRemainder m T r) / (↑T * ↑(lowSize high))) ∧
+              (∀ (t : Fin T) (i : Fin m),
+                  high i = true →
+                    layerMargin C high (layerIndex m T r) t i =
+                      ↑(layerIndex m T r) * ↑(m - layerRemainder m T r) / (↑T * ↑(highSize high))) ∧
+                ∀ (t : Fin T) (i : Fin m),
+                  high i = true →
+                    layerMargin C high (layerIndex m T r + 1) t i =
+                      (↑(layerIndex m T r) + 1) * ↑(layerRemainder m T r) / (↑T * ↑(highSize high))
+hs :
+  ∀ (e : Cell m T),
+    rowHighCount (fun x => high) e ≠ layerIndex m T r →
+      rowHighCount (fun x => high) e ≠ layerIndex m T r + 1 → igCanonicalReference r high e = 0
+t : Fin T
+i : Fin m
+hi : high i = true
+⊢ layerMargin (igCanonicalReference r high) high (layerIndex m T r) t i +
+      layerMargin (igCanonicalReference r high) high (layerIndex m T r + 1) t i =
+    1
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGCanonicalIncrement.lean:108:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  layerMargin (constantTwoLayer high (layerIndex m T r) ↑(m - layerRemainder m T r) ↑(layerRemainder m T r)) high
+    (layerIndex m T r) t i
+in the target expression
+  layerMargin (igCanonicalReference r high) high (layerIndex m T r) t i +
+      layerMargin (igCanonicalReference r high) high (layerIndex m T r + 1) t i =
+    1
+
+case neg
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+high : Fin m → Bool
+hh : highSize high = r
+hl : 0 < lowSize high
+hlow : lowSize high = m - r
+hrem : layerRemainder m T r < m
+hsub : ↑(m - layerRemainder m T r) = ↑m - ↑(layerRemainder m T r)
+hk : layerIndex m T r < T
+hd :
+  have C := constantTwoLayer high (layerIndex m T r) ↑(m - layerRemainder m T r) ↑(layerRemainder m T r);
+  (∀ (e : Cell m T), 0 ≤ C e) ∧
+    (∀ (e : Cell m T), highCount high e ≠ layerIndex m T r → highCount high e ≠ layerIndex m T r + 1 → C e = 0) ∧
+      layerMass C high (layerIndex m T r) = ↑(m - layerRemainder m T r) ∧
+        layerMass C high (layerIndex m T r + 1) = ↑(layerRemainder m T r) ∧
+          (∀ (t : Fin T) (i : Fin m),
+              high i ≠ true →
+                layerMargin C high (layerIndex m T r) t i =
+                  (↑T - ↑(layerIndex m T r)) * ↑(m - layerRemainder m T r) / (↑T * ↑(lowSize high))) ∧
+            (∀ (t : Fin T) (i : Fin m),
+                high i ≠ true →
+                  layerMargin C high (layerIndex m T r + 1) t i =
+                    (↑T - ↑(layerIndex m T r) - 1) * ↑(layerRemainder m T r) / (↑T * ↑(lowSize high))) ∧
+              (∀ (t : Fin T) (i : Fin m),
+                  high i = true →
+                    layerMargin C high (layerIndex m T r) t i =
+                      ↑(layerIndex m T r) * ↑(m - layerRemainder m T r) / (↑T * ↑(highSize high))) ∧
+                ∀ (t : Fin T) (i : Fin m),
+                  high i = true →
+                    layerMargin C high (layerIndex m T r + 1) t i =
+                      (↑(layerIndex m T r) + 1) * ↑(layerRemainder m T r) / (↑T * ↑(highSize high))
+hs :
+  ∀ (e : Cell m T),
+    rowHighCount (fun x => high) e ≠ layerIndex m T r →
+      rowHighCount (fun x => high) e ≠ layerIndex m T r + 1 → igCanonicalReference r high e = 0
+t : Fin T
+i : Fin m
+hi : ¬high i = true
+⊢ layerMargin (igCanonicalReference r high) high (layerIndex m T r) t i +
+      layerMargin (igCanonicalReference r high) high (layerIndex m T r + 1) t i =
+    1
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGCanonicalIncrement.lean:113:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  layerMargin (constantTwoLayer high (layerIndex m T r) ↑(m - layerRemainder m T r) ↑(layerRemainder m T r)) high
+    (layerIndex m T r) t i
+in the target expression
+  layerMargin (igCanonicalReference r high) high (layerIndex m T r) t i = igLowerDegreeSlope m T r (fun x => high) t i
+
+case pos
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+high : Fin m → Bool
+hh : highSize high = r
+hl : 0 < lowSize high
+hlow : lowSize high = m - r
+hrem : layerRemainder m T r < m
+hsub : ↑(m - layerRemainder m T r) = ↑m - ↑(layerRemainder m T r)
+hk : layerIndex m T r < T
+hd :
+  have C := constantTwoLayer high (layerIndex m T r) ↑(m - layerRemainder m T r) ↑(layerRemainder m T r);
+  (∀ (e : Cell m T), 0 ≤ C e) ∧
+    (∀ (e : Cell m T), highCount high e ≠ layerIndex m T r → highCount high e ≠ layerIndex m T r + 1 → C e = 0) ∧
+      layerMass C high (layerIndex m T r) = ↑(m - layerRemainder m T r) ∧
+        layerMass C high (layerIndex m T r + 1) = ↑(layerRemainder m T r) ∧
+          (∀ (t : Fin T) (i : Fin m),
+              high i ≠ true →
+                layerMargin C high (layerIndex m T r) t i =
+                  (↑T - ↑(layerIndex m T r)) * ↑(m - layerRemainder m T r) / (↑T * ↑(lowSize high))) ∧
+            (∀ (t : Fin T) (i : Fin m),
+                high i ≠ true →
+                  layerMargin C high (layerIndex m T r + 1) t i =
+                    (↑T - ↑(layerIndex m T r) - 1) * ↑(layerRemainder m T r) / (↑T * ↑(lowSize high))) ∧
+              (∀ (t : Fin T) (i : Fin m),
+                  high i = true →
+                    layerMargin C high (layerIndex m T r) t i =
+                      ↑(layerIndex m T r) * ↑(m - layerRemainder m T r) / (↑T * ↑(highSize high))) ∧
+                ∀ (t : Fin T) (i : Fin m),
+                  high i = true →
+                    layerMargin C high (layerIndex m T r + 1) t i =
+                      (↑(layerIndex m T r) + 1) * ↑(layerRemainder m T r) / (↑T * ↑(highSize high))
+hs :
+  ∀ (e : Cell m T),
+    rowHighCount (fun x => high) e ≠ layerIndex m T r →
+      rowHighCount (fun x => high) e ≠ layerIndex m T r + 1 → igCanonicalReference r high e = 0
+t : Fin T
+i : Fin m
+hi : high i = true
+⊢ layerMargin (igCanonicalReference r high) high (layerIndex m T r) t i = igLowerDegreeSlope m T r (fun x => high) t i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGCanonicalIncrement.lean:115:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  layerMargin (constantTwoLayer high (layerIndex m T r) ↑(m - layerRemainder m T r) ↑(layerRemainder m T r)) high
+    (layerIndex m T r) t i
+in the target expression
+  layerMargin (igCanonicalReference r high) high (layerIndex m T r) t i = igLowerDegreeSlope m T r (fun x => high) t i
+
+case neg
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+high : Fin m → Bool
+hh : highSize high = r
+hl : 0 < lowSize high
+hlow : lowSize high = m - r
+hrem : layerRemainder m T r < m
+hsub : ↑(m - layerRemainder m T r) = ↑m - ↑(layerRemainder m T r)
+hk : layerIndex m T r < T
+hd :
+  have C := constantTwoLayer high (layerIndex m T r) ↑(m - layerRemainder m T r) ↑(layerRemainder m T r);
+  (∀ (e : Cell m T), 0 ≤ C e) ∧
+    (∀ (e : Cell m T), highCount high e ≠ layerIndex m T r → highCount high e ≠ layerIndex m T r + 1 → C e = 0) ∧
+      layerMass C high (layerIndex m T r) = ↑(m - layerRemainder m T r) ∧
+        layerMass C high (layerIndex m T r + 1) = ↑(layerRemainder m T r) ∧
+          (∀ (t : Fin T) (i : Fin m),
+              high i ≠ true →
+                layerMargin C high (layerIndex m T r) t i =
+                  (↑T - ↑(layerIndex m T r)) * ↑(m - layerRemainder m T r) / (↑T * ↑(lowSize high))) ∧
+            (∀ (t : Fin T) (i : Fin m),
+                high i ≠ true →
+                  layerMargin C high (layerIndex m T r + 1) t i =
+                    (↑T - ↑(layerIndex m T r) - 1) * ↑(layerRemainder m T r) / (↑T * ↑(lowSize high))) ∧
+              (∀ (t : Fin T) (i : Fin m),
+                  high i = true →
+                    layerMargin C high (layerIndex m T r) t i =
+                      ↑(layerIndex m T r) * ↑(m - layerRemainder m T r) / (↑T * ↑(highSize high))) ∧
+                ∀ (t : Fin T) (i : Fin m),
+                  high i = true →
+                    layerMargin C high (layerIndex m T r + 1) t i =
+                      (↑(layerIndex m T r) + 1) * ↑(layerRemainder m T r) / (↑T * ↑(highSize high))
+hs :
+  ∀ (e : Cell m T),
+    rowHighCount (fun x => high) e ≠ layerIndex m T r →
+      rowHighCount (fun x => high) e ≠ layerIndex m T r + 1 → igCanonicalReference r high e = 0
+t : Fin T
+i : Fin m
+hi : ¬high i = true
+⊢ layerMargin (igCanonicalReference r high) high (layerIndex m T r) t i = igLowerDegreeSlope m T r (fun x => high) t i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGCanonicalIncrement.lean:136:2: error: unsolved goals
+case pos
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+high : Fin m → Bool
+hh : highSize high = r
+e : Cell m T
+hl : 0 < lowSize high
+h0 : 0 < (layerCells high (layerIndex m T r)).card
+h1 : 0 < (layerCells high (layerIndex m T r + 1)).card
+h0n : ↑(layerCells high (layerIndex m T r)).card ≠ 0
+h1n : ↑(layerCells high (layerIndex m T r + 1)).card ≠ 0
+he0 : highCount high e = layerIndex m T r
+he1 : highCount high e ≠ layerIndex m T r + 1
+⊢ ↑(m - layerRemainder m T r) =
+    ↑(m - layerRemainder m T r) +
+      ↑(layerCells high (layerIndex m T r)).card *
+        if layerIndex m T r = layerIndex m T r + 1 then
+          ↑(layerRemainder m T r) / ↑(layerCells high (layerIndex m T r + 1)).card
+        else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGCanonicalIncrement.lean:142:4: error: unsolved goals
+case pos
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+high : Fin m → Bool
+hh : highSize high = r
+e : Cell m T
+hl : 0 < lowSize high
+h0 : 0 < (layerCells high (layerIndex m T r)).card
+h1 : 0 < (layerCells high (layerIndex m T r + 1)).card
+h0n : ↑(layerCells high (layerIndex m T r)).card ≠ 0
+h1n : ↑(layerCells high (layerIndex m T r + 1)).card ≠ 0
+he0 : ¬highCount high e = layerIndex m T r
+he1 : highCount high e = layerIndex m T r + 1
+⊢ ↑(if layerIndex m T r + 1 = layerIndex m T r then
+        (layerCells high (layerIndex m T r)).card * (m - layerRemainder m T r)
+      else (layerCells high (layerIndex m T r)).card * layerRemainder m T r) =
+    ↑(layerCells high (layerIndex m T r)).card *
+      ((↑(layerCells high (layerIndex m T r + 1)).card *
+          if layerIndex m T r + 1 = layerIndex m T r then
+            ↑(m - layerRemainder m T r) / ↑(layerCells high (layerIndex m T r)).card
+          else 0) +
+        ↑(layerRemainder m T r))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGCanonicalIncrement.lean:139:21: warning: This simp argument is unused:
+  he1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [igCanonicalIncrement, he0, ite_true, igCanonicalPeriod, Nat.cast_mul, igCanonicalReference,
+    constantTwoLayer, Pi.add_apply, constantLayer, ite_false, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGCanonicalIncrement.lean:139:26: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [igCanonicalIncrement, he0, ite_true, igCanonicalPeriod, Nat.cast_mul, igCanonicalReference,
+    constantTwoLayer, Pi.add_apply, constantLayer, he1, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGCanonicalIncrement.lean:139:37: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [igCanonicalIncrement, he0, ite_true, igCanonicalPeriod, Nat.cast_mul, igCanonicalReference,
+    constantTwoLayer, Pi.add_apply, constantLayer, he1, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGCanonicalIncrement.lean:142:39: warning: This simp argument is unused:
+  he0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [igCanonicalIncrement, ite_false, he1, ite_true, igCanonicalPeriod, Nat.cast_mul,
+    igCanonicalReference, constantTwoLayer, Pi.add_apply, constantLayer, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGCanonicalIncrement.lean:142:44: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [igCanonicalIncrement, he0, he1, ite_true, igCanonicalPeriod, Nat.cast_mul, igCanonicalReference,
+    constantTwoLayer, Pi.add_apply, constantLayer, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGCanonicalIncrement.lean:144:37: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [igCanonicalIncrement, he0, ite_false, he1, ite_true, igCanonicalPeriod, Nat.cast_mul,
+    igCanonicalReference, constantTwoLayer, Pi.add_apply, constantLayer]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

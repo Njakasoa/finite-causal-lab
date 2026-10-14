@@ -1,0 +1,29 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorPositiveStationarity.lean:33:6: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal
+
+Hint: Use `set_option trace.split.failure true` to display additional diagnostic information
+
+A : RealTensor
+hA : ∀ (e : Cell), 0 < A e
+p : Potential
+hp : p ∈ unitDomain
+r : Fin 3
+i j0 : Labels
+h0 : 0 < p 0 j0
+j1 : Labels
+h1 : 0 < p 1 j1
+j2 : Labels
+h2 : 0 < p 2 j2
+e : Cell
+he : coordinate e r = i
+hprod : 0 < otherModeProduct p r e
+hh : 0 < if coordinate e r = i then A e * otherModeProduct p r e else 0
+d : Cell
+x✝ : d ∈ Finset.univ
+⊢ 0 ≤ ?m.105 d
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorPositiveStationarity.lean:32:4: error: Type mismatch
+  Finset.single_le_sum (fun d x => ?m.110) (Finset.mem_univ e)
+has type
+  ?m.105 e ≤ ∑ x, ?m.105 x
+but is expected to have type
+  (if coordinate e r = i then A e * otherModeProduct p r e else 0) ≤
+    ∑ e, if coordinate e r = i then A e * otherModeProduct p r e else 0

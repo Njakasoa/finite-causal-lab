@@ -1,0 +1,48 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:604:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  B 0 i j k
+in the target expression
+  B ((fun i => i) ⟨0, ⋯⟩) i j k ∈ spatialCellField B
+
+case pos
+B : Weights
+hB : Feasible B
+i j k : Labels
+ha : allowed 0 i j k
+hb : B 1 i j k = 0
+he : B 0 i j k = spatialCell B i j k
+⊢ B ((fun i => i) ⟨0, ⋯⟩) i j k ∈ spatialCellField B
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:606:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  B 0 i j k
+in the target expression
+  B ((fun i => i) ⟨0, ⋯⟩) i j k ∈ spatialCellField B
+
+case neg
+B : Weights
+hB : Feasible B
+i j k : Labels
+ha : ¬allowed 0 i j k
+⊢ B ((fun i => i) ⟨0, ⋯⟩) i j k ∈ spatialCellField B
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:613:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  B 1 i j k
+in the target expression
+  B ((fun i => i) ⟨1, ⋯⟩) i j k ∈ spatialCellField B
+
+case pos
+B : Weights
+hB : Feasible B
+i j k : Labels
+ha : allowed 1 i j k
+hb : B 0 i j k = 0
+he : B 1 i j k = spatialCell B i j k
+⊢ B ((fun i => i) ⟨1, ⋯⟩) i j k ∈ spatialCellField B
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:615:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  B 1 i j k
+in the target expression
+  B ((fun i => i) ⟨1, ⋯⟩) i j k ∈ spatialCellField B
+
+case neg
+B : Weights
+hB : Feasible B
+i j k : Labels
+ha : ¬allowed 1 i j k
+⊢ B ((fun i => i) ⟨1, ⋯⟩) i j k ∈ spatialCellField B

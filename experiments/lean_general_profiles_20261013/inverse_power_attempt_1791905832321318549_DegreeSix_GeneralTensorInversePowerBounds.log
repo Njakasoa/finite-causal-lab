@@ -1,0 +1,52 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorInversePowerBounds.lean:21:4: error: linarith failed to find a contradiction
+case succ
+x : ℝ
+hx0 : 0 ≤ x
+hx1 : x ≤ 1
+T : ℕ
+ih : x ^ T ≤ 1 → 1 - x ^ T ≤ ↑T * (1 - x)
+hp : x ^ (T + 1) ≤ 1
+hpow : x ^ T ≤ 1
+hm : 0 ≤ (1 - x ^ T) * (1 - x)
+a✝ : (↑T + 1) * (1 - x) < 1 - x ^ T * x
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorInversePowerBounds.lean:25:47: error: unexpected token 'λ'; expected '}'
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorInversePowerBounds.lean:80:71: error: unsolved goals
+case h
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+C : ℝ
+hC : 0 ≤ C
+Q : ℕ
+hQ : 1 ≤ Q
+hupper : ∀ (q : ℕ), Q ≤ q → integerMinimum m T q r - relaxedMinimum m T q r ≤ C / ↑q ^ 3
+q : ℕ
+hq : Q ≤ q
+hq1 : 1 ≤ q
+hqpos : 0 < ↑q
+⊢ ?m.248
+
+m T r : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+C : ℝ
+hC : 0 ≤ C
+Q : ℕ
+hQ : 1 ≤ Q
+hupper : ∀ (q : ℕ), Q ≤ q → integerMinimum m T q r - relaxedMinimum m T q r ≤ C / ↑q ^ 3
+q : ℕ
+hq : Q ≤ q
+hq1 : 1 ≤ q
+hqpos : 0 < ↑q
+h : ?m.248
+⊢ (0 ≤ 1 - (relaxedMinimum m T q r / integerMinimum m T q r) ^ T ∧
+      1 - (relaxedMinimum m T q r / integerMinimum m T q r) ^ T ≤ ↑T * C / ↑q ^ 4) ∧
+    0 ≤ 1 / relaxedMinimum m T q r ^ T - 1 / integerMinimum m T q r ^ T ∧
+      1 / relaxedMinimum m T q r ^ T - 1 / integerMinimum m T q r ^ T ≤ ↑T * C / ↑q ^ (T + 4)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorInversePowerBounds.lean:86:8: error: unexpected token 'λ'; expected command

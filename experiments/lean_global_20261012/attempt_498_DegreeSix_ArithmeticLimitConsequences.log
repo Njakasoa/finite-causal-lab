@@ -1,0 +1,19 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticLimitConsequences.lean:26:25: error: unexpected token ':='; expected term
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticLimitConsequences.lean:26:12: error: Function expected at
+  0
+but this term has type
+  ?m.99
+
+Note: Expected a function because this term is being applied to the argument
+  C - (a : ℝ)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticLimitConsequences.lean:26:7: error: Missing cases:
+_
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticLimitConsequences.lean:23:69: error: unsolved goals
+θ : ℝ
+hθ : θ ∈ Set.Ioo lower upper
+hf : (Polynomial.aeval θ) thetaPoly = 0
+a : ℚ
+C : ℝ := gamma * pencilEnergy θ
+hne : C ≠ ↑a
+hd : sorry
+⊢ ∃ ε, 0 < ε ∧ ∃ Q, ∀ (q : ℕ), Q ≤ q → q % 45 = 7 → ε < |↑q ^ 3 * (integerMinimum q - relaxedMinimum q) - ↑a|

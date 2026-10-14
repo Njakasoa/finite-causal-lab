@@ -1,0 +1,39 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorCenteredProfileLattice.lean:69:4: error: No goals to be solved
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorCenteredProfileLattice.lean:70:2: error: unsolved goals
+case neg
+m T r q : ℕ
+hT : 0 < T
+hr : 0 < r
+hrm : r < m
+A : IntegerTensor m T
+high : Fin T → Fin m → Bool
+t : Fin T
+i : Fin m
+k : ℕ := finiteGHK m T r q
+a : ℕ := finiteGHA m T r q
+d : ℕ := naturalRowLayerMargin A high k t i
+hT0 : ↑T ≠ 0
+hr0 : ↑r ≠ 0
+hl0 : ↑(m - r) ≠ 0
+hi : ¬high t i = true
+⊢ ↑T * ↑r * ↑(m - r) * ↑(naturalRowLayerMargin A high (finiteGHK m T r q) t i) -
+      ↑(if false = true then ↑(m - r) * ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q)
+        else ↑(finiteGHA m T r q) * ↑r * ↑(T - finiteGHK m T r q)) =
+    ↑T * ↑r * ↑(m - r) * ↑(naturalRowLayerMargin A high (finiteGHK m T r q) t i) -
+      ↑T * ↑r * ↑(m - r) *
+        if false = true then ↑(finiteGHK m T r q) * ↑(finiteGHA m T r q) * (↑T)⁻¹ * (↑r)⁻¹
+        else ↑(finiteGHA m T r q) * (↑T)⁻¹ * ↑(T - finiteGHK m T r q) * (↑(m - r))⁻¹
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorCenteredProfileLattice.lean:70:63: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [centeredLayerNumerator, centeredLayerScale, hi, Int.cast_sub, Int.cast_mul, Int.cast_natCast,
+    Nat.cast_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

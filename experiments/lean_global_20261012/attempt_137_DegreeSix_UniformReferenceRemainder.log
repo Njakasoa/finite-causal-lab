@@ -1,0 +1,18 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformReferenceRemainder.lean:22:4: error: Type mismatch
+  Finset.sum_nonneg fun j x => Finset.sum_nonneg fun k x => hB l i j k
+has type
+  0 ≤ ∑ i_1 ∈ ?m.380, ∑ i_2 ∈ ?m.397 i_1, B l i i_1 i_2
+but is expected to have type
+  0 ≤ Coupling.margin B l ((fun i => i) ⟨0, ⋯⟩) i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformReferenceRemainder.lean:23:4: error: Type mismatch
+  Finset.sum_nonneg fun j x => Finset.sum_nonneg fun k x => hB l j i k
+has type
+  0 ≤ ∑ i_1 ∈ ?m.407, ∑ i_2 ∈ ?m.424 i_1, B l i_1 i i_2
+but is expected to have type
+  0 ≤ Coupling.margin B l ((fun i => i) ⟨1, ⋯⟩) i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformReferenceRemainder.lean:24:4: error: Type mismatch
+  Finset.sum_nonneg fun j x => Finset.sum_nonneg fun k x => hB l j k i
+has type
+  0 ≤ ∑ i_1 ∈ ?m.434, ∑ i_2 ∈ ?m.451 i_1, B l i_1 i_2 i
+but is expected to have type
+  0 ≤ Coupling.margin B l ((fun i => i) ⟨2, ⋯⟩) i

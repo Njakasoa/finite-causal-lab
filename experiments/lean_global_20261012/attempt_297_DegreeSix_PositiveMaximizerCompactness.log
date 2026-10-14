@@ -1,0 +1,37 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositiveMaximizerCompactness.lean:18:16: error: Application type mismatch: The argument
+  he
+has type
+  norm (A n) = evaluate (A n) p
+but is expected to have type
+  evaluate (A n) p = norm (A n)
+in the application
+  ⟨hp, he⟩
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositiveMaximizerCompactness.lean:61:47: error: failed to synthesize
+  Zero ?m.144
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositiveMaximizerCompactness.lean:62:73: error: failed to synthesize
+  Zero ?m.144
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositiveMaximizerCompactness.lean:62:86: error: Application type mismatch: The argument
+  Finset.mem_univ r
+has type
+  r ∈ Finset.univ
+but is expected to have type
+  Fin.fintype 16 ∈ ?m.133
+in the application
+  Finset.single_le_sum (fun s x => Finset.sum_nonneg fun j x_1 => ?m.155) (Finset.mem_univ r)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositiveMaximizerCompactness.lean:68:6: error: Type mismatch: After simplification, term
+  Tendsto.abs (Tendsto.sub (hδ r i) tendsto_const_nhds)
+ has type
+  Tendsto (fun x => |Coupling.margin (B x) 0 r i - relaxedDegree (↑(q x)) r i - ?m.226|) atTop (𝓝 |δ r i - ?m.226|)
+but is expected to have type
+  Tendsto (fun n => |Coupling.margin (B n) 0 r i - relaxedDegree (↑(q n)) r i - δ r i|) atTop (𝓝 0)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositiveMaximizerCompactness.lean:74:17: error(lean.unknownIdentifier): Unknown identifier `abs_add`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PositiveMaximizerCompactness.lean:78:75: warning: Variable name `hD` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hD
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

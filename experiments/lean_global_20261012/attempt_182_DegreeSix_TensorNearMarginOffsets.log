@@ -1,0 +1,40 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorNearMarginOffsets.lean:17:2: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorNearMarginOffsets.lean:64:23: error: unsolved goals
+K : ℝ
+hK : 0 ≤ K
+q : ℕ
+hq : 6 ≤ q
+A : IntegerTensor
+hA : A ∈ integerDomain q
+hnear : norm (castTensor A) - relaxedMinimum q ≤ K / ↑q ^ 3
+r : Fin 3
+hqr : 1 ≤ ↑q
+hqp : 0 < ↑q
+hn : 0 < 16 * ↑q + 10
+hmass : mass (castTensor A) = 16 * ↑q + 10
+hnonneg : ∀ (e : Cell), 0 ≤ castTensor A e
+hvariance :
+  ∑ i, (margin (castTensor A) r i - (↑q + 5 / 8)) ^ 2 ≤ 32 * (16 * ↑q + 10) * (norm (castTensor A) - (↑q + 5 / 8))
+hmean : relaxedMinimum q - (↑q + 5 / 8) ≤ 2 / ↑q
+hq3 : ↑q ≤ ↑q ^ 3
+hKq : K / ↑q ^ 3 ≤ K / ↑q
+hupper : norm (castTensor A) - (↑q + 5 / 8) ≤ (2 + K) / ↑q
+hmeanid : (16 * ↑q + 10) / 16 = ↑q + 5 / 8
+⊢ 32 * 26 = 832
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorNearMarginOffsets.lean:76:75: error(lean.unknownIdentifier): Unknown identifier `integerGapConstant`
+
+Note: It is not possible to treat `integerGapConstant` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorNearMarginOffsets.lean:77:36: error(lean.unknownIdentifier): Unknown identifier `integerGapConstant`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorNearMarginOffsets.lean:77:69: error(lean.unknownIdentifier): Unknown identifier `integerGapConstant`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorNearMarginOffsets.lean:77:88: error(lean.unknownIdentifier): Unknown identifier `normGapConstant`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorNearMarginOffsets.lean:77:56: error: unsolved goals
+q : ℕ
+hq : 7200 ≤ q
+A : IntegerTensor
+hA : A ∈ integerDomain q
+hmin : norm (castTensor A) = integerMinimum q
+r : Fin 3
+⊢ 0 ≤ sorry ()
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorNearMarginOffsets.lean:80:9: error(lean.unknownIdentifier): Unknown identifier `integer_norm_gap_upper`

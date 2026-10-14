@@ -1,0 +1,34 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/SeparatedGroupMargins.lean:77:8: error: unsolved goals
+case neg
+q : ℕ
+D E : DegreeTable
+L : List SmoothingStep
+h : SmoothingHistory D L E
+A : RealTensor
+hA : A ∈ relaxedDomain q
+hD : HasMargins D A
+hb : BalancedDegrees E
+hno : NoCrossLevelMixing (smoothingMatrices L) (degreeHigh q E)
+r : Fin 3
+τ : HighTypes := pulledHighTypes (smoothingMatrices L) (degreeHigh q E)
+hτ : ∀ (i : Labels), τ r i ≤ 1
+hm : ∑ i, D (r, i) * τ r i = 10 * (q + 1)
+i : Labels
+a✝ : i ∈ Finset.univ
+hi : ¬τ r i = 1
+hz : τ r i = 0
+⊢ (if 0 = 1 then D (r, i) else 0) = 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/SeparatedGroupMargins.lean:78:21: warning: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hz, ite_false, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/SeparatedGroupMargins.lean:78:27: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hi, hz, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

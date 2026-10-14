@@ -1,0 +1,30 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:88:4: error: Type mismatch: After simplification, term
+  HasDerivAt.add (HasDerivAt.const_mul (↑a) (hasDerivAt_pow k z)) (HasDerivAt.const_mul (↑b) (hasDerivAt_pow (k + 1) z))
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    ((fun y => y ^ k * ↑a) + fun y => ↑b * y ^ (k + 1)) (↑k * (↑a * z ^ (k - 1)) + z ^ k * (↑b * (↑k + 1))) z
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun w => w ^ k * ↑a + ↑b * w ^ (k + 1))
+    (↑k * (↑a * z ^ (k - 1)) + z ^ k * (↑b * (↑k + 1))) z
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:98:9: error(lean.invalidField): Invalid field `fun_div`: The environment does not contain `HasFDerivAtFilter.fun_div`, so it is not possible to project the field `fun_div` from an expression
+  hN
+of type
+  HasFDerivAtFilter N (ContinuousLinearMap.toSpanSingleton ℝ N') (nhds z ×ˢ pure z)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:111:24: error: Application type mismatch: The argument
+  hid
+has type
+  0 = z ^ k * ghStationarity T k l r a b z
+but is expected to have type
+  z ^ k * ghStationarity T k l r a b z = 0
+in the application
+  mul_eq_zero.mp hid
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarMaximum.lean:153:59: error: Application type mismatch: The argument
+  hz
+has type
+  0 < z
+but is expected to have type
+  0 < y
+in the application
+  gh_root_unique_positive T k l r a b hT hk hl hr ha hz

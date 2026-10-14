@@ -1,0 +1,87 @@
+DegreeSix.Tensor.two_level_profile_mem : ∀ (σ : DegreeSix.Tensor.HighTypes),
+  (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), σ r i ≤ 1) →
+    (∀ (r : Fin 3), ∑ i, σ r i = 10) →
+      ∀ {t : ℝ}, 0 ≤ t → DegreeSix.Tensor.twoLevelProfile σ t ∈ DegreeSix.Tensor.unitDomain
+@DegreeSix.Tensor.layer_chord_lower : ∀ {t : ℝ}, 0 ≤ t → ∀ j ≤ 3, (2 - ↑j) * t + (↑j - 1) * t ^ 2 ≤ t ^ j
+DegreeSix.Tensor.balanced_scalar_lower : ∀ (q : ℕ) {A : DegreeSix.Tensor.RealTensor},
+  A ∈ DegreeSix.Tensor.relaxedDomain q →
+    ∀ {D : DegreeSix.Tensor.DegreeTable},
+      DegreeSix.Tensor.HasMargins D A →
+        (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), D (r, i) = q + DegreeSix.Tensor.degreeHigh q D r i) →
+          (∀ (r : Fin 3), ∑ i, DegreeSix.Tensor.degreeHigh q D r i = 10) →
+            ∀ {t : ℝ}, 0 ≤ t → DegreeSix.Tensor.scalarQuotient (↑q) t ≤ DegreeSix.Tensor.norm A
+DegreeSix.Tensor.relaxed_minimum_scalar_lower : ∀ (q : ℕ) {t : ℝ},
+  0 ≤ t → DegreeSix.Tensor.scalarQuotient (↑q) t ≤ DegreeSix.Tensor.relaxedMinimum q
+@DegreeSix.Tensor.weighted_norm_le : ∀ {A : DegreeSix.Tensor.RealTensor},
+  (∀ (e : DegreeSix.Tensor.Cell), 0 ≤ A e) →
+    ∀ (v : DegreeSix.Coupling.Potential),
+      (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 0 < v r i) →
+        ∀ (R : ℝ),
+          (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+              DegreeSix.Tensor.margin (DegreeSix.Tensor.weightedTensor A v) r i ≤ R * v r i ^ 3) →
+            DegreeSix.Tensor.norm A ≤ R
+@DegreeSix.Tensor.stationary_reference_margin : ∀ {q t : ℝ},
+  0 ≤ t →
+    DegreeSix.Coupling.scalarStationarity q t = 0 →
+      ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+        DegreeSix.Tensor.margin
+            (DegreeSix.Tensor.weightedTensor (DegreeSix.Tensor.referenceTensor q) (DegreeSix.Tensor.referenceProfile t))
+            r i =
+          DegreeSix.Tensor.scalarQuotient q t * DegreeSix.Tensor.referenceProfile t r i ^ 3
+@DegreeSix.Tensor.reference_norm_le_scalar : ∀ {q t : ℝ},
+  6 ≤ q →
+    0 < t →
+      DegreeSix.Coupling.scalarStationarity q t = 0 →
+        DegreeSix.Tensor.norm (DegreeSix.Tensor.referenceTensor q) ≤ DegreeSix.Tensor.scalarQuotient q t
+DegreeSix.Tensor.relaxed_minimum_eq_scalar : ∀ (q : ℕ),
+  6 ≤ q → DegreeSix.Tensor.relaxedMinimum q = DegreeSix.Tensor.scalarReference q
+DegreeSix.Tensor.reference_norm_eq_scalar : ∀ (q : ℕ),
+  6 ≤ q → DegreeSix.Tensor.norm (DegreeSix.Tensor.referenceTensor ↑q) = DegreeSix.Tensor.scalarReference q
+DegreeSix.Tensor.relaxed_minimum_is_scalar_maximum : ∀ (q : ℕ),
+  6 ≤ q → IsGreatest (DegreeSix.Tensor.scalarQuotient ↑q '' Set.Ioi 0) (DegreeSix.Tensor.relaxedMinimum q)
+DegreeSix.Tensor.relaxed_minimum_first_order : Filter.Tendsto (fun q => DegreeSix.Tensor.relaxedMinimum q / ↑q)
+  Filter.atTop (nhds 1)
+DegreeSix.Tensor.scalar_relaxation_certificate : ∀ (q : ℕ),
+  6 ≤ q →
+    DegreeSix.Tensor.referenceTensor ↑q ∈ DegreeSix.Tensor.relaxedDomain q ∧
+      DegreeSix.Tensor.relaxedMinimum q = DegreeSix.Tensor.norm (DegreeSix.Tensor.referenceTensor ↑q) ∧
+        DegreeSix.Tensor.relaxedMinimum q = DegreeSix.Tensor.scalarQuotient (↑q) (DegreeSix.Tensor.scalarParameter q) ∧
+          (∀ (t : ℝ), 0 < t → DegreeSix.Tensor.scalarQuotient (↑q) t ≤ DegreeSix.Tensor.relaxedMinimum q) ∧
+            1 < DegreeSix.Tensor.scalarParameter q ∧ DegreeSix.Tensor.scalarParameter q ≤ 1 + 1 / ↑q
+'DegreeSix.Tensor.cube_normalizer_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.cube_normalizer_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.binary_scaled_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.two_level_profile_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.cell_high_bound' depends on axioms: [propext, Quot.sound]
+'DegreeSix.Tensor.evaluate_two_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.all_margin_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.layer_chord_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.layer_sum_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.degree_high_binary' depends on axioms: [propext, Quot.sound]
+'DegreeSix.Tensor.balanced_high_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.balanced_layer_numerator_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.balanced_scalar_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.relaxed_minimum_scalar_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_reference_le_relaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.weighted_tensor_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.weighted_evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.weighted_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.reference_profile_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.reference_layer_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.reference_product_on_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.weighted_reference_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.margin_layer_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.reference_second_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.weighted_reference_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.stationary_low_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.stationary_high_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.stationary_reference_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.reference_norm_le_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.relaxed_minimum_eq_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.reference_norm_eq_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.relaxed_minimum_eq_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.relaxed_minimum_is_scalar_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_quotient_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.relaxed_minimum_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.relaxed_minimum_first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scalar_relaxation_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]

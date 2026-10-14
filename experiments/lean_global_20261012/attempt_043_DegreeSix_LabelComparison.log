@@ -1,0 +1,31 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LabelComparison.lean:27:64: error: Type mismatch
+  Equiv.Perm.sum_comp τ ?m.65
+has type
+  ∀ (f : I → ?m.63), {a | τ a ≠ a} ⊆ ↑?m.65 → ∑ x ∈ ?m.65, f (τ x) = ∑ x ∈ ?m.65, f x
+but is expected to have type
+  ?m.56 i = ∑ j, f (σ i) j
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LabelComparison.lean:28:13: error: Type mismatch
+  Equiv.Perm.sum_comp σ ?m.74
+has type
+  ∀ (f : I → ?m.72), {a | σ a ≠ a} ⊆ ↑?m.74 → ∑ x ∈ ?m.74, f (σ x) = ∑ x ∈ ?m.74, f x
+but is expected to have type
+  ∑ i, ∑ j, f (σ i) j = ?m.69
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LabelComparison.lean:35:13: error: Type mismatch
+  Equiv.Perm.sum_comp (σ 0) ?m.116
+has type
+  ∀ (f : I → ?m.114), {a | (σ 0) a ≠ a} ⊆ ↑?m.116 → ∑ x ∈ ?m.116, f ((σ 0) x) = ∑ x ∈ ?m.116, f x
+but is expected to have type
+  ∑ i, ∑ j, ∑ k, f ((σ 0) i) j k = ?m.109
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LabelComparison.lean:43:43: error: Type mismatch
+  Equiv.Perm.sum_comp (σ t) ?m.42
+has type
+  ∀ (f : I → ?m.40), {a | (σ t) a ≠ a} ⊆ ↑?m.42 → ∑ x ∈ ?m.42, f ((σ t) x) = ∑ x ∈ ?m.42, f x
+but is expected to have type
+  ∑ i, (2 * δ t ((σ t) i) * p t ((σ t) i) - 3 * p t ((σ t) i) ^ 2) = ∑ i, (2 * δ t i * p t i - 3 * p t i ^ 2)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LabelComparison.lean:44:43: error: Type mismatch
+  sum_permuted_triple σ ?m.56
+has type
+  ∑ i, ∑ j, ∑ k, ?m.56 ((σ 0) i) ((σ 1) j) ((σ 2) k) = ∑ i, ∑ j, ∑ k, ?m.56 i j k
+but is expected to have type
+  ∑ i, ∑ j, ∑ k, B l ((σ 0) i) ((σ 1) j) ((σ 2) k) * (p 0 ((σ 0) i) + p 1 ((σ 1) j) + p 2 ((σ 2) k)) ^ 2 =
+    ∑ i, ∑ j, ∑ k, B l i j k * (p 0 i + p 1 j + p 2 k) ^ 2

@@ -1,0 +1,557 @@
+DegreeSix.GeneralTensor.gh_root_power_difference_bound : ∀ (z : ℝ) (j : ℕ),
+  1 ≤ z → z ≤ 2 → z ^ j - 1 ≤ ↑j * 2 ^ j * (z - 1)
+'DegreeSix.GeneralTensor.gh_root_power_difference_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.gh_root_power_quadratic_bound : ∀ (z : ℝ) (j : ℕ),
+  1 ≤ z → z ≤ 2 → z ^ j ≤ 1 + ↑j * (z - 1) + ↑j ^ 2 * 2 ^ j * (z - 1) ^ 2
+'DegreeSix.GeneralTensor.gh_root_power_quadratic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.gh_root_power_remainder_bounds : ∀ (z : ℝ) (j : ℕ),
+  1 ≤ z → z ≤ 2 → 0 ≤ z ^ j - 1 - ↑j * (z - 1) ∧ z ^ j - 1 - ↑j * (z - 1) ≤ ↑j ^ 2 * 2 ^ j * (z - 1) ^ 2
+'DegreeSix.GeneralTensor.gh_root_power_remainder_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.scalar_variance_numerator_ge_m : ∀ {m T r : ℕ},
+  2 ≤ m → 2 ≤ T → 0 < r → r < m → m ≤ DegreeSix.GeneralTensor.scalarVarianceNumerator m T r
+'DegreeSix.GeneralTensor.scalar_variance_numerator_ge_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.gh_root_secant_identity : ∀ {m T r : ℕ},
+  r < m →
+    ↑r * (↑T - ↑(DegreeSix.GeneralPopulation.IG.layerIndex m T r) - 1) -
+        ↑(m - r) * (↑(DegreeSix.GeneralPopulation.IG.layerIndex m T r) + 1) =
+      ↑(DegreeSix.GeneralPopulation.IG.layerRemainder m T r) - ↑m
+'DegreeSix.GeneralTensor.gh_root_secant_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.finite_gh_root_linear_identity : ∀ {m T r q : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          2 * m * T ≤ q →
+            ∀ (z : ℝ),
+              DegreeSix.GeneralTensor.ghStationarity T (DegreeSix.GeneralTensor.finiteGHK m T r q) (m - r) r
+                    (DegreeSix.GeneralTensor.finiteGHA m T r q) (DegreeSix.GeneralTensor.finiteGHB m T r q) z =
+                  0 →
+                ↑(DegreeSix.GeneralTensor.scalarVarianceNumerator m T r) * ↑q * (z - 1) - ↑T * ↑r * ↑(m - r) =
+                  -(↑T * ↑r * ↑(m - r)) * ↑q * (z ^ T - 1 - ↑T * (z - 1)) +
+                      (↑m - ↑(DegreeSix.GeneralPopulation.IG.layerRemainder m T r)) *
+                          ↑(r * (T - DegreeSix.GeneralPopulation.IG.layerIndex m T r)) *
+                        (z - 1) -
+                    ↑r * (↑T - ↑(DegreeSix.GeneralPopulation.IG.layerIndex m T r) - 1) *
+                          ↑(DegreeSix.GeneralTensor.finiteGHB m T r q) *
+                        (z - 1) *
+                      (z ^ T - 1)
+'DegreeSix.GeneralTensor.finite_gh_root_linear_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.finite_gh_root_scaled_error_bound : ∀ {m T r q : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          2 * m * T ≤ q →
+            ∀ (z : ℝ),
+              1 < z →
+                DegreeSix.GeneralTensor.ghStationarity T (DegreeSix.GeneralTensor.finiteGHK m T r q) (m - r) r
+                      (DegreeSix.GeneralTensor.finiteGHA m T r q) (DegreeSix.GeneralTensor.finiteGHB m T r q) z =
+                    0 →
+                  DegreeSix.GeneralTensor.finiteGHScalar m T r q z = DegreeSix.GeneralTensor.relaxedMinimum m T q r →
+                    |↑q * (z - 1) - DegreeSix.GeneralTensor.scalarRootSlope m T r| ≤ 3 * ↑m * ↑T ^ 3 * 2 ^ T / ↑q
+'DegreeSix.GeneralTensor.finite_gh_root_scaled_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.finite_gh_positive_root_scaled_error_bound : ∀ {m T r q : ℕ} (hm : 2 ≤ m) (hT : 2 ≤ T)
+  (hr : 0 < r) (hrm : r < m),
+  2 * m * T ≤ q →
+    |↑q * (DegreeSix.GeneralTensor.finiteGHPositiveRoot hm hT hr hrm q - 1) -
+          DegreeSix.GeneralTensor.scalarRootSlope m T r| ≤
+      3 * ↑m * ↑T ^ 3 * 2 ^ T / ↑q
+'DegreeSix.GeneralTensor.finite_gh_positive_root_scaled_error_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.ig_row_high_count_constant : ∀ {m T : ℕ} (high : Fin m → Bool)
+  (e : DegreeSix.GeneralTensor.Cell m T),
+  DegreeSix.GeneralTensor.rowHighCount (fun x => high) e = DegreeSix.GeneralTensor.highCount high e
+'DegreeSix.GeneralTensor.ig_row_high_count_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.ig_row_layer_mass_constant : ∀ {m T : ℕ} (A : DegreeSix.GeneralTensor.RealTensor m T)
+  (high : Fin m → Bool) (j : ℕ),
+  DegreeSix.GeneralTensor.rowLayerMass A (fun x => high) j = DegreeSix.GeneralTensor.layerMass A high j
+'DegreeSix.GeneralTensor.ig_row_layer_mass_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.ig_row_layer_margin_constant : ∀ {m T : ℕ} (A : DegreeSix.GeneralTensor.RealTensor m T)
+  (high : Fin m → Bool) (j : ℕ) (t : Fin T) (i : Fin m),
+  DegreeSix.GeneralTensor.rowLayerMargin A (fun x => high) j t i = DegreeSix.GeneralTensor.layerMargin A high j t i
+'DegreeSix.GeneralTensor.ig_row_layer_margin_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.ig_canonical_period_pos : ∀ {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          ∀ (high : Fin m → Bool),
+            DegreeSix.GeneralTensor.highSize high = r → 0 < DegreeSix.GeneralTensor.igCanonicalPeriod r high
+'DegreeSix.GeneralTensor.ig_canonical_period_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.ig_canonical_reference_data : ∀ {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          ∀ (high : Fin m → Bool),
+            DegreeSix.GeneralTensor.highSize high = r →
+              (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ DegreeSix.GeneralTensor.igCanonicalReference r high e) ∧
+                (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                    DegreeSix.GeneralTensor.rowHighCount (fun x => high) e ≠
+                        DegreeSix.GeneralPopulation.IG.layerIndex m T r →
+                      DegreeSix.GeneralTensor.rowHighCount (fun x => high) e ≠
+                          DegreeSix.GeneralPopulation.IG.layerIndex m T r + 1 →
+                        DegreeSix.GeneralTensor.igCanonicalReference r high e = 0) ∧
+                  DegreeSix.GeneralTensor.mass (DegreeSix.GeneralTensor.igCanonicalReference r high) = ↑m ∧
+                    (∀ (t : Fin T) (i : Fin m),
+                        DegreeSix.GeneralTensor.margin (DegreeSix.GeneralTensor.igCanonicalReference r high) t i = 1) ∧
+                      ∀ (t : Fin T) (i : Fin m),
+                        DegreeSix.GeneralTensor.rowLayerMargin (DegreeSix.GeneralTensor.igCanonicalReference r high)
+                            (fun x => high) (DegreeSix.GeneralPopulation.IG.layerIndex m T r) t i =
+                          DegreeSix.GeneralTensor.igLowerDegreeSlope m T r (fun x => high) t i
+'DegreeSix.GeneralTensor.ig_canonical_reference_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.ig_canonical_increment_cast : ∀ {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          ∀ (high : Fin m → Bool),
+            DegreeSix.GeneralTensor.highSize high = r →
+              ∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                ↑(DegreeSix.GeneralTensor.igCanonicalIncrement r high e) =
+                  ↑(DegreeSix.GeneralTensor.igCanonicalPeriod r high) *
+                    DegreeSix.GeneralTensor.igCanonicalReference r high e
+'DegreeSix.GeneralTensor.ig_canonical_increment_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.ig_scaled_natural_increment_data : ∀ {m T r P : ℕ}
+  (H : DegreeSix.GeneralTensor.IntegerTensor m T) (B : DegreeSix.GeneralTensor.RealTensor m T)
+  (high : Fin T → Fin m → Bool),
+  (∀ (e : DegreeSix.GeneralTensor.Cell m T), ↑(H e) = ↑P * B e) →
+    DegreeSix.GeneralTensor.mass B = ↑m →
+      (∀ (t : Fin T) (i : Fin m), DegreeSix.GeneralTensor.margin B t i = 1) →
+        (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+            DegreeSix.GeneralTensor.rowHighCount high e ≠ DegreeSix.GeneralPopulation.IG.layerIndex m T r →
+              DegreeSix.GeneralTensor.rowHighCount high e ≠ DegreeSix.GeneralPopulation.IG.layerIndex m T r + 1 →
+                B e = 0) →
+          (∀ (t : Fin T) (i : Fin m),
+              DegreeSix.GeneralTensor.rowLayerMargin B high (DegreeSix.GeneralPopulation.IG.layerIndex m T r) t i =
+                DegreeSix.GeneralTensor.igLowerDegreeSlope m T r high t i) →
+            ∑ e, H e = m * P ∧
+              (∀ (t : Fin T) (i : Fin m), DegreeSix.GeneralTensor.naturalMargin H t i = P) ∧
+                (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                    DegreeSix.GeneralTensor.rowHighCount high e ≠ DegreeSix.GeneralPopulation.IG.layerIndex m T r →
+                      DegreeSix.GeneralTensor.rowHighCount high e ≠
+                          DegreeSix.GeneralPopulation.IG.layerIndex m T r + 1 →
+                        H e = 0) ∧
+                  ∀ (t : Fin T) (i : Fin m),
+                    ↑(DegreeSix.GeneralTensor.naturalRowLayerMargin H high
+                          (DegreeSix.GeneralPopulation.IG.layerIndex m T r) t i) =
+                      ↑P * DegreeSix.GeneralTensor.igLowerDegreeSlope m T r high t i
+'DegreeSix.GeneralTensor.ig_scaled_natural_increment_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.ig_canonical_increment_data : ∀ {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          ∀ (high : Fin m → Bool),
+            DegreeSix.GeneralTensor.highSize high = r →
+              0 < DegreeSix.GeneralTensor.igCanonicalPeriod r high ∧
+                ∑ e, DegreeSix.GeneralTensor.igCanonicalIncrement r high e =
+                    m * DegreeSix.GeneralTensor.igCanonicalPeriod r high ∧
+                  (∀ (t : Fin T) (i : Fin m),
+                      DegreeSix.GeneralTensor.naturalMargin (DegreeSix.GeneralTensor.igCanonicalIncrement r high) t i =
+                        DegreeSix.GeneralTensor.igCanonicalPeriod r high) ∧
+                    (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                        DegreeSix.GeneralTensor.rowHighCount (fun x => high) e ≠
+                            DegreeSix.GeneralPopulation.IG.layerIndex m T r →
+                          DegreeSix.GeneralTensor.rowHighCount (fun x => high) e ≠
+                              DegreeSix.GeneralPopulation.IG.layerIndex m T r + 1 →
+                            DegreeSix.GeneralTensor.igCanonicalIncrement r high e = 0) ∧
+                      ∀ (t : Fin T) (i : Fin m),
+                        ↑(DegreeSix.GeneralTensor.naturalRowLayerMargin
+                              (DegreeSix.GeneralTensor.igCanonicalIncrement r high) (fun x => high)
+                              (DegreeSix.GeneralPopulation.IG.layerIndex m T r) t i) =
+                          ↑(DegreeSix.GeneralTensor.igCanonicalPeriod r high) *
+                            DegreeSix.GeneralTensor.igLowerDegreeSlope m T r (fun x => high) t i
+'DegreeSix.GeneralTensor.ig_canonical_increment_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.ig_canonical_increment_zero_upper : ∀ {m T r : ℕ} (high : Fin m → Bool),
+  DegreeSix.GeneralPopulation.IG.layerRemainder m T r = 0 →
+    ∀ (e : DegreeSix.GeneralTensor.Cell m T),
+      DegreeSix.GeneralTensor.rowHighCount (fun x => high) e = DegreeSix.GeneralPopulation.IG.layerIndex m T r + 1 →
+        DegreeSix.GeneralTensor.igCanonicalIncrement r high e = 0
+'DegreeSix.GeneralTensor.ig_canonical_increment_zero_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.scalar_cubic_remainder_succ : ∀ (n : ℕ) (d : ℝ),
+  DegreeSix.GeneralTensor.scalarCubicRemainder (n + 1) d =
+    (1 + d) * DegreeSix.GeneralTensor.scalarCubicRemainder n d + ↑n * (↑n - 1) / 2 * d ^ 3
+'DegreeSix.GeneralTensor.scalar_cubic_remainder_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+DegreeSix.GeneralTensor.scalar_cubic_remainder_bound : ∀ (n : ℕ) (d : ℝ),
+  |d| ≤ 1 → |DegreeSix.GeneralTensor.scalarCubicRemainder n d| ≤ ↑n ^ 3 * 2 ^ n * |d| ^ 3
+'DegreeSix.GeneralTensor.scalar_cubic_remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.finite_gh_centered_numerator_identity : ∀ {m T r q : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          2 * m * T ≤ q →
+            ∀ (d : ℝ),
+              DegreeSix.GeneralTensor.scalarStableCenteredNumerator m T r q d =
+                ↑T * ↑r * (↑m - ↑r) * d - ↑(DegreeSix.GeneralTensor.scalarVarianceNumerator m T r) / 2 * ↑q * d ^ 2 +
+                      DegreeSix.GeneralTensor.scalarCarryQuadratic m T r * d ^ 2 +
+                    ↑m *
+                      (↑(DegreeSix.GeneralTensor.finiteGHA m T r q) *
+                          DegreeSix.GeneralTensor.scalarCubicRemainder (DegreeSix.GeneralPopulation.IG.layerIndex m T r)
+                            d +
+                        ↑(DegreeSix.GeneralTensor.finiteGHB m T r q) *
+                          DegreeSix.GeneralTensor.scalarCubicRemainder
+                            (DegreeSix.GeneralPopulation.IG.layerIndex m T r + 1) d) -
+                  (↑m * ↑q + ↑r) * ↑r * DegreeSix.GeneralTensor.scalarCubicRemainder T d
+'DegreeSix.GeneralTensor.finite_gh_centered_numerator_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.scalar_variance_numerator_le_m2T2 : ∀ {m T r : ℕ},
+  2 ≤ m → 2 ≤ T → 0 < r → r < m → ↑(DegreeSix.GeneralTensor.scalarVarianceNumerator m T r) ≤ ↑m ^ 2 * ↑T ^ 2
+'DegreeSix.GeneralTensor.scalar_variance_numerator_le_m2T2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.scalar_carry_quadratic_bound : ∀ {m T r : ℕ},
+  2 ≤ m → 2 ≤ T → 0 < r → r < m → |DegreeSix.GeneralTensor.scalarCarryQuadratic m T r| ≤ 2 * ↑m ^ 2 * ↑T ^ 2
+'DegreeSix.GeneralTensor.scalar_carry_quadratic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.finite_gh_centered_cubic_error_bound : ∀ {m T r q : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          2 * m * T ≤ q →
+            ∀ (d : ℝ),
+              0 ≤ d →
+                d ≤ 1 →
+                  ↑q * d ≤ 1 →
+                    |↑m *
+                            (↑(DegreeSix.GeneralTensor.finiteGHA m T r q) *
+                                DegreeSix.GeneralTensor.scalarCubicRemainder
+                                  (DegreeSix.GeneralPopulation.IG.layerIndex m T r) d +
+                              ↑(DegreeSix.GeneralTensor.finiteGHB m T r q) *
+                                DegreeSix.GeneralTensor.scalarCubicRemainder
+                                  (DegreeSix.GeneralPopulation.IG.layerIndex m T r + 1) d) -
+                          (↑m * ↑q + ↑r) * ↑r * DegreeSix.GeneralTensor.scalarCubicRemainder T d| ≤
+                      4 * ↑m ^ 2 * ↑T ^ 3 * 2 ^ T / ↑q ^ 2
+'DegreeSix.GeneralTensor.finite_gh_centered_cubic_error_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.finite_gh_centered_numerator_error : ∀ {m T r q : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          2 * m * T ≤ q →
+            ∀ (y : ℝ),
+              0 ≤ y →
+                y ≤ 1 →
+                  |DegreeSix.GeneralTensor.scalarStableCenteredNumerator m T r q (y / ↑q) -
+                        DegreeSix.GeneralTensor.scalarStableParabola m T r y / ↑q| ≤
+                    6 * ↑m ^ 2 * ↑T ^ 3 * 2 ^ T / ↑q ^ 2
+'DegreeSix.GeneralTensor.finite_gh_centered_numerator_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.scalar_stable_parabola_bound : ∀ {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m → ∀ (y : ℝ), 0 ≤ y → y ≤ 1 → |DegreeSix.GeneralTensor.scalarStableParabola m T r y| ≤ ↑m ^ 2 * ↑T ^ 2
+'DegreeSix.GeneralTensor.scalar_stable_parabola_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.finite_gh_centered_quotient_error : ∀ {m T r q : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          2 * m * T ≤ q →
+            ∀ (y : ℝ),
+              0 ≤ y →
+                y ≤ 1 →
+                  |DegreeSix.GeneralTensor.finiteGHScalar m T r q (1 + y / ↑q) - ↑q - ↑r / ↑m -
+                        DegreeSix.GeneralTensor.scalarStableParabola m T r y / (↑m ^ 2 * ↑q)| ≤
+                    14 * ↑T ^ 4 * 4 ^ T / ↑q ^ 2
+'DegreeSix.GeneralTensor.finite_gh_centered_quotient_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.ig_clear_rational_tensor : ∀ {m T : ℕ} (P : ℕ) (B : DegreeSix.GeneralTensor.RealTensor m T),
+  DegreeSix.GeneralTensor.igRationalTensor B →
+    (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ B e) →
+      ∃ M, 0 < M ∧ ∃ K, ∀ (e : DegreeSix.GeneralTensor.Cell m T), ↑(K e) = ↑(P * M) * B e
+'DegreeSix.GeneralTensor.ig_clear_rational_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.ig_unit_margins_mass : ∀ {m T : ℕ},
+  0 < T →
+    ∀ (B : DegreeSix.GeneralTensor.RealTensor m T),
+      (∀ (t : Fin T) (i : Fin m), DegreeSix.GeneralTensor.margin B t i = 1) → DegreeSix.GeneralTensor.mass B = ↑m
+'DegreeSix.GeneralTensor.ig_unit_margins_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.ig_rational_increment_exists : ∀ {m T r : ℕ},
+  0 < T →
+    ∀ (P : ℕ) (B : DegreeSix.GeneralTensor.RealTensor m T) (high : Fin T → Fin m → Bool),
+      DegreeSix.GeneralTensor.igRationalTensor B →
+        (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ B e) →
+          (∀ (t : Fin T) (i : Fin m), DegreeSix.GeneralTensor.margin B t i = 1) →
+            (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                DegreeSix.GeneralTensor.rowHighCount high e ≠ DegreeSix.GeneralPopulation.IG.layerIndex m T r →
+                  DegreeSix.GeneralTensor.rowHighCount high e ≠ DegreeSix.GeneralPopulation.IG.layerIndex m T r + 1 →
+                    B e = 0) →
+              (∀ (t : Fin T) (i : Fin m),
+                  DegreeSix.GeneralTensor.rowLayerMargin B high (DegreeSix.GeneralPopulation.IG.layerIndex m T r) t i =
+                    DegreeSix.GeneralTensor.igLowerDegreeSlope m T r high t i) →
+                ∃ M,
+                  0 < M ∧
+                    ∃ K,
+                      (∀ (e : DegreeSix.GeneralTensor.Cell m T), ↑(K e) = ↑(P * M) * B e) ∧
+                        ∑ e, K e = m * (P * M) ∧
+                          (∀ (t : Fin T) (i : Fin m), DegreeSix.GeneralTensor.naturalMargin K t i = P * M) ∧
+                            (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                                DegreeSix.GeneralTensor.rowHighCount high e ≠
+                                    DegreeSix.GeneralPopulation.IG.layerIndex m T r →
+                                  DegreeSix.GeneralTensor.rowHighCount high e ≠
+                                      DegreeSix.GeneralPopulation.IG.layerIndex m T r + 1 →
+                                    K e = 0) ∧
+                              ∀ (t : Fin T) (i : Fin m),
+                                ↑(DegreeSix.GeneralTensor.naturalRowLayerMargin K high
+                                      (DegreeSix.GeneralPopulation.IG.layerIndex m T r) t i) =
+                                  ↑(P * M) * DegreeSix.GeneralTensor.igLowerDegreeSlope m T r high t i
+'DegreeSix.GeneralTensor.ig_rational_increment_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.ig_recovery_from_rational_reference : ∀ {m T r q₀ : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          2 * m * T ≤ q₀ →
+            ∀ (high : Fin m → Bool),
+              DegreeSix.GeneralTensor.highSize high = r →
+                ∀ (A₀ : DegreeSix.GeneralTensor.IntegerTensor m T) (B : DegreeSix.GeneralTensor.RealTensor m T),
+                  A₀ ∈ DegreeSix.GeneralTensor.integerDomain m T q₀ r →
+                    (∀ (t : Fin T) (i : Fin m),
+                        DegreeSix.GeneralTensor.naturalMargin A₀ t i = if high i = true then q₀ + 1 else q₀) →
+                      (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                          DegreeSix.GeneralTensor.rowHighCount (fun x => high) e ≠
+                              DegreeSix.GeneralPopulation.IG.layerIndex m T r →
+                            DegreeSix.GeneralTensor.rowHighCount (fun x => high) e ≠
+                                DegreeSix.GeneralPopulation.IG.layerIndex m T r + 1 →
+                              A₀ e = 0) →
+                        DegreeSix.GeneralTensor.igRationalTensor B →
+                          (∀ (e : DegreeSix.GeneralTensor.Cell m T), 0 ≤ B e) →
+                            (∀ (t : Fin T) (i : Fin m), DegreeSix.GeneralTensor.margin B t i = 1) →
+                              (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                                  DegreeSix.GeneralTensor.rowHighCount (fun x => high) e ≠
+                                      DegreeSix.GeneralPopulation.IG.layerIndex m T r →
+                                    DegreeSix.GeneralTensor.rowHighCount (fun x => high) e ≠
+                                        DegreeSix.GeneralPopulation.IG.layerIndex m T r + 1 →
+                                      B e = 0) →
+                                (∀ (t : Fin T) (i : Fin m),
+                                    DegreeSix.GeneralTensor.rowLayerMargin B (fun x => high)
+                                        (DegreeSix.GeneralPopulation.IG.layerIndex m T r) t i =
+                                      DegreeSix.GeneralTensor.igLowerDegreeSlope m T r (fun x => high) t i) →
+                                  ∃ M,
+                                    0 < M ∧
+                                      ∃ K,
+                                        (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                                            ↑(K e) = ↑(DegreeSix.GeneralTensor.igCanonicalPeriod r high * M) * B e) ∧
+                                          (∀ (n : ℕ),
+                                              DegreeSix.GeneralTensor.igRecoveryTensor A₀
+                                                    (DegreeSix.GeneralTensor.igCanonicalIncrement r high) K M n ∈
+                                                  DegreeSix.GeneralTensor.integerDomain m T
+                                                    (DegreeSix.GeneralTensor.igRecoveryIndex q₀
+                                                      (DegreeSix.GeneralTensor.igCanonicalPeriod r high) n)
+                                                    r ∧
+                                                (∀ (t : Fin T) (i : Fin m),
+                                                    DegreeSix.GeneralTensor.naturalMargin
+                                                        (DegreeSix.GeneralTensor.igRecoveryTensor A₀
+                                                          (DegreeSix.GeneralTensor.igCanonicalIncrement r high) K M n)
+                                                        t i =
+                                                      if high i = true then
+                                                        DegreeSix.GeneralTensor.igRecoveryIndex q₀
+                                                            (DegreeSix.GeneralTensor.igCanonicalPeriod r high) n +
+                                                          1
+                                                      else
+                                                        DegreeSix.GeneralTensor.igRecoveryIndex q₀
+                                                          (DegreeSix.GeneralTensor.igCanonicalPeriod r high) n) ∧
+                                                  (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                                                      DegreeSix.GeneralTensor.rowHighCount (fun x => high) e ≠
+                                                          DegreeSix.GeneralPopulation.IG.layerIndex m T r →
+                                                        DegreeSix.GeneralTensor.rowHighCount (fun x => high) e ≠
+                                                            DegreeSix.GeneralPopulation.IG.layerIndex m T r + 1 →
+                                                          DegreeSix.GeneralTensor.igRecoveryTensor A₀
+                                                              (DegreeSix.GeneralTensor.igCanonicalIncrement r high) K M
+                                                              n e =
+                                                            0) ∧
+                                                    ∀ (t : Fin T) (i : Fin m),
+                                                      DegreeSix.GeneralTensor.centeredLayerDeviation r
+                                                          (DegreeSix.GeneralTensor.igRecoveryIndex q₀
+                                                            (DegreeSix.GeneralTensor.igCanonicalPeriod r high) n)
+                                                          (DegreeSix.GeneralTensor.igRecoveryTensor A₀
+                                                            (DegreeSix.GeneralTensor.igCanonicalIncrement r high) K M n)
+                                                          (fun x => high) t i =
+                                                        DegreeSix.GeneralTensor.centeredLayerDeviation r q₀ A₀
+                                                          (fun x => high) t i) ∧
+                                            ∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                                              Filter.Tendsto
+                                                (fun n =>
+                                                  ↑(DegreeSix.GeneralTensor.igRecoveryTensor A₀
+                                                        (DegreeSix.GeneralTensor.igCanonicalIncrement r high) K M n e) /
+                                                    ↑(DegreeSix.GeneralTensor.igRecoveryIndex q₀
+                                                        (DegreeSix.GeneralTensor.igCanonicalPeriod r high) n))
+                                                Filter.atTop (nhds (B e))
+'DegreeSix.GeneralTensor.ig_recovery_from_rational_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.ig_canonical_reference_rational : ∀ {m T : ℕ} (r : ℕ) (high : Fin m → Bool),
+  DegreeSix.GeneralTensor.igRationalTensor (DegreeSix.GeneralTensor.igCanonicalReference r high)
+'DegreeSix.GeneralTensor.ig_canonical_reference_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.ig_canonical_seed_ray : ∀ {m T r q₀ : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          2 * m * T ≤ q₀ →
+            ∀ (high : Fin m → Bool),
+              DegreeSix.GeneralTensor.highSize high = r →
+                ∀ A₀ ∈ DegreeSix.GeneralTensor.integerDomain m T q₀ r,
+                  (∀ (t : Fin T) (i : Fin m),
+                      DegreeSix.GeneralTensor.naturalMargin A₀ t i = if high i = true then q₀ + 1 else q₀) →
+                    (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                        DegreeSix.GeneralTensor.rowHighCount (fun x => high) e ≠
+                            DegreeSix.GeneralPopulation.IG.layerIndex m T r →
+                          DegreeSix.GeneralTensor.rowHighCount (fun x => high) e ≠
+                              DegreeSix.GeneralPopulation.IG.layerIndex m T r + 1 →
+                            A₀ e = 0) →
+                      (∀ (n : ℕ),
+                          (fun e => A₀ e + n * DegreeSix.GeneralTensor.igCanonicalIncrement r high e) ∈
+                              DegreeSix.GeneralTensor.integerDomain m T
+                                (DegreeSix.GeneralTensor.igRecoveryIndex q₀
+                                  (DegreeSix.GeneralTensor.igCanonicalPeriod r high) n)
+                                r ∧
+                            (∀ (t : Fin T) (i : Fin m),
+                                DegreeSix.GeneralTensor.naturalMargin
+                                    (fun e => A₀ e + n * DegreeSix.GeneralTensor.igCanonicalIncrement r high e) t i =
+                                  if high i = true then
+                                    DegreeSix.GeneralTensor.igRecoveryIndex q₀
+                                        (DegreeSix.GeneralTensor.igCanonicalPeriod r high) n +
+                                      1
+                                  else
+                                    DegreeSix.GeneralTensor.igRecoveryIndex q₀
+                                      (DegreeSix.GeneralTensor.igCanonicalPeriod r high) n) ∧
+                              (∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                                  DegreeSix.GeneralTensor.rowHighCount (fun x => high) e ≠
+                                      DegreeSix.GeneralPopulation.IG.layerIndex m T r →
+                                    DegreeSix.GeneralTensor.rowHighCount (fun x => high) e ≠
+                                        DegreeSix.GeneralPopulation.IG.layerIndex m T r + 1 →
+                                      A₀ e + n * DegreeSix.GeneralTensor.igCanonicalIncrement r high e = 0) ∧
+                                ∀ (t : Fin T) (i : Fin m),
+                                  DegreeSix.GeneralTensor.centeredLayerDeviation r
+                                      (DegreeSix.GeneralTensor.igRecoveryIndex q₀
+                                        (DegreeSix.GeneralTensor.igCanonicalPeriod r high) n)
+                                      (fun e => A₀ e + n * DegreeSix.GeneralTensor.igCanonicalIncrement r high e)
+                                      (fun x => high) t i =
+                                    DegreeSix.GeneralTensor.centeredLayerDeviation r q₀ A₀ (fun x => high) t i) ∧
+                        ∀ (e : DegreeSix.GeneralTensor.Cell m T),
+                          Filter.Tendsto
+                            (fun n =>
+                              ↑(A₀ e + n * DegreeSix.GeneralTensor.igCanonicalIncrement r high e) /
+                                ↑(DegreeSix.GeneralTensor.igRecoveryIndex q₀
+                                    (DegreeSix.GeneralTensor.igCanonicalPeriod r high) n))
+                            Filter.atTop (nhds (DegreeSix.GeneralTensor.igCanonicalReference r high e))
+'DegreeSix.GeneralTensor.ig_canonical_seed_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.scalar_stable_parabola_complete_square : ∀ {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          ∀ (y : ℝ),
+            DegreeSix.GeneralTensor.scalarStableParabola m T r y / ↑m ^ 2 -
+                DegreeSix.GeneralTensor.scalarMeanCorrection m T r =
+              -(↑(DegreeSix.GeneralTensor.scalarVarianceNumerator m T r) / (2 * ↑m ^ 2)) *
+                (y - DegreeSix.GeneralTensor.scalarRootSlope m T r) ^ 2
+'DegreeSix.GeneralTensor.scalar_stable_parabola_complete_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.scalar_stable_parabola_error_of_root_rate : ∀ {m T r q : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          2 * m * T ≤ q →
+            ∀ (y : ℝ),
+              |y - DegreeSix.GeneralTensor.scalarRootSlope m T r| ≤ 3 * ↑m * ↑T ^ 3 * 2 ^ T / ↑q →
+                |DegreeSix.GeneralTensor.scalarStableParabola m T r y / (↑m ^ 2 * ↑q) -
+                      DegreeSix.GeneralTensor.scalarMeanCorrection m T r / ↑q| ≤
+                  9 / 2 * ↑m ^ 2 * ↑T ^ 8 * 4 ^ T / ↑q ^ 3
+'DegreeSix.GeneralTensor.scalar_stable_parabola_error_of_root_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.finite_gh_relaxed_second_order_bound_of_root : ∀ {m T r q : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          2 * m * T ≤ q →
+            ∀ (z : ℝ),
+              1 < z →
+                DegreeSix.GeneralTensor.ghStationarity T (DegreeSix.GeneralTensor.finiteGHK m T r q) (m - r) r
+                      (DegreeSix.GeneralTensor.finiteGHA m T r q) (DegreeSix.GeneralTensor.finiteGHB m T r q) z =
+                    0 →
+                  DegreeSix.GeneralTensor.finiteGHScalar m T r q z = DegreeSix.GeneralTensor.relaxedMinimum m T q r →
+                    |DegreeSix.GeneralTensor.relaxedMinimum m T q r - ↑q - ↑r / ↑m -
+                          DegreeSix.GeneralTensor.scalarMeanCorrection m T r / ↑q| ≤
+                      19 * ↑m ^ 2 * ↑T ^ 8 * 4 ^ T / ↑q ^ 2
+'DegreeSix.GeneralTensor.finite_gh_relaxed_second_order_bound_of_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.finite_gh_relaxed_second_order_bound : ∀ {m T r q : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          2 * m * T ≤ q →
+            |DegreeSix.GeneralTensor.relaxedMinimum m T q r - ↑q - ↑r / ↑m -
+                  DegreeSix.GeneralTensor.scalarMeanCorrection m T r / ↑q| ≤
+              19 * ↑m ^ 2 * ↑T ^ 8 * 4 ^ T / ↑q ^ 2
+'DegreeSix.GeneralTensor.finite_gh_relaxed_second_order_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.second_order_bound_transfer : ∀ {q K C M L E : ℝ},
+  1 ≤ q → 0 ≤ C → 0 ≤ M - L → M - L ≤ C / q ^ 3 → |L - E| ≤ K / q ^ 2 → |M - E| ≤ (K + C) / q ^ 2
+'DegreeSix.GeneralTensor.second_order_bound_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.finite_gh_relaxed_second_order_center_bound : ∀ {m T r q : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          2 * m * T ≤ q →
+            |DegreeSix.GeneralTensor.relaxedMinimum m T q r - DegreeSix.GeneralTensor.scalarSecondOrderCenter m T r q| ≤
+              19 * ↑m ^ 2 * ↑T ^ 8 * 4 ^ T / ↑q ^ 2
+'DegreeSix.GeneralTensor.finite_gh_relaxed_second_order_center_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.finite_gh_eventual_integer_second_order_bound : ∀ {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          ∃ C,
+            0 ≤ C ∧
+              ∃ Q,
+                1 ≤ Q ∧
+                  ∀ (q : ℕ),
+                    Q ≤ q →
+                      |DegreeSix.GeneralTensor.integerMinimum m T q r -
+                            DegreeSix.GeneralTensor.scalarSecondOrderCenter m T r q| ≤
+                        (19 * ↑m ^ 2 * ↑T ^ 8 * 4 ^ T + C) / ↑q ^ 2
+'DegreeSix.GeneralTensor.finite_gh_eventual_integer_second_order_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.second_order_scaled_limit_of_bound : ∀ {ι : Type u_1} {l : Filter ι} (q : ι → ℕ),
+  Filter.Tendsto q l Filter.atTop →
+    ∀ (F : ι → ℝ) (a c K : ℝ),
+      (∀ᶠ (n : ι) in l, |F n - (↑(q n) + a + c / ↑(q n))| ≤ K / ↑(q n) ^ 2) →
+        Filter.Tendsto (fun n => ↑(q n) * (F n - ↑(q n) - a)) l (nhds c)
+'DegreeSix.GeneralTensor.second_order_scaled_limit_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DegreeSix.GeneralTensor.finite_gh_relaxed_second_order_scaled_limit : ∀ {ι : Type u_1} {l : Filter ι} {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          ∀ (q : ι → ℕ),
+            Filter.Tendsto q l Filter.atTop →
+              Filter.Tendsto (fun n => ↑(q n) * (DegreeSix.GeneralTensor.relaxedMinimum m T (q n) r - ↑(q n) - ↑r / ↑m))
+                l (nhds (DegreeSix.GeneralTensor.scalarMeanCorrection m T r))
+'DegreeSix.GeneralTensor.finite_gh_relaxed_second_order_scaled_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DegreeSix.GeneralTensor.finite_gh_integer_second_order_scaled_limit : ∀ {ι : Type u_1} {l : Filter ι} {m T r : ℕ},
+  2 ≤ m →
+    2 ≤ T →
+      0 < r →
+        r < m →
+          ∀ (q : ι → ℕ),
+            Filter.Tendsto q l Filter.atTop →
+              Filter.Tendsto (fun n => ↑(q n) * (DegreeSix.GeneralTensor.integerMinimum m T (q n) r - ↑(q n) - ↑r / ↑m))
+                l (nhds (DegreeSix.GeneralTensor.scalarMeanCorrection m T r))
+'DegreeSix.GeneralTensor.finite_gh_integer_second_order_scaled_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

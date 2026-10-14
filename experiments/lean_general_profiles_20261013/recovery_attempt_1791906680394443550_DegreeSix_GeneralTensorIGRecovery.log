@@ -1,0 +1,31 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRecovery.lean:334:38: error: Application type mismatch: The argument
+  Nat.cast_nonneg ?m.137
+has type
+  @OfNat.ofNat ?m.133 0 (@Zero.toOfNat0 ?m.133 instMulZeroClassOfSemiring.toZero) ≤ ↑?m.137
+but is expected to have type
+  @OfNat.ofNat ?m.128 0 (@Zero.toOfNat0 ?m.128 SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.toZero) ≤ ?m.131
+in the application
+  abs_of_nonneg (Nat.cast_nonneg ?m.137)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRecovery.lean:336:6: error: Application type mismatch: The argument
+  mul_le_mul_of_nonneg_right hrem (Nat.cast_nonneg ?m.149)
+has type
+  ↑(n % M) * ↑?m.149 ≤ ↑M * ↑?m.149
+but is expected to have type
+  |↑(n % M)| * |↑P₀| ≤ ↑M * ↑P₀
+in the application
+  mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hrem (Nat.cast_nonneg ?m.149))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRecovery.lean:338:31: error: Application type mismatch: The argument
+  add_le_add_left hterm ?m.173
+has type
+  |↑(n % M) * ↑P₀ * (B₀ e - B e)| + ?m.173 ≤ ↑M * ↑P₀ * |B₀ e - B e| + ?m.173
+but is expected to have type
+  |↑(A₀ e) - ↑q₀ * B e| + |↑(n % M) * ↑P₀ * (B₀ e - B e)| ≤ |↑(A₀ e) - ↑q₀ * B e| + ↑M * ↑P₀ * |B₀ e - B e|
+in the application
+  LE.le.trans (abs_add_le (↑(A₀ e) - ↑q₀ * B e) (↑(n % M) * ↑P₀ * (B₀ e - B e))) (add_le_add_left hterm ?m.173)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRecovery.lean:388:6: error: No goals to be solved
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGRecovery.lean:398:8: error: Type mismatch
+  (abs_le.mp (hquotient n)).left
+has type
+  -(C / ↑(igRecoveryIndex q₀ P₀ n)) ≤ ↑(igRecoveryTensor A₀ H K M n e) / ↑(igRecoveryIndex q₀ P₀ n) - B e
+but is expected to have type
+  -C / ↑(igRecoveryIndex q₀ P₀ n) ≤ ↑(igRecoveryTensor A₀ H K M n e) / ↑(igRecoveryIndex q₀ P₀ n) - B e

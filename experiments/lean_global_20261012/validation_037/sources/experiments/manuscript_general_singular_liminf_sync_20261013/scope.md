@@ -1,0 +1,9 @@
+# Portée proposée de la version 0.12-local
+
+Le nouveau passage expose le noyau IG singulier conditionnel de G036 : expansion finie du test brut à pas `q⁻²` avec reste cubique, recentrage pondéré, appartenance du test réellement normalisé au domaine unitaire, coefficient de normalisation à l'échelle `q⁴`, limite de gain et forme quadratique en énergie étendue. La transformation entre coordonnées d'amplitude et coordonnées IG physiques est une égalité du supremum étendu, y compris lorsque celui-ci vaut `+∞`.
+
+Pour une suite GH à format fixe et orientation `high` fixée le long du filtre mais choisie indépendamment dans chaque mode, le certificat de structure éventuelle, la limite cellule par cellule `A_q/q→B` et celle des écarts centrés `δ_q→δ` sont explicites. La valeur de référence `evaluate(A_q,y_q)=relaxedMinimum`, le résidu et les marges unitaires de `B` sont dérivés des données finies. Tout cluster fini `L` de `q³(norm(A_q)−relaxedMinimum)` satisfait `Φ(B,δ)≤L`; si `Φ(B,δ)=+∞`, l'écart scalé diverge vers `+∞`. Le graphe quadratique utilise les paires non ordonnées de modes, soit la moitié de la somme ordonnée. Aucun maximum tensoriel de `A_q`, graphe connexe ou cellule strictement positive n'est supposé.
+
+La version ne revendique pas l'extraction globale de tous les minimiseurs et orientations, le limsup, la récupération par graines dans toutes les classes, la régularisation des faces singulières, l'atteinte de l'énergie, la limite entière complète FCL-075 ni le raccord causal FCL-073. Les quatorze énoncés, treize preuves et quinze références du texte 0.11 demeurent littéralement inchangés. Les dix identifiants Lean nouveaux sont ceux énumérés dans `prepare.py` et doivent être retrouvés dans l'audit accepté G036 avant production du source final.
+
+Statut de cette note : source 0.12 synchronisé au certificat G036 accepté et PDF Tectonic WSL2 de 31 pages revu; la vérification finale locale consigne les empreintes.

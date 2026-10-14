@@ -1,0 +1,6 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorPositiveSequence.lean:66:6: error: Type mismatch: After simplification, term
+  Tendsto.mul tendsto_const_nhds (Tendsto.pow hi 4)
+ has type
+  Tendsto (fun x => ?m.294 * ((fun r => r⁻¹) ∘ Nat.cast) x ^ 4) atTop (𝓝 0)
+but is expected to have type
+  Tendsto (fun q => localizationConstant κ R * (↑q ^ 4)⁻¹) atTop (𝓝 0)

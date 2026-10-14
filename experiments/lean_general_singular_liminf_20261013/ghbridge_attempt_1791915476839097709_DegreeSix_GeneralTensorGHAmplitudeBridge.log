@@ -1,0 +1,57 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeBridge.lean:242:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  rowScalarPotential high z t i *
+    (modeSlope (integerToReal A) (rowScalarPotential high z) t i -
+      evaluate (integerToReal A) (rowScalarPotential high z) * rowScalarPotential high z t i ^ (T - 1))
+in the target expression
+  y t i * (modeSlope (integerToReal A) y t i - evaluate (integerToReal A) y * y t i ^ (T - 1)) =
+    -ghAmplitudeRoot hm hT hr hrm q ^ finiteGHK m T r q * (ghAmplitudeRoot hm hT hr hrm q - 1) *
+        centeredLayerDeviation r q A high t i /
+      (↑(m - r) + ↑r * ghAmplitudeRoot hm hT hr hrm q ^ T)
+
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+hq : 1 ≤ q
+A : IntegerTensor m T
+hA : A ∈ integerDomain m T q r
+high : Fin T → Fin m → Bool
+hh : ∀ (t : Fin T), highSize (high t) = r
+hmargin : ∀ (t : Fin T) (i : Fin m), naturalMargin A t i = if high t i = true then q + 1 else q
+hsupport :
+  ∀ (e : Cell m T), rowHighCount high e ≠ finiteGHK m T r q → rowHighCount high e ≠ finiteGHK m T r q + 1 → A e = 0
+t : Fin T
+i : Fin m
+z : ℝ := ghAmplitudeRoot hm hT hr hrm q
+y : Potential m T := ghAmplitudePotential hm hT hr hrm high q
+hs :
+  1 < finiteGHPositiveRoot hm hT hr hrm q ∧
+    ghStationarity T (finiteGHK m T r q) (m - r) r (finiteGHA m T r q) (finiteGHB m T r q)
+          (finiteGHPositiveRoot hm hT hr hrm q) =
+        0 ∧
+      finiteGHScalar m T r q (finiteGHPositiveRoot hm hT hr hrm q) = relaxedMinimum m T q r
+hz : 1 < z
+hsreal :
+  ∀ (e : Cell m T),
+    rowHighCount high e ≠ finiteGHK m T r q → rowHighCount high e ≠ finiteGHK m T r q + 1 → integerToReal A e = 0
+hmreal : ∀ (t : Fin T) (i : Fin m), margin (integerToReal A) t i = if high t i = true then ↑q + 1 else ↑q
+heval : evaluate (integerToReal A) y = finiteGHScalar m T r q z
+htangent :
+  rowScalarPotential high z t i *
+      (modeSlope (integerToReal A) (rowScalarPotential high z) t i -
+        evaluate (integerToReal A) (rowScalarPotential high z) * rowScalarPotential high z t i ^ (T - 1)) =
+    z ^ finiteGHK m T r q * (z - 1) *
+        (rowLayerMargin (integerToReal A) high (finiteGHK m T r q + 1) t i - finiteGHUpperDegree m T r q (high t i)) /
+      (↑(m - r) + ↑r * z ^ T)
+hupper :
+  rowLayerMargin (integerToReal A) high (finiteGHK m T r q + 1) t i - ghUpperLayerDegree m T r q high t i =
+    -centeredLayerDeviation r q A high t i
+hpow : y t i ^ T = y t i * y t i ^ (T - 1)
+hres :
+  amplitudeResidualGeneral (integerToReal A) y (evaluate (integerToReal A) y) t i =
+    y t i * (modeSlope (integerToReal A) y t i - evaluate (integerToReal A) y * y t i ^ (T - 1))
+⊢ y t i * (modeSlope (integerToReal A) y t i - evaluate (integerToReal A) y * y t i ^ (T - 1)) =
+    -ghAmplitudeRoot hm hT hr hrm q ^ finiteGHK m T r q * (ghAmplitudeRoot hm hT hr hrm q - 1) *
+        centeredLayerDeviation r q A high t i /
+      (↑(m - r) + ↑r * ghAmplitudeRoot hm hT hr hrm q ^ T)

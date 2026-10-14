@@ -1,0 +1,169 @@
+@DegreeSix.Balancing.global_population_certificate : ∀ {C : Type u_1} [inst : Fintype C] [DecidableEq C] (k : ℕ)
+  (side : C → Fin 2) (d : C → ℕ) (n : DegreeSix.Populations.Population C) (H : Fin 3 → ℕ) (R : ℝ),
+  DegreeSix.Populations.RationalPopulation n →
+    DegreeSix.Populations.NonnegativePopulation n →
+      (∀ (t : Fin 3), ∑ c, n t c = 16) →
+        (∀ (t : Fin 3), DegreeSix.Populations.moment (fun c => if side c = 0 then 1 else 0) n t = 6) →
+          (∀ (t : Fin 3), DegreeSix.Populations.moment (fun c => if side c = 1 then 1 else 0) n t = 10) →
+            (∀ (t : Fin 3), DegreeSix.Populations.moment (fun c => ↑(d c)) n t = ↑(90 * k + 4)) →
+              (∀ (t : Fin 3), DegreeSix.Populations.moment (fun c => if side c = 1 then ↑(d c) else 0) n t = ↑(H t)) →
+                ∑ t, H t = 90 * k + 4 →
+                  (∀ (c : C), d c ≤ 45 * k + 7 + ↑(side c)) →
+                    DegreeSix.Populations.Certificate (fun l c => DegreeSix.Balancing.sideTarget l (side c))
+                        (fun l i j h => DegreeSix.Balancing.sideAllowed l (side i) (side j) (side h))
+                        (fun c => ↑(d c) - DegreeSix.Balancing.referenceDegree k (side c)) n R →
+                      DegreeSix.Populations.Certificate DegreeSix.Coupling.categoryTarget
+                        DegreeSix.Coupling.categoryAllowed DegreeSix.Coupling.categoryCharge
+                        (fun t c => ↑(DegreeSix.Coupling.population t c)) R
+@DegreeSix.Balancing.labeled_global_energy_lower_bound : ∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] {θ : ℝ},
+  θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper →
+    (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+      ∀ (k : ℕ) (side : Fin 3 → I → Fin 2) (D : Fin 3 × I → ℕ),
+        Fintype.card I = 16 →
+          (∀ (t : Fin 3), DegreeSix.Partitions.count (side t) 0 = 6) →
+            (∀ (t : Fin 3), DegreeSix.Partitions.count (side t) 1 = 10) →
+              (∀ (r : Fin 3 × I), D r ≤ 45 * k + 7 + ↑(side r.1 r.2)) →
+                (∀ (t : Fin 3), ∑ i, D (t, i) = 90 * k + 4) →
+                  (∑ t, ∑ i, if side t i = 1 then D (t, i) else 0) = 90 * k + 4 →
+                    ∀ {B : DegreeSix.Populations.CategoryWeights I},
+                      DegreeSix.Partitions.LabeledFeasible DegreeSix.Balancing.sideTarget
+                          DegreeSix.Balancing.sideAllowed side B →
+                        ↑(DegreeSix.pencilEnergy θ) ≤
+                          DegreeSix.Partitions.labeledEnergy B
+                            (DegreeSix.Partitions.degreeCharge (DegreeSix.Balancing.referenceDegree k) side D)
+DegreeSix.Balancing.ProfileConditions : ℕ → DegreeSix.Coupling.Potential → Prop
+DegreeSix.Balancing.profile_conditions_degrees : ∀ (k : ℕ) (δ : DegreeSix.Coupling.Potential),
+  DegreeSix.Balancing.ProfileConditions (45 * k + 7) δ →
+    ∃ D,
+      (∀ (r : Fin 3 × DegreeSix.Coupling.Labels), D r ≤ 45 * k + 7 + ↑(DegreeSix.Balancing.physicalSide r.1 r.2)) ∧
+        (∀ (t : Fin 3), ∑ i, D (t, i) = 90 * k + 4) ∧
+          (∑ t, ∑ i, if DegreeSix.Balancing.physicalSide t i = 1 then D (t, i) else 0) = 90 * k + 4 ∧
+            DegreeSix.Partitions.degreeCharge (DegreeSix.Balancing.referenceDegree k) DegreeSix.Balancing.physicalSide
+                D =
+              δ
+@DegreeSix.Balancing.physical_global_pb : ∀ {θ : ℝ},
+  θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper →
+    (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+      ∀ (k : ℕ) (δ : DegreeSix.Coupling.Potential),
+        DegreeSix.Balancing.ProfileConditions (45 * k + 7) δ →
+          ∀ {B : DegreeSix.Coupling.Weights},
+            DegreeSix.Coupling.Feasible B → ↑(DegreeSix.pencilEnergy θ) ≤ DegreeSix.Coupling.energy B δ
+@DegreeSix.Balancing.global_profile_minimum : ∀ {θ : ℝ},
+  θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper →
+    (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+      ∀ (k : ℕ),
+        IsLeast
+          {v |
+            ∃ δ B,
+              DegreeSix.Balancing.ProfileConditions (45 * k + 7) δ ∧
+                DegreeSix.Coupling.Feasible B ∧ DegreeSix.Coupling.energy B δ = v}
+          ↑(DegreeSix.pencilEnergy θ)
+DegreeSix.Balancing.global_profile_optimal_certificate : ∀ (k : ℕ),
+  ∃ θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper,
+    (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 ∧
+      DegreeSix.Balancing.ProfileConditions (45 * k + 7) DegreeSix.Coupling.charge ∧
+        DegreeSix.Coupling.Feasible (DegreeSix.Coupling.candidate θ) ∧
+          DegreeSix.Coupling.energy (DegreeSix.Coupling.candidate θ) DegreeSix.Coupling.charge =
+              ↑(DegreeSix.pencilEnergy θ) ∧
+            (minpoly ℚ (DegreeSix.pencilEnergy θ)).natDegree = 6 ∧
+              (minpoly ℚ (2025 / 524288 * DegreeSix.pencilEnergy θ)).natDegree = 6 ∧
+                IsLeast
+                  {v |
+                    ∃ δ B,
+                      DegreeSix.Balancing.ProfileConditions (45 * k + 7) δ ∧
+                        DegreeSix.Coupling.Feasible B ∧ DegreeSix.Coupling.energy B δ = v}
+                  ↑(DegreeSix.pencilEnergy θ)
+DegreeSix.Balancing.realized_profile_conditions : ∀ (k : ℕ) (δ : DegreeSix.Coupling.Potential)
+  (A : DegreeSix.Coupling.IntegerPlan),
+  DegreeSix.Coupling.RealizesProfile (45 * k + 7) δ A → DegreeSix.Balancing.ProfileConditions (45 * k + 7) δ
+@DegreeSix.Balancing.realized_profile_global_pb_congruence : ∀ {θ : ℝ},
+  θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper →
+    (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+      ∀ (q : ℕ),
+        q % 45 = 7 →
+          ∀ (δ : DegreeSix.Coupling.Potential) (A : DegreeSix.Coupling.IntegerPlan),
+            DegreeSix.Coupling.RealizesProfile q δ A →
+              ∀ {B : DegreeSix.Coupling.Weights},
+                DegreeSix.Coupling.Feasible B → ↑(DegreeSix.pencilEnergy θ) ≤ DegreeSix.Coupling.energy B δ
+@DegreeSix.Balancing.realized_global_profile_minimum : ∀ {θ : ℝ},
+  θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper →
+    (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+      ∀ (q : ℕ),
+        97 ≤ q →
+          q % 45 = 7 →
+            IsLeast
+              {v |
+                ∃ δ A B,
+                  DegreeSix.Coupling.RealizesProfile q δ A ∧
+                    DegreeSix.Coupling.Feasible B ∧ DegreeSix.Coupling.energy B δ = v}
+              ↑(DegreeSix.pencilEnergy θ)
+'DegreeSix.Balancing.degree_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.balanced_high_totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.high_marks_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.high_marks_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.high_marks_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.balanced_replicated_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.high_block_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.low_block_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.mark_population_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.degree_category_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.degree_category_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.degree_category_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.side_targets_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.side_allowed_swap01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.side_allowed_swap12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.degree_partition_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.degree_partition_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.degree_category_mark_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.degree_partition_marked_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.degree_partition_side_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.degree_partition_low_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.degree_partition_high_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.degree_partition_population' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.category_allowed_swap01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.category_allowed_swap12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.mark_population_certificate_to_canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DegreeSix.Balancing.side_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.canonical_quotient_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.canonical_certificate_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.block_moment_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.population_side_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.count_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.cloned_side_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.degree_moment_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.global_population_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.global_population_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.tagged_population_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.tagged_population_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.labeled_global_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.labeled_global_energy_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.physical_side_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.physical_side_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.physical_side_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.physical_side_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.physical_side_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.physical_reference_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.physical_reference_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.physical_high_reference_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.profile_conditions_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.physical_global_pb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.canonical_degree_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.canonical_degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.canonical_high_charge_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.canonical_profile_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.global_profile_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.physical_global_pb_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.global_profile_optimal_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.physical_category_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.layer_mode_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.high_indicator_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.high_indicator_real_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.high_indicator_square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.layer_high_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.central_first_layer_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.realized_profile_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.realized_profile_global_pb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.realized_profile_global_pb_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Balancing.realized_global_profile_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]

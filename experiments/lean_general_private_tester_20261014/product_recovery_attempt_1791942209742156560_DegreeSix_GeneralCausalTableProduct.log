@@ -1,0 +1,30 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:117:13: error: Type mismatch
+  finite_product_cylinder ?m.93 e he v
+has type
+  (∑
+      d ∈
+        @Finset.univ (DecisionNode T A O → A)
+          (@Pi.instFintype (DecisionNode T A O) (fun a => A) (fun a b => Classical.propDecidable (a = b))
+            Sigma.instFintype fun a => inst✝²),
+      if ∀ (j : J), d (e j) = v j then (finiteProductDistribution ?m.93).weight d else 0) =
+    ∏ j, Distribution.weight (?m.93 (e j)) (v j)
+but is expected to have type
+  (∑
+      f ∈
+        @Finset.univ (DecisionNode T A O → A)
+          (@Pi.instFintype (DecisionNode T A O) (fun a => A) (fun a b => Sigma.instDecidableEqSigma a b)
+            Sigma.instFintype fun a => inst✝²),
+      if ∀ (j : J), f (e j) = v j then (finiteProductDistribution fun n => π n.fst n.snd).weight f else 0) =
+    ?m.85
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalTableProduct.lean:147:2: error: Type mismatch: After simplification, term
+  table_product_cylinder π (visitedDecisionNode hk h) (visitedDecisionNode_injective hk h) fun j => (h j).1
+ has type
+  ∑ d,
+      @ite ℝ (∀ (j : Fin k), d ⟨↑j, ⋯⟩ (historyPrefix h j) = (h j).1) Fintype.decidableForallFintype
+        ((tableProductDistribution π).weight d) 0 =
+    ∏ j, (π ⟨↑j, ⋯⟩ (historyPrefix h j)).weight (h j).1
+but is expected to have type
+  ∑ d,
+      @ite ℝ (∀ (j : Fin k), d ⟨↑j, ⋯⟩ (historyPrefix h j) = (h j).1)
+        (Classical.propDecidable (tableCompatible d k hk h)) ((tableProductDistribution π).weight d) 0 =
+    ∏ j, (π ⟨↑j, ⋯⟩ (historyPrefix h j)).weight (h j).1

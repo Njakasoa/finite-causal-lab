@@ -1,0 +1,50 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHMarginRigidity.lean:151:53: error: unsolved goals
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+A : RealTensor m T
+hA : A ∈ relaxedDomain m T q r
+high : Fin T → Fin m → Bool
+hh : ∀ (t : Fin T), highSize (high t) = r
+hsupport :
+  ∀ (e : Cell m T), rowHighCount high e ≠ finiteGHK m T r q → rowHighCount high e ≠ finiteGHK m T r q + 1 → A e = 0
+hhighsum : ∀ (t : Fin T), (∑ i, if high t i = true then margin A t i else 0) = ↑(finiteGHH r q)
+z : ℝ
+hz : 1 < z
+hmax : evaluate A (rowScalarPotential high z) = norm A
+hemin : norm A = relaxedMinimum m T q r
+hm0 : 0 < m
+hT0 : 0 < T
+hA0 : ∀ (e : Cell m T), 0 ≤ A e
+hmass : mass A = ↑(m * q + r)
+hints : ∀ (t : Fin T) (i : Fin m), ∃ d, margin A t i = ↑d
+hk : finiteGHK m T r q < T
+hstraddle :
+  (∀ (t : Fin T) (i : Fin m), high t i ≠ true → margin A t i ≤ norm A) ∧
+    ∀ (t : Fin T) (i : Fin m), high t i = true → norm A ≤ margin A t i
+hbounds : ↑q < relaxedMinimum m T q r ∧ relaxedMinimum m T q r < ↑q + 1
+hnormlow : ↑q < norm A
+hnormhigh : norm A < ↑q + 1
+hlowle : ∀ (t : Fin T) (i : Fin m), high t i ≠ true → margin A t i ≤ ↑q
+hhighge : ∀ (t : Fin T) (i : Fin m), high t i = true → ↑q + 1 ≤ margin A t i
+t : Fin T
+⊢ ↑{x | high t x = true}.card * ↑q + ↑{x | high t x = true}.card = ↑{x | high t x = true}.card * (↑q + 1)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHMarginRigidity.lean:194:62: error: Application type mismatch: The argument
+  hj
+has type
+  ¬high t j = true
+but is expected to have type
+  high t j = true
+in the application
+  hhighge t j hj
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHMarginRigidity.lean:206:61: error: Application type mismatch: The argument
+  hj
+has type
+  high t j = true
+but is expected to have type
+  high t j ≠ true
+in the application
+  hlowle t j hj

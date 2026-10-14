@@ -1,0 +1,71 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalStateEmbedding.lean:21:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalStateEmbedding.lean:62:78: error: unsolved goals
+T : ℕ
+L : Type u_1
+S : Type u_2
+R : Type u_3
+A : Type u_4
+O : Type u_5
+inst✝³ : Fintype S
+inst✝² : Fintype R
+inst✝¹ : Fintype O
+inst✝ : Fintype A
+M : Machine T L S A O
+e : S → R
+r : R → S
+hr : Function.LeftInverse r e
+π : Policy T A O
+t : Fin T
+h : History A O ↑t
+s : S
+⊢ (Causal.bind (π t h) fun a =>
+      Causal.bind (M.transition t (r (e s)) a) fun a_1 => Causal.pure (Fin.snoc h (a, a_1.1), e a_1.2)) =
+    Causal.bind (π t h) fun a =>
+      Causal.bind (M.transition t s a) fun a_1 => Causal.pure (Fin.snoc h (a, a_1.1), e a_1.2)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalStateEmbedding.lean:63:36: warning: This simp argument is unused:
+  hr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [advance, stateEmbedding, DegreeSix.Causal.bind_map, DegreeSix.Causal.map_bind,
+    DegreeSix.Causal.map_pure]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalStateEmbedding.lean:79:49: error: Application type mismatch: The argument
+  hs.1
+has type
+  History A O k
+but is expected to have type
+  History A O ↑?m.149
+in the application
+  state_embedding_advance M e r hr π ?m.149 hs.1
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalStateEmbedding.lean:131:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalStateEmbedding.lean:145:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalStateEmbedding.lean:153:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`

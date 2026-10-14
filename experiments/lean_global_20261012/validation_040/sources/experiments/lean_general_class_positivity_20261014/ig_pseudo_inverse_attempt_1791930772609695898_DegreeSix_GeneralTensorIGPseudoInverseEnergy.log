@@ -1,0 +1,17 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGPseudoInverseEnergy.lean:69:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable
+    (∀ (x : Potential m T), amplitudeCenteredGeneral x → amplitudeGraphGeneral B x = 0 → amplitudeDotGeneral δ x = 0)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorIGPseudoInverseEnergy.lean:75:2: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+m T : ℕ
+hm : 0 < m
+hT : 0 < T
+B : RealTensor m T
+hB : ∀ (e : Cell m T), 0 ≤ B e
+δ : Potential m T
+hδ : amplitudeCenteredGeneral δ
+c : ℝ
+hc : c ≠ 0
+⊢ igProfileEnergyGeneral B δ c = sorry

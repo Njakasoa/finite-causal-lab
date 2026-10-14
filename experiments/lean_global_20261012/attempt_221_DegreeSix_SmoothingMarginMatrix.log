@@ -1,0 +1,32 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/SmoothingMarginMatrix.lean:17:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    (((1 - 1 / ↑s.gap) * if i = j then 1 else 0) + 1 / ↑s.gap * if _a then 1 else 0) =
+      ((1 - 1 / ↑s.gap) * if j = i then 1 else 0) + 1 / ↑s.gap * if (Equiv.swap s.source s.target) j = i then 1 else 0
+Error: Application type mismatch: The argument
+  instDecidableEqFin 16 ((Equiv.swap s.source s.target) i) j
+has type
+  Decidable ((Equiv.swap s.source s.target) i = j)
+but is expected to have type
+  Decidable _a
+in the application
+  @ite ℝ _a (instDecidableEqFin 16 ((Equiv.swap s.source s.target) i) j)
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case pos
+s : SmoothingStep
+r : Fin 3
+i j : Labels
+hswap : (Equiv.swap s.source s.target) i = j ↔ (Equiv.swap s.source s.target) j = i
+hr : r = s.mode
+⊢ (((1 - 1 / ↑s.gap) * if i = j then 1 else 0) + 1 / ↑s.gap * if (Equiv.swap s.source s.target) i = j then 1 else 0) =
+    ((1 - 1 / ↑s.gap) * if j = i then 1 else 0) + 1 / ↑s.gap * if (Equiv.swap s.source s.target) j = i then 1 else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/SmoothingMarginMatrix.lean:19:8: error: Function expected at
+  eq_comm
+but this term has type
+  ?m.40 = ?m.41 ↔ ?m.41 = ?m.40
+
+Note: Expected a function because this term is being applied to the argument
+  i

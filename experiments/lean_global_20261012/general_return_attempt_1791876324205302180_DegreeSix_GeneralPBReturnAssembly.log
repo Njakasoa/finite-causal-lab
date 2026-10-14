@@ -1,0 +1,61 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:67:61: error: unsolved goals
+Mode : Type u_1
+Label : Type u_2
+Side : Type u_4
+inst✝³ : Fintype Mode
+inst✝² : Fintype Label
+inst✝¹ : DecidableEq Mode
+inst✝ : DecidableEq Side
+g : Mode → Label → Side
+D : Mode × Label → ℕ
+t : Mode
+c : Side
+⊢ ∑ i with g t i = c, ↑(D (t, i)) = ∑ i, if g t i = c then ↑(D (t, i)) else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:68:76: error: unsolved goals
+Mode : Type u_1
+Label : Type u_2
+Side : Type u_4
+inst✝³ : Fintype Mode
+inst✝² : Fintype Label
+inst✝¹ : DecidableEq Mode
+inst✝ : DecidableEq Side
+g : Mode → Label → Side
+D : Mode × Label → ℕ
+t : Mode
+c : Side
+⊢ (∑ i, if g t i = c then ↑(D (t, i)) else 0) = ∑ x, ∑ x_1, if x = t ∧ g x x_1 = c then ↑(D (x, x_1)) else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBReturnAssembly.lean:84:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ z, ↑(D z) * if (z.1, g z.1 z.2) = (t, c) then 1 else 0
+in the target expression
+  (∑ r, ↑(E r) * if (r.1, g r.1 r.2) = (t, c) then 1 else 0) = ∑ r, ↑(D r) * if (r.1, g r.1 r.2) = (t, c) then 1 else 0
+
+Mode : Type u_1
+Label : Type u_2
+Side : Type u_4
+inst✝⁵ : Fintype Mode
+inst✝⁴ : Fintype Label
+inst✝³ : Fintype Side
+inst✝² : DecidableEq Mode
+inst✝¹ : DecidableEq Label
+inst✝ : DecidableEq Side
+g : Mode → Label → Side
+D E : Mode × Label → ℕ
+h : Blocks.Moves (BlockBalancing.blockKey g) D E
+t : Mode
+c : Side
+hm :
+  (∑ r, ↑(E r) * if (r.1, g r.1 r.2) = (t, c) then 1 else 0) = ∑ r, ↑(D r) * if (r.1, g r.1 r.2) = (t, c) then 1 else 0
+hD : ∑ i ∈ block g t c, ↑(D (t, i)) = ∑ z, ↑(D z) * if (z.1, g z.1 z.2) = (t, c) then 1 else 0
+hE : ∑ i ∈ block g t c, ↑(E (t, i)) = ∑ z, ↑(E z) * if (z.1, g z.1 z.2) = (t, c) then 1 else 0
+⊢ ∑ i ∈ block g t c, D (t, i) = ∑ i ∈ block g t c, E (t, i)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    instDecidableEqProd (BlockBalancing.blockKey g r) (t, c)
+  has type
+    Decidable (BlockBalancing.blockKey g r = (t, c))
+  but is expected to have type
+    Decidable ((r.1, g r.1 r.2) = (t, c))
+  in the application
+    @ite ℝ ((r.1, g r.1 r.2) = (t, c)) (instDecidableEqProd (BlockBalancing.blockKey g r) (t, c))

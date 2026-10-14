@@ -1,0 +1,154 @@
+{
+  "task": "independent_review_class_positivity_inverse_power",
+  "date": "2026-10-14",
+  "review_language": "fr",
+  "review_file": "experiments/lean_general_class_positivity_20261014/class_positivity_inverse_power_independent_review.md",
+  "compilation_performed_by_reviewer": false,
+  "write_scope": [
+    "experiments/lean_general_class_positivity_20261014/class_positivity_inverse_power_independent_review.md",
+    "experiments/lean_general_class_positivity_20261014/class_positivity_inverse_power_review_inventory.json"
+  ],
+  "review_scope": "Lecture des quatre modules Lean finaux, de leurs snapshots et journaux d'essais, ainsi que des définitions importées utiles pour seed, attainment, critère G032 et classe G039. Pas d'audit complet de toutes les dépendances importées.",
+  "terminal_sources": [
+    {
+      "module": "DegreeSix.GeneralTensorIGEnergyPositivity",
+      "path": "formal/degree_six/DegreeSix/GeneralTensorIGEnergyPositivity.lean",
+      "sha256_current": "77374e3499162d77bc0b179ebfd507fbcafc227537532c5382ac19a283e4222d",
+      "terminal_snapshot": "experiments/lean_general_class_positivity_20261014/positivity_attempt_1791929609407364942_DegreeSix_GeneralTensorIGEnergyPositivity.lean",
+      "sha256_snapshot": "77374e3499162d77bc0b179ebfd507fbcafc227537532c5382ac19a283e4222d",
+      "source_hash_matches_snapshot": true,
+      "attempt_json": "experiments/lean_general_class_positivity_20261014/positivity_attempt_1791929609407364942_DegreeSix_GeneralTensorIGEnergyPositivity.json",
+      "attempt_json_sha256": "cd278eb750a4acf3b85ff0e55c0529b07ee7dbf25d3deaaf2b3d2612bb96f68d",
+      "returncode": 0,
+      "elapsed_seconds": 3.2698907849990064,
+      "log": "experiments/lean_general_class_positivity_20261014/positivity_attempt_1791929609407364942_DegreeSix_GeneralTensorIGEnergyPositivity.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "terminal_log_empty": true,
+      "declarations": {"theorems": 6, "defs": 0}
+    },
+    {
+      "module": "DegreeSix.GeneralTensorGHClassPositivity",
+      "path": "formal/degree_six/DegreeSix/GeneralTensorGHClassPositivity.lean",
+      "sha256_current": "44c581f4e30a7a5b60ba6c3fbfee6445b6e01656514a01f280aabad4886a9ebf",
+      "terminal_snapshot": "experiments/lean_general_class_positivity_20261014/positivity_attempt_1791930439770407155_DegreeSix_GeneralTensorGHClassPositivity.lean",
+      "sha256_snapshot": "44c581f4e30a7a5b60ba6c3fbfee6445b6e01656514a01f280aabad4886a9ebf",
+      "source_hash_matches_snapshot": true,
+      "attempt_json": "experiments/lean_general_class_positivity_20261014/positivity_attempt_1791930439770407155_DegreeSix_GeneralTensorGHClassPositivity.json",
+      "attempt_json_sha256": "fe3232097b8951316c6a7340675aa9c02dae2de7a219957ebe3fe4d35abb134f",
+      "returncode": 0,
+      "elapsed_seconds": 3.4195611890027067,
+      "log": "experiments/lean_general_class_positivity_20261014/positivity_attempt_1791930439770407155_DegreeSix_GeneralTensorGHClassPositivity.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "terminal_log_empty": true,
+      "declarations": {"theorems": 13, "defs": 0},
+      "zero_class_theorem": "gh_class_variational_eq_zero_iff_integer_criterion",
+      "zero_class_theorem_signature_has_P_positive": false,
+      "zero_class_theorem_signature_has_residue_lt_P": false,
+      "arithmetic_hypotheses": {
+        "m_at_least": 2,
+        "T_at_least": 2,
+        "r_positive": true,
+        "r_lt_m": true,
+        "D_nonnegative": true
+      },
+      "criterion_rhs": {
+        "q_lower_bound": "2*m*T <= q",
+        "residue_equation": "q % P = s",
+        "divisibility_1": "T*r divides finiteGHK(m,T,r,q)*finiteGHA(m,T,r,q)",
+        "divisibility_2": "T*(m-r) divides (T-finiteGHK(m,T,r,q))*finiteGHA(m,T,r,q)"
+      },
+      "seed_assumes_norm_minimizer_equality": false,
+      "empty_class_allowed": true,
+      "empty_infimum_value": "top / +infinity"
+    },
+    {
+      "module": "DegreeSix.GeneralTensorInversePowerLimits",
+      "path": "formal/degree_six/DegreeSix/GeneralTensorInversePowerLimits.lean",
+      "sha256_current": "0d859d04c0e03bff96711aae32da44ecbf756662a6ed7ead2f4f3d3a2bd30dcb",
+      "terminal_snapshot": "experiments/lean_general_class_positivity_20261014/inverse_power_attempt_1791929890512552567_DegreeSix_GeneralTensorInversePowerLimits.lean",
+      "sha256_snapshot": "0d859d04c0e03bff96711aae32da44ecbf756662a6ed7ead2f4f3d3a2bd30dcb",
+      "source_hash_matches_snapshot": true,
+      "attempt_json": "experiments/lean_general_class_positivity_20261014/inverse_power_attempt_1791929890512552567_DegreeSix_GeneralTensorInversePowerLimits.json",
+      "attempt_json_sha256": "9cc468390afbc2a59ecf8c4c5eddd8125ebb0f060b879017c7d7dd5afacb79cb",
+      "returncode": 0,
+      "elapsed_seconds": 3.218891510996506,
+      "log": "experiments/lean_general_class_positivity_20261014/inverse_power_attempt_1791929890512552567_DegreeSix_GeneralTensorInversePowerLimits.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "terminal_log_empty": true,
+      "declarations": {"theorems": 8, "defs": 2},
+      "ratio_limits_derived_from_G035": true,
+      "scaled_gap_input": "q^3*(integerMinimum-relaxedMinimum) -> C",
+      "limit_relative": "q^4*(1-(L/M)^T) -> T*C",
+      "limit_absolute": "q^(T+4)*(1/L^T-1/M^T) -> T*C",
+      "constant_C_may_be_zero": true,
+      "division_by_gap": false,
+      "eventual_equality_L_eq_M_claimed": false,
+      "denominator_assumption": "eventually 0<L and 0<M; derived from q>=1 for tensor minima"
+    },
+    {
+      "module": "DegreeSix.GeneralTensorGHClassConsequences",
+      "path": "formal/degree_six/DegreeSix/GeneralTensorGHClassConsequences.lean",
+      "sha256_current": "78d2c32e4aa4e90f58f39df1a1d87e2305ead0b696127253a2d5e7aa741e4ef7",
+      "terminal_snapshot": "experiments/lean_general_class_positivity_20261014/inverse_power_attempt_1791929901363264202_DegreeSix_GeneralTensorGHClassConsequences.lean",
+      "sha256_snapshot": "78d2c32e4aa4e90f58f39df1a1d87e2305ead0b696127253a2d5e7aa741e4ef7",
+      "source_hash_matches_snapshot": true,
+      "attempt_json": "experiments/lean_general_class_positivity_20261014/inverse_power_attempt_1791929901363264202_DegreeSix_GeneralTensorGHClassConsequences.json",
+      "attempt_json_sha256": "eba37d5afc33e6c5a5d7ce7521337272b71a5a8e2a55962f64c97dd872504b91",
+      "returncode": 0,
+      "elapsed_seconds": 2.818928304994188,
+      "log": "experiments/lean_general_class_positivity_20261014/inverse_power_attempt_1791929901363264202_DegreeSix_GeneralTensorGHClassConsequences.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "terminal_log_empty": true,
+      "declarations": {"theorems": 1, "defs": 0},
+      "gap_limit_derived_from_G039": true,
+      "requires_user_supplied_gap_convergence": false,
+      "causal_success_bridge_claimed": false
+    }
+  ],
+  "preserved_nonterminal_attempts": [
+    {
+      "attempt": "positivity_attempt_1791930176545153286_DegreeSix_GeneralTensorGHClassPositivity",
+      "returncode": 1,
+      "status": "failed; coercion error and warnings; preserved"
+    },
+    {
+      "attempt": "positivity_attempt_1791930404179762938_DegreeSix_GeneralTensorGHClassPositivity",
+      "returncode": 0,
+      "status": "compiled with unused-binder warning; superseded by terminal empty-log snapshot"
+    },
+    {
+      "attempts": [
+        "inverse_power_attempt_1791929735391552956_DegreeSix_GeneralTensorInversePowerLimits",
+        "inverse_power_attempt_1791929806042115092_DegreeSix_GeneralTensorInversePowerLimits"
+      ],
+      "status": "failed snapshots preserved; terminal successful snapshot is separately identified above"
+    }
+  ],
+  "static_source_scan": {
+    "patterns_scanned": ["sorry", "admit", "axiom", "unsafe"],
+    "matches_in_four_target_sources": 0
+  },
+  "g039_distinction": {
+    "general_class_zero_criterion_has_period_positive_premise": false,
+    "general_class_zero_criterion_has_residue_lt_period_premise": false,
+    "G039_global_limit_requires_positive_period_and_valid_residue": true,
+    "G039_global_limit_provides_finite_attained_class_value": true
+  },
+  "claude_abstract_packet": [
+    {"path": "experiments/claude_general_full_kernel_abstract_20261014/response.md", "sha256": "43b65899006b1745ff5c4f2744bf5df55ad3638f20d9aa05b999f1586f3f921c"},
+    {"path": "experiments/claude_general_full_kernel_abstract_20261014/run.json", "sha256": "a5941b1ca90664144c7e413e6ceb4e1aa7f22d994c3ae25a3c55163112efe96e"},
+    {"path": "experiments/claude_general_full_kernel_abstract_20261014/prompt.txt", "sha256": "a3fe284ea34b6f782b5de9d210e234acdcc0159de297bbda78a4a5c8f75011ec"},
+    {"path": "experiments/claude_general_full_kernel_abstract_20261014/result.json", "sha256": "e3df01de306c937a305cd4cc8a4f27b75887453b77fdf7a458aa821812884c06"},
+    {"path": "experiments/claude_general_full_kernel_abstract_20261014/root_review.md", "sha256": "c1e153465594841ea7c19864a2d18931b4f39fb0261abac7dc42fe66f118a62d"},
+    {"path": "experiments/claude_general_full_kernel_abstract_20261014/luna_review.md", "sha256": "a94b21ecc43579bb8bf45f39f801c7fd0ab203494d1814a47a6bb1156499f905"},
+    {"path": "experiments/claude_general_full_kernel_abstract_20261014/prepared_command.json", "sha256": "f6dfc55bdecd76b1a43c77c82da09724e038883b1cef9dd2562a32309002a265"},
+    {"path": "experiments/claude_general_full_kernel_abstract_20261014/stderr.log", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+  ],
+  "limitations": [
+    "No review of the still-in-progress GeneralTensorIGKernel sources.",
+    "No compilation rerun by this reviewer.",
+    "No complete re-audit of all G035/G039 imported proofs.",
+    "No priority-literature or novelty determination.",
+    "No causal-success identity is claimed by the reviewed consequence theorem."
+  ]
+}

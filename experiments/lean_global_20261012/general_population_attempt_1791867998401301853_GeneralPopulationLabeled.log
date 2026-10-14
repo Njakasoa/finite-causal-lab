@@ -1,0 +1,108 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:33:38: error(lean.unknownIdentifier): Unknown identifier `t`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:33:40: error(lean.unknownIdentifier): Unknown identifier `i`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:34:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Layer × (Mode → Label))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:42:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Layer × (Mode → Label))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:57:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Layer × (Mode → Category))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:57:33: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Layer × (Mode → Label))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:57:60: error: cannot omit referenced section variable `inst✝`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:66:53: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DecidableEq Mode
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:85:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Layer × (Mode → Category))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:88:59: error(lean.unknownIdentifier): Unknown identifier `t`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:88:61: error(lean.unknownIdentifier): Unknown identifier `i`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:92:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Layer × (Mode → Category))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:93:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Layer × (Mode → Label))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:95:6: error(lean.unknownIdentifier): Unknown identifier `aggregate_test`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:96:29: error(lean.unknownIdentifier): Unknown identifier `hquad`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:100:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Layer × (Mode → Category))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:111:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (layer e = l)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:111:61: error: unsolved goals
+case pos
+Mode : Type u_1
+Category : Type u_3
+Layer : Type u_4
+inst✝¹ : Fintype Category
+Cell : Type u_5
+inst✝ : Fintype Cell
+incidence : Cell → Mode → Category
+layer : Cell → Layer
+β : Weights Cell
+l : Layer
+t : Mode
+f : Category → ℝ
+e : Cell
+a✝ : e ∈ Finset.univ
+hl : layer e = l
+⊢ β e * f (incidence e t) = sorry ()
+
+case neg
+Mode : Type u_1
+Category : Type u_3
+Layer : Type u_4
+inst✝¹ : Fintype Category
+Cell : Type u_5
+inst✝ : Fintype Cell
+incidence : Cell → Mode → Category
+layer : Cell → Layer
+β : Weights Cell
+l : Layer
+t : Mode
+f : Category → ℝ
+e : Cell
+a✝ : e ∈ Finset.univ
+hl : ¬layer e = l
+⊢ 0 = sorry ()
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:121:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Layer × (Mode → Category))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:132:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Layer × (Mode → Category))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:140:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Layer × (Mode → Category))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:143:2: error: No goals to be solved
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:165:75: error: unsolved goals
+Mode : Type u_1
+Label : Type u_2
+Layer : Type u_4
+inst✝² : Fintype Mode
+inst✝¹ : Fintype Label
+inst✝ : Fintype Layer
+horizon : ℝ
+δ : Population Mode Label
+B : Layer × (Mode → Label) → ℝ
+⊢ sorry horizon δ B 0 = 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationLabeled.lean:166:8: warning: declaration uses `sorry`

@@ -1,0 +1,21 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBCanonicalIdentification.lean:133:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq ℕ {i | j i = d}.card {i | (J / T + if ↑i < J % T then 1 else 0) = d}.card
+but is expected to have type
+  @Eq ℕ {x | j x = d}.card {x | (J / T + if ↑x < J % T then 1 else 0) = d}.card
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBCanonicalIdentification.lean:236:6: error: unsolved goals
+n p j : ℕ
+hj : j ≤ n
+i : Fin n
+hn : 0 < n
+he : ¬j = n
+hjlt : j < n
+⊢ j % n < n
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBCanonicalIdentification.lean:237:8: error: Type mismatch
+  Nat.mod_lt ?m.121 hn
+has type
+  ?m.121 % n < n
+but is expected to have type
+  0 < n
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPBCanonicalIdentification.lean:238:6: error: No goals to be solved

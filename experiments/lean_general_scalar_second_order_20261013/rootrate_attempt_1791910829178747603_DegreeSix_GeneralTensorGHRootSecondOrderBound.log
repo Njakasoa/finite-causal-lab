@@ -1,0 +1,85 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootSecondOrderBound.lean:344:4: error: linarith failed to find a contradiction
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+hq : 2 * m * T ≤ q
+z : ℝ
+hz : 1 < z
+hroot : ghStationarity T (finiteGHK m T r q) (m - r) r (finiteGHA m T r q) (finiteGHB m T r q) z = 0
+hvalue : finiteGHScalar m T r q z = relaxedMinimum m T q r
+M : ℝ := ↑m
+TT : ℝ := ↑T
+Q : ℝ := ↑q
+RR : ℝ := ↑r
+LL : ℝ := ↑(m - r)
+HH : ℝ := ↑(layerRemainder m T r)
+K : ℝ := ↑(layerIndex m T r)
+B0 : ℝ := ↑(r * (T - layerIndex m T r))
+B : ℝ := ↑(finiteGHB m T r q)
+V : ℝ := ↑(scalarVarianceNumerator m T r)
+P : ℝ := 2 ^ T
+C : ℝ := TT * RR * LL
+d : ℝ := z - 1
+W : ℝ := z ^ T - 1
+E : ℝ := W - TT * d
+tail : ℝ := TT - K - 1
+hqposN : 0 < q
+hq1 : 1 ≤ q
+hQpos : 0 < Q
+hQge : 1 ≤ Q
+hQne : Q ≠ 0
+hMpos : 0 < M
+hTTge : 2 ≤ TT
+hPge : 1 ≤ P
+hVge : M ≤ V
+hVpos : 0 < V
+hupper : z < 1 + 1 / ↑q
+hzin : z ≤ 2
+hd0 : 0 ≤ d
+hdle : d ≤ 1 / Q
+hW0 : 0 ≤ W
+hWle : W ≤ TT * P / Q
+hEb : 0 ≤ z ^ T - 1 - ↑T * (z - 1) ∧ z ^ T - 1 - ↑T * (z - 1) ≤ ↑T ^ 2 * 2 ^ T * (z - 1) ^ 2
+hE0 : 0 ≤ E
+hEle : E ≤ TT ^ 2 * P / Q ^ 2
+hk : layerIndex m T r < T
+htail0 : 0 ≤ tail
+htaille : tail ≤ TT
+hB0nat : r * (T - layerIndex m T r) ≤ m * T
+hB0le : B0 ≤ M * TT
+hBnat : finiteGHB m T r q ≤ m * q + m * T
+hBbase : B ≤ M * (Q + TT)
+hqt : Q + TT ≤ Q * (TT + 1)
+hBcap : B ≤ M * Q * (TT + 1)
+hHlt : HH < M
+hMH0 : 0 ≤ M - HH
+hMHle : M - HH ≤ M
+hC0 : 0 ≤ C
+hCle : C ≤ M ^ 2 * TT
+U1 : ℝ := C * Q * E
+U2 : ℝ := (M - HH) * B0 * d
+U3 : ℝ := RR * tail * B * d * W
+hU10 : 0 ≤ U1
+hU20 : 0 ≤ U2
+hU30 : 0 ≤ U3
+hU1le : U1 ≤ M ^ 2 * TT ^ 3 * P / Q
+hU2le : U2 ≤ M ^ 2 * TT / Q
+hU3le : U3 ≤ M ^ 2 * TT ^ 2 * (TT + 1) * P / Q
+hcoeff : M ^ 2 * TT ^ 3 * P + M ^ 2 * TT + M ^ 2 * TT ^ 2 * (TT + 1) * P ≤ 3 * M ^ 2 * TT ^ 3 * P
+hA :
+  ↑(scalarVarianceNumerator m T r) * ↑q * (z - 1) - ↑T * ↑r * ↑(m - r) =
+    -(↑T * ↑r * ↑(m - r)) * ↑q * (z ^ T - 1 - ↑T * (z - 1)) +
+        (↑m - ↑(layerRemainder m T r)) * ↑(r * (T - layerIndex m T r)) * (z - 1) -
+      ↑r * (↑T - ↑(layerIndex m T r) - 1) * ↑(finiteGHB m T r q) * (z - 1) * (z ^ T - 1)
+hA' : V * Q * d - C = -U1 + U2 - U3
+ha : |-U1 + U2 + -U3| ≤ |-U1 + U2| + U3
+hb : |-U1 + U2| ≤ U1 + U2
+a✝ : U1 + U2 + U3 < |-U1 + U2 - U3|
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHRootSecondOrderBound.lean:356:2: error: 'change' tactic failed, pattern
+  |Q * d - C / V| ≤ 3 * M * TT ^ 3 * P / Q
+is not definitionally equal to target
+  |↑q * (z - 1) - scalarRootSlope m T r| ≤ 3 * ↑m * ↑T ^ 3 * 2 ^ T / ↑q

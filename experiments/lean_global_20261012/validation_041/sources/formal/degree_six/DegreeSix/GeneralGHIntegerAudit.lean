@@ -1,0 +1,45 @@
+import DegreeSix.GeneralTensorGHIntegerArithmetic
+import DegreeSix.GeneralTensorGHIntegerDomain
+import DegreeSix.GeneralTensorGHIntegerConstruction
+import DegreeSix.GeneralTensorGHIntegerMinimum
+
+set_option autoImplicit false
+
+#check @DegreeSix.GeneralTensor.integer_to_real_row_layer_margin
+#print axioms DegreeSix.GeneralTensor.integer_to_real_row_layer_margin
+#check @DegreeSix.GeneralTensor.finite_gh_integer_minimizer_divisibilities
+#print axioms DegreeSix.GeneralTensor.finite_gh_integer_minimizer_divisibilities
+#check @DegreeSix.GeneralTensor.finite_gh_integer_attainment_necessary
+#print axioms DegreeSix.GeneralTensor.finite_gh_integer_attainment_necessary
+#check @DegreeSix.GeneralTensor.finite_gh_integer_criterion_complementary
+#print axioms DegreeSix.GeneralTensor.finite_gh_integer_criterion_complementary
+#check @DegreeSix.GeneralTensor.finite_gh_binary_integer_criterion_iff
+#print axioms DegreeSix.GeneralTensor.finite_gh_binary_integer_criterion_iff
+#check @DegreeSix.GeneralTensor.integer_entry_le
+#print axioms DegreeSix.GeneralTensor.integer_entry_le
+#check @DegreeSix.GeneralTensor.integer_domain_finite
+#print axioms DegreeSix.GeneralTensor.integer_domain_finite
+#check @DegreeSix.GeneralTensor.integer_domain_nonempty
+#print axioms DegreeSix.GeneralTensor.integer_domain_nonempty
+#check @DegreeSix.GeneralTensor.integer_minimum_attained
+#print axioms DegreeSix.GeneralTensor.integer_minimum_attained
+#check @DegreeSix.GeneralTensor.integer_minimum_le
+#print axioms DegreeSix.GeneralTensor.integer_minimum_le
+#check @DegreeSix.GeneralTensor.relaxed_le_integer
+#print axioms DegreeSix.GeneralTensor.relaxed_le_integer
+#check @DegreeSix.GeneralTensor.integer_gap_nonnegative
+#print axioms DegreeSix.GeneralTensor.integer_gap_nonnegative
+#check @DegreeSix.GeneralTensor.integer_minimum_eq_relaxed_iff
+#print axioms DegreeSix.GeneralTensor.integer_minimum_eq_relaxed_iff
+#check @DegreeSix.GeneralTensor.integer_gap_pos_of_no_relaxed_equality
+#print axioms DegreeSix.GeneralTensor.integer_gap_pos_of_no_relaxed_equality
+#check @DegreeSix.GeneralTensor.finite_gh_integer_construct_profile
+#print axioms DegreeSix.GeneralTensor.finite_gh_integer_construct_profile
+#check @DegreeSix.GeneralTensor.finite_gh_integer_realization
+#print axioms DegreeSix.GeneralTensor.finite_gh_integer_realization
+#check @DegreeSix.GeneralTensor.finite_gh_integer_attainment_iff
+#print axioms DegreeSix.GeneralTensor.finite_gh_integer_attainment_iff
+#check @DegreeSix.GeneralTensor.finite_gh_integer_minimum_eq_iff
+#print axioms DegreeSix.GeneralTensor.finite_gh_integer_minimum_eq_iff
+#check @DegreeSix.GeneralTensor.finite_gh_integer_gap_pos_iff
+#print axioms DegreeSix.GeneralTensor.finite_gh_integer_gap_pos_iff

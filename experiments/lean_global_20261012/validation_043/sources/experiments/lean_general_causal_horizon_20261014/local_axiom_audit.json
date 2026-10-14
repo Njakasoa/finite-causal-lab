@@ -1,0 +1,832 @@
+{
+  "status": "PASS_LOCAL_GENERAL_CAUSAL_HORIZON_AXIOM_AUDIT",
+  "audit_attempt": "experiments/lean_general_causal_horizon_20261014/audit_attempt_1791935663767315055_DegreeSix_GeneralCausalHorizonAudit.json",
+  "audit_attempt_sha256": "60954cde3d4c88365e47a4a4f4737204312d9daa51c8c9cabc2b6ff727b63090",
+  "source_sha256": "dfe72e65e3bcfca4cfbe3929ab04f0194a0fe55458c795cb97ea823a9b7afa3c",
+  "log_sha256": "12b257daf4af2fdf5b17989719277d97e98d8c2cfd5d269b462789774b584121",
+  "public_declarations": 166,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axiom_audit": {
+    "DegreeSix.GeneralCausal.calendar_success_nonnegative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.tv_le_one_sub_of_domination": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.common_mixture_domination": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.common_action_domination": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.prefixLaw_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.prefixLaw_succ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.ideal_deterministic_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.ideal_deterministic_transcript": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.transcript_law_normalized": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.transcript_law_nonnegative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.deterministic_error_is_failure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.preparation_error_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralTensor.to_from_d6_tensor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralTensor.from_to_d6_tensor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralTensor.d6_sum_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralTensor.d6_unit_domain_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralTensor.d6_evaluate_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralTensor.d6_norm_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralTensor.d6_integer_to_real_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralTensor.d6_integer_norm_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralTensor.d6_integer_domain_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralTensor.d6_integer_value_set_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralTensor.d6_integer_minimum_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralTensor.d6_mass_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralTensor.d6_margin_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralTensor.d6_tensor_nonnegative_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralTensor.d6_relaxed_domain_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralTensor.d6_relaxed_value_set_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralTensor.d6_relaxed_minimum_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralTensor.d6_relaxed_minimum_eq_scalar_reference": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralTensor.d6_finite_gh_masses": [
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralTensor.d6_finite_gh_scalar_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralTensor.d6_scalar_slope_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralTensor.d6_energy_gamma_normalization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.tensor_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.tensor_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.tensor_real_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.tensor_nonnegative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.calendar_evaluate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.cell_profile_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.evaluate_cell_profile": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.cell_le_tensor_norm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.tensor_norm_positive_of_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.calendar_tensor_occupied_cell_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.calendar_tensor_norm_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.emission_law_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.constant_suffix_nonnegative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.constant_success_nonnegative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.constant_suffix_le_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.constant_success_le_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.emission_max_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.emission_le_best": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.best_emission_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.constant_probability_le_emission_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.error_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.error_le_worst_case": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.worst_case_error_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.minimax_error_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.preparation_error_le_worst": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.realized_calendar_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.realized_calendar_tensorNat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.realized_calendar_tensor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.tensor_iff_calendar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.tensor_mass_n_iff_calendar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.calendar_tensor_mem_integerDomain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.integer_domain_iff_calendar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.calendar_incidence_amgm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.calendar_mode_weighted_sum_le_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.calendar_spectral_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.calendar_success_le_inverse_norm_power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.prefix_times_ofFn": [
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.prefix_times_full": [
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.constant_forward_append": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.constant_forward_total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.constant_advance_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.bind_constant_advance_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.constant_prefix_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.transcript_law_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.constant_transcript_probability": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.three_round_transcript_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.three_round_preparation_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.pruned_calendar_supported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.pruning_increases_calendar_probability": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.exists_calendar_normal_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.unit_mode_positive_coordinate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.other_mode_product_nonnegative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.mode_slope_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.maximizer_zero_coordinate_slope_nonpos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.positive_tensor_maximizer_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.positive_tensor_spectral_certificate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.completed_calendar_dominates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.completed_calendar_supported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.calendar_weighted_margin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.calendar_weighted_margin_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.spectral_proposal_nonnegative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.spectral_proposal_row_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.spectral_proposal_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.positive_majorant_calendar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.positive_regularization_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.positive_regularization_majorizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.positive_regularization_tendsto": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.positive_regularization_norm_tendsto": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.array_of_emissions_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.emission_array_domain_closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.emission_array_domain_compact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.calendar_emissions_compact_subsequence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.calendar_supported_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.calendar_spectral_attainment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.calendar_spectral_threshold_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.calendar_state_at_round": [
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.calendar_state_final": [
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.prefix_calendar_success_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.prefix_calendar_success_succ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.prefix_calendar_success_full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.calendar_success_le_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.bind_advance_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.ideal_prefix_succ_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.history_snoc_cases": [
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.ideal_prefix_other_state": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.ideal_transcript_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.map_weight_ge_preimage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.controlled_transition_branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.controlled_prefix_domination": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.controlled_transcript_domination": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.controlled_calendar_error_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.to_from_three_round": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.from_to_three_round": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.from_three_round_transcript_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.from_three_round_preparation_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.d6_error_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.d6_worst_case_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.d6_worst_case_range_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.d6_minimax_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.integer_minimum_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.calendar_success_le_inverse_integer_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.exists_label_constant_success_le_inverse_integer_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.exists_label_transcript_success_le_inverse_integer_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.calendar_spectral_upper_label": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.calendar_spectral_optimality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.integer_tensor_spectral_realization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.integer_minimum_calendar_attainment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.ideal_constant_history": [
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.ideal_constant_transcript": [
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.inverse_integer_minimum_failure_le_worst_case": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.inverse_integer_minimum_failure_le_minimax": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.exists_machine_spectral_worst": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.minimax_spectral_formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.minimax_attained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.worst_constant_success_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.worst_constant_success_le_inverse_integer_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.optimal_constant_success_spectral_formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.minimax_eq_one_sub_optimal_success": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.modular_response_zero": [
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.modular_minimax_spectral_formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.modular_success_spectral_formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.modular_minimax_eq_one_sub_success": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.modular_minimax_uniform_attainment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.modular_absolute_deficit_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.modular_relative_deficit_identification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.gh_modular_global_class_asymptotics": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.modular_eventual_inverse_power_deficit_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.pure_preparation_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.preparation_worst_case_eq_point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.preparation_minimax_eq_point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.preparation_minimax_spectral_formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DegreeSix.GeneralCausal.preparation_minimax_attained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "global_replay_completed": false
+}

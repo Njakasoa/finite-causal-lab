@@ -1,0 +1,9 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ScalarReferenceExpansion.lean:72:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ScalarReferenceExpansion.lean:82:4: error: Type mismatch: After simplification, term
+  Tendsto.add tendsto_const_nhds (Tendsto.mul tendsto_const_nhds (Tendsto.pow ht 3))
+ has type
+  Tendsto (fun x => 6 + 10 * scalarParameter x ^ 3) atTop (𝓝 (6 + 10 * 1))
+but is expected to have type
+  Tendsto (fun q => 6 + 10 * scalarParameter q ^ 3) atTop (𝓝 16)

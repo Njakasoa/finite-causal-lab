@@ -1,0 +1,15 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LayerMoments.lean:16:2: error: Type mismatch: After simplification, term
+  margin_test A l t fun x x_1 => 1
+ has type
+  @Eq ℝ (∑ x, Populations.categoryMargin A l t x) (∑ x, ∑ x_1, ∑ x_2, A l x x_1 x_2)
+but is expected to have type
+  @Eq ℝ (∑ i, margin A l t i) (layerMass A l)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/LayerMoments.lean:36:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ t, ∑ c, Populations.categoryMargin A l t c * ↑(highIndicator t c)
+in the target expression
+  ∑ t, ∑ i, margin A l t i * ↑(highIndicator t i) = (↑↑l + 1) * layerMass A l
+
+A : Weights
+hA : ∀ (l : Fin 2) (i j k : Labels), ¬allowed l i j k → A l i j k = 0
+l : Fin 2
+⊢ ∑ t, ∑ i, margin A l t i * ↑(highIndicator t i) = (↑↑l + 1) * layerMass A l

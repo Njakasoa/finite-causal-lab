@@ -1,0 +1,97 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationUniformFeasible.lean:19:61: error: unsolved goals
+Mode : Type u_1
+Category : Type u_3
+Layer : Type u_4
+inst✝⁵ : Fintype Mode
+inst✝⁴ : Fintype Category
+inst✝³ : Fintype Layer
+inst✝² : DecidableEq Mode
+inst✝¹ : DecidableEq Category
+inst✝ : DecidableEq Layer
+β : Layer × (Mode → Category) → ℝ
+l : Layer
+t : Mode
+c : Category
+⊢ (∑ x, ∑ x_1, if x_1 = l then if x t = c then β (x_1, x) else 0 else 0) = ∑ e, if e t = c then β (l, e) else 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationUniformFeasible.lean:23:13: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd, ite_and, Fintype.sum_ite_eq']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationUniformFeasible.lean:23:22: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst, ite_and, Fintype.sum_ite_eq']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationUniformFeasible.lean:23:39: warning: This simp argument is unused:
+  Fintype.sum_ite_eq'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst, Prod.snd, ite_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationUniformFeasible.lean:43:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Partitions.count (g t) (e t)
+in the target expression
+  β (l, e) ≤ (fun t c => Partitions.count (g t) c) t (e t) * u l (e t)
+
+Mode : Type u_1
+Label : Type u_2
+Category : Type u_3
+Layer : Type u_4
+inst✝⁶ : Fintype Mode
+inst✝⁵ : Fintype Label
+inst✝⁴ : Fintype Category
+inst✝³ : Fintype Layer
+inst✝² : DecidableEq Mode
+inst✝¹ : DecidableEq Category
+inst✝ : DecidableEq Layer
+g : Mode → Label → Category
+β : Layer × (Mode → Category) → ℝ
+u : Layer → Category → ℝ
+allowed : Layer × (Mode → Category) → Prop
+hβ : Feasible Prod.snd Prod.fst u allowed (fun t c => Partitions.count (g t) c) β
+l : Layer
+e : Mode → Category
+t : Mode
+hc : Partitions.count (g t) (e t) = 0
+hle : β (l, e) ≤ (fun t c => Partitions.count (g t) c) t (e t) * u l (e t)
+⊢ β (l, e) = 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationUniformFeasible.lean:80:2: error: unsolved goals
+case pos
+Mode : Type u_1
+Label : Type u_2
+Category : Type u_3
+Layer : Type u_4
+inst✝⁷ : Fintype Mode
+inst✝⁶ : Fintype Label
+inst✝⁵ : Fintype Category
+inst✝⁴ : Fintype Layer
+inst✝³ : DecidableEq Mode
+inst✝² : DecidableEq Label
+inst✝¹ : DecidableEq Category
+inst✝ : DecidableEq Layer
+g : Mode → Label → Category
+β : Layer × (Mode → Category) → ℝ
+hs : Supported g β
+l : Layer
+t : Mode
+i : Label
+h :
+  (∑ x, if x t = i then uniformLift g β (l, x) else 0) =
+    ∑ e, β (l, e) * Partitions.average (g t) (fun j => if j = i then 1 else 0) (e t)
+e : Mode → Category
+a✝ : e ∈ Finset.univ
+he : e t = g t i
+⊢ β (l, e) * (1 * (Partitions.count (g t) (g t i))⁻¹) = β (l, e) * (Partitions.count (g t) (g t i))⁻¹
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralPopulationUniformFeasible.lean:80:27: warning: This simp argument is unused:
+  one_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [he, ite_true, div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

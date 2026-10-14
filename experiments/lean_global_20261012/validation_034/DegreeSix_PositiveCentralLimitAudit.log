@@ -1,0 +1,439 @@
+DegreeSix.Tensor.amplitude_square_scaled : ∀ (y x : DegreeSix.Coupling.Potential) (s : ℝ),
+  DegreeSix.Tensor.amplitudeSquare y (s • x) = s ^ 2 * DegreeSix.Tensor.amplitudeSquare y x
+DegreeSix.Tensor.amplitude_cube_scaled : ∀ (y x : DegreeSix.Coupling.Potential) (s : ℝ),
+  DegreeSix.Tensor.amplitudeCube y (s • x) = s ^ 3 * DegreeSix.Tensor.amplitudeCube y x
+DegreeSix.Tensor.weighted_third_scaled : ∀ (β x : DegreeSix.Coupling.Labels → ℝ) (s : ℝ),
+  ∑ i, β i * (s * x i) ^ 3 = s ^ 3 * DegreeSix.Tensor.weightedThird β x
+DegreeSix.Tensor.unit_scaled_amplitude_mean : ∀ (y x : DegreeSix.Coupling.Potential),
+  y ∈ DegreeSix.Tensor.unitDomain →
+    ∀ {s : ℝ},
+      s ≠ 0 →
+        DegreeSix.Tensor.amplitudeProfile y (s • x) ∈ DegreeSix.Tensor.unitDomain →
+          ∀ (r : Fin 3),
+            ∑ i, y r i ^ 3 * x r i =
+              -s * DegreeSix.Tensor.weightedSquare (fun i => y r i ^ 3) (x r) -
+                s ^ 2 * DegreeSix.Tensor.weightedThird (fun i => y r i ^ 3) (x r) / 3
+DegreeSix.Tensor.scaled_unit_amplitude_value : ∀ (q : ℕ),
+  0 < q →
+    ∀ (A : DegreeSix.Tensor.RealTensor) (y x : DegreeSix.Coupling.Potential),
+      y ∈ DegreeSix.Tensor.unitDomain →
+        DegreeSix.Tensor.amplitudeTest q y x ∈ DegreeSix.Tensor.unitDomain →
+          ↑q ^ 3 *
+              (DegreeSix.Tensor.evaluate A (DegreeSix.Tensor.amplitudeTest q y x) - DegreeSix.Tensor.evaluate A y) =
+            DegreeSix.Coupling.dot
+                    (fun r i => ↑q * DegreeSix.Tensor.amplitudeResidual A y (DegreeSix.Tensor.evaluate A y) r i) x +
+                  DegreeSix.Tensor.amplitudePair (fun e => DegreeSix.Tensor.weightedTensor A y e / ↑q) x -
+                DegreeSix.Tensor.evaluate A y / ↑q * DegreeSix.Tensor.amplitudeSquare y x +
+              (↑q)⁻¹ ^ 2 *
+                (DegreeSix.Tensor.evaluate (fun e => DegreeSix.Tensor.weightedTensor A y e / ↑q) x -
+                  DegreeSix.Tensor.evaluate A y / ↑q / 3 * DegreeSix.Tensor.amplitudeCube y x)
+@DegreeSix.Tensor.relative_amplitude_cube_square_bound : ∀ {u : ℝ}, 0 ≤ u → (u - 1) ^ 2 ≤ (u ^ 3 - 1) ^ 2
+@DegreeSix.Tensor.relative_amplitude_displacement_bound : ∀ {p y : ℝ},
+  0 ≤ p → 0 < y → 1 / 32 ≤ y ^ 3 → (p / y - 1) ^ 2 ≤ 1024 * (p ^ 3 - y ^ 3) ^ 2
+DegreeSix.Tensor.scaled_relative_amplitude_reconstruct : ∀ (q : ℕ),
+  0 < q →
+    ∀ (y p : DegreeSix.Coupling.Potential),
+      (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), 0 < y r i) →
+        DegreeSix.Tensor.amplitudeTest q y (DegreeSix.Tensor.scaledRelativeAmplitude q y p) = p
+DegreeSix.Tensor.central_maximizer_amplitude_square_bound : ∀ (q : ℕ),
+  6 ≤ q →
+    ∀ (B : DegreeSix.Coupling.Weights),
+      (∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B a i j k) →
+        (∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), ¬DegreeSix.Coupling.allowed a i j k → B a i j k = 0) →
+          (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+              DegreeSix.Coupling.margin B 0 r i + DegreeSix.Coupling.margin B 1 r i =
+                ↑q + ↑(DegreeSix.Coupling.highIndicator r i)) →
+            ∀ {κ R : ℝ},
+              0 < κ →
+                0 ≤ R →
+                  (∀ (e : DegreeSix.Tensor.Cell),
+                      DegreeSix.Tensor.centralCell e → κ * ↑q ≤ DegreeSix.Tensor.mergedTensor B e) →
+                    (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                        |DegreeSix.Coupling.margin B 0 r i - DegreeSix.Coupling.relaxedDegree (↑q) r i| ≤ R) →
+                      ∀ {p : DegreeSix.Coupling.Potential},
+                        p ∈ DegreeSix.Tensor.unitDomain →
+                          DegreeSix.Tensor.evaluate (DegreeSix.Tensor.mergedTensor B) p =
+                              DegreeSix.Tensor.norm (DegreeSix.Tensor.mergedTensor B) →
+                            ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                              DegreeSix.Tensor.scaledRelativeAmplitude q
+                                    (DegreeSix.Tensor.normalizedReference (DegreeSix.Tensor.scalarParameter q)) p r i ^
+                                  2 ≤
+                                1024 * DegreeSix.Tensor.localizationConstant κ R
+@DegreeSix.Tensor.amplitude_square_limit : ∀ {ι : Type u_1} {l : Filter ι} (y x : ι → DegreeSix.Coupling.Potential)
+  (β w : DegreeSix.Coupling.Potential),
+  (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), Filter.Tendsto (fun n => y n r i ^ 3) l (nhds (β r i))) →
+    (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), Filter.Tendsto (fun n => x n r i) l (nhds (w r i))) →
+      Filter.Tendsto (fun n => DegreeSix.Tensor.amplitudeSquare (y n) (x n)) l
+        (nhds (∑ r, DegreeSix.Tensor.weightedSquare (β r) (w r)))
+@DegreeSix.Tensor.amplitude_cube_limit : ∀ {ι : Type u_1} {l : Filter ι} (y x : ι → DegreeSix.Coupling.Potential)
+  (β w : DegreeSix.Coupling.Potential),
+  (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), Filter.Tendsto (fun n => y n r i ^ 3) l (nhds (β r i))) →
+    (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), Filter.Tendsto (fun n => x n r i) l (nhds (w r i))) →
+      Filter.Tendsto (fun n => DegreeSix.Tensor.amplitudeCube (y n) (x n)) l
+        (nhds (∑ r, DegreeSix.Tensor.weightedThird (β r) (w r)))
+@DegreeSix.Tensor.unit_amplitude_limit_mean_zero : ∀ {ι : Type u_1} {l : Filter ι} [l.NeBot] (q : ι → ℕ),
+  Filter.Tendsto q l Filter.atTop →
+    ∀ (y x : ι → DegreeSix.Coupling.Potential) (β w : DegreeSix.Coupling.Potential),
+      (∀ᶠ (n : ι) in l, y n ∈ DegreeSix.Tensor.unitDomain) →
+        (∀ᶠ (n : ι) in l, DegreeSix.Tensor.amplitudeTest (q n) (y n) (x n) ∈ DegreeSix.Tensor.unitDomain) →
+          (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), Filter.Tendsto (fun n => y n r i ^ 3) l (nhds (β r i))) →
+            (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), Filter.Tendsto (fun n => x n r i) l (nhds (w r i))) →
+              ∀ (r : Fin 3), ∑ i, β r i * w r i = 0
+@DegreeSix.Tensor.unit_uniform_amplitude_limit_centered : ∀ {ι : Type u_1} {l : Filter ι} [l.NeBot] (q : ι → ℕ),
+  Filter.Tendsto q l Filter.atTop →
+    ∀ (y x : ι → DegreeSix.Coupling.Potential) (w : DegreeSix.Coupling.Potential),
+      (∀ᶠ (n : ι) in l, y n ∈ DegreeSix.Tensor.unitDomain) →
+        (∀ᶠ (n : ι) in l, DegreeSix.Tensor.amplitudeTest (q n) (y n) (x n) ∈ DegreeSix.Tensor.unitDomain) →
+          (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), Filter.Tendsto (fun n => y n r i ^ 3) l (nhds (1 / 16))) →
+            (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), Filter.Tendsto (fun n => x n r i) l (nhds (w r i))) →
+              DegreeSix.Coupling.centered w
+@DegreeSix.Tensor.unit_amplitude_value_limit : ∀ {ι : Type u_1} {l : Filter ι} (q : ι → ℕ),
+  Filter.Tendsto q l Filter.atTop →
+    ∀ (A : ι → DegreeSix.Tensor.RealTensor) (y x : ι → DegreeSix.Coupling.Potential) (D : DegreeSix.Tensor.RealTensor)
+      (g β w : DegreeSix.Coupling.Potential) (value : ℝ),
+      (∀ᶠ (n : ι) in l, y n ∈ DegreeSix.Tensor.unitDomain) →
+        (∀ᶠ (n : ι) in l, DegreeSix.Tensor.amplitudeTest (q n) (y n) (x n) ∈ DegreeSix.Tensor.unitDomain) →
+          (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), Filter.Tendsto (fun n => y n r i ^ 3) l (nhds (β r i))) →
+            (∀ (e : DegreeSix.Tensor.Cell),
+                Filter.Tendsto (fun n => DegreeSix.Tensor.weightedTensor (A n) (y n) e / ↑(q n)) l (nhds (D e))) →
+              (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                  Filter.Tendsto
+                    (fun n =>
+                      ↑(q n) *
+                        DegreeSix.Tensor.amplitudeResidual (A n) (y n) (DegreeSix.Tensor.evaluate (A n) (y n)) r i)
+                    l (nhds (g r i))) →
+                Filter.Tendsto (fun n => DegreeSix.Tensor.evaluate (A n) (y n) / ↑(q n)) l (nhds value) →
+                  (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), Filter.Tendsto (fun n => x n r i) l (nhds (w r i))) →
+                    Filter.Tendsto
+                      (fun n =>
+                        ↑(q n) ^ 3 *
+                          (DegreeSix.Tensor.evaluate (A n) (DegreeSix.Tensor.amplitudeTest (q n) (y n) (x n)) -
+                            DegreeSix.Tensor.evaluate (A n) (y n)))
+                      l
+                      (nhds
+                        (DegreeSix.Coupling.dot g w + DegreeSix.Tensor.amplitudePair D w -
+                          value * ∑ r, DegreeSix.Tensor.weightedSquare (β r) (w r)))
+DegreeSix.Tensor.tensor_maximizer_sequence : ∀ (A : ℕ → DegreeSix.Tensor.RealTensor),
+  ∃ p,
+    ∀ (n : ℕ), p n ∈ DegreeSix.Tensor.unitDomain ∧ DegreeSix.Tensor.evaluate (A n) (p n) = DegreeSix.Tensor.norm (A n)
+DegreeSix.Tensor.positive_parameter_limit_central_lower : ∀ (q : ℕ → ℕ),
+  Filter.Tendsto q Filter.atTop Filter.atTop →
+    ∀ (A : ℕ → DegreeSix.Tensor.RealTensor) (C : DegreeSix.Tensor.RealTensor),
+      (∀ (e : DegreeSix.Tensor.Cell), Filter.Tendsto (fun n => A n e / ↑(q n)) Filter.atTop (nhds (C e))) →
+        (∀ (e : DegreeSix.Tensor.Cell), DegreeSix.Tensor.centralCell e → 0 < C e) →
+          ∃ κ,
+            0 < κ ∧
+              ∀ᶠ (n : ℕ) in Filter.atTop,
+                ∀ (e : DegreeSix.Tensor.Cell), DegreeSix.Tensor.centralCell e → κ * ↑(q n) ≤ A n e
+DegreeSix.Tensor.convergent_first_layer_profiles_bounded : ∀ (q : ℕ → ℕ) (B : ℕ → DegreeSix.Coupling.Weights)
+  (δ : DegreeSix.Coupling.Potential),
+  (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+      Filter.Tendsto (fun n => DegreeSix.Coupling.margin (B n) 0 r i - DegreeSix.Coupling.relaxedDegree (↑(q n)) r i)
+        Filter.atTop (nhds (δ r i))) →
+    ∃ R,
+      0 ≤ R ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+            |DegreeSix.Coupling.margin (B n) 0 r i - DegreeSix.Coupling.relaxedDegree (↑(q n)) r i| ≤ R
+DegreeSix.Tensor.bounded_potential_compact_subsequence : ∀ (x : ℕ → DegreeSix.Coupling.Potential) {D : ℝ},
+  0 ≤ D →
+    (∀ᶠ (n : ℕ) in Filter.atTop, ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels), x n r i ^ 2 ≤ D) →
+      ∃ w φ,
+        StrictMono φ ∧
+          ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+            Filter.Tendsto (fun n => x (φ n) r i) Filter.atTop (nhds (w r i))
+DegreeSix.Tensor.positive_maximizer_amplitude_subsequence : ∀ (q : ℕ → ℕ),
+  Filter.Tendsto q Filter.atTop Filter.atTop →
+    ∀ (B : ℕ → DegreeSix.Coupling.Weights) (C : DegreeSix.Tensor.RealTensor) (δ : DegreeSix.Coupling.Potential)
+      (p : ℕ → DegreeSix.Coupling.Potential),
+      (∀ (e : DegreeSix.Tensor.Cell),
+          Filter.Tendsto (fun n => DegreeSix.Tensor.mergedTensor (B n) e / ↑(q n)) Filter.atTop (nhds (C e))) →
+        (∀ (e : DegreeSix.Tensor.Cell), DegreeSix.Tensor.centralCell e → 0 < C e) →
+          (∀ᶠ (n : ℕ) in Filter.atTop, ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B n a i j k) →
+            (∀ᶠ (n : ℕ) in Filter.atTop,
+                ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+                  ¬DegreeSix.Coupling.allowed a i j k → B n a i j k = 0) →
+              (∀ᶠ (n : ℕ) in Filter.atTop,
+                  ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                    DegreeSix.Coupling.margin (B n) 0 r i + DegreeSix.Coupling.margin (B n) 1 r i =
+                      ↑(q n) + ↑(DegreeSix.Coupling.highIndicator r i)) →
+                (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                    Filter.Tendsto
+                      (fun n => DegreeSix.Coupling.margin (B n) 0 r i - DegreeSix.Coupling.relaxedDegree (↑(q n)) r i)
+                      Filter.atTop (nhds (δ r i))) →
+                  (∀ᶠ (n : ℕ) in Filter.atTop,
+                      p n ∈ DegreeSix.Tensor.unitDomain ∧
+                        DegreeSix.Tensor.evaluate (DegreeSix.Tensor.mergedTensor (B n)) (p n) =
+                          DegreeSix.Tensor.norm (DegreeSix.Tensor.mergedTensor (B n))) →
+                    ∃ w,
+                      DegreeSix.Coupling.centered w ∧
+                        ∃ φ,
+                          StrictMono φ ∧
+                            ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                              Filter.Tendsto
+                                (fun n =>
+                                  DegreeSix.Tensor.scaledRelativeAmplitude (q (φ n))
+                                    (DegreeSix.Tensor.normalizedReference (DegreeSix.Tensor.scalarParameter (q (φ n))))
+                                    (p (φ n)) r i)
+                                Filter.atTop (nhds (w r i))
+@DegreeSix.Tensor.central_unit_amplitude_value_limit : ∀ {ι : Type u_1} {l : Filter ι} (q : ι → ℕ),
+  Filter.Tendsto q l Filter.atTop →
+    ∀ (B : ι → DegreeSix.Coupling.Weights) (C : DegreeSix.Coupling.Weights),
+      DegreeSix.Coupling.Feasible C →
+        ∀ (δ w : DegreeSix.Coupling.Potential) (x : ι → DegreeSix.Coupling.Potential),
+          (∀ᶠ (n : ι) in l,
+              ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+                ¬DegreeSix.Coupling.allowed a i j k → B n a i j k = 0) →
+            (∀ᶠ (n : ι) in l,
+                ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                  DegreeSix.Coupling.margin (B n) 0 r i + DegreeSix.Coupling.margin (B n) 1 r i =
+                    ↑(q n) + ↑(DegreeSix.Coupling.highIndicator r i)) →
+              (∀ (e : DegreeSix.Tensor.Cell),
+                  Filter.Tendsto (fun n => DegreeSix.Tensor.mergedTensor (B n) e / ↑(q n)) l
+                    (nhds (DegreeSix.Tensor.mergedTensor C e))) →
+                (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                    Filter.Tendsto
+                      (fun n => DegreeSix.Coupling.margin (B n) 0 r i - DegreeSix.Coupling.relaxedDegree (↑(q n)) r i) l
+                      (nhds (δ r i))) →
+                  (∀ᶠ (n : ι) in l,
+                      DegreeSix.Tensor.amplitudeTest (q n)
+                          (DegreeSix.Tensor.normalizedReference (DegreeSix.Tensor.scalarParameter (q n))) (x n) ∈
+                        DegreeSix.Tensor.unitDomain) →
+                    (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                        Filter.Tendsto (fun n => x n r i) l (nhds (w r i))) →
+                      Filter.Tendsto
+                        (fun n =>
+                          ↑(q n) ^ 3 *
+                            (DegreeSix.Tensor.evaluate (DegreeSix.Tensor.mergedTensor (B n))
+                                (DegreeSix.Tensor.amplitudeTest (q n)
+                                  (DegreeSix.Tensor.normalizedReference (DegreeSix.Tensor.scalarParameter (q n)))
+                                  (x n)) -
+                              DegreeSix.Tensor.relaxedMinimum (q n)))
+                        l
+                        (nhds
+                          (-(DegreeSix.Coupling.scalarSlope / 16) * DegreeSix.Coupling.dot δ w -
+                            DegreeSix.Coupling.quadratic C w / 32))
+DegreeSix.Tensor.centered_amplitude_energy_bound : ∀ (C : DegreeSix.Coupling.Weights)
+  (δ w : DegreeSix.Coupling.Potential),
+  DegreeSix.Coupling.centered w →
+    ∀ {R : ℝ},
+      DegreeSix.Coupling.EnergyBound C δ R →
+        -(DegreeSix.Coupling.scalarSlope / 16) * DegreeSix.Coupling.dot δ w - DegreeSix.Coupling.quadratic C w / 32 ≤
+          DegreeSix.Coupling.gamma * R
+DegreeSix.Tensor.actual_maximizer_gap_amplitude_limit : ∀ (q : ℕ → ℕ),
+  Filter.Tendsto q Filter.atTop Filter.atTop →
+    ∀ (B : ℕ → DegreeSix.Coupling.Weights) (C : DegreeSix.Coupling.Weights),
+      DegreeSix.Coupling.Feasible C →
+        ∀ (δ w : DegreeSix.Coupling.Potential) (p : ℕ → DegreeSix.Coupling.Potential),
+          (∀ᶠ (n : ℕ) in Filter.atTop,
+              ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+                ¬DegreeSix.Coupling.allowed a i j k → B n a i j k = 0) →
+            (∀ᶠ (n : ℕ) in Filter.atTop,
+                ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                  DegreeSix.Coupling.margin (B n) 0 r i + DegreeSix.Coupling.margin (B n) 1 r i =
+                    ↑(q n) + ↑(DegreeSix.Coupling.highIndicator r i)) →
+              (∀ (e : DegreeSix.Tensor.Cell),
+                  Filter.Tendsto (fun n => DegreeSix.Tensor.mergedTensor (B n) e / ↑(q n)) Filter.atTop
+                    (nhds (DegreeSix.Tensor.mergedTensor C e))) →
+                (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                    Filter.Tendsto
+                      (fun n => DegreeSix.Coupling.margin (B n) 0 r i - DegreeSix.Coupling.relaxedDegree (↑(q n)) r i)
+                      Filter.atTop (nhds (δ r i))) →
+                  (∀ᶠ (n : ℕ) in Filter.atTop,
+                      p n ∈ DegreeSix.Tensor.unitDomain ∧
+                        DegreeSix.Tensor.evaluate (DegreeSix.Tensor.mergedTensor (B n)) (p n) =
+                          DegreeSix.Tensor.norm (DegreeSix.Tensor.mergedTensor (B n))) →
+                    (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                        Filter.Tendsto
+                          (fun n =>
+                            DegreeSix.Tensor.scaledRelativeAmplitude (q n)
+                              (DegreeSix.Tensor.normalizedReference (DegreeSix.Tensor.scalarParameter (q n))) (p n) r i)
+                          Filter.atTop (nhds (w r i))) →
+                      Filter.Tendsto
+                        (fun n =>
+                          ↑(q n) ^ 3 *
+                            (DegreeSix.Tensor.norm (DegreeSix.Tensor.mergedTensor (B n)) -
+                              DegreeSix.Tensor.relaxedMinimum (q n)))
+                        Filter.atTop
+                        (nhds
+                          (-(DegreeSix.Coupling.scalarSlope / 16) * DegreeSix.Coupling.dot δ w -
+                            DegreeSix.Coupling.quadratic C w / 32))
+DegreeSix.Tensor.positive_central_gap_upper_cluster : ∀ (q : ℕ → ℕ),
+  Filter.Tendsto q Filter.atTop Filter.atTop →
+    ∀ (B : ℕ → DegreeSix.Coupling.Weights) (C : DegreeSix.Coupling.Weights) (δ : DegreeSix.Coupling.Potential),
+      (∀ (e : DegreeSix.Tensor.Cell), DegreeSix.Tensor.centralCell e → 0 < DegreeSix.Tensor.mergedTensor C e) →
+        (∀ᶠ (n : ℕ) in Filter.atTop, ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B n a i j k) →
+          (∀ᶠ (n : ℕ) in Filter.atTop,
+              ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+                ¬DegreeSix.Coupling.allowed a i j k → B n a i j k = 0) →
+            (∀ᶠ (n : ℕ) in Filter.atTop,
+                ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                  DegreeSix.Coupling.margin (B n) 0 r i + DegreeSix.Coupling.margin (B n) 1 r i =
+                    ↑(q n) + ↑(DegreeSix.Coupling.highIndicator r i)) →
+              (∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+                  Filter.Tendsto (fun n => B n a i j k / ↑(q n)) Filter.atTop (nhds (C a i j k))) →
+                (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                    Filter.Tendsto
+                      (fun n => DegreeSix.Coupling.margin (B n) 0 r i - DegreeSix.Coupling.relaxedDegree (↑(q n)) r i)
+                      Filter.atTop (nhds (δ r i))) →
+                  ∀ {R : ℝ},
+                    DegreeSix.Coupling.EnergyBound C δ R →
+                      ∃ φ,
+                        StrictMono φ ∧
+                          ∃ L ≤ DegreeSix.Coupling.gamma * R,
+                            Filter.Tendsto
+                              (fun n =>
+                                ↑(q (φ n)) ^ 3 *
+                                  (DegreeSix.Tensor.norm (DegreeSix.Tensor.mergedTensor (B (φ n))) -
+                                    DegreeSix.Tensor.relaxedMinimum (q (φ n))))
+                              Filter.atTop (nhds L)
+DegreeSix.Tensor.positive_central_gap_eventual_upper : ∀ (q : ℕ → ℕ),
+  Filter.Tendsto q Filter.atTop Filter.atTop →
+    ∀ (B : ℕ → DegreeSix.Coupling.Weights) (C : DegreeSix.Coupling.Weights) (δ : DegreeSix.Coupling.Potential),
+      (∀ (e : DegreeSix.Tensor.Cell), DegreeSix.Tensor.centralCell e → 0 < DegreeSix.Tensor.mergedTensor C e) →
+        (∀ᶠ (n : ℕ) in Filter.atTop, ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B n a i j k) →
+          (∀ᶠ (n : ℕ) in Filter.atTop,
+              ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+                ¬DegreeSix.Coupling.allowed a i j k → B n a i j k = 0) →
+            (∀ᶠ (n : ℕ) in Filter.atTop,
+                ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                  DegreeSix.Coupling.margin (B n) 0 r i + DegreeSix.Coupling.margin (B n) 1 r i =
+                    ↑(q n) + ↑(DegreeSix.Coupling.highIndicator r i)) →
+              (∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+                  Filter.Tendsto (fun n => B n a i j k / ↑(q n)) Filter.atTop (nhds (C a i j k))) →
+                (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                    Filter.Tendsto
+                      (fun n => DegreeSix.Coupling.margin (B n) 0 r i - DegreeSix.Coupling.relaxedDegree (↑(q n)) r i)
+                      Filter.atTop (nhds (δ r i))) →
+                  ∀ {R : ℝ},
+                    DegreeSix.Coupling.EnergyBound C δ R →
+                      ∀ (ε : ℝ),
+                        0 < ε →
+                          ∀ᶠ (n : ℕ) in Filter.atTop,
+                            ↑(q n) ^ 3 *
+                                (DegreeSix.Tensor.norm (DegreeSix.Tensor.mergedTensor (B n)) -
+                                  DegreeSix.Tensor.relaxedMinimum (q n)) <
+                              DegreeSix.Coupling.gamma * R + ε
+DegreeSix.Tensor.central_finite_energy_eventual_lower : ∀ (q : ℕ → ℕ),
+  Filter.Tendsto q Filter.atTop Filter.atTop →
+    ∀ (B : ℕ → DegreeSix.Coupling.Weights) (C : DegreeSix.Coupling.Weights),
+      DegreeSix.Coupling.Feasible C →
+        ∀ (δ : DegreeSix.Coupling.Potential) (E : ℝ),
+          DegreeSix.Coupling.energy C δ = ↑E →
+            (∀ᶠ (n : ℕ) in Filter.atTop,
+                ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+                  ¬DegreeSix.Coupling.allowed a i j k → B n a i j k = 0) →
+              (∀ᶠ (n : ℕ) in Filter.atTop,
+                  ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                    DegreeSix.Coupling.margin (B n) 0 r i + DegreeSix.Coupling.margin (B n) 1 r i =
+                      ↑(q n) + ↑(DegreeSix.Coupling.highIndicator r i)) →
+                (∀ (e : DegreeSix.Tensor.Cell),
+                    Filter.Tendsto (fun n => DegreeSix.Tensor.mergedTensor (B n) e / ↑(q n)) Filter.atTop
+                      (nhds (DegreeSix.Tensor.mergedTensor C e))) →
+                  (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                      Filter.Tendsto
+                        (fun n => DegreeSix.Coupling.margin (B n) 0 r i - DegreeSix.Coupling.relaxedDegree (↑(q n)) r i)
+                        Filter.atTop (nhds (δ r i))) →
+                    ∀ a < DegreeSix.Coupling.gamma * E,
+                      ∀ᶠ (n : ℕ) in Filter.atTop,
+                        a <
+                          ↑(q n) ^ 3 *
+                            (DegreeSix.Tensor.norm (DegreeSix.Tensor.mergedTensor (B n)) -
+                              DegreeSix.Tensor.relaxedMinimum (q n))
+DegreeSix.Tensor.positive_central_finite_energy_limit : ∀ (q : ℕ → ℕ),
+  Filter.Tendsto q Filter.atTop Filter.atTop →
+    ∀ (B : ℕ → DegreeSix.Coupling.Weights) (C : DegreeSix.Coupling.Weights) (δ : DegreeSix.Coupling.Potential) (E : ℝ),
+      DegreeSix.Coupling.energy C δ = ↑E →
+        (∀ (e : DegreeSix.Tensor.Cell), DegreeSix.Tensor.centralCell e → 0 < DegreeSix.Tensor.mergedTensor C e) →
+          (∀ᶠ (n : ℕ) in Filter.atTop, ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B n a i j k) →
+            (∀ᶠ (n : ℕ) in Filter.atTop,
+                ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+                  ¬DegreeSix.Coupling.allowed a i j k → B n a i j k = 0) →
+              (∀ᶠ (n : ℕ) in Filter.atTop,
+                  ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                    DegreeSix.Coupling.margin (B n) 0 r i + DegreeSix.Coupling.margin (B n) 1 r i =
+                      ↑(q n) + ↑(DegreeSix.Coupling.highIndicator r i)) →
+                (∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+                    Filter.Tendsto (fun n => B n a i j k / ↑(q n)) Filter.atTop (nhds (C a i j k))) →
+                  (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                      Filter.Tendsto
+                        (fun n => DegreeSix.Coupling.margin (B n) 0 r i - DegreeSix.Coupling.relaxedDegree (↑(q n)) r i)
+                        Filter.atTop (nhds (δ r i))) →
+                    Filter.Tendsto
+                      (fun n =>
+                        ↑(q n) ^ 3 *
+                          (DegreeSix.Tensor.norm (DegreeSix.Tensor.mergedTensor (B n)) -
+                            DegreeSix.Tensor.relaxedMinimum (q n)))
+                      Filter.atTop (nhds (DegreeSix.Coupling.gamma * E))
+DegreeSix.Tensor.positive_central_coefficient_floor : ∀ (A : DegreeSix.Tensor.RealTensor),
+  (∀ (e : DegreeSix.Tensor.Cell), DegreeSix.Tensor.centralCell e → 0 < A e) →
+    ∃ κ, 0 < κ ∧ ∀ (e : DegreeSix.Tensor.Cell), DegreeSix.Tensor.centralCell e → κ ≤ A e
+DegreeSix.Tensor.centered_potential_graph_coercivity : ∀ (p : DegreeSix.Coupling.Potential),
+  DegreeSix.Coupling.centered p → DegreeSix.Coupling.dot p p ≤ 192 * DegreeSix.Tensor.centralGraphEnergy p
+DegreeSix.Tensor.central_quadratic_graph_lower : ∀ (C : DegreeSix.Coupling.Weights),
+  (∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ C a i j k) →
+    ∀ {κ : ℝ},
+      (∀ (e : DegreeSix.Tensor.Cell), DegreeSix.Tensor.centralCell e → κ ≤ DegreeSix.Tensor.mergedTensor C e) →
+        ∀ (p : DegreeSix.Coupling.Potential),
+          κ * DegreeSix.Tensor.centralGraphEnergy p ≤ DegreeSix.Coupling.quadratic C p
+DegreeSix.Tensor.positive_central_energy_finite : ∀ (C : DegreeSix.Coupling.Weights),
+  (∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ C a i j k) →
+    (∀ (e : DegreeSix.Tensor.Cell), DegreeSix.Tensor.centralCell e → 0 < DegreeSix.Tensor.mergedTensor C e) →
+      ∀ (δ : DegreeSix.Coupling.Potential), ∃ E, DegreeSix.Coupling.energy C δ = ↑E
+DegreeSix.Tensor.positive_central_norm_gap_limit : ∀ (q : ℕ → ℕ),
+  Filter.Tendsto q Filter.atTop Filter.atTop →
+    ∀ (B : ℕ → DegreeSix.Coupling.Weights) (C : DegreeSix.Coupling.Weights) (δ : DegreeSix.Coupling.Potential),
+      (∀ (e : DegreeSix.Tensor.Cell), DegreeSix.Tensor.centralCell e → 0 < DegreeSix.Tensor.mergedTensor C e) →
+        (∀ᶠ (n : ℕ) in Filter.atTop, ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B n a i j k) →
+          (∀ᶠ (n : ℕ) in Filter.atTop,
+              ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+                ¬DegreeSix.Coupling.allowed a i j k → B n a i j k = 0) →
+            (∀ᶠ (n : ℕ) in Filter.atTop,
+                ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                  DegreeSix.Coupling.margin (B n) 0 r i + DegreeSix.Coupling.margin (B n) 1 r i =
+                    ↑(q n) + ↑(DegreeSix.Coupling.highIndicator r i)) →
+              (∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+                  Filter.Tendsto (fun n => B n a i j k / ↑(q n)) Filter.atTop (nhds (C a i j k))) →
+                (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                    Filter.Tendsto
+                      (fun n => DegreeSix.Coupling.margin (B n) 0 r i - DegreeSix.Coupling.relaxedDegree (↑(q n)) r i)
+                      Filter.atTop (nhds (δ r i))) →
+                  ∃ E,
+                    DegreeSix.Coupling.energy C δ = ↑E ∧
+                      Filter.Tendsto
+                        (fun n =>
+                          ↑(q n) ^ 3 *
+                            (DegreeSix.Tensor.norm (DegreeSix.Tensor.mergedTensor (B n)) -
+                              DegreeSix.Tensor.relaxedMinimum (q n)))
+                        Filter.atTop (nhds (DegreeSix.Coupling.gamma * E))
+'DegreeSix.Tensor.amplitude_square_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.amplitude_cube_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.weighted_third_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.unit_scaled_amplitude_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scaled_unit_amplitude_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.relative_amplitude_cube_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.relative_amplitude_displacement_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scaled_relative_amplitude_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.central_maximizer_amplitude_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.amplitude_square_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.amplitude_cube_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.unit_amplitude_limit_mean_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.unit_uniform_amplitude_limit_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.unit_amplitude_value_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.tensor_maximizer_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.positive_parameter_limit_central_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.convergent_first_layer_profiles_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.bounded_potential_compact_subsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.positive_maximizer_amplitude_subsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.central_unit_amplitude_value_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.centered_amplitude_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.actual_maximizer_gap_amplitude_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.positive_central_gap_upper_cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.positive_central_gap_eventual_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.central_finite_energy_eventual_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.positive_central_finite_energy_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.positive_central_coefficient_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.centered_potential_graph_coercivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.central_quadratic_graph_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.positive_central_energy_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.positive_central_norm_gap_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

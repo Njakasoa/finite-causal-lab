@@ -1,0 +1,17 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerPoincare.lean:112:8: error: Type mismatch
+  Finset.single_le_sum (fun w x => Finset.sum_nonneg fun u x_1 => sq_nonneg (?m.167 w u)) (Finset.mem_univ s)
+has type
+  ∑ i ∈ ?m.152 s, ?m.167 s i ^ 2 ≤ ∑ x, ∑ i ∈ ?m.152 x, ?m.167 x i ^ 2
+but is expected to have type
+  ∑ u, (v s (e s) - v u (e u)) ^ 2 ≤ ∑ w, ∑ u, (v w (e w) - v u (e u)) ^ 2
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerPoincare.lean:119:15: error: Tactic `unfold` failed to unfold `orderedPairEnergy` in
+  0 ≤ ?m.205 e
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerPoincare.lean:117:4: error: Type mismatch
+  Finset.single_le_sum (fun e x => ?m.209) he
+has type
+  ?m.205 e ≤ ∑ x ∈ E, ?m.205 x
+but is expected to have type
+  (orderedPairEnergy fun u => v u (e u)) ≤ ∑ e ∈ E, orderedPairEnergy fun t => v t (e t)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerPoincare.lean:148:6: error: No goals to be solved
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerPoincare.lean:155:6: error: No goals to be solved
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerPoincare.lean:161:6: error: No goals to be solved

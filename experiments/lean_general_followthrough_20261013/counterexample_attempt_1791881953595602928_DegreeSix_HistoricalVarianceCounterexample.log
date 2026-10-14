@@ -1,0 +1,13 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/HistoricalVarianceCounterexample.lean:143:65: error: unsolved goals
+A : Type u_1
+inst✝ : Fintype A
+w : A → ℝ
+j : A → ℕ
+hw : ∀ (a : A), 0 ≤ w a
+hmass : ∑ a, w a = 1
+hmean : ∑ a, w a * ↑(j a) = 6 / 5
+hj : ∀ (a : A), 0 ≤ (↑(j a) - 1) * (↑(j a) - 2)
+hsum : 0 ≤ ∑ a, w a * ((↑(j a) - 1) * (↑(j a) - 2))
+hpoly :
+  ∀ (a : A), w a * (↑(j a) - 6 / 5) ^ 2 = w a * ((↑(j a) - 1) * (↑(j a) - 2)) + 3 / 5 * (w a * ↑(j a)) - 14 / 25 * w a
+⊢ ∑ x, w x * ((↑(j x) - 1) * (↑(j x) - 2)) + 18 / 25 - 14 / 25 = ∑ x, w x * ((↑(j x) - 1) * (↑(j x) - 2)) + 4 / 25

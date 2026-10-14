@@ -1,0 +1,170 @@
+import DegreeSix.ReferenceHessianLimit
+
+set_option autoImplicit false
+
+#check DegreeSix.ProbabilityCalculus.positive_orthant_open
+#print axioms DegreeSix.ProbabilityCalculus.positive_orthant_open
+#check DegreeSix.ProbabilityCalculus.positive_orthant_eventually
+#print axioms DegreeSix.ProbabilityCalculus.positive_orthant_eventually
+#check DegreeSix.ProbabilityCalculus.power_product_positive
+#print axioms DegreeSix.ProbabilityCalculus.power_product_positive
+#check DegreeSix.ProbabilityCalculus.power_product_step
+#print axioms DegreeSix.ProbabilityCalculus.power_product_step
+#check DegreeSix.ProbabilityCalculus.power_first_apply
+#print axioms DegreeSix.ProbabilityCalculus.power_first_apply
+#check DegreeSix.ProbabilityCalculus.power_product_has_fderiv
+#print axioms DegreeSix.ProbabilityCalculus.power_product_has_fderiv
+#check DegreeSix.ProbabilityCalculus.power_product_fderiv
+#print axioms DegreeSix.ProbabilityCalculus.power_product_fderiv
+#check DegreeSix.ProbabilityCalculus.power_first_has_fderiv
+#print axioms DegreeSix.ProbabilityCalculus.power_first_has_fderiv
+#check DegreeSix.ProbabilityCalculus.power_product_second_fderiv
+#print axioms DegreeSix.ProbabilityCalculus.power_product_second_fderiv
+#check DegreeSix.ProbabilityCalculus.power_second_has_fderiv
+#print axioms DegreeSix.ProbabilityCalculus.power_second_has_fderiv
+#check DegreeSix.ProbabilityCalculus.power_product_third_fderiv
+#print axioms DegreeSix.ProbabilityCalculus.power_product_third_fderiv
+#check DegreeSix.ProbabilityCalculus.power_second_apply
+#print axioms DegreeSix.ProbabilityCalculus.power_second_apply
+#check DegreeSix.ProbabilityCalculus.power_third_apply
+#print axioms DegreeSix.ProbabilityCalculus.power_third_apply
+#check DegreeSix.ProbabilityCalculus.cube_monomial_positive
+#print axioms DegreeSix.ProbabilityCalculus.cube_monomial_positive
+#check DegreeSix.ProbabilityCalculus.cube_monomial_first_fderiv
+#print axioms DegreeSix.ProbabilityCalculus.cube_monomial_first_fderiv
+#check DegreeSix.ProbabilityCalculus.cube_second_coefficient
+#print axioms DegreeSix.ProbabilityCalculus.cube_second_coefficient
+#check DegreeSix.ProbabilityCalculus.cube_third_coefficient
+#print axioms DegreeSix.ProbabilityCalculus.cube_third_coefficient
+#check DegreeSix.ProbabilityCalculus.cube_monomial_second_fderiv
+#print axioms DegreeSix.ProbabilityCalculus.cube_monomial_second_fderiv
+#check DegreeSix.ProbabilityCalculus.cube_monomial_third_fderiv
+#print axioms DegreeSix.ProbabilityCalculus.cube_monomial_third_fderiv
+#check DegreeSix.ProbabilityCalculus.cube_monomial_hessian
+#print axioms DegreeSix.ProbabilityCalculus.cube_monomial_hessian
+#check DegreeSix.ProbabilityCalculus.cube_monomial_hessian_nonpositive
+#print axioms DegreeSix.ProbabilityCalculus.cube_monomial_hessian_nonpositive
+#check DegreeSix.ProbabilityCalculus.pull_one_apply
+#print axioms DegreeSix.ProbabilityCalculus.pull_one_apply
+#check DegreeSix.ProbabilityCalculus.pull_two_apply
+#print axioms DegreeSix.ProbabilityCalculus.pull_two_apply
+#check DegreeSix.ProbabilityCalculus.pull_three_apply
+#print axioms DegreeSix.ProbabilityCalculus.pull_three_apply
+#check DegreeSix.ProbabilityCalculus.pulled_power_first
+#print axioms DegreeSix.ProbabilityCalculus.pulled_power_first
+#check DegreeSix.ProbabilityCalculus.pulled_power_second
+#print axioms DegreeSix.ProbabilityCalculus.pulled_power_second
+#check DegreeSix.ProbabilityCalculus.pulled_power_third
+#print axioms DegreeSix.ProbabilityCalculus.pulled_power_third
+#check DegreeSix.Tensor.cell_projection_apply
+#print axioms DegreeSix.Tensor.cell_projection_apply
+#check DegreeSix.Tensor.probability_positive_open
+#print axioms DegreeSix.Tensor.probability_positive_open
+#check DegreeSix.Tensor.probability_positive_eventually
+#print axioms DegreeSix.Tensor.probability_positive_eventually
+#check DegreeSix.Tensor.cell_projection_positive
+#print axioms DegreeSix.Tensor.cell_projection_positive
+#check DegreeSix.Tensor.probability_objective_has_fderiv
+#print axioms DegreeSix.Tensor.probability_objective_has_fderiv
+#check DegreeSix.Tensor.probability_objective_fderiv
+#print axioms DegreeSix.Tensor.probability_objective_fderiv
+#check DegreeSix.Tensor.probability_first_has_fderiv
+#print axioms DegreeSix.Tensor.probability_first_has_fderiv
+#check DegreeSix.Tensor.probability_objective_second_fderiv
+#print axioms DegreeSix.Tensor.probability_objective_second_fderiv
+#check DegreeSix.Tensor.probability_second_has_fderiv
+#print axioms DegreeSix.Tensor.probability_second_has_fderiv
+#check DegreeSix.Tensor.probability_objective_third_fderiv
+#print axioms DegreeSix.Tensor.probability_objective_third_fderiv
+#check DegreeSix.Tensor.probability_objective_second_apply
+#print axioms DegreeSix.Tensor.probability_objective_second_apply
+#check DegreeSix.Tensor.probability_objective_third_apply
+#print axioms DegreeSix.Tensor.probability_objective_third_apply
+#check DegreeSix.Tensor.probability_hessian_nonpositive
+#print axioms DegreeSix.Tensor.probability_hessian_nonpositive
+#check DegreeSix.ProbabilityCalculus.cube_monomial_le_one
+#print axioms DegreeSix.ProbabilityCalculus.cube_monomial_le_one
+#check DegreeSix.ProbabilityCalculus.edge_projection_norm_le
+#print axioms DegreeSix.ProbabilityCalculus.edge_projection_norm_le
+#check DegreeSix.ProbabilityCalculus.edge_second_basis_norm_le
+#print axioms DegreeSix.ProbabilityCalculus.edge_second_basis_norm_le
+#check DegreeSix.ProbabilityCalculus.edge_third_basis_norm_le
+#print axioms DegreeSix.ProbabilityCalculus.edge_third_basis_norm_le
+#check DegreeSix.ProbabilityCalculus.cube_second_coefficient_bound
+#print axioms DegreeSix.ProbabilityCalculus.cube_second_coefficient_bound
+#check DegreeSix.ProbabilityCalculus.cube_third_coefficient_bound
+#print axioms DegreeSix.ProbabilityCalculus.cube_third_coefficient_bound
+#check DegreeSix.ProbabilityCalculus.cube_second_fderiv_norm_bound
+#print axioms DegreeSix.ProbabilityCalculus.cube_second_fderiv_norm_bound
+#check DegreeSix.ProbabilityCalculus.cube_third_fderiv_norm_bound
+#print axioms DegreeSix.ProbabilityCalculus.cube_third_fderiv_norm_bound
+#check DegreeSix.Tensor.cube_root_cube
+#print axioms DegreeSix.Tensor.cube_root_cube
+#check DegreeSix.Tensor.cube_of_cube_root
+#print axioms DegreeSix.Tensor.cube_of_cube_root
+#check DegreeSix.Tensor.cube_coordinates_mem
+#print axioms DegreeSix.Tensor.cube_coordinates_mem
+#check DegreeSix.Tensor.probability_amplitudes_mem
+#print axioms DegreeSix.Tensor.probability_amplitudes_mem
+#check DegreeSix.Tensor.probability_amplitudes_cube
+#print axioms DegreeSix.Tensor.probability_amplitudes_cube
+#check DegreeSix.Tensor.cube_coordinates_amplitudes
+#print axioms DegreeSix.Tensor.cube_coordinates_amplitudes
+#check DegreeSix.Tensor.probability_objective_eq_evaluate
+#print axioms DegreeSix.Tensor.probability_objective_eq_evaluate
+#check DegreeSix.Tensor.probability_objective_on_cubes
+#print axioms DegreeSix.Tensor.probability_objective_on_cubes
+#check DegreeSix.Tensor.probability_objective_le_norm
+#print axioms DegreeSix.Tensor.probability_objective_le_norm
+#check DegreeSix.Tensor.probability_norm_attained
+#print axioms DegreeSix.Tensor.probability_norm_attained
+#check DegreeSix.ProbabilityCalculus.pull_one_norm_le
+#print axioms DegreeSix.ProbabilityCalculus.pull_one_norm_le
+#check DegreeSix.ProbabilityCalculus.pull_two_norm_le
+#print axioms DegreeSix.ProbabilityCalculus.pull_two_norm_le
+#check DegreeSix.ProbabilityCalculus.pull_three_norm_le
+#print axioms DegreeSix.ProbabilityCalculus.pull_three_norm_le
+#check DegreeSix.Tensor.cell_projection_contraction
+#print axioms DegreeSix.Tensor.cell_projection_contraction
+#check DegreeSix.Tensor.probability_second_norm_bound
+#print axioms DegreeSix.Tensor.probability_second_norm_bound
+#check DegreeSix.Tensor.probability_third_norm_bound
+#print axioms DegreeSix.Tensor.probability_third_norm_bound
+#check DegreeSix.Tensor.probability_second_mass_bound
+#print axioms DegreeSix.Tensor.probability_second_mass_bound
+#check DegreeSix.Tensor.probability_third_mass_bound
+#print axioms DegreeSix.Tensor.probability_third_mass_bound
+#check DegreeSix.Tensor.uniform_probability_positive
+#print axioms DegreeSix.Tensor.uniform_probability_positive
+#check DegreeSix.Tensor.uniform_edge_positive
+#print axioms DegreeSix.Tensor.uniform_edge_positive
+#check DegreeSix.Tensor.uniform_monomial_value
+#print axioms DegreeSix.Tensor.uniform_monomial_value
+#check DegreeSix.Tensor.uniform_edge_hessian
+#print axioms DegreeSix.Tensor.uniform_edge_hessian
+#check DegreeSix.Tensor.merged_tensor_cell_sum
+#print axioms DegreeSix.Tensor.merged_tensor_cell_sum
+#check DegreeSix.Tensor.uniform_probability_hessian
+#print axioms DegreeSix.Tensor.uniform_probability_hessian
+#check DegreeSix.Tensor.uniform_probability_hessian_laplace
+#print axioms DegreeSix.Tensor.uniform_probability_hessian_laplace
+#check DegreeSix.Tensor.probability_second_div
+#print axioms DegreeSix.Tensor.probability_second_div
+#check DegreeSix.Tensor.probability_normalized_hessian_limit
+#print axioms DegreeSix.Tensor.probability_normalized_hessian_limit
+#check DegreeSix.Tensor.probability_normalized_hessian_bilinear_limit
+#print axioms DegreeSix.Tensor.probability_normalized_hessian_bilinear_limit
+#check DegreeSix.Tensor.reference_probability_mem
+#print axioms DegreeSix.Tensor.reference_probability_mem
+#check DegreeSix.Tensor.reference_probability_compact_bounds
+#print axioms DegreeSix.Tensor.reference_probability_compact_bounds
+#check DegreeSix.Tensor.reference_probability_limit
+#print axioms DegreeSix.Tensor.reference_probability_limit
+#check DegreeSix.Tensor.reference_hessian_operator_limit
+#print axioms DegreeSix.Tensor.reference_hessian_operator_limit
+#check DegreeSix.Tensor.reference_hessian_bilinear_limit
+#print axioms DegreeSix.Tensor.reference_hessian_bilinear_limit
+#check DegreeSix.Tensor.reference_layer_hessian_bilinear_limit
+#print axioms DegreeSix.Tensor.reference_layer_hessian_bilinear_limit
+#check DegreeSix.Tensor.reference_hessian_laplace_limit
+#print axioms DegreeSix.Tensor.reference_hessian_laplace_limit

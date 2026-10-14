@@ -1,0 +1,18 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorBalancedDegrees.lean:42:30: error: Invalid argument name `s` for function `Finset.sum_congr`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `ι`: s̵ι̲
+  • `M`: s̵M̲
+  • `s₁`: s₁̲
+  • `s₂`: s₂̲
+  • `f`: s̵f̲
+  • `g`: s̵g̲
+  • `h`: s̵h̲
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorBalancedDegrees.lean:37:56: error: unsolved goals
+q : ℕ
+D : DegreeTable
+hs : ∀ (t : Fin 3), ∑ i, D (t, i) = 16 * q + 10
+hb : BalancedDegrees D
+t : Fin 3
+h : ∀ (i : Labels), ((if D (t, i) = q then 1 else 0) + if D (t, i) = q + 1 then 1 else 0) = 1
+⊢ {i | D (t, i) = q}.card = 6

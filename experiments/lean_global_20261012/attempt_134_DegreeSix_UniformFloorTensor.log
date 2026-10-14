@@ -1,0 +1,46 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:48:2: error: 'change' tactic failed, pattern
+  (if allowed l i j k then ↑(floorCounts q l) else 0) =
+    (if l = 0 then 540 * ↑(roundFloorLow q) else 900 / 7 * ↑(roundFloorHigh q)) *
+      if allowed l i j k then if l = 0 then 1 / 540 else 7 / 900 else 0
+is not definitionally equal to target
+  floorWeights q l i j k =
+    (if l = 0 then 540 * ↑(roundFloorLow q) else 900 / 7 * ↑(roundFloorHigh q)) * uniformCoupling l i j k
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:109:52: error: linarith failed to find a contradiction
+case h1
+q : ℕ
+hq : 5 ≤ q
+i j k : Labels
+h0 : 1080 * roundFloorLow q + 10 ≤ 2 * q
+h1 : 1800 * roundFloorHigh q ≤ 14 * q + 20
+h0r : 1080 * ↑(roundFloorLow q) + 10 ≤ 2 * ↑q
+h1r : 1800 * ↑(roundFloorHigh q) ≤ 14 * ↑q + 20
+ha : allowed ((fun i => i) ⟨1, ⋯⟩) i j k
+hu : 2700 * uniformCoupling ⟨1, ⋯⟩ i j k = if ⟨1, ⋯⟩ = 0 then 5 else 21
+a✝ : uniformCoupling 1 i j k < 7 / 900
+⊢ False
+failed
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:110:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  uniformCoupling 1 i j k
+in the target expression
+  ↑(floorCounts q ⟨1, ⋯⟩) ≤ (if ⟨1, ⋯⟩ = 0 then ↑q - 5 else ↑q + 10 / 7) * uniformCoupling ⟨1, ⋯⟩ i j k
+
+case pos.«_@».DegreeSix.UniformFloorTensor.778984614._hygCtx._hyg.197.«1»
+q : ℕ
+hq : 5 ≤ q
+i j k : Labels
+h0 : 1080 * roundFloorLow q + 10 ≤ 2 * q
+h1 : 1800 * roundFloorHigh q ≤ 14 * q + 20
+h0r : 1080 * ↑(roundFloorLow q) + 10 ≤ 2 * ↑q
+h1r : 1800 * ↑(roundFloorHigh q) ≤ 14 * ↑q + 20
+ha : allowed ((fun i => i) ⟨1, ⋯⟩) i j k
+hu : 2700 * uniformCoupling ⟨1, ⋯⟩ i j k = if ⟨1, ⋯⟩ = 0 then 5 else 21
+he : uniformCoupling 1 i j k = 7 / 900
+⊢ ↑(floorCounts q ⟨1, ⋯⟩) ≤ (if ⟨1, ⋯⟩ = 0 then ↑q - 5 else ↑q + 10 / 7) * uniformCoupling ⟨1, ⋯⟩ i j k
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:125:4: error: mod_cast has type
+  q ≤ 7200 * roundFloorLow q
+but is expected to have type
+  q ≤ (if ⟨0, ⋯⟩ = 0 then roundFloorLow q else roundFloorHigh q) * 7200
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/UniformFloorTensor.lean:127:4: error: mod_cast has type
+  q ≤ 7200 * roundFloorHigh q
+but is expected to have type
+  q ≤ (if ⟨1, ⋯⟩ = 0 then roundFloorLow q else roundFloorHigh q) * 7200

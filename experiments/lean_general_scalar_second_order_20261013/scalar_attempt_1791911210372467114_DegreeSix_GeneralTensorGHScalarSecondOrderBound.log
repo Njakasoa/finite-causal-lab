@@ -1,0 +1,72 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:314:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑q * y / ↑q
+in the target expression
+  ↑q * (y / ↑q) ≤ 1
+
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+hq : 2 * m * T ≤ q
+y : ℝ
+hy0 : 0 ≤ y
+hy1 : y ≤ 1
+d : ℝ := y / ↑q
+cub : ℝ :=
+  ↑m *
+      (↑(finiteGHA m T r q) * scalarCubicRemainder (layerIndex m T r) d +
+        ↑(finiteGHB m T r q) * scalarCubicRemainder (layerIndex m T r + 1) d) -
+    (↑m * ↑q + ↑r) * ↑r * scalarCubicRemainder T d
+hq0 : 0 < q
+hQ : 0 < ↑q
+hQne : ↑q ≠ 0
+hQ1 : 1 ≤ ↑q
+hd0 : 0 ≤ d
+hd1 : d ≤ 1
+⊢ ↑q * (y / ↑q) ≤ 1
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHScalarSecondOrderBound.lean:360:2: error: linarith failed to find a contradiction
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hr : 0 < r
+hrm : r < m
+hq : 2 * m * T ≤ q
+y : ℝ
+hy0 : 0 ≤ y
+hy1 : y ≤ 1
+d : ℝ := y / ↑q
+cub : ℝ :=
+  ↑m *
+      (↑(finiteGHA m T r q) * scalarCubicRemainder (layerIndex m T r) d +
+        ↑(finiteGHB m T r q) * scalarCubicRemainder (layerIndex m T r + 1) d) -
+    (↑m * ↑q + ↑r) * ↑r * scalarCubicRemainder T d
+hq0 : 0 < q
+hQ : 0 < ↑q
+hQne : ↑q ≠ 0
+hQ1 : 1 ≤ ↑q
+hd0 : 0 ≤ d
+hd1 : d ≤ 1
+hqd : ↑q * d ≤ 1
+hqd2 : ↑q ^ 2 * d ^ 2 ≤ 1
+hidentity :
+  scalarStableCenteredNumerator m T r q d =
+    ↑T * ↑r * (↑m - ↑r) * d - ↑(scalarVarianceNumerator m T r) / 2 * ↑q * d ^ 2 + scalarCarryQuadratic m T r * d ^ 2 +
+        ↑m *
+          (↑(finiteGHA m T r q) * scalarCubicRemainder (layerIndex m T r) d +
+            ↑(finiteGHB m T r q) * scalarCubicRemainder (layerIndex m T r + 1) d) -
+      (↑m * ↑q + ↑r) * ↑r * scalarCubicRemainder T d
+hdelta :
+  scalarStableCenteredNumerator m T r q d - scalarStableParabola m T r y / ↑q = scalarCarryQuadratic m T r * d ^ 2 + cub
+hcarry : |scalarCarryQuadratic m T r| ≤ 2 * ↑m ^ 2 * ↑T ^ 2
+hcarry' : |scalarCarryQuadratic m T r * d ^ 2| ≤ 2 * ↑m ^ 2 * ↑T ^ 2 / ↑q ^ 2
+hcub : |cub| ≤ 4 * ↑m ^ 2 * ↑T ^ 3 * 2 ^ T / ↑q ^ 2
+hT1 : 1 ≤ ↑T
+hp : 1 ≤ 2 ^ T
+hTC : ↑T ^ 2 ≤ ↑T ^ 3 * 2 ^ T
+htri : |scalarCarryQuadratic m T r * d ^ 2 + cub| ≤ |scalarCarryQuadratic m T r * d ^ 2| + |cub|
+hcoef : 2 * ↑m ^ 2 * ↑T ^ 2 ≤ 2 * ↑m ^ 2 * (↑T ^ 3 * 2 ^ T)
+hcoefQ : 2 * ↑m ^ 2 * ↑T ^ 2 / ↑q ^ 2 ≤ 2 * ↑m ^ 2 * (↑T ^ 3 * 2 ^ T) / ↑q ^ 2
+a✝ : 6 * ↑m ^ 2 * ↑T ^ 3 * 2 ^ T / ↑q ^ 2 < |scalarCarryQuadratic m T r * d ^ 2 + cub|
+⊢ False
+failed

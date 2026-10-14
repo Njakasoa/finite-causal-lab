@@ -1,0 +1,9 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeRawLimit.lean:235:43: error: Application type mismatch: The argument
+  Tendsto.pow hinv 2
+has type
+  Tendsto (fun x => (↑(q x))⁻¹ ^ 2) l (𝓝 (0 ^ 2))
+but is expected to have type
+  Tendsto (fun n => (↑(q n))⁻¹ ^ 2) l (𝓝 0)
+in the application
+  Tendsto.mul (Tendsto.mul tendsto_const_nhds hvalue) (Tendsto.pow hinv 2)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeRawLimit.lean:257:10: error: No goals to be solved

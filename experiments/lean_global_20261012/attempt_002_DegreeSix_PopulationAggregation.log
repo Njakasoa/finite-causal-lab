@@ -1,0 +1,20 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationAggregation.lean:60:6: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.258 ?m.255 = Finset.sum.{?u.169, ?u.168} ?m.258 ?m.256
+with the goal
+  ∑ x, ∑ x_1, ∑ x_2 ∈ fiber (g 0) x, ∑ x_3 ∈ fiber (g 1) x_1, ∑ i, B l x_2 x_3 i * f x x_1 (g 2 i) =
+    Finset.sum.{u_1, 0} Finset.univ fun i => ∑ i_1, ∑ k, B l i i_1 k * f (g 0 i) (g 1 i_1) (g 2 k)
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.258, ?m.255 x = ?m.256 x) → Finset.sum ?m.258 ?m.255 = Finset.sum ?m.258 ?m.256
+
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+B : Populations.CategoryWeights I
+l : Fin 2
+f : C → C → C → ℝ
+⊢ ∑ x, ∑ x_1, ∑ x_2 ∈ fiber (g 0) x, ∑ x_3 ∈ fiber (g 1) x_1, ∑ i, B l x_2 x_3 i * f x x_1 (g 2 i) =
+    ∑ i, ∑ i_1, ∑ k, B l i i_1 k * f (g 0 i) (g 1 i_1) (g 2 k)

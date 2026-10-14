@@ -1,0 +1,30 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:60:6: error: Type mismatch: After simplification, term
+  hstation'
+ has type
+  ∑ x, ∑ i_1, ↑(π (B 0 i x i_1 * (2 * p 0 i - p 1 x - p 2 i_1))) +
+      ∑ x, ∑ i_1, ↑(π (B 1 i x i_1 * (2 * p 0 i - p 1 x - p 2 i_1))) =
+    δ 0 i
+but is expected to have type
+  ∑ x, ∑ x_1, B 0 i x x_1 * (2 * ↑(π (p 0 i)) - ↑(π (p 1 x)) - ↑(π (p 2 x_1))) +
+      ∑ x, ∑ x_1, B 1 i x x_1 * (2 * ↑(π (p 0 i)) - ↑(π (p 1 x)) - ↑(π (p 2 x_1))) =
+    δ 0 i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:60:6: error: Type mismatch: After simplification, term
+  hstation'
+ has type
+  ∑ x, ∑ i_1, ↑(π (B 0 x i i_1 * (2 * p 1 i - p 0 x - p 2 i_1))) +
+      ∑ x, ∑ i_1, ↑(π (B 1 x i i_1 * (2 * p 1 i - p 0 x - p 2 i_1))) =
+    δ 1 i
+but is expected to have type
+  ∑ x, ∑ x_1, B 0 x i x_1 * (2 * ↑(π (p 1 i)) - ↑(π (p 0 x)) - ↑(π (p 2 x_1))) +
+      ∑ x, ∑ x_1, B 1 x i x_1 * (2 * ↑(π (p 1 i)) - ↑(π (p 0 x)) - ↑(π (p 2 x_1))) =
+    δ 1 i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/ArithmeticOptimalField.lean:60:6: error: Type mismatch: After simplification, term
+  hstation'
+ has type
+  ∑ x, ∑ i_1, ↑(π (B 0 x i_1 i * (2 * p 2 i - p 0 x - p 1 i_1))) +
+      ∑ x, ∑ i_1, ↑(π (B 1 x i_1 i * (2 * p 2 i - p 0 x - p 1 i_1))) =
+    δ 2 i
+but is expected to have type
+  ∑ x, ∑ x_1, B 0 x x_1 i * (2 * ↑(π (p 2 i)) - ↑(π (p 0 x)) - ↑(π (p 1 x_1))) +
+      ∑ x, ∑ x_1, B 1 x x_1 i * (2 * ↑(π (p 2 i)) - ↑(π (p 0 x)) - ↑(π (p 1 x_1))) =
+    δ 2 i

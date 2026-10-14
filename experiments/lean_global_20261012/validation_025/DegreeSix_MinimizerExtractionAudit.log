@@ -1,0 +1,246 @@
+DegreeSix.Tensor.relaxed_degree_target_identity : ∀ (q : ℝ) (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+  DegreeSix.Coupling.relaxedDegree q r i = (q - 5) * DegreeSix.Coupling.target 0 r i
+DegreeSix.Tensor.second_target_complement : ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+  DegreeSix.Coupling.target 1 r i = 1 - DegreeSix.Coupling.target 0 r i
+@DegreeSix.Tensor.scaled_relaxed_degree_limit : ∀ {ι : Type u_1} {l : Filter ι} (q : ι → ℕ),
+  Filter.Tendsto q l Filter.atTop →
+    ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+      Filter.Tendsto (fun n => DegreeSix.Coupling.relaxedDegree (↑(q n)) r i / ↑(q n)) l
+        (nhds (DegreeSix.Coupling.target 0 r i))
+@DegreeSix.Tensor.scaled_first_layer_margin_limit : ∀ {ι : Type u_1} {l : Filter ι} (q : ι → ℕ),
+  Filter.Tendsto q l Filter.atTop →
+    ∀ (B : ι → DegreeSix.Coupling.Weights) (δ : DegreeSix.Coupling.Potential),
+      (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+          Filter.Tendsto
+            (fun n => DegreeSix.Coupling.margin (B n) 0 r i - DegreeSix.Coupling.relaxedDegree (↑(q n)) r i) l
+            (nhds (δ r i))) →
+        ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+          Filter.Tendsto (fun n => DegreeSix.Coupling.margin (B n) 0 r i / ↑(q n)) l
+            (nhds (DegreeSix.Coupling.target 0 r i))
+@DegreeSix.Tensor.scaled_layer_margin_limit : ∀ {ι : Type u_1} {l : Filter ι} (q : ι → ℕ)
+  (B : ι → DegreeSix.Coupling.Weights) (C : DegreeSix.Coupling.Weights),
+  (∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+      Filter.Tendsto (fun n => B n a i j k / ↑(q n)) l (nhds (C a i j k))) →
+    ∀ (a : Fin 2) (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+      Filter.Tendsto (fun n => DegreeSix.Coupling.margin (B n) a r i / ↑(q n)) l
+        (nhds (DegreeSix.Coupling.margin C a r i))
+@DegreeSix.Tensor.scaled_second_layer_margin_limit : ∀ {ι : Type u_1} {l : Filter ι} (q : ι → ℕ),
+  Filter.Tendsto q l Filter.atTop →
+    ∀ (B : ι → DegreeSix.Coupling.Weights) (δ : DegreeSix.Coupling.Potential),
+      (∀ᶠ (n : ι) in l,
+          ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+            DegreeSix.Coupling.margin (B n) 0 r i + DegreeSix.Coupling.margin (B n) 1 r i =
+              ↑(q n) + ↑(DegreeSix.Coupling.highIndicator r i)) →
+        (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+            Filter.Tendsto
+              (fun n => DegreeSix.Coupling.margin (B n) 0 r i - DegreeSix.Coupling.relaxedDegree (↑(q n)) r i) l
+              (nhds (δ r i))) →
+          ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+            Filter.Tendsto (fun n => DegreeSix.Coupling.margin (B n) 1 r i / ↑(q n)) l
+              (nhds (DegreeSix.Coupling.target 1 r i))
+@DegreeSix.Tensor.limiting_layer_coupling_feasible : ∀ {ι : Type u_1} {l : Filter ι} [l.NeBot] (q : ι → ℕ),
+  Filter.Tendsto q l Filter.atTop →
+    ∀ (B : ι → DegreeSix.Coupling.Weights) (C : DegreeSix.Coupling.Weights) (δ : DegreeSix.Coupling.Potential),
+      (∀ᶠ (n : ι) in l, ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B n a i j k) →
+        (∀ᶠ (n : ι) in l,
+            ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), ¬DegreeSix.Coupling.allowed a i j k → B n a i j k = 0) →
+          (∀ᶠ (n : ι) in l,
+              ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                DegreeSix.Coupling.margin (B n) 0 r i + DegreeSix.Coupling.margin (B n) 1 r i =
+                  ↑(q n) + ↑(DegreeSix.Coupling.highIndicator r i)) →
+            (∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+                Filter.Tendsto (fun n => B n a i j k / ↑(q n)) l (nhds (C a i j k))) →
+              (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                  Filter.Tendsto
+                    (fun n => DegreeSix.Coupling.margin (B n) 0 r i - DegreeSix.Coupling.relaxedDegree (↑(q n)) r i) l
+                    (nhds (δ r i))) →
+                DegreeSix.Coupling.Feasible C
+@DegreeSix.Tensor.merged_scaled_layer_limit : ∀ {ι : Type u_1} {l : Filter ι} (q : ι → ℕ)
+  (B : ι → DegreeSix.Coupling.Weights) (C : DegreeSix.Coupling.Weights),
+  (∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+      Filter.Tendsto (fun n => B n a i j k / ↑(q n)) l (nhds (C a i j k))) →
+    ∀ (e : DegreeSix.Tensor.Cell),
+      Filter.Tendsto (fun n => DegreeSix.Tensor.mergedTensor (B n) e / ↑(q n)) l
+        (nhds (DegreeSix.Tensor.mergedTensor C e))
+@DegreeSix.Tensor.feasible_layer_cluster_energy_bound : ∀ {ι : Type u_1} {l : Filter ι} [l.NeBot] (q : ι → ℕ),
+  Filter.Tendsto q l Filter.atTop →
+    ∀ (B : ι → DegreeSix.Coupling.Weights) (C : DegreeSix.Coupling.Weights) (δ : DegreeSix.Coupling.Potential),
+      (∀ᶠ (n : ι) in l, ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), 0 ≤ B n a i j k) →
+        (∀ᶠ (n : ι) in l,
+            ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels), ¬DegreeSix.Coupling.allowed a i j k → B n a i j k = 0) →
+          (∀ᶠ (n : ι) in l,
+              ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                DegreeSix.Coupling.margin (B n) 0 r i + DegreeSix.Coupling.margin (B n) 1 r i =
+                  ↑(q n) + ↑(DegreeSix.Coupling.highIndicator r i)) →
+            (∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+                Filter.Tendsto (fun n => B n a i j k / ↑(q n)) l (nhds (C a i j k))) →
+              (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                  Filter.Tendsto
+                    (fun n => DegreeSix.Coupling.margin (B n) 0 r i - DegreeSix.Coupling.relaxedDegree (↑(q n)) r i) l
+                    (nhds (δ r i))) →
+                ∀ {L : ℝ},
+                  Filter.Tendsto
+                      (fun n =>
+                        ↑(q n) ^ 3 *
+                          (DegreeSix.Tensor.norm (DegreeSix.Tensor.mergedTensor (B n)) -
+                            DegreeSix.Tensor.relaxedMinimum (q n)))
+                      l (nhds L) →
+                    DegreeSix.Coupling.energy C δ ≤ ↑(L / DegreeSix.Coupling.gamma)
+DegreeSix.Tensor.canonical_integer_profile_conditions : ∀ (k : ℕ) (A : DegreeSix.Tensor.IntegerTensor),
+  (∀ (e : DegreeSix.Tensor.Cell), ¬DegreeSix.Tensor.centralCell e → A e = 0) →
+    (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+        DegreeSix.Tensor.naturalMargin A r i = 45 * k + 7 + DegreeSix.Coupling.highIndicator r i) →
+      DegreeSix.Balancing.ProfileConditions (45 * k + 7) (DegreeSix.Tensor.firstLayerProfile (45 * k + 7) A)
+DegreeSix.Tensor.canonical_integer_profile_conditions_congruence : ∀ (q : ℕ),
+  q % 45 = 7 →
+    ∀ (A : DegreeSix.Tensor.IntegerTensor),
+      (∀ (e : DegreeSix.Tensor.Cell), ¬DegreeSix.Tensor.centralCell e → A e = 0) →
+        (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+            DegreeSix.Tensor.naturalMargin A r i = q + DegreeSix.Coupling.highIndicator r i) →
+          DegreeSix.Balancing.ProfileConditions q (DegreeSix.Tensor.firstLayerProfile q A)
+DegreeSix.Tensor.canonical_integer_profile_realizable : ∀ (q : ℕ),
+  q % 45 = 7 →
+    ∀ (A : DegreeSix.Tensor.IntegerTensor),
+      (∀ (e : DegreeSix.Tensor.Cell), ¬DegreeSix.Tensor.centralCell e → A e = 0) →
+        (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+            DegreeSix.Tensor.naturalMargin A r i = q + DegreeSix.Coupling.highIndicator r i) →
+          ∃ P, DegreeSix.Coupling.RealizesProfile q (DegreeSix.Tensor.firstLayerProfile q A) P
+@DegreeSix.Tensor.canonical_integer_profile_global_pb : ∀ {θ : ℝ},
+  θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper →
+    (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+      ∀ (q : ℕ),
+        q % 45 = 7 →
+          ∀ (A : DegreeSix.Tensor.IntegerTensor),
+            (∀ (e : DegreeSix.Tensor.Cell), ¬DegreeSix.Tensor.centralCell e → A e = 0) →
+              (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                  DegreeSix.Tensor.naturalMargin A r i = q + DegreeSix.Coupling.highIndicator r i) →
+                ∀ {C : DegreeSix.Coupling.Weights},
+                  DegreeSix.Coupling.Feasible C →
+                    ↑(DegreeSix.pencilEnergy θ) ≤ DegreeSix.Coupling.energy C (DegreeSix.Tensor.firstLayerProfile q A)
+@DegreeSix.Tensor.finite_profile_constant_subsequence : ∀ {α : Type u_1} (F : Set α),
+  F.Finite → ∀ (f : ℕ → α), (∀ᶠ (n : ℕ) in Filter.atTop, f n ∈ F) → ∃ δ ∈ F, ∃ φ, StrictMono φ ∧ ∀ (n : ℕ), f (φ n) = δ
+DegreeSix.Tensor.scaled_central_cell_bounds : ∀ (q : ℕ),
+  1 ≤ q →
+    ∀ A ∈ DegreeSix.Tensor.integerDomain q,
+      ∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+        0 ≤ DegreeSix.Tensor.scaledCentralLayers q A a i j k ∧ DegreeSix.Tensor.scaledCentralLayers q A a i j k ≤ 26
+DegreeSix.Tensor.scaled_integer_gap_bounds : ∀ (q : ℕ),
+  7200 ≤ q →
+    0 ≤ DegreeSix.Tensor.scaledIntegerGap q ∧ DegreeSix.Tensor.scaledIntegerGap q ≤ DegreeSix.Tensor.integerGapConstant
+DegreeSix.Tensor.integer_layers_gap_compact_subsequence : ∀ (q : ℕ → ℕ),
+  Filter.Tendsto q Filter.atTop Filter.atTop →
+    ∀ (A : ℕ → DegreeSix.Tensor.IntegerTensor),
+      (∀ᶠ (n : ℕ) in Filter.atTop, A n ∈ DegreeSix.Tensor.integerDomain (q n)) →
+        ∃ C,
+          ∃ L ∈ Set.Icc 0 DegreeSix.Tensor.integerGapConstant,
+            ∃ φ,
+              StrictMono φ ∧
+                (∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+                    Filter.Tendsto (fun n => DegreeSix.Tensor.scaledCentralLayers (q (φ n)) (A (φ n)) a i j k)
+                      Filter.atTop (nhds (C a i j k))) ∧
+                  Filter.Tendsto (fun n => DegreeSix.Tensor.scaledIntegerGap (q (φ n))) Filter.atTop (nhds L)
+DegreeSix.Tensor.canonical_minimizer_sequence : ∀ (q : ℕ → ℕ),
+  Filter.Tendsto q Filter.atTop Filter.atTop →
+    ∃ A,
+      (∀ (n : ℕ),
+          A n ∈ DegreeSix.Tensor.integerDomain (q n) ∧
+            DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor (A n)) = DegreeSix.Tensor.integerMinimum (q n)) ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+              DegreeSix.Tensor.naturalMargin (A n) r i = q n + DegreeSix.Coupling.highIndicator r i) ∧
+            (∀ (e : DegreeSix.Tensor.Cell), ¬DegreeSix.Tensor.centralCell e → A n e = 0) ∧
+              DegreeSix.Tensor.firstLayerProfile (q n) (A n) ∈
+                DegreeSix.Tensor.firstLayerProfileFamily DegreeSix.Tensor.integerGapConstant
+DegreeSix.Tensor.canonical_split_balanced : ∀ (q : ℕ) (A : DegreeSix.Tensor.IntegerTensor),
+  (∀ (e : DegreeSix.Tensor.Cell), ¬DegreeSix.Tensor.centralCell e → A e = 0) →
+    (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+        DegreeSix.Tensor.naturalMargin A r i = q + DegreeSix.Coupling.highIndicator r i) →
+      ∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+        DegreeSix.Coupling.margin (DegreeSix.Tensor.splitCentralTensor (DegreeSix.Tensor.castTensor A)) 0 r i +
+            DegreeSix.Coupling.margin (DegreeSix.Tensor.splitCentralTensor (DegreeSix.Tensor.castTensor A)) 1 r i =
+          ↑q + ↑(DegreeSix.Coupling.highIndicator r i)
+DegreeSix.Tensor.integer_minimizer_subsequence : ∀ (q : ℕ → ℕ),
+  Filter.Tendsto q Filter.atTop Filter.atTop →
+    ∃ φ,
+      StrictMono φ ∧
+        ∃ A,
+          (∀ (n : ℕ),
+              A n ∈ DegreeSix.Tensor.integerDomain (q (φ n)) ∧
+                DegreeSix.Tensor.norm (DegreeSix.Tensor.castTensor (A n)) = DegreeSix.Tensor.integerMinimum (q (φ n))) ∧
+            ∃ δ ∈ DegreeSix.Tensor.firstLayerProfileFamily DegreeSix.Tensor.integerGapConstant,
+              ∃ C,
+                DegreeSix.Coupling.Feasible C ∧
+                  ∃ L ∈ Set.Icc 0 DegreeSix.Tensor.integerGapConstant,
+                    (∀ (n : ℕ), DegreeSix.Tensor.firstLayerProfile (q (φ n)) (A n) = δ) ∧
+                      (∀ᶠ (n : ℕ) in Filter.atTop,
+                          (∀ (r : Fin 3) (i : DegreeSix.Coupling.Labels),
+                              DegreeSix.Tensor.naturalMargin (A n) r i =
+                                q (φ n) + DegreeSix.Coupling.highIndicator r i) ∧
+                            ∀ (e : DegreeSix.Tensor.Cell), ¬DegreeSix.Tensor.centralCell e → A n e = 0) ∧
+                        (∀ (a : Fin 2) (i j k : DegreeSix.Coupling.Labels),
+                            Filter.Tendsto (fun n => DegreeSix.Tensor.scaledCentralLayers (q (φ n)) (A n) a i j k)
+                              Filter.atTop (nhds (C a i j k))) ∧
+                          Filter.Tendsto (fun n => DegreeSix.Tensor.scaledIntegerGap (q (φ n))) Filter.atTop (nhds L)
+@DegreeSix.Tensor.integer_minimum_gap_pb_cluster : ∀ {θ : ℝ},
+  θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper →
+    (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+      ∀ (q : ℕ → ℕ),
+        Filter.Tendsto q Filter.atTop Filter.atTop →
+          (∀ᶠ (n : ℕ) in Filter.atTop, q n % 45 = 7) →
+            ∃ φ,
+              StrictMono φ ∧
+                ∃ L ∈ Set.Icc 0 DegreeSix.Tensor.integerGapConstant,
+                  DegreeSix.Coupling.gamma * DegreeSix.pencilEnergy θ ≤ L ∧
+                    Filter.Tendsto (fun n => DegreeSix.Tensor.scaledIntegerGap (q (φ n))) Filter.atTop (nhds L)
+@DegreeSix.Tensor.integer_minimum_gap_eventual_lower : ∀ {θ : ℝ},
+  θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper →
+    (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+      ∀ (q : ℕ → ℕ),
+        Filter.Tendsto q Filter.atTop Filter.atTop →
+          (∀ᶠ (n : ℕ) in Filter.atTop, q n % 45 = 7) →
+            ∀ a < DegreeSix.Coupling.gamma * DegreeSix.pencilEnergy θ,
+              ∀ᶠ (n : ℕ) in Filter.atTop, a < DegreeSix.Tensor.scaledIntegerGap (q n)
+@DegreeSix.Tensor.d6_progression_gap_eventual_lower : ∀ {θ : ℝ},
+  θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper →
+    (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∀ᶠ (k : ℕ) in Filter.atTop,
+            DegreeSix.Coupling.gamma * DegreeSix.pencilEnergy θ - ε < DegreeSix.Tensor.scaledIntegerGap (45 * k + 7)
+@DegreeSix.Tensor.d6_integer_minimum_gap_global_lower : ∀ {θ : ℝ},
+  θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper →
+    (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∃ Q,
+            ∀ (q : ℕ),
+              Q ≤ q →
+                q % 45 = 7 →
+                  DegreeSix.Coupling.gamma * DegreeSix.pencilEnergy θ - ε <
+                    ↑q ^ 3 * (DegreeSix.Tensor.integerMinimum q - DegreeSix.Tensor.relaxedMinimum q)
+'DegreeSix.Tensor.relaxed_degree_target_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.second_target_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scaled_relaxed_degree_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scaled_first_layer_margin_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scaled_layer_margin_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scaled_second_layer_margin_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.limiting_layer_coupling_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.merged_scaled_layer_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.feasible_layer_cluster_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.canonical_integer_profile_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.canonical_integer_profile_conditions_congruence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DegreeSix.Tensor.canonical_integer_profile_realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.canonical_integer_profile_global_pb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.finite_profile_constant_subsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scaled_central_cell_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.scaled_integer_gap_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.integer_layers_gap_compact_subsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.canonical_minimizer_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.canonical_split_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.integer_minimizer_subsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.integer_minimum_gap_pb_cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.integer_minimum_gap_eventual_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.d6_progression_gap_eventual_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.Tensor.d6_integer_minimum_gap_global_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

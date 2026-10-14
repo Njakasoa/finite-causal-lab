@@ -1,0 +1,41 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHResidualNormBound.lean:60:4: error: linarith failed to find a contradiction
+case h1
+m T : ℕ
+hm : 0 < m
+hT : 0 < T
+A C : RealTensor m T
+hC : ∀ (e : Cell m T), 0 ≤ C e
+high : Fin m → Bool
+k : ℕ
+hsA : ∀ (e : Cell m T), highCount high e ≠ k → highCount high e ≠ k + 1 → A e = 0
+hsC : ∀ (e : Cell m T), highCount high e ≠ k → highCount high e ≠ k + 1 → C e = 0
+hmargin : ∀ (t : Fin T) (i : Fin m), margin A t i = margin C t i
+z : ℝ
+hz : 0 < z
+hCmax : evaluate C (scalarPotential high z) = norm C
+t : Fin T
+i : Fin m
+y : Potential m T := scalarPotential high z
+D : ℝ := scalarDenominator high z
+S : ℝ := if high i = true then z ^ T else 1
+hD : D ≠ 0
+hS : S ≠ 0
+hTr : ↑T ≠ 0
+hy : ∀ (t : Fin T) (i : Fin m), 0 < y t i
+hstat : margin (weightedTensor C y) t i = norm C * y t i ^ T
+hwmA :
+  margin (weightedTensor A (scalarPotential high z)) t i =
+    (layerMargin A high k t i * z ^ k + layerMargin A high (k + 1) t i * z ^ (k + 1)) / scalarDenominator high z
+hwmC :
+  margin (weightedTensor C (scalarPotential high z)) t i =
+    (layerMargin C high k t i * z ^ k + layerMargin C high (k + 1) t i * z ^ (k + 1)) / scalarDenominator high z
+hmargin' :
+  layerMargin A high k t i + layerMargin A high (k + 1) t i = layerMargin C high k t i + layerMargin C high (k + 1) t i
+a✝ :
+  (layerMargin A high k t i + layerMargin A high (k + 1) t i * z -
+          (layerMargin C high k t i + z * layerMargin C high (k + 1) t i)) *
+        D /
+      scalarDenominator high z <
+    (z - 1) * (layerMargin A high (k + 1) t i - layerMargin C high (k + 1) t i)
+⊢ False
+failed

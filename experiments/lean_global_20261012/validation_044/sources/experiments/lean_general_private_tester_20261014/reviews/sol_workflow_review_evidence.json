@@ -1,0 +1,71 @@
+{
+  "status": "SOL_STATIC_WORKFLOW_REVIEW_FINDINGS",
+  "date": "2026-10-14",
+  "scripts": [
+    {
+      "path": "experiments/lean_general_private_tester_20261014/generate_audit.py",
+      "sha256": "7034003bab9e43d1fcb95acf534dcf888238bb3b8b1b2db69a7913ff49f142a6",
+      "snapshot": "experiments/lean_general_private_tester_20261014/reviews/sol_workflow_analyzed_generate_audit.py",
+      "syntax": "PASS_AST_PARSE_NO_EXECUTION"
+    },
+    {
+      "path": "experiments/lean_general_private_tester_20261014/verify.py",
+      "sha256": "9d5d642556b752ab5814bf8225a992093254e7b78d0984f818a9cacaf9c32e4b",
+      "snapshot": "experiments/lean_general_private_tester_20261014/reviews/sol_workflow_analyzed_verify.py",
+      "syntax": "PASS_AST_PARSE_NO_EXECUTION"
+    },
+    {
+      "path": "experiments/lean_general_private_tester_20261014/integrate.py",
+      "sha256": "95a5ab6ca8c0d2318d8ec67efd8c3b62deb7844c67825604f42a87a1e43e4e58",
+      "snapshot": "experiments/lean_general_private_tester_20261014/reviews/sol_workflow_analyzed_integrate.py",
+      "syntax": "PASS_AST_PARSE_NO_EXECUTION"
+    }
+  ],
+  "entrypoints_executed": false,
+  "imported_reviewed_scripts": false,
+  "proof_sources_changed": false,
+  "prior_nested_scopes": [
+    "actual_minimum_limit_scope",
+    "all_near_integer_tensors_central_balanced_scope",
+    "amplitude_test_scope",
+    "causal_contract_scope",
+    "coordinate_scope",
+    "followthrough_scope",
+    "general_causal_horizon_minimax_scope",
+    "general_centered_profiles_scope",
+    "general_class_positivity_inverse_power_kernel_scope",
+    "general_cp_scope",
+    "general_eventual_gh_scope",
+    "general_gh_integer_scope",
+    "general_gh_minimizers_scope",
+    "general_gh_scope",
+    "general_minimizer_extraction_scope",
+    "general_pb_extension_scope",
+    "general_pb_return_scope",
+    "general_rational_density_class_limit_scope",
+    "general_scalar_second_order_scope",
+    "general_singular_ig_liminf_scope",
+    "general_singular_regularization_scope",
+    "global_pb_scope",
+    "hessian_scope",
+    "integer_norm_gap_scope",
+    "inverse_cube_scope",
+    "minimizer_extraction_scope",
+    "normal_form_scope",
+    "positive_central_limit_scope",
+    "preserved_validation026_general_pb_extension_scope",
+    "spectral_scope",
+    "taylor_scope",
+    "tester_randomization_scope",
+    "transport_scope"
+  ],
+  "new_assignment_scopes": [
+    "general_causal_robustness_scope"
+  ],
+  "finding_ids": [
+    "SOL-WF-01",
+    "SOL-WF-02",
+    "SOL-WF-03"
+  ],
+  "scope_inventory_not_frozen": true
+}

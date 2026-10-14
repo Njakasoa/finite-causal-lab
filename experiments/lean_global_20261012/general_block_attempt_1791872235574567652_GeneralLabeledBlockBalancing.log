@@ -1,0 +1,73 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledBlockBalancing.lean:67:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralPopulation.Labeled.BlockBalancing.block_moves_profile_certificate`:
+  [Fintype Category]
+  [DecidableEq Category]
+  [DecidableEq Layer]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Category] [DecidableEq Category] [DecidableEq Layer] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledBlockBalancing.lean:104:80: error: mod_cast has type
+  E✝ (t, j) + 2 ≤ E✝ (t, i)
+but is expected to have type
+  E (t, j) + 2 ≤ E (t, i)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledBlockBalancing.lean:108:4: error: Tactic `apply` failed: could not unify the type of `le_trans
+  (Mixing.mixed_energy_le hh hw.left hw.right.left t i j C (degreeCharge a g E) ?m.246) ?m.247`
+  labeledEnergy horizon (Mixing.mixedPopulation (1 / (↑(E (t, i)) - ↑(E (t, j)))) t i j (degreeCharge a g E))
+      (Mixing.mixedWeights (1 / (↑(E (t, i)) - ↑(E (t, j)))) t i j C) ≤
+    ?m.226
+with the goal
+  labeledEnergy horizon (Mixing.mixedPopulation (1 / (↑(E✝ (t, i)) - ↑(E✝ (t, j)))) t i j (degreeCharge a g E✝))
+      (Mixing.mixedWeights (1 / (↑(E (t, i)) - ↑(E (t, j)))) t i j C) ≤
+    labeledEnergy horizon (degreeCharge a g D) B
+
+case step
+Mode : Type u_1
+Label : Type u_2
+Category : Type u_3
+Layer : Type u_4
+inst✝⁷ : Fintype Mode
+inst✝⁶ : Fintype Label
+inst✝⁵ : Fintype Category
+inst✝⁴ : Fintype Layer
+inst✝³ : DecidableEq Mode
+inst✝² : DecidableEq Label
+inst✝¹ : DecidableEq Category
+inst✝ : DecidableEq Layer
+u : Layer → Category → ℝ
+allowed : Layer × (Mode → Category) → Prop
+g : Mode → Label → Category
+horizon : ℝ
+a : Category → ℝ
+hu : ∀ (c : Category), ∑ l, u l c = 1
+hh : 1 ≤ horizon
+D E : Mode × Label → ℕ
+B : Layer × (Mode → Label) → ℝ
+hB : LabeledFeasible u allowed g B
+E✝ : Mode × Label → ℕ
+prior : Blocks.Moves (blockKey g) D E✝
+t : Mode
+i j : Label
+hγ : blockKey g (t, i) = blockKey g (t, j)
+hd : E✝ (t, j) + 2 ≤ E✝ (t, i)
+hg : g t i = g t j
+C : Layer × (Mode → Label) → ℝ
+hC : LabeledFeasible u allowed g C
+hCE : labeledEnergy horizon (degreeCharge a g E✝) C ≤ labeledEnergy horizon (degreeCharge a g D) B
+hw :
+  0 ≤ 1 / (↑(E (t, i)) - ↑(E (t, j))) ∧
+    1 / (↑(E (t, i)) - ↑(E (t, j))) ≤ 1 ∧
+      (1 - 1 / (↑(E (t, i)) - ↑(E (t, j)))) * ↑(E (t, i)) + 1 / (↑(E (t, i)) - ↑(E (t, j))) * ↑(E (t, j)) =
+          ↑(E (t, i)) - 1 ∧
+        1 / (↑(E (t, i)) - ↑(E (t, j))) * ↑(E (t, i)) + (1 - 1 / (↑(E (t, i)) - ↑(E (t, j)))) * ↑(E (t, j)) =
+          ↑(E (t, j)) + 1
+⊢ labeledEnergy horizon (Mixing.mixedPopulation (1 / (↑(E✝ (t, i)) - ↑(E✝ (t, j)))) t i j (degreeCharge a g E✝))
+      (Mixing.mixedWeights (1 / (↑(E (t, i)) - ↑(E (t, j)))) t i j C) ≤
+    labeledEnergy horizon (degreeCharge a g D) B
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralLabeledBlockBalancing.lean:108:91: error: Application type mismatch: The argument
+  hCE
+has type
+  labeledEnergy horizon (degreeCharge a g E✝) C ≤ labeledEnergy horizon (degreeCharge a g D) B
+but is expected to have type
+  labeledEnergy horizon (degreeCharge a g E) C ≤ ?m.226
+in the application
+  le_trans (Mixing.mixed_energy_le hh hw.left hw.right.left t i j C (degreeCharge a g E) ?m.246) hCE

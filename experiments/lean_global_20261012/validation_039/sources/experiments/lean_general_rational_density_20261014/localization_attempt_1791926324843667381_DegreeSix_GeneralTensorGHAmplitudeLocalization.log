@@ -1,0 +1,36 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeLocalization.lean:190:4: error: unsolved goals
+case pos
+m T : ℕ
+σ : Fin T → Equiv.Perm (Fin m)
+high : Fin T → Fin m → Bool
+r : ℕ
+x y : Potential m T
+e : Cell m T
+hrem : GeneralPopulation.IG.layerRemainder m T r = 0
+⊢ e ∈ {e | rowHighCount high ((cellRelabel σ) e) = GeneralPopulation.IG.layerIndex m T r} ↔
+    rowHighCount high ((cellRelabel σ) e) = GeneralPopulation.IG.layerIndex m T r
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeLocalization.lean:191:4: error: unsolved goals
+case neg
+m T : ℕ
+σ : Fin T → Equiv.Perm (Fin m)
+high : Fin T → Fin m → Bool
+r : ℕ
+x y : Potential m T
+e : Cell m T
+hrem : ¬GeneralPopulation.IG.layerRemainder m T r = 0
+⊢ e ∈
+      {e |
+        rowHighCount high ((cellRelabel σ) e) = GeneralPopulation.IG.layerIndex m T r ∨
+          rowHighCount high ((cellRelabel σ) e) = GeneralPopulation.IG.layerIndex m T r + 1} ↔
+    rowHighCount high ((cellRelabel σ) e) = GeneralPopulation.IG.layerIndex m T r ∨
+      rowHighCount high ((cellRelabel σ) e) = GeneralPopulation.IG.layerIndex m T r + 1
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorGHAmplitudeLocalization.lean:197:2: error: Type mismatch
+  support_power_pair_relabel_filter σ (fun e => e ∈ rowDominantLayerCells high r) x y
+has type
+  supportPowerPairEnergy {e | (cellRelabel σ) e ∈ rowDominantLayerCells high r}
+      (dividePotential (relabelPotential σ x) (relabelPotential σ y)) =
+    supportPowerPairEnergy {e | e ∈ rowDominantLayerCells high r} (dividePotential x y)
+but is expected to have type
+  supportPowerPairEnergy {e | (cellRelabel σ) e ∈ {e | e ∈ rowDominantLayerCells high r}}
+      (dividePotential (relabelPotential σ x) (relabelPotential σ y)) =
+    supportPowerPairEnergy {e | e ∈ rowDominantLayerCells high r} (dividePotential x y)

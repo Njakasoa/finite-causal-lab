@@ -1,0 +1,23 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/StochasticLevelPartition.lean:31:31: error(lean.unknownIdentifier): Unknown identifier `hh`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/StochasticLevelPartition.lean:24:2: error: unsolved goals
+case pos
+P : ProfileMatrices
+hP : DoublyStochastic P
+σ : HighTypes
+hσ : ∀ (r : Fin 3) (i : Labels), σ r i ≤ 1
+hno : NoCrossLevelMixing P σ
+r : Fin 3
+i j : Labels
+hij : 0 < P r i j
+k : Labels
+hik : 0 < P r i k
+hk : σ r k = 1
+hj : σ r j = 1
+⊢ (if ∃ j, 0 < P r i j ∧ σ r j = 1 then 1 else 0) = 1
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/StochasticLevelPartition.lean:31:34: warning: This simp argument is unused:
+  ite_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pulledHighTypes, hh, hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

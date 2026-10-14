@@ -1,0 +1,48 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalControlledHistory.lean:30:17: error: Application type mismatch: The argument
+  (chooseAction k, response i (chooseAction k))
+has type
+  A × O
+but is expected to have type
+  ?m.6 (Fin.last ?m.5)
+in the application
+  Fin.snoc ?m.16 (chooseAction k, response i (chooseAction k))
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalControlledHistory.lean:46:6: error(lean.unknownIdentifier): Unknown identifier `controlled_history_step_eq`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalControlledHistory.lean:44:81: error: unsolved goals
+L : Type u_1
+A : Type u_2
+O : Type u_3
+response : L → A → O
+hinj : ∀ (a : A), Function.Injective fun i => response i a
+π : DeterministicPolicy A O
+z i : L
+⊢ Fin.snoc emptyHistory (π 0 emptyHistory, response z (π 0 emptyHistory)) =
+      Fin.snoc emptyHistory (π 0 emptyHistory, response i (π 0 emptyHistory)) ↔
+    z = i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalControlledHistory.lean:54:6: error(lean.unknownIdentifier): Unknown identifier `controlled_history_step_eq`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalControlledHistory.lean:52:95: error: unsolved goals
+L : Type u_1
+A : Type u_2
+O : Type u_3
+response : L → A → O
+hinj : ∀ (a : A), Function.Injective fun i => response i a
+π : DeterministicPolicy A O
+z0 z1 i : L
+⊢ ((have h := controlledHistoryOne response π z0;
+      Fin.snoc h (π 1 h, response z1 (π 1 h))) =
+      have h := controlledHistoryOne response π i;
+      Fin.snoc h (π 1 h, response i (π 1 h))) ↔
+    z0 = i ∧ z1 = i
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalControlledHistory.lean:67:6: error(lean.unknownIdentifier): Unknown identifier `controlled_history_step_eq`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/CausalControlledHistory.lean:64:28: error: unsolved goals
+L : Type u_1
+A : Type u_2
+O : Type u_3
+response : L → A → O
+hinj : ∀ (a : A), Function.Injective fun i => response i a
+π : DeterministicPolicy A O
+z0 z1 z2 i : L
+⊢ ((have h := controlledHistoryTwo response π z0 z1;
+      Fin.snoc h (π 2 h, response z2 (π 2 h))) =
+      have h := controlledHistoryTwo response π i i;
+      Fin.snoc h (π 2 h, response i (π 2 h))) ↔
+    z0 = i ∧ z1 = i ∧ z2 = i

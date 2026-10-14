@@ -1,0 +1,4 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/FiniteTableLaw.lean:29:2: error: 'change' tactic failed, pattern
+  (∑ f, (∏ j, (d j).weight (f j)) * if f i = a then 1 else 0) = (d i).weight a
+is not definitionally equal to target
+  (map (fun f => f i) (tableLaw d)).weight a = (d i).weight a

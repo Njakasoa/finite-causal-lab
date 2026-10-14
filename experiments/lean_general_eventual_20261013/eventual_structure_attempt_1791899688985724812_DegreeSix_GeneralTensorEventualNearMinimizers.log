@@ -1,0 +1,89 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualNearMinimizers.lean:84:15: error: don't know how to synthesize implicit argument `T`
+  @finite_gh_denominator_le_format m ?m.707 r (LT.lt.le hrm) z hz hz2
+context:
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+A : IntegerTensor m T
+hA : A ∈ integerDomain m T q r
+C ε c : ℝ
+hC : 0 ≤ C
+hε : 0 < ε
+hεlo : ε ≤ ↑r / ↑m
+hεhi : ↑r / ↑m + (↑T + 2 * ↑T ^ 2 * 2 ^ T) / ↑q ≤ 1 - ε
+hc : 0 < c
+hcB : c < 1 / (↑m * 2 ^ T)
+hcsmall : c ≤ 1 / 2
+hccurv : 4 ^ (T + 1) * c ≤ 1 / 2
+hcost : 2 * 4 ^ (T + 1) * c ≤ ε / (↑m * 2 ^ T) / 4
+hlargeRoot : ↑m * 2 ^ T * C < (1 / ((↑T + 1) * 2 ^ T)) ^ 2 * ↑q
+hlargeGradient : 4 * C < ε / (↑m * 2 ^ T) * c * ↑q ^ 2
+hgap : norm (integerToReal A) - relaxedMinimum m T q r ≤ C / ↑q ^ 3
+hm0 : 0 < m
+hT0 : 0 < T
+hq0 : 0 < q
+hqreal : 1 ≤ ↑q
+hqpos : 0 < ↑q
+hmass : mass (integerToReal A) = ↑(m * q + r)
+high : Fin T → Fin m → Bool
+hh : ∀ (t : Fin T), highSize (high t) = r
+hrows : ∀ (t : Fin T), ↑(r * (q + 1)) ≤ rowHighGroupMass (integerToReal A) high t
+z : ℝ
+hz : 1 < z
+left✝ : ghStationarity T (finiteGHK m T r q) (m - r) r (finiteGHA m T r q) (finiteGHB m T r q) z = 0
+hvalue : relaxedMinimum m T q r = finiteGHScalar m T r q z
+hupper : z < 1 + 1 / ↑q
+hlower : 1 / ((↑T + 1) * 2 ^ T) ≤ ↑q * (z - 1)
+hLambdaUpper : relaxedMinimum m T q r ≤ ↑q + ↑r / ↑m + (↑T + 2 * ↑T ^ 2 * 2 ^ T) / ↑q
+hz2 : z ≤ 2
+⊢ ℕ
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualNearMinimizers.lean:84:7: error: failed to infer `have` declaration type
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorEventualNearMinimizers.lean:68:91: error: unsolved goals
+m T r q : ℕ
+hm : 2 ≤ m
+hT : 2 ≤ T
+hq : 1 ≤ q
+hr : 0 < r
+hrm : r < m
+A : IntegerTensor m T
+hA : A ∈ integerDomain m T q r
+C ε c : ℝ
+hC : 0 ≤ C
+hε : 0 < ε
+hεlo : ε ≤ ↑r / ↑m
+hεhi : ↑r / ↑m + (↑T + 2 * ↑T ^ 2 * 2 ^ T) / ↑q ≤ 1 - ε
+hc : 0 < c
+hcB : c < 1 / (↑m * 2 ^ T)
+hcsmall : c ≤ 1 / 2
+hccurv : 4 ^ (T + 1) * c ≤ 1 / 2
+hcost : 2 * 4 ^ (T + 1) * c ≤ ε / (↑m * 2 ^ T) / 4
+hlargeRoot : ↑m * 2 ^ T * C < (1 / ((↑T + 1) * 2 ^ T)) ^ 2 * ↑q
+hlargeGradient : 4 * C < ε / (↑m * 2 ^ T) * c * ↑q ^ 2
+hgap : norm (integerToReal A) - relaxedMinimum m T q r ≤ C / ↑q ^ 3
+hm0 : 0 < m
+hT0 : 0 < T
+hq0 : 0 < q
+hqreal : 1 ≤ ↑q
+hqpos : 0 < ↑q
+hmass : mass (integerToReal A) = ↑(m * q + r)
+high : Fin T → Fin m → Bool
+hh : ∀ (t : Fin T), highSize (high t) = r
+hrows : ∀ (t : Fin T), ↑(r * (q + 1)) ≤ rowHighGroupMass (integerToReal A) high t
+z : ℝ
+hz : 1 < z
+left✝ : ghStationarity T (finiteGHK m T r q) (m - r) r (finiteGHA m T r q) (finiteGHB m T r q) z = 0
+hvalue : relaxedMinimum m T q r = finiteGHScalar m T r q z
+hupper : z < 1 + 1 / ↑q
+hlower : 1 / ((↑T + 1) * 2 ^ T) ≤ ↑q * (z - 1)
+hLambdaUpper : relaxedMinimum m T q r ≤ ↑q + ↑r / ↑m + (↑T + 2 * ↑T ^ 2 * 2 ^ T) / ↑q
+hz2 : z ≤ 2
+⊢ ∃ high,
+    (∀ (t : Fin T), highSize (high t) = r) ∧
+      (∀ (t : Fin T) (i : Fin m), margin (integerToReal A) t i = if high t i = true then ↑q + 1 else ↑q) ∧
+        (∀ (e : Cell m T),
+            rowHighCount high e ≠ finiteGHK m T r q → rowHighCount high e ≠ finiteGHK m T r q + 1 → A e = 0) ∧
+          rowLayerMass (integerToReal A) high (finiteGHK m T r q) = ↑(finiteGHA m T r q) ∧
+            rowLayerMass (integerToReal A) high (finiteGHK m T r q + 1) = ↑(finiteGHB m T r q)

@@ -1,0 +1,10 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeRawLimit.lean:181:42: error: failed to synthesize
+  Zero ?m.179
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorAmplitudeRawLimit.lean:181:6: error: Type mismatch
+  Finset.single_le_sum (fun j x => ?m.187) (Finset.mem_univ i)
+has type
+  ?m.182 i ≤ ∑ x, ?m.182 x
+but is expected to have type
+  |u t i| + 1 ≤ ∑ j, (|u t j| + 1)

@@ -1,0 +1,14 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/AmplitudeEnergyPolynomial.lean:13:61: error: unsolved goals
+B : Weights
+x : Potential
+⊢ ∑ x_1,
+      ∑ x_2,
+        ∑ x_3,
+          ∑ x_4, B x_1 x_2 x_3 x_4 * ((x 0 x_2 - x 1 x_3) ^ 2 + (x 0 x_2 - x 2 x_4) ^ 2 + (x 1 x_3 - x 2 x_4) ^ 2) =
+    ∑ x_1,
+      ∑ x_2,
+        ∑ x_3,
+          ∑ x_4,
+            B x_1 x_2 x_3 x_4 *
+              ((x 0 x_2 - x 1 x_3) * (x 0 x_2 - x 1 x_3) + (x 0 x_2 - x 2 x_4) * (x 0 x_2 - x 2 x_4) +
+                (x 1 x_3 - x 2 x_4) * (x 1 x_3 - x 2 x_4))

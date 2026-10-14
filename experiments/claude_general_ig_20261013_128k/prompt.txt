@@ -1,0 +1,1847 @@
+Consultation de recherche autorisée par l’utilisateur, Claude Opus 5.5 High via WSL, timeout45min, sortie128000tokens. Tout artefact conservé localement, aucun outil/MCP autorisé, aucune publication/contact. Réponds en français ; identifiants mathématiques/code en anglais. Tu ne disposes que du paquet ci-dessous. Ne suppose pas avoir audité une source primaire extérieure ou l’ensemble du dépôt.
+
+Nouveau goal : FCL-073 puis limite IG générale FCL-075. Nous avons déjà un résultat compilé G033 pour m,T>=2 et0<r<m FIXÉS avant q : tous les tenseurs naturels de masse mq+r sont le domaine initial, vrai supremum multilineaire sur T vecteurs indépendants lT-unitaires nonneg, bords inclus. C>=0 etQ>=1 dérivés, écart vrai minimum entier−relaxé entre0 etC/q³. TOUS minimiseurs éventuels deviennent équilibrés q/q1, centraux k=floorTr/m et k1, groupes hauts indépendants r par mode, masses a=n−b et b=Tr(q1)−kn. Majorant construit sans prémissehupper/hgraph : référence constante par couche GH vraie optimale, arrondi naturel à distance cellule<=N1, dominant cells actives >=q/(4N), chemins et coercivité globaux, résidu O1/q. T2m2r : minimum exactement relaxé toutq>=1. G033364modules2348déclarations638entréespréservées. Le pont causal/opérationnel GÉNÉRAL n’est PAS compilé ; ne pas le supposer. Aucune antériorité générale établie.
+
+Deux Sol Max implémentent en parallèle la borne uniforme des deltas de degrés par pas proportionnel au résidu, puis leur réseau rationnel fixe et la finitude. Luna Max vérifie. Ta mission est la partie conceptuellement la plus difficile :
+1. Extraire pour Lean une preuve purement algébrique quantitative de q(z_q−1)->c et λ=q+r/m+g²/(2Vq)+Oq^-2, en utilisant la stabilisation exacte et les bornes déjà compilées1/((T1)2^T)<=q(z−1)<1. Éviter si possible de refactoriser des dérivées/Taylor : produire identité polynomiale stationnaire, développement exact avec reste borné (constantesgrossières autorisées), déterminer c etV>0 y comprish0,k0,kT1. Fournir des formules explicites vérifiables qui réduisent le prochainmodule Lean à des lemmes de polynômes/sommes. Vérifier la normalisation descoefficients contre lesdéfinitionsjointes.
+2. Auditer intégralement la preuve analytique IG jointe et transformer en plan de théorèmes pour formaliser la vraie limite du minimum entier sur TOUTE classe, non une seule suite conditionnelle. Priorité aux faces singulières, au choix de la période suffisante, à la nonvacuité de D_s et à la récupération entière avec graine. Identifier précisément tout risque/faille, ne pas inventer une égalité au bord ; le contreexemple somme directe est important. Distinguer étapes déjà G033 et vraies nouvelles obligations.
+3. Donner une version minimale mais complète du prochainlot, sans affaiblir le résultat voulu : formulationsparamétrées desAPI, ordre desdépendances, et quelle information doit être dérivée plutôt que supposée. Éventuellement proposer des simplificationscorrectes (période plusgrossière,pasde pseudoinverse si supremumétendu suffit) et justifier. Aucune preuve ne sera acceptée sans recompilationLean indépendante.
+Tu peux consacrer le budget complet à la rigueur. Ne fais pas de recommandations éditoriales/humaines, ceci est une consultation technique pour avancer.
+
+
+
+=== proofs/eventual_layer_counterexamples.md ===
+
+# Revue contradictoire : couches dominantes et confinement éventuel
+
+10 octobre 2026, boucle quinze, base `41816fc`. Preuve analytique et
+relecture interne ; aucune expérience numérique, formalisation compilée
+ou priorité établie. Cette note complète
+[GH](general_horizon_integer_margins.md), la
+[construction EC](eventual_layer_construction.md) et la
+[preuve de structure ES](eventual_integer_structure.md), sans modifier
+leur périmètre. Aucun contre-exemple à ES n'a été trouvé ; deux extensions
+abusives de ses arguments sont explicitement réfutées ci-dessous.
+
+## 1. Contrat et paramètres fixés
+
+On conserve le contrat robuste : UN encodeur lit une préparation parmi n
+labels une seule fois et transmet un état parmi m ; UN transducteur sert
+TOUTES les préparations et politiques adaptatives. L'action précède
+l'observation, l'interface est i+u modulo n, le temps est externe et les
+m états comptent toute mémoire persistante avant et après chaque émission.
+Aucune graine ou préparation persistante extérieure n'est fournie.
+La forme normale représente les T partitions par un tenseur entier A de
+format m^T et de masse n. Son succès vaut nu(A)^(-T), avec la norme
+multilinéaire lT de GH.1 ; l'erreur TV minimax vaut un moins ce succès.
+
+Fixer m>=2, T>=2 et 1<=r<m. Poser
+
+    l=m-r, n=mq+r, alpha=r/m, theta=T alpha,
+    k=floor(theta), beta=theta-k dans [0,1).
+
+Ici beta est la PARTIE FRACTIONNAIRE de theta ; la quantité appelée beta
+dans EC.5 est m fois celle-ci. Toutes les constantes asymptotiques de
+cette note peuvent dépendre de m,T,r. Aucune borne uniforme en T n'est
+annoncée.
+
+## 2. Stabilisation et couche dominante intérieure
+
+La moyenne exacte du nombre de coordonnées hautes est
+
+    T r(q+1)/(mq+r)=theta+T r l/[m(mq+r)].             (EL.1)
+
+Le dernier terme est strictement positif et tend vers zéro. Pour q assez
+grand, le plancher de cette moyenne vaut donc k, y compris lorsque theta
+est entier. Les masses de GH deviennent
+
+    a=m(1-beta)q+a_0, b=m beta q+b_0,
+    b_0=r(T-k), a_0=r(k+1-T).                         (EL.2)
+
+Si beta>0, les deux masses sont de l'ordre q. Si beta=0, seule a est de
+l'ordre q, tandis que b=r(T-k)>0 reste constant. Il serait donc incorrect
+d'exiger que les deux couches aient chacune une masse proportionnelle à q.
+
+Pour T>=3, il existe toujours une couche DOMINANTE intérieure j, de masse
+proportionnelle à q, avec 1<=j<=T-1. Si beta=0, prendre j=k ; theta est
+alors un entier strictement entre 0 et T. Si beta>0 et k=0, prendre j=1 ;
+si k=T-1, prendre j=T-1 ; sinon j=k convient. Dans le tenseur C_* uniforme
+par couche, chaque cellule de cette couche dominante a donc poids >=c q
+pour une constante c>0 et q assez grand.
+
+## 3. Connexité, tous les états compris
+
+Les sommets sont les mT couples (mode,état). Deux sommets sont adjacents
+s'ils figurent ensemble dans une cellule. Pour la couche COMPLETE j,
+1<=j<=T-1, chaque état bas du mode s est adjacent à chaque état haut du
+mode t!=s : on choisit les j-1 autres modes hauts parmi les T-2 modes
+restants. Cette possibilité inclut j=1 et j=T-1.
+
+Pour T>=3, ces seules arêtes croisées rendent déjà le graphe connexe :
+
+- deux sommets bas de modes distincts ont un voisin haut commun dans un
+  troisième mode ; deux sommets bas du même mode ont un voisin haut dans
+  n'importe quel autre mode ;
+- les mêmes chemins fonctionnent entre deux sommets hauts ;
+- un bas et un haut de modes distincts sont directement adjacents ; pour
+  un bas et un haut du même mode t, choisir deux autres modes s,h et le
+  chemin bas_t, haut_s, bas_h, haut_t.
+
+Chaque groupe contient au moins un état. Ces chemins fonctionnent pour
+TOUTES les multiplicités l,r, y compris l=1 ou r=1, et pour tous les
+états individuels dans un groupe. La connexité n'est donc pas seulement
+celle d'un quotient où chaque groupe aurait été remplacé par un sommet.
+
+Au point uniforme p_(t,i)=1/m des coordonnées probabilistes, la dérivée
+seconde d'un monôme le long d'une direction delta est
+
+    d²/ds² [prod_t(1/m+s delta_(t,i_t))]^(1/T)|_(s=0)
+      =-m/T² sum_(s<t)(delta_(s,i_s)-delta_(t,i_t))².  (EL.3)
+
+Sur une couche complète connexe, le noyau de la somme de ces formes
+quadratiques est constitué des vecteurs constants sur tous les sommets.
+Les contraintes tangentes sum_i delta_(t,i)=0 pour chaque mode ne
+contiennent aucune telle direction non nulle. La courbure est donc
+strictement négative sur l'espace tangent. EC.14–18 en donnent une
+version quantitative GLOBALE, jusqu'au bord des simplexes, en utilisant
+les rapports p/p_* ; une simple affirmation locale sur la Hessienne
+n'aurait pas suffi à borner tous les maximiseurs.
+
+### Exception réelle à deux tours
+
+Pour T=2 et r=m/2, la seule couche dominante j=1 a DEUX composantes :
+bas_1–haut_2 et haut_1–bas_2. Par exemple, m=2 donne exactement deux
+arêtes disjointes. La direction constante +1 sur la première composante
+et -1 sur la seconde est tangente à chaque simplex et annule EL.3. Cela
+réfute l'affirmation sans exception « la couche dominante est connexe ».
+
+Ce n'est pas un contre-exemple au théorème éventuel : ici l=r=m/2,
+a=mq,b=r, et les deux conditions GH.5 sont m|mq. L'optimum GH est donc
+atteint par un tenseur entier pour TOUT q>=1. La courbure n'est pas
+nécessaire dans cette branche.
+
+Pour T=2 et r!=m/2, les deux couches dominantes sont 0/1 ou 1/2. Leur
+réunion est connexe : la couche0 relie tous les bas entre les deux modes,
+puis la couche1 y rattache tous les hauts ; le cas1/2 est symétrique.
+La réunion, et non chaque couche séparément, donne la courbure nécessaire.
+
+## 4. Coût exact d'une cellule extérieure
+
+Pour z>1 et 0<=j<=T entier, définir le défaut à la sécante centrale
+
+    D_j(z)=z^j-z^k-(j-k)(z^(k+1)-z^k).                (EL.4)
+
+On a D_k=D_(k+1)=0 et
+
+    D_(j+1)-D_j=(z-1)(z^j-z^k).                      (EL.5)
+
+Le premier défaut au-dessus vaut z^k(z-1)², lorsqu'il existe ; le premier
+en dessous vaut z^(k-1)(z-1)², lorsqu'il existe. EL.5 montre ensuite la
+croissance des défauts quand on s'éloigne de ces deux couches. Ainsi
+
+    D_j(z)>=(z-1)² pour j hors de {k,k+1}.            (EL.6)
+
+Cette minoration est exacte et inclut les frontières k=0 et k=T-1 : on
+emploie seulement le côté extérieur existant. Aucun développement limité
+avec un reste non contrôlé n'est utilisé dans cette étape.
+
+Soit A quelconque dont la masse est n et dont le nombre total d'incidences
+hautes est T r(q+1). Il n'est pas nécessaire que ses marges individuelles
+soient équilibrées. Si N_j est sa masse dans la couche j, l'évaluation
+au vecteur de GH de rapport z_q donne exactement
+
+    F_A(p_*)=lambda_q+
+      sum_j N_j D_j(z_q)/(l+r z_q^T).                (EL.7)
+
+Elle est inférieure ou égale à nu(A). Si A est entier et possède une
+cellule extérieure positive, sa masse extérieure est au moins un, d'où
+
+    nu(A)>=lambda_q+(z_q-1)²/(l+r z_q^T).             (EL.8)
+
+Cette implication n'impose ni symétrie, ni connexité, ni positivité des
+autres cellules. Elle est applicable dans ES après que les sommes de
+groupes ont été obtenues, avant l'équilibre individuel.
+
+## 5. Paramètre spectral : asymptotique positive et coût uniforme
+
+Poser
+
+    V=(1-beta)k(T-k)+beta(k+1)(T-k-1)
+      =T² alpha(1-alpha)-beta(1-beta),
+    c_0=T alpha(1-alpha).                            (EL.9)
+
+La quantité V est strictement positive : elle est la moyenne de j(T-j)
+sur les couches dominantes, et au moins l'une d'elles est intérieure.
+Cette justification couvre également T=2. Ecrire l'objectif scalaire GH
+sous la forme f_q(z)=q g(z)+h(z), où
+
+    g(z)=m[(1-beta)z^k+beta z^(k+1)]/(l+r z^T),
+    h(z)=(a_0 z^k+b_0 z^(k+1))/(l+r z^T).
+
+Un calcul direct donne
+
+    g(1)=1, g'(1)=0, g''(1)=-V,
+    h(1)=alpha, h'(1)=c_0.                           (EL.10)
+
+Pour vérifier le signe de g'', on peut poser z=exp(t). Le numérateur
+normalisé est E exp(tJ), où J vaut k,k+1 et E J=T alpha. Le dénominateur
+normalisé est (1-alpha)+alpha exp(Tt). La dérivée seconde du quotient
+en t=0 vaut E J²-T² alpha=-E[J(T-J)]=-V ; sa dérivée première étant
+nulle, il s'agit aussi de g''(1).
+
+Pour une constante A fixée, Taylor dans un voisinage fixe de1 donne
+
+    f'_q(1+A/q)=c_0-V A+O(1/q).                      (EL.11)
+
+Aux deux valeurs A=c_0/(2V) et A=2c_0/V, les signes sont respectivement
+positif et négatif pour q assez grand. L'unicité de la racine stationnaire
+positive de GH l'encadre entre ces deux points. En réinjectant cet
+encadrement dans EL.11, on obtient
+
+    q(z_q-1) -> c=c_0/V>0,
+    lambda_q=q+alpha+c_0²/(2Vq)+O(1/q²).             (EL.12)
+
+Le second développement suit de f_q=qg+h et du premier, amélioré en
+z_q-1=c/q+O(q^-2) par le même Taylor, uniforme pour A dans l'intervalle
+compact précédent. Tous les restes sont uniformes pour q assez grand
+avec m,T,r FIXES. En particulier,
+
+    q² (z_q-1)²/(l+r z_q^T) -> c²/m>0.               (EL.13)
+
+Chaque unité entière extérieure coûte donc au moins c_out/q² pour une
+constante c_out>0. Face à EC, qui réalise un écart <=C/q³, cette pénalité
+exclut les cellules extérieures de tous les minimiseurs ayant les bonnes
+sommes de groupes, pour q assez grand. L'obtention de ces sommes à partir
+de concurrents arbitraires relève de ES, pas de ce seul lemme.
+
+## 6. Pourquoi l'horizon doit rester fixé
+
+Une extension uniforme de la stabilisation ou du coût EL.13 est fausse.
+Prendre m=2,r=1,n=2q+1 et T=2q+1. Alors
+
+    floor(Tr/m)=q, mais floor[Tr(q+1)/n]=q+1.
+
+Les couches prédites par le plancher de la limite à T fixé ne sont donc
+pas les bonnes. Ici b=0 dans les définitions GH exactes et
+
+    z_q=((q+1)/q)^(1/(2q+1)).
+
+On a z_q-1 asymptotique à 1/(2q²), donc q(z_q-1)->0. La quantité du
+membre gauche de EL.13 tend maintenant vers zéro, et le coût élémentaire
+est de l'ordre q^-4. Cela réfute la borne c_out/q² avec une constante
+positive indépendante de l'horizon. Ce n'est pas une réfutation d'ES,
+dont les quantificateurs fixent explicitement T avant q.
+
+## 7. Profils de degrés de couche : finitude uniforme
+
+**Corollaire EL.1.** Fixer m,T,r comme ci-dessus. Il existe Q et D finis,
+ne dépendant que de ces paramètres, tels que pour chaque q>=Q et CHAQUE
+minimiseur entier A, après orientation bas/haut donnée par ES, les degrés
+de chaque couche à chaque sommet diffèrent d'au plus D de ceux de GH.
+Les profils CENTRES de ces degrés appartiennent à un ensemble fini
+indépendant de q. Cela ne borne pas le nombre de tenseurs réalisant un
+profil et ne classe pas leurs normes respectives.
+
+Preuve. ES donne le support central et les marges exactes. Au point p_*,
+F_A(p_*)=lambda_q. Si delta_v est l'écart du degré de couche k, celui de
+couche k+1 vaut -delta_v et |delta_v|<=q+1. Le gradient résiduel est
+
+    g_v=(1-z_q)z_q^(k-T sigma_v)delta_v/T,            (EL.14)
+
+avec sigma_v=0 en bas et1 en haut. Les identités d'Euler par mode donnent
+sum_i p*_(t,i)g_(t,i)=0. Ainsi la dérivée dans la direction tangente
+h_v=e_i-p*_t d'un seul mode est EXACTEMENT g_v.
+
+Pour q assez grand, EC donne z_q-1<1/q et z_q^T<2, d'où |g_v|<=4/T.
+Toutes les coordonnées de p_* sont au moins 1/(2m). Sur un segment
+|s|<=1/(4m) dans la direction h_v, elles restent donc dans un compact
+intérieur indépendant de q, et ||h_v||_infty<=1. Les dérivées secondes
+de chaque monôme y sont uniformément bornées. Comme sum_e A_e=n=O(q),
+il existe H>=1, indépendant de A,q,v, tel que
+
+    |d²/ds² F_A(p_*+s h_v)|<=Hq.                    (EL.15)
+
+Choisir s=g_v/(Hq). La borne préalable |g_v|<=4/T assure que ce segment
+est admissible pour tout q assez grand ; il n'y a pas d'hypothèse cachée
+selon laquelle le gradient serait déjà petit. Taylor donne
+
+    nu(A)-lambda_q >= g_v²/(2Hq).
+
+EC impose nu(A)-lambda_q<=C/q³, donc |g_v|<=sqrt(2HC)/q. Enfin EL.12 et
+z_q^(k-T sigma_v)->1 montrent que q(z_q-1)z_q^(k-T sigma_v) est minoré
+par une constante positive uniforme. EL.14 implique |delta_v|<=D.
+
+Pour la finitude, les degrés GH de couche k sont
+
+    d*_(bas)=(T-k)a/(Tl), d*_(haut)=ka/(Tr).
+
+Une fois k stabilisé, a est une fonction affine entière de q. Tous les
+delta_v appartiennent donc au réseau (1/L)Z, où L=lcm(Tl,Tr), et à
+l'intervalle [-D,D]. Il n'existe qu'un nombre fini de vecteurs possibles
+sur les mT sommets ; les autres degrés de couche s'en déduisent. Les
+profils ABSOLUS croissent avec q ; seule cette liste de profils centrés
+est indépendante de q. Le cas exact T=2,r=m/2 est inclus avec delta=0
+par la classification GH.
+
+## 8. Revue des deux preuves complémentaires
+
+EC a été relu intégralement : les planchers cellule par cellule laissent
+des déficits entiers uniformes par groupe ; le compteur cyclique doit
+continuer entre les deux couches, ce que fait la construction. Son total
+est T r d_R et les affectations d'états donnent les marges exactement.
+Les cas résidu nul, k=0 et k=T-1 sont couverts. Le calcul de EC.19 donne
+bien 64 M m² N²(N-1)R²/q³ avec ses notations.
+
+ES a été relu intégralement : le power mean donne des écarts de marges
+bornés ; le lissage appartient alors à un ensemble fini indépendant de q.
+Un mélange haut/bas perd un ordre q^-1 en norme, incompatible avec EC.
+Si les groupes sont préservés, EL.8 force le support. Enfin un bas de
+degré au moins q+1 ou un haut de degré au plus q donne un gradient tangent
+séparé de zéro ; une perturbation d'ordre q^-1 apporte un gain d'ordre
+q^-1, également incompatible avec EC. Aucun défaut n'a été identifié
+dans cette relecture interne ; ce constat n'est pas une formalisation
+compilée ni une évaluation de priorité.
+
+Les constantes de EC sont explicites mais très grossières ; ES ne fournit
+pas ici un seuil minimal. Rien ne classe encore tous les minimiseurs à
+l'intérieur des couches générales, ni leurs écarts asymptotiques exacts.
+
+
+=== proofs/integer_gap_limit.md ===
+
+# Limite générale de l’écart entier : profils et énergie de Laplacien
+
+10 octobre 2026, boucle seize, base317b5de. Preuve analytique relue intégralement
+par plusieurs sous-agents dans cette session. Aucun solveur flottant ni certificat fini n’est
+utilisé comme prémisse ; aucune formalisation compilée ni priorité établie.
+
+## 1. Contrat et paramètres
+
+UN encodeur et UN transducteur servent TOUTES les préparations et
+politiques adaptatives. Le label est lu uniquement à l’initialisation ;
+l’action précède l’observation, interface i+u modulo n. Les m états
+comptent toute mémoire persistante avant et après émission ; le temps
+est externe et aucune graine extérieure ne persiste. La forme normale
+donne un tenseur entier non négatif A de format m^T et masse n.
+Sa norme multilinéaire lT est nu(A), son succès optimisé nu(A)^(-T),
+et son erreur TV minimax un moins ce succès. Les probabilités optimales
+peuvent être réelles ; des approximants rationnels existent.
+
+Fixer m,T>=2, 0<r<m, puis n=mq+r, q entier tendant vers l’infini.
+Écrire M_q=min_entier nu(A) et lambda_q pour la relaxation GH à marges
+entières. Toutes les constantes et périodes dépendent de m,T,r fixés.
+Aucun horizon croissant avec q n’est inclus.
+
+Notations stabilisées de GH, EC, ES et EL :
+
+    l=m−r, k=floor(Tr/m), h=Tr−km, beta=h/m,
+    a(q)=(m−h)q+r(k+1−T), b(q)=h q+r(T−k),
+    p=r/m, g=Tp(1−p), V=T²p(1−p)−beta(1−beta), c=g/V>0.
+
+Le point de GH en coordonnées probabilistes est p*_q, avec coordonnées
+1/(l+r z_q^T) en bas, z_q^T/(l+r z_q^T) en haut. EL donne
+q(z_q−1)→c et p*_q→p0=(1/m,...,1/m) dans chaque mode.
+Les degrés GH de couche k sont
+
+    d*_v(q)=(T−k)a(q)/(Tl) si v est bas,
+             k a(q)/(Tr) si v est haut.
+
+Noter u_v le coefficient de q dans cette fonction affine. La couche
+k+1 a degré limite 1−u_v. Les profils CENTRÉS sont
+
+    delta_v=d_v^(k)(A)−d*_v(q).
+
+Ils ont somme nulle dans chaque mode. Le support central et les marges
+q/q+1 ne sont pas présupposés pour les concurrents globaux : ES les
+impose à TOUS les minimiseurs pour q assez grand, puis EL borne leurs
+profils centrés. Les résultats ci-dessous s’appuient sur ces théorèmes.
+
+## 2. Polytope continu, période et liste finie de profils
+
+E_j désigne les cellules de couche j et M_j=|E_j|.
+Définir le polytope rationnel compact
+
+    P={B>=0 : support(B) dans E_k union E_(k+1),
+       d_v^(k)(B)=u_v, d_v^(k+1)(B)=1−u_v pour chaque v}.
+
+Chaque B a toutes ses marges égales à1 et masse m. Il faut fixer les
+degrés de CHAQUE couche : ne garder que les marges totales serait faux.
+Le point symétrique B0 vaut (m−h)/M_k sur E_k et h/M_(k+1) sur
+E_(k+1). Il appartient à P. Si h=0, toute la couche supérieure de P
+est nulle ; B0 reste positif sur toutes les cellules de la couche k.
+Sinon il est positif sur les deux couches.
+
+Soit P0 le plus petit entier positif rendant H=P0 B0 entier. Par exemple,
+
+    P0=lcm(M_k/gcd(M_k,m−h), M_(k+1)/gcd(M_(k+1),h)),       (IG.1)
+
+avec gcd(M,0)=M. Chaque degré de H est entier ; P0 u_v est donc entier.
+Le profil fractionnaire de d*(q) est constant dans une classe q mod P0.
+Cette période suffisante n’est pas annoncée minimale.
+
+Noter C la constante EXPLICITE EC.1 du majorant M_q−lambda_q<=C/q³,
+et fixer
+
+    L=lcm(Tl,Tr), R=2mT(C+1)/c².                           (IG.2)
+
+Pour s dans {0,...,P0−1}, D_s est la liste des vecteurs delta tels que :
+
+- delta appartient à (1/L)Z^(mT), ||delta||²<=R ;
+- il existe un entier q0>=2mT, q0≡s mod P0, et un tenseur entier A0
+  central à marges q0/q0+1, dont le profil centré est exactement delta.
+
+La liste est FINIE. La deuxième condition est une faisabilité linéaire
+entière après élimination des dénominateurs ; elle n’est pas un test
+spectral. Une fois un témoin A0 connu, tous A0+jH, j>=0, ont le même
+profil dans les paramètres q0+jP0. Cette preuve de persistance ne suppose
+ni saturation générale des semi-groupes, ni intégralité d’un polytope.
+Le caractère fini de D_s ne signifie pas que son énumération soit rapide.
+
+Les résultats ci-dessous prouvent en particulier que D_s est non vide.
+Le cas T=2,r=m/2 est déjà exactement GH pour tout q ; sa constante vaut0. Ici 0 appartient à chaque D_s et Phi(B,0)=0
+pour tout B, donc IG.8 vaut directement sans connexité.
+Dans le reste de la preuve on peut l’écarter lorsque la connexité de B0
+est nécessaire : EC établit cette connexité dans tous les autres cas.
+
+## 3. Énergie quadratique, y compris les matrices singulières
+
+L’espace tangent est
+
+    U={x dans R^(mT) : sum_i x_(t,i)=0 pour chaque mode t}.
+
+Pour B dans P, définir le Laplacien par sa forme quadratique
+
+    x^t L_B x=sum_e B_e sum_(v<w dans e)(x_v−x_w)².       (IG.3)
+
+Chaque degré de B vaut1, donc
+
+    x^t L_B x=T||x||²−sum_e B_e(sum_(v dans e)x_v)²
+                <=T||x||².                              (IG.4)
+
+L_B préserve U : sommer ses coordonnées dans un mode donne une
+combinaison des sommes des autres modes, car toutes les marges valent1.
+Il est positif semi-défini. Poser la valeur étendue
+
+    Phi(B,delta)=sup_(x dans U) {
+       −c delta·x/T − m x^t L_B x/(2T²)}.                (IG.5)
+
+Elle vaut +infini si delta n’annule pas le noyau de L_B sur U ; sinon
+
+    Phi(B,delta)=c²/(2m) delta^t (L_B|U)^dagger delta.    (IG.6)
+
+Le symbole dagger désigne l’inverse sur l’image, nul sur le noyau.
+IG.5 est la définition première et n’exige aucune continuité du
+pseudoinverse. En particulier, IG.4 et l’optimisation dans la direction
+de delta donnent
+
+    Phi(B,delta)>=c²||delta||²/(2mT).                   (IG.7)
+
+Les delta réalisables ont bien delta dans U. L’optimisation continue
+inf_(B dans P) Phi(B,delta) est un programme de c-optimal design sous
+contraintes linéaires, outil connu : Sagnol2011, théorème4.3, dans `literature/round16.md`.
+Le résultat nouveau candidat concerne son identification à l’écart entier,
+pas l’invention de l’énergie inverse ni de son optimisation conique.
+
+## 4. Théorème et conséquences
+
+**Théorème IG.1.** Pour chaque classe s mod P0, la limite existe et vaut
+
+    lim_(q→infini, q≡s mod P0) q³(M_q−lambda_q)
+       = C_s := min_(delta dans D_s) min_(B dans P) Phi(B,delta). (IG.8)
+
+Le minimum en B est pris pour la valeur étendue ; il est atteint,
+mais son réalisateur peut être déconnecté. IG.8 est une caractérisation
+variationnelle finie, pas une formule fermée élémentaire ni une
+classification des calendriers optimaux à q fini.
+
+Dans la classe s, les conditions de divisibilité GH sont constantes
+pour q assez grand, car les fractions des degrés de couche sont fixes.
+Si elles sont satisfaites, C_s=0 et GH est atteint exactement. Sinon
+
+    0<C_s<infini, M_q−lambda_q est équivalent à C_s/q³.  (IG.9)
+
+La positivité peut aussi être obtenue directement par la perturbation
+EL et la distance>=1/L d’au moins un degré GH à l’entier réalisé.
+Aucune connexité d’un minimiseur n’est exigée.
+
+Pour le succès robuste optimal s_q=M_q^(-T), dans une classe obstructive,
+
+    q⁴(1−s_q/lambda_q^(-T))→T C_s,
+    q^(T+4)(lambda_q^(-T)−s_q)→T C_s.                 (IG.10)
+
+Cela résout l’existence d’un coefficient principal dans chaque classe
+arithmétique, sans le calculer en forme fermée pour tous m,T,r.
+
+## 5. Minoration par Taylor : aucune hypothèse de connexité
+
+Soit une suite centrale équilibrée à profil delta FIXE et A_q/q→B.
+Alors B appartient à P. Au point p*_q, la valeur est lambda_q et le
+gradient résiduel vaut exactement
+
+    g_(q,v)=(1−z_q) z_q^(k−T sigma_v) delta_v/T,
+    q g_q→−c delta/T.                                 (IG.11)
+
+Pour chaque x dans U fixé, p*_q+x/q² est admissible pour q assez grand.
+La Hessienne, divisée par q, tend vers −m L_B/T² ; c’est la dérivée
+seconde du monôme moyenne géométrique au point uniforme. Les dérivées
+troisièmes sont O(q) sur un compact intérieur, car la masse est O(q).
+Taylor donne donc
+
+    q³[G_(A_q)(p*_q+x/q²)−lambda_q]
+       →−c delta·x/T−m x^t L_B x/(2T²).               (IG.12)
+
+La norme étant le maximum, prendre le supremum sur les x FIXÉS donne
+
+    liminf q³(nu(A_q)−lambda_q)>=Phi(B,delta).          (IG.13)
+
+Cela reste vrai si Phi vaut +infini. Il serait FAUX de transformer
+IG.13 en égalité pour toute limite déconnectée, même si delta annule
+son noyau. La note `integer_gap_variational_construction.md` contient un
+contre-exemple où la
+constante réelle est le double de Phi au point uniforme partagé.
+
+## 6. Récupération pour une limite connectée
+
+Supposer B positif sur toutes les cellules dominantes de B0. Son graphe
+est connexe dans les cas non triviaux considérés. Si A_q/q→B, il existe
+eta>0 tel que A_q contient au moins eta q copies de chacune de ces
+cellules pour q assez grand. Le défaut AM–GM global EC.14–18 donne
+
+    G_(A_q)(p)<=lambda_q+g_q·(p−p*_q)
+                         −gamma q||p−p*_q||².        (IG.14)
+
+Comme g_q=O(1/q), tout maximiseur satisfait ||p−p*_q||=O(q^-2).
+La borne est globale et couvre le bord des simplexes. Taylor IG.12 est
+alors uniforme sur les x=q²(p−p*_q) ainsi bornés. La Hessienne sur U
+est définie positive en signe opposé ; l’énergie a un maximiseur fini.
+On obtient
+
+    q³(nu(A_q)−lambda_q)→Phi(B,delta).                 (IG.15)
+
+Fixons un delta de D_s, avec son témoin A0 à q0, et B rationnel positif
+sur les cellules dominantes. Choisir un entier D multiple de P0 tel que
+DB soit entier. Écrire, pour tout q≡s mod P0 assez grand,
+
+    q−q0=jD+tP0, 0<=t<D/P0,
+    A_q=A0+tH+jDB.                                    (IG.16)
+
+Les degrés par couche sont exactement ceux demandés : les incréments
+ont degrés D u_v et P0 u_v dans la couche k, et leurs compléments dans
+la couche supérieure. Ainsi A_q est entier, non négatif, central,
+équilibré, de profil delta, et A_q=qB+O(1). IG.15 s’applique sur TOUTE
+la classe q≡s, pas seulement sur une sous-suite supplémentaire.
+Si h=0, la couche supérieure reste celle du témoin A0 ; aucun ajout
+artificiel de masse proportionnelle à q n’est effectué dans cette couche.
+
+## 7. Régularisation des faces et rationalisation
+
+B↦Phi(B,delta) est convexe et semi-continue inférieure, car c’est un
+supremum de fonctions affines continues de B. Elle atteint son minimum
+sur le polytope compact P. Dans les cas non triviaux conservés après §2, le minimum est fini
+grâce au point B0 connexe.
+Pour un B de valeur finie et 0<epsilon<1, poser
+
+    B_epsilon=(1−epsilon)B+epsilon B0.
+
+Alors L_(B_epsilon)>=(1−epsilon)L_B, donc, par IG.5 et un changement
+d’échelle du vecteur x,
+
+    Phi(B_epsilon,delta)<=Phi(B,delta)/(1−epsilon).    (IG.17)
+
+La semi-continuité inférieure donne l’autre sens à la limite ; l’énergie
+converge. Chaque B_epsilon a une courbure strictement positive sur U.
+Les points rationnels de P sont denses, par sa description rationnelle
+ou par combinaisons rationnelles de ses sommets rationnels. En restant
+près de B_epsilon, on conserve la positivité sur les cellules dominantes
+et la continuité de l’inverse sur U. Par conséquent,
+
+    inf_(B rationnel positif sur les cellules dominantes) Phi(B,delta)
+         = min_(B dans P) Phi(B,delta).               (IG.18)
+
+C’est ici que les faces déconnectées sont traitées : aucune formule
+locale exacte sur une face plate n’est utilisée. Pour chaque epsilon
+FIXE, IG.16 fournit la suite entière et IG.15 sa limite ; on prend
+ensuite l’infimum en epsilon. Aucun échange de limites non justifié.
+
+## 8. Passage des suites aux optima globaux
+
+ES et EL donnent, pour tous les minimiseurs éventuels, support central,
+marges équilibrées et un ensemble fini de profils delta. Les tenseurs
+A_q/q vivent dans un compact. Considérer une sous-suite dans une classe s,
+extraire un profil constant puis une limite B. Par IG.7, IG.13 et EC,
+
+    c²||delta||²/(2mT)<=liminf q³(M_q−lambda_q)<=C
+
+si la sous-suite est choisie pour sa limite d’écart. Les profils avec
+||delta||²>R de IG.2 ne peuvent donc apparaître une infinité de fois.
+Ils sont en nombre fini par EL ; ils disparaissent tous au-delà d’un seuil.
+Tout profil optimal restant appartient à D_s, et D_s est non vide.
+
+Pour toute sous-suite d’optima, on peut ainsi extraire un profil delta de
+D_s et une limite B. IG.13 donne la borne inférieure de IG.8, en
+particulier sur une sous-suite réalisant la limite inférieure globale.
+Inversement, pour tout delta dans D_s et tout B rationnel intérieur,
+IG.16–15 donnent des concurrents entiers dont la limite d’écart vaut
+Phi(B,delta). Prendre IG.18 puis le minimum sur la liste finie D_s
+donne la borne supérieure pour la limite supérieure globale. Elles
+coïncident : IG.8 est démontré.
+
+Si GH est atteint dans la classe, ses minimiseurs ont delta=0, donc ||delta||=0,
+et constituent un témoin de D_s ; C_s=0. Sinon aucun delta=0
+n’est réalisable. Chaque delta de D_s est dans (1/L)Z et non nul, donc
+IG.7 donne C_s>=c²/(2mT L²)>0. IG.10 suit de lambda_q/q→1 et du
+théorème des accroissements finis pour x^(-T).
+
+## 9. Portée scientifique
+
+La limite résulte de trois ingrédients distincts : stabilité entière ES,
+profils discrets EL, puis perturbation concave et réalisation périodique.
+L’énergie inverse, le c-optimal design et la périodicité de faisabilité
+linéaire sont des outils connus. L’audit primaire doit déterminer si
+leur combinaison et le théorème IG.8 ont des antécédents couvrants.
+Aucune nouveauté ou importance majeure n’est conclue ici.
+
+La formule admet des limites singulières et des optimiseurs multiples.
+Elle ne dit pas que chaque famille de tenseurs au même profil a le
+même écart ; les contre-exemples montrent le contraire. Ni un seuil
+structural minimal, ni une classification finie des calendriers à tout q,
+ni une formule scalaire universelle ne sont annoncés. Les constantes
+peuvent être calculées par des certificats supplémentaires, distincts
+à la fois de cette preuve analytique et d’une formalisation compilée.
+
+
+=== proofs/integer_gap_variational_construction.md ===
+
+# Écart entier : limite quadratique, réalisation et défaut au bord réductible
+
+10 octobre 2026. Boucle seize, base317b5de. Preuve analytique ; aucune
+formalisation compilée ni priorité établie. Cette note dépend de GH, EC
+et EL, distingue une minoration universelle d'une égalité sous connexité,
+et conserve un contre-exemple exact à l'extension naïve de cette égalité.
+Aucune expérience numérique n'est utilisée.
+
+## 1. Contrat et notations
+
+Le contrat robuste demeure : une préparation parmi n labels est lue une
+seule fois par UN encodeur E dans m états. UN transducteur commun à
+TOUTES les préparations et politiques adaptatives reçoit l'action avant
+l'émission, puis met à jour son état. L'interface est i+u modulo n, le
+temps est externe et les m états comptent toute mémoire persistante.
+Aucun registre de préparation, historique ou aléa persistant extérieur
+n'est fourni. La forme normale donne un tenseur entier de T partitions ;
+sa norme multilinéaire lT est nu(A), son succès optimisé nu(A)^(-T).
+
+Fixer m,T>=2, 0<r<m, l=m-r et n=mq+r. q tend vers l'infini avec ces
+paramètres fixés. Poser
+
+    alpha=r/m, k=floor(T alpha), beta=T alpha-k,
+    gamma=m(1-beta), a_0=r(k+1-T), b_0=r(T-k),
+    a_q=gamma q+a_0, b_q=m beta q+b_0,
+    c_0=T alpha(1-alpha),
+    V=T² alpha(1-alpha)-beta(1-beta), c=c_0/V.       (IV.1)
+
+Pour q assez grand, les deux couches GH sont k et k+1. EL établit V>0
+et q(z_q-1)->c>0, où z_q est le rapport des deux niveaux du maximiseur
+GH. Le point commun aux T simplexes en coordonnées probabilistes est
+
+    p*_(q,v)=z_q^(T sigma_v)/(l+r z_q^T),            (IV.2)
+
+où sigma_v vaut0 sur un sommet bas et1 sur un sommet haut. Il tend vers
+p0_v=1/m. La valeur GH est lambda_q. L'espace tangent est
+
+    U={h dans R^(mT) : sum_i h_(t,i)=0 pour chaque mode t}.
+
+Les degrés GH de couche k sont affines en q :
+
+    d*_(q,L)=(T-k)a_q/(Tl), d*_(q,R)=k a_q/(Tr),
+    b_L=(T-k)gamma/(Tl),    b_R=k gamma/(Tr).         (IV.3)
+
+Soit P le polytope des tenseurs réels B>=0, sur les cellules des couches
+k,k+1, dont les degrés de couche k valent b_L ou b_R selon le sommet,
+et ceux de couche k+1 valent1-b_L ou1-b_R. Toutes les marges totales de
+B valent1 et sa masse vaut m. Si beta=0, la couche k+1 de B est nulle.
+Le tenseur B0 uniforme dans chaque couche, de masses gamma et m beta,
+est un point rationnel de l'intérieur relatif de P.
+
+Considérer une suite centrale équilibrée A_q, entière ou réelle, avec
+marges q/q+1, de masses a_q,b_q, telle que
+
+    degree_k(A_q,v)-d*_(q,v)=delta_v,
+    delta indépendant de q,       A_q/q -> B.       (IV.4)
+
+Alors B appartient à P. Dans chaque mode, sum_i delta_(t,i)=0 ; donc
+delta appartient à U. Aucune connexité ni proximité entrée par entrée
+de A_q avec le tenseur GH uniforme n'est supposée.
+
+## 2. Hessienne et fonction variationnelle
+
+Définir le laplacien L_B par sa forme quadratique
+
+    h^t L_B h=sum_e B_e sum_(v<w dans e)(h_v-h_w)^2,
+    H_B=(m/T²)L_B.                                  (IV.5)
+
+Les sommets sont les couples (mode,état). Le graphe de cooccurrence
+relie deux sommets lorsqu'une cellule positive de B les contient.
+Le noyau de L_B est l'espace des vecteurs constants sur chaque composante
+connexe. Tous les sommets ont degré tensoriel1, donc aucun n'est isolé.
+
+L_B préserve U. Sa diagonale vaut T-1 ; en sommant une ligne de blocs
+sur les états d'un mode, la contribution d'un autre mode est la somme
+des coordonnées de h dans cet autre mode, puisque la somme correspondante
+d'une marge à deux indices de B vaut1. Ces sommes s'annulent sur U.
+
+Dans toute composante, le nombre d'états appartenant à un mode est
+indépendant du mode : chacun de ces nombres égale la masse des cellules
+de B dans cette composante, car les degrés valent1. Ainsi, si le graphe
+a plusieurs composantes, U contient une direction non nulle constante
+par composante. H_B est donc définie positive sur U si et seulement si
+le graphe de B est connexe.
+
+Poser, dans [0,+infini],
+
+    Phi(B,delta)=sup_(h dans U) {
+       -(c/T) delta dot h -(1/2) h^t H_B h }.        (IV.6)
+
+Si delta n'est pas orthogonal au noyau de H_B dans U, alors Phi=+infini.
+Sinon, avec l'inverse de Moore–Penrose de H_B restreinte à U,
+
+    Phi(B,delta)=c²/(2T²) delta^t (H_B|U)^+ delta.   (IV.7)
+
+Cette écriture peut être remplacée par la résolution du système linéaire
+sur l'orthogonal du noyau ; elle n'utilise pas un calcul flottant.
+L'orthogonalité équivaut à sum_(v dans C)delta_v=0 dans chaque composante
+C. Les directions constantes par composante dans U satisfont en effet
+une seule contrainte pondérée par les nombres d'états des composantes,
+et sum_v delta_v=0.
+
+## 3. Liminf universel, y compris Hessienne dégénérée
+
+**Lemme IV.1.** Toute suite satisfaisant IV.4 vérifie
+
+    liminf_q q³[nu(A_q)-lambda_q] >= Phi(B,delta).   (IV.8)
+
+Si le second membre est infini, le premier est infini également.
+Aucune connexité de B ou de A_q n'est requise.
+
+Écrire G_A(p)=sum_e A_e prod_(v dans e) p_v^(1/T). Les masses de couche
+donnent G_(A_q)(p*_q)=lambda_q. EC.12 et EL.14 donnent exactement
+
+    grad G_(A_q)(p*_q)=(lambda_q/T)1+g_q,
+    (g_q)_v=(1-z_q) z_q^(k-T sigma_v)delta_v/T,
+    q g_q -> -(c/T)delta.                           (IV.9)
+
+Au point uniforme p0, le Hessien négatif de G_B est H_B : la dérivée
+seconde d'un monôme est -m/T² sum_(v<w dans e)(h_v-h_w)^2.
+Par linéarité dans les coefficients et IV.4,
+
+    -(1/q) Hess G_(A_q)(p*_q) -> H_B.               (IV.10)
+
+Pour chaque h fixé dans U, p*_q+h/q² appartient aux simplexes pour q
+assez grand. Taylor sur un compact intérieur fournit
+
+    q³[G_(A_q)(p*_q+h/q²)-lambda_q]
+      -> -(c/T)delta dot h -(1/2)h^t H_B h.          (IV.11)
+
+Le reste est uniforme pour h dans un compact : les dérivées troisièmes
+de chaque monôme y sont bornées et la masse totale des coefficients
+est O(q). Le reste, après multiplication par q³, est donc O(q^-2).
+Prendre le liminf du maximum, puis le supremum sur chaque h fixé,
+prouve IV.8, même si ce supremum est infini.
+
+## 4. Égalité lorsque la limite est connexe
+
+**Lemme IV.2.** Si le graphe de B est connexe, alors
+
+    q³[nu(A_q)-lambda_q] -> Phi(B,delta).            (IV.12)
+
+La convergence A_q/q->B suffit ; A_q=qB+O(1) n'est pas nécessaire.
+Tout maximiseur p_q vérifie
+
+    p_q-p*_q=O(q^-2),
+    q²(p_q-p*_q) -> -(c/T)(H_B|U)^(-1)delta.        (IV.13)
+
+Preuve. Sur chaque cellule positive de B, A_q contient au moins epsilon q
+copies réelles, pour un epsilon>0 et q assez grand. Les autres cellules
+sont non négatives. Les inégalités AM–GM quantitatives EC.14–17 appliquées
+au support de B et aux rapports p/p*_q donnent un kappa>0 tel que
+
+    G_(A_q)(p*_q)+grad G_(A_q)(p*_q) dot (p-p*_q)
+       -G_(A_q)(p) >= kappa q ||p-p*_q||².           (IV.14)
+
+Cette estimation est GLOBALE sur les simplexes ; elle ne postule pas
+qu'un maximiseur est intérieur. Avec g_q=O(q^-1) et G(p_q)>=G(p*_q),
+
+    kappa q ||p_q-p*_q||² <= ||g_q|| ||p_q-p*_q||,
+
+d'où la première assertion IV.13. L'expansion IV.11 est uniforme sur
+l'ensemble borné des déplacements obtenus. La forme quadratique limite
+est strictement concave sur U, avec maximiseur unique indiqué dans
+IV.13. Ses valeurs maximales convergent vers IV.6, ce qui prouve
+IV.12 et la seconde assertion IV.13.
+
+## 5. Réalisation entière à profil delta fixé
+
+Le profil delta n'est pas supposé réalisable simplement parce qu'il
+satisfait des identités linéaires. On demande explicitement une graine
+entière A0, au paramètre q0 dans le régime stabilisé, ayant les marges,
+le support et le profil IV.4.
+
+Choisir P0>=1 entier tel que H=P0 B0 soit entier entrée par entrée.
+C'est possible puisque B0 est rationnel. Par exemple,
+
+    P0=lcm(M_k,M_(k+1)),
+    M_j=binom(T,j)r^j l^(T-j),                       (IV.15)
+
+convient : gamma et m beta sont des entiers. H a chaque marge totale
+P0 et chaque degré de couche k égal à P0 b_v. La suite A0+jH réalise
+donc le même delta pour tous q=q0+jP0.
+
+**Lemme IV.3.** Pour tout B rationnel de P, il existe une suite entière
+sur TOUS les q>=q0 de la classe q0 modulo P0, ayant le même profil delta,
+et telle que A_q=qB+O(1).
+
+Choisir un multiple D de P0 tel que DB soit entier. Écrire
+
+    q-q0=jD+tP0,  j>=0, 0<=t<D/P0,
+    A_q=A0+jDB+tH.                                  (IV.16)
+
+La non-négativité et l'intégralité sont immédiates. Les degrés et marges
+augmentent exactement de (q-q0)b_v et q-q0, donc delta est conservé
+dans chaque sommet sans arrondi des contraintes. Enfin
+
+    A_q-qB=A0-q0B+tP0(B0-B)
+
+est borné, car t parcourt un ensemble fini. Si beta=0, la couche
+supérieure de B et B0 est nulle ; celle de la graine est conservée,
+ce qui traite sa masse constante sans supposer sa positivité à l'ordre q.
+Si B est connexe, IV.12 donne la constante exacte de cette réalisation.
+
+## 6. Approche de l'infimum par les limites connexes
+
+Hors du cas T=2,r=m/2, le support de B0 est connexe, par EC/EL.
+Pour B dans P et 0<epsilon<1, poser B_epsilon=(1-epsilon)B+epsilon B0.
+Le support est connexe et H_(B_epsilon)>=(1-epsilon)H_B. Par IV.6
+et changement d'échelle de h,
+
+    Phi(B_epsilon,delta)<=Phi(B,delta)/(1-epsilon)   (IV.17)
+
+lorsque Phi(B,delta) est fini. Phi est semi-continue inférieure en B,
+comme supremum de fonctions affines continues. Donc
+Phi(B_epsilon,delta)->Phi(B,delta), avec aussi l'interprétation étendue
+lorsque la dernière valeur est infinie.
+
+Sur les points connexes, l'inverse de H_B sur U est continu. Le polytope
+P étant rationnel avec un point rationnel dans son intérieur relatif,
+ses points rationnels de l'intérieur relatif y sont denses. Chaque
+B_epsilon peut donc être approché par ces points sans changer sa
+valeur Phi à la limite. Ainsi
+
+    inf_(B dans P) Phi(B,delta)
+      =inf_(B rationnel, intérieur relatif de P) Phi(B,delta). (IV.18)
+
+Chaque point du second ensemble est réalisable dans toute classe
+possédant une graine, par IV.16, avec limite exacte IV.12. Aucune égalité
+au bord dégénéré n'est nécessaire pour cette conclusion d'infimum.
+Dans le cas excepté T=2,r=m/2, GH est exactement entier pour tout q ;
+le profil delta=0 suffit pour l'optimum global, dont l'écart est nul.
+On ne déduit pas IV.18 avec « connexe » pour les autres profils de cette
+branche exceptionnelle.
+
+## 7. Contre-exemple entier à l'égalité naïve au bord
+
+L'implication « delta orthogonal au noyau => égalité dans IV.8 » est
+FAUSSE. Le contre-exemple suivant a une limite réductible et un Phi fini,
+mais sa vraie constante est strictement supérieure.
+
+Prendre m=2,T=3,r=1 et q=3t+1, t>=1. Un calendrier binaire est décrit
+par les trois multiplicités a_i des cellules ayant un seul indice haut ;
+la cellule complémentaire reçoit a_i+1. Si sum_i a_i=q-1, toutes les
+marges sont q/q+1. Définir deux composantes :
+
+    A^(1) : a=(t,t,t),
+    A^(2) : a=(t+1,t-1,t).                           (IV.19)
+
+A^(1) a les degrés GH exacts et nu(A^(1))=lambda_q. Les deux tenseurs
+divisés par q convergent vers B2, qui vaut1/3 dans les six cellules
+centrales. Ce support est connexe. Pour A^(2), avec eta=(1,-1,0),
+
+    delta_(i,low)=-eta_i, delta_(i,high)=eta_i,
+    ||delta||²=4.
+
+Ici c=3/8. Les marges à deux indices de B2 valent1/3 pour00 et11,
+2/3 pour01 et10. Comme sum_i eta_i=0, on a
+
+    L_(B2)delta=(5/3)delta,
+    H_(B2)delta=(10/27)delta.
+
+Le lemme IV.2 donne donc
+
+    q³[nu(A^(2))-lambda_q] ->
+      (1/2)(1/8)² *4/(10/27)=27/320.               (IV.20)
+
+Former la somme directe A=A^(1) directsum A^(2), de format4^3, avec
+deux états bas et deux hauts dans chaque mode. Les composantes utilisent
+respectivement les états (bas0,haut2) et (bas1,haut3). Alors m=4,r=2,
+n=4q+2, toutes les marges sont q/q+1. La valeur GH à quatre états est
+exactement la même lambda_q : les masses de couches et le dénominateur
+de son quotient sont tous doublés.
+
+Pour une somme directe de formes non négatives sur les sphères lT,
+
+    nu(A)=max(nu(A^(1)),nu(A^(2))).                 (IV.21)
+
+Appliquer la norme de chaque composante, puis Hölder aux normes
+partielles des T arguments, donne cette majoration ; concentrer tous
+les arguments sur la meilleure composante donne l'égalité. Par GH et
+IV.20, la vraie limite de q³[nu(A)-lambda_q] est donc27/320.
+
+En revanche, pour B=B2 directsum B2, la Hessienne globale vaut(4/9)L_B,
+soit le double de la Hessienne binaire sur chaque composante. Le profil
+est nul dans la première et vaut delta dans la seconde. Il est
+orthogonal au noyau : sa somme dans chaque composante est nulle.
+L'optimisation IV.6 donne alors
+
+    Phi(B,0 directsum delta)=27/640 <27/320.         (IV.22)
+
+La direction optimale binaire utilisée ci-dessus est déjà tangente
+séparément dans chaque composante ; les directions constantes par
+composante sont sans effet sur cette valeur. Au point uniforme global,
+le calcul local moyenne les contributions, tandis que la norme peut
+allouer toute sa masse à la composante la plus défavorable. Cela réfute
+l'égalité naïve même avec entrées entières, profil fixé et orthogonalité
+au noyau. Ni le liminf IV.8 ni l'infimum global IV.18 ne sont réfutés.
+
+## 8. Portée
+
+Les résultats établis sont : un liminf quadratique universel ; une
+limite exacte pour toute limite connexe ; une réalisation entière à
+profil fixé, conditionnelle à une graine ; et l'approche de l'infimum
+par des points rationnels connexes hors de l'exception exacte identifiée.
+La liste admissible des profils, son optimisation globale et une formule
+exacte sur chaque face réductible demandent des arguments distincts.
+Le contre-exemple IV.22 est conservé comme limite explicite de la méthode,
+sans hypothèse cachée de connexité.
+
+
+
+=== proofs/integer_gap_limit_review.md ===
+
+# Revue indépendante de la limite de l'écart entier
+
+10 octobre 2026, boucle seize, base `317b5de`. Relecture analytique
+intégrale de `integer_gap_limit.md`, sections 1–9, et de la note
+indépendante `integer_gap_variational_construction.md`. Aucun calcul
+lourd, solveur flottant ou test fini n'a servi à valider les passages
+asymptotiques. Cette revue ne constitue ni une formalisation compilée,
+ni une évaluation de priorité scientifique.
+
+## 1. Versions examinées et résultat de la revue
+
+Empreintes SHA256 relevées après lecture :
+
+```text
+integer_gap_limit.md
+6f5285376742ac6af55110a65520ba014f4c231b216da6a451acd91d7af51a3c
+integer_gap_variational_construction.md
+661b67dc28c873e5e1c2c5a7ba6b490876a5003f5c344ab64877b558e3063974
+eventual_integer_structure.md
+dccf42f7ffccd7989fcb3f3978140095c8b76b5665980374a85f9b8bf1115be3
+eventual_layer_construction.md
+abf29b92d32c6bf8bce1a9087f2281982d40fa8857aca4ea581a781aa2ed145e
+eventual_layer_counterexamples.md
+adf2333462304a0123efa4d1efc129bcc7421e7ca98e9cabdd0dbaf196d97276
+../literature/round16.md
+cde041fdc8ec04c1a9fabd4b7f8587b3a822a5680cd4f107171790ef6930f3f8
+```
+
+Aucun défaut dans l'argument mathématique d'IG.8 n'a été identifié.
+Deux précisions de rédaction ont été signalées à l'auteur :
+
+- §8, « ses minimiseurs ont delta=0, de norme nulle » : c'est la
+  norme du **profil** qui est nulle, et non la norme du tenseur ;
+- §2, expliciter que, pour `T=2,r=m/2`, `0` appartient à chaque
+  `D_s` et `Phi(B,0)=0`. Cette branche se conclut directement ;
+  l'argument de connexité de B0 en §7 ne la concerne pas.
+
+Ces points n'invalident pas la preuve : la branche exacte est déjà
+écartée explicitement lorsque la connexité devient nécessaire.
+Les développements ci-dessous justifient la conclusion de la revue.
+
+Complément de la même session : les deux précisions ont été relues
+dans la version d'IG d'empreinte
+`95a199392699da3898544730943ca6856452346bd570f8bd2d359bfc87e4b369`.
+Le texte attribue aussi explicitement le programme continu au
+théorème4.3 de Sagnol et renvoie à la note IV pour le contre-exemple.
+Ces modifications résolvent les deux remarques ; aucun défaut
+restant n'a été identifié. L'empreinte de la première version est
+conservée ci-dessus pour tracer la portée de la relecture initiale.
+
+## 2. Paramètres, couches et profils
+
+La formule `h=Tr-km` donne `0<=h<m`. Les masses stabilisées sont
+
+```text
+a=(m-h)q+r(k+1-T), b=hq+r(T-k), a+b=mq+r.
+```
+
+Le seuil `q>=2mT` employé pour les graines est suffisant pour la
+stabilisation du plancher GH, par EC.4. La masse de la couche haute
+reste constante lorsque h=0 ; aucun passage ne lui attribue alors
+une masse proportionnelle à q.
+
+Pour toute table centrale équilibrée, chaque mode possède exactement
+a incidences dans la couche k. Les degrés GH y ont la même somme,
+donc `sum_i delta_(t,i)=0`. C'est cette identité qui place le profil
+dans l'espace tangent U. Les choix des r états hauts peuvent être
+orientés de façon fixe, par permutation des états dans chaque mode,
+sans changer la norme ou les marges. ES justifie cette orientation
+pour tous les minimiseurs éventuels.
+
+Les contraintes définissant le polytope P gardent les degrés de
+chaque couche, pas seulement les marges totales. Elles sont bien
+la limite des contraintes à profil centré fixe. P est non vide
+(B0), fermé, borné par sa masse m, et rationnel. Si h=0, sa couche
+k+1 est nécessairement nulle, en accord avec la masse bornée b(q).
+
+## 3. Période et récupération entière
+
+La formule IG.1 est exactement la condition d'intégralité des deux
+valeurs constantes de `P0 B0`. Puisque les degrés de cette table
+sont entiers, `P0 u_v` est entier pour chaque sommet. Les parties
+fractionnaires de `d*_v(q)` sont donc constantes modulo P0.
+
+Une graine ne suppose ni saturation d'un semi-groupe ni arrondi
+préservant automatiquement les contraintes. Son existence est une
+condition explicite de D_s. Ajouter `H=P0 B0` conserve le profil et
+augmente chaque marge de P0. Toutes les contraintes sont homogènes
+pour cet incrément, y compris les deux familles de degrés de couche.
+
+Pour un B rationnel de P et D multiple de P0 avec DB entier,
+chaque entier `q>=q0` dans la classe possède l'écriture
+
+```text
+q-q0=jD+tP0, j>=0, 0<=t<D/P0.
+```
+
+La table `A0+tH+jDB` est non négative, entière et a exactement les
+degrés voulus. L'identité
+
+```text
+A_q-qB=A0-q0B+tP0(B0-B)
+```
+
+donne une proximité bornée sur **toute** la classe. Le paramètre t
+reste dans un ensemble fini. Lorsque h=0, la couche supérieure
+provient entièrement de la graine : ce cas est également exact.
+La constante de proximité peut dépendre de B, D et de la graine ;
+aucune uniformité superflue n'est utilisée ensuite.
+
+## 4. Laplacien et facteurs de normalisation
+
+Pour une cellule e de T sommets,
+
+```text
+sum_(v<w dans e)(x_v-x_w)^2
+ = T sum_(v dans e)x_v^2-(sum_(v dans e)x_v)^2.
+```
+
+Les degrés de B valent1 ; sommer donne IG.4. Si
+`s_t=sum_i x_(t,i)`, la somme des coordonnées de `L_B x` dans le
+mode t est `T s_t-sum_j s_j`. L'opérateur préserve donc U.
+
+Au point uniforme, le monôme vaut1/m. Sa dérivée seconde dans la
+direction x est
+
+```text
+-m/T^2 sum_(v<w dans e)(x_v-x_w)^2.
+```
+
+Cela confirme le coefficient de la Hessienne, et non seulement
+son signe. Le gradient exact EC.12 donne `q g_q -> -c delta/T`.
+L'optimisation de la quadratique sur l'image de `L_B|U` donne
+
+```text
+Phi=c^2/(2m) delta^t (L_B|U)^dagger delta.
+```
+
+Si delta n'est pas orthogonal au noyau, une direction du noyau
+rend le supremum infini. Le pseudoinverse seul ne représente donc
+pas la définition dans ce cas. Avec `L_B<=T I`, optimiser dans la
+direction delta donne précisément
+`Phi>=c^2 ||delta||^2/(2mT)`, facteur utilisé dans IG.2 et IG.7.
+
+## 5. Liminf et égalité sous connexité
+
+Pour x fixé, `p*_q+x/q^2` est admissible dès que q est assez grand.
+Sur un compact intérieur, toutes les dérivées d'ordre trois d'un
+monôme sont bornées, et la masse de A_q est O(q). Le reste de Taylor,
+après multiplication par q^3, est donc `O(q^-2)` pour x borné.
+La convergence `A_q/q -> B` suffit pour la Hessienne normalisée ;
+une vitesse de convergence des coefficients n'est pas nécessaire.
+
+Prendre le liminf du maximum, puis le supremum sur les directions
+fixées, est légitime même si Phi est infinie. Cela prouve IG.13
+sans hypothèse de connexité et sans échange du maximum avec la
+limite d'une famille de directions non bornée.
+
+Pour une limite positive sur le support connexe de B0, chaque
+cellule de ce support apporte au moins `eta q` exemplaires dans
+A_q. Les défauts AM–GM des autres cellules sont non négatifs.
+EC.14–17 donne donc une coercivité **globale**, bord compris.
+Comparer un maximiseur à p*_q impose un déplacement O(q^-2).
+Taylor est alors uniforme sur tous ces maximiseurs et sa limite
+quadratique possède une Hessienne strictement négative sur U.
+La borne supérieure par Phi et le liminf précédent coïncident.
+
+La note IV prouve plus généralement ce passage pour tout B connexe,
+ce qui est compatible avec l'hypothèse suffisante employée dans IG.
+Le cas `T=2,r=m/2` est exactement GH ; sa preuve ne requiert pas
+de coercivité sur le support dominant déconnecté.
+
+## 6. Faces singulières et rationalisation
+
+La définition de Phi comme supremum d'affines continues en B
+donne convexité et semi-continuité inférieure. La compacité de P
+donne l'atteinte du minimum ; dans la branche non exceptionnelle,
+B0 rend sa valeur finie pour tout profil de D_s.
+
+L'ordre `L_((1-eps)B+eps B0)>=(1-eps)L_B` donne bien IG.17,
+en changeant l'échelle de la variable d'optimisation. Pour Phi
+finie, cette borne et la semi-continuité inférieure font converger
+les valeurs régularisées vers Phi. La positivité sur le support
+de B0 est préservée par une approximation rationnelle assez proche,
+et l'inverse restreint à U est continu à chacun de ces points.
+
+On fixe d'abord la régularisation et l'approximation rationnelle,
+puis on applique la récupération entière à ce B fixé. Leur infimum
+donne ensuite la borne globale. Il n'est pas nécessaire de choisir
+des paramètres tendant vers zéro à une vitesse uniforme en q.
+La preuve ne suppose donc aucune continuité du pseudoinverse au
+bord ni égalité locale sur toutes les faces singulières.
+
+Le contre-exemple IV.19–22 a aussi été vérifié algébriquement :
+dans la composante binaire, `L delta=(5/3)delta`,
+`||delta||^2=4` et `c=3/8`, d'où27/320. La somme directe à quatre
+états double le facteur de Hessienne au point uniforme global,
+d'où Phi=27/640, tandis que la norme de la somme directe prend
+le maximum des normes des composantes. Ce calcul confirme que
+la prudence sur les faces n'est pas seulement formelle.
+
+## 7. Finitude, limite globale et classes obstructives
+
+EL fournit d'abord une liste finie, indépendante de q, de profils
+de **tous** les minimiseurs éventuels. Elle évite la circularité
+qui consisterait à supposer d'emblée la borne explicite IG.2.
+Sur une sous-suite de profil fixe et de coefficients normalisés
+convergents, EC et IG.13 donnent
+
+```text
+c^2 ||delta||^2/(2mT) <= C.
+```
+
+Les profils dont le carré de la norme dépasse
+`R=2mT(C+1)/c^2` ne peuvent donc revenir infiniment. Comme leur
+nombre est déjà fini, tous disparaissent après un seuil commun.
+Un minimiseur restant est lui-même une graine admissible ; cela
+prouve la non-vacuité de D_s dans chaque classe.
+
+Le liminf global vient d'une sous-suite réalisant ce liminf, puis
+de l'extraction d'un profil constant et d'un B. Le limsup global
+est majoré par chaque suite de récupération sur la classe entière.
+L'infimum en B, puis le minimum sur D_s, réunissent ces deux bornes.
+Les profils supplémentaires de D_s, même s'ils ne sont jamais
+optimaux à q fini, ne faussent pas la majoration : chacun possède
+sa propre récupération effective.
+
+Les degrés GH ont dénominateur divisant L. Dans une classe où
+les divisibilités échouent, delta=0 n'a aucune graine, par les cas
+d'égalité GH. Tout delta admissible est alors non nul dans le
+réseau `(1/L)Z`, d'où la borne positive
+`c^2/(2mT L^2)`. Dans la branche exacte `T=2,r=m/2`, les degrés
+GH sont entiers pour chaque q et fournissent delta=0 dans chaque
+classe ; le minimum IG.8 vaut donc0 directement.
+
+Enfin `lambda_q/q -> 1` et `M_q-lambda_q ~ C_s/q^3`
+donnent par la dérivée de `x^(-T)` les deux limites IG.10, avec
+le même facteur `T C_s`. Ces conclusions concernent le succès
+optimisé et non les probabilités de poids rationnels arbitraires.
+
+## 8. Attribution et portée
+
+L'audit `../literature/round16.md` identifie précisément la
+faisabilité périodique comme conséquence de Ginsburg–Spanier1966,
+et le programme continu à profil fixé comme un c-optimal design
+contraint couvert par Sagnol2011, §4.2, théorème4.3. L'énergie
+inverse, les cas singuliers sous condition d'image et sa
+formulation conique sont donc attribués à des outils existants.
+
+La présente revue contrôle l'assemblage reliant cette énergie à
+la limite entière dans IG.8, conditionnellement aux théorèmes
+GH, EC, ES et EL déjà relus. Elle ne calcule pas toutes les
+constantes en forme fermée, ne classe pas tous les minimiseurs
+finis et n'étend pas le résultat à T croissant. Le corpus primaire
+lu ne tranche pas la priorité de cet assemblage ; aucune
+nouveauté ou importance majeure n'est établie par cette revue.
+
+
+=== formal/degree_six/DegreeSix/GeneralTensorGHStabilization.lean ===
+
+import DegreeSix.GeneralTensorGHFiniteMasses
+
+set_option autoImplicit false
+noncomputable section
+set_option maxHeartbeats 4000000
+
+namespace DegreeSix.GeneralTensor
+open DegreeSix.GeneralPopulation.IG
+
+/-- Above the fixed-format threshold, the finite GH layer index agrees
+with floor(T*r/m), including when T*r/m is itself an integer. -/
+theorem finite_gh_index_stabilizes {m T r q : ℕ}
+    (hm : 2 ≤ m) (hT : 2 ≤ T) (hr : 0 < r) (hrm : r < m)
+    (hq : 2*m*T ≤ q) :
+    finiteGHK m T r q = layerIndex m T r := by
+  let k := layerIndex m T r
+  let h := layerRemainder m T r
+  have hm0 : 0 < m := by omega
+  have hT0 : 0 < T := by omega
+  have hk : k < T := layer_index_lt hm0 hT0 hrm
+  have hh : h < m := layer_remainder_lt hm0
+  have hdiv : T*r=k*m+h := layer_division m T r
+  have hsub : (T-k)+k=T := Nat.sub_add_cancel hk.le
+  have hid : T*(r*(q+1)) = k*(m*q+r)+h*q+r*(T-k) := by
+    nlinarith [congrArg (fun v : ℕ => v*(q+1)) hdiv,
+      congrArg (fun v : ℕ => r*v) hsub]
+  have hlow : k*(m*q+r) ≤ T*(r*(q+1)) := by omega
+  have hrt : r*(T-k) ≤ m*T := by
+    exact le_trans (Nat.mul_le_mul_left r (Nat.sub_le T k))
+      (Nat.mul_le_mul_right T hrm.le)
+  have hmq : (h+1)*q ≤ m*q := Nat.mul_le_mul_right q (by omega)
+  have hqmt : m*T ≤ q := by nlinarith [Nat.zero_le (m*T)]
+  have hhigh : T*(r*(q+1)) < (k+1)*(m*q+r) := by
+    nlinarith [hid]
+  exact Nat.div_eq_of_lt_le hlow hhigh
+
+/-- Exact finite incidence decomposition before taking the quotient. -/
+theorem finite_gh_stable_incidence_decomposition {m T r : ℕ}
+    (hm : 0 < m) (hT : 0 < T) (hrm : r < m) (q : ℕ) :
+    T*(r*(q+1)) = layerIndex m T r*(m*q+r) +
+      layerRemainder m T r*q+r*(T-layerIndex m T r) := by
+  have hk := layer_index_lt hm hT hrm
+  have hd := layer_division m T r
+  have hs := Nat.sub_add_cancel hk.le
+  nlinarith [congrArg (fun v : ℕ => v*(q+1)) hd,
+    congrArg (fun v : ℕ => r*v) hs]
+
+/-- The upper mass is affine in q after index stabilization. A zero
+remainder gives a bounded, nonzero upper layer rather than a vanished one. -/
+theorem finite_gh_upper_mass_stabilizes {m T r q : ℕ}
+    (hm : 2 ≤ m) (hT : 2 ≤ T) (hr : 0 < r) (hrm : r < m)
+    (hq : 2*m*T ≤ q) :
+    finiteGHB m T r q = layerRemainder m T r*q+r*(T-layerIndex m T r) := by
+  have hk := finite_gh_index_stabilizes hm hT hr hrm hq
+  have hd : finiteGHK m T r q*finiteGHN m r q+finiteGHB m T r q =
+      T*finiteGHH r q := by
+    simpa only [finiteGHK, finiteGHB, Nat.mul_comm] using
+      (Nat.div_add_mod (T*finiteGHH r q) (finiteGHN m r q))
+  rw [hk] at hd
+  have he := finite_gh_stable_incidence_decomposition
+    (by omega : 0 < m) (by omega : 0 < T) hrm q
+  change layerIndex m T r*(m*q+r)+finiteGHB m T r q=T*(r*(q+1)) at hd
+  omega
+
+/-- The dominant lower layer has mass at least q/2. -/
+theorem finite_gh_lower_mass_ge_half_q {m T r q : ℕ}
+    (hm : 2 ≤ m) (hT : 2 ≤ T) (hr : 0 < r) (hrm : r < m)
+    (hq : 2*m*T ≤ q) : q ≤ 2*finiteGHA m T r q := by
+  have hq0 : 0 < q := by nlinarith
+  have hs := finite_gh_mass_sum (T := T) (r := r) (by omega : 0 < m) hq0
+  change finiteGHA m T r q+finiteGHB m T r q=m*q+r at hs
+  have hb := finite_gh_upper_mass_stabilizes hm hT hr hrm hq
+  have hh : layerRemainder m T r+1 ≤ m :=
+    Nat.succ_le_of_lt (layer_remainder_lt (by omega : 0 < m))
+  have hprod := Nat.mul_le_mul_right q hh
+  have hcost : r*(T-layerIndex m T r) ≤ m*T :=
+    le_trans (Nat.mul_le_mul_left r (Nat.sub_le T _))
+      (Nat.mul_le_mul_right T hrm.le)
+  nlinarith
+
+/-- If the limiting fractional layer weight is nonzero, the upper layer
+also has mass at least q. -/
+theorem finite_gh_upper_mass_ge_q {m T r q : ℕ}
+    (hm : 2 ≤ m) (hT : 2 ≤ T) (hr : 0 < r) (hrm : r < m)
+    (hq : 2*m*T ≤ q) (hh : 0 < layerRemainder m T r) :
+    q ≤ finiteGHB m T r q := by
+  rw [finite_gh_upper_mass_stabilizes hm hT hr hrm hq]
+  have hp := Nat.mul_le_mul_right q (Nat.succ_le_of_lt hh)
+  simpa only [Nat.one_mul] using
+    (le_trans hp (Nat.le_add_right (layerRemainder m T r*q)
+      (r*(T-layerIndex m T r))))
+
+end DegreeSix.GeneralTensor
+
+
+=== formal/degree_six/DegreeSix/GeneralTensorGHRootEstimates.lean ===
+
+import DegreeSix.GeneralTensorGHMinimizers
+import DegreeSix.GeneralTensorGHBounds
+
+set_option autoImplicit false
+noncomputable section
+set_option maxHeartbeats 4000000
+
+namespace DegreeSix.GeneralTensor
+
+/-- The two coordinate stationarity identities obtained directly from GH.4.
+They remain valid at the empty upper layer and at the endpoint indices. -/
+private theorem gh_root_coordinate_identities
+    (T k l r a b : ℕ) (z : ℝ) (hl : 0 < l) (hr : 0 < r)
+    (hz : 0 < z)
+    (hroot : ghStationarity T k l r a b z = 0) :
+    let L : ℝ := ((T : ℝ) - (k : ℝ)) * (a : ℝ) +
+      ((T : ℝ) - (k : ℝ) - 1) * (b : ℝ) * z
+    let H : ℝ := (k : ℝ) * (a : ℝ) + ((k : ℝ) + 1) * (b : ℝ) * z
+    let R : ℝ := ((a : ℝ) * z ^ k + (b : ℝ) * z ^ (k + 1)) /
+      ((l : ℝ) + (r : ℝ) * z ^ T)
+    (T : ℝ) * (l : ℝ) * R = z ^ k * L ∧
+      (T : ℝ) * (r : ℝ) * z ^ T * R = z ^ k * H := by
+  dsimp
+  have hl0 : (0 : ℝ) < (l : ℝ) := by exact_mod_cast hl
+  have hr0 : (0 : ℝ) < (r : ℝ) := by exact_mod_cast hr
+  have hD : (0 : ℝ) < (l : ℝ) + (r : ℝ) * z ^ T := by positivity
+  have hpow : z ^ (k + 1) = z ^ k * z := pow_succ z k
+  have hs : (l : ℝ) * ((k : ℝ) * (a : ℝ) +
+      ((k : ℝ) + 1) * (b : ℝ) * z) =
+      (r : ℝ) * z ^ T *
+        (((T : ℝ) - (k : ℝ)) * (a : ℝ) +
+          ((T : ℝ) - (k : ℝ) - 1) * (b : ℝ) * z) := by
+    simpa only [ghStationarity, sub_eq_zero] using hroot
+  constructor
+  · rw [hpow]
+    field_simp [ne_of_gt hD]
+    nlinarith [congrArg (fun v : ℝ => z ^ k * v) hs]
+  · rw [hpow]
+    field_simp [ne_of_gt hD]
+    nlinarith [congrArg (fun v : ℝ => z ^ k * v) hs]
+
+/-- Exact incidence identities in the two complementary row groups. -/
+theorem finite_gh_incidence_sums {m T r q : ℕ}
+    (hm : 0 < m) (hq : 0 < q) (hrm : r < m) :
+    let k := finiteGHK m T r q
+    let a := finiteGHA m T r q
+    let b := finiteGHB m T r q
+    (((T : ℝ) - (k : ℝ)) * (a : ℝ) +
+      ((T : ℝ) - (k : ℝ) - 1) * (b : ℝ)) =
+        (T : ℝ) * ((m - r : ℕ) : ℝ) * (q : ℝ) ∧
+    ((k : ℝ) * (a : ℝ) + ((k : ℝ) + 1) * (b : ℝ)) =
+        (T : ℝ) * (r : ℝ) * ((q : ℝ) + 1) := by
+  dsimp
+  have hab : (finiteGHA m T r q : ℝ) + (finiteGHB m T r q : ℝ) =
+      (m : ℝ) * (q : ℝ) + (r : ℝ) := by
+    have h := finite_gh_mass_sum (T := T) (r := r) hm hq
+    unfold finiteGHN at h
+    exact_mod_cast h
+  have hinc : (finiteGHK m T r q : ℝ) * (finiteGHA m T r q : ℝ) +
+      ((finiteGHK m T r q : ℝ) + 1) * (finiteGHB m T r q : ℝ) =
+        (T : ℝ) * (r : ℝ) * ((q : ℝ) + 1) := by
+    have h := finite_gh_high_incidence (T := T) (r := r) hm hq
+    unfold finiteGHH at h
+    have h' : (finiteGHK m T r q : ℝ) * (finiteGHA m T r q : ℝ) +
+      ((finiteGHK m T r q : ℝ) + 1) * (finiteGHB m T r q : ℝ) =
+        (T : ℝ) * ((r : ℝ) * ((q : ℝ) + 1)) := by exact_mod_cast h
+    simpa only [mul_assoc] using h'
+  constructor
+  · rw [Nat.cast_sub hrm.le]
+    linear_combination (T : ℝ) * hab - hinc
+  · exact hinc
+
+/-- The positive GH root stays within one reciprocal margin of one.
+The proof uses the low row equation when `k>0` and the high row equation
+when `k=0`; both cases include `b=0`. -/
+theorem finite_gh_root_lt_one_add_inv {m T r q : ℕ}
+    (hm : 2 ≤ m) (hT : 2 ≤ T) (hq : 1 ≤ q)
+    (hr : 0 < r) (hrm : r < m) (z : ℝ) (hz : 1 < z)
+    (hroot : ghStationarity T (finiteGHK m T r q)
+      (m - r) r (finiteGHA m T r q) (finiteGHB m T r q) z = 0)
+    (hvalue : finiteGHScalar m T r q z = relaxedMinimum m T q r) :
+    z < 1 + 1 / (q : ℝ) := by
+  let k := finiteGHK m T r q
+  let a := finiteGHA m T r q
+  let b := finiteGHB m T r q
+  let l := m - r
+  let R := finiteGHScalar m T r q z
+  have hm0 : 0 < m := by omega
+  have hT0 : 0 < T := by omega
+  have hq0 : 0 < q := by omega
+  have hl : 0 < l := by dsimp [l]; omega
+  have hk : k < T := finite_gh_k_lt hT0 hm0 hrm hq0
+  have hz0 : 0 < z := by linarith
+  have hqR : (q : ℝ) < R := by
+    change (q : ℝ) < finiteGHScalar m T r q z
+    rw [hvalue]
+    exact finite_gh_relaxed_minimum_gt_q hm hT hq hr hrm
+  have hRq : R < (q : ℝ) + 1 := by
+    change finiteGHScalar m T r q z < (q : ℝ) + 1
+    rw [hvalue]
+    exact finite_gh_relaxed_minimum_lt_q_succ hm hT hq hr hrm
+  have hinc := finite_gh_incidence_sums (T := T) (r := r) hm0 hq0 hrm
+  have hcoord := gh_root_coordinate_identities T k l r a b z hl hr hz0 hroot
+  change (((T : ℝ) - (k : ℝ)) * (a : ℝ) +
+      ((T : ℝ) - (k : ℝ) - 1) * (b : ℝ)) =
+      (T : ℝ) * (l : ℝ) * (q : ℝ) ∧
+    ((k : ℝ) * (a : ℝ) + ((k : ℝ) + 1) * (b : ℝ)) =
+      (T : ℝ) * (r : ℝ) * ((q : ℝ) + 1) at hinc
+  change (T : ℝ) * (l : ℝ) * R = z ^ k *
+      (((T : ℝ) - (k : ℝ)) * (a : ℝ) +
+        ((T : ℝ) - (k : ℝ) - 1) * (b : ℝ) * z) ∧
+    (T : ℝ) * (r : ℝ) * z ^ T * R = z ^ k *
+      ((k : ℝ) * (a : ℝ) + ((k : ℝ) + 1) * (b : ℝ) * z) at hcoord
+  have hqreal : (0 : ℝ) < (q : ℝ) := by exact_mod_cast hq0
+  have hTr : (0 : ℝ) < (T : ℝ) * (r : ℝ) := by positivity
+  have hTl : (0 : ℝ) < (T : ℝ) * (l : ℝ) := by positivity
+  have hqz : (q : ℝ) * z < (q : ℝ) + 1 := by
+    by_cases hk0 : k = 0
+    · have hb : (b : ℝ) = (T : ℝ) * (r : ℝ) * ((q : ℝ) + 1) := by
+        simpa [hk0] using hinc.2
+      have hzT : z ^ T = z ^ (T - 1) * z := by
+        have he : T - 1 + 1 = T := by omega
+        calc
+          z ^ T = z ^ (T - 1 + 1) := by rw [he]
+          _ = z ^ (T - 1) * z := pow_succ z (T - 1)
+      have hhigh : z ^ (T - 1) * R = (q : ℝ) + 1 := by
+        have he : ((T : ℝ) * (r : ℝ) * z) * (z ^ (T - 1) * R) =
+            ((T : ℝ) * (r : ℝ) * z) * ((q : ℝ) + 1) := by
+          calc
+            _ = (T : ℝ) * (r : ℝ) * z ^ T * R := by rw [hzT]; ring
+            _ = (b : ℝ) * z := by simpa [hk0] using hcoord.2
+            _ = _ := by rw [hb]; ring
+        exact mul_left_cancel₀ (ne_of_gt (mul_pos hTr hz0)) he
+      have hpow : z ≤ z ^ (T - 1) :=
+        le_self_pow₀ hz.le (by omega : T - 1 ≠ 0)
+      have hpos : 0 < z ^ (T - 1) := pow_pos hz0 _
+      nlinarith [mul_pos (sub_pos.mpr hqR) hpos]
+    · have hkpos : 0 < k := Nat.pos_of_ne_zero hk0
+      have hcoeff : 0 ≤ (T : ℝ) - (k : ℝ) - 1 := by
+        have hle : (k : ℝ) + 1 ≤ (T : ℝ) := by
+          exact_mod_cast (Nat.succ_le_of_lt hk)
+        linarith
+      have hLle : (T : ℝ) * (l : ℝ) * (q : ℝ) ≤
+          ((T : ℝ) - (k : ℝ)) * (a : ℝ) +
+            ((T : ℝ) - (k : ℝ) - 1) * (b : ℝ) * z := by
+        rw [← hinc.1]
+        nlinarith [mul_nonneg hcoeff (Nat.cast_nonneg b),
+          mul_nonneg (sub_nonneg.mpr hz.le) (Nat.cast_nonneg b)]
+      have hpow0 : 0 ≤ z ^ k := pow_nonneg hz0.le _
+      have hRpow : (q : ℝ) * z ^ k ≤ R := by
+        have hprod : ((T : ℝ) * (l : ℝ)) * ((q : ℝ) * z ^ k) ≤
+            ((T : ℝ) * (l : ℝ)) * R := by
+          nlinarith [mul_le_mul_of_nonneg_left hLle hpow0, hcoord.1]
+        by_contra h
+        have hbad : 0 < ((T : ℝ) * (l : ℝ)) *
+            ((q : ℝ) * z ^ k - R) :=
+          mul_pos hTl (sub_pos.mpr (lt_of_not_ge h))
+        nlinarith
+      have hzpow : z ≤ z ^ k := le_self_pow₀ hz.le hkpos.ne'
+      nlinarith [mul_le_mul_of_nonneg_left hzpow hqreal.le]
+  have hqne : (q : ℝ) ≠ 0 := ne_of_gt hqreal
+  have hfrac : 1 + 1 / (q : ℝ) = ((q : ℝ) + 1) / (q : ℝ) := by
+    field_simp
+  rw [hfrac]
+  exact (lt_div_iff₀ hqreal).2 (by nlinarith [hqz])
+
+/-- A uniform geometric estimate on the interval `[1,2]`. -/
+private theorem gh_power_difference_bound (z : ℝ) (n : ℕ)
+    (hz1 : 1 ≤ z) (hz2 : z ≤ 2) :
+    z ^ n - 1 ≤ (n : ℝ) * (2 : ℝ) ^ n * (z - 1) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have hd : 0 ≤ z - 1 := by linarith
+    have hpow : 1 ≤ z ^ n := one_le_pow₀ hz1
+    have hp2 : 1 ≤ (2 : ℝ) ^ n := one_le_pow₀ (by norm_num)
+    have hm : z * (z ^ n - 1) ≤ 2 * (z ^ n - 1) := by
+      nlinarith [mul_nonneg (sub_nonneg.mpr hz2)
+        (sub_nonneg.mpr hpow)]
+    have hi : 2 * (z ^ n - 1) ≤
+        2 * ((n : ℝ) * (2 : ℝ) ^ n * (z - 1)) := by nlinarith [ih]
+    rw [pow_succ, pow_succ, Nat.cast_succ]
+    nlinarith [mul_nonneg (sub_nonneg.mpr hp2) hd]
+
+/-- The algebraic gap behind the positive GH root. Its assumptions are the
+two exact incidence sums, encoded in the shifted root equation. -/
+private theorem gh_root_gap_algebra (TT L H Q W D LB HB : ℝ)
+    (hTT : 0 < TT) (hL : 0 < L) (hH : 0 < H)
+    (hW : 1 ≤ W) (hD : 0 ≤ D)
+    (hLBle : LB ≤ TT * L * Q) (hHB : 0 ≤ HB)
+    (hroot : L * (TT * H * (Q + 1) + HB * D) =
+      H * W * (TT * L * Q + LB * D)) :
+    1 ≤ Q * ((W - 1) + W * D) := by
+  have hC : 0 < TT * L * H := by positivity
+  have hR : 0 ≤ H * W := by positivity
+  have hsep : TT * L * H ≤
+      H * ((W - 1) * (TT * L * Q) + W * LB * D) := by
+    nlinarith [mul_nonneg hL.le (mul_nonneg hHB hD)]
+  have hterm : H * W * LB * D ≤ H * W * (TT * L * Q) * D := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hLBle)
+      (mul_nonneg hR hD)]
+  have hprod : TT * L * H ≤
+      (TT * L * H) * (Q * ((W - 1) + W * D)) := by
+    nlinarith [hsep, hterm]
+  by_contra h
+  have hbad : 0 < (TT * L * H) *
+      (1 - Q * ((W - 1) + W * D)) :=
+    mul_pos hC (sub_pos.mpr (lt_of_not_ge h))
+  nlinarith
+
+/-- GH.4, together with exact finite-q incidence, quantitatively separates
+every positive root from the balanced point before any power estimate. -/
+theorem finite_gh_root_gap {m T r q : ℕ}
+    (hm : 2 ≤ m) (hT : 2 ≤ T) (hq : 1 ≤ q)
+    (hr : 0 < r) (hrm : r < m) (z : ℝ) (hz : 1 < z)
+    (hroot : ghStationarity T (finiteGHK m T r q)
+      (m - r) r (finiteGHA m T r q) (finiteGHB m T r q) z = 0) :
+    1 ≤ (q : ℝ) * ((z ^ T - 1) + z ^ T * (z - 1)) := by
+  let k := finiteGHK m T r q
+  let a := finiteGHA m T r q
+  let b := finiteGHB m T r q
+  let l := m - r
+  have hm0 : 0 < m := by omega
+  have hT0 : 0 < T := by omega
+  have hq0 : 0 < q := by omega
+  have hl : 0 < l := by dsimp [l]; omega
+  have hk : k < T := finite_gh_k_lt hT0 hm0 hrm hq0
+  have hinc := finite_gh_incidence_sums (T := T) (r := r) hm0 hq0 hrm
+  change (((T : ℝ) - (k : ℝ)) * (a : ℝ) +
+      ((T : ℝ) - (k : ℝ) - 1) * (b : ℝ)) =
+      (T : ℝ) * (l : ℝ) * (q : ℝ) ∧
+    ((k : ℝ) * (a : ℝ) + ((k : ℝ) + 1) * (b : ℝ)) =
+      (T : ℝ) * (r : ℝ) * ((q : ℝ) + 1) at hinc
+  have hs : (l : ℝ) * ((k : ℝ) * (a : ℝ) +
+      ((k : ℝ) + 1) * (b : ℝ) * z) =
+      (r : ℝ) * z ^ T *
+        (((T : ℝ) - (k : ℝ)) * (a : ℝ) +
+          ((T : ℝ) - (k : ℝ) - 1) * (b : ℝ) * z) := by
+    simpa only [ghStationarity, sub_eq_zero] using hroot
+  have hshift : (l : ℝ) *
+      ((T : ℝ) * (r : ℝ) * ((q : ℝ) + 1) +
+        ((k : ℝ) + 1) * (b : ℝ) * (z - 1)) =
+      (r : ℝ) * z ^ T *
+        ((T : ℝ) * (l : ℝ) * (q : ℝ) +
+          ((T : ℝ) - (k : ℝ) - 1) * (b : ℝ) * (z - 1)) := by
+    nlinarith [congrArg (fun v : ℝ => (l : ℝ) * v) hinc.2,
+      congrArg (fun v : ℝ => (r : ℝ) * z ^ T * v) hinc.1]
+  have hkc : (k : ℝ) + 1 ≤ (T : ℝ) := by
+    exact_mod_cast (Nat.succ_le_of_lt hk)
+  have hbase : 0 ≤ (T : ℝ) - (k : ℝ) := by linarith
+  have htail : 0 ≤ (T : ℝ) - (k : ℝ) - 1 := by linarith
+  have hLBle : ((T : ℝ) - (k : ℝ) - 1) * (b : ℝ) ≤
+      (T : ℝ) * (l : ℝ) * (q : ℝ) := by
+    nlinarith [mul_nonneg hbase (Nat.cast_nonneg a), hinc.1]
+  have hD : 0 ≤ z - 1 := by linarith
+  have hW : 1 ≤ z ^ T := one_le_pow₀ hz.le
+  have hTT : (0 : ℝ) < (T : ℝ) := by exact_mod_cast hT0
+  have hL : (0 : ℝ) < (l : ℝ) := by exact_mod_cast hl
+  have hH : (0 : ℝ) < (r : ℝ) := by exact_mod_cast hr
+  exact gh_root_gap_algebra (T : ℝ) (l : ℝ) (r : ℝ) (q : ℝ)
+    (z ^ T) (z - 1)
+    (((T : ℝ) - (k : ℝ) - 1) * (b : ℝ))
+    (((k : ℝ) + 1) * (b : ℝ))
+    hTT hL hH hW hD hLBle (by positivity) hshift
+
+/-- Explicit reciprocal-scale lower separation of the GH root. -/
+theorem finite_gh_root_inv_q_lower {m T r q : ℕ}
+    (hm : 2 ≤ m) (hT : 2 ≤ T) (hq : 1 ≤ q)
+    (hr : 0 < r) (hrm : r < m) (z : ℝ) (hz : 1 < z)
+    (hroot : ghStationarity T (finiteGHK m T r q)
+      (m - r) r (finiteGHA m T r q) (finiteGHB m T r q) z = 0)
+    (hvalue : finiteGHScalar m T r q z = relaxedMinimum m T q r) :
+    1 / (((T : ℝ) + 1) * (2 : ℝ) ^ T) ≤ (q : ℝ) * (z - 1) := by
+  have hupper := finite_gh_root_lt_one_add_inv hm hT hq hr hrm z hz hroot hvalue
+  have hqreal : (1 : ℝ) ≤ (q : ℝ) := by exact_mod_cast hq
+  have hqpos : (0 : ℝ) < (q : ℝ) := by linarith
+  have hzin : z ≤ 2 := by
+    have hinv : 1 / (q : ℝ) ≤ 1 := (div_le_iff₀ hqpos).2 (by nlinarith)
+    linarith
+  have hgeom := gh_power_difference_bound z T hz.le hzin
+  have hpow : z ^ T ≤ (2 : ℝ) ^ T := by gcongr
+  have hdelta : 0 ≤ z - 1 := by linarith
+  have hgap := finite_gh_root_gap hm hT hq hr hrm z hz hroot
+  have hterm : z ^ T * (z - 1) ≤ (2 : ℝ) ^ T * (z - 1) :=
+    mul_le_mul_of_nonneg_right hpow hdelta
+  have hbound : 1 ≤ (q : ℝ) * (((T : ℝ) + 1) * (2 : ℝ) ^ T) * (z - 1) := by
+    nlinarith [mul_le_mul_of_nonneg_left
+      (add_le_add hgeom hterm) hqpos.le]
+  have hC : 0 < ((T : ℝ) + 1) * (2 : ℝ) ^ T := by positivity
+  apply (div_le_iff₀ hC).2
+  nlinarith [hbound]
+
+/-- A deliberately coarse quadratic remainder for powers on `[1,2]`.
+The `n² 2^n` constant avoids any analytic derivative assumptions. -/
+private theorem gh_power_quadratic_bound (z : ℝ) (n : ℕ)
+    (hz1 : 1 ≤ z) (hz2 : z ≤ 2) :
+    z ^ n ≤ 1 + (n : ℝ) * (z - 1) +
+      (n : ℝ) ^ 2 * (2 : ℝ) ^ n * (z - 1) ^ 2 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    let d : ℝ := z - 1
+    let C : ℝ := (n : ℝ) ^ 2 * (2 : ℝ) ^ n
+    have hd : 0 ≤ d := by dsimp [d]; linarith
+    have hd1 : d ≤ 1 := by dsimp [d]; linarith
+    have hC : 0 ≤ C := by dsimp [C]; positivity
+    have hn : 0 ≤ (n : ℝ) := Nat.cast_nonneg _
+    have hp : 1 ≤ (2 : ℝ) ^ n := one_le_pow₀ (by norm_num)
+    have hbern : 0 ≤ z ^ n - 1 - (n : ℝ) * d := by
+      have h := one_add_mul_sub_le_pow (by linarith : (-1 : ℝ) ≤ z) n
+      dsimp [d]
+      linarith
+    have hrem : z ^ n - 1 - (n : ℝ) * d ≤ C * d ^ 2 := by
+      dsimp [C, d]
+      linarith [ih]
+    have hcoeff : 2 * C + (n : ℝ) ≤
+        ((n : ℝ) + 1) ^ 2 * (2 : ℝ) ^ (n + 1) := by
+      have haux : 0 ≤ (4 * (n : ℝ) + 2) * ((2 : ℝ) ^ n - 1) := by
+        positivity
+      have hstep : (n : ℝ) ≤ (4 * (n : ℝ) + 2) * (2 : ℝ) ^ n := by
+        nlinarith [haux]
+      calc
+        2 * C + (n : ℝ) ≤
+            2 * C + (4 * (n : ℝ) + 2) * (2 : ℝ) ^ n := by linarith
+        _ = ((n : ℝ) + 1) ^ 2 * (2 : ℝ) ^ (n + 1) := by
+          dsimp [C]
+          rw [pow_succ]
+          ring
+    have hscale : z * (z ^ n - 1 - (n : ℝ) * d) ≤
+        2 * C * d ^ 2 := by
+      have hmul := mul_le_mul_of_nonneg_left hrem (by linarith : 0 ≤ z)
+      have htwo : z * (z ^ n - 1 - (n : ℝ) * d) ≤
+          2 * (z ^ n - 1 - (n : ℝ) * d) := by
+        nlinarith [mul_nonneg (sub_nonneg.mpr hz2) hbern]
+      nlinarith
+    have hlast : (2 * C + (n : ℝ)) * d ^ 2 ≤
+        (((n : ℝ) + 1) ^ 2 * (2 : ℝ) ^ (n + 1)) * d ^ 2 :=
+      mul_le_mul_of_nonneg_right hcoeff (sq_nonneg d)
+    have hrec : z ^ (n + 1) - 1 - ((n : ℝ) + 1) * d =
+        z * (z ^ n - 1 - (n : ℝ) * d) + (n : ℝ) * d ^ 2 := by
+      rw [pow_succ]
+      dsimp [d]
+      ring
+    rw [Nat.cast_succ]
+    dsimp [d] at *
+    nlinarith [hscale, hlast, hrec]
+
+/-- The finite GH numerator has a uniform second-order remainder.
+No stationarity is used here, only the exact masses and incidence count. -/
+theorem finite_gh_numerator_quadratic_bound {m T r q : ℕ}
+    (hm : 2 ≤ m) (hT : 2 ≤ T) (hq : 1 ≤ q)
+    (hrm : r < m) (z : ℝ)
+    (hz1 : 1 ≤ z) (hz2 : z ≤ 2) :
+    (finiteGHA m T r q : ℝ) * z ^ (finiteGHK m T r q) +
+      (finiteGHB m T r q : ℝ) * z ^ (finiteGHK m T r q + 1) ≤
+      ((m * q + r : ℕ) : ℝ) +
+      ((T * r * (q + 1) : ℕ) : ℝ) * (z - 1) +
+      ((m * q + r : ℕ) : ℝ) *
+        ((T : ℝ) ^ 2 * (2 : ℝ) ^ T) * (z - 1) ^ 2 := by
+  let k := finiteGHK m T r q
+  let a := finiteGHA m T r q
+  let b := finiteGHB m T r q
+  let C : ℝ := (T : ℝ) ^ 2 * (2 : ℝ) ^ T
+  have hm0 : 0 < m := by omega
+  have hq0 : 0 < q := by omega
+  have hk : k < T := finite_gh_k_lt (by omega) hm0 hrm hq0
+  have hkT : k ≤ T := hk.le
+  have hk1T : k + 1 ≤ T := Nat.succ_le_of_lt hk
+  have hCk : (k : ℝ) ^ 2 * (2 : ℝ) ^ k ≤ C := by
+    dsimp [C]
+    gcongr; norm_num
+  have hCk1 : ((k + 1 : ℕ) : ℝ) ^ 2 * (2 : ℝ) ^ (k + 1) ≤ C := by
+    dsimp [C]
+    gcongr; norm_num
+  have hd2 : 0 ≤ (z - 1) ^ 2 := sq_nonneg _
+  have hpk : z ^ k ≤ 1 + (k : ℝ) * (z - 1) + C * (z - 1) ^ 2 := by
+    have h := gh_power_quadratic_bound z k hz1 hz2
+    nlinarith [mul_le_mul_of_nonneg_right hCk hd2]
+  have hpk1 : z ^ (k + 1) ≤
+      1 + ((k + 1 : ℕ) : ℝ) * (z - 1) + C * (z - 1) ^ 2 := by
+    have h := gh_power_quadratic_bound z (k + 1) hz1 hz2
+    nlinarith [mul_le_mul_of_nonneg_right hCk1 hd2]
+  have hmass : a + b = m * q + r := by
+    simpa only [a, b, finiteGHN] using
+      finite_gh_mass_sum (T := T) (r := r) hm0 hq0
+  have hinc : k * a + (k + 1) * b = T * r * (q + 1) := by
+    simpa only [k, a, b, finiteGHH, mul_assoc] using
+      finite_gh_high_incidence (T := T) (r := r) hm0 hq0
+  have hmassR : (a : ℝ) + (b : ℝ) = ((m * q + r : ℕ) : ℝ) := by
+    exact_mod_cast hmass
+  have hincR : (k : ℝ) * (a : ℝ) + ((k + 1 : ℕ) : ℝ) * (b : ℝ) =
+      ((T * r * (q + 1) : ℕ) : ℝ) := by exact_mod_cast hinc
+  change (a : ℝ) * z ^ k + (b : ℝ) * z ^ (k + 1) ≤ _
+  calc
+    _ ≤ (a : ℝ) * (1 + (k : ℝ) * (z - 1) + C * (z - 1) ^ 2) +
+        (b : ℝ) * (1 + ((k + 1 : ℕ) : ℝ) * (z - 1) +
+          C * (z - 1) ^ 2) := by
+      exact add_le_add (mul_le_mul_of_nonneg_left hpk (Nat.cast_nonneg a))
+        (mul_le_mul_of_nonneg_left hpk1 (Nat.cast_nonneg b))
+    _ = ((m * q + r : ℕ) : ℝ) +
+        ((T * r * (q + 1) : ℕ) : ℝ) * (z - 1) +
+        ((m * q + r : ℕ) : ℝ) * C * (z - 1) ^ 2 := by
+      rw [← hmassR, ← hincR]
+      ring
+
+/-- A quotient estimate using the cancellation of first-order terms.
+The parameters represent the total mass, high count, horizon and margin. -/
+private theorem gh_quotient_mean_upper
+    (M R TT Q N Num Den C d : ℝ)
+    (hM : 0 < M) (hR : 0 ≤ R) (hRM : R ≤ M)
+    (hTT : 0 ≤ TT) (hQ : 1 ≤ Q) (hC : 0 ≤ C)
+    (hd : 0 ≤ d) (hdQ : Q * d ≤ 1)
+    (hN : N = M * Q + R)
+    (hNum : Num ≤ N + TT * (R * (Q + 1)) * d + N * C * d ^ 2)
+    (hDen : M + R * TT * d ≤ Den) :
+    Num / Den ≤ Q + R / M + (TT + 2 * C) / Q := by
+  have hQpos : 0 < Q := by linarith
+  have hNpos : 0 ≤ N := by rw [hN]; positivity
+  have hDenPos : 0 < Den := by
+    have hterm : 0 ≤ R * TT * d := by positivity
+    linarith
+  have hNs : N ≤ 2 * M * Q := by
+    rw [hN]
+    have hMQ : M ≤ M * Q := by nlinarith [mul_nonneg hM.le (sub_nonneg.mpr hQ)]
+    linarith
+  have hRprod : R * (M - R) ≤ M ^ 2 := by
+    nlinarith [mul_nonneg hR (sub_nonneg.mpr hRM)]
+  have hdiff : M * Num - N * Den ≤
+      TT * R * (M - R) * d + M * N * C * d ^ 2 := by
+    have hmulN := mul_le_mul_of_nonneg_left hNum hM.le
+    have hmulD := mul_le_mul_of_nonneg_left hDen hNpos
+    nlinarith [hmulN, hmulD]
+  have hterm1 : TT * R * (M - R) * d ≤ TT * M ^ 2 / Q := by
+    have hfirst : TT * R * (M - R) * d ≤ TT * M ^ 2 * d := by
+      have hh := mul_le_mul_of_nonneg_left hRprod (mul_nonneg hTT hd)
+      nlinarith [hh]
+    have hsecond : TT * M ^ 2 * d ≤ TT * M ^ 2 / Q := by
+      apply (le_div_iff₀ hQpos).2
+      have hmq := mul_le_mul_of_nonneg_left hdQ
+        (mul_nonneg hTT (sq_nonneg M))
+      nlinarith [hmq]
+    exact hfirst.trans hsecond
+  have hNd : N * d ≤ 2 * M := by
+    have h1 := mul_le_mul_of_nonneg_right hNs hd
+    have h2 := mul_le_mul_of_nonneg_left hdQ (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) hM.le)
+    nlinarith [h1, h2]
+  have hterm2 : M * N * C * d ^ 2 ≤ 2 * M ^ 2 * C / Q := by
+    have h1 : N * d ^ 2 ≤ 2 * M * d := by
+      have hh := mul_le_mul_of_nonneg_right hNd hd
+      nlinarith [hh]
+    have h2 : M * N * C * d ^ 2 ≤ 2 * M ^ 2 * C * d := by
+      have hh := mul_le_mul_of_nonneg_left h1 (mul_nonneg hM.le hC)
+      nlinarith [hh]
+    have h3 : 2 * M ^ 2 * C * d ≤ 2 * M ^ 2 * C / Q := by
+      apply (le_div_iff₀ hQpos).2
+      have hh := mul_le_mul_of_nonneg_left hdQ
+        (by positivity : 0 ≤ 2 * M ^ 2 * C)
+      nlinarith [hh]
+    exact h2.trans h3
+  have herror : M * Num - N * Den ≤ M ^ 2 * ((TT + 2 * C) / Q) := by
+    calc
+      _ ≤ TT * R * (M - R) * d + M * N * C * d ^ 2 := hdiff
+      _ ≤ TT * M ^ 2 / Q + 2 * M ^ 2 * C / Q :=
+        add_le_add hterm1 hterm2
+      _ = M ^ 2 * ((TT + 2 * C) / Q) := by ring
+  have hMD : M ^ 2 ≤ M * Den := by
+    have hterm : 0 ≤ R * TT * d := by positivity
+    nlinarith [mul_le_mul_of_nonneg_left hDen hM.le]
+  have hE : 0 ≤ (TT + 2 * C) / Q := by positivity
+  have hfinal : M * Num ≤
+      (N + M * ((TT + 2 * C) / Q)) * Den := by
+    nlinarith [mul_le_mul_of_nonneg_right hMD hE, herror]
+  have hmean : Q + R / M = N / M := by
+    rw [hN]
+    field_simp
+  have hfinalQ : M * Num * Q ≤
+      (N * Q + M * (TT + 2 * C)) * Den := by
+    have hh := mul_le_mul_of_nonneg_right hfinal hQpos.le
+    have hc : ((TT + 2 * C) / Q) * Q = TT + 2 * C :=
+      div_mul_cancel₀ _ (ne_of_gt hQpos)
+    nlinarith [hh]
+  rw [hmean]
+  field_simp [ne_of_gt hM, ne_of_gt hDenPos]
+  nlinarith [hfinalQ]
+
+/-- Explicit all-q upper estimate of the finite GH scalar value. The
+quadratic constant is coarse but independent of the number of states. -/
+theorem finite_gh_scalar_le_mean_add_error {m T r q : ℕ}
+    (hm : 2 ≤ m) (hT : 2 ≤ T) (hq : 1 ≤ q)
+    (hrm : r < m) (z : ℝ)
+    (hz1 : 1 ≤ z) (hzupper : z ≤ 1 + 1 / (q : ℝ)) :
+    finiteGHScalar m T r q z ≤
+      (q : ℝ) + (r : ℝ) / (m : ℝ) +
+        ((T : ℝ) + 2 * (T : ℝ) ^ 2 * (2 : ℝ) ^ T) / (q : ℝ) := by
+  have hmpos : (0 : ℝ) < (m : ℝ) := by exact_mod_cast (by omega : 0 < m)
+  have hqpos : (0 : ℝ) < (q : ℝ) := by exact_mod_cast (by omega : 0 < q)
+  have hqone : (1 : ℝ) ≤ (q : ℝ) := by exact_mod_cast hq
+  have hrnonneg : (0 : ℝ) ≤ (r : ℝ) := Nat.cast_nonneg _
+  have hrmreal : (r : ℝ) ≤ (m : ℝ) := by exact_mod_cast hrm.le
+  have hz2 : z ≤ 2 := by
+    have hinv : 1 / (q : ℝ) ≤ 1 := (div_le_iff₀ hqpos).2 (by nlinarith)
+    linarith
+  have hd : 0 ≤ z - 1 := by linarith
+  have hdQ : (q : ℝ) * (z - 1) ≤ 1 := by
+    have hh := mul_le_mul_of_nonneg_left hzupper hqpos.le
+    have hc : (q : ℝ) * (1 / (q : ℝ)) = 1 := by field_simp
+    nlinarith [hh]
+  have hn : ((m * q + r : ℕ) : ℝ) = (m : ℝ) * (q : ℝ) + (r : ℝ) := by
+    push_cast
+    ring
+  have hnum := finite_gh_numerator_quadratic_bound
+    hm hT hq hrm z hz1 hz2
+  have hbern : 1 + (T : ℝ) * (z - 1) ≤ z ^ T :=
+    one_add_mul_sub_le_pow (by linarith : (-1 : ℝ) ≤ z) T
+  have hden : (m : ℝ) + (r : ℝ) * (T : ℝ) * (z - 1) ≤
+      ((m - r : ℕ) : ℝ) + (r : ℝ) * z ^ T := by
+    rw [Nat.cast_sub hrm.le]
+    nlinarith [mul_le_mul_of_nonneg_left hbern hrnonneg]
+  have hQ := gh_quotient_mean_upper
+    (m : ℝ) (r : ℝ) (T : ℝ) (q : ℝ) (((m * q + r : ℕ) : ℝ))
+    ((finiteGHA m T r q : ℝ) * z ^ (finiteGHK m T r q) +
+      (finiteGHB m T r q : ℝ) * z ^ (finiteGHK m T r q + 1))
+    (((m - r : ℕ) : ℝ) + (r : ℝ) * z ^ T)
+    ((T : ℝ) ^ 2 * (2 : ℝ) ^ T) (z - 1)
+    hmpos hrnonneg hrmreal (by positivity) hqone (by positivity)
+    hd hdQ hn (by
+      convert hnum using 1; push_cast; ring) hden
+  simpa only [finiteGHScalar, mul_assoc] using hQ
+
+/-- All quantitative GH-root estimates on the true real tensor minimum.
+The final value bound has the explicit coarse constant `T + 2 T² 2^T`.
+No eventual or operational GH stability assertion is inferred here. -/
+theorem finite_gh_quantitative_root {m T r q : ℕ}
+    (hm : 2 ≤ m) (hT : 2 ≤ T) (hq : 1 ≤ q)
+    (hr : 0 < r) (hrm : r < m) :
+    ∃ z : ℝ,
+      1 < z ∧
+      ghStationarity T (finiteGHK m T r q) (m - r) r
+        (finiteGHA m T r q) (finiteGHB m T r q) z = 0 ∧
+      relaxedMinimum m T q r = finiteGHScalar m T r q z ∧
+      z < 1 + 1 / (q : ℝ) ∧
+      1 / (((T : ℝ) + 1) * (2 : ℝ) ^ T) ≤ (q : ℝ) * (z - 1) ∧
+      relaxedMinimum m T q r ≤
+        (q : ℝ) + (r : ℝ) / (m : ℝ) +
+          ((T : ℝ) + 2 * (T : ℝ) ^ 2 * (2 : ℝ) ^ T) / (q : ℝ) := by
+  obtain ⟨z, A, _, _, hmin, hz, hroot, hnorm, _⟩ :=
+    finite_gh_relaxed_minimum hm hT hq hr hrm
+  have hroot' : ghStationarity T (finiteGHK m T r q) (m - r) r
+      (finiteGHA m T r q) (finiteGHB m T r q) z = 0 := by
+    simpa only [DegreeSix.GeneralPopulation.IG.lowSize] using hroot
+  have hval : finiteGHScalar m T r q z = relaxedMinimum m T q r :=
+    (hmin.trans hnorm).symm
+  have hupper := finite_gh_root_lt_one_add_inv hm hT hq hr hrm
+    z hz hroot' hval
+  have hlower := finite_gh_root_inv_q_lower hm hT hq hr hrm
+    z hz hroot' hval
+  have hmean := finite_gh_scalar_le_mean_add_error hm hT hq hrm
+    z hz.le hupper.le
+  exact ⟨z, hz, hroot', hval.symm, hupper, hlower,
+    hval.symm ▸ hmean⟩
+
+end DegreeSix.GeneralTensor

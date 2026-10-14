@@ -1,0 +1,31 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:109:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:149:10: warning: This simp argument is unused:
+  layerIndicator
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hc, row_high_count_constant_lc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:229:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:311:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i ∈ ?s, ?f i * ?a
+in the target expression
+  (∑ a_1, if highCount high a_1 = j then if a_1 t = i then constantLayer high j a a_1 else 0 else 0) =
+    (∑ x, if highCount high x = j ∧ x t = i then 1 else 0) * (a / ↑(layerCells high j).card)
+
+m T : ℕ
+high : Fin m → Bool
+j : ℕ
+a : ℝ
+t : Fin T
+i : Fin m
+⊢ (∑ a_1, if highCount high a_1 = j then if a_1 t = i then constantLayer high j a a_1 else 0 else 0) =
+    (∑ x, if highCount high x = j ∧ x t = i then 1 else 0) * (a / ↑(layerCells high j).card)

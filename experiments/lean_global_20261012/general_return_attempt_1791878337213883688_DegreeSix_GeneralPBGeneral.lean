@@ -1,0 +1,227 @@
+import DegreeSix.GeneralPBReturnCentered
+import DegreeSix.GeneralPBCanonicalCP
+import DegreeSix.GeneralPBCanonicalPeriodicity
+
+set_option autoImplicit false
+noncomputable section
+set_option maxHeartbeats 4000000
+
+namespace DegreeSix.GeneralPopulation.PBGeneral
+open scoped BigOperators
+open Labeled
+
+/-- The true labeled partial infimum of an actual canonical four-category
+    profile at its own finite-q relaxed fractions. -/
+def canonicalValue {m T r q : ℕ} (gcan : Fin T → Fin m → Fin 4)
+    (allowed : Fin 2 × (Fin T → Fin 2) → Prop) (horizon : ℝ) : EReal :=
+  labeledPartialEnergy (PBCanonical.canonicalSide gcan) (IG.sideSlope m T r)
+    allowed horizon
+    (PBCanonical.canonicalCharge
+      (PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q))
+      (PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q)) gcan)
+
+/-- Eventual CP feasibility on one explicit residue class. The charges and
+    original labels are fixed as q varies; the tensors may vary with q. -/
+def EventuallyCP (m T r P s : ℕ) (side : Fin T → Fin m → Fin 2)
+    (δ : Fin T → Fin m → ℝ) : Prop :=
+  ∃ Q : ℕ, ∀ q : ℕ, Q≤q → q%P=s → GeneralCP.IGProfileFeasible m T r q side δ
+
+/-- All actual labeled partial-infimum values from arbitrary profiles that
+    are eventually CP feasible on the same residue class. -/
+def eventualClassValues (m T r P s : ℕ)
+    (allowed : Fin 2 × (Fin T → Fin 2) → Prop) (horizon : ℝ) : Set EReal :=
+  {v | ∃ side : Fin T → Fin m → Fin 2, ∃ δ : Fin T → Fin m → ℝ,
+    (∀ t, (∑ i, (side t i).val)=r) ∧ EventuallyCP m T r P s side δ ∧
+      v=labeledPartialEnergy side (IG.sideSlope m T r) allowed horizon δ}
+
+theorem exists_large_residue {P s M : ℕ} (hP : 0<P) (hs : s<P) :
+    ∃ q : ℕ, M≤q ∧ q%P=s := by
+  refine ⟨s+M*P,?_,?_⟩
+  · have hle : M*1≤M*P := Nat.mul_le_mul_left M hP
+    omega
+  · simp [Nat.add_mod, Nat.mod_eq_of_lt hs]
+
+theorem vertex_period_of_side_period {m T r P : ℕ}
+    (side : Fin T → Fin m → Fin 2)
+    (hPL : CP.IntegerValued (IG.lowSlope0 m T r*(P : ℝ)))
+    (hPH : CP.IntegerValued (IG.highSlope0 m T r*(P : ℝ))) :
+    ∀ t i, CP.IntegerValued (GeneralCP.igVertexSlope m T r side t i*(P : ℝ)) := by
+  intro t i
+  by_cases hi : side t i=1
+  · simpa only [GeneralCP.igVertexSlope,hi,ite_true] using hPH
+  · simpa only [GeneralCP.igVertexSlope,hi,ite_false] using hPL
+
+/-- Starting from any genuine CP seed on its original labels, the full PB
+    return gives a canonical CP seed whose actual extended infimum is no
+    greater. The four counts, charges and feasibility all belong to the
+    same canonical witness. -/
+theorem ig_profile_to_canonical {m T r q : ℕ}
+    (hm : 2≤m) (hT : 2≤T) (hr : 0<r) (hrm : r<m) (hq : 2*m*T≤q)
+    (side : Fin T → Fin m → Fin 2) (δ : Fin T → Fin m → ℝ)
+    (hside : ∀ t, (∑ i, (side t i).val)=r)
+    (hseed : GeneralCP.IGProfileFeasible m T r q side δ)
+    (allowed : Fin 2 × (Fin T → Fin 2) → Prop)
+    (hallowed : ∀ (π : Equiv.Perm (Fin T)) z,
+      allowed (cellPermutation π z) ↔ allowed z)
+    {horizon : ℝ} (hh : 1≤horizon) :
+    ∃ a : ℕ, ∃ H : Fin T → ℕ, ∃ gcan : Fin T → Fin m → Fin 4,
+      (a : ℝ)=IG.finiteLowerMass m T r q ∧
+      (∀ t, H t≤a) ∧ (∀ t v, H t≤H v+1) ∧
+      (∑ t, H t)=IG.layerIndex m T r*a ∧
+      (∀ t c, Partitions.count (gcan t) c =
+        (Canonical.categoryCount T (IG.lowSize m r) r
+          (PBCanonical.igTotalMark m T r q a)
+          (PBCanonical.igHighTotalMark m T r q a) t c : ℝ)) ∧
+      (∀ t, (∑ i, (PBCanonical.canonicalSide gcan t i).val)=r) ∧
+      GeneralCP.IGProfileFeasible m T r q (PBCanonical.canonicalSide gcan)
+        (PBCanonical.canonicalCharge
+          (PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q))
+          (PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q)) gcan) ∧
+      canonicalValue (r := r) (q := q) gcan allowed horizon ≤
+        labeledPartialEnergy side (IG.sideSlope m T r) allowed horizon δ := by
+  classical
+  have hm0 : 0<m := by omega
+  have hT0 : 0<T := by omega
+  obtain ⟨a,H,ha,hHa,hbal,hsum,hbound,hreturn⟩ :=
+    PBReturn.ig_profile_return_sum hT0 hr hrm side δ hside hseed
+      allowed hallowed hh
+  obtain ⟨gcan,π,e,hcount,hcat,_,hcharge,hCP⟩ :=
+    PBCanonical.ig_balanced_quotient_cp_seed hm hT hr hrm hq ha H hbal hsum hbound
+  have hoff (c : Fin 2) : PBEncoding.igOffset m T r q c =
+      (if c=0 then IG.relaxedLowDegree m T r q
+        else IG.relaxedHighDegree m T r q) := by
+    fin_cases c <;> rfl
+  have hcharge' : ∀ t (i : Fin (IG.lowSize m r) ⊕ Fin r),
+      (PBCanonical.quotientProfileDegree (IG.lowSize m r) r a (H t) i : ℝ)-
+        PBEncoding.igOffset m T r q (PBCanonical.labelSide i) =
+      Canonical.categoryCharge
+        (PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q))
+        (PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q))
+        (gcan (π t) (e t i)) := by
+    intro t i
+    rw [hoff]
+    exact hcharge t i
+  have hu : ∀ c, ∑ b, IG.sideSlope m T r b c=1 := by
+    intro c
+    simpa only [Fin.sum_univ_two] using IG.side_slopes_sum hT0 hr hrm c
+  have hcat' : ∀ t (i : Fin (IG.lowSize m r) ⊕ Fin r),
+      gcan (π t) (e t i) =
+      PBCanonical.quotientCategory (IG.lowSize m r) r
+        (PBCanonical.igTotalMark m T r q a)
+        (PBCanonical.modeMark r
+          (PBCanonical.degreeFloor (IG.relaxedHighDegree m T r q)) H t) i := by
+    intro t i
+    simpa only [PBCanonical.igTotalMark] using hcat t i
+  have heq := PBCanonical.profile_identification_energy
+    (fun t i => PBCanonical.quotientCategory (IG.lowSize m r) r
+      (PBCanonical.igTotalMark m T r q a)
+      (PBCanonical.modeMark r
+        (PBCanonical.degreeFloor (IG.relaxedHighDegree m T r q)) H t) i)
+    gcan π e hcat' PBCanonical.categorySide
+    (Canonical.categoryCharge
+      (PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q))
+      (PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q)))
+    (IG.sideSlope m T r) allowed hu hh hallowed
+  have hqside :
+      (fun t i => PBCanonical.categorySide
+        (PBCanonical.quotientCategory (IG.lowSize m r) r
+          (PBCanonical.igTotalMark m T r q a)
+          (PBCanonical.modeMark r
+            (PBCanonical.degreeFloor (IG.relaxedHighDegree m T r q)) H t) i)) =
+      (fun (_ : Fin T) (i : Fin (IG.lowSize m r) ⊕ Fin r) =>
+        PBCanonical.labelSide i) := by
+    funext t i
+    exact PBCanonical.category_side_quotient _ _ _ _ _
+  have hqcharge :
+      (fun t i => Canonical.categoryCharge
+        (PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q))
+        (PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q))
+        (PBCanonical.quotientCategory (IG.lowSize m r) r
+          (PBCanonical.igTotalMark m T r q a)
+          (PBCanonical.modeMark r
+            (PBCanonical.degreeFloor (IG.relaxedHighDegree m T r q)) H t) i)) =
+      (fun t i => (PBCanonical.quotientProfileDegree (IG.lowSize m r) r a
+        (H t) i : ℝ)-PBEncoding.igOffset m T r q (PBCanonical.labelSide i)) := by
+    funext t i
+    rw [← hcat' t i]
+    exact (hcharge' t i).symm
+  rw [hqside,hqcharge] at heq
+  refine ⟨a,H,gcan,ha,hHa,hbal,hsum,?_,hCP.1,hCP.2,?_⟩
+  · simpa only [PBCanonical.igTotalMark,PBCanonical.igHighTotalMark] using hcount
+  · exact heq.le.trans hreturn
+
+/-- One actual large seed supplies a canonical profile attaining the least
+    true partial-infimum value among *all* profiles eventually CP-feasible on
+    its period class. Each competitor is compared at its own sufficiently
+    large feasible index; the common canonical value follows from the exact
+    residue identification, including infinite extended values. -/
+theorem canonical_isLeast_eventual_class {m T r P s q0 : ℕ}
+    (hm : 2≤m) (hT : 2≤T) (hr : 0<r) (hrm : r<m)
+    (hP : 0<P) (hs : s<P)
+    (hPL : CP.IntegerValued (IG.lowSlope0 m T r*(P : ℝ)))
+    (hPH : CP.IntegerValued (IG.highSlope0 m T r*(P : ℝ)))
+    (hq0 : 2*m*T≤q0) (hmod0 : q0%P=s)
+    (side0 : Fin T → Fin m → Fin 2) (δ0 : Fin T → Fin m → ℝ)
+    (hside0 : ∀ t, (∑ i, (side0 t i).val)=r)
+    (hseed0 : GeneralCP.IGProfileFeasible m T r q0 side0 δ0)
+    (allowed : Fin 2 × (Fin T → Fin 2) → Prop)
+    (hallowed : ∀ (π : Equiv.Perm (Fin T)) z,
+      allowed (cellPermutation π z) ↔ allowed z)
+    {horizon : ℝ} (hh : 1≤horizon) :
+    ∃ a : ℕ, ∃ gcan : Fin T → Fin m → Fin 4,
+      (a : ℝ)=IG.finiteLowerMass m T r q0 ∧
+      (∀ t c, Partitions.count (gcan t) c =
+        (Canonical.categoryCount T (IG.lowSize m r) r
+          (PBCanonical.igTotalMark m T r q0 a)
+          (PBCanonical.igHighTotalMark m T r q0 a) t c : ℝ)) ∧
+      GeneralCP.IGProfileFeasible m T r q0 (PBCanonical.canonicalSide gcan)
+        (PBCanonical.canonicalCharge
+          (PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q0))
+          (PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q0)) gcan) ∧
+      IsLeast (eventualClassValues m T r P s allowed horizon)
+        (canonicalValue (r := r) (q := q0) gcan allowed horizon) := by
+  classical
+  have hm0 : 0<m := by omega
+  have hT0 : 0<T := by omega
+  have hu : ∀ c, ∑ b, IG.sideSlope m T r b c=1 := by
+    intro c
+    simpa only [Fin.sum_univ_two] using IG.side_slopes_sum hT0 hr hrm c
+  obtain ⟨a,H,gcan,ha,_,_,_,hcount,hside,hCP,_⟩ :=
+    ig_profile_to_canonical hm hT hr hrm hq0 side0 δ0 hside0 hseed0
+      allowed hallowed hh
+  have hperiod : ∀ t i,
+      CP.IntegerValued (GeneralCP.igVertexSlope m T r
+        (PBCanonical.canonicalSide gcan) t i*(P : ℝ)) :=
+    vertex_period_of_side_period (PBCanonical.canonicalSide gcan) hPL hPH
+  obtain ⟨Qref,hQref⟩ := GeneralCP.ig_profile_eventually_of_feasible_seed
+    hm hT hr hrm hP (PBCanonical.canonicalSide gcan) hside
+    (PBCanonical.canonicalCharge
+      (PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q0))
+      (PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q0)) gcan)
+    hperiod hmod0 hCP
+  refine ⟨a,gcan,ha,hcount,hCP,?_⟩
+  constructor
+  · change canonicalValue (r := r) (q := q0) gcan allowed horizon ∈
+      eventualClassValues m T r P s allowed horizon
+    exact ⟨PBCanonical.canonicalSide gcan,
+      PBCanonical.canonicalCharge
+        (PBCanonical.degreeFraction (IG.relaxedLowDegree m T r q0))
+        (PBCanonical.degreeFraction (IG.relaxedHighDegree m T r q0)) gcan,
+      hside,⟨Qref,hQref⟩,rfl⟩
+  · intro v hv
+    change v ∈ eventualClassValues m T r P s allowed horizon at hv
+    obtain ⟨side,δ,hside',⟨Q,hQ⟩,rfl⟩ := hv
+    obtain ⟨q',hqge,hmod⟩ := exists_large_residue hP hs (max (2*m*T) Q)
+    have hq' : 2*m*T≤q' := (Nat.le_max_left _ _).trans hqge
+    have hQ' : Q≤q' := (Nat.le_max_right _ _).trans hqge
+    obtain ⟨a',H',gcan',ha',_,_,_,hcount',_,_,henergy'⟩ :=
+      ig_profile_to_canonical hm hT hr hrm hq' side δ hside' (hQ q' hQ' hmod)
+        allowed hallowed hh
+    have heq : canonicalValue (r := r) (q := q0) gcan allowed horizon =
+        canonicalValue (r := r) (q := q') gcan' allowed horizon :=
+      PBCanonical.canonical_energy_residue hm0 hT0 hr hrm hq0 hq'
+        ha ha' hPL hPH (hmod0.trans hmod.symm) gcan gcan' hcount hcount'
+        (IG.sideSlope m T r) allowed hu hh hallowed
+    exact heq.le.trans henergy'
+
+end DegreeSix.GeneralPopulation.PBGeneral

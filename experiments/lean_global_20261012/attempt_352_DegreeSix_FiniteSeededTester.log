@@ -1,0 +1,24 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/FiniteSeededTester.lean:46:73: error: unsolved goals
+L : Type u_1
+S : Type u_2
+A : Type u_4
+O : Type u_5
+Ξ : Type u_6
+inst✝³ : Fintype S
+inst✝² : Fintype A
+inst✝¹ : Fintype O
+inst✝ : Fintype Ξ
+M : Machine L S A O
+ρ : Distribution Ξ
+d : Ξ → DeterministicPolicy A O
+i : L
+⊢ (bind ρ fun a =>
+      bind (initialLaw M i) fun a_1 =>
+        bind (advance M (deterministicPolicy (d a)) 0 a_1) fun a_2 =>
+          bind (advance M (deterministicPolicy (d a)) 1 a_2) fun a_3 =>
+            map (fun hξ => hξ.1.1) (map (fun hs => (hs, a)) (advance M (deterministicPolicy (d a)) 2 a_3))) =
+    bind ρ fun ξ =>
+      bind (initialLaw M i) fun a =>
+        bind (advance M (deterministicPolicy (d ξ)) 0 a) fun a =>
+          bind (advance M (deterministicPolicy (d ξ)) 1 a) fun a =>
+            map Prod.fst (advance M (deterministicPolicy (d ξ)) 2 a)

@@ -1,0 +1,83 @@
+@DegreeSix.algebraic_degree_six : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Algebra ℚ K] {θ : K},
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+    (minpoly ℚ θ).natDegree = 6 ∧
+      (minpoly ℚ (DegreeSix.energy θ)).natDegree = 6 ∧ (minpoly ℚ (DegreeSix.constant θ)).natDegree = 6
+@DegreeSix.energy_minpoly_eq : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Algebra ℚ K] {θ : K},
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 →
+    minpoly ℚ (DegreeSix.energy θ) = DegreeSix.energyPoly * Polynomial.C DegreeSix.energyPoly.leadingCoeff⁻¹
+@DegreeSix.denominator_ne_zero : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Algebra ℚ K] {θ : K},
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 → (Polynomial.aeval θ) DegreeSix.denPoly ≠ 0
+DegreeSix.physical_root_exists_unique : ∃! θ,
+  θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper ∧ (Polynomial.aeval θ) DegreeSix.thetaPoly = 0
+DegreeSix.pencil_energy_eq : ∀ (t : ℝ),
+  (Polynomial.aeval t) DegreeSix.denPoly ≠ 0 →
+    DegreeSix.pencilEnergy t = (Polynomial.aeval t) DegreeSix.numPoly / (Polynomial.aeval t) DegreeSix.denPoly
+DegreeSix.physical_pencil_certificate : ∃ θ ∈ Set.Ioo DegreeSix.lower DegreeSix.upper,
+  (Polynomial.aeval θ) DegreeSix.thetaPoly = 0 ∧
+    (DegreeSix.pencil θ).det ≠ 0 ∧
+      (minpoly ℚ θ).natDegree = 6 ∧
+        (minpoly ℚ (DegreeSix.pencilEnergy θ)).natDegree = 6 ∧
+          (minpoly ℚ (2025 / 524288 * DegreeSix.pencilEnergy θ)).natDegree = 6
+'DegreeSix.prime53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.char53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.residue_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.lift_residue_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.coprime_of_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.irreducible_degree_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.primitive_irreducible_of_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.theta53_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.theta53_residue_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.theta53_coprime_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.theta53_residue_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.theta53_coprime_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.theta53_residue_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.theta53_coprime_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.theta53_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.energy53_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.energy53_residue_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.energy53_coprime_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.energy53_residue_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.energy53_coprime_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.energy53_residue_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.energy53_coprime_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.energy53_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.elimination_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.thetaZ_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.energyZ_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.thetaPoly_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.energyPoly_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.denPoly_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.thetaZ_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.energyZ_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.thetaZ_map53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.energyZ_map53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.thetaZ_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.energyZ_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.thetaPoly_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.energyPoly_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.minpoly_degree_of_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.theta_minpoly_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.theta_minpoly_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.denominator_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.energy_is_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.energy_minpoly_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.energy_minpoly_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.constantPoly_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.constantPoly_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.constant_is_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.algebraic_degree_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.lower_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.lower_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.upper_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.theta_derivative_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.theta_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.physical_root_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.pencil_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.pencil_numerator_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.numerator_energy_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.pencil_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.pencil_energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.physical_degree_six_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.pencil_energy_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.pencil_constant_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DegreeSix.physical_pencil_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]

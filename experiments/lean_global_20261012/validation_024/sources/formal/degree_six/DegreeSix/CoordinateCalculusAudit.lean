@@ -1,0 +1,76 @@
+import DegreeSix.ReferenceCoordinateLimits
+
+set_option autoImplicit false
+
+#check DegreeSix.Tensor.coordinate_basis_apply
+#print axioms DegreeSix.Tensor.coordinate_basis_apply
+#check DegreeSix.Tensor.dot_coordinate_basis
+#print axioms DegreeSix.Tensor.dot_coordinate_basis
+#check DegreeSix.Tensor.coordinate_basis_expansion
+#print axioms DegreeSix.Tensor.coordinate_basis_expansion
+#check DegreeSix.Tensor.linear_coordinate_expansion
+#print axioms DegreeSix.Tensor.linear_coordinate_expansion
+#check DegreeSix.Tensor.probability_first_apply
+#print axioms DegreeSix.Tensor.probability_first_apply
+#check DegreeSix.Tensor.probability_first_on_cubes
+#print axioms DegreeSix.Tensor.probability_first_on_cubes
+#check DegreeSix.Tensor.probability_coordinate_on_cubes
+#print axioms DegreeSix.Tensor.probability_coordinate_on_cubes
+#check DegreeSix.Tensor.central_residual_zpow
+#print axioms DegreeSix.Tensor.central_residual_zpow
+#check DegreeSix.Tensor.central_reference_coordinate
+#print axioms DegreeSix.Tensor.central_reference_coordinate
+#check DegreeSix.Tensor.central_reference_gradient
+#print axioms DegreeSix.Tensor.central_reference_gradient
+#check DegreeSix.Tensor.central_reference_centered_gradient
+#print axioms DegreeSix.Tensor.central_reference_centered_gradient
+#check DegreeSix.Tensor.central_reference_residual_coordinate
+#print axioms DegreeSix.Tensor.central_reference_residual_coordinate
+#check DegreeSix.Tensor.reference_probability_coordinate
+#print axioms DegreeSix.Tensor.reference_probability_coordinate
+#check DegreeSix.Tensor.cell_projection_coordinate_absent
+#print axioms DegreeSix.Tensor.cell_projection_coordinate_absent
+#check DegreeSix.Tensor.cell_first_coordinate_absent
+#print axioms DegreeSix.Tensor.cell_first_coordinate_absent
+#check DegreeSix.Tensor.cell_second_coordinates_absent
+#print axioms DegreeSix.Tensor.cell_second_coordinates_absent
+#check DegreeSix.Tensor.cell_third_coordinates_absent
+#print axioms DegreeSix.Tensor.cell_third_coordinates_absent
+#check DegreeSix.Tensor.cell_second_derivative_pullback
+#print axioms DegreeSix.Tensor.cell_second_derivative_pullback
+#check DegreeSix.Tensor.cell_second_coordinate_formula
+#print axioms DegreeSix.Tensor.cell_second_coordinate_formula
+#check DegreeSix.Tensor.cell_first_coordinate_formula
+#print axioms DegreeSix.Tensor.cell_first_coordinate_formula
+#check DegreeSix.Tensor.probability_second_coordinate_formula
+#print axioms DegreeSix.Tensor.probability_second_coordinate_formula
+#check DegreeSix.Tensor.probability_second_distinct_same_mode
+#print axioms DegreeSix.Tensor.probability_second_distinct_same_mode
+#check DegreeSix.Tensor.paired_margin_symm
+#print axioms DegreeSix.Tensor.paired_margin_symm
+#check DegreeSix.Tensor.laplace_coordinate_same
+#print axioms DegreeSix.Tensor.laplace_coordinate_same
+#check DegreeSix.Tensor.laplace_coordinate_cross
+#print axioms DegreeSix.Tensor.laplace_coordinate_cross
+#check DegreeSix.Tensor.uniform_hessian_coordinate_diagonal
+#print axioms DegreeSix.Tensor.uniform_hessian_coordinate_diagonal
+#check DegreeSix.Tensor.uniform_hessian_coordinate_same_mode
+#print axioms DegreeSix.Tensor.uniform_hessian_coordinate_same_mode
+#check DegreeSix.Tensor.uniform_hessian_coordinate_cross_modes
+#print axioms DegreeSix.Tensor.uniform_hessian_coordinate_cross_modes
+#check DegreeSix.Tensor.feasible_uniform_hessian_diagonal
+#print axioms DegreeSix.Tensor.feasible_uniform_hessian_diagonal
+#check DegreeSix.Tensor.probability_coordinate_amplitude_residual
+#print axioms DegreeSix.Tensor.probability_coordinate_amplitude_residual
+#check DegreeSix.Tensor.reference_residual_coordinate_limit
+#print axioms DegreeSix.Tensor.reference_residual_coordinate_limit
+#check DegreeSix.Tensor.reference_hessian_coordinate_limit
+#print axioms DegreeSix.Tensor.reference_hessian_coordinate_limit
+#check DegreeSix.Tensor.reference_hessian_diagonal_limit
+#print axioms DegreeSix.Tensor.reference_hessian_diagonal_limit
+#check DegreeSix.Tensor.reference_hessian_same_mode_limit
+#print axioms DegreeSix.Tensor.reference_hessian_same_mode_limit
+#check DegreeSix.Tensor.reference_hessian_cross_modes_limit
+#print axioms DegreeSix.Tensor.reference_hessian_cross_modes_limit
+#check DegreeSix.Tensor.feasible_reference_hessian_diagonal_limit
+#print axioms DegreeSix.Tensor.feasible_reference_hessian_diagonal_limit

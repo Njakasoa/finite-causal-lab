@@ -1,0 +1,28 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorPositiveStationarity.lean:214:20: error(lean.unknownIdentifier): Unknown identifier `one_rpow`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorPositiveStationarity.lean:214:2: error: unsolved goals
+case e'_9
+m T : ℕ
+hT : 0 < T
+x : Potential m T
+t : Fin T
+i : Fin m
+hm0 : variationMass x t i 0 = 1
+hmass : HasDerivAt (variationMass x t i) (↑T * x t i ^ (T - 1)) 0
+hroot :
+  HasDerivAt (fun y => variationMass x t i y ^ (↑T)⁻¹)
+    (↑T * x t i ^ (T - 1) * (↑T)⁻¹ * variationMass x t i 0 ^ ((↑T)⁻¹ - 1)) 0
+hTreal : ↑T ≠ 0
+⊢ x t i ^ (T - 1) = x t i ^ (T - 1) * 1 ^ (-(↑T * (↑T)⁻¹) + (↑T)⁻¹)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorPositiveStationarity.lean:214:30: warning: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hm0, one_rpow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -1,0 +1,69 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationLift.lean:22:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.Partitions.count_nonneg`:
+  [Fintype C]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype C] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationLift.lean:27:2: error: mod_cast has type
+  (0 : ℕ) < (fiber g (g i)).card
+but is expected to have type
+  (0 : ℝ) < count g (g i)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationLift.lean:32:56: error: mod_cast has type
+  count g c = 0
+but is expected to have type
+  (fiber g c).card = 0
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationLift.lean:40:2: error: unsolved goals
+case neg
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : I → C
+c : C
+h : ¬count g c = 0
+⊢ ↑(fiber g c).card / ↑(fiber g c).card = if ↑(fiber g c).card = 0 then 0 else 1
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationLift.lean:40:32: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [average, present, count]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationLift.lean:63:6: error: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  fiber (g 0) a = fiber (g 2) c
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.169} {β : α → Sort ?u.168} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+case e_s
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+l : Fin 2
+a b c : C
+p : Populations.Population I
+⊢ fiber (g 0) a = fiber (g 2) c
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/PopulationLift.lean:77:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, ∑ j, ∑ k, uniformLift g β l i j k * p 0 i * p 1 j * p 2 k * 1
+in the target expression
+  ∑ i, ∑ j, ∑ k, uniformLift g β l i j k * p 0 i * p 1 j * p 2 k =
+    ∑ a, ∑ b, ∑ c, β l a b c * average (g 0) (p 0) a * average (g 1) (p 1) b * average (g 2) (p 2) c
+
+I : Type u_1
+C : Type u_2
+inst✝² : Fintype I
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+g : Fin 3 → I → C
+β : Populations.CategoryWeights C
+l : Fin 2
+p : Populations.Population I
+⊢ ∑ i, ∑ j, ∑ k, uniformLift g β l i j k * p 0 i * p 1 j * p 2 k =
+    ∑ a, ∑ b, ∑ c, β l a b c * average (g 0) (p 0) a * average (g 1) (p 1) b * average (g 2) (p 2) c

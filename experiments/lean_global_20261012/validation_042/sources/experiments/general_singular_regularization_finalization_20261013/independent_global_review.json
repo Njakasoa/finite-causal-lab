@@ -1,0 +1,55 @@
+{
+  "status": "PASS_INDEPENDENT_G038_GLOBAL_CHECK",
+  "verification_path": "experiments/lean_global_20261012/validation_038/verification.json",
+  "verification_sha256": "9fcb601bd4b8bc1e5aed52b297c2e6ca810fa922935d76eee9ba5d0480a20c6a",
+  "returncode": 0,
+  "check_command": "python3 -B experiments/lean_general_singular_regularization_20261013/verify.py --check validation_038",
+  "compiled_modules": 421,
+  "audited_declarations": 2681,
+  "new_audited_declarations": 105,
+  "new_proof_modules": 10,
+  "freshly_recompiled_modules": 11,
+  "generation_checks": 45,
+  "dependencies": 9,
+  "preserved_G037_inputs": 905,
+  "preserved_G037_modules": 410,
+  "preserved_G037_declarations": 2576,
+  "preserved_manuscript_artifacts": 26,
+  "preserved_manuscript_verification_artifacts": 128,
+  "preserved_scratch_artifacts": 63,
+  "preserved_exceptional_prototype": {
+    "path": "experiments/general_singular_kernel_counterexample_20261013/ExceptionalKernelCounterexample.lean",
+    "sha256": "1a7db09b8e4b87fcaa68a5ed096e77e1c3ce53bed1db1406f84c9a54338b1b78"
+  },
+  "goal_complete": false,
+  "fcl073_full_claim_closed": false,
+  "fcl075_full_claim_closed": false,
+  "rational_density_proved": false,
+  "irrational_target_recovery_proved": false,
+  "structural_seed_is_actual_energy_minimizer_proved": false,
+  "full_ig_limsup_or_limit": false,
+  "full_ig_recovery": false,
+  "novelty_established": false,
+  "external_publication": false,
+  "script_review": {
+    "status": "READ_ONLY_REVIEWED_NO_BLOCKER_FOUND",
+    "scripts": {
+      "experiments/general_singular_regularization_finalization_20261013/finalize_registry.py": {
+        "sha256": "9e0a47175fca96df9b6d3a497e07cc296a8da2fce0f1559511e243568eef686a",
+        "syntax": "AST_PARSE_PASS",
+        "executed": false
+      },
+      "experiments/general_singular_regularization_finalization_20261013/update_state.py": {
+        "sha256": "0e2d6f64d5b76c2f6e74b15fe00467efa0a5b61a5a16e22b556cebd3bdca0171",
+        "syntax": "AST_PARSE_PASS",
+        "executed": false
+      },
+      "experiments/general_singular_regularization_finalization_20261013/finalize_manuscript.py": {
+        "sha256": "52354ae1377ab4ba1572aca7f8d9c157ef1874b8c8a45d5b9b908e1263a62371",
+        "syntax": "AST_PARSE_PASS",
+        "executed": false
+      }
+    },
+    "execution_order": "finalize_registry.py, then update_state.py, then finalize_manuscript.py after its manuscript certificate and independent review are ready"
+  }
+}

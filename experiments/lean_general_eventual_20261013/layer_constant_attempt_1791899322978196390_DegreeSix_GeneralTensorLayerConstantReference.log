@@ -1,0 +1,114 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:109:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:149:10: warning: This simp argument is unused:
+  layerIndicator
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hc, row_high_count_constant_lc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:229:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:274:4: error: don't know how to synthesize implicit argument `T`
+  @layerMass m (?m.12 high j a hM) (constantLayer high j a) high j
+context:
+m T : ℕ
+high : Fin m → Bool
+j : ℕ
+a : ℝ
+hM : 0 < (layerCells high j).card
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:274:15: error: don't know how to synthesize implicit argument `T`
+  @constantLayer m (?m.12 high j a hM) high j a
+context:
+m T : ℕ
+high : Fin m → Bool
+j : ℕ
+a : ℝ
+hM : 0 < (layerCells high j).card
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:282:2: error: `simp` made no progress
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:278:39: warning: This simp argument is unused:
+  Finset.sum_const
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [layerMass, constantLayer, Finset.card_univ, Finset.sum_ite, Finset.sum_const_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:278:57: warning: This simp argument is unused:
+  Finset.card_univ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [layerMass, constantLayer, Finset.sum_const, Finset.sum_ite, Finset.sum_const_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:279:4: warning: This simp argument is unused:
+  Finset.sum_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [layerMass, constantLayer, Finset.sum_const, Finset.card_univ, Finset.sum_const_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:279:20: warning: This simp argument is unused:
+  Finset.sum_const_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [layerMass, constantLayer, Finset.sum_const, Finset.card_univ, Finset.sum_ite, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:279:43: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [layerMass, constantLayer, Finset.sum_const, Finset.card_univ, Finset.sum_ite,
+    Finset.sum_const_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:286:4: error: don't know how to synthesize implicit argument `T`
+  @layerMass m (?m.9 high j j' a hne) (constantLayer high j' a) high j
+context:
+m T : ℕ
+high : Fin m → Bool
+j j' : ℕ
+a : ℝ
+hne : j ≠ j'
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:286:15: error: don't know how to synthesize implicit argument `T`
+  @constantLayer m (?m.9 high j j' a hne) high j' a
+context:
+m T : ℕ
+high : Fin m → Bool
+j j' : ℕ
+a : ℝ
+hne : j ≠ j'
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:303:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i ∈ ?s, ?f i * ?a
+in the target expression
+  (∑ e with highCount high e = j, if e t = i then constantLayer high j a e else 0) =
+    (∑ x, if highCount high x = j ∧ x t = i then 1 else 0) * (a / ↑(layerCells high j).card)
+
+m T : ℕ
+high : Fin m → Bool
+j : ℕ
+a : ℝ
+t : Fin T
+i : Fin m
+⊢ (∑ e with highCount high e = j, if e t = i then constantLayer high j a e else 0) =
+    (∑ x, if highCount high x = j ∧ x t = i then 1 else 0) * (a / ↑(layerCells high j).card)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:315:8: error(lean.unknownIdentifier): Unknown identifier `constant_layer_mass_other`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorLayerConstantReference.lean:316:2: error: No goals to be solved

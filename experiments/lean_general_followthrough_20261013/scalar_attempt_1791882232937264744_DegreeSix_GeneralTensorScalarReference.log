@@ -1,0 +1,19 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:441:77: error: unsolved goals
+m T : ℕ
+high : Fin m → Bool
+e : Cell m T
+⊢ ∑ t, ↑(if high (e t) = true then 1 else 0) = {t | high (e t) = true}.card
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:443:4: warning: This simp argument is unused:
+  Finset.sum_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [DegreeSix.GeneralCP.highWeight, sideOfHigh, highCount, Finset.sum_const]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralTensorScalarReference.lean:443:20: warning: This simp argument is unused:
+  Finset.sum_const
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [DegreeSix.GeneralCP.highWeight, sideOfHigh, highCount, Finset.sum_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

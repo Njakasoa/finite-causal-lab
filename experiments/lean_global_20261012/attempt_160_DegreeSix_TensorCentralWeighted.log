@@ -1,0 +1,43 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorCentralWeighted.lean:24:2: error: unsolved goals
+case neg
+B : Weights
+hB : ∀ (l : Fin 2) (i j k : Labels), ¬allowed l i j k → B l i j k = 0
+t : ℝ
+ht : 0 ≤ t
+e : Cell
+l : Fin 2
+a✝ : l ∈ Finset.univ
+hc : ¬allowed l e.1 e.2.1 e.2.2
+⊢ 0 = t * t ^ ↑l * (scalarDenominator t)⁻¹ * B l e.1 e.2.1 e.2.2
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/TensorCentralWeighted.lean:81:2: error: Tactic `apply` failed: could not unify the conclusion of `(eq_div_iff (ne_of_gt (scalar_denominator_positive ht))).mpr`
+  ?m.110 = ?m.108 / scalarDenominator t
+with the goal
+  (t * Coupling.margin B 0 r i + t ^ 2 * Coupling.margin B 1 r i) / scalarDenominator t =
+    scalarQuotient q t * (referenceProfile t r i ^ 3 / scalarDenominator t) +
+      (t - t ^ 2) * (Coupling.margin B 0 r i - relaxedDegree q r i) / scalarDenominator t
+
+Note: The full type of `(eq_div_iff (ne_of_gt (scalar_denominator_positive ht))).mpr` is
+  ?m.110 * scalarDenominator t = ?m.108 → ?m.110 = ?m.108 / scalarDenominator t
+
+q : ℝ
+B : Weights
+hB : ∀ (l : Fin 2) (i j k : Labels), ¬allowed l i j k → B l i j k = 0
+htotal : ∀ (r : Fin 3) (i : Labels), Coupling.margin B 0 r i + Coupling.margin B 1 r i = q + ↑(highIndicator r i)
+t : ℝ
+ht : 0 ≤ t
+hS : scalarStationarity q t = 0
+r : Fin 3
+i : Labels
+h :
+  t * relaxedDegree q r i + t ^ 2 * (q + ↑(highIndicator r i) - relaxedDegree q r i) =
+    scalarQuotient q t * referenceProfile t r i ^ 3
+hd : Coupling.margin B 0 r i + Coupling.margin B 1 r i = q + ↑(highIndicator r i)
+⊢ (t * Coupling.margin B 0 r i + t ^ 2 * Coupling.margin B 1 r i) / scalarDenominator t =
+    scalarQuotient q t * (referenceProfile t r i ^ 3 / scalarDenominator t) +
+      (t - t ^ 2) * (Coupling.margin B 0 r i - relaxedDegree q r i) / scalarDenominator t

@@ -1,0 +1,59 @@
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalModel.lean:59:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralCausal.prefixLaw_zero`:
+  [Fintype L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalModel.lean:63:0: warning: automatically included section variable(s) unused in theorem `DegreeSix.GeneralCausal.prefixLaw_succ`:
+  [Fintype L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalModel.lean:102:14: error: unsolved goals
+case succ
+T : ℕ
+L : Type u_1
+A : Type u_3
+O : Type u_4
+inst✝² : Fintype L
+inst✝¹ : Fintype A
+inst✝ : Fintype O
+response : L → A → O
+π : DeterministicPolicy T A O
+i : L
+k : ℕ
+ih :
+  ∀ (hk : k ≤ T),
+    prefixLaw (idealMachine response) (deterministicPolicy π) i k hk = Causal.pure (idealHistory response π i k hk, i)
+hk : k + 1 ≤ T
+⊢ Causal.bind
+      (prefixLaw { encode := fun i => Causal.pure i, transition := fun x i a => Causal.pure (response i a, i) }
+        (deterministicPolicy π) i k ⋯)
+      (advance { encode := fun i => Causal.pure i, transition := fun x i a => Causal.pure (response i a, i) }
+        (deterministicPolicy π) ⟨k, ⋯⟩) =
+    Causal.pure
+      (Fin.snoc (idealHistory response π i k ⋯)
+          (π ⟨k, ⋯⟩ (idealHistory response π i k ⋯), response i (π ⟨k, ⋯⟩ (idealHistory response π i k ⋯))),
+        i)
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalModel.lean:103:22: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [prefixLaw, advance, deterministicPolicy, idealMachine, idealHistory]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalModel.lean:103:25: warning: This simp argument is unused:
+  advance
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [prefixLaw, ih, deterministicPolicy, idealMachine, idealHistory]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/njakasoa/.openclaw/workspace/projects/github/finite-causal-lab/formal/degree_six/DegreeSix/GeneralCausalModel.lean:103:33: warning: This simp argument is unused:
+  deterministicPolicy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [prefixLaw, ih, advance, idealMachine, idealHistory]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
