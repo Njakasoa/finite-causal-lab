@@ -4,6 +4,8 @@
 
 Avec quatre triplets équiprobables et des tirages privés, l’[erreur minimale pour trois valeurs uniformes](proofs/switched_ternary_total_variation.md) est $0{,}3285525206332467\ldots$ en variation totale. Le protocole indiqué atteint cette valeur.
 
+Avec [deux usages indépendants](proofs/switched_two_use_total_variation.md), cette erreur descend à **$71/576$**. Les sites utilisent une probabilité privée de $1/6$ dans un seul des quatre modes. Le meilleur protocole déterministe atteint $1/8$.
+
 ## Publication GitHub — 14 octobre 2026
 
 Le dépôt est **public** depuis le 14 octobre 2026 : [github.com/Njakasoa/finite-causal-lab](https://github.com/Njakasoa/finite-causal-lab), branche `main`. La publication a été autorisée explicitement par l'auteur. Le push a porté sur les sources, certificats, manuscrits, revues et la vidéo, au commit `ba2abfd` ; les artefacts régénérables (`.olean`, ZIP de revue, copies jetables) sont exclus par `.gitignore`.

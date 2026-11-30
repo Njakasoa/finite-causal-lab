@@ -83,3 +83,5 @@ Le certificat vérifie les 27 masses de sortie comme identités polynomiales, bo
 Le développement Lean définit un mode par les cinq lignes de probabilités utilisées par ses sites. Le théorème `attained_minimum` borne l’erreur pour toute paire de modes et construit les dix lignes du protocole qui l’atteint. Il représente l’erreur par un moins le chevauchement diagonal. Le passage entre cette expression et la demi-somme des 27 écarts absolus est l’identité de variation totale donnée au début de la preuve. [Théorème Lean](../formal/degree_six/DegreeSix/SwitchedTernaryTV.lean) · [Borne sur les noyaux](../formal/degree_six/DegreeSix/SwitchedTernaryTVBound.lean) · [Maximum scalaire](../formal/degree_six/DegreeSix/SwitchedTernaryTVOptimum.lean)
 
 [Programme de vérification](../experiments/distributed_label_cuts/verify_total_variation.py) · [Certificat exact](../experiments/distributed_label_cuts/total_variation.json) · [Note de session](../memory/2026-11-30.md)
+
+En deux usages indépendants de cette ressource, le [protocole conjoint optimal](switched_two_use_total_variation.md) a une erreur de $71/576$.

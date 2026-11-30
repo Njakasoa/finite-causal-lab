@@ -6,6 +6,8 @@ Dans la variante en un usage, un chemin commuté à trois sites sépare les test
 
 FCL-265 détermine l’optimum en variation totale du chemin commuté pour la préparation uniforme et les noyaux stochastiques locaux. L’erreur optimale vaut $0{,}3285525206332467\ldots$ et l’erreur déterministe optimale vaut $1/3$. [Preuve et protocole](proofs/switched_ternary_total_variation.md) · [Certificat de la loi jointe](experiments/distributed_label_cuts/total_variation.json)
 
+FCL-266 résout le cas de deux usages indépendants avec traitement conjoint des deux registres. L’erreur atteinte est $71/576$, contre $1/8$ si tous les noyaux sont déterministes. La borne repose sur une contrainte par mode et sur le fait que quatre modes se partagent trois étiquettes. [Preuve de l’optimum](proofs/switched_two_use_total_variation.md) · [Certificat à seize entrées](experiments/distributed_label_cuts/two_use_total_variation.json)
+
 ## Publication GitHub — 14 octobre 2026
 
 Le dépôt est **public** depuis le 14 octobre 2026 : [github.com/Njakasoa/finite-causal-lab](https://github.com/Njakasoa/finite-causal-lab), branche `main`. La publication a été autorisée explicitement par l'auteur. Le push a porté sur les sources, certificats, manuscrits, revues et la vidéo, au commit `ba2abfd` ; les artefacts régénérables (`.olean`, ZIP de revue, copies jetables) sont exclus par `.gitignore`.

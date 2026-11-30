@@ -6491,6 +6491,16 @@
       "status": ["Preuve analytique pour tous les noyaux stochastiques locaux", "Rejeu polynomial des 27 sorties et encadrement rationnel de la valeur optimale", "Borne universelle et atteinte pour un moins le chevauchement diagonal compilées en Lean 4.34.1"],
       "evidence": ["proofs/switched_ternary_total_variation.md", "experiments/distributed_label_cuts/verify_total_variation.py", "experiments/distributed_label_cuts/total_variation.json", "formal/degree_six/DegreeSix/SwitchedTernaryTV.lean", "memory/2026-11-30.md"],
       "novelty": "Optimum pour le contrat spécifié. Priorité bibliographique non étudiée."
+    },
+    {
+      "id": "FCL-266",
+      "date": "2026-11-30",
+      "statement": "En deux usages indépendants du chemin commuté uniforme, la distance minimale en variation totale à la diagonale ternaire uniforme est 71/576. Les tirages privés de probabilité 1/6 dans un seul mode croisé atteignent ce minimum. Le minimum déterministe est 1/8.",
+      "hypotheses": "Seize entrées équiprobables. Chaque site connaît les deux modes et ses bits incidents. Noyaux locaux conjoints sur les deux registres, sans communication ni graine commune additionnelle. Loi jointe des trois sorties, marginales libres.",
+      "dependencies": ["Ressource commutée de FCL-264", "Indépendance des extrémités conditionnellement aux modes", "Bornes affines distinctes en modes identiques et croisés", "Principe des tiroirs pour quatre modes et trois étiquettes"],
+      "status": ["Preuve analytique pour tous les noyaux locaux", "Rejeu rationnel des seize entrées et des 27 sorties", "Vérification polynomiale sur les intervalles de paramètres", "Borne universelle et atteinte sous les noyaux stochastiques locaux formalisées en Lean"],
+      "evidence": ["proofs/switched_two_use_total_variation.md", "experiments/distributed_label_cuts/verify_two_uses.py", "experiments/distributed_label_cuts/two_use_total_variation.json", "formal/degree_six/DegreeSix/SwitchedTwoUseCertified.lean", "memory/2026-11-30.md"],
+      "novelty": "Valeur exacte pour ce modèle distribué. Priorité bibliographique non étudiée."
     }
   ],
   "external_source_audits": [
