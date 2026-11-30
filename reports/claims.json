@@ -6501,6 +6501,26 @@
       "status": ["Preuve analytique pour tous les noyaux locaux", "Rejeu rationnel des seize entrées et des 27 sorties", "Vérification polynomiale sur les intervalles de paramètres", "Borne universelle et atteinte sous les noyaux stochastiques locaux formalisées en Lean"],
       "evidence": ["proofs/switched_two_use_total_variation.md", "experiments/distributed_label_cuts/verify_two_uses.py", "experiments/distributed_label_cuts/two_use_total_variation.json", "formal/degree_six/DegreeSix/SwitchedTwoUseCertified.lean", "memory/2026-11-30.md"],
       "novelty": "Valeur exacte pour ce modèle distribué. Priorité bibliographique non étudiée."
+    },
+    {
+      "id": "FCL-267",
+      "date": "2026-11-30",
+      "statement": "Pour M=2^n, n≥1, r=M mod 3 et C_r=2r(√(r/3)−r/3), l’erreur ternaire optimale du chemin commuté vérifie 0 < ε_n−C_r/M ≤ 3/(4M³). Les deux limites de parité de M ε_n sont distinctes. Un protocole à seuil et un tirage privé rationnel donne le majorant.",
+      "hypotheses": "Usages i.i.d. du commutateur équitable avec bits indépendants équitables. Aucune communication. Chaque site peut traiter conjointement tous ses registres et utiliser des tirages privés indépendants. TV de la loi jointe sur la diagonale uniforme de taille trois.",
+      "dependencies": ["Indépendance des extrémités conditionnellement au mot public", "Majoration affine des quotas et décompte entier des modes forts", "Non-atteinte du profil irrationnel à longueur finie", "Arrondi du seuil sur un mot partagé par les deux sites actifs"],
+      "status": ["Preuve analytique universelle, y compris la stricte non-atteinte à longueur finie", "Rejeu exact des lois jusqu’à six usages et vérifications arithmétiques jusqu’à 256 usages", "Minorant non strict sur les tableaux, calcul du protocole et déduction des limites compilés en Lean 4.34.1"],
+      "evidence": ["proofs/switched_parallel_parity.md", "experiments/distributed_label_cuts/verify_parallel.py", "experiments/distributed_label_cuts/parallel_ternary.json", "formal/degree_six/DegreeSix/SwitchedParallelLower.lean", "formal/degree_six/DegreeSix/SwitchedParallelUpper.lean", "formal/degree_six/DegreeSix/SwitchedParallelLimits.lean", "literature/switched_parallel_ternary_prior_art.md"],
+      "novelty": "Premier résultat de ce lab sur les constantes alternées du problème distribué. Antécédent bipartite explicite pour les radicaux. Priorité internationale ouverte."
+    },
+    {
+      "id": "FCL-268",
+      "date": "2026-11-30",
+      "statement": "Le minimum déterministe a les mêmes constantes paires et impaires que le minimum stochastique. Pour M=2^n, n≥3, le protocole à deux seuils sur les bits reçus fournit une erreur C_r/M+O(M^(-5/3)).",
+      "hypotheses": "Même ressource que FCL-267, chaque sortie est une fonction déterministe des registres locaux. Sur chaque mode exceptionnel un tiers environ des bits sont partagés avec l’extrémité de gauche.",
+      "dependencies": ["Réciproque de FCL-267", "Deux seuils déterministes coordonnés par le mot de modes public, observables par le centre"],
+      "status": ["Construction et preuve analytiques", "Fréquences arrondies et bornes sur le chevauchement compilées en Lean", "Certificat rationnel des 27 sorties jusqu’à six usages, seuils vérifiés jusqu’à 256 usages"],
+      "evidence": ["proofs/switched_parallel_parity.md", "experiments/distributed_label_cuts/verify_parallel_deterministic.py", "experiments/distributed_label_cuts/parallel_deterministic.json", "formal/degree_six/DegreeSix/SwitchedParallelDeterministic.lean", "literature/switched_parallel_ternary_prior_art.md"],
+      "novelty": "Se rapporte à l’optimum distribué du lab. Le taux exponentiel fondé sur la seule graine commune et les constantes du problème bipartite ont des précédents."
     }
   ],
   "external_source_audits": [

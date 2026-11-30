@@ -1,5 +1,7 @@
 # finite-causal-lab
 
+**[Extraction ternaire en longueur arbitraire](proofs/switched_parallel_parity.md).** Après $n$ usages indépendants, l’erreur optimale multipliée par $2^n$ tend vers $0{,}48803387\ldots$ sur les longueurs paires et vers $0{,}59931966\ldots$ sur les impaires. Le reste sur l’erreur est au plus $3/(4\cdot 8^n)$. Un protocole entièrement déterministe atteint aussi les deux constantes au premier ordre.
+
 [Étiquettes distribuées, 30 novembre 2026](proofs/distributed_label_cuts.md) — Un chemin commuté à trois sites passe tous les tests de rang pour une étiquette ternaire. Le prix géométrique limite son alphabet commun à deux valeurs en un usage.
 
 Avec quatre triplets équiprobables et des tirages privés, l’[erreur minimale pour trois valeurs uniformes](proofs/switched_ternary_total_variation.md) est $0{,}3285525206332467\ldots$ en variation totale. Le protocole indiqué atteint cette valeur.

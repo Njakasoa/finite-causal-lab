@@ -2,6 +2,8 @@
 
 ## Étiquettes distribuées, 30 novembre 2026
 
+FCL-267 donne l’asymptotique optimale à toute longueur pour la cible ternaire uniforme et un encadrement uniforme de l’erreur. Les sous-suites paires et impaires de $2^n\varepsilon_n$ ont des limites distinctes. FCL-268 obtient les mêmes limites sans tirage privé, par deux seuils déterministes sur les bits incidents. [Théorème, protocoles et bornes finies](proofs/switched_parallel_parity.md) · [Audit d’antériorité](literature/switched_parallel_ternary_prior_art.md)
+
 Dans la variante en un usage, un chemin commuté à trois sites sépare les tests. Toutes les coupures admettent trois valeurs communes, le prix géométrique en exclut trois et le mode partagé en réalise deux. Pour les liens et demandes indépendants, une intégration des coupures prouve l’impossibilité d’une telle séparation à toute taille. Le registre contient les entrées FCL-263 et FCL-264. [Preuve et modèle](proofs/distributed_label_cuts.md) · [Rejeu et vérifications](memory/2026-11-30.md)
 
 FCL-265 détermine l’optimum en variation totale du chemin commuté pour la préparation uniforme et les noyaux stochastiques locaux. L’erreur optimale vaut $0{,}3285525206332467\ldots$ et l’erreur déterministe optimale vaut $1/3$. [Preuve et protocole](proofs/switched_ternary_total_variation.md) · [Certificat de la loi jointe](experiments/distributed_label_cuts/total_variation.json)

@@ -1,0 +1,80 @@
+{
+  "checked_blocklengths": [
+    3,
+    256
+  ],
+  "error_remainder_upper": "12*(2^n)^(-5/3)",
+  "independent_full_law_replays": [
+    {
+      "attained_tv": "1/12",
+      "diagonal": [
+        "11/32",
+        "11/32",
+        "1/4"
+      ],
+      "equiprobable_inputs": 64,
+      "exceptional_words": [
+        "LRR",
+        "RLR"
+      ],
+      "left_bits": 1,
+      "left_cut": 2,
+      "right_cut": 3,
+      "tested_output_triples": 27,
+      "uses": 3
+    },
+    {
+      "attained_tv": "1/24",
+      "diagonal": [
+        "43/128",
+        "5/16",
+        "5/16"
+      ],
+      "equiprobable_inputs": 256,
+      "exceptional_words": [
+        "LRRR"
+      ],
+      "left_bits": 1,
+      "left_cut": 2,
+      "right_cut": 3,
+      "tested_output_triples": 27,
+      "uses": 4
+    },
+    {
+      "attained_tv": "1/48",
+      "diagonal": [
+        "171/512",
+        "171/512",
+        "5/16"
+      ],
+      "equiprobable_inputs": 1024,
+      "exceptional_words": [
+        "LRRRR",
+        "RLRRR"
+      ],
+      "left_bits": 1,
+      "left_cut": 2,
+      "right_cut": 11,
+      "tested_output_triples": 27,
+      "uses": 5
+    },
+    {
+      "attained_tv": "13/1536",
+      "diagonal": [
+        "171/512",
+        "21/64",
+        "169/512"
+      ],
+      "equiprobable_inputs": 4096,
+      "exceptional_words": [
+        "LLRRRR"
+      ],
+      "left_bits": 2,
+      "left_cut": 3,
+      "right_cut": 8,
+      "tested_output_triples": 27,
+      "uses": 6
+    }
+  ],
+  "status": "PASS"
+}
