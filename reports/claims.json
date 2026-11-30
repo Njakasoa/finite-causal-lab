@@ -6461,6 +6461,26 @@
         "experiments/session_recovery_20261012/verification.json"
       ],
       "novelty": "Borne locale conditionnelle, mécanisme classique de pinceaux/quadriques ; audit proche78 conservé, aucune priorité historique ou percée majeure établie."
+    },
+    {
+      "id": "FCL-263",
+      "date": "2026-11-30",
+      "statement": "Pour des ressources et des demandes qui sont des produits de diagonales indépendantes, les inégalités de rang de toutes les coupures équivalent aux inégalités de prix euclidien pour tous les placements.",
+      "hypotheses": "Nombre fini de sites, chaque facteur partage une étiquette complète de dimension entière positive entre ses sites. Conversion tensorielle exacte en un usage.",
+      "dependencies": ["Rangs des diagonales et multiplicativité", "Théorème 1.1 d’OpenAI, formule gaussienne de la largeur et intégration des seuils"],
+      "status": ["Preuve analytique", "Contrôle exact de 4 992 instances sur rectangle", "Équivalence finie pour les contributions pondérées de coupures compilée en Lean"],
+      "evidence": ["proofs/distributed_label_cuts.md", "experiments/distributed_label_cuts/verify.py", "memory/2026-11-30.md"],
+      "novelty": "Conséquence de la description par seuils du manuscrit OpenAI du 24 novembre 2026."
+    },
+    {
+      "id": "FCL-264",
+      "date": "2026-11-30",
+      "statement": "Trois sites suffisent et sont nécessaires pour séparer les rangs de toutes les coupures du test de prix euclidien. Sur le chemin commuté décrit, les rangs admettent une diagonale ternaire alors que la taille maximale d’une étiquette commune extractible en un usage vaut deux.",
+      "hypotheses": "Ressource fixée U_AB ⊕ V_BC, un fil binaire dans chaque mode, mode encodé dans un bloc disjoint à chaque site. Sites placés en 0, 1, 2. Applications linéaires locales sans communication supplémentaire.",
+      "dependencies": ["Forme normale des matrices à deux sites", "Additivité du point spectral sur les sommes directes", "Loi du prix des diagonales du théorème 1.1"],
+      "status": ["Preuve analytique", "Rangs sur Q et F₂, comparaison entière et témoin binaire vérifiés par calcul exact", "Calcul des coupures par blocs et non-conversion sous les lois spectrales compilés en Lean"],
+      "evidence": ["proofs/distributed_label_cuts.md", "experiments/distributed_label_cuts/verify.py", "memory/2026-11-30.md"],
+      "novelty": "Application locale d’un résultat publié. Antériorité de cet exemple précis non établie."
     }
   ],
   "external_source_audits": [

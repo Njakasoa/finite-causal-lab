@@ -1,5 +1,9 @@
 # État reprenable — 12 octobre 2026
 
+## Étiquettes distribuées, 30 novembre 2026
+
+Dans la variante en un usage, un chemin commuté à trois sites sépare les tests. Toutes les coupures admettent trois valeurs communes, le prix géométrique en exclut trois et le mode partagé en réalise deux. Pour les liens et demandes indépendants, une intégration des coupures prouve l’impossibilité d’une telle séparation à toute taille. Le registre contient les entrées FCL-263 et FCL-264. [Preuve et modèle](proofs/distributed_label_cuts.md) · [Rejeu et vérifications](memory/2026-11-30.md)
+
 ## Publication GitHub — 14 octobre 2026
 
 Le dépôt est **public** depuis le 14 octobre 2026 : [github.com/Njakasoa/finite-causal-lab](https://github.com/Njakasoa/finite-causal-lab), branche `main`. La publication a été autorisée explicitement par l'auteur. Le push a porté sur les sources, certificats, manuscrits, revues et la vidéo, au commit `ba2abfd` ; les artefacts régénérables (`.olean`, ZIP de revue, copies jetables) sont exclus par `.gitignore`.

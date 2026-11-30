@@ -1,5 +1,7 @@
 # finite-causal-lab
 
+[Étiquettes distribuées, 30 novembre 2026](proofs/distributed_label_cuts.md) — Un chemin commuté à trois sites passe tous les tests de rang pour une étiquette ternaire. Le prix géométrique limite son alphabet commun à deux valeurs en un usage.
+
 ## Publication GitHub — 14 octobre 2026
 
 Le dépôt est **public** depuis le 14 octobre 2026 : [github.com/Njakasoa/finite-causal-lab](https://github.com/Njakasoa/finite-causal-lab), branche `main`. La publication a été autorisée explicitement par l'auteur. Le push a porté sur les sources, certificats, manuscrits, revues et la vidéo, au commit `ba2abfd` ; les artefacts régénérables (`.olean`, ZIP de revue, copies jetables) sont exclus par `.gitignore`.
