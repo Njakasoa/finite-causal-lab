@@ -6481,6 +6481,16 @@
       "status": ["Preuve analytique", "Rangs sur Q et F₂, comparaison entière et témoin binaire vérifiés par calcul exact", "Calcul des coupures par blocs et non-conversion sous les lois spectrales compilés en Lean"],
       "evidence": ["proofs/distributed_label_cuts.md", "experiments/distributed_label_cuts/verify.py", "memory/2026-11-30.md"],
       "novelty": "Application locale d’un résultat publié. Antériorité de cet exemple précis non établie."
+    },
+    {
+      "id": "FCL-265",
+      "date": "2026-11-30",
+      "statement": "Pour le chemin commuté uniforme, l’erreur minimale en variation totale vers l’étiquette ternaire uniforme est 1/3 − (1−t)²(3t²−1)/(6(1+t²)), avec t l’unique zéro de 3t⁴+6t²−4t−1 sur [1/√3,1]. Le protocole stochastique local décrit atteint l’optimum. Parmi les protocoles déterministes l’optimum vaut 1/3.",
+      "hypotheses": "Quatre triplets équiprobables, mode visible par tous, bit partagé seulement par la paire active, un usage sans communication ni hasard commun supplémentaire, tirages privés indépendants, variation totale sur la loi jointe des trois sorties à marginales libres.",
+      "dependencies": ["Préparation du chemin de FCL-264", "Inégalité arithmético-géométrique et optimisation de la loi du site isolé", "Maximisation d’une fonction rationnelle sur un intervalle compact"],
+      "status": ["Preuve analytique pour tous les noyaux stochastiques locaux", "Rejeu polynomial des 27 sorties et encadrement rationnel de la valeur optimale", "Borne universelle et atteinte pour un moins le chevauchement diagonal compilées en Lean 4.34.1"],
+      "evidence": ["proofs/switched_ternary_total_variation.md", "experiments/distributed_label_cuts/verify_total_variation.py", "experiments/distributed_label_cuts/total_variation.json", "formal/degree_six/DegreeSix/SwitchedTernaryTV.lean", "memory/2026-11-30.md"],
+      "novelty": "Optimum pour le contrat spécifié. Priorité bibliographique non étudiée."
     }
   ],
   "external_source_audits": [

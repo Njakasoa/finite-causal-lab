@@ -74,3 +74,5 @@ python3 -B experiments/distributed_label_cuts/verify.py
 - **Triangle de contrôle.** Trois fils binaires indépendants sur les côtés d’un triangle $3,4,5$ et une étiquette commune à quatre valeurs ont tous deux les rangs $(4,4,4)$ et le prix 12. Sur le corps à deux éléments, contracter le site $A$ contre les 16 formes linéaires possibles vérifie néanmoins que la cible admet une tranche de rang un et la source aucune. Comme les rangs aux trois sites sont pleins et les dimensions égales, une restriction réalisant la cible devrait être localement inversible et préserver ces rangs de tranches. Cet exemple illustre la différence entre passer les tests et réaliser la transmission.
 
 [Programme de vérification](../experiments/distributed_label_cuts/verify.py) · [Note de session et portée de la vérification Lean](../memory/2026-11-30.md)
+
+Pour la préparation uniforme des quatre triplets, le [calcul de l’erreur minimale en variation totale](switched_ternary_total_variation.md) donne aussi le protocole optimal d’approximation de l’étiquette ternaire.

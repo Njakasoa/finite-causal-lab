@@ -4,6 +4,8 @@
 
 Dans la variante en un usage, un chemin commuté à trois sites sépare les tests. Toutes les coupures admettent trois valeurs communes, le prix géométrique en exclut trois et le mode partagé en réalise deux. Pour les liens et demandes indépendants, une intégration des coupures prouve l’impossibilité d’une telle séparation à toute taille. Le registre contient les entrées FCL-263 et FCL-264. [Preuve et modèle](proofs/distributed_label_cuts.md) · [Rejeu et vérifications](memory/2026-11-30.md)
 
+FCL-265 détermine l’optimum en variation totale du chemin commuté pour la préparation uniforme et les noyaux stochastiques locaux. L’erreur optimale vaut $0{,}3285525206332467\ldots$ et l’erreur déterministe optimale vaut $1/3$. [Preuve et protocole](proofs/switched_ternary_total_variation.md) · [Certificat de la loi jointe](experiments/distributed_label_cuts/total_variation.json)
+
 ## Publication GitHub — 14 octobre 2026
 
 Le dépôt est **public** depuis le 14 octobre 2026 : [github.com/Njakasoa/finite-causal-lab](https://github.com/Njakasoa/finite-causal-lab), branche `main`. La publication a été autorisée explicitement par l'auteur. Le push a porté sur les sources, certificats, manuscrits, revues et la vidéo, au commit `ba2abfd` ; les artefacts régénérables (`.olean`, ZIP de revue, copies jetables) sont exclus par `.gitignore`.
